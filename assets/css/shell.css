@@ -127,9 +127,9 @@ h2 .g{color:var(--gold)}
    Thin antique-gold hairline border; hub name in bold white over a dark
    bottom gradient; subtle gold glow on hover/active. SHOP runs full-width
    (16:9) as the commercial destination. ---------- */
-.hubgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
-@media(min-width:861px){.hubgrid{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}}
-.tile{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;overflow:hidden;text-align:left;color:var(--bone);
+.hubgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+@media(min-width:861px){.hubgrid{grid-template-columns:1fr;gap:16px;margin-top:20px}}
+.tile{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;overflow:hidden;text-align:left;color:var(--bone);
   background:#000;border:1px solid rgba(212,175,55,.35);border-radius:16px;
   transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .tile:hover,.tile:active{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 18px rgba(212,175,55,.22)}
