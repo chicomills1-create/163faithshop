@@ -39,8 +39,9 @@ const TILES = [
   { hub: 'pray',      num: '04', name: 'PRAY',      blurb: 'The Prayer Room',              film: 'assets/video/tile-pray-loop.mp4', img: 'assets/img/home/tile-pray.webp',      alt: 'A young man in a black hoodie praying by a window, hands open in golden light' },
   { hub: 'community', num: '05', name: 'COMMUNITY', blurb: 'Feed, testimonies & members',  film: 'assets/video/loop-community.mp4', img: 'assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food' },
   { hub: 'give',      num: '06', name: 'GIVE',      blurb: 'Offerings & partnership',      film: 'assets/video/tile-give-loop.mp4', img: 'assets/img/home/tile-give.webp',     alt: 'A young man handing a bag of groceries to a young woman at a produce table' },
-  { hub: 'people',    num: '08', name: 'THE PEOPLE', blurb: 'The Hall of Faith — their stories, words & films', film: 'assets/video/tile-people-loop.mp4', img: 'assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
   { hub: 'shop',      num: '07', name: 'SHOP',      blurb: 'Wear the work — gold on black', film: 'assets/video/tile-shop-loop.mp4', img: SHOP_TILE_IMG, wide: true,            alt: 'The Crowned Heavy Hoodie — a real 16:3 Faith product photo from the shop' },
+  { hub: 'people',    num: '08', name: 'THE PEOPLE', blurb: 'The Hall of Faith — their stories, words & films', film: 'assets/video/tile-people-loop.mp4', img: 'assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
+ { hub: 'records',   num: '09', name: 'THE LABEL', blurb: '16:3 Faith Records — our own artists & releases', img: 'assets/img/label/malachi-amara-duo-cover-163.webp', alt: 'Malachi and Amara — 16:3 Faith Records duo cover' },
 ];
 /* Counters — ONE SOURCE for every surface in the house (SPEC §2 D4): the
    live pulse, GET /api/community/pulse on the production API (members /
