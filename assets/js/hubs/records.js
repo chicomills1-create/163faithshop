@@ -570,7 +570,7 @@ function submitHtml() {
 
 export async function render(root, { player } = {}) {
   injectCss();
-  document.title = '16:3 Faith Records — 163 Faith';
+  document.title = 'The Label — 163 Faith';
   window.__records = { ready: false };
   root.classList.add('rec');
   root.innerHTML = '<p class="rec-note">Opening the label\u2019s door\u2026</p>';
