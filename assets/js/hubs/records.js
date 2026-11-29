@@ -165,10 +165,11 @@ const RELEASES = [
     artistName: 'Malachi feat. Amara Grace',
     kind: 'Single · 1 track',
     art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
-    state: 'notyet',
+    state: 'playable',
+     src: 'assets/audio/16-3-god-so-loved-163FR-001.mp3',
     /* LANDING WIRING STEP (named, per packet): this card flips to
        playable only when the Listen single landing's audio file is
-       live in the repo at assets/audio/16-3-god-so-loved.mp3 AND the
+       live in the repo at assets/audio/16-3-god-so-loved-163FR-001.mp3 AND the
        play control is wired exactly as that landing wired it in
        Listen (the house player pattern). Until both are verified on
        served bytes, this card stays NOT YET PLAYABLE — see
@@ -562,8 +563,11 @@ function artistsHtml() {
   return `${featuredHtml(feat)}
   <div class="rec-acts">${rest.map(cardHtml).join('')}</div>`;
 }
-
+   
 function stateHtml(rel) {
+     if (rel.state === 'playable' && rel.src) {
+          return `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.artistName)}">▶ Play</button>`;
+     }
   const label = rel.state === 'coming' ? 'Arrives with the film' : 'Not yet playable';
   return `<span class="rec-notplay"><span class="dot"></span>${label}</span>
     <p class="rec-notplay-note">${esc(rel.note)}</p>`;
@@ -822,6 +826,10 @@ async function renderHub(root, { player } = {}) {
   /* Artist pages — a card tap opens the act's own page (the hash
      belongs to the router; this is navigation, not scrolling). */
   wirePageNav(root);
+   /* R-2: wire the hub card's play control (same house-player call as the artist page). */
+   root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
+        if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
+   }));
 
   /* The sounds door — the landed door's behavior, unchanged: select
      a sound, read its vision, pitch it straight into the
