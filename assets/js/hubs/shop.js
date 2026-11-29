@@ -178,7 +178,7 @@ function injectCss() {
   .sr-eyebrow{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
   .sr-eyebrow::before{content:"";width:26px;height:2px;background:var(--gold)}
   .sr-title{font-family:var(--serif);font-size:clamp(54px,14.5vw,118px);line-height:.96;letter-spacing:-.01em;color:var(--bone);margin:16px 0 14px}
-  .sr-title span{display:block}
+  .sr-title>span{display:block}
   .sr-title .g{color:var(--gold)}
   .sr-desc{font-size:15px;line-height:1.6;color:var(--bone);opacity:.88;max-width:520px}
   .sr-desc strong{color:var(--gold-hi)}
