@@ -41,8 +41,8 @@
           "art": "assets/img/label/malachi-amara-duo-cover-163.webp",
           "note": "Malachi’s single — his verses, Amara on the hook. Its Listen release lands first; the moment that audio is live on this site, this page plays it too.",
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/16-3-god-so-loved-163FR-001.mp3"
           }
         }
       ]
