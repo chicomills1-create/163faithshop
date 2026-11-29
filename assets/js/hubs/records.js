@@ -54,7 +54,28 @@
    - The submissions form is an INTRODUCTION door only (see above).
 
    PLACEMENT: route #/records (door name "The Label" in shell nav),
-   unchanged. */
+   unchanged.
+
+   ARTIST PAGES (this packet, 2026-11-28 — founder direction: "like
+   kairo.. each artist will have their own personal page on 163 faith
+   label page" + "id use kairo as the template for all music"): every
+   act card now opens the act's own page at #/records/<slug>, using
+   the shell's sub-route pattern exactly as people.js does — the
+   shell routes the first hash segment, this module parses the rest.
+   Page content lives in assets/data/label-artists.json (fetched and
+   cached, the people.js data pattern), so copy and play states are
+   data, not code. Page anatomy follows the Kairo music artist-page
+   template: the host presents the artist (the Seal + the imprint
+   line), the big portrait hero, the act's releases sequenced as the
+   page's core with honest play states, then the story / the sound /
+   the Scripture anchor, and a closing rail of fellow acts ("More
+   from The Label") as portrait cards. A release plays only when its
+   data play field says playable and carries a src — through the
+   house Player's direct-file call, player.play({title, sub, src}),
+   the mechanism Listen uses for file tracks. No second player, no
+   fake play buttons. If the data file cannot be loaded, the hub
+   renders exactly as the redesign built it and an artist-page hash
+   falls back to the hub — fail-soft, never a blank page. */
 
 /* ================= DATA LAYER ================= */
 
@@ -164,6 +185,33 @@ const RELEASES = [
     note: 'The score of the John the Baptist feature — it arrives with the film, when the film lands in Watch.',
   },
 ];
+
+/* ================= ARTIST PAGES DATA =================
+   One data file carries every act's page: bio, identity, story,
+   sound, Scripture anchor, members, releases with play fields.
+   Built from the roster record (ROSTER.md + DEBUT-SINGLE files +
+   ARTIST.md) by the packet's build_data.mjs; Scripture text is
+   injected from the banked KJV chapter files, byte-exact.
+   A release's play field is the ONLY play truth on an artist page:
+   { state: 'playable', src } renders a real play control wired to
+   the house Player; anything else renders NOT YET PLAYABLE. The
+   duo's single flips by a named landing step that sets its play
+   field once the Listen single wiring is verified live — never by
+   implication, never by editing this module. */
+const ARTIST_DATA_URL = 'assets/data/label-artists.json';
+let pagesDoc = null;
+let pagesTried = false;
+async function loadArtistPages() {
+  if (pagesTried) return pagesDoc;
+  pagesTried = true;
+  try {
+    const r = await fetch(ARTIST_DATA_URL);
+    if (!r.ok) throw new Error('label artists ' + r.status);
+    pagesDoc = await r.json();
+  } catch { pagesDoc = null; }
+  return pagesDoc;
+}
+const hasPage = (slug) => !!(pagesDoc && pagesDoc.artists.some((a) => a.slug === slug));
 
 /* The label story (below the results, per house layout law). */
 const STORY = [
@@ -402,6 +450,40 @@ const CSS = `
 .rec-note{margin-top:30px;color:var(--mute);font-size:14.5px;line-height:1.6}
 /* ——— reduced motion: the chant rests ——— */
 @media (prefers-reduced-motion:reduce){.rec-chant-track{animation:none}}
+/* ——— artist pages (packet 2026-11-28) ——— */
+.rec-card.linked{cursor:pointer}
+.rec-card-page{margin:10px 0 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.rec-back{display:inline-flex;align-items:center;gap:8px;margin:26px 0 0;background:none;border:1px solid var(--line);border-radius:999px;color:var(--bone);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 16px;cursor:pointer}
+.rec-back:hover{border-color:var(--gold);color:var(--gold)}
+.rec-ap-hero{text-align:center;padding:34px 0 8px}
+.rec-ap-seal{width:92px;height:92px;object-fit:contain;display:block;margin:0 auto 10px}
+.rec-ap-art{max-width:520px;margin:22px auto 0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rec-ap-art img{width:100%;height:auto;display:block}
+.rec-ap-members{max-width:520px;margin:14px auto 0}
+.rec-ap-cat{margin:20px 0 0}
+.rec-ap-name{font-family:var(--loud);font-size:clamp(38px,9vw,64px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin:10px 0 0;color:var(--bone)}
+.rec-ap-lane{margin:10px 0 0;color:var(--gold-hi);font-size:15px}
+.rec-ap-chip{margin-top:14px}
+.rec-ap-bio{max-width:620px;margin:16px auto 0;color:var(--bone);font-size:16px;line-height:1.55}
+.rec-playbtn{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#0a0a0a;border:0;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.04em;padding:11px 20px;cursor:pointer}
+.rec-playbtn:hover{background:var(--gold-hi)}
+.rec-ap-story{max-width:720px}
+.rec-ap-story p{color:var(--bone);line-height:1.65;margin:0 0 14px}
+.rec-ap-story .lead{color:var(--gold-hi);font-size:17px}
+.rec-ap-block{margin:22px 0 0}
+.rec-ap-block h3{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.rec-ap-scripture{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:0}
+.rec-ap-scripture p{font-family:var(--serif);font-size:18px;line-height:1.6;color:var(--bone);margin:0}
+.rec-ap-scripture cite{display:block;margin-top:8px;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.rec-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.rec-railcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);cursor:pointer;text-align:left}
+.rec-railcard:hover{border-color:var(--gold)}
+.rec-railcard img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}
+.rec-railcard div{padding:10px 12px}
+.rec-railcard b{display:block;font-size:13px;color:var(--bone);line-height:1.3}
+.rec-railcard span{display:block;margin-top:3px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+@media(max-width:480px){.rec-rail{grid-template-columns:repeat(2,1fr)}.rec-railcard img{height:132px}.rec-ap-art{border-radius:14px}}
+
 `;
 
 /* ================= STRUCTURE ================= */
@@ -451,6 +533,7 @@ function featuredHtml(act) {
       </div>
       <div class="rec-actlinks">
         <a class="rec-goldbtn" href="${esc(act.artistHash)}">Hear the duo in Listen <span>↗</span></a>
+        ${hasPage(act.slug) ? `<button type="button" class="rec-goldbtn" data-artist-page="${esc(act.slug)}">Their page <span>↗</span></button>` : ''}
       </div>
     </div>
   </article>`;
@@ -458,7 +541,7 @@ function featuredHtml(act) {
 
 function cardHtml(act) {
   return `
-  <article class="rec-card reveal">
+  <article class="rec-card reveal${hasPage(act.slug) ? ' linked' : ''}"${hasPage(act.slug) ? ` data-artist-page="${esc(act.slug)}" role="link" aria-label="Open ${esc(act.billing)} — their page"` : ''}>
     <div class="rec-card-art">
       <img loading="lazy" src="${esc(act.art)}" alt="" onerror="this.remove()">
       <span class="cat">${esc(act.catalog)}</span>
@@ -468,6 +551,7 @@ function cardHtml(act) {
       <p class="lane">${esc(act.lane)}</p>
       <p class="single">Debut single — <b>&ldquo;${esc(act.single)}&rdquo;</b></p>
       <span class="rec-chip">Signed to 16:3 Faith Records</span>
+      ${hasPage(act.slug) ? '<p class="rec-card-page">Their page <span>↗</span></p>' : ''}
     </div>
   </article>`;
 }
@@ -576,10 +660,127 @@ function submitHtml() {
   </div>`;
 }
 
+
+/* ================= ARTIST PAGE =================
+   The Kairo template, adapted: the host presents the artist (Seal +
+   imprint), the portrait hero, the releases sequenced as the core,
+   the story below, and a closing rail of fellow acts. */
+
+function apReleaseHtml(rel) {
+  const playable = !!(rel.play && rel.play.state === 'playable' && rel.play.src);
+  const state = playable
+    ? `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.play.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.billing)}">▶ Play</button>`
+    : `<span class="rec-notplay"><span class="dot"></span>Not yet playable</span>
+    <p class="rec-notplay-note">${esc(rel.note || 'On paper in the 163FR catalog. A record plays here the moment its master is live on this site — the founder hears every master first.')}</p>`;
+  return `
+  <article class="rec-rel reveal">
+    <img loading="lazy" src="${esc(rel.art)}" alt="" onerror="this.remove()">
+    <div>
+      <div class="t">${esc(rel.title)}${rel.catalog ? `<span class="rec-cat">${esc(rel.catalog)}</span>` : ''}</div>
+      <div class="a">${esc(rel.billing)}</div>
+      <div class="k">${esc(rel.kind)} · ${esc(LABEL.name)}</div>
+      <p class="credits">${LABEL.credits.map(esc).join(' · ')}</p>
+      <div class="state">${state}</div>
+    </div>
+  </article>`;
+}
+
+function apRailHtml(page) {
+  const rest = pagesDoc.artists.filter((a) => a.slug !== page.slug);
+  return `<div class="rec-rail">${rest.map((a) => `
+    <article class="rec-railcard" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
+      <img loading="lazy" src="${esc(a.portrait)}" alt="" onerror="this.remove()">
+      <div><b>${esc(a.name)}</b><span>${esc(a.catalog)}</span></div>
+    </article>`).join('')}</div>`;
+}
+
+function artistPageHtml(page) {
+  const members = page.members && page.members.length ? `
+    <div class="rec-duo rec-ap-members">
+      ${page.members.map((m) => `
+      <figure class="rec-voice">
+        <img loading="lazy" src="${esc(m.portrait)}" alt="" onerror="this.remove()">
+        <figcaption class="cap"><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption>
+      </figure>`).join('')}
+    </div>
+    <div class="rec-voicebios" style="max-width:620px;margin:14px auto 0;text-align:left">
+      ${page.members.map((m) => `<div class="rec-voicebio"><b>${esc(m.name)}</b><p>${esc(m.bio)}</p></div>`).join('')}
+    </div>` : '';
+  return `
+    <button type="button" class="rec-back" data-back>← The Label</button>
+    <section class="rec-ap-hero reveal" aria-label="${esc(page.name)}">
+      <img class="rec-ap-seal" src="${esc(LABEL.seal)}" alt="${esc(LABEL.name)} — the Seal" onerror="this.remove()">
+      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
+      <div class="rec-ap-art"><img src="${esc(page.portrait)}" alt="${esc(page.name)}" onerror="this.remove()"></div>
+      ${members}
+      <p class="rec-ap-cat"><span class="rec-cat">${esc(page.catalog)}</span></p>
+      <h1 class="rec-ap-name">${esc(page.name)}</h1>
+      <p class="rec-ap-lane">${esc(page.lane)}</p>
+      <span class="rec-chip rec-ap-chip">Signed to 16:3 Faith Records</span>
+      <p class="rec-ap-bio">${esc(page.bio)}</p>
+    </section>
+    <div class="rec-sechead reveal"><span class="no">The Records</span><h2>The <em>records.</em></h2><p>Filed in order, states stated plainly — a record plays here when its master is live, and not a moment before.</p></div>
+    <div>${page.releases.map(apReleaseHtml).join('')}</div>
+    <div class="rec-sechead reveal"><span class="no">The Story</span><h2>Who <em>they are.</em></h2></div>
+    <div class="rec-ap-story reveal">
+      <p class="lead">${esc(page.identity)}</p>
+      <p>${esc(page.story)}</p>
+      <div class="rec-ap-block"><h3>The sound</h3><p>${esc(page.sound)}</p></div>
+      <div class="rec-ap-block"><h3>The anchor</h3>
+        <blockquote class="rec-ap-scripture"><p>&ldquo;${esc(page.scripture.text)}&rdquo;</p><cite>${esc(page.scripture.ref)} · ${esc(page.scripture.translation)}</cite></blockquote>
+      </div>
+    </div>
+    <div class="rec-sechead reveal"><span class="no">More from The Label</span><h2>The <em>house.</em></h2></div>
+    ${apRailHtml(page)}
+    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
+}
+
+function wirePageNav(root) {
+  root.querySelectorAll('[data-artist-page]').forEach((el) => {
+    el.addEventListener('click', () => { location.hash = '#/records/' + el.dataset.artistPage; });
+    if (el.getAttribute('role') === 'link') el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#/records/' + el.dataset.artistPage; }
+    });
+  });
+}
+
+function renderArtistPage(root, { player } = {}, page) {
+  document.title = page.name + ' — The Label — 163 Faith';
+  root.classList.add('rec');
+  root.innerHTML = artistPageHtml(page);
+  const back = root.querySelector('[data-back]');
+  if (back) back.addEventListener('click', () => { location.hash = '#/records'; });
+  wirePageNav(root);
+  root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
+    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
+  }));
+  if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  window.__records = {
+    ready: true,
+    view: page.slug,
+    pages: pagesDoc.artists.length,
+    acts: ACTS.length,
+    releases: RELEASES.length,
+    genres: GENRES.length,
+  };
+}
+
 /* ================= RENDER + WIRING ================= */
 
 export async function render(root, { player } = {}) {
   injectCss();
+  window.__records = { ready: false };
+  /* Sub-route: the shell routes the first hash segment here; this
+     module reads the rest — #/records/<slug> is the act's own page. */
+  const m = location.hash.match(/^#\/records(?:\/([a-z-]+))?/);
+  const slug = m && m[1];
+  pagesDoc = await loadArtistPages();
+  const page = slug && pagesDoc ? pagesDoc.artists.find((a) => a.slug === slug) : null;
+  if (page) { renderArtistPage(root, { player }, page); return; }
+  await renderHub(root, { player });
+}
+
+async function renderHub(root, { player } = {}) {
   document.title = 'The Label — 163 Faith';
   window.__records = { ready: false };
   root.classList.add('rec');
@@ -617,6 +818,10 @@ export async function render(root, { player } = {}) {
     const el = root.querySelector('#' + btn.dataset.scrollto);
     if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }));
+
+  /* Artist pages — a card tap opens the act's own page (the hash
+     belongs to the router; this is navigation, not scrolling). */
+  wirePageNav(root);
 
   /* The sounds door — the landed door's behavior, unchanged: select
      a sound, read its vision, pitch it straight into the
@@ -700,6 +905,8 @@ export async function render(root, { player } = {}) {
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   window.__records = {
     ready: true,
+    view: 'hub',
+    pages: pagesDoc ? pagesDoc.artists.length : 0,
     acts: ACTS.length,
     releases: RELEASES.length,
     genres: GENRES.length,
