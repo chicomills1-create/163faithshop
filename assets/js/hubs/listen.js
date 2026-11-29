@@ -562,7 +562,7 @@ export function render(root, { player }) {
     /* D-LISTEN-1 CURE: baked-index callers (g.play / more maps) can
        hand in holes when the pool loaded short — drop them here so a
        queue never carries an undefined track into the player. */
-    return tracks.filter((t) => t && t.y).map((t) => ({ youtubeId: t.y, title: t.t, sub: artistName, cover: cover || null }));
+    return tracks.filter((t) => t && (t.y || t.src)).map((t) => (t.src ? { src: t.src, title: t.t, sub: t.a || artistName, cover: cover || null } : { youtubeId: t.y, title: t.t, sub: artistName, cover: cover || null }));
   }
 
   async function playArtistFrom(slug, startIdx) {
@@ -685,7 +685,7 @@ export function render(root, { player }) {
       <div class="lsn-rotation">
         <div class="lsn-rothead"><span>THE SIDE A ROTATION</span><span>${g ? `${esc(g.title)} / ${g.pr} PLAYABLE` : `${esc(a.name)} / ${rowsPlayable(a)} PLAYABLE`}</span></div>
         ${rot.length ? rot.map(({ ti, k }) => `
-        <button type="button" class="lsn-ftrow" data-track="${esc(feat.tracks[ti].y)}" data-featrow="${k}">
+        <button type="button" class="lsn-ftrow" data-track="${esc(feat.tracks[ti].y || feat.tracks[ti].src)}" data-featrow="${k}">
           <span class="lsn-ftnum">${String(k + 1).padStart(2, '0')}</span>
           ${showArt ? `<img class="lsn-ftcover" src="${esc(showArt)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
           <span class="lsn-ftname"><strong>${esc(feat.tracks[ti].t)}</strong><small>${esc(a.name)}</small></span>
@@ -753,7 +753,7 @@ export function render(root, { player }) {
         ? `${scan.total} artists · ${totalTracks} playable songs on the shelf — every one plays full.`
         : `Digging the crates — ${scan.done} of ${scan.total} artists on the shelf so far…`}</p>
       ${shown.length ? `<div class="trows">${shown.map((m) => `
-        <button type="button" class="trow" data-track="${esc(m.t.y)}" data-lsntrack="${esc(m.slug)}:${m.i}">
+        <button type="button" class="trow" data-track="${esc(m.t.y || m.t.src)}" data-lsntrack="${esc(m.slug)}:${m.i}">
           ${m.artist.art ? `<img class="lsn-tcover" loading="lazy" src="${esc(m.artist.art)}" alt="" onerror="this.remove()">` : ''}
           <span class="ttitle">${esc(m.t.t)}</span><span class="lsn-tsub">${esc(m.artist.name)}</span>
           ${m.t.d ? `<span class="tdur">${fmtDur(m.t.d)}</span>` : ''}
@@ -1135,14 +1135,14 @@ export function render(root, { player }) {
         const bound = row.p ? row.p.filter((ti) => tracks[ti]) : [];
         if (bound.length) {
           return bound.map((ti, k) => `
-          <button type="button" class="trow" data-track="${esc(tracks[ti].y)}" data-albrow="${oi}" data-pos="${posInPlay.get(ti)}">
+          <button type="button" class="trow" data-track="${esc(tracks[ti].y || tracks[ti].src)}" data-albrow="${oi}" data-pos="${posInPlay.get(ti)}">
             <span class="tnum">${li + 1}</span><span class="ttitle">${esc(k === 0 ? row.t : tracks[ti].t)}</span>
             ${tracks[ti].d ? `<span class="tdur">${fmtDur(tracks[ti].d)}</span>` : ''}
             <span class="tplay">▶</span>
           </button>`).join('');
         }
         if (row.x != null && tracks[row.x]) {
-          return `<button type="button" class="trow" data-track="${esc(tracks[row.x].y)}" data-xrow="${row.x}">
+          return `<button type="button" class="trow" data-track="${esc(tracks[row.x].y || tracks[row.x].src)}" data-xrow="${row.x}">
             <span class="tnum">${li + 1}</span><span class="ttitle">${esc(row.t)}</span>
             ${tracks[row.x].d ? `<span class="tdur">${fmtDur(tracks[row.x].d)}</span>` : ''}
             <span class="tplay">▶</span>
@@ -1198,7 +1198,7 @@ export function render(root, { player }) {
         </div>
         <p class="lede alb-note">Live recordings, features and one-offs that live outside the albums — every one plays full.</p>
         <div class="alb-body" data-morebody ${ui.moreOpen ? '' : 'hidden'}><div class="trows mini">${liveMore.map((ti, k) => `
-          <button type="button" class="trow" data-track="${esc(tracks[ti].y)}" data-morerow="${k}">
+          <button type="button" class="trow" data-track="${esc(tracks[ti].y || tracks[ti].src)}" data-morerow="${k}">
             <span class="tnum">${k + 1}</span><span class="ttitle">${esc(tracks[ti].t)}</span>
             ${tracks[ti].d ? `<span class="tdur">${fmtDur(tracks[ti].d)}</span>` : ''}
             <span class="tplay">▶</span>
@@ -1213,7 +1213,7 @@ export function render(root, { player }) {
       ${tracks.length ? `
         <button type="button" class="btn-gold" data-playall>▶ Play all</button>
         <div class="trows">${tracks.map((t, i) => `
-          <button type="button" class="trow" data-track="${esc(t.y)}" data-flatrow="${i}">
+          <button type="button" class="trow" data-track="${esc(t.y || t.src)}" data-flatrow="${i}">
             <span class="tnum">${i + 1}</span><span class="ttitle">${esc(t.t)}</span>
             ${t.d ? `<span class="tdur">${fmtDur(t.d)}</span>` : ''}
             <span class="tplay">▶</span>
