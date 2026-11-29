@@ -33,7 +33,21 @@
 
    AI SEARCH + AI ASSISTANT: client-side, rule-based answers over the real
    catalog (matchProducts / answerFor / the assistant), carried from v1
-   function-for-function. Labeled wherever it speaks. No backend faked. */
+   function-for-function. Labeled wherever it speaks. No backend faked.
+
+   MANIFESTO 404 CURE (2026-11-27): the manifesto band's atmosphere art
+   (assets/img/shop/manifesto.webp) 404s on the live host. Diagnosis from
+   the mirror: the file is PRESENT and valid in both mirror trees
+   (web/assets/img/shop/ and web/dist/assets/img/shop/ — byte-identical,
+   31,116 B, WebP 1100x471, md5 1c0036e265a4031cf77302199fe4b59a) and is
+   referenced exactly once, by this module's manifesto section. The code
+   reference was never wrong; the asset never reached the live deploy.
+   Cure = (1) the asset ships inside the shop-rebuild packet so the
+   landing push carries it to assets/img/shop/manifesto.webp, and
+   (2) the <img> is hardened below (intrinsic size, async decode,
+   self-removal on error) so a missing asset can never again leave a
+   broken-image band — the verse and the type carry the section alone,
+   the same graceful pattern the Give mission photos use. */
 
 const DATA = 'assets/data/shop/products.json';
 const QUICK_STORE = 'https://163faith.printful.me';
@@ -217,7 +231,7 @@ function injectCss() {
      atmosphere art behind the EDITORIAL type only — a dawn street, "worn in
      the world". Never product imagery (products stay real Printful renders),
      never behind prices or buy controls. */
-  .sr-manifesto-art{width:100%;height:210px;object-fit:cover;border-radius:16px;border:1px solid rgba(212,175,55,.3);display:block;margin-bottom:26px}
+  .sr-manifesto-art{width:100%;height:210px;object-fit:cover;border-radius:16px;border:1px solid rgba(212,175,55,.3);display:block;margin-bottom:26px;background:radial-gradient(120% 120% at 50% 0%,rgba(212,175,55,.14),rgba(5,5,5,0) 60%),#0a0803}
   @media(min-width:861px){.sr-manifesto-art{height:280px}}
   .sr-manifesto h2{font-family:var(--serif);font-size:clamp(46px,11.5vw,96px);line-height:.95;color:var(--bone);margin:12px 0 16px}
   .sr-manifesto h2 .g{color:var(--gold)}
@@ -228,8 +242,8 @@ function injectCss() {
   .sr-signoff{font-family:var(--serif);font-size:21px;line-height:1.35;margin-top:18px;color:var(--bone)}
   .sr-signoff strong{color:var(--gold-hi)}
   .sr-founder{display:inline-block;margin-top:16px;font-size:10px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;border:1px solid var(--gold-dim);border-radius:999px;padding:8px 14px}
-  .sr-bleed{margin-top:46px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0 16px;text-align:center;overflow:hidden}
-  .sr-bleed .word{font-family:var(--serif);font-size:clamp(52px,14vw,150px);line-height:1;color:var(--bone);white-space:nowrap}
+  .sr-bleed{margin-top:46px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0 16px;text-align:center;overflow:hidden;container-type:inline-size}
+  .sr-bleed .word{font-family:var(--serif);font-size:clamp(52px,14vw,150px);font-size:clamp(26px,11.4cqw,150px);line-height:1;color:var(--bone);white-space:nowrap}
   .sr-bleed .word .g{color:var(--gold)}
   .sr-bleed .strip{display:flex;justify-content:space-between;gap:12px;font-size:9.5px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase;margin-top:12px}
   .sr-editorial{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}
@@ -363,7 +377,7 @@ export function render(root) {
       <div data-sh="tiles"><p class="sh-note">Loading the line…</p></div>
     </section>
     <section class="sr-manifesto" data-sr="story">
-      <img class="sr-manifesto-art" src="assets/img/shop/manifesto.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="sr-manifesto-art" src="assets/img/shop/manifesto.webp" width="1100" height="471" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">
       <div class="sr-kicker" style="margin-top:0"><span class="no">[ 04 ]</span><span>The Reason</span><span class="hair"></span></div>
       <p class="sh-note" style="letter-spacing:.24em;text-transform:uppercase">The verse that started it all</p>
       <h2>COMMIT<br>THE WORK<span class="g">.</span></h2>
