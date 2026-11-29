@@ -178,3 +178,37 @@
 .rec-note{margin-top:30px;color:var(--mute);font-size:14.5px;line-height:1.6}
 /* ——— reduced motion: the chant rests ——— */
 @media (prefers-reduced-motion:reduce){.rec-chant-track{animation:none}}
+/* ——— artist pages (packet 2026-11-28) ——— */
+.rec-card.linked{cursor:pointer}
+.rec-card-page{margin:10px 0 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.rec-back{display:inline-flex;align-items:center;gap:8px;margin:26px 0 0;background:none;border:1px solid var(--line);border-radius:999px;color:var(--bone);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 16px;cursor:pointer}
+.rec-back:hover{border-color:var(--gold);color:var(--gold)}
+.rec-ap-hero{text-align:center;padding:34px 0 8px}
+.rec-ap-seal{width:92px;height:92px;object-fit:contain;display:block;margin:0 auto 10px}
+.rec-ap-art{max-width:520px;margin:22px auto 0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rec-ap-art img{width:100%;height:auto;display:block}
+.rec-ap-members{max-width:520px;margin:14px auto 0}
+.rec-ap-cat{margin:20px 0 0}
+.rec-ap-name{font-family:var(--loud);font-size:clamp(38px,9vw,64px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin:10px 0 0;color:var(--bone)}
+.rec-ap-lane{margin:10px 0 0;color:var(--gold-hi);font-size:15px}
+.rec-ap-chip{margin-top:14px}
+.rec-ap-bio{max-width:620px;margin:16px auto 0;color:var(--bone);font-size:16px;line-height:1.55}
+.rec-playbtn{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#0a0a0a;border:0;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.04em;padding:11px 20px;cursor:pointer}
+.rec-playbtn:hover{background:var(--gold-hi)}
+.rec-ap-story{max-width:720px}
+.rec-ap-story p{color:var(--bone);line-height:1.65;margin:0 0 14px}
+.rec-ap-story .lead{color:var(--gold-hi);font-size:17px}
+.rec-ap-block{margin:22px 0 0}
+.rec-ap-block h3{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.rec-ap-scripture{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:0}
+.rec-ap-scripture p{font-family:var(--serif);font-size:18px;line-height:1.6;color:var(--bone);margin:0}
+.rec-ap-scripture cite{display:block;margin-top:8px;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.rec-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.rec-railcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);cursor:pointer;text-align:left}
+.rec-railcard:hover{border-color:var(--gold)}
+.rec-railcard img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}
+.rec-railcard div{padding:10px 12px}
+.rec-railcard b{display:block;font-size:13px;color:var(--bone);line-height:1.3}
+.rec-railcard span{display:block;margin-top:3px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+@media(max-width:480px){.rec-rail{grid-template-columns:repeat(2,1fr)}.rec-railcard img{height:132px}.rec-ap-art{border-radius:14px}}
+
