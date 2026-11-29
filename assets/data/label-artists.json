@@ -1,0 +1,663 @@
+{
+  "label": "16:3 Faith Records",
+  "door": "The Label",
+  "source": "Built by build_data.mjs from ROSTER.md + DEBUT-SINGLE-*.md + ARTIST.md; Scripture injected from web/assets/data/read/chapters/kjv-1-1.json + kjv-43-3.json (byte-exact by construction). Play states are honest at build time: every release is notyet until a landing step flips its play field on verified served audio.",
+  "artists": [
+    {
+      "slug": "malachi-amara",
+      "name": "Malachi & Amara Grace",
+      "catalog": "The founding act",
+      "lane": "His verses · her voice",
+      "portrait": "assets/img/label/malachi-amara-duo-cover-163.webp",
+      "bio": "Malachi & Amara Grace — his verses, her voice, one anthem: the 16:3 sound, on 16:3 Faith Records.",
+      "identity": "The founding act of 16:3 Faith Records — his verses, her voice, one anthem.",
+      "story": "The founding act of 16:3 Faith Records. His verses, her voice — one anthem: the 16:3 sound, made in this house. Malachi carries the word in rap; Amara Grace carries the hooks and the choruses; together they carry the sound this label was built on. Their story is this house’s story — told that way, and no other way.",
+      "sound": "His verses in rap, her warm alto on the hooks and choruses — the 16:3 anthem sound, congregational clarity first, every word intelligible on a phone speaker.",
+      "scripture": {
+        "ref": "John 3:16",
+        "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+        "translation": "KJV"
+      },
+      "members": [
+        {
+          "name": "Malachi",
+          "role": "His verses",
+          "portrait": "assets/img/label/malachi-portrait.webp",
+          "bio": "Malachi is an artist signed to 16:3 Faith Records — a herald’s voice for the futuristic hip hop church, carrying the word in rap beside Amara Grace."
+        },
+        {
+          "name": "Amara Grace",
+          "role": "Her voice",
+          "portrait": "assets/img/label/amara-grace-portrait.webp",
+          "bio": "Amara Grace is an artist signed to 16:3 Faith Records — a voice for the futuristic hip hop church, carrying the 16:3 sound."
+        }
+      ],
+      "releases": [
+        {
+          "catalog": null,
+          "title": "16:3 (God So Loved)",
+          "billing": "Malachi feat. Amara Grace",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/malachi-amara-duo-cover-163.webp",
+          "note": "Malachi’s single — his verses, Amara on the hook. Its Listen release lands first; the moment that audio is live on this site, this page plays it too.",
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "miriam-shiloh",
+      "name": "Miriam Shiloh",
+      "catalog": "163FR-002",
+      "lane": "Worship ballads — a soaring mezzo, unhurried",
+      "portrait": "assets/img/label/miriam-shiloh.webp",
+      "bio": "Miriam Shiloh is an artist signed to 16:3 Faith Records — a worship voice for the quiet, soaring places of the futuristic hip hop church.",
+      "identity": "A solo worship voice for the still moments — the singer who leads the room from singing into surrender.",
+      "story": "A surrender ballad built on John the Baptist's whole ministry in one sentence: the friend of the bridegroom stepping gladly aside. Where the label's anthem (163FR-001) is the house shouting its name verse, Miriam's debut is the house going quiet — one voice asking to be made less so Christ is made more. It is the roster's altar-call record: the song for the end of the service, when the room is still.",
+      "sound": "Soaring church ballad, ~72 BPM, key of E-flat major neighborhood; target length ~4:30–5:00.",
+      "scripture": {
+        "ref": "John 3:30",
+        "text": "He must increase, but I must decrease.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-002",
+          "title": "More of You (He Must Increase)",
+          "billing": "Miriam Shiloh",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/miriam-shiloh.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "silas-reed",
+      "name": "Silas Reed",
+      "catalog": "163FR-003",
+      "lane": "Gospel hip-hop — gritty rap, sung hooks",
+      "portrait": "assets/img/label/silas-reed.webp",
+      "bio": "Silas Reed is an artist signed to 16:3 Faith Records — a gospel hip-hop voice proclaiming the new birth in a gritty register.",
+      "identity": "A gritty gospel/hip-hop voice that raps the second chance and sings its own hooks — the sound of the door swinging open.",
+      "story": "The new-birth record, in the gritty register. Nicodemus came at night with questions; Silas Reed's debut is the answer delivered at street level and full volume: you must be born again. Where Malachi's anthem verses tell the John 3 story as a herald, Silas preaches John 3:3 as an ultimatum and an open door at once — the kingdom is not entered the way you were, and the way in is open tonight.",
+      "sound": "Gospel hip-hop, ~95 BPM, key of C minor neighborhood; target length ~3:45–4:15.",
+      "scripture": {
+        "ref": "John 3:3",
+        "text": "Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-003",
+          "title": "Born Again (Ye Must Be)",
+          "billing": "Silas Reed",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/silas-reed.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-001",
+          "title": "We Are Coming",
+          "billing": "Silas Reed feat. Amara Grace",
+          "kind": "Single · 1 track · the house anthem",
+          "art": "assets/img/label/label-compact.webp",
+          "note": "The house anthem — Silas leads it hard, Amara sings behind it. The founder hears every master first; when this one passes his ear, it plays here through the house player.",
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "multitude",
+      "name": "Multitude",
+      "catalog": "163FR-004",
+      "lane": "The house choir — thirty voices, one sound",
+      "portrait": "assets/img/label/multitude.webp",
+      "bio": "Multitude — the 16:3 Faith House Choir, signed to 16:3 Faith Records — carrying the big sound of the futuristic hip hop church.",
+      "identity": "The house itself singing — the full SAT choir of 16:3 Faith, bigger than any single voice on the label.",
+      "story": "The first word God speaks in Scripture, sung by the whole house at once. The label's other debuts are voices — a singer, a rapper, a duo; Multitude's debut is the room itself: thirty voices taking \"Let there be light\" from a whisper in the dark to a standing ovation of praise. It is the roster's gathering song — the record that opens services, conferences, and the label's own showcases.",
+      "sound": "Big SAT choir anthem, ~104 BPM, key of A-flat major neighborhood; target length ~4:30–5:15 (the vamp runs long by design).",
+      "scripture": {
+        "ref": "Genesis 1:3",
+        "text": "And God said, Let there be light: and there was light.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-004",
+          "title": "Let There Be Light",
+          "billing": "Multitude",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/multitude.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cornerstone-collective",
+      "name": "Cornerstone Collective",
+      "catalog": "163FR-006",
+      "lane": "Worship band — five voices, two leads",
+      "portrait": "assets/img/label/cornerstone-collective.webp",
+      "bio": "Cornerstone Collective is an artist signed to 16:3 Faith Records — an anthemic worship band carrying the big congregational sound of the futuristic hip hop church.",
+      "identity": "An anthemic contemporary worship band — two front-rank leads and a full ensemble carrying the big congregational song.",
+      "story": "The creation anthem, in the big congregational register. Before anything else was, God spoke — and Cornerstone Collective's debut opens the label's worship-band lane on the first verse of the Bible itself: the whole of Genesis 1:1, sung plain by two leads and a full band, as the first line of the song and the foundation line of the chorus. Everything after it is the room answering: light praised, a new beginning proclaimed to the listener in present-tense faith.",
+      "sound": "Anthemic contemporary band worship, ~96 BPM, key of D major; target length ~4:15–4:45.",
+      "scripture": {
+        "ref": "Genesis 1:1",
+        "text": "In the beginning God created the heaven and the earth.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-006",
+          "title": "In the Beginning",
+          "billing": "Cornerstone Collective",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/cornerstone-collective.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "imani-rose",
+      "name": "Imani Rose",
+      "catalog": "163FR-007",
+      "lane": "Gospel R&B — a smooth, warm alto",
+      "portrait": "assets/img/label/imani-rose.webp",
+      "bio": "Imani Rose is an artist signed to 16:3 Faith Records — a gospel R&B voice singing mercy in a smooth alto register.",
+      "identity": "A smooth gospel R&B soloist — a warm alto singing the mercy side of John 3 over neo-soul warmth.",
+      "story": "The mercy record, in the smooth alto register. John 3 is usually preached from verse 16; Imani Rose's debut sings the verse after it — the Son was not sent to condemn. Where Silas Reed preaches John 3:3 as an ultimatum and an open door, Imani sings John 3:17 as the door held open gently: no shame in the doorway, no finger pointed at the one coming home. The whole song is built on one verbatim fragment, carried like a hand on a shoulder.",
+      "sound": "Gospel R&B / neo-soul gospel, ~84 BPM, key of A-flat major; target length ~3:45–4:15.",
+      "scripture": {
+        "ref": "John 3:17",
+        "text": "For God sent not his Son into the world to condemn the world; but that the world through him might be saved.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-007",
+          "title": "Not to Condemn",
+          "billing": "Imani Rose",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/imani-rose.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "malik-turner",
+      "name": "Malik Turner",
+      "catalog": "163FR-008",
+      "lane": "Gospel R&B — silk-and-grit tenor",
+      "portrait": "assets/img/label/malik-turner.webp",
+      "bio": "Malik Turner is an artist signed to 16:3 Faith Records — a gospel R&B voice singing the walk into the light for the futuristic hip hop church.",
+      "identity": "A warm gospel R&B soloist who sings the walk into the light — silk up top, grit underneath, nothing hidden.",
+      "story": "The walk-into-the-light record, in warm gospel R&B. John 3 closes its night conversation with a simple dividing line: deeds done in truth come into the open. Malik Turner's debut stands on the open side of that line and sings from it — no hiding, no half-light, a voice stepping forward at groove tempo with everything brought into the open. Where Silas Reed's debut preaches the door, Malik's debut is the walk through it, unhurried and joyful: coming to the light as a present-tense act, sung in the first person as faith, never as a narrated personal past.",
+      "sound": "Gospel R&B, ~88 BPM, key of G major; target length ~3:45–4:15.",
+      "scripture": {
+        "ref": "John 3:21",
+        "text": "But he that doeth truth cometh to the light, that his deeds may be made manifest, that they are wrought in God.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-008",
+          "title": "Come to the Light",
+          "billing": "Malik Turner",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/malik-turner.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "nova-reign",
+      "name": "Nova Reign",
+      "catalog": "163FR-009",
+      "lane": "Christian hip-hop — fast, precise flow",
+      "portrait": "assets/img/label/nova-reign.webp",
+      "bio": "Nova Reign is an artist signed to 16:3 Faith Records — a Christian hip-hop voice rapping the move of the Spirit with a singer's melodic hook.",
+      "identity": "The label's female CHH voice — a sharp, fast, precise rapper who sings her own melodic hooks, joyful and unhurried by nobody.",
+      "story": "The uncontainable-Spirit record, in sharp female CHH. Jesus told Nicodemus the Spirit is like wind: heard, unmistakable, and answerable to no one's schedule. Nova Reign's debut raps that freedom at speed and then sings it — the verbatim John 3:8 fragment carried inside a melodic hook she sings herself, so the anchor lands as melody, not as a spoken aside. Her verses press the stakes: a move of God that cannot be caged, predicted or managed, answered in present-tense faith by a voice in motion.",
+      "sound": "Christian hip-hop, ~100 BPM, key of D minor; target length ~3:30–4:00.",
+      "scripture": {
+        "ref": "John 3:8",
+        "text": "The wind bloweth where it listeth, and thou hearest the sound thereof, but canst not tell whence it cometh, and whither it goeth: so is every one that is born of the Spirit.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-009",
+          "title": "Where the Wind Blows",
+          "billing": "Nova Reign",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/nova-reign.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "the-ebenezer-four",
+      "name": "The Ebenezer Four",
+      "catalog": "163FR-010",
+      "lane": "Gospel quartet — four-part close harmony",
+      "portrait": "assets/img/label/the-ebenezer-four.webp",
+      "bio": "The Ebenezer Four is an artist signed to 16:3 Faith Records — a traditional gospel quartet carrying four-part close harmony in the futuristic hip hop church.",
+      "identity": "A traditional gospel quartet in the house register — four men, one shared testimony of the text, close harmony with a drive under it.",
+      "story": "The dignity record, sung in close harmony. Genesis 1 does not end with light — it ends with a verdict on humankind: made in the image of God. The Ebenezer Four's debut takes that verdict the way a quartet takes everything — four voices locked together, a lead tenor wailing over the top — and sings it to every listener who has been told they are less: you bear the image; no one can vote that away.",
+      "sound": "Traditional gospel quartet drive, ~100 BPM, key of B-flat major; target length ~4:00–4:30.",
+      "scripture": {
+        "ref": "Genesis 1:27",
+        "text": "So God created man in his own image, in the image of God created he him; male and female created he them.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-010",
+          "title": "In His Image",
+          "billing": "The Ebenezer Four",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/the-ebenezer-four.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ember-choir",
+      "name": "Ember Choir",
+      "catalog": "163FR-011",
+      "lane": "Youth choir — bright, high, in motion",
+      "portrait": "assets/img/label/ember-choir.webp",
+      "bio": "Ember Choir is an artist signed to 16:3 Faith Records — a youth choir and young worship collective carrying bright young voices in the futuristic hip hop church.",
+      "identity": "The young fire of the house — a youth choir and young worship collective, brighter and faster than every other voice on the label.",
+      "story": "The fourth-day record, sung by the youngest voices in the house. On the fourth day God set lights in the heaven — to divide the day from the night, for signs and for seasons. Ember Choir's debut is that placement sung at youth-choir speed: young voices declaring that they were set where they are on purpose, bright on purpose, to mark the seasons and divide the light from the dark.",
+      "sound": "Energetic modern youth choir, ~118 BPM, key of C major; target length ~3:45–4:15.",
+      "scripture": {
+        "ref": "Genesis 1:14",
+        "text": "And God said, Let there be lights in the firmament of the heaven to divide the day from the night; and let them be for signs, and for seasons, and for days, and years:",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-011",
+          "title": "Lights in the Heaven",
+          "billing": "Ember Choir",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/ember-choir.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "obadiah-grant",
+      "name": "Obadiah Grant",
+      "catalog": "163FR-012",
+      "lane": "Soul gospel — a weathered baritone",
+      "portrait": "assets/img/label/obadiah-grant.webp",
+      "bio": "Obadiah Grant is an artist signed to 16:3 Faith Records — a soul-gospel elder voice proclaiming Scripture with warmth, weight, and dignity.",
+      "identity": "A soul-gospel elder voice — a lifetime's weight carried in the delivery, proclaiming Scripture slow and sure.",
+      "story": "The elder's proclamation record. One verse, carried slow: the Son lifted up, and the promise spoken over whosoever believes. Obadiah Grant does not argue the text and does not decorate it — he sets it down in front of the listener the way a man sets down something heavy and precious, both hands, no hurry. Where the label's younger voices press the invitation hard, the elder simply proclaims it and lets its weight do the work.",
+      "sound": "Slow soul-gospel, ~68 BPM, key of D-flat major; target length ~4:30–5:00.",
+      "scripture": {
+        "ref": "John 3:15",
+        "text": "That whosoever believeth in him should not perish, but have eternal life.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-012",
+          "title": "Whosoever Believeth",
+          "billing": "Obadiah Grant",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/obadiah-grant.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ezra-the-scribe",
+      "name": "Ezra the Scribe",
+      "catalog": "163FR-013",
+      "lane": "Spoken word — a reader\\u2019s voice",
+      "portrait": "assets/img/label/ezra-the-scribe.webp",
+      "bio": "Ezra the Scribe is an artist signed to 16:3 Faith Records — a spoken-word praise poet proclaiming poems built on Scripture.",
+      "identity": "A spoken-word praise poet — Scripture built into poems and proclaimed, not rapped; the pauses are the instrument.",
+      "story": "The scribe's reading record. Ezra the Scribe's debut is a poem built on a single claim from John 3: the one God sent speaks God's own words — and the poem keeps returning to that claim the way a reader returns to the top of the page. It is proclaimed, not rapped: measured lines over a minimal pulse, with the pauses doing the emphasis work a rapper would give to tempo. The record is an act of public reading — notebook open, voice steady, the words carried to the listener exactly as they stand.",
+      "sound": "Spoken-word / praise poetry, ~80 BPM spoken pulse, key of A minor neighborhood; target length ~4:00–4:30.",
+      "scripture": {
+        "ref": "John 3:34",
+        "text": "For he whom God hath sent speaketh the words of God: for God giveth not the Spirit by measure unto him.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-013",
+          "title": "The Words of God",
+          "billing": "Ezra the Scribe",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/ezra-the-scribe.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sadie-lark",
+      "name": "Sadie Lark",
+      "catalog": "163FR-014",
+      "lane": "Folk worship — guitar and story",
+      "portrait": "assets/img/label/sadie-lark.webp",
+      "bio": "Sadie Lark is an artist signed to 16:3 Faith Records — an acoustic folk-worship voice singing gratitude at first light for the futuristic hip hop church.",
+      "identity": "An acoustic folk-worship soloist — one warm alto, one fingerpicked guitar, and a morning full of gratitude.",
+      "story": "The beholding record, in acoustic folk-worship. Genesis 1 closes its sixth day with a Maker looking over everything made and declaring it very good. Sadie Lark's debut stands in that morning light and sings gratitude for it — creation beheld, morning received, goodness named out loud in a plainspoken folk voice. The song is present-tense beholding only: she lifts, she receives, she gives thanks, and she invites the listener to behold alongside her.",
+      "sound": "Acoustic folk-worship, ~78 BPM, key of A major; target length ~3:45–4:15.",
+      "scripture": {
+        "ref": "Genesis 1:31",
+        "text": "And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-014",
+          "title": "It Was Very Good",
+          "billing": "Sadie Lark",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/sadie-lark.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "elias-thorne",
+      "name": "Elias Thorne",
+      "catalog": "163FR-015",
+      "lane": "Gospel blues — resonator and grain",
+      "portrait": "assets/img/label/elias-thorne.webp",
+      "bio": "Elias Thorne is an artist signed to 16:3 Faith Records — a gospel-blues voice singing believing and everlasting life with warmth and dignity.",
+      "identity": "A gospel-blues voice — a weathered baritone with a resonator guitar in his own hands, singing believing and everlasting life slow and sure.",
+      "story": "The believing record, in gospel-blues. John 3 closes with a plain, settled line: the one who believes on the Son has everlasting life. Elias Thorne's debut stands on that line and sings it slow and sure — a bluesman's baritone, a resonator guitar answering his own phrases, nothing hurried and nothing hidden. The song is built on believing and everlasting life, sung in the first person as present-tense faith, never as a narrated personal past. The verse's second half is not quoted anywhere in this song; where its warning side is felt at all, it is carried as marked paraphrase or left alone, never presented as quotation.",
+      "sound": "Gospel-blues, ~66 BPM, key of E major; target length ~4:15–4:45.",
+      "scripture": {
+        "ref": "John 3:36",
+        "text": "He that believeth on the Son hath everlasting life: and he that believeth not the Son shall not see life; but the wrath of God abideth on him.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-015",
+          "title": "Everlasting Life",
+          "billing": "Elias Thorne",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/elias-thorne.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "the-brightwell-family",
+      "name": "The Brightwell Family",
+      "catalog": "163FR-016",
+      "lane": "Family worship — four voices at one table",
+      "portrait": "assets/img/label/the-brightwell-family.webp",
+      "bio": "The Brightwell Family is an artist signed to 16:3 Faith Records — a family worship act singing joyful, simple songs for the futuristic hip hop church.",
+      "identity": "A children's and family worship act — one family, four voices, joyful and simple, singing creation so a child can sing it back.",
+      "story": "A joyful creation song a child can sing. Genesis 1 tells the making of the living creatures in plain, happy order, and this debut retells that making at kitchen-table scale: one family, four voices, short lines, handclaps, and the animals God made named with delight. The Daughter sings the anchor line — the one verbatim fragment — in her bright, clear child's voice, and the whole family answers around her. Every other creation picture in the song (the birds, the sea creatures, the lights) is retold simply in the family's own words as marked paraphrase, never presented as quotation.",
+      "sound": "Family worship, ~112 BPM, key of G major; target length ~3:00–3:30.",
+      "scripture": {
+        "ref": "Genesis 1:24",
+        "text": "And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-016",
+          "title": "All the Animals God Made",
+          "billing": "The Brightwell Family",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/the-brightwell-family.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bars-and-benediction",
+      "name": "Bars & Benediction",
+      "catalog": "163FR-017",
+      "lane": "CHH duo — verses traded bar for bar",
+      "portrait": "assets/img/label/bars-and-benediction.webp",
+      "bio": "Bars & Benediction is an artist signed to 16:3 Faith Records — a Christian hip-hop duo trading verses on gift and humility in the futuristic hip hop church.",
+      "identity": "A male Christian hip-hop duo — two rappers trading verses and sharing every hook, the trade itself is the sound.",
+      "story": "The gift record, in traded Christian hip-hop. John the Baptist, asked about a ministry growing past his own, answers with the sentence this duo builds its whole debut on: a man can receive nothing, except it be given him from heaven. Bars & Benediction — Jalen Verse and Simeon Bishop — trade that sentence back and forth in 16-bar verses and land on it together in a shared hook: everything received, nothing boasted. John's humility scene around the verse is retold only as marked paraphrase, never presented as quotation. The trade is the sound: Jalen's quicker, brighter bursts answered by Simeon's slower, heavier landing lines, both voices locked together on every hook.",
+      "sound": "Christian hip-hop duo, ~98 BPM, key of E minor; target length ~3:30–4:00.",
+      "scripture": {
+        "ref": "John 3:27",
+        "text": "John answered and said, A man can receive nothing, except it be given him from heaven.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-017",
+          "title": "Given From Heaven",
+          "billing": "Bars & Benediction",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/bars-and-benediction.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "celestine-ward",
+      "name": "Celestine Ward",
+      "catalog": "163FR-018",
+      "lane": "Soprano worship — lifted and soaring",
+      "portrait": "assets/img/label/celestine-ward.webp",
+      "bio": "Celestine Ward is an artist signed to 16:3 Faith Records — a soprano worship voice singing joy in a soaring register for the futuristic hip hop church.",
+      "identity": "A soaring soprano worship soloist — a light, high, airborne voice singing joy at the Bridegroom's voice.",
+      "story": "The joy-at-His-voice record, in soaring soprano worship. John 3 gives the picture of the friend of the bridegroom, standing and hearing, rejoicing greatly at the bridegroom's voice — joy that rises precisely because the voice is not his own. Celestine Ward's debut sings that joy in a high, airborne register: a voice lifted in gladness at the sound of another voice, fulfilled in the hearing. The friend-of-the-bridegroom picture is retold as marked paraphrase where it is not quoted; the song itself is present-tense rejoicing and invitation only.",
+      "sound": "Soprano worship, ~70 BPM, key of F major; target length ~4:30–5:00.",
+      "scripture": {
+        "ref": "John 3:29",
+        "text": "He that hath the bride is the bridegroom: but the friend of the bridegroom, which standeth and heareth him, rejoiceth greatly because of the bridegroom’s voice: this my joy therefore is fulfilled.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-018",
+          "title": "Joy at His Voice",
+          "billing": "Celestine Ward",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/celestine-ward.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "the-meridian-sound",
+      "name": "The Meridian Sound",
+      "catalog": "163FR-019",
+      "lane": "Gospel jazz — a singer and her band",
+      "portrait": "assets/img/label/the-meridian-sound.webp",
+      "bio": "The Meridian Sound is an artist signed to 16:3 Faith Records — a gospel jazz ensemble carrying testimony in swing for the futuristic hip hop church.",
+      "identity": "A gospel jazz ensemble — one locked front singer carried by piano, upright bass, brushed drums, tenor sax and muted trumpet, the band answering her like a choir of instruments.",
+      "story": "Testimony received and sealed true, sung in swing. John 3 closes a verse on a quiet, settled act: a testimony received, and a seal set to it — God is true. The Meridian Sound's debut stands on that settled ground and sings from it at jazz tempo: one front singer carrying every line, horns answering her like a choir of instruments, the whole band swinging under a verdict that does not move. The song never narrates an invented personal past; its first person is present-tense faith — receiving, believing, singing — and its weight is the text's own: what has been received is sealed, and what is sealed is true.",
+      "sound": "Gospel jazz, ~126 BPM swing, key of E-flat major; target length ~4:30–5:00.",
+      "scripture": {
+        "ref": "John 3:33",
+        "text": "He that hath received his testimony hath set to his seal that God is true.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-019",
+          "title": "Sealed True",
+          "billing": "The Meridian Sound",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/the-meridian-sound.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "one-accord",
+      "name": "One Accord",
+      "catalog": "163FR-020",
+      "lane": "A cappella — five voices, no instruments",
+      "portrait": "assets/img/label/one-accord.webp",
+      "bio": "One Accord is an artist signed to 16:3 Faith Records — an a cappella harmony group carrying five voices as one in the futuristic hip hop church.",
+      "identity": "An a cappella harmony group — five mixed voices, no instruments, testifying together in close modern harmony.",
+      "story": "Five voices, no instruments, one testimony spoken together. John 3:11 speaks in the plural — we speak, we testify — and this debut takes that plural as its whole form: no soloist steps out and stays out, because the witness in the text is shared. The five trade lines, stack them, whisper them and lift them, until the harmony itself is the argument: what is known together is sung together. The verse's closing clause is not quoted anywhere in this song — it is omitted, and nothing in the song paraphrases it as quotation.",
+      "sound": "A cappella harmony, ~90 BPM, key of C major; target length ~3:45–4:15.",
+      "scripture": {
+        "ref": "John 3:11",
+        "text": "Verily, verily, I say unto thee, We speak that we do know, and testify that we have seen; and ye receive not our witness.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-020",
+          "title": "We Speak, We Testify",
+          "billing": "One Accord",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/one-accord.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "marisol-vega",
+      "name": "Marisol Vega",
+      "catalog": "163FR-021",
+      "lane": "Bilingual worship — English y español",
+      "portrait": "assets/img/label/marisol-vega.webp",
+      "bio": "Marisol Vega is an artist signed to 16:3 Faith Records — a bilingual worship voice singing in English with Spanish hook lines for the futuristic hip hop church.",
+      "identity": "A bilingual worship soloist — a warm mezzo-alto singing in English with Spanish hook lines, so a bilingual house sings both.",
+      "story": "The Father's love, sung in two languages by one voice. John 3 states it plainly in a single clause: the Father loveth the Son. Marisol Vega's debut rests the whole song on that love — an English worship song whose hook opens into Spanish refrain lines, original writing made for this song, so a bilingual house sings the same love in both of its languages. She sings everything herself, clear and unhurried, and the song's first person is present-tense faith only — receiving, believing, resting — never a narrated personal past.",
+      "sound": "Bilingual worship, ~102 BPM, key of D major; target length ~3:45–4:15.",
+      "scripture": {
+        "ref": "John 3:35",
+        "text": "The Father loveth the Son, and hath given all things into his hand.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-021",
+          "title": "Loved by the Father",
+          "billing": "Marisol Vega",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/marisol-vega.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "jonah-pierce",
+      "name": "Jonah Pierce",
+      "catalog": "163FR-022",
+      "lane": "Melodic pop-gospel — hooks that stick",
+      "portrait": "assets/img/label/jonah-pierce.webp",
+      "bio": "Jonah Pierce is an artist signed to 16:3 Faith Records — a melodic hook-singer carrying catchy, singable choruses for the futuristic hip hop church.",
+      "identity": "The label's melodic hook-singer — a genuinely good natural voice whose choruses are built like earworms, simple enough for a congregation or a kid in a car seat to sing back after one listen.",
+      "story": "Jonah Pierce is the label's melodic hook-singer — a genuinely good natural singing voice carrying melodies built to stick after ONE listen. His debut rests the whole song on a single lifted line from John 3: the Son of man lifted up. The chorus is engineered like the reference's tone — simple, repeatable, singable by a congregation or a kid in a car seat — with the verbatim KJV fragment as its payoff line, sung word-for-word every time it lands. He sings everything himself: verses carried in a melodic flow with a light rhythmic bounce — sung, never rapped — and a hook that a room can learn in one hearing and sing back by the second.",
+      "sound": "Melodic pop-gospel, ~108 BPM, key of B major; target length ~3:30–3:55.",
+      "scripture": {
+        "ref": "John 3:14",
+        "text": "And as Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up:",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-022",
+          "title": "Lifted Up",
+          "billing": "Jonah Pierce",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jonah-pierce.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    }
+  ]
+}
