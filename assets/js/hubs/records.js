@@ -1,82 +1,91 @@
-/* 16:3 FAITH RECORDS — the label hub (route #/records). FINAL UPGRADE.
-   Founder orders 2026-11-27 12:29 + 12:30 MST; built to
-   ai-artist-work/LABEL-PAGE-SPEC.md (route, sections, data sources,
-   link placements) + LABEL.md (identity, catalog, credit lines) +
-   ARTIST.md v2 (the duo, locked descriptors, approved bios verbatim).
+/* 16:3 FAITH RECORDS — the label hub (route #/records). REDESIGN 2026-11-28.
+   Founder verdict on the landed page (2026-11-28, his own screenshot):
+   "This is ugly though. I think we need to do a better job with the
+   label page itself." This module replaces the landed design while
+   keeping its data discipline and its submission door intact.
 
-   DESIGN MERGE (2026-11-27): this module is the house-standard upgrade
-   of ChatGPT's "LOUD FAITH. NO BOXES." design package — the founder
-   carried the package to Muse personally, so THE PACKAGE IS the
-   ChatGPT consult artifact for this page (no other consult is claimed).
-   Kept from Chat: the oversized editorial typography, the cinematic
-   hero composition, the 16-card interactive genre wall with its
-   detail panel and genre→submission prefill, the break band, the
-   values grid, the submissions form design + mailto mechanism.
-   Re-skinned to the house brand: gold #d4af37 on deep black #050505 —
-   Chat's red / cream / purple palette does not ship. Re-sequenced to
-   house layout law (results first): banner → featured release →
-   roster → the sound → the story → submissions.
-   DELETED from Chat's package, by house law (see UPGRADE-RECORD.md):
-   the Sound Lab demo clips and their second player (one global player
-   rule; 17-second synthetic demos are not label music), the concept-art
-   "aspirational artist" portrait cards (no fake artist showcase), the
-   prototype's own shell nav (the site shell provides navigation), and
-   every stat or count that is not real.
+   WHAT CHANGED vs the landed page (base: label-page-final/landing-files
+   records.js, md5 862d102553a03453be91d4187853e2f0):
+   - HERO: the founder-approved SEAL (assets/img/label/label-seal.webp)
+     large and centered, the imprint line, the loud headline, one line
+     on what the label is. No banner split, no genre wall above the
+     fold, no headline clipped under the fixed topbar (top spacing +
+     scroll-margin now clear --topbar-h with room to spare).
+   - THE ARTISTS: the full roster as artwork-led cards — real
+     generated portraits from each act's GENERATION-PREP locked
+     descriptors (founder amendment 2026-11-28: "make real pics go
+     there, with each created artist as the face for each box"). The
+     duo leads, featured, with its real cover + member portraits.
+     Every other act carries its own portrait — never a stock face,
+     never a fabricated wrong face, never an initials placeholder.
+   - THE RELEASES: three honest cards — 163FR-001 "We Are Coming"
+     (Silas Reed feat. Amara Grace, NOT YET PLAYABLE), Malachi's
+     single "16:3 (God So Loved)" (Malachi feat. Amara Grace, NOT YET
+     PLAYABLE on this page — its play wiring is a named landing step,
+     see LANDING.md), 163FR-005 the John film score (arrives with the
+     film). The old card that billed the duo song as 163FR-001 is
+     corrected per the FOUNDER RULINGS 2026-11-28 in ROSTER.md.
+   - THE SOUNDS: the 16 genre tiles are DEMOTED from a wall of boxes
+     to one refined list — tap a row, read its vision in the detail
+     panel, pitch it into the introduction form with the lane chosen.
+     The door's behavior is the landed door's behavior, unchanged:
+     select → detail → pitch prefills the form's genre select and
+     scrolls to it; the form prepares a mailto to hello@163faith.com
+     in the visitor's own email app. Nothing is uploaded, stored, or
+     sent by this page, and the copy promises no A&R review, signing,
+     or response.
+   - This redesign ABSORBS the queued records.js presentation copy-fix:
+     every instance of the retired AI-artist framing is gone; artists
+     are presented as "Signed to 16:3 Faith Records" throughout.
 
-   STRUCTURE (data / structure / presentation separation):
-   - DATA LAYER: LABEL, ROSTER, RELEASES, STORY, VALUES, GENRES below.
-     Every word of copy, every catalog fact, every art path lives here
-     and ONLY here.
-   - STRUCTURE: the section builders assemble sections from the data
-     layer in house order — results first, the label story below.
-   - PRESENTATION: the CSS block. It uses ONLY shell tokens (--gold,
-     --gold-hi, --gold-dim, --bone, --mute, --line, --coal, --serif)
-     plus the loud display stack; every class is rec- prefixed and
-     scoped to this hub — nothing here reaches another hub.
+   STRUCTURE (kept from the landed module): DATA layer (LABEL, ACTS,
+   RELEASES, STORY, VALUES, GENRES — every word of copy and every
+   catalog fact lives here and only here) / PRESENTATION (the CSS
+   string; the standalone extract ships beside the module as
+   assets/css/records.css, byte-identical) / STRUCTURE + RENDER.
+   Every class is rec- prefixed and scoped to this hub.
 
-   HONESTY LAW (binding, from ARTIST.md / LABEL-PAGE-SPEC.md):
-   - The duo are AI artists and are labeled exactly that — the chip
-     "AI artist created by 16:3 Faith" rides the roster card verbatim.
-   - The single's play state is read from the duo's OWN landing data
-     (assets/data/albums/malachi-amara.json + assets/data/playable/
-     malachi-amara.json — the same files Listen reads; this page keeps
-     no copy of track data). Until a real, founder-graded master is
-     bound there, the release reads NOT YET PLAYABLE. Never a fake
-     play button, never an invented count, never a second player:
-     when the master lands, the play button queues through the shell
-     player exactly as Listen queues it.
-   - The label lockup is a TYPE treatment (inline SVG text, gold
-     #d4af37 on black) — never AI-generated text art (LABEL.md rule).
-   - The submissions form is an INTRODUCTION door: it opens the
-     visitor's email app with a prepared message to
-     hello@163faith.com. Nothing is uploaded, stored, or sent by this
-     page, and the copy promises no A&R review, signing, or response.
+   HONESTY LAW (binding):
+   - Play states are stated, never implied: a release with no live,
+     wired master on this page reads NOT YET PLAYABLE. Never a fake
+     play button, never an invented count, never a second player.
+   - Portraits are the acts' own generated faces, built from their
+     locked descriptors and graded against them (packet checker leg).
+   - The submissions form is an INTRODUCTION door only (see above).
 
-   PLACEMENT: route #/records, registered in shell.js (navigate
-   allow-list) + index.html (desktop top nav) by the patches in this
-   packet. Like People, Records rides the desktop top nav only — the
-   bottom phone bar keeps its seven hubs (people.js precedent). */
+   PLACEMENT: route #/records (door name "The Label" in shell nav),
+   unchanged. */
 
 /* ================= DATA LAYER ================= */
 
 const LABEL = {
   name: '16:3 Faith Records',
   imprint: '16:3 Faith Records presents…',
-  lockup: '16:3 FAITH RECORDS',
-  /* Spec §1: "the label in a sentence" — the meaning may not drift. */
+  seal: 'assets/img/label/label-seal.webp',
+  compact: 'assets/img/label/label-compact.webp',
+  /* Spec: "the label in a sentence" — the meaning may not drift. */
   tagline: 'The record label of 16:3 Faith — the futuristic hip hop church sound, made in this house.',
+  whatItIs: '16:3 Faith Records is 16:3 Faith\u2019s own imprint — the standing home for every Faith-owned recording, filed in order under the 163FR catalog.',
   footerLine: '16:3 Faith Records · A 16:3 Faith label',
+  credits: ['\u2117 2026 16:3 Faith Records', '\u00a9 2026 16:3 Faith Records'],
 };
 
-const ROSTER = [
+/* THE ARTISTS — catalog order (ROSTER.md): the founding duo first and
+   featured, then every signed act by catalog debut. Portraits live at
+   assets/img/label/<slug>.webp, generated from each act's
+   GENERATION-PREP locked descriptors and graded in the packet. */
+const ACTS = [
   {
     slug: 'malachi-amara',
     billing: 'Malachi & Amara Grace',
-    /* The honesty chip, verbatim (ARTIST.md HONESTY LAW — singular
-       form on the act card per LABEL-PAGE-SPEC.md §2). */
-    chip: 'AI artist created by 16:3 Faith',
+    catalog: 'The founding act',
+    lane: 'His verses · her voice',
+    single: null,
+    art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
+    featured: true,
+    chip: 'Signed to 16:3 Faith Records',
     /* The act's approved one-line bio, verbatim from ARTIST.md. */
-    actBio: 'Malachi & Amara Grace are AI artists created by 16:3 Faith — his verses, her voice, one anthem: the 16:3 sound, on 16:3 Faith Records.',
+    actBio: 'Malachi & Amara Grace — his verses, her voice, one anthem: the 16:3 sound, on 16:3 Faith Records.',
     artistHash: '#/listen/malachi-amara',
     members: [
       {
@@ -84,35 +93,79 @@ const ROSTER = [
         role: 'His verses',
         portrait: 'assets/img/label/malachi-portrait.webp',
         /* Approved one-line bio, verbatim from ARTIST.md. */
-        bio: 'Malachi is an AI artist created by 16:3 Faith — a herald\u2019s voice built for the futuristic hip hop church, carrying the word in rap beside Amara Grace.',
+        bio: 'Malachi is an artist signed to 16:3 Faith Records — a herald\u2019s voice for the futuristic hip hop church, carrying the word in rap beside Amara Grace.',
       },
       {
         name: 'Amara Grace',
         role: 'Her voice',
         portrait: 'assets/img/label/amara-grace-portrait.webp',
         /* Approved one-line bio, verbatim from ARTIST.md. */
-        bio: 'Amara Grace is an AI artist created by 16:3 Faith — a voice built for the futuristic hip hop church, carrying the 16:3 sound.',
+        bio: 'Amara Grace is an artist signed to 16:3 Faith Records — a voice for the futuristic hip hop church, carrying the 16:3 sound.',
       },
     ],
   },
+  { slug: 'miriam-shiloh', billing: 'Miriam Shiloh', catalog: '163FR-002', lane: 'Worship ballads — a soaring mezzo, unhurried', single: 'More of You (He Must Increase)', art: 'assets/img/label/miriam-shiloh.webp' },
+  { slug: 'silas-reed', billing: 'Silas Reed', catalog: '163FR-003', lane: 'Gospel hip-hop — gritty rap, sung hooks', single: 'Born Again (Ye Must Be)', art: 'assets/img/label/silas-reed.webp' },
+  { slug: 'multitude', billing: 'Multitude', catalog: '163FR-004', lane: 'The house choir — thirty voices, one sound', single: 'Let There Be Light', art: 'assets/img/label/multitude.webp' },
+  { slug: 'cornerstone-collective', billing: 'Cornerstone Collective', catalog: '163FR-006', lane: 'Worship band — five voices, two leads', single: 'In the Beginning', art: 'assets/img/label/cornerstone-collective.webp' },
+  { slug: 'imani-rose', billing: 'Imani Rose', catalog: '163FR-007', lane: 'Gospel R&B — a smooth, warm alto', single: 'Not to Condemn', art: 'assets/img/label/imani-rose.webp' },
+  { slug: 'malik-turner', billing: 'Malik Turner', catalog: '163FR-008', lane: 'Gospel R&B — silk-and-grit tenor', single: 'Come to the Light', art: 'assets/img/label/malik-turner.webp' },
+  { slug: 'nova-reign', billing: 'Nova Reign', catalog: '163FR-009', lane: 'Christian hip-hop — fast, precise flow', single: 'Where the Wind Blows', art: 'assets/img/label/nova-reign.webp' },
+  { slug: 'the-ebenezer-four', billing: 'The Ebenezer Four', catalog: '163FR-010', lane: 'Gospel quartet — four-part close harmony', single: 'In His Image', art: 'assets/img/label/the-ebenezer-four.webp' },
+  { slug: 'ember-choir', billing: 'Ember Choir', catalog: '163FR-011', lane: 'Youth choir — bright, high, in motion', single: 'Lights in the Heaven', art: 'assets/img/label/ember-choir.webp' },
+  { slug: 'obadiah-grant', billing: 'Obadiah Grant', catalog: '163FR-012', lane: 'Soul gospel — a weathered baritone', single: 'Whosoever Believeth', art: 'assets/img/label/obadiah-grant.webp' },
+  { slug: 'ezra-the-scribe', billing: 'Ezra the Scribe', catalog: '163FR-013', lane: 'Spoken word — a reader\u2019s voice', single: 'The Words of God', art: 'assets/img/label/ezra-the-scribe.webp' },
+  { slug: 'sadie-lark', billing: 'Sadie Lark', catalog: '163FR-014', lane: 'Folk worship — guitar and story', single: 'It Was Very Good', art: 'assets/img/label/sadie-lark.webp' },
+  { slug: 'elias-thorne', billing: 'Elias Thorne', catalog: '163FR-015', lane: 'Gospel blues — resonator and grain', single: 'Everlasting Life', art: 'assets/img/label/elias-thorne.webp' },
+  { slug: 'the-brightwell-family', billing: 'The Brightwell Family', catalog: '163FR-016', lane: 'Family worship — four voices at one table', single: 'All the Animals God Made', art: 'assets/img/label/the-brightwell-family.webp' },
+  { slug: 'bars-and-benediction', billing: 'Bars & Benediction', catalog: '163FR-017', lane: 'CHH duo — verses traded bar for bar', single: 'Given From Heaven', art: 'assets/img/label/bars-and-benediction.webp' },
+  { slug: 'celestine-ward', billing: 'Celestine Ward', catalog: '163FR-018', lane: 'Soprano worship — lifted and soaring', single: 'Joy at His Voice', art: 'assets/img/label/celestine-ward.webp' },
+  { slug: 'the-meridian-sound', billing: 'The Meridian Sound', catalog: '163FR-019', lane: 'Gospel jazz — a singer and her band', single: 'Sealed True', art: 'assets/img/label/the-meridian-sound.webp' },
+  { slug: 'one-accord', billing: 'One Accord', catalog: '163FR-020', lane: 'A cappella — five voices, no instruments', single: 'We Speak, We Testify', art: 'assets/img/label/one-accord.webp' },
+  { slug: 'marisol-vega', billing: 'Marisol Vega', catalog: '163FR-021', lane: 'Bilingual worship — English y español', single: 'Loved by the Father', art: 'assets/img/label/marisol-vega.webp' },
+  { slug: 'jonah-pierce', billing: 'Jonah Pierce', catalog: '163FR-022', lane: 'Melodic pop-gospel — hooks that stick', single: 'Lifted Up', art: 'assets/img/label/jonah-pierce.webp' },
 ];
 
+/* THE RELEASES — states are honest at build time and flip only by a
+   landing step, never by implication. */
 const RELEASES = [
   {
     catalog: '163FR-001',
-    title: '16:3 (God So Loved)',
-    artistSlug: 'malachi-amara',
-    artistName: 'Malachi & Amara Grace',
+    title: 'We Are Coming',
+    artistName: 'Silas Reed feat. Amara Grace',
     kind: 'Single · 1 track',
-    cover: 'assets/img/label/malachi-amara-duo-cover-163.webp',
-    /* Credit lines per LABEL.md (year = release year; the landing
-       seat updates the year at actual release). */
-    credits: ['\u2117 2026 16:3 Faith Records', '\u00a9 2026 16:3 Faith Records'],
+    art: 'assets/img/label/label-compact.webp',
+    state: 'notyet',
+    note: 'The house anthem — Silas leads it hard, Amara sings behind it. The founder hears every master first; when this one passes his ear, it plays here through the house player.',
+  },
+  {
+    catalog: null,
+    title: '16:3 (God So Loved)',
+    artistName: 'Malachi feat. Amara Grace',
+    kind: 'Single · 1 track',
+    art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
+    state: 'notyet',
+    /* LANDING WIRING STEP (named, per packet): this card flips to
+       playable only when the Listen single landing's audio file is
+       live in the repo at assets/audio/16-3-god-so-loved.mp3 AND the
+       play control is wired exactly as that landing wired it in
+       Listen (the house player pattern). Until both are verified on
+       served bytes, this card stays NOT YET PLAYABLE — see
+       LANDING.md step R-2. No play control is rendered before then. */
+    note: 'Malachi\u2019s single — his verses, Amara on the hook. Its Listen release lands first; the moment that audio is live on this site, this card plays it too.',
+  },
+  {
+    catalog: '163FR-005',
+    title: 'Music from 163 Faith Presents: John the Baptist',
+    artistName: '16:3 Faith Records',
+    kind: 'Film score',
+    art: 'assets/img/label/label-compact.webp',
+    state: 'coming',
+    note: 'The score of the John the Baptist feature — it arrives with the film, when the film lands in Watch.',
   },
 ];
 
-/* The label story (spec §4 — below the results, per house layout
-   law). Plain, unhidden honesty paragraph included by spec. */
+/* The label story (below the results, per house layout law). */
 const STORY = [
   {
     h: 'The house label',
@@ -124,12 +177,11 @@ const STORY = [
   },
   {
     h: 'Said plainly',
-    p: 'The label\u2019s founding artists are AI artists created by 16:3 Faith, and they are labeled exactly that on every surface — this page, the artist page, the player, the films. No fabricated biographies, no invented life stories, no fake stats. Their story is this house\u2019s story: voices built here, to carry this house\u2019s song.',
+    p: 'Every act on this page is signed to 16:3 Faith Records. No fabricated biographies, no invented life stories, no fake stats. Their story is this house\u2019s story: the 16:3 sound, made in this house.',
   },
 ];
 
-/* What we stand on — the values grid from Chat's package, copy kept,
-   re-skinned. Editorial copy only; no data claims. */
+/* What we stand on — editorial copy only; no data claims. */
 const VALUES = [
   { n: '01', h: 'Faith first.', p: 'We\u2019re rooted in Christ. The music can be fearless, fresh, tender, noisy, and full of life.' },
   { n: '02', h: 'The artist matters.', p: 'There\u2019s a person behind every song. Their story, originality, and creative voice matter.' },
@@ -137,10 +189,10 @@ const VALUES = [
   { n: '04', h: 'Let the work speak.', p: 'We\u2019re inviting original music, real testimony, and artistic expression — not a copy of someone else\u2019s sound.' },
 ];
 
-/* THE SOUND — the genre wall from Chat's package (names, one-liners
-   and form values kept verbatim), reframed as the sounds this label
-   is building toward. Accents re-skinned to the gold family — one
-   hue system, varied by depth, so the wall reads gold-on-black. */
+/* THE SOUNDS — the landed door's sixteen lanes (names, one-liners
+   and form values kept verbatim from the landed page), reframed as
+   the sounds this label is building toward. Presentation only: the
+   wall of tiles is now one list + one detail panel. */
 const GENRES = [
   { n: 'HIP-HOP / TRAP', mini: '808S / BARS', accent: '#d4af37', description: 'Raw honesty over hard drums. Your testimony does not need to whisper.', select: 'Hip-Hop / Rap / Trap' },
   { n: 'GOSPEL / CHOIR', mini: 'SOUL / POWER', accent: '#e8c36d', description: 'Voices together. A full-room kind of joy, built from the traditions that move generations.', select: 'Gospel / Choir' },
@@ -162,96 +214,74 @@ const GENRES = [
 
 /* ================= PRESENTATION (CSS) =================
    House register: gold #d4af37 on #050505, shell tokens throughout.
-   The LOUD layer (Chat's design language): an oversized condensed
-   display stack for headlines, outline type, a gold ticker, a
-   spinning record — all re-skinned to gold on black. Every class is
-   rec- prefixed; nothing here reaches another hub. The standalone
-   extract of this block ships beside the module as
+   The redesign keeps the loud display type for section heads and
+   the closing chant, and drops the chip wall: navigation is the
+   Seal, the artists' faces, and one refined sounds list. Every
+   class is rec- prefixed; nothing here reaches another hub. The
+   standalone extract of this block ships beside the module as
    assets/css/records.css (byte-identical; the JS string is the
    source the site loads). */
 
 const CSS = `
 .rec{--loud:Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif}
 .rec ::selection{background:var(--gold);color:#0a0a0a}
-.rec [id]{scroll-margin-top:84px}
+.rec [id]{scroll-margin-top:calc(var(--topbar-h,58px) + 30px)}
 /* ——— kicker + subnav ——— */
-.rec-kicker{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:38px 0 0}
+.rec-kicker{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:26px 0 0}
 .rec-kicker .hair{flex:1;height:1px;background:var(--line)}
 .rec-kicker .tag{color:var(--mute);letter-spacing:.18em}
 .rec-subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .rec-subnav button{background:none;border:1px solid var(--line);color:var(--bone);border-radius:999px;padding:8px 15px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .rec-subnav button:hover{border-color:var(--gold);color:var(--gold-hi)}
-.rec-subnav button:focus-visible,.rec-genre-card:focus-visible,.rec-genre-pitch:focus-visible,.rec-formwrap input:focus-visible,.rec-formwrap select:focus-visible,.rec-formwrap textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-/* ——— BANNER / HERO (Chat's cinematic composition, house skin) ——— */
-.rec-banner{position:relative;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;margin-top:14px;background:linear-gradient(150deg,#171106,#070707 68%)}
-.rec-banner-grid{display:grid;grid-template-columns:1fr;gap:0;position:relative;z-index:1}
-@media(min-width:820px){.rec-banner-grid{grid-template-columns:1.05fr .95fr}}
-.rec-banner-copy{padding:30px 22px 26px;display:flex;flex-direction:column;gap:14px;justify-content:center}
-@media(min-width:820px){.rec-banner-copy{padding:40px 36px}}
-.rec-imprint{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi)}
-.rec-lockup{width:min(440px,100%);height:auto;display:block}
-.rec-loud{font-family:var(--loud);text-transform:uppercase;line-height:.8;letter-spacing:-.01em;margin-top:4px}
-.rec-loud .l1{display:block;font-size:clamp(58px,14.5vw,104px);color:var(--bone)}
-.rec-loud .l2{display:block;font-size:clamp(58px,14.5vw,104px);color:var(--gold)}
-.rec-loud .l3{display:block;font-size:clamp(58px,14.5vw,104px);color:transparent;-webkit-text-stroke:2px var(--gold-hi)}
+.rec-subnav button:focus-visible,.rec-sound-row:focus-visible,.rec-genre-pitch:focus-visible,.rec-formwrap input:focus-visible,.rec-formwrap select:focus-visible,.rec-formwrap textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* ——— HERO: the Seal, centered ——— */
+.rec-hero{position:relative;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;margin-top:16px;background:radial-gradient(ellipse at 50% -10%,rgba(212,175,55,.14),rgba(5,5,5,0) 55%),linear-gradient(170deg,#171106,#070707 70%);padding:44px 22px 38px;text-align:center}
+@media(min-width:820px){.rec-hero{padding:58px 40px 48px}}
+.rec-seal{width:min(300px,64vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 18px 44px rgba(0,0,0,.65))}
+.rec-imprint{margin-top:26px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi)}
+.rec-loud{font-family:var(--loud);text-transform:uppercase;line-height:.82;letter-spacing:-.01em;margin-top:14px}
+.rec-loud .l1{display:block;font-size:clamp(56px,13vw,100px);color:var(--bone)}
+.rec-loud .l2{display:block;font-size:clamp(56px,13vw,100px);color:var(--gold)}
+.rec-loud .l3{display:block;font-size:clamp(56px,13vw,100px);color:transparent;-webkit-text-stroke:2px var(--gold-hi)}
 @supports not (-webkit-text-stroke:1px black){.rec-loud .l3{color:var(--gold-dim)}}
-.rec-tagline{font-family:var(--serif);font-size:clamp(19px,3.4vw,25px);line-height:1.45;color:var(--bone);max-width:30ch}
-.rec-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.rec-tagline{font-family:var(--serif);font-size:clamp(19px,3.4vw,25px);line-height:1.45;color:var(--bone);max-width:34ch;margin:18px auto 0}
+.rec-whatitis{color:var(--mute);font-size:14.5px;line-height:1.65;max-width:56ch;margin:12px auto 0}
+.rec-hero-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 .rec-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .rec-btn.gold{background:var(--gold);color:#0a0a0a;border:1px solid var(--gold)}
 .rec-btn.gold:hover{background:var(--gold-hi)}
 .rec-btn.ghost{background:none;color:var(--bone);border:1px solid var(--gold-dim)}
 .rec-btn.ghost:hover{border-color:var(--gold);color:var(--gold-hi)}
-.rec-hero-note{font-size:11.5px;color:var(--mute);letter-spacing:.04em}
+.rec-hero-note{margin-top:20px;font-size:11.5px;color:var(--mute);letter-spacing:.04em}
 .rec-hero-note b{color:var(--gold-hi);font-weight:700}
-.rec-banner-art{position:relative;min-height:300px}
-.rec-banner-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-.rec-banner-art .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,0) 34%),linear-gradient(0deg,rgba(5,5,5,.5) 0%,rgba(5,5,5,0) 40%)}
-@media(max-width:819px){.rec-banner-art{min-height:340px;order:-1}.rec-banner-art .veil{background:linear-gradient(0deg,rgba(5,5,5,.72) 0%,rgba(5,5,5,0) 46%)}}
-/* the spinning record — Chat's hero motif, gold on black; the label
-   text is HTML type, never image text */
-.rec-disc{position:absolute;right:-58px;bottom:-64px;width:212px;height:212px;border-radius:50%;background:repeating-radial-gradient(circle,#050505 0 2px,#111 3px,#0a0a0a 5px,#151515 6px);border:6px solid #171515;box-shadow:0 15px 50px rgba(0,0,0,.6),0 0 0 2px var(--gold-dim);animation:rec-spin 19s linear infinite;z-index:2;display:none}
-@media(min-width:820px){.rec-disc{display:block}}
-.rec-disc-in{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--gold);color:#0a0a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 2px #111,0 0 0 5px var(--gold-dim)}
-.rec-disc-in b{font-family:var(--loud);font-size:26px;line-height:.85}
-.rec-disc-in small{font-size:5.5px;font-weight:900;letter-spacing:.14em;line-height:1.25;margin-top:3px}
-@keyframes rec-spin{to{transform:rotate(360deg)}}
-/* ——— ticker (Chat's genre marquee, gold band) ——— */
-.rec-ticker{margin-top:16px;background:var(--gold);color:#0a0a0a;border-radius:12px;overflow:hidden;display:flex;align-items:center;height:52px}
-.rec-ticker-track{display:flex;white-space:nowrap;min-width:max-content;animation:rec-marquee 30s linear infinite}
-.rec-ticker-track span{font-family:var(--loud);font-size:24px;letter-spacing:.06em;padding-right:22px;text-transform:uppercase}
-@keyframes rec-marquee{to{transform:translateX(-50%)}}
-/* ——— featured release strip (inside the banner) ——— */
-.rec-feat{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;background:rgba(5,5,5,.55);padding:12px 14px}
-.rec-feat img{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid rgba(212,175,55,.4);flex:none}
-.rec-feat .t{font-family:var(--serif);font-size:19px;color:var(--bone);line-height:1.2}
-.rec-feat .a{font-size:12.5px;color:var(--mute);margin-top:2px}
-.rec-cat{display:inline-block;font-size:10px;letter-spacing:.22em;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:3px 9px;font-weight:700;vertical-align:2px;margin-left:8px}
-/* ——— play state (honest, both ways) ——— */
-.rec-notplay{display:inline-flex;align-items:center;gap:9px;border:1px dashed var(--gold-dim);border-radius:999px;padding:8px 14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
-.rec-notplay .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 2px rgba(212,175,55,.55)}
-.rec-notplay-note{font-size:12.5px;color:var(--mute);line-height:1.55}
-.rec-playbtn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);background:var(--gold);color:#0a0a0a;border-radius:999px;padding:11px 20px;font-size:13px;font-weight:700;letter-spacing:.06em;cursor:pointer}
-.rec-playbtn:hover{background:var(--gold-hi)}
 /* ——— section heads (loud) ——— */
-.rec-sechead{margin:48px 0 6px}
+.rec-sechead{margin:52px 0 6px}
 .rec-sechead .no{font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
 .rec-sechead h2{font-family:var(--loud);text-transform:uppercase;font-size:clamp(44px,9vw,76px);line-height:.88;color:var(--bone);margin:10px 0 8px}
 .rec-sechead h2 em{color:var(--gold);font-style:normal}
 .rec-sechead h2 .outl{color:transparent;-webkit-text-stroke:1.6px var(--gold-hi)}
 @supports not (-webkit-text-stroke:1px black){.rec-sechead h2 .outl{color:var(--gold-dim)}}
 .rec-sechead p{color:var(--mute);font-size:14.5px;line-height:1.6;max-width:62ch}
-/* ——— RELEASE card ——— */
-.rec-rel{display:grid;grid-template-columns:104px 1fr;gap:16px;border:1px solid var(--line);border-radius:18px;background:var(--coal);padding:16px;margin-top:14px}
-@media(min-width:760px){.rec-rel{grid-template-columns:150px 1fr;padding:20px}}
-.rec-rel img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;border:1px solid rgba(212,175,55,.4)}
-.rec-rel .t{font-family:var(--serif);font-size:clamp(21px,4.4vw,28px);color:var(--bone);line-height:1.15}
-.rec-rel .a{color:var(--bone);opacity:.85;font-size:14.5px;margin-top:3px}
-.rec-rel .k{color:var(--mute);font-size:12.5px;margin-top:2px}
-.rec-rel .credits{color:var(--mute);font-size:12.5px;margin-top:10px;letter-spacing:.04em}
-.rec-rel .state{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-/* ——— ROSTER ——— */
-.rec-act{border:1px solid var(--gold-dim);border-radius:20px;background:linear-gradient(150deg,#141003,#070707 70%);padding:18px;margin-top:14px}
+/* ——— play state (honest, stated) ——— */
+.rec-notplay{display:inline-flex;align-items:center;gap:9px;border:1px dashed var(--gold-dim);border-radius:999px;padding:8px 14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
+.rec-notplay .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 2px rgba(212,175,55,.55)}
+.rec-notplay-note{font-size:12.5px;color:var(--mute);line-height:1.55}
+/* ——— THE ARTISTS: artwork-led cards ——— */
+.rec-acts{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media(min-width:700px){.rec-acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1080px){.rec-acts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rec-card{border:1px solid var(--line);border-radius:18px;background:var(--coal);overflow:hidden;display:flex;flex-direction:column}
+.rec-card-art{position:relative;aspect-ratio:4/3;background:#0a0a0a}
+.rec-card-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.rec-card-art .cat{position:absolute;top:10px;left:10px;font-size:9.5px;letter-spacing:.2em;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:3px 9px;font-weight:700;text-transform:uppercase}
+.rec-card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.rec-card-body h3{font-family:var(--serif);font-size:clamp(21px,4.2vw,25px);line-height:1.1;color:var(--bone);margin:0}
+.rec-card .lane{color:var(--gold-hi);font-size:13px;line-height:1.45}
+.rec-card .single{color:var(--mute);font-size:13px;line-height:1.5}
+.rec-card .single b{color:var(--bone);font-weight:600}
+.rec-chip{display:inline-block;align-self:flex-start;margin-top:auto;padding-top:2px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);border:1px solid var(--gold-dim);border-radius:999px;padding:6px 12px;background:rgba(212,175,55,.07)}
+/* featured duo card — spans the grid, cover-led */
+.rec-act{border:1px solid var(--gold-dim);border-radius:20px;background:linear-gradient(150deg,#141003,#070707 70%);padding:18px;margin-top:16px}
 @media(min-width:760px){.rec-act{padding:24px}}
 .rec-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(min-width:760px){.rec-duo{gap:18px}}
@@ -263,7 +293,7 @@ const CSS = `
 .rec-voice .cap span{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-hi);white-space:nowrap}
 .rec-act-main{margin-top:16px}
 .rec-act-main h3{font-family:var(--serif);font-size:clamp(28px,5.6vw,40px);line-height:1;color:var(--bone);margin:0}
-.rec-chip{display:inline-block;margin-top:10px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);border:1px solid var(--gold-dim);border-radius:999px;padding:6px 12px;background:rgba(212,175,55,.07)}
+.rec-act .rec-chip{margin-top:10px}
 .rec-actbio{margin-top:12px;color:var(--bone);opacity:.92;font-size:15px;line-height:1.65;max-width:68ch}
 .rec-voicebios{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
 @media(min-width:760px){.rec-voicebios{grid-template-columns:1fr 1fr}}
@@ -273,16 +303,27 @@ const CSS = `
 .rec-actlinks{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
 .rec-goldbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#0a0a0a;border-radius:999px;padding:11px 20px;font-size:13px;font-weight:700;letter-spacing:.05em}
 .rec-goldbtn:hover{background:var(--gold-hi)}
-/* ——— THE SOUND: genre wall (Chat's 16-card interactivity) ——— */
-.rec-genre-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
-@media(min-width:820px){.rec-genre-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
-.rec-genre-card{min-height:148px;position:relative;text-align:left;padding:18px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 110% -45%,var(--gacc,#d4af37) 0%,transparent 78%),#121212;background-color:#121212;color:var(--bone);overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;cursor:pointer;font:inherit;transition:transform .2s,border-color .2s}
-.rec-genre-card:hover{transform:translateY(-4px);border-color:var(--gold-dim)}
-.rec-genre-card[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-.rec-genre-num{font-size:9.5px;letter-spacing:.18em;font-weight:700;color:var(--mute)}
-.rec-genre-big{font-family:var(--loud);text-transform:uppercase;line-height:.95;font-size:clamp(24px,5.6vw,34px);letter-spacing:.01em}
-.rec-genre-foot{display:flex;width:100%;align-items:center;justify-content:space-between;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:var(--mute)}
-.rec-genre-foot .arr{color:var(--gold);font-size:16px}
+/* ——— RELEASE cards ——— */
+.rec-rel{display:grid;grid-template-columns:104px 1fr;gap:16px;border:1px solid var(--line);border-radius:18px;background:var(--coal);padding:16px;margin-top:14px}
+@media(min-width:760px){.rec-rel{grid-template-columns:150px 1fr;padding:20px}}
+.rec-rel img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;border:1px solid rgba(212,175,55,.4)}
+.rec-rel .t{font-family:var(--serif);font-size:clamp(21px,4.4vw,28px);color:var(--bone);line-height:1.15}
+.rec-rel .a{color:var(--bone);opacity:.85;font-size:14.5px;margin-top:3px}
+.rec-rel .k{color:var(--mute);font-size:12.5px;margin-top:2px}
+.rec-rel .credits{color:var(--mute);font-size:12.5px;margin-top:10px;letter-spacing:.04em}
+.rec-rel .state{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.rec-cat{display:inline-block;font-size:10px;letter-spacing:.22em;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:3px 9px;font-weight:700;vertical-align:2px;margin-left:8px}
+/* ——— THE SOUNDS: one refined list, one detail panel ——— */
+.rec-soundlist{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:16px;background:var(--coal)}
+.rec-sound-row{display:flex;width:100%;align-items:baseline;gap:14px;text-align:left;padding:15px 18px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--bone);cursor:pointer;font:inherit}
+.rec-sound-row:last-child{border-bottom:0}
+.rec-sound-row:hover{background:rgba(212,175,55,.05)}
+.rec-sound-row[aria-pressed="true"]{background:rgba(212,175,55,.1);box-shadow:inset 3px 0 0 var(--gold)}
+.rec-sound-num{font-size:9.5px;letter-spacing:.18em;font-weight:700;color:var(--mute);flex:none;width:64px}
+.rec-sound-name{font-family:var(--loud);text-transform:uppercase;line-height:1;font-size:clamp(21px,4.6vw,29px);letter-spacing:.01em;flex:1;min-width:0}
+.rec-sound-mini{font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--mute);flex:none}
+@media(max-width:560px){.rec-sound-mini{display:none}.rec-sound-num{width:52px}}
+.rec-sound-row .arr{color:var(--gold);font-size:17px;flex:none}
 .rec-genre-detail{margin-top:12px;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;background:var(--coal);display:grid;grid-template-columns:1fr;gap:12px;padding:20px}
 @media(min-width:820px){.rec-genre-detail{grid-template-columns:120px 1fr auto;align-items:center;gap:24px}}
 .rec-genre-detail-index{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}
@@ -292,7 +333,7 @@ const CSS = `
 .rec-genre-pitch span{color:var(--gold)}
 .rec-genre-pitch:hover{background:var(--gold);color:#0a0a0a}
 .rec-genre-pitch:hover span{color:#0a0a0a}
-/* ——— break band (Chat's, gold skin) ——— */
+/* ——— break band ——— */
 .rec-break{margin-top:52px;background:var(--gold);color:#0a0a0a;border-radius:20px;padding:34px 24px;position:relative;overflow:hidden}
 @media(min-width:820px){.rec-break{padding:46px 40px}}
 .rec-break .side{font-size:9.5px;font-weight:900;letter-spacing:.26em;text-transform:uppercase}
@@ -311,7 +352,7 @@ const CSS = `
 .rec-story{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 @media(min-width:820px){.rec-story{grid-template-columns:repeat(3,1fr)}}
 .rec-story article{border:1px solid var(--line);border-radius:16px;background:var(--coal);padding:18px}
-.rec-story h3{font-family:var(--serif);font-size:20px;color:var(--gold-hi);margin:0 0 8px}
+.rec-story h3{color:var(--gold-hi);font-family:var(--serif);font-size:20px;margin:0 0 8px}
 .rec-story p{color:var(--bone);opacity:.88;font-size:14px;line-height:1.65;margin:0}
 .rec-values{display:grid;grid-template-columns:1fr;gap:11px;margin-top:12px}
 @media(min-width:640px){.rec-values{grid-template-columns:repeat(2,1fr)}}
@@ -320,7 +361,7 @@ const CSS = `
 .rec-values article>span{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.14em}
 .rec-values h3{font-family:var(--loud);text-transform:uppercase;font-size:30px;line-height:.95;color:var(--bone);margin:16px 0 10px}
 .rec-values p{font-size:13.5px;color:var(--mute);line-height:1.6;margin:0}
-/* ——— SUBMISSIONS (Chat's form, house skin + honest door copy) ——— */
+/* ——— SUBMISSIONS (the landed door: form + mailto mechanism) ——— */
 .rec-submit{display:grid;grid-template-columns:1fr;gap:26px;margin-top:14px}
 @media(min-width:920px){.rec-submit{grid-template-columns:1fr .95fr;gap:40px;align-items:start}}
 .rec-submit-copy h3{font-family:var(--loud);text-transform:uppercase;font-size:clamp(56px,12vw,104px);line-height:.8;color:var(--bone);margin:0}
@@ -355,11 +396,12 @@ const CSS = `
 .rec-chant-track{white-space:nowrap;min-width:max-content;display:flex;animation:rec-marquee 24s linear infinite}
 .rec-chant-track span{font-family:var(--loud);text-transform:uppercase;font-size:clamp(30px,6.4vw,46px);color:var(--bone);padding-right:20px}
 .rec-chant-track i{color:var(--gold);font-style:normal}
+@keyframes rec-marquee{to{transform:translateX(-50%)}}
 .rec-foot{margin:26px 0 10px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;color:var(--mute);font-size:12.5px;letter-spacing:.06em}
 .rec-foot .lab{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
 .rec-note{margin-top:30px;color:var(--mute);font-size:14.5px;line-height:1.6}
-/* ——— reduced motion: the marquees, the record and the hovers rest ——— */
-@media (prefers-reduced-motion:reduce){.rec-disc,.rec-ticker-track,.rec-chant-track{animation:none}.rec-genre-card,.rec-genre-card:hover{transition:none;transform:none}}
+/* ——— reduced motion: the chant rests ——— */
+@media (prefers-reduced-motion:reduce){.rec-chant-track{animation:none}}
 `;
 
 /* ================= STRUCTURE ================= */
@@ -375,99 +417,23 @@ function injectCss() {
   document.head.appendChild(st);
 }
 
-/* The type lockup (LABEL.md: built in code/SVG, gold on black —
-   never AI-generated text art). */
-function lockupSvg() {
-  return `<svg class="rec-lockup" viewBox="0 0 660 96" role="img" aria-label="${esc(LABEL.name)}">
-    <text x="330" y="60" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="54" letter-spacing="7" fill="#d4af37">${esc(LABEL.lockup)}</text>
-  </svg>`;
-}
-
-/* Play state for one release, read from the artist's OWN landing
-   data — the same albums/playable files Listen reads (spec: the
-   label page keeps no copy of track data). Fail-soft in both
-   directions: missing files or an unbound group = NOT YET PLAYABLE;
-   a bound group = the real queue, played through the shell player
-   exactly as Listen queues it ({ youtubeId, title, sub, cover }). */
-async function releasePlayState(rel) {
-  try {
-    const [ar, pr] = await Promise.all([
-      fetch(`assets/data/albums/${rel.artistSlug}.json`),
-      fetch(`assets/data/playable/${rel.artistSlug}.json`),
-    ]);
-    if (!ar.ok || !pr.ok) return { playable: false, queue: [] };
-    const alb = await ar.json();
-    const p = await pr.json();
-    const tracks = Array.isArray(p.tracks) ? p.tracks : [];
-    const groups = alb && Array.isArray(alb.albums) ? alb.albums : [];
-    const g = groups.find((x) => x.title === rel.title) || groups[0] || null;
-    if (!g || !Array.isArray(g.play) || !g.play.length) return { playable: false, queue: [] };
-    const queue = g.play.map((ti) => tracks[ti]).filter((t) => t && t.y)
-      .map((t) => ({ youtubeId: t.y, title: t.t, sub: rel.artistName, cover: rel.cover }));
-    return queue.length ? { playable: true, queue } : { playable: false, queue: [] };
-  } catch { return { playable: false, queue: [] }; }
-}
-
-function playStateHtml(rel, st) {
-  if (st.playable) {
-    return `<button type="button" class="rec-playbtn" data-recplay="${esc(rel.catalog)}">▶ Play — ${esc(rel.title)}</button>`;
-  }
-  return `<span class="rec-notplay"><span class="dot"></span>Not yet playable</span>
-    <p class="rec-notplay-note">The master is still being finished — the founder hears it first, then it plays here, through the house player. No fake play button, ever.</p>`;
-}
-
-function bannerHtml(feat, featState) {
-  return `<section class="rec-banner reveal" aria-label="${esc(LABEL.name)}">
-    <div class="rec-banner-grid">
-      <div class="rec-banner-copy">
-        <span class="rec-imprint">${esc(LABEL.imprint)}</span>
-        ${lockupSvg()}
-        <h1 class="rec-loud"><span class="l1">Loud</span><span class="l2">Faith.</span><span class="l3">No boxes.</span></h1>
-        <p class="rec-tagline">${esc(LABEL.tagline)}</p>
-        <div class="rec-hero-actions">
-          <button type="button" class="rec-btn gold" data-scrollto="rec-sound">Explore the sound <span>↗</span></button>
-          <button type="button" class="rec-btn ghost" data-scrollto="rec-roster">Meet the duo</button>
-        </div>
-        <div class="rec-feat">
-          <img src="${esc(feat.cover)}" alt="" onerror="this.remove()">
-          <div>
-            <div class="t">${esc(feat.title)}<span class="rec-cat">${esc(feat.catalog)}</span></div>
-            <div class="a">${esc(feat.artistName)} · ${esc(feat.kind)} · the first release</div>
-          </div>
-        </div>
-        <div>${playStateHtml(feat, featState)}</div>
-        <p class="rec-hero-note">The sound is real. The roster is being built. <b>✦</b> Proverbs 16:3</p>
-      </div>
-      <div class="rec-banner-art" aria-hidden="true">
-        <img src="${esc(feat.cover)}" alt="" onerror="this.remove()">
-        <span class="veil"></span>
-      </div>
+function heroHtml() {
+  return `<section class="rec-hero reveal" aria-label="${esc(LABEL.name)}">
+    <img class="rec-seal" src="${esc(LABEL.seal)}" alt="${esc(LABEL.name)} — the Seal" onerror="this.remove()">
+    <p class="rec-imprint">${esc(LABEL.imprint)}</p>
+    <h1 class="rec-loud"><span class="l1">Loud</span><span class="l2">Faith.</span><span class="l3">No boxes.</span></h1>
+    <p class="rec-tagline">${esc(LABEL.tagline)}</p>
+    <p class="rec-whatitis">${esc(LABEL.whatItIs)}</p>
+    <div class="rec-hero-actions">
+      <button type="button" class="rec-btn gold" data-scrollto="rec-artists">Meet the artists <span>↗</span></button>
+      <button type="button" class="rec-btn ghost" data-scrollto="rec-releases">The releases</button>
     </div>
-    <div class="rec-disc" aria-hidden="true"><div class="rec-disc-in"><b>16:3</b><small>FAITH<br>RECORDS</small></div></div>
+    <p class="rec-hero-note">The sound is real. The roster is signed. <b>✦</b> Proverbs 16:3</p>
   </section>`;
 }
 
-function tickerHtml() {
-  const line = 'Hip-Hop ✦ Gospel ✦ R&B ✦ Afrobeats ✦ Rock ✦ Latin ✦ Pop ✦ Country ✦ Worship ✦ Electronic ✦ Jazz ✦ Spoken Word ✦ All genres. One faith. ✦ ';
-  return `<div class="rec-ticker" aria-hidden="true"><div class="rec-ticker-track"><span>${esc(line)}</span><span>${esc(line)}</span></div></div>`;
-}
-
-function releasesHtml(states) {
-  return RELEASES.map((rel, i) => `
-  <article class="rec-rel reveal">
-    <img loading="lazy" src="${esc(rel.cover)}" alt="" onerror="this.remove()">
-    <div>
-      <div class="t">${esc(rel.title)}<span class="rec-cat">${esc(rel.catalog)}</span></div>
-      <div class="a">${esc(rel.artistName)}</div>
-      <div class="k">${esc(rel.kind)} · ${esc(LABEL.name)}</div>
-      <p class="credits">${rel.credits.map(esc).join(' · ')}</p>
-      <div class="state">${playStateHtml(rel, states[i])}</div>
-    </div>
-  </article>`).join('');
-}
-
-function rosterHtml() {
-  return ROSTER.map((act) => `
+function featuredHtml(act) {
+  return `
   <article class="rec-act reveal">
     <div class="rec-duo">
       ${act.members.map((m) => `
@@ -487,18 +453,62 @@ function rosterHtml() {
         <a class="rec-goldbtn" href="${esc(act.artistHash)}">Hear the duo in Listen <span>↗</span></a>
       </div>
     </div>
+  </article>`;
+}
+
+function cardHtml(act) {
+  return `
+  <article class="rec-card reveal">
+    <div class="rec-card-art">
+      <img loading="lazy" src="${esc(act.art)}" alt="" onerror="this.remove()">
+      <span class="cat">${esc(act.catalog)}</span>
+    </div>
+    <div class="rec-card-body">
+      <h3>${esc(act.billing)}</h3>
+      <p class="lane">${esc(act.lane)}</p>
+      <p class="single">Debut single — <b>&ldquo;${esc(act.single)}&rdquo;</b></p>
+      <span class="rec-chip">Signed to 16:3 Faith Records</span>
+    </div>
+  </article>`;
+}
+
+function artistsHtml() {
+  const feat = ACTS.find((a) => a.featured);
+  const rest = ACTS.filter((a) => !a.featured);
+  return `${featuredHtml(feat)}
+  <div class="rec-acts">${rest.map(cardHtml).join('')}</div>`;
+}
+
+function stateHtml(rel) {
+  const label = rel.state === 'coming' ? 'Arrives with the film' : 'Not yet playable';
+  return `<span class="rec-notplay"><span class="dot"></span>${label}</span>
+    <p class="rec-notplay-note">${esc(rel.note)}</p>`;
+}
+
+function releasesHtml() {
+  return RELEASES.map((rel) => `
+  <article class="rec-rel reveal">
+    <img loading="lazy" src="${esc(rel.art)}" alt="" onerror="this.remove()">
+    <div>
+      <div class="t">${esc(rel.title)}${rel.catalog ? `<span class="rec-cat">${esc(rel.catalog)}</span>` : ''}</div>
+      <div class="a">${esc(rel.artistName)}</div>
+      <div class="k">${esc(rel.kind)} · ${esc(LABEL.name)}</div>
+      <p class="credits">${LABEL.credits.map(esc).join(' · ')}</p>
+      <div class="state">${stateHtml(rel)}</div>
+    </div>
   </article>`).join('');
 }
 
 function soundHtml() {
   const g0 = GENRES[0];
   return `
-  <div class="rec-genre-grid" id="rec-genre-grid" role="group" aria-label="Choose a music genre">
+  <div class="rec-soundlist" id="rec-genre-grid" role="group" aria-label="Choose a music genre">
     ${GENRES.map((g, i) => `
-    <button type="button" class="rec-genre-card" style="--gacc:${esc(g.accent)}" data-genre="${i}" aria-pressed="${i === 0}" aria-label="Explore ${esc(g.n)}">
-      <span class="rec-genre-num">SOUND ${String(i + 1).padStart(2, '0')}</span>
-      <strong class="rec-genre-big">${esc(g.n)}</strong>
-      <span class="rec-genre-foot"><span>${esc(g.mini)}</span><span class="arr">↗</span></span>
+    <button type="button" class="rec-sound-row" data-genre="${i}" aria-pressed="${i === 0}" aria-label="Explore ${esc(g.n)}">
+      <span class="rec-sound-num">SOUND ${String(i + 1).padStart(2, '0')}</span>
+      <span class="rec-sound-name">${esc(g.n)}</span>
+      <span class="rec-sound-mini">${esc(g.mini)}</span>
+      <span class="arr">↗</span>
     </button>`).join('')}
   </div>
   <div class="rec-genre-detail" id="rec-genre-detail" aria-live="polite">
@@ -573,29 +583,25 @@ export async function render(root, { player } = {}) {
   document.title = 'The Label — 163 Faith';
   window.__records = { ready: false };
   root.classList.add('rec');
-  root.innerHTML = '<p class="rec-note">Opening the label\u2019s door\u2026</p>';
 
-  const feat = RELEASES[0];
-  const states = await Promise.all(RELEASES.map(releasePlayState));
-  const featState = states[RELEASES.indexOf(feat)];
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const anthem = RELEASES[0];
 
   root.innerHTML = `
     <p class="rec-kicker"><span>The Label</span><span class="hair"></span><span class="tag">163FR Catalog</span></p>
     <nav class="rec-subnav" aria-label="On this page">
-      <button type="button" data-scrollto="rec-release">The Release</button>
-      <button type="button" data-scrollto="rec-roster">The Roster</button>
-      <button type="button" data-scrollto="rec-sound">The Sound</button>
+      <button type="button" data-scrollto="rec-artists">The Artists</button>
+      <button type="button" data-scrollto="rec-releases">The Releases</button>
+      <button type="button" data-scrollto="rec-sound">The Sounds</button>
       <button type="button" data-scrollto="rec-story">The Story</button>
       <button type="button" data-scrollto="rec-submit">Introduce Yourself</button>
     </nav>
-    ${bannerHtml(feat, featState)}
-    ${tickerHtml()}
-    <div class="rec-sechead reveal" id="rec-release"><span class="no">01 / The Release</span><h2>The first <em>record.</em></h2><p>The anthem this house was named for — the label&rsquo;s first release, filed first in the catalog.</p></div>
-    <div id="rec-releases">${releasesHtml(states)}</div>
-    <div class="rec-sechead reveal" id="rec-roster"><span class="no">02 / The Roster</span><h2>Signed to <em>the house.</em></h2><p>The founding act first — every future signing appends here, in signing order.</p></div>
-    ${rosterHtml()}
-    <div class="rec-sechead reveal" id="rec-sound"><span class="no">03 / The Sound</span><h2>We don&rsquo;t do <em>one</em> <span class="outl">sound.</span></h2><p>God never made everybody sound the same. Why should a label? These are the sounds this label is building toward — tap one to explore it, and if it&rsquo;s yours, the door below opens with your lane already chosen.</p></div>
+    ${heroHtml()}
+    <div class="rec-sechead reveal" id="rec-artists"><span class="no">01 / The Artists</span><h2>Signed to <em>the house.</em></h2><p>The founding duo first — then every act on the roster, in catalog order. Faces up front: this is who the label sounds like.</p></div>
+    ${artistsHtml()}
+    <div class="rec-sechead reveal" id="rec-releases"><span class="no">02 / The Releases</span><h2>The <em>records.</em></h2><p>Filed in catalog order, states stated plainly — a record plays here when its master is live, and not a moment before.</p></div>
+    <div id="rec-releases-list">${releasesHtml()}</div>
+    <div class="rec-sechead reveal" id="rec-sound"><span class="no">03 / The Sounds</span><h2>We don&rsquo;t do <em>one</em> <span class="outl">sound.</span></h2><p>God never made everybody sound the same. Why should a label? These are the sounds this label is building toward — tap one to explore it, and if it&rsquo;s yours, the door below opens with your lane already chosen.</p></div>
     ${soundHtml()}
     ${breakHtml()}
     <div class="rec-sechead reveal" id="rec-story"><span class="no">04 / The Story</span><h2>Why a <em>label?</em></h2></div>
@@ -603,14 +609,7 @@ export async function render(root, { player } = {}) {
     <div class="rec-sechead reveal" id="rec-submit"><span class="no">05 / The Open Call</span><h2>The <em>open call.</em></h2></div>
     ${submitHtml()}
     <div class="rec-chant" aria-hidden="true"><div class="rec-chant-track"><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span></div></div>
-    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${feat.credits.map(esc).join(' · ')} — ${esc(feat.title)} (${esc(feat.catalog)})</span></footer>`;
-
-  /* Play buttons — the house player only, never a second player. */
-  root.querySelectorAll('[data-recplay]').forEach((btn) => btn.addEventListener('click', () => {
-    const i = RELEASES.findIndex((r) => r.catalog === btn.dataset.recplay);
-    if (i < 0 || !states[i].playable || !player) return;
-    player.playQueue(states[i].queue, 0, RELEASES[i].title);
-  }));
+    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')} — ${esc(anthem.title)} (${esc(anthem.catalog)})</span></footer>`;
 
   /* In-page navigation — buttons + scrollIntoView (never hash links:
      the hash belongs to the router). */
@@ -619,8 +618,9 @@ export async function render(root, { player } = {}) {
     if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }));
 
-  /* The genre wall — Chat's interactivity: select a sound, read its
-     vision, pitch it straight into the introduction form. */
+  /* The sounds door — the landed door's behavior, unchanged: select
+     a sound, read its vision, pitch it straight into the
+     introduction form with the lane already chosen. */
   let selectedGenre = 0;
   const grid = root.querySelector('#rec-genre-grid');
   const detail = root.querySelector('#rec-genre-detail');
@@ -630,13 +630,13 @@ export async function render(root, { player } = {}) {
   function selectGenre(i) {
     selectedGenre = i;
     const g = GENRES[i];
-    if (grid) grid.querySelectorAll('.rec-genre-card').forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    if (grid) grid.querySelectorAll('.rec-sound-row').forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
     if (dTitle) dTitle.textContent = g.n;
     if (dCopy) dCopy.textContent = g.description;
     if (dIndex) dIndex.textContent = 'SOUND ' + String(i + 1).padStart(2, '0') + ' / ' + GENRES.length;
     if (detail) detail.style.borderLeftColor = g.accent;
   }
-  if (grid) grid.querySelectorAll('.rec-genre-card').forEach((b) =>
+  if (grid) grid.querySelectorAll('.rec-sound-row').forEach((b) =>
     b.addEventListener('click', () => selectGenre(+b.dataset.genre)));
   const genreSel = root.querySelector('#recf-genre');
   const pitch = root.querySelector('#rec-genre-pitch');
@@ -648,7 +648,7 @@ export async function render(root, { player } = {}) {
     if (status) status.textContent = 'Your sound is set to ' + GENRES[selectedGenre].select + ' — now tell us who you are.';
   });
 
-  /* Submissions — Chat's mechanism, honestly labeled: the form
+  /* Submissions — the landed mechanism, honestly labeled: the form
      prepares a mailto to hello@163faith.com in the visitor's own
      email app. Nothing is transmitted, stored, or promised here. */
   const form = root.querySelector('#rec-submit-form');
@@ -700,9 +700,8 @@ export async function render(root, { player } = {}) {
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   window.__records = {
     ready: true,
+    acts: ACTS.length,
     releases: RELEASES.length,
-    playable: states.map((s) => s.playable),
     genres: GENRES.length,
-    roster: ROSTER.length,
   };
 }
