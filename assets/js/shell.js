@@ -134,7 +134,7 @@ const Player = {
      /* LABEL IMPRINT (16:3 Faith Records, LABEL-PAGE-SPEC placement 5):
         when the duo's track is on the face, the Now Playing page carries
         the imprint line linking to the label page (#/records). */
-    if (this.npImprintEl) this.npImprintEl.hidden = (track.sub || '') !== 'Malachi & Amara Grace';
+    if (this.npImprintEl) this.npImprintEl.hidden = !['Malachi & Amara Grace', 'Malachi feat. Amara Grace'].includes(track.sub || '');
        this.coverEl.disabled = false;
     this.titleEl.disabled = false;
     this.coverEl.setAttribute('aria-label', `Open now playing: ${title}`);
@@ -402,7 +402,9 @@ const Player = {
     if (!tracks || !tracks.length) return;
     this.queue = tracks.slice();
     this.queueLabel = label || '';
-    this.playAt(index);
+    const first = tracks[index];
+  if (first && first.src && !first.youtubeId) { this.play(first); return; }
+  this.playAt(index);
     /* Founder directive: picking a song opens the Now Playing page,
        labeled with the list it was picked from. */
     this.openNowPlaying(label);
@@ -535,6 +537,7 @@ const Player = {
     return {
       engine: this.engine,
       youtubeId: this.current ? (this.current.youtubeId || null) : null,
+    src: this.current ? (this.current.src || null) : null,
       title: this.current ? this.current.title : null,
       queueLength: this.queue.length, qIndex: this.qIndex, queueLabel: this.queueLabel,
       currentTime: p.t, duration: p.d,
