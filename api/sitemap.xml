@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://163faith.com/api/sitemap-static.xml</loc><lastmod>2026-11-29</lastmod></sitemap>
+  <sitemap><loc>https://163faith.com/api/sitemap-products.xml</loc><lastmod>2026-11-29</lastmod></sitemap>
+  <sitemap><loc>https://163faith.com/api/sitemap-devotionals.xml</loc><lastmod>2026-11-29</lastmod></sitemap>
+  <sitemap><loc>https://163faith.com/api/sitemap-blog.xml</loc><lastmod>2026-11-29</lastmod></sitemap>
+  <sitemap><loc>https://163faith.com/api/sitemap-bible.xml</loc><lastmod>2026-11-29</lastmod></sitemap>
+  <sitemap><loc>https://163faith.com/api/sitemap-geo.xml</loc><lastmod>2026-11-29</lastmod></sitemap>
+  <sitemap><loc>https://163faith.com/api/sitemap-programmatic.xml</loc><lastmod>2026-11-29</lastmod></sitemap>
+  <sitemap><loc>https://163faith.com/api/sitemap-music.xml</loc><lastmod>2026-11-29</lastmod></sitemap>
+  <sitemap><loc>https://163faith.com/api/sitemap-movies.xml</loc><lastmod>2026-11-29</lastmod></sitemap>
+  <sitemap><loc>https://163faith.com/api/sitemap-clothing.xml</loc><lastmod>2026-11-29</lastmod></sitemap>
+</sitemapindex>
