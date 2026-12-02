@@ -3166,6 +3166,1060 @@
    "cardPos": "58% 8%",
    "framePos": "50% 11%",
    "scenePos": "28% 0%"
+  },
+  {
+   "slug": "nathan",
+   "name": "Nathan",
+   "identity": "He told the king: Thou art the man",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-nathan.webp",
+   "scene": "assets/img/people/scene-nathan-rebuke.webp",
+   "sceneCaption": "The parable before the king — 2 Samuel 12",
+   "ownWords": {
+    "text": "And Nathan said to David, Thou art the man. Thus saith the Lord God of Israel, I anointed thee king over Israel, and I delivered thee out of the hand of Saul;",
+    "ref": "2 Samuel 12:7"
+   },
+   "hallLine": null,
+   "story": [
+    "Nathan the prophet stood in David's court in the years when the king had rest and the ark still dwelt in curtains. When David told him of his purpose to build the LORD a house, Nathan first answered from his own heart that God was with the king; but that same night the word of the LORD came to Nathan and reversed it — David would not build God a house, for God would build David a house, set his seed after him on the throne, and let that son build the temple (2 Samuel 7:1–13). Nathan went in and spoke to David all those words and all that vision, exactly as they had been given (2 Samuel 7:17).",
+    "After David took Bathsheba and arranged the death of Uriah, the LORD sent Nathan to the king with a parable of a rich man who seized a poor man's one ewe lamb; David's anger burned against the man in the story, and Nathan turned the sentence on its teller — the king himself was the man, and the sword would never depart from his house (2 Samuel 12:1–12). David confessed his sin, and Nathan declared that the LORD had put it away, though the child born of the union would die; the child died, and afterward Bathsheba bore Solomon, whom the LORD loved, and Nathan gave the boy his other name, Jedidiah (2 Samuel 12:13–25).",
+    "When David lay old and Adonijah exalted himself to the throne without the king's knowledge, it was Nathan who moved to save the succession: he sent Bathsheba in to remind David of his oath that Solomon would reign, then entered himself to confirm her words (1 Kings 1:11–27). David swore again, Solomon was anointed at Gihon, and Adonijah's feast scattered (1 Kings 1:28–40). The books close his record by naming the acts of King David as written in the book of Nathan the prophet (1 Chronicles 29:29) — the court prophet whose two great interventions, a promise and a rebuke, carried the kingdom's future."
+   ],
+   "verses": [
+    {
+     "text": "He shall build an house for my name, and I will stablish the throne of his kingdom for ever.",
+     "ref": "2 Samuel 7:13"
+    },
+    {
+     "text": "According to all these words, and according to all this vision, so did Nathan speak unto David.",
+     "ref": "2 Samuel 7:17"
+    },
+    {
+     "text": "And Nathan said to David, Thou art the man. Thus saith the Lord God of Israel, I anointed thee king over Israel, and I delivered thee out of the hand of Saul;",
+     "ref": "2 Samuel 12:7"
+    },
+    {
+     "text": "And David said unto Nathan, I have sinned against the Lord. And Nathan said unto David, The Lord also hath put away thy sin; thou shalt not die.",
+     "ref": "2 Samuel 12:13"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 29%",
+   "framePos": "50% 31%",
+   "scenePos": "20% 10%"
+  },
+  {
+   "slug": "bathsheba",
+   "name": "Bathsheba",
+   "identity": "From sorrow to the throne's right hand",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-bathsheba.webp",
+   "scene": "assets/img/people/scene-bathsheba-throne.webp",
+   "sceneCaption": "A throne at the king's right hand — 1 Kings 2",
+   "ownWords": {
+    "text": "Then Bath–sheba bowed with her face to the earth, and did reverence to the king, and said, Let my lord king David live for ever.",
+    "ref": "1 Kings 1:31"
+   },
+   "hallLine": null,
+   "story": [
+    "Bathsheba was the daughter of Eliam and the wife of Uriah the Hittite, one of David's mighty men. In the spring, when kings go out to battle and David stayed in Jerusalem, the king saw her washing from his roof, found her very beautiful, sent messengers and took her, and she conceived; when her husband was recalled from the siege and refused to go down to his house, David sent a letter by Uriah's own hand ordering him set in the forefront of the battle, and Uriah was killed (2 Samuel 11). Bathsheba mourned her husband, then was gathered to David's house as his wife and bore him a son (2 Samuel 11:26–27).",
+    "Nathan's parable brought David to repentance, but the sentence stood: the child fell sick, and though David fasted and lay on the earth seven days, the child died (2 Samuel 12:14–19). Afterward David comforted Bathsheba, and she bore Solomon, whom the LORD loved and named Jedidiah by the hand of Nathan (2 Samuel 12:24–25).",
+    "When Adonijah seized the throne in David's old age, Bathsheba went in to the king at Nathan's prompting and reminded him of his oath that Solomon her son would reign after him, and Solomon was proclaimed (1 Kings 1:11–31). Under Solomon she sat as queen mother on a throne set at the king's right hand, and it was through her that Adonijah made his last request — for Abishag — which Solomon saw through and refused with judgment (1 Kings 2:13–25). Matthew's genealogy of the Lord names her in the line, as the wife of Urias (Matthew 1:6)."
+   ],
+   "verses": [
+    {
+     "text": "And when the mourning was past, David sent and fetched her to his house, and she became his wife, and bare him a son. But the thing that David had done displeased the Lord.",
+     "ref": "2 Samuel 11:27"
+    },
+    {
+     "text": "And David comforted Bath–sheba his wife, and went in unto her, and lay with her: and she bare a son, and he called his name Solomon: and the Lord loved him.",
+     "ref": "2 Samuel 12:24"
+    },
+    {
+     "text": "Then Bath–sheba bowed with her face to the earth, and did reverence to the king, and said, Let my lord king David live for ever.",
+     "ref": "1 Kings 1:31"
+    },
+    {
+     "text": "Bath–sheba therefore went unto king Solomon, to speak unto him for Adonijah. And the king rose up to meet her, and bowed himself unto her, and sat down on his throne, and caused a seat to be set for the king’s mother; and she sat on his right hand.",
+     "ref": "1 Kings 2:19"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 24%",
+   "framePos": "50% 26%",
+   "scenePos": "10% 7%"
+  },
+  {
+   "slug": "absalom",
+   "name": "Absalom",
+   "identity": "Caught by the hair of his pride",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-absalom.webp",
+   "scene": "assets/img/people/scene-absalom-oak.webp",
+   "sceneCaption": "Caught in the oak — 2 Samuel 18",
+   "ownWords": {
+    "text": "For thy servant vowed a vow while I abode at Geshur in Syria, saying, If the Lord shall bring me again indeed to Jerusalem, then I will serve the Lord.",
+    "ref": "2 Samuel 15:8"
+   },
+   "hallLine": null,
+   "story": [
+    "Absalom was David's third son, born at Hebron to Maacah, and Scripture pauses over his beauty: in all Israel there was none so praised for beauty as Absalom, and his hair, cut yearly, weighed two hundred shekels (2 Samuel 14:25–26). When his brother Amnon forced their sister Tamar, Absalom held his peace two full years, then had Amnon killed at a sheep-shearing feast and fled to his grandfather in Geshur, where he stayed three years (2 Samuel 13). Joab, using the widow of Tekoa, moved David to bring him home — but for two more years in Jerusalem Absalom saw not the king's face, until Joab was summoned and full restoration came (2 Samuel 14).",
+    "Then Absalom prepared chariots and horses and fifty men to run before him, and rose early to stand by the gate, turning every man who came to the king for judgment with the promise that he would have done him justice; so he stole the hearts of the men of Israel (2 Samuel 15:1–6). Under cover of a vow he went to Hebron, sounded the trumpet, and the conspiracy grew strong, until David fled Jerusalem barefoot over the Mount of Olives (2 Samuel 15). Absalom entered the city and took his father's house, but Hushai's counsel defeated the counsel of Ahithophel, who went home and hanged himself (2 Samuel 16–17).",
+    "The battle was fought in the wood of Ephraim, and the wood devoured more that day than the sword. Absalom, riding his mule, fled before David's servants, and his head caught hold of the oak and he was taken up between heaven and earth, the mule gone from under him (2 Samuel 18:9). Joab found him alive in the midst of the oak and thrust three darts through his heart against David's express command, and they cast him into a great pit in the wood and laid a very great heap of stones on him, near the pillar Absalom had set up for himself in the king's dale in his lifetime (2 Samuel 18:14–18). The news broke the king: David went up to the chamber over the gate and wept for his son (2 Samuel 18:33)."
+   ],
+   "verses": [
+    {
+     "text": "But in all Israel there was none to be so much praised as Absalom for his beauty: from the sole of his foot even to the crown of his head there was no blemish in him.",
+     "ref": "2 Samuel 14:25"
+    },
+    {
+     "text": "And on this manner did Absalom to all Israel that came to the king for judgment: so Absalom stole the hearts of the men of Israel.",
+     "ref": "2 Samuel 15:6"
+    },
+    {
+     "text": "And Absalom met the servants of David. And Absalom rode upon a mule, and the mule went under the thick boughs of a great oak, and his head caught hold of the oak, and he was taken up between the heaven and the earth; and the mule that was under him went away.",
+     "ref": "2 Samuel 18:9"
+    },
+    {
+     "text": "And the king was much moved, and went up to the chamber over the gate, and wept: and as he went, thus he said, O my son Absalom, my son, my son Absalom! would God I had died for thee, O Absalom, my son, my son!",
+     "ref": "2 Samuel 18:33"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 12%",
+   "framePos": "50% 15%",
+   "scenePos": "49% 0%"
+  },
+  {
+   "slug": "joab",
+   "name": "Joab",
+   "identity": "Too mighty for the king he served",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-joab.webp",
+   "scene": "assets/img/people/scene-joab-altar.webp",
+   "sceneCaption": "At the horns of the altar — 1 Kings 2",
+   "ownWords": {
+    "text": "And Joab came into the house to the king, and said, Thou hast shamed this day the faces of all thy servants, which this day have saved thy life, and the lives of thy sons and of thy daughters, and the lives of thy wives, and the lives of thy concubines; In that thou lovest thine enemies, and hatest thy friends. For thou hast declared this day, that thou regardest neither princes nor servants: for this day I perceive, that if Absalom had lived, and all we had died this day, then it had pleased thee well. Now therefore arise, go forth, and speak comfortably unto thy servants: for I swear by the Lord, if thou go not forth, there will not tarry one with thee this night: and that will be worse unto thee than all the evil that befell thee from thy youth until now.",
+    "ref": "2 Samuel 19:5–7"
+   },
+   "hallLine": null,
+   "story": [
+    "Joab was the son of Zeruiah, David's sister, and commander of Israel's host from the days when he first smote the Jebusites and was made chief and captain (1 Chronicles 11:6). His loyalty to David was absolute and his ruthlessness total: when Abner, who had killed Joab's brother Asahel in battle, came to Hebron in peace to make a league with David, Joab drew him aside at the gate and smote him under the fifth rib for his brother's blood (2 Samuel 3:27). David cleared himself of the deed and cursed Joab's house, confessing that the sons of Zeruiah were too hard for him (2 Samuel 3:28–39).",
+    "Joab carried the letter that sent Uriah to his death and reported the losses to David without flinching (2 Samuel 11:14–25), took Rabbah of the Ammonites and sent for David to finish the victory so the city would bear the king's name (2 Samuel 12:26–28), and engineered Absalom's return through the woman of Tekoa (2 Samuel 14). Yet at the wood of Ephraim he killed Absalom against the king's command (2 Samuel 18:14), rebuked David's grief to his face, slew his own cousin Amasa — left standing in his blood on the highway — when Amasa replaced him (2 Samuel 20:8–10), and numbered Israel in the census David sinned in demanding (2 Samuel 24).",
+    "In David's last days Joab backed the wrong heir, joining Adonijah's bid for the throne (1 Kings 1:7). When Solomon was established, David's dying charge named Joab's two murders — Abner and Amasa, whose blood he had shed in peace as in war — and Solomon gave the sentence to Benaiah (1 Kings 2:5–6, 28–31). Joab fled to the tabernacle and caught hold on the horns of the altar, refusing to come out, and there Benaiah slew him; he was buried in his own house in the wilderness (1 Kings 2:28–34)."
+   ],
+   "verses": [
+    {
+     "text": "Then David said unto the messenger, Thus shalt thou say unto Joab, Let not this thing displease thee, for the sword devoureth one as well as another: make thy battle more strong against the city, and overthrow it: and encourage thou him.",
+     "ref": "2 Samuel 11:25"
+    },
+    {
+     "text": "And Joab fell to the ground on his face, and bowed himself, and thanked the king: and Joab said, To day thy servant knoweth that I have found grace in thy sight, my lord, O king, in that the king hath fulfilled the request of his servant.",
+     "ref": "2 Samuel 14:22"
+    },
+    {
+     "text": "Then said Joab, I may not tarry thus with thee. And he took three darts in his hand, and thrust them through the heart of Absalom, while he was yet alive in the midst of the oak.",
+     "ref": "2 Samuel 18:14"
+    },
+    {
+     "text": "Then tidings came to Joab: for Joab had turned after Adonijah, though he turned not after Absalom. And Joab fled unto the tabernacle of the Lord, and caught hold on the horns of the altar.",
+     "ref": "1 Kings 2:28"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 14%",
+   "framePos": "50% 16%",
+   "scenePos": "29% 40%"
+  },
+  {
+   "slug": "jeroboam",
+   "name": "Jeroboam",
+   "identity": "He made Israel to sin",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jeroboam.webp",
+   "scene": "assets/img/people/scene-jeroboam-bethel.webp",
+   "sceneCaption": "The altar at Bethel — 1 Kings 13",
+   "ownWords": {
+    "text": "Whereupon the king took counsel, and made two calves of gold, and said unto them, It is too much for you to go up to Jerusalem: behold thy gods, O Israel, which brought thee up out of the land of Egypt.",
+    "ref": "1 Kings 12:28"
+   },
+   "hallLine": null,
+   "story": [
+    "Jeroboam the son of Nebat, an Ephrathite, was a mighty man of valour whom Solomon raised over the forced labour of the house of Joseph (1 Kings 11:26–28). On the road from Jerusalem the prophet Ahijah met him alone in the field, tore the new garment he wore into twelve pieces, and gave Jeroboam ten: God would rend the kingdom out of the hand of Solomon's son for David's sake, yet leave one tribe, and He promised Jeroboam a sure house like David's if he would walk in His ways (1 Kings 11:29–38). Solomon sought to kill him, and Jeroboam fled to Shishak king of Egypt, where he stayed until Solomon's death (1 Kings 11:40).",
+    "At Shechem, when Rehoboam answered the people roughly, the ten tribes withdrew their allegiance and made Jeroboam king over Israel (1 Kings 12:1–20). But Jeroboam feared that if the people went up to sacrifice at Jerusalem their hearts would return to Rehoboam and he would be killed, so he took counsel and made two calves of gold, set one in Bethel and the other in Dan, built houses of high places, made priests of the lowest of the people who were not Levites, and ordained a feast in the eighth month — a month he had devised of his own heart (1 Kings 12:26–33).",
+    "As he stood by the altar at Bethel to burn incense, a man of God out of Judah cried against the altar, and when Jeroboam stretched out his hand against him, the hand dried up so that he could not pull it back; at his plea the man of God entreated the LORD and the hand was restored, and the altar was rent as the sign had foretold (1 Kings 13:1–6). In his later sickness he sent his wife disguised to Ahijah, and the blind prophet named her and pronounced the cutting off of Jeroboam's house, beginning with the child Abijah, who died as she reached the threshold (1 Kings 14:1–17). Jeroboam reigned twenty-two years, and the refrain that follows his name through all the books of the Kings is that he made Israel to sin (1 Kings 14:16)."
+   ],
+   "verses": [
+    {
+     "text": "And he said to Jeroboam, Take thee ten pieces: for thus saith the Lord, the God of Israel, Behold, I will rend the kingdom out of the hand of Solomon, and will give ten tribes to thee:",
+     "ref": "1 Kings 11:31"
+    },
+    {
+     "text": "And it shall be, if thou wilt hearken unto all that I command thee, and wilt walk in my ways, and do that is right in my sight, to keep my statutes and my commandments, as David my servant did; that I will be with thee, and build thee a sure house, as I built for David, and will give Israel unto thee.",
+     "ref": "1 Kings 11:38"
+    },
+    {
+     "text": "Whereupon the king took counsel, and made two calves of gold, and said unto them, It is too much for you to go up to Jerusalem: behold thy gods, O Israel, which brought thee up out of the land of Egypt.",
+     "ref": "1 Kings 12:28"
+    },
+    {
+     "text": "Therefore, behold, I will bring evil upon the house of Jeroboam, and will cut off from Jeroboam him that pisseth against the wall, and him that is shut up and left in Israel, and will take away the remnant of the house of Jeroboam, as a man taketh away dung, till it be all gone.",
+     "ref": "1 Kings 14:10"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 15%",
+   "framePos": "50% 18%",
+   "scenePos": "19% 7%"
+  },
+  {
+   "slug": "ahab",
+   "name": "Ahab",
+   "identity": "He sold himself to work wickedness",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ahab.webp",
+   "scene": "assets/img/people/scene-ahab-vineyard.webp",
+   "sceneCaption": "Elijah in the vineyard — 1 Kings 21",
+   "ownWords": {
+    "text": "And Ahab said to Elijah, Hast thou found me, O mine enemy? And he answered, I have found thee: because thou hast sold thyself to work evil in the sight of the Lord.",
+    "ref": "1 Kings 21:20"
+   },
+   "hallLine": null,
+   "story": [
+    "Ahab the son of Omri reigned over Israel in Samaria twenty-two years, and he did evil in the sight of the LORD above all that were before him: he took to wife Jezebel the daughter of Ethbaal king of the Zidonians, went and served Baal and worshipped him, reared an altar for Baal in the house of Baal he built in Samaria, and made a grove (1 Kings 16:29–33). Scripture's verdict is that he sold himself to work wickedness, whom Jezebel his wife stirred up (1 Kings 21:25).",
+    "In his days Elijah shut the heavens, and at Carmel the prophets of Baal cried in vain while the fire of the LORD fell on the drenched altar and Israel confessed the LORD as God; the rain returned, and Ahab rode to Jezreel ahead of the storm (1 Kings 18). Twice he defeated Benhadad of Syria, at Samaria and at Aphek, but he spared the king God had appointed to utter destruction, made a covenant with him, and was condemned by a prophet for letting go the man out of his hand (1 Kings 20).",
+    "When Naboth the Jezreelite refused to sell him the vineyard by the palace — it was the inheritance of his fathers — Ahab came into his house heavy and displeased and lay on his bed and would eat no bread; Jezebel wrote letters in his name and had Naboth stoned on false charges, and Ahab rose to take possession of the vineyard (1 Kings 21:1–16). There Elijah met him with the word of judgment; and Ahab tore his clothes, put on sackcloth and fasted, so that the evil was deferred to his son's days (1 Kings 21:17–29). The reprieve ended at Ramoth-gilead, where, disguised in battle beside Jehoshaphat, a bow drawn at a venture struck him between the joints of his harness, and he died at evening propped in his chariot, and the dogs licked his blood where his chariot was washed, according to the word of the LORD (1 Kings 22:29–38)."
+   ],
+   "verses": [
+    {
+     "text": "And Ahab the son of Omri did evil in the sight of the Lord above all that were before him.",
+     "ref": "1 Kings 16:30"
+    },
+    {
+     "text": "And it came to pass, when Ahab saw Elijah, that Ahab said unto him, Art thou he that troubleth Israel?",
+     "ref": "1 Kings 18:17"
+    },
+    {
+     "text": "And Ahab said to Elijah, Hast thou found me, O mine enemy? And he answered, I have found thee: because thou hast sold thyself to work evil in the sight of the Lord.",
+     "ref": "1 Kings 21:20"
+    },
+    {
+     "text": "And it came to pass, when Ahab heard those words, that he rent his clothes, and put sackcloth upon his flesh, and fasted, and lay in sackcloth, and went softly.",
+     "ref": "1 Kings 21:27"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 22%",
+   "framePos": "50% 24%",
+   "scenePos": "81% 0%"
+  },
+  {
+   "slug": "jezebel",
+   "name": "Jezebel",
+   "identity": "She wrote the letters, and stole the vineyard",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jezebel.webp",
+   "scene": "assets/img/people/scene-jezebel-window.webp",
+   "sceneCaption": "Painted, at the window — 2 Kings 9",
+   "ownWords": {
+    "text": "And Jezebel his wife said unto him, Dost thou now govern the kingdom of Israel? arise, and eat bread, and let thine heart be merry: I will give thee the vineyard of Naboth the Jezreelite.",
+    "ref": "1 Kings 21:7"
+   },
+   "hallLine": null,
+   "story": [
+    "Jezebel was the daughter of Ethbaal, king of the Zidonians, and Ahab took her to wife when he took Israel's throne (1 Kings 16:31). With her came the worship of Baal in force: Ahab built Baal a house and altar in Samaria, and Jezebel cut off the prophets of the LORD, so that Obadiah hid a hundred of them by fifty in a cave and fed them (1 Kings 18:4). Four hundred and fifty prophets of Baal and four hundred of the groves ate at her table even while the true prophets hid for their lives (1 Kings 18:19).",
+    "After Carmel, when Ahab told her all Elijah had done and how he had slain her prophets, Jezebel sent a messenger to Elijah swearing by her gods that his life would be as theirs by tomorrow — and the prophet who had faced down hundreds fled alone into the wilderness (1 Kings 19:1–3). When Naboth refused Ahab his vineyard and the king lay sulking on his bed, Jezebel asked why his spirit was so sad that he ate no bread, promised him the vineyard herself, and wrote letters in Ahab's name, sealed with his seal, ordering the elders of Jezreel to proclaim a fast, seat Naboth on high, and raise two false witnesses against him; Naboth was carried out and stoned, and she told Ahab to arise and take possession (1 Kings 21:7–16).",
+    "Elijah's sentence named her end: the dogs would eat Jezebel by the wall of Jezreel (1 Kings 21:23). Years after Ahab's death, when Jehu was anointed and rode furiously to Jezreel, Jezebel painted her face and tired her head and looked out at the window, calling down to him as a queen still; Jehu cried to the eunuchs above her, and they threw her down, and her blood was sprinkled on the wall and on the horses, and he trode her under foot (2 Kings 9:30–33). When men went to bury her — for she was a king's daughter — they found no more of her than the skull, the feet, and the palms of her hands, and Jehu knew it for the word of the LORD spoken by Elijah (2 Kings 9:34–37)."
+   ],
+   "verses": [
+    {
+     "text": "Then Jezebel sent a messenger unto Elijah, saying, So let the gods do to me, and more also, if I make not thy life as the life of one of them by to morrow about this time.",
+     "ref": "1 Kings 19:2"
+    },
+    {
+     "text": "And Jezebel his wife said unto him, Dost thou now govern the kingdom of Israel? arise, and eat bread, and let thine heart be merry: I will give thee the vineyard of Naboth the Jezreelite.",
+     "ref": "1 Kings 21:7"
+    },
+    {
+     "text": "But there was none like unto Ahab, which did sell himself to work wickedness in the sight of the Lord, whom Jezebel his wife stirred up.",
+     "ref": "1 Kings 21:25"
+    },
+    {
+     "text": "And when Jehu was come to Jezreel, Jezebel heard of it; and she painted her face, and tired her head, and looked out at a window.",
+     "ref": "2 Kings 9:30"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 25%",
+   "framePos": "50% 26%",
+   "scenePos": "84% 0%"
+  },
+  {
+   "slug": "jehoshaphat",
+   "name": "Jehoshaphat",
+   "identity": "He prayed, and the choir won the battle",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jehoshaphat.webp",
+   "scene": "assets/img/people/scene-jehoshaphat-choir.webp",
+   "sceneCaption": "The choir before the army — 2 Chronicles 20",
+   "ownWords": {
+    "text": "O our God, wilt thou not judge them? for we have no might against this great company that cometh against us; neither know we what to do: but our eyes are upon thee.",
+    "ref": "2 Chronicles 20:12"
+   },
+   "hallLine": null,
+   "story": [
+    "Jehoshaphat the son of Asa began to reign over Judah at thirty-five years old, and he walked in the first ways of his father David and sought to the God of his father (2 Chronicles 17:1–4). His heart was lifted up in the ways of the LORD: he took away the high places and groves out of Judah, and in the third year of his reign he sent his princes, with Levites and priests, through all the cities of Judah, carrying the book of the law of the LORD and teaching the people (2 Chronicles 17:6–9). The fear of the LORD fell on the kingdoms round about, and Jehoshaphat waxed great exceedingly, with mighty men of valour numbered by their families (2 Chronicles 17:10–19).",
+    "His one entanglement was with Ahab: joined by marriage, he went down to Samaria and agreed to Ramoth-gilead, though he insisted on enquiring of the LORD besides the four hundred court prophets, and Micaiah's true word was given and ignored (2 Chronicles 18). In the battle Ahab disguised himself while Jehoshaphat wore his robes, and when the captains of the chariots mistook him for Israel's king and surrounded him, Jehoshaphat cried out and the LORD helped him (2 Chronicles 18:31). Home in peace, he was met by Jehu the seer and rebuked for helping the ungodly (2 Chronicles 19:2) — and he answered by going out among the people again, setting judges through the land and charging them to judge not for man but for the LORD (2 Chronicles 19:4–11).",
+    "Then a great multitude — Moab, Ammon, and others — came against him, and Jehoshaphat feared and proclaimed a fast throughout Judah; standing in the house of the LORD before all the congregation, he prayed as a king who confessed he had no might and knew not what to do, but whose eyes were on God (2 Chronicles 20:3–12). The answer came by Jahaziel: the battle was not theirs but God's, and they would not need to fight. In the morning Jehoshaphat appointed singers to go before the army praising the LORD, and when they began to sing, the enemy hosts turned on one another and destroyed themselves; Judah found only dead bodies and spoil so rich it took three days to gather, in the valley they named Berachah (2 Chronicles 20:13–30). His late ship alliance with Ahaziah at Ezion-geber was rebuked and the ships broken (2 Chronicles 20:35–37)."
+   ],
+   "verses": [
+    {
+     "text": "And the Lord was with Jehoshaphat, because he walked in the first ways of his father David, and sought not unto Baalim;",
+     "ref": "2 Chronicles 17:3"
+    },
+    {
+     "text": "And said to the judges, Take heed what ye do: for ye judge not for man, but for the Lord, who is with you in the judgment.",
+     "ref": "2 Chronicles 19:6"
+    },
+    {
+     "text": "O our God, wilt thou not judge them? for we have no might against this great company that cometh against us; neither know we what to do: but our eyes are upon thee.",
+     "ref": "2 Chronicles 20:12"
+    },
+    {
+     "text": "And he said, Hearken ye, all Judah, and ye inhabitants of Jerusalem, and thou king Jehoshaphat, Thus saith the Lord unto you, Be not afraid nor dismayed by reason of this great multitude; for the battle is not yours, but God’s.",
+     "ref": "2 Chronicles 20:15"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 19%",
+   "framePos": "50% 21%",
+   "scenePos": "76% 40%"
+  },
+  {
+   "slug": "naaman",
+   "name": "Naaman",
+   "identity": "He dipped seven times, and was clean",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-naaman.webp",
+   "scene": "assets/img/people/scene-naaman-jordan.webp",
+   "sceneCaption": "Seven times in the Jordan — 2 Kings 5",
+   "ownWords": {
+    "text": "And he returned to the man of God, he and all his company, and came, and stood before him: and he said, Behold, now I know that there is no God in all the earth, but in Israel: now therefore, I pray thee, take a blessing of thy servant.",
+    "ref": "2 Kings 5:15"
+   },
+   "hallLine": null,
+   "story": [
+    "Naaman was captain of the host of the king of Syria, a great man with his master and honourable, because by him the LORD had given deliverance unto Syria; he was also a mighty man in valour, but he was a leper (2 Kings 5:1). In his house served a little Israelite maid, carried away captive, who told her mistress of the prophet in Samaria who would recover him of his leprosy (2 Kings 5:2–3).",
+    "Naaman came to Elisha's house with his horses and his chariot and a great gift, expecting the prophet to stand and call on the name of the LORD; instead a messenger sent him to wash in the Jordan seven times, and Naaman went away in a rage at the lowly river (2 Kings 5:9–12). His servants persuaded him to the simple word, and he dipped himself seven times in Jordan; his flesh came again like unto the flesh of a little child, and he was clean (2 Kings 5:13–14).",
+    "He returned to the man of God and confessed that there was no God in all the earth but in Israel, and when Elisha refused his gift he asked for two mules' burden of earth, that he might sacrifice to no other god (2 Kings 5:15–17). Pardoned beforehand for the duty that would take him bowing into the house of Rimmon at his master's side, he departed from Elisha in peace (2 Kings 5:18–19)."
+   ],
+   "verses": [
+    {
+     "text": "Now Naaman, captain of the host of the king of Syria, was a great man with his master, and honourable, because by him the Lord had given deliverance unto Syria: he was also a mighty man in valour, but he was a leper.",
+     "ref": "2 Kings 5:1"
+    },
+    {
+     "text": "Then went he down, and dipped himself seven times in Jordan, according to the saying of the man of God: and his flesh came again like unto the flesh of a little child, and he was clean.",
+     "ref": "2 Kings 5:14"
+    },
+    {
+     "text": "And he returned to the man of God, he and all his company, and came, and stood before him: and he said, Behold, now I know that there is no God in all the earth, but in Israel: now therefore, I pray thee, take a blessing of thy servant.",
+     "ref": "2 Kings 5:15"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 11%",
+   "framePos": "50% 14%",
+   "scenePos": "49% 7%"
+  },
+  {
+   "slug": "jehu",
+   "name": "Jehu",
+   "identity": "He drove furiously, and purged with blood",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jehu.webp",
+   "scene": "assets/img/people/scene-jehu-chariot.webp",
+   "sceneCaption": "The furious driving to Jezreel — 2 Kings 9",
+   "ownWords": {
+    "text": "And he said, Come with me, and see my zeal for the Lord. So they made him ride in his chariot.",
+    "ref": "2 Kings 10:16"
+   },
+   "hallLine": null,
+   "story": [
+    "Jehu the son of Jehoshaphat was a captain of Israel's host at Ramoth-gilead when a young prophet sent by Elisha poured oil on his head and declared him king over Israel, charged to smite the house of Ahab (2 Kings 9:1–10). The captains who sat with him spread their garments under him on the top of the stairs, blew with trumpets, and proclaimed him king (2 Kings 9:13).",
+    "He drove toward Jezreel so furiously that the watchman on the tower knew the driving for Jehu's before he knew the man (2 Kings 9:20). King Joram, who came out to meet him, fell by Jehu's own bow, and Ahaziah of Judah was struck down in his flight (2 Kings 9:23–27); Jezebel, who had painted her face and tired her head and looked out at the window, was thrown down at his word, and the dogs ate her, as Elijah had spoken (2 Kings 9:30–37).",
+    "Jehu cut off all that remained of the house of Ahab, and gathered the worshippers of Baal into their temple and destroyed them and broke down Baal's image and house, so that Baal was destroyed out of Israel (2 Kings 10:11; 10:18–28). The LORD commended the execution of His word against Ahab's house and promised his children to the fourth generation on the throne; yet Jehu took no heed to walk in the law with all his heart, and the golden calves at Bethel and Dan stood (2 Kings 10:30–31)."
+   ],
+   "verses": [
+    {
+     "text": "And the watchman told, saying, He came even unto them, and cometh not again: and the driving is like the driving of Jehu the son of Nimshi; for he driveth furiously.",
+     "ref": "2 Kings 9:20"
+    },
+    {
+     "text": "And Jehu drew a bow with his full strength, and smote Jehoram between his arms, and the arrow went out at his heart, and he sunk down in his chariot.",
+     "ref": "2 Kings 9:24"
+    },
+    {
+     "text": "And he said, Come with me, and see my zeal for the Lord. So they made him ride in his chariot.",
+     "ref": "2 Kings 10:16"
+    },
+    {
+     "text": "And the Lord said unto Jehu, Because thou hast done well in executing that which is right in mine eyes, and hast done unto the house of Ahab according to all that was in mine heart, thy children of the fourth generation shall sit on the throne of Israel.",
+     "ref": "2 Kings 10:30"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 13%",
+   "framePos": "50% 15%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "hezekiah",
+   "name": "Hezekiah",
+   "identity": "He spread the letter before the Lord",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-hezekiah.webp",
+   "scene": "assets/img/people/scene-hezekiah-letter.webp",
+   "sceneCaption": "The letter spread before the Lord — 2 Kings 19",
+   "ownWords": {
+    "text": "And Hezekiah prayed before the Lord, and said, O Lord God of Israel, which dwellest between the cherubims, thou art the God, even thou alone, of all the kingdoms of the earth; thou hast made heaven and earth.",
+    "ref": "2 Kings 19:15"
+   },
+   "hallLine": null,
+   "story": [
+    "Hezekiah began to reign at twenty-five years old, and did that which was right in the sight of the LORD: he removed the high places, brake the images and the brazen serpent, and trusted in the God of Israel as no king before him or after him (2 Kings 18:1–6). In his fourteenth year Sennacherib king of Assyria took all the fenced cities of Judah and came up against Jerusalem, and his spokesman mocked the living God before the men on the wall (2 Kings 18:13; 18:19–35).",
+    "When the letter of the Assyrian king was put into his hands, Hezekiah went up into the house of the LORD and spread it before the LORD, and prayed for deliverance, that all the kingdoms of the earth might know that the LORD alone is God (2 Kings 19:14–19). That night the angel of the LORD went out and smote in the camp of the Assyrians a hundred fourscore and five thousand, and Sennacherib departed and returned to Nineveh (2 Kings 19:35–36).",
+    "In those days Hezekiah was sick unto death, and wept sore at the prophet's word; before Isaiah was gone out into the middle court, the word of the LORD came again, and fifteen years were added to his days (2 Kings 20:1–6). He showed the envoys of Babylon all the treasures of his house, and heard from Isaiah that all would one day be carried away to Babylon; then Hezekiah slept with his fathers, and Manasseh his son reigned in his stead (2 Kings 20:12–21)."
+   ],
+   "verses": [
+    {
+     "text": "He trusted in the Lord God of Israel; so that after him was none like him among all the kings of Judah, nor any that were before him.",
+     "ref": "2 Kings 18:5"
+    },
+    {
+     "text": "And Hezekiah received the letter of the hand of the messengers, and read it: and Hezekiah went up into the house of the Lord, and spread it before the Lord.",
+     "ref": "2 Kings 19:14"
+    },
+    {
+     "text": "Now therefore, O Lord our God, I beseech thee, save thou us out of his hand, that all the kingdoms of the earth may know that thou art the Lord God, even thou only.",
+     "ref": "2 Kings 19:19"
+    },
+    {
+     "text": "And I will add unto thy days fifteen years; and I will deliver thee and this city out of the hand of the king of Assyria; and I will defend this city for mine own sake, and for my servant David’s sake.",
+     "ref": "2 Kings 20:6"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 21%",
+   "framePos": "50% 23%",
+   "scenePos": "10% 25%"
+  },
+  {
+   "slug": "josiah",
+   "name": "Josiah",
+   "identity": "The book was found, and he tore his clothes",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-josiah.webp",
+   "scene": "assets/img/people/scene-josiah-book.webp",
+   "sceneCaption": "The book of the law found — 2 Kings 22",
+   "ownWords": {
+    "text": "Go ye, enquire of the Lord for me, and for the people, and for all Judah, concerning the words of this book that is found: for great is the wrath of the Lord that is kindled against us, because our fathers have not hearkened unto the words of this book, to do according unto all that which is written concerning us.",
+    "ref": "2 Kings 22:13"
+   },
+   "hallLine": null,
+   "story": [
+    "Josiah was eight years old when he began to reign, and he did that which was right in the sight of the LORD, and walked in all the way of David his father (2 Kings 22:1–2). In his eighteenth year, while the house of the LORD was being repaired, Hilkiah the high priest found the book of the law; when the words of the book were read before the king, Josiah rent his clothes, for great was the wrath kindled against Judah because their fathers had not kept them (2 Kings 22:8–13).",
+    "He gathered all the elders of Judah and Jerusalem, went up into the house of the LORD, and stood by a pillar and made a covenant before the LORD, to walk after Him and keep His commandments with all his heart and all his soul; and all the people stood to the covenant (2 Kings 23:1–3). Then he purged the land — the vessels made for Baal, the idolatrous priests, the high places from Geba to Beersheba, and Topheth in the valley of the son of Hinnom (2 Kings 23:4–14).",
+    "He kept a passover to the LORD in Jerusalem such as had not been holden from the days of the judges that judged Israel (2 Kings 23:21–23). Scripture's verdict on him stands above his whole house: like unto him was there no king before him, that turned to the LORD with all his heart, and with all his soul, and with all his might (2 Kings 23:25). Pharaoh-nechoh slew him at Megiddo when he went against him, and his servants carried him dead in a chariot to Jerusalem, and buried him in his own sepulchre (2 Kings 23:29–30)."
+   ],
+   "verses": [
+    {
+     "text": "And he did that which was right in the sight of the Lord, and walked in all the way of David his father, and turned not aside to the right hand or to the left.",
+     "ref": "2 Kings 22:2"
+    },
+    {
+     "text": "And it came to pass, when the king had heard the words of the book of the law, that he rent his clothes.",
+     "ref": "2 Kings 22:11"
+    },
+    {
+     "text": "And the king stood by a pillar, and made a covenant before the Lord, to walk after the Lord, and to keep his commandments and his testimonies and his statutes with all their heart and all their soul, to perform the words of this covenant that were written in this book. And all the people stood to the covenant.",
+     "ref": "2 Kings 23:3"
+    },
+    {
+     "text": "And like unto him was there no king before him, that turned to the Lord with all his heart, and with all his soul, and with all his might, according to all the law of Moses; neither after him arose there any like him.",
+     "ref": "2 Kings 23:25"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 21%",
+   "framePos": "50% 23%",
+   "scenePos": "86% 0%"
+  },
+  {
+   "slug": "queen-of-sheba",
+   "name": "Queen of Sheba",
+   "identity": "The half was not told her",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-queen-of-sheba.webp",
+   "scene": "assets/img/people/scene-queen-of-sheba-throne.webp",
+   "sceneCaption": "Before Solomon in all his glory — 1 Kings 10",
+   "ownWords": {
+    "text": "Howbeit I believed not the words, until I came, and mine eyes had seen it: and, behold, the half was not told me: thy wisdom and prosperity exceedeth the fame which I heard.",
+    "ref": "1 Kings 10:7"
+   },
+   "hallLine": null,
+   "story": [
+    "The queen of Sheba heard of the fame of Solomon concerning the name of the LORD, and came to Jerusalem to prove him with hard questions, with a very great train, and camels that bare spices, and very much gold, and precious stones (1 Kings 10:1–2). She communed with Solomon of all that was in her heart, and there was nothing hid from the king which he told her not (1 Kings 10:3).",
+    "She saw all Solomon's wisdom, and the house that he had built, and the meat of his table, and the sitting of his servants, and the attendance of his ministers, and their apparel, and his ascent by which he went up into the house of the LORD — and there was no more spirit in her (1 Kings 10:4–5). She confessed that the report she had heard in her own land was a true report, and that the half of his wisdom and prosperity had not been told her (1 Kings 10:6–7).",
+    "She gave the king an hundred and twenty talents of gold, and of spices very great store, and precious stones; and king Solomon gave the queen of Sheba all her desire, whatsoever she asked, beside that which Solomon gave her of his royal bounty (1 Kings 10:10; 10:13). So she turned and went to her own country, she and her servants — the queen who came with hard questions, and went home blessing the God of Israel, whose name had drawn her from the ends of the earth (1 Kings 10:9; 10:13)."
+   ],
+   "verses": [
+    {
+     "text": "And when the queen of Sheba heard of the fame of Solomon concerning the name of the Lord, she came to prove him with hard questions.",
+     "ref": "1 Kings 10:1"
+    },
+    {
+     "text": "And the meat of his table, and the sitting of his servants, and the attendance of his ministers, and their apparel, and his cupbearers, and his ascent by which he went up unto the house of the Lord; there was no more spirit in her.",
+     "ref": "1 Kings 10:5"
+    },
+    {
+     "text": "Howbeit I believed not the words, until I came, and mine eyes had seen it: and, behold, the half was not told me: thy wisdom and prosperity exceedeth the fame which I heard.",
+     "ref": "1 Kings 10:7"
+    },
+    {
+     "text": "And she gave the king an hundred and twenty talents of gold, and of spices very great store, and precious stones: there came no more such abundance of spices as these which the queen of Sheba gave to king Solomon.",
+     "ref": "1 Kings 10:10"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 13%",
+   "framePos": "50% 16%",
+   "scenePos": "13% 0%"
+  },
+  {
+   "slug": "hosea",
+   "name": "Hosea",
+   "identity": "His marriage became the message",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-hosea.webp",
+   "scene": "assets/img/people/scene-hosea-market.webp",
+   "sceneCaption": "Silver and barley, measured out — Hosea 3",
+   "ownWords": {
+    "text": "And I said unto her, Thou shalt abide for me many days; thou shalt not play the harlot, and thou shalt not be for another man: so will I also be for thee.",
+    "ref": "Hosea 3:3"
+   },
+   "hallLine": null,
+   "story": [
+    "The word of the LORD came to Hosea the son of Beeri in the days of Jeroboam the son of Joash, king of Israel, and its first command made the prophet's own house the sign: he was to take a wife whose unfaithfulness would picture the land's great departure from the LORD (Hosea 1:1–2). He went and took Gomer the daughter of Diblaim, and her children were named by God's own word — Jezreel, Lo-ruhamah, and Lo-ammi — a sentence spoken over the nation (Hosea 1:3–9).",
+    "Through the prophet's broken marriage the LORD pleaded with His people as with a wife who had gone after her lovers and forgotten whose hand had given her the corn and the wine (Hosea 2:2–8). Yet the same word promised to allure her into the wilderness and speak comfortably to her, to make the valley of Achor a door of hope, and to betroth her to Himself for ever in righteousness, in judgment, in lovingkindness and in mercies (Hosea 2:14–20).",
+    "Then came the command that turned the sign toward mercy: Hosea was to go yet and love the woman again, according to the love of the LORD toward the children of Israel (Hosea 3:1). He bought her for fifteen pieces of silver, and for an homer of barley and an half homer of barley, and brought her home to abide many days — the picture of Israel's long waiting without king or sacrifice, and of their return to seek the LORD their God, and David their king, in the latter days (Hosea 3:2–5)."
+   ],
+   "verses": [
+    {
+     "text": "The beginning of the word of the Lord by Hosea. And the Lord said to Hosea, Go, take unto thee a wife of whoredoms and children of whoredoms: for the land hath committed great whoredom, departing from the Lord.",
+     "ref": "Hosea 1:2"
+    },
+    {
+     "text": "Then said the Lord unto me, Go yet, love a woman beloved of her friend, yet an adulteress, according to the love of the Lord toward the children of Israel, who look to other gods, and love flagons of wine.",
+     "ref": "Hosea 3:1"
+    },
+    {
+     "text": "So I bought her to me for fifteen pieces of silver, and for an homer of barley, and an half homer of barley:",
+     "ref": "Hosea 3:2"
+    },
+    {
+     "text": "And I said unto her, Thou shalt abide for me many days; thou shalt not play the harlot, and thou shalt not be for another man: so will I also be for thee.",
+     "ref": "Hosea 3:3"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 26%",
+   "framePos": "50% 27%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "gomer",
+   "name": "Gomer",
+   "identity": "Bought back for fifteen pieces of silver",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-gomer.webp",
+   "scene": "assets/img/people/scene-gomer-bought-back.webp",
+   "sceneCaption": "Bought back, and brought home — Hosea 3",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Gomer the daughter of Diblaim was taken in marriage by the prophet Hosea at the beginning of the word of the LORD to him, that her life might become the sign of Israel's unfaithfulness and of God's pursuing love (Hosea 1:2–3). She conceived and bare him a son, and the LORD named the child Jezreel, for the blood of Jezreel that He would yet avenge upon the house of Jehu (Hosea 1:4–5).",
+    "She bare a daughter, and God called her name Lo-ruhamah — no mercy — and conceived again and bare a son called Lo-ammi — not my people — so that the prophet's own household preached the sentence Israel had earned (Hosea 1:6–9). In the LORD's pleading over His faithless wife, her way is hedged up with thorns and her lovers are taken from her sight, until she should say she would go and return to her first husband, for then was it better with her than now (Hosea 2:6–7).",
+    "Scripture gives Gomer no words of her own; her page is the sign, not the speech. When Hosea was commanded to love her again, according to the love of the LORD toward the children of Israel, he bought her to himself for fifteen pieces of silver and for barley, and she abode with him many days (Hosea 3:1–3). Her silence in the record is itself part of the sign: all the seeking in her story is on the side of the husband who came for her."
+   ],
+   "verses": [
+    {
+     "text": "So he went and took Gomer the daughter of Diblaim; which conceived, and bare him a son.",
+     "ref": "Hosea 1:3"
+    },
+    {
+     "text": "Then said the Lord unto me, Go yet, love a woman beloved of her friend, yet an adulteress, according to the love of the Lord toward the children of Israel, who look to other gods, and love flagons of wine.",
+     "ref": "Hosea 3:1"
+    },
+    {
+     "text": "So I bought her to me for fifteen pieces of silver, and for an homer of barley, and an half homer of barley:",
+     "ref": "Hosea 3:2"
+    },
+    {
+     "text": "And I said unto her, Thou shalt abide for me many days; thou shalt not play the harlot, and thou shalt not be for another man: so will I also be for thee.",
+     "ref": "Hosea 3:3"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 20%",
+   "framePos": "50% 22%",
+   "scenePos": "0% 7%"
+  },
+  {
+   "slug": "ezekiel",
+   "name": "Ezekiel",
+   "identity": "He saw wheels, bones, and a river",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ezekiel.webp",
+   "scene": "assets/img/people/scene-ezekiel-bones.webp",
+   "sceneCaption": "The valley of dry bones — Ezekiel 37",
+   "ownWords": {
+    "text": "And he said unto me, Son of man, can these bones live? And I answered, O Lord God, thou knowest.",
+    "ref": "Ezekiel 37:3"
+   },
+   "hallLine": null,
+   "story": [
+    "Ezekiel the priest, the son of Buzi, was among the captives by the river of Chebar in the land of the Chaldeans, when the heavens were opened and he saw visions of God (Ezekiel 1:1–3). He saw the four living creatures and the wheels that moved with them, and above the firmament the likeness of a throne and the appearance of the glory of the LORD, and he fell upon his face; then the Spirit set him upon his feet and sent him to a rebellious house, and he ate the roll of a book that was written within and without with lamentations, and mourning, and woe (Ezekiel 1:15–28; 2:1–3:3).",
+    "He was made a watchman unto the house of Israel, charged to hear the word at God's mouth and give them warning from Him (Ezekiel 3:17). His sign-acts preached to the exiles who sat with him at Tel-abib; and when his wife, the desire of his eyes, was taken away at a stroke, he did as he was commanded and made no mourning, for Ezekiel was unto them for a sign (Ezekiel 24:15–24).",
+    "The hand of the LORD set him down in the midst of a valley full of bones, very many and very dry, and asked him whether these bones could live; he answered that the Lord GOD alone knew (Ezekiel 37:1–3). He prophesied as he was commanded, and the bones came together, bone to his bone, and the breath came into them, and they lived and stood upon their feet, an exceeding great army — the promise that God would open the graves of His people, put His Spirit in them, and place them in their own land (Ezekiel 37:4–14)."
+   ],
+   "verses": [
+    {
+     "text": "The word of the Lord came expressly unto Ezekiel the priest, the son of Buzi, in the land of the Chaldeans by the river Chebar; and the hand of the Lord was there upon him.",
+     "ref": "Ezekiel 1:3"
+    },
+    {
+     "text": "Son of man, I have made thee a watchman unto the house of Israel: therefore hear the word at my mouth, and give them warning from me.",
+     "ref": "Ezekiel 3:17"
+    },
+    {
+     "text": "Thus Ezekiel is unto you a sign: according to all that he hath done shall ye do: and when this cometh, ye shall know that I am the Lord God.",
+     "ref": "Ezekiel 24:24"
+    },
+    {
+     "text": "And he said unto me, Son of man, can these bones live? And I answered, O Lord God, thou knowest.",
+     "ref": "Ezekiel 37:3"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 29%",
+   "framePos": "50% 30%",
+   "scenePos": "53% 27%"
+  },
+  {
+   "slug": "nebuchadnezzar",
+   "name": "Nebuchadnezzar",
+   "identity": "The king who ate grass like an ox",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-nebuchadnezzar.webp",
+   "scene": "assets/img/people/scene-nebuchadnezzar-babylon.webp",
+   "sceneCaption": "The king above great Babylon — Daniel 4",
+   "ownWords": {
+    "text": "The king spake, and said, Is not this great Babylon, that I have built for the house of the kingdom by the might of my power, and for the honour of my majesty?",
+    "ref": "Daniel 4:30"
+   },
+   "hallLine": null,
+   "story": [
+    "Nebuchadnezzar, king of Babylon, came against Jerusalem and carried its king and the vessels of the house of God into his own land, and in the end left Zedekiah blinded, the city burned and the temple broken (2 Kings 24–25). Among the captives brought to Babylon for training in the king's court were Daniel and his three companions, youths of Judah in whom was no blemish (Daniel 1:1–6).",
+    "His dream of a great image troubled him, and when Daniel made known both the dream and its interpretation, the king fell on his face and acknowledged that Daniel's God was a God of gods and a revealer of secrets (Daniel 2:46–47). Yet the same king raised a golden image in the plain of Dura and commanded all peoples to fall down and worship it; when the three Hebrews would not, they were cast into the burning fiery furnace and delivered, and the king blessed their God (Daniel 3).",
+    "A second dream warned him of pride, and twelve months later, walking in the palace of Babylon, he boasted of the great city his own power had built — and a voice fell from heaven, and he was driven from men and ate grass as oxen, until he learned that the Most High rules in the kingdom of men (Daniel 4:28–33). At the end of the days his reason returned, he blessed and honoured the King of heaven, and his kingdom was restored to him with excellent majesty (Daniel 4:34–37)."
+   ],
+   "verses": [
+    {
+     "text": "The king answered unto Daniel, and said, Of a truth it is, that your God is a God of gods, and a Lord of kings, and a revealer of secrets, seeing thou couldest reveal this secret.",
+     "ref": "Daniel 2:47"
+    },
+    {
+     "text": "Then Nebuchadnezzar spake, and said, Blessed be the God of Shadrach, Meshach, and Abed–nego, who hath sent his angel, and delivered his servants that trusted in him, and have changed the king’s word, and yielded their bodies, that they might not serve nor worship any god, except their own God.",
+     "ref": "Daniel 3:28"
+    },
+    {
+     "text": "The king spake, and said, Is not this great Babylon, that I have built for the house of the kingdom by the might of my power, and for the honour of my majesty?",
+     "ref": "Daniel 4:30"
+    },
+    {
+     "text": "Now I Nebuchadnezzar praise and extol and honour the King of heaven, all whose works are truth, and his ways judgment: and those that walk in pride he is able to abase.",
+     "ref": "Daniel 4:37"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 31%",
+   "framePos": "50% 33%",
+   "scenePos": "16% 0%"
+  },
+  {
+   "slug": "shadrach",
+   "name": "Shadrach",
+   "identity": "He would not bow, and the fire obeyed",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-shadrach.webp",
+   "scene": "assets/img/people/scene-shadrach-furnace.webp",
+   "sceneCaption": "Walking in the midst of the fire — Daniel 3",
+   "ownWords": {
+    "text": "Shadrach, Meshach, and Abed–nego, answered and said to the king, O Nebuchadnezzar, we are not careful to answer thee in this matter. If it be so, our God whom we serve is able to deliver us from the burning fiery furnace, and he will deliver us out of thine hand, O king. But if not, be it known unto thee, O king, that we will not serve thy gods, nor worship the golden image which thou hast set up.",
+    "ref": "Daniel 3:16–18"
+   },
+   "hallLine": null,
+   "story": [
+    "Shadrach was the name the prince of the eunuchs gave to Hananiah of Judah, one of the youths carried to Babylon in the first captivity and chosen, without blemish and well favoured, to be taught the learning and the tongue of the Chaldeans (Daniel 1:3–7). With Daniel, Meshach and Abednego he was among those who would not defile themselves with the king's meat, and at the end of their training God had given them knowledge and skill, and they stood before the king (Daniel 1:15–19).",
+    "When Nebuchadnezzar set up the golden image in the plain of Dura and commanded every people to fall down at the sound of the music, Shadrach and his two companions did not bow, and certain Chaldeans accused them to the king (Daniel 3:8–12). Brought before him and given the chance again, the three answered together that their God was able to deliver them, and that even if he did not, they would not serve the king's gods nor worship the image he had set up (Daniel 3:16–18).",
+    "Bound in their coats and hats and garments, they were cast into a furnace heated seven times hotter than usual, so hot that the flame slew the men who threw them in (Daniel 3:21–23). The king rose astonished: he saw four men loose, walking in the midst of the fire unhurt, and the form of the fourth like the Son of God (Daniel 3:24–25). Shadrach came out with no smell of fire upon him, and the king blessed his God and promoted him in the province of Babylon (Daniel 3:27–30)."
+   ],
+   "verses": [
+    {
+     "text": "As for these four children, God gave them knowledge and skill in all learning and wisdom: and Daniel had understanding in all visions and dreams.",
+     "ref": "Daniel 1:17"
+    },
+    {
+     "text": "Then Daniel requested of the king, and he set Shadrach, Meshach, and Abed–nego, over the affairs of the province of Babylon: but Daniel sat in the gate of the king.",
+     "ref": "Daniel 2:49"
+    },
+    {
+     "text": "If it be so, our God whom we serve is able to deliver us from the burning fiery furnace, and he will deliver us out of thine hand, O king.",
+     "ref": "Daniel 3:17"
+    },
+    {
+     "text": "But if not, be it known unto thee, O king, that we will not serve thy gods, nor worship the golden image which thou hast set up.",
+     "ref": "Daniel 3:18"
+    },
+    {
+     "text": "Then Nebuchadnezzar came near to the mouth of the burning fiery furnace, and spake, and said, Shadrach, Meshach, and Abed–nego, ye servants of the most high God, come forth, and come hither. Then Shadrach, Meshach, and Abed–nego, came forth of the midst of the fire.",
+     "ref": "Daniel 3:26"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 25%",
+   "framePos": "50% 27%",
+   "scenePos": "53% 7%"
+  },
+  {
+   "slug": "meshach",
+   "name": "Meshach",
+   "identity": "He would not bow, and the fire obeyed",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-meshach.webp",
+   "scene": "assets/img/people/scene-meshach-image.webp",
+   "sceneCaption": "Standing while the plain bowed — Daniel 3",
+   "ownWords": {
+    "text": "Shadrach, Meshach, and Abed–nego, answered and said to the king, O Nebuchadnezzar, we are not careful to answer thee in this matter. If it be so, our God whom we serve is able to deliver us from the burning fiery furnace, and he will deliver us out of thine hand, O king. But if not, be it known unto thee, O king, that we will not serve thy gods, nor worship the golden image which thou hast set up.",
+    "ref": "Daniel 3:16–18"
+   },
+   "hallLine": null,
+   "story": [
+    "Meshach was the Babylonian name given to Mishael of Judah, taken from Jerusalem among the youths chosen for the king's court and renamed with his companions by the prince of the eunuchs (Daniel 1:3–7). He shared the resolve against the king's portion and the training that followed, and God gave the four knowledge and understanding in all learning and wisdom (Daniel 1:17). At Daniel's request the king set Meshach, with Shadrach and Abednego, over the affairs of the province of Babylon, while Daniel sat in the gate of the king (Daniel 2:49).",
+    "On the plain of Dura the heralds cried the command that every nation fall down before the golden image, and when the music sounded, the princes and peoples bowed — but Meshach and his companions stood, and the Chaldeans who accused them named all three to the king (Daniel 3:1–12). Their answer was made together and without careful rehearsal: their God was able to deliver them from the furnace, and if not, they still would not serve other gods (Daniel 3:16–18).",
+    "Meshach was bound and cast into the fire with the others, and the fire that killed their executioners had no power over them — the king himself called them out of the furnace by name as servants of the Most High God (Daniel 3:22–28). Their hair was not singed, their coats unchanged, no smell of fire had passed on them; and Nebuchadnezzar decreed that no people should speak anything amiss against their God, and promoted them in the province (Daniel 3:27–30)."
+   ],
+   "verses": [
+    {
+     "text": "As for these four children, God gave them knowledge and skill in all learning and wisdom: and Daniel had understanding in all visions and dreams.",
+     "ref": "Daniel 1:17"
+    },
+    {
+     "text": "Then Daniel requested of the king, and he set Shadrach, Meshach, and Abed–nego, over the affairs of the province of Babylon: but Daniel sat in the gate of the king.",
+     "ref": "Daniel 2:49"
+    },
+    {
+     "text": "But if not, be it known unto thee, O king, that we will not serve thy gods, nor worship the golden image which thou hast set up.",
+     "ref": "Daniel 3:18"
+    },
+    {
+     "text": "Then Nebuchadnezzar spake, and said, Blessed be the God of Shadrach, Meshach, and Abed–nego, who hath sent his angel, and delivered his servants that trusted in him, and have changed the king’s word, and yielded their bodies, that they might not serve nor worship any god, except their own God.",
+     "ref": "Daniel 3:28"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 26%",
+   "framePos": "50% 27%",
+   "scenePos": "20% 0%"
+  },
+  {
+   "slug": "abednego",
+   "name": "Abednego",
+   "identity": "He would not bow, and the fire obeyed",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-abednego.webp",
+   "scene": "assets/img/people/scene-abednego-furnace.webp",
+   "sceneCaption": "Out of the furnace, unharmed — Daniel 3",
+   "ownWords": {
+    "text": "Shadrach, Meshach, and Abed–nego, answered and said to the king, O Nebuchadnezzar, we are not careful to answer thee in this matter. If it be so, our God whom we serve is able to deliver us from the burning fiery furnace, and he will deliver us out of thine hand, O king. But if not, be it known unto thee, O king, that we will not serve thy gods, nor worship the golden image which thou hast set up.",
+    "ref": "Daniel 3:16–18"
+   },
+   "hallLine": null,
+   "story": [
+    "Abednego was the name given in Babylon to Azariah of Judah, one of the four youths of the captivity whom God brought into favour in the court of Nebuchadnezzar (Daniel 1:3–7). He kept the same resolve as Daniel and his friends over the king's meat and wine, and at the proving the four were found fairer in countenance than those who ate of the king's portion, and ten times wiser than all the magicians and astrologers of the realm (Daniel 1:15–20).",
+    "When the accusation came that the three Jews had neither regarded the king's decree nor worshipped his image, Abednego stood in the same refusal, and the three spoke their joint answer before the furious king: they were not careful to answer him in this matter, for the God they served was able to deliver them — and would, or would not, but they would not bow (Daniel 3:12–18). The king commanded the furnace heated sevenfold and the three bound and thrown in (Daniel 3:19–21).",
+    "In the fire the king saw them loosed and walking, and a fourth with them, and he came near to the mouth of the furnace and called Abednego and his companions out by name (Daniel 3:25–26). The princes and governors gathered and saw that the fire had had no power over their bodies; and the king blessed the God of Shadrach, Meshach and Abednego, who had sent his angel and delivered the servants who trusted in him (Daniel 3:27–28)."
+   ],
+   "verses": [
+    {
+     "text": "As for these four children, God gave them knowledge and skill in all learning and wisdom: and Daniel had understanding in all visions and dreams.",
+     "ref": "Daniel 1:17"
+    },
+    {
+     "text": "Then Daniel requested of the king, and he set Shadrach, Meshach, and Abed–nego, over the affairs of the province of Babylon: but Daniel sat in the gate of the king.",
+     "ref": "Daniel 2:49"
+    },
+    {
+     "text": "But if not, be it known unto thee, O king, that we will not serve thy gods, nor worship the golden image which thou hast set up.",
+     "ref": "Daniel 3:18"
+    },
+    {
+     "text": "Then Nebuchadnezzar came near to the mouth of the burning fiery furnace, and spake, and said, Shadrach, Meshach, and Abed–nego, ye servants of the most high God, come forth, and come hither. Then Shadrach, Meshach, and Abed–nego, came forth of the midst of the fire.",
+     "ref": "Daniel 3:26"
+    },
+    {
+     "text": "Then Nebuchadnezzar spake, and said, Blessed be the God of Shadrach, Meshach, and Abed–nego, who hath sent his angel, and delivered his servants that trusted in him, and have changed the king’s word, and yielded their bodies, that they might not serve nor worship any god, except their own God.",
+     "ref": "Daniel 3:28"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 28%",
+   "framePos": "50% 30%",
+   "scenePos": "45% 0%"
+  },
+  {
+   "slug": "mordecai",
+   "name": "Mordecai",
+   "identity": "He would not bow, and the gallows turned",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-mordecai.webp",
+   "scene": "assets/img/people/scene-mordecai-horse.webp",
+   "sceneCaption": "On the king's horse, in royal apparel — Esther 6",
+   "ownWords": {
+    "text": "For if thou altogether holdest thy peace at this time, then shall there enlargement and deliverance arise to the Jews from another place; but thou and thy father’s house shall be destroyed: and who knoweth whether thou art come to the kingdom for such a time as this?",
+    "ref": "Esther 4:14"
+   },
+   "hallLine": null,
+   "story": [
+    "Mordecai was a Jew of the tribe of Benjamin living in Shushan the palace, who had been carried from Jerusalem in the captivity with Jeconiah king of Judah; he had brought up Hadassah, who is Esther, his uncle's daughter, and taken her for his own daughter when her father and mother died (Esther 2:5–7). When Esther was taken into the king's house, Mordecai walked every day before the court of the women's house to know how she did (Esther 2:11). Sitting in the king's gate, he uncovered the plot of two chamberlains to lay hand on King Ahasuerus, and it was told to the king in Mordecai's name and written in the book of the chronicles (Esther 2:21–23).",
+    "Mordecai would not bow nor do reverence to Haman, and Haman, learning his people, sought to destroy all the Jews throughout the kingdom (Esther 3:5–6). Mordecai tore his clothes and mourned in sackcloth in the city, and sent word to Esther charging her to go in to the king and make supplication for her people — warning her not to think she would escape in the king's house more than all the Jews, and that she might have come to the kingdom for such a time as this (Esther 4:1–14).",
+    "On the night the king could not sleep, the chronicles were read and Mordecai's uncovered plot found never rewarded; by morning it was Haman who had to array him in the king's apparel and lead him on the king's horse through the street of the city (Esther 6). Haman was hanged on the gallows he had prepared (Esther 7:10); the king took his ring from Haman and gave it to Mordecai, and Esther set him over Haman's house (Esther 8:1–2). He wrote in the king's name for the Jews' defence, and went out in royal apparel of blue and white (Esther 8:9–15); and at the last he was next unto King Ahasuerus, and great among the Jews, seeking the wealth of his people and speaking peace to all his seed (Esther 10:3)."
+   ],
+   "verses": [
+    {
+     "text": "And the thing was known to Mordecai, who told it unto Esther the queen; and Esther certified the king thereof in Mordecai’s name.",
+     "ref": "Esther 2:22"
+    },
+    {
+     "text": "For if thou altogether holdest thy peace at this time, then shall there enlargement and deliverance arise to the Jews from another place; but thou and thy father’s house shall be destroyed: and who knoweth whether thou art come to the kingdom for such a time as this?",
+     "ref": "Esther 4:14"
+    },
+    {
+     "text": "Then took Haman the apparel and the horse, and arrayed Mordecai, and brought him on horseback through the street of the city, and proclaimed before him, Thus shall it be done unto the man whom the king delighteth to honour.",
+     "ref": "Esther 6:11"
+    },
+    {
+     "text": "For Mordecai the Jew was next unto king Ahasuerus, and great among the Jews, and accepted of the multitude of his brethren, seeking the wealth of his people, and speaking peace to all his seed.",
+     "ref": "Esther 10:3"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 32%",
+   "framePos": "50% 34%",
+   "scenePos": "77% 0%"
+  },
+  {
+   "slug": "haman",
+   "name": "Haman",
+   "identity": "Hanged on the gallows he built",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-haman.webp",
+   "scene": "assets/img/people/scene-haman-gallows.webp",
+   "sceneCaption": "The gallows fifty cubits high — Esther 5",
+   "ownWords": {
+    "text": "And Haman said unto king Ahasuerus, There is a certain people scattered abroad and dispersed among the people in all the provinces of thy kingdom; and their laws are diverse from all people; neither keep they the king’s laws: therefore it is not for the king’s profit to suffer them.",
+    "ref": "Esther 3:8"
+   },
+   "hallLine": null,
+   "story": [
+    "After these things King Ahasuerus promoted Haman the son of Hammedatha the Agagite, and set his seat above all the princes, and all the king's servants in the gate bowed and reverenced him — but Mordecai bowed not, nor did him reverence (Esther 3:1–5). When Haman saw it, he was full of wrath, and thought scorn to lay hands on Mordecai alone (Esther 3:5–6).",
+    "Haman told the king of a certain people scattered abroad whose laws were diverse from all people and who kept not the king's laws, and offered ten thousand talents of silver for their destruction; the king took his ring from his hand and gave it to Haman, and the letters were sent by posts into all the provinces, sealed with the king's ring, after the lot — Pur — had been cast for the day (Esther 3:7–13). At home Haman recounted his glory and promotion, yet counted it all nothing while Mordecai sat at the king's gate; and at the counsel of Zeresh his wife and his friends he had a gallows made, fifty cubits high, to hang Mordecai on it (Esther 5:9–14).",
+    "Before the gallows could be used, the king's sleepless night turned the chronicles to Mordecai's honour, and Haman spent the morning leading his enemy's horse and proclaiming his honour through the city (Esther 6). That evening, at Esther's second banquet, the queen exposed him as the adversary and enemy who had sold her and her people; the king arose in wrath, and when Haman was fallen upon the bed where Esther was, his face was covered (Esther 7:3–8). One of the chamberlains named the gallows standing in Haman's house, and the king ordered him hanged on it — so they hanged Haman on the gallows he had prepared for Mordecai (Esther 7:9–10)."
+   ],
+   "verses": [
+    {
+     "text": "And Haman said unto king Ahasuerus, There is a certain people scattered abroad and dispersed among the people in all the provinces of thy kingdom; and their laws are diverse from all people; neither keep they the king’s laws: therefore it is not for the king’s profit to suffer them.",
+     "ref": "Esther 3:8"
+    },
+    {
+     "text": "Then said Zeresh his wife and all his friends unto him, Let a gallows be made of fifty cubits high, and to morrow speak thou unto the king that Mordecai may be hanged thereon: then go thou in merrily with the king unto the banquet. And the thing pleased Haman; and he caused the gallows to be made.",
+     "ref": "Esther 5:14"
+    },
+    {
+     "text": "And Harbonah, one of the chamberlains, said before the king, Behold also, the gallows fifty cubits high, which Haman had made for Mordecai, who had spoken good for the king, standeth in the house of Haman. Then the king said, Hang him thereon.",
+     "ref": "Esther 7:9"
+    },
+    {
+     "text": "So they hanged Haman on the gallows that he had prepared for Mordecai. Then was the king’s wrath pacified.",
+     "ref": "Esther 7:10"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 48%",
+   "framePos": "50% 48%",
+   "scenePos": "91% 40%"
+  },
+  {
+   "slug": "joseph-of-nazareth",
+   "name": "Joseph (of Nazareth)",
+   "identity": "The just man who obeyed the dreams",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-joseph-of-nazareth.webp",
+   "scene": "assets/img/people/scene-joseph-of-nazareth-egypt.webp",
+   "sceneCaption": "The flight into Egypt — Matthew 2",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Joseph of Nazareth was a carpenter of the house and lineage of David, espoused to Mary; and when she was found with child before they came together, Joseph, being a just man and not willing to make her a public example, was minded to put her away privily (Matthew 1:18–19). While he thought on these things, the angel of the Lord appeared to him in a dream and told him not to fear to take Mary his wife, for that which was conceived in her was of the Holy Ghost; and Joseph arose from sleep and did as the angel had bidden him (Matthew 1:20–24).",
+    "In the days of Caesar Augustus's taxing, Joseph went up from Nazareth to Bethlehem, the city of David, with Mary his espoused wife, and there her days were accomplished and she brought forth her firstborn son (Luke 2:1–7). After the wise men departed, the angel appeared to Joseph again in a dream, warning him that Herod would seek the young child's life; and he arose in the night and took the child and his mother and fled into Egypt, and stayed there until the death of Herod (Matthew 2:13–15).",
+    "When Herod was dead, a third dream directed him back to the land of Israel; but hearing that Archelaus reigned in Judaea in his father's place, he was afraid to go there, and being warned of God in a dream he turned aside into the parts of Galilee and dwelt in Nazareth (Matthew 2:19–23). He went up with his household to Jerusalem every year at the feast of the Passover, and it was on such a journey that the boy Jesus was found, after three days, in the temple (Luke 2:41–48). Scripture records no word that Joseph spoke — his place in the story is obedience carried out in action, dream by dream."
+   ],
+   "verses": [
+    {
+     "text": "But while he thought on these things, behold, the angel of the Lord appeared unto him in a dream, saying, Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost.",
+     "ref": "Matthew 1:20"
+    },
+    {
+     "text": "Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife:",
+     "ref": "Matthew 1:24"
+    },
+    {
+     "text": "When he arose, he took the young child and his mother by night, and departed into Egypt:",
+     "ref": "Matthew 2:14"
+    },
+    {
+     "text": "And Joseph also went up from Galilee, out of the city of Nazareth, into Judea, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)",
+     "ref": "Luke 2:4"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 22%",
+   "framePos": "50% 24%",
+   "scenePos": "43% 0%"
+  },
+  {
+   "slug": "zechariah-johns-father",
+   "name": "Zechariah (father of John)",
+   "identity": "Struck silent, then singing",
+   "era": "forerunner",
+   "eraLabel": "The Forerunner",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-zechariah-johns-father.webp",
+   "scene": "assets/img/people/scene-zechariah-johns-father-incense.webp",
+   "sceneCaption": "At the altar of incense — Luke 1",
+   "ownWords": {
+    "text": "And his father Zacharias was filled with the Holy Ghost, and prophesied, saying, Blessed be the Lord God of Israel; for he hath visited and redeemed his people, And hath raised up an horn of salvation for us in the house of his servant David; As he spake by the mouth of his holy prophets, which have been since the world began: That we should be saved from our enemies, and from the hand of all that hate us; To perform the mercy promised to our fathers, and to remember his holy covenant; The oath which he sware to our father Abraham, That he would grant unto us, that we being delivered out of the hand of our enemies might serve him without fear, In holiness and righteousness before him, all the days of our life. And thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways; To give knowledge of salvation unto his people by the remission of their sins, Through the tender mercy of our God; whereby the dayspring from on high hath visited us, To give light to them that sit in darkness and in the shadow of death, to guide our feet into the way of peace.",
+    "ref": "Luke 1:67–79"
+   },
+   "hallLine": null,
+   "story": [
+    "Zechariah was a priest of the course of Abia, and his wife Elizabeth was of the daughters of Aaron; they were both righteous before God, walking in all the commandments blameless, and they had no child, and both were now well stricken in years (Luke 1:5–7). While he executed the priest's office before God in the order of his course, his lot was to burn incense when he went into the temple of the Lord, and the whole multitude of the people were praying without at the time of incense (Luke 1:8–10).",
+    "There appeared to him an angel of the Lord standing on the right side of the altar of incense, and Zechariah was troubled and fear fell upon him; the angel told him his prayer was heard, that Elizabeth would bear him a son to be called John, who would go before the Lord in the spirit and power of Elias (Luke 1:11–17). Zechariah asked how he would know this, seeing he was an old man and his wife well stricken in years, and the angel Gabriel answered that because he had not believed, he would be dumb and not able to speak until the day these things were performed (Luke 1:18–20). The people waited and marvelled that he tarried so long in the temple, and when he came out he beckoned to them and remained speechless (Luke 1:21–22).",
+    "When the child was born and the neighbours would have called him after his father, Elizabeth insisted his name was John, and they made signs to Zechariah, who asked for a writing table and wrote the name — and immediately his mouth was opened and his tongue loosed, and he spoke and praised God (Luke 1:57–64). Filled with the Holy Ghost, he prophesied: blessing the Lord God of Israel for visiting and redeeming his people, and naming his own child the prophet of the Highest, who would go before the face of the Lord to prepare his ways (Luke 1:67–79)."
+   ],
+   "verses": [
+    {
+     "text": "But the angel said unto him, Fear not, Zacharias: for thy prayer is heard; and thy wife Elisabeth shall bear thee a son, and thou shalt call his name John.",
+     "ref": "Luke 1:13"
+    },
+    {
+     "text": "And Zacharias said unto the angel, Whereby shall I know this? for I am an old man, and my wife well stricken in years.",
+     "ref": "Luke 1:18"
+    },
+    {
+     "text": "And his mouth was opened immediately, and his tongue loosed, and he spake, and praised God.",
+     "ref": "Luke 1:64"
+    },
+    {
+     "text": "Blessed be the Lord God of Israel; for he hath visited and redeemed his people,",
+     "ref": "Luke 1:68"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 44%",
+   "framePos": "50% 44%",
+   "scenePos": "13% 37%"
   }
  ]
 }
