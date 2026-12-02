@@ -4220,6 +4220,1035 @@
    "cardPos": "50% 44%",
    "framePos": "50% 44%",
    "scenePos": "13% 37%"
+  },
+  {
+   "slug": "elizabeth",
+   "name": "Elizabeth",
+   "identity": "Barren, then blessed among women",
+   "era": "forerunner",
+   "eraLabel": "The Forerunner",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-elizabeth.webp",
+   "scene": "assets/img/people/scene-elizabeth-greeting.webp",
+   "sceneCaption": "The greeting at her house — Luke 1",
+   "ownWords": {
+    "text": "And she spake out with a loud voice, and said, Blessed art thou among women, and blessed is the fruit of thy womb. And whence is this to me, that the mother of my Lord should come to me?",
+    "ref": "Luke 1:42–43"
+   },
+   "hallLine": null,
+   "story": [
+    "Elizabeth was the wife of Zacharias, a priest of the course of Abia, and both of them walked blamelessly in the commandments of the Lord. She was barren, and both were well stricken in years, when the angel Gabriel promised her husband a son in his old age. When Zacharias doubted and was struck dumb, Elizabeth conceived, and hid herself five months, giving the Lord the glory for taking away her reproach among men.",
+    "When Mary, newly told of her own conception, came with haste into the hill country and saluted her, the babe leaped in Elizabeth's womb, and she was filled with the Holy Ghost. She cried out with a loud voice, blessing Mary and the fruit of her womb, and asking why the mother of her Lord should come to her. She blessed Mary's believing, for the things told her from the Lord would be performed.",
+    "Her full time came, and she brought forth a son, and her neighbours and cousins heard how the Lord had shewed great mercy upon her, and rejoiced with her. On the eighth day, when they would have called the child Zacharias after his father, Elizabeth answered that he should be called John. When they made signs to his father, he wrote the same name on a tablet, and his mouth was opened, and he praised God."
+   ],
+   "verses": [
+    {
+     "text": "Thus hath the Lord dealt with me in the days wherein he looked on me, to take away my reproach among men.",
+     "ref": "Luke 1:25"
+    },
+    {
+     "text": "And it came to pass, that, when Elisabeth heard the salutation of Mary, the babe leaped in her womb; and Elisabeth was filled with the Holy Ghost:",
+     "ref": "Luke 1:41"
+    },
+    {
+     "text": "And she spake out with a loud voice, and said, Blessed art thou among women, and blessed is the fruit of thy womb.",
+     "ref": "Luke 1:42"
+    },
+    {
+     "text": "And blessed is she that believed: for there shall be a performance of those things which were told her from the Lord.",
+     "ref": "Luke 1:45"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 24%",
+   "framePos": "50% 25%",
+   "scenePos": "89% 4%"
+  },
+  {
+   "slug": "herod-the-great",
+   "name": "Herod the Great",
+   "identity": "He rebuilt the temple, and feared a child",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-herod-the-great.webp",
+   "scene": "assets/img/people/scene-herod-the-great-troubled.webp",
+   "sceneCaption": "Troubled at the tidings — Matthew 2",
+   "ownWords": {
+    "text": "And he sent them to Bethlehem, and said, Go and search diligently for the young child; and when ye have found him, bring me word again, that I may come and worship him also.",
+    "ref": "Matthew 2:8"
+   },
+   "hallLine": null,
+   "story": [
+    "Herod was king in Jerusalem when wise men came from the east, asking where the child was who was born King of the Jews, for they had seen his star and were come to worship him. When Herod heard these things, he was troubled, and all Jerusalem with him. He gathered the chief priests and scribes and demanded of them where Christ should be born, and they answered from the prophet: Bethlehem of Judaea.",
+    "Then Herod called the wise men privately and enquired of them diligently what time the star appeared. He sent them to Bethlehem, telling them to search diligently for the young child and bring him word again, so that he might come and worship him also. But the wise men, warned of God in a dream, departed into their own country another way, and Joseph, warned likewise, fled with the child and his mother into Egypt by night.",
+    "When Herod saw that he was mocked of the wise men, he was exceeding wroth. He sent forth and slew all the children in Bethlehem and its coasts, from two years old and under, according to the time he had learned from the wise men. Then was fulfilled what Jeremiah the prophet had spoken of Rachel weeping for her children in Ramah, refusing comfort because they were not."
+   ],
+   "verses": [
+    {
+     "text": "When Herod the king had heard these things, he was troubled, and all Jerusalem with him.",
+     "ref": "Matthew 2:3"
+    },
+    {
+     "text": "Then Herod, when he had privily called the wise men, enquired of them diligently what time the star appeared.",
+     "ref": "Matthew 2:7"
+    },
+    {
+     "text": "And he sent them to Bethlehem, and said, Go and search diligently for the young child; and when ye have found him, bring me word again, that I may come and worship him also.",
+     "ref": "Matthew 2:8"
+    },
+    {
+     "text": "Then Herod, when he saw that he was mocked of the wise men, was exceeding wroth, and sent forth, and slew all the children that were in Bethlehem, and in all the coasts thereof, from two years old and under, according to the time which he had diligently enquired of the wise men.",
+     "ref": "Matthew 2:16"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 18%",
+   "framePos": "50% 20%",
+   "scenePos": "68% 9%"
+  },
+  {
+   "slug": "herod-antipas",
+   "name": "Herod Antipas",
+   "identity": "He beheaded John, and longed to see Jesus",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-herod-antipas.webp",
+   "scene": "assets/img/people/scene-herod-antipas-feast.webp",
+   "sceneCaption": "The birthday feast — Mark 6",
+   "ownWords": {
+    "text": "And Herod said, John have I beheaded: but who is this, of whom I hear such things? And he desired to see him.",
+    "ref": "Luke 9:9"
+   },
+   "hallLine": null,
+   "story": [
+    "Herod Antipas, son of the Herod who had sought the young child's life, ruled as tetrarch of Galilee when John the Baptist came preaching. John reproved him for Herodias, his brother Philip's wife, and for the evils he had done, and Herod added this to all his other deeds: he shut John up in prison. At Herodias's urging he had seized John and bound him, yet he feared John, knowing him to be a just and holy man.",
+    "On his birthday Herod made a supper for his lords and captains, and the daughter of Herodias danced before them and pleased him. He swore she should have whatever she asked, to half his kingdom, and at her mother's instruction she asked for the head of John the Baptist on a platter. The king was sorry, but for his oath's sake and his guests he sent an executioner, and John's head was brought and given to the girl.",
+    "When Jesus's fame spread, Herod was perplexed, fearing John had risen from the dead, and he desired to see him. At the trial in Jerusalem, Pilate sent Jesus to him, and Herod questioned him at length, hoping to see a miracle, but Jesus answered him nothing. His soldiers mocked Jesus and arrayed him in a gorgeous robe, and Herod sent him back to Pilate, and the two rulers became friends that day."
+   ],
+   "verses": [
+    {
+     "text": "For Herod feared John, knowing that he was a just man and an holy, and observed him; and when he heard him, he did many things, and heard him gladly.",
+     "ref": "Mark 6:20"
+    },
+    {
+     "text": "And the king was exceeding sorry; yet for his oath’s sake, and for their sakes which sat with him, he would not reject her.",
+     "ref": "Mark 6:26"
+    },
+    {
+     "text": "And Herod said, John have I beheaded: but who is this, of whom I hear such things? And he desired to see him.",
+     "ref": "Luke 9:9"
+    },
+    {
+     "text": "And when Herod saw Jesus, he was exceeding glad: for he was desirous to see him of a long season, because he had heard many things of him; and he hoped to have seen some miracle done by him.",
+     "ref": "Luke 23:8"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 23%",
+   "framePos": "50% 25%",
+   "scenePos": "78% 31%"
+  },
+  {
+   "slug": "mary-of-bethany",
+   "name": "Mary (of Bethany)",
+   "identity": "She chose the good part",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-mary-of-bethany.webp",
+   "scene": "assets/img/people/scene-mary-of-bethany-feet.webp",
+   "sceneCaption": "At the Lord's feet — Luke 10",
+   "ownWords": {
+    "text": "Then when Mary was come where Jesus was, and saw him, she fell down at his feet, saying unto him, Lord, if thou hadst been here, my brother had not died.",
+    "ref": "John 11:32"
+   },
+   "hallLine": null,
+   "story": [
+    "Mary lived at Bethany with her sister Martha and their brother Lazarus, in a house Jesus loved to visit. When he came to their village, Martha received him into the house, and Mary sat at his feet and heard his word. Martha, cumbered about much serving, asked him to bid her sister help her, but he answered that Mary had chosen the good part, which would not be taken from her.",
+    "When Lazarus fell sick, the sisters sent word to Jesus, but he came only after their brother had lain four days in the grave. Martha went out to meet him, and Mary, called by her sister, rose quickly and came, and fell down at his feet weeping. When Jesus saw her weeping, and the Jews who came with her, he groaned in the spirit and was troubled, and at the tomb he wept with them.",
+    "Six days before the Passover, at a supper in Bethany where Lazarus sat at the table, Mary took a pound of costly ointment of spikenard and anointed Jesus's feet, and wiped them with her hair, and the house was filled with the odour. When Judas Iscariot protested at the waste, Jesus defended her, saying she had kept it for the day of his burying, and that the poor would always be with them, but he would not."
+   ],
+   "verses": [
+    {
+     "text": "And she had a sister called Mary, which also sat at Jesus’ feet, and heard his word.",
+     "ref": "Luke 10:39"
+    },
+    {
+     "text": "But one thing is needful: and Mary hath chosen that good part, which shall not be taken away from her.",
+     "ref": "Luke 10:42"
+    },
+    {
+     "text": "Then when Mary was come where Jesus was, and saw him, she fell down at his feet, saying unto him, Lord, if thou hadst been here, my brother had not died.",
+     "ref": "John 11:32"
+    },
+    {
+     "text": "Then took Mary a pound of ointment of spikenard, very costly, and anointed the feet of Jesus, and wiped his feet with her hair: and the house was filled with the odour of the ointment.",
+     "ref": "John 12:3"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 17%",
+   "framePos": "50% 19%",
+   "scenePos": "45% 43%"
+  },
+  {
+   "slug": "martha",
+   "name": "Martha",
+   "identity": "Her confession rose from her grief",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-martha.webp",
+   "scene": "assets/img/people/scene-martha-confession.webp",
+   "sceneCaption": "Her confession on the road — John 11",
+   "ownWords": {
+    "text": "She saith unto him, Yea, Lord: I believe that thou art the Christ, the Son of God, which should come into the world.",
+    "ref": "John 11:27"
+   },
+   "hallLine": null,
+   "story": [
+    "Martha was the sister of Mary and Lazarus of Bethany, and it was she who received Jesus into her house when he entered the village. She was cumbered about much serving while Mary sat at the Lord's feet, and she asked him to tell her sister to help. He answered gently that she was careful and troubled about many things, but that one thing was needful, and Mary had chosen the good part.",
+    "When Lazarus lay sick, Martha and Mary sent a message to Jesus, telling him that the one he loved was ill. He abode two days where he was, and came to Bethany after Lazarus had been four days in the grave. As soon as Martha heard that Jesus was coming, she went out and met him, while Mary sat still in the house among the mourners who had come to comfort them.",
+    "On the road Martha told him that even now, whatever he asked of God, God would give him, and when he spoke of the resurrection she confessed her faith: she believed he was the Christ, the Son of God, who should come into the world. She ran back and called Mary, and at the tomb she warned him of the body's decay after four days. At the supper six days before the Passover, Martha served, as she always had."
+   ],
+   "verses": [
+    {
+     "text": "But Martha was cumbered about much serving, and came to him, and said, Lord, dost thou not care that my sister hath left me to serve alone? bid her therefore that she help me.",
+     "ref": "Luke 10:40"
+    },
+    {
+     "text": "Then said Martha unto Jesus, Lord, if thou hadst been here, my brother had not died.",
+     "ref": "John 11:21"
+    },
+    {
+     "text": "Martha saith unto him, I know that he shall rise again in the resurrection at the last day.",
+     "ref": "John 11:24"
+    },
+    {
+     "text": "She saith unto him, Yea, Lord: I believe that thou art the Christ, the Son of God, which should come into the world.",
+     "ref": "John 11:27"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 15%",
+   "framePos": "50% 18%",
+   "scenePos": "15% 13%"
+  },
+  {
+   "slug": "lazarus",
+   "name": "Lazarus",
+   "identity": "He came forth, bound hand and foot",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-lazarus.webp",
+   "scene": "assets/img/people/scene-lazarus-tomb.webp",
+   "sceneCaption": "He came forth — John 11",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Lazarus of Bethany, the brother of Martha and Mary, was a man Jesus loved, and when he fell sick his sisters sent word across the Jordan. Jesus said the sickness was not unto death but for the glory of God, yet he abode two days still in the place where he was. When he told the disciples plainly that Lazarus was dead, and that he was glad for their sakes he had not been there, they went up to Bethany together.",
+    "Lazarus had lain in the grave four days when Jesus came to the tomb, a cave with a stone laid upon it. Jesus wept at the grief around him, then prayed aloud for the people's sake, and cried with a loud voice for Lazarus to come forth. The man who had been dead came out bound hand and foot with graveclothes, his face wrapped in a napkin, and Jesus ordered them to loose him and let him go. Lazarus himself speaks no word in the record.",
+    "Many of the Jews who had come to comfort Mary believed on Jesus when they saw what he had done. Six days before the Passover, Lazarus sat at the table at the supper in Bethany, alive among his sisters, and many came to the village not for Jesus only but to see him. Because of him many went away and believed, and the chief priests consulted how they might put Lazarus also to death."
+   ],
+   "verses": [
+    {
+     "text": "Therefore his sisters sent unto him, saying, Lord, behold, he whom thou lovest is sick.",
+     "ref": "John 11:3"
+    },
+    {
+     "text": "And when he thus had spoken, he cried with a loud voice, Lazarus, come forth.",
+     "ref": "John 11:43"
+    },
+    {
+     "text": "And he that was dead came forth, bound hand and foot with graveclothes: and his face was bound about with a napkin. Jesus saith unto them, Loose him, and let him go.",
+     "ref": "John 11:44"
+    },
+    {
+     "text": "There they made him a supper; and Martha served: but Lazarus was one of them that sat at the table with him.",
+     "ref": "John 12:2"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 20%",
+   "framePos": "50% 22%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "nicodemus",
+   "name": "Nicodemus",
+   "identity": "He came by night, and stood by day",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-nicodemus.webp",
+   "scene": "assets/img/people/scene-nicodemus-night.webp",
+   "sceneCaption": "He came by night — John 3",
+   "ownWords": {
+    "text": "The same came to Jesus by night, and said unto him, Rabbi, we know that thou art a teacher come from God: for no man can do these miracles that thou doest, except God be with him.",
+    "ref": "John 3:2"
+   },
+   "hallLine": null,
+   "story": [
+    "Nicodemus was a Pharisee and a ruler of the Jews, a master of Israel, who came to Jesus by night. He confessed that the Jews knew Jesus was a teacher come from God, for no man could do the miracles he did unless God were with him. Jesus answered him of the new birth: except a man be born again, he cannot see the kingdom of God, and Nicodemus marvelled at how these things could be.",
+    "That night Jesus taught him of the wind that bloweth where it listeth, of Moses lifting up the serpent in the wilderness, and of God so loving the world that he gave his only begotten Son. Later, when the council raged against Jesus, Nicodemus spoke up among his fellow rulers, asking whether their law judged any man before hearing him and knowing what he did. They answered him with scorn, asking if he too were of Galilee.",
+    "After the crucifixion, Nicodemus came openly. He joined Joseph of Arimathea at the cross, bringing a mixture of myrrh and aloes, about a hundred pounds in weight. Together the two men took the body of Jesus and wound it in linen cloths with the spices, as the manner of the Jews is to bury, and laid it in the new tomb in the garden. The man who had come by night now served him in the light of day."
+   ],
+   "verses": [
+    {
+     "text": "There was a man of the Pharisees, named Nicodemus, a ruler of the Jews:",
+     "ref": "John 3:1"
+    },
+    {
+     "text": "The same came to Jesus by night, and said unto him, Rabbi, we know that thou art a teacher come from God: for no man can do these miracles that thou doest, except God be with him.",
+     "ref": "John 3:2"
+    },
+    {
+     "text": "Doth our law judge any man, before it hear him, and know what he doeth?",
+     "ref": "John 7:51"
+    },
+    {
+     "text": "And there came also Nicodemus, which at the first came to Jesus by night, and brought a mixture of myrrh and aloes, about an hundred pound weight.",
+     "ref": "John 19:39"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 27%",
+   "framePos": "50% 29%",
+   "scenePos": "33% 0%"
+  },
+  {
+   "slug": "joseph-of-arimathea",
+   "name": "Joseph of Arimathea",
+   "identity": "He gave the Lord his own new tomb",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-joseph-of-arimathea.webp",
+   "scene": "assets/img/people/scene-joseph-of-arimathea-tomb.webp",
+   "sceneCaption": "His own new tomb — Matthew 27",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Joseph of Arimathea was a rich man and an honourable counsellor, a good man and a just, who waited for the kingdom of God. He was a disciple of Jesus, but secretly, for fear of the Jews, and he had not consented to the council's counsel and deed against him. When Jesus died on the cross, Joseph's hidden faith found its voice at the hour when the other disciples had fled.",
+    "At evening he went in boldly to Pilate and begged the body of Jesus. Pilate marvelled that Jesus was already dead, and when the centurion confirmed it, he gave the body freely to Joseph. Joseph bought fine linen, took the body down from the cross, and with Nicodemus, who brought myrrh and aloes, wound it in the linen with the spices, as the Jews bury their dead.",
+    "He laid the body in his own new tomb, which he had hewn out of the rock in a garden near the place where Jesus was crucified — a sepulchre wherein no man had ever yet been laid. He rolled a great stone to the door of the tomb and departed, while Mary Magdalene and the other Mary sat watching opposite the grave. Scripture records his deeds, but none of his words."
+   ],
+   "verses": [
+    {
+     "text": "When the even was come, there came a rich man of Arimathea, named Joseph, who also himself was Jesus’ disciple:",
+     "ref": "Matthew 27:57"
+    },
+    {
+     "text": "He went to Pilate, and begged the body of Jesus. Then Pilate commanded the body to be delivered.",
+     "ref": "Matthew 27:58"
+    },
+    {
+     "text": "Joseph of Arimathea, an honourable counsellor, which also waited for the kingdom of God, came, and went in boldly unto Pilate, and craved the body of Jesus.",
+     "ref": "Mark 15:43"
+    },
+    {
+     "text": "And after this Joseph of Arimathea, being a disciple of Jesus, but secretly for fear of the Jews, besought Pilate that he might take away the body of Jesus: and Pilate gave him leave. He came therefore, and took the body of Jesus.",
+     "ref": "John 19:38"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 18%",
+   "framePos": "50% 20%",
+   "scenePos": "78% 15%"
+  },
+  {
+   "slug": "zacchaeus",
+   "name": "Zacchaeus",
+   "identity": "He climbed a tree to see, and gave half away",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-zacchaeus.webp",
+   "scene": "assets/img/people/scene-zacchaeus-tree.webp",
+   "sceneCaption": "Up the sycomore tree — Luke 19",
+   "ownWords": {
+    "text": "And Zaccheus stood, and said unto the Lord; Behold, Lord, the half of my goods I give to the poor; and if I have taken any thing from any man by false accusation, I restore him fourfold.",
+    "ref": "Luke 19:8"
+   },
+   "hallLine": null,
+   "story": [
+    "Zacchaeus was chief among the publicans at Jericho, and rich — a man grown wealthy in a trade his neighbours despised, collecting Rome's taxes from his own people (Luke 19). When Jesus passed through the city, Zacchaeus sought to see who he was, but he was little of stature and the press of the crowd shut him out.",
+    "So he ran before the crowd and climbed into a sycomore tree along the way, and from the branches he watched Jesus come (Luke 19). Jesus stopped under the tree, looked up, and called him by name, telling him to come down quickly, for that day he must stay at his house — and Zacchaeus came down and received him joyfully, while the onlookers murmured that the teacher had gone to lodge with a sinner.",
+    "Standing before Jesus, Zacchaeus pledged half of his goods to the poor and fourfold repayment to anyone he had wronged, and Jesus answered that salvation had come to that house that day, for the Son of man had come to seek and to save that which was lost (Luke 19). The chief publican who climbed a tree to see became the host who was himself found."
+   ],
+   "verses": [
+    {
+     "text": "And he sought to see Jesus who he was; and could not for the press, because he was little of stature.",
+     "ref": "Luke 19:3"
+    },
+    {
+     "text": "And when Jesus came to the place, he looked up, and saw him, and said unto him, Zaccheus, make haste, and come down; for to day I must abide at thy house.",
+     "ref": "Luke 19:5"
+    },
+    {
+     "text": "And Zaccheus stood, and said unto the Lord; Behold, Lord, the half of my goods I give to the poor; and if I have taken any thing from any man by false accusation, I restore him fourfold.",
+     "ref": "Luke 19:8"
+    },
+    {
+     "text": "For the Son of man is come to seek and to save that which was lost.",
+     "ref": "Luke 19:10"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 19%",
+   "framePos": "50% 21%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "pilate",
+   "name": "Pilate",
+   "identity": "He washed his hands of innocent blood",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-pilate.webp",
+   "scene": "assets/img/people/scene-pilate-hands.webp",
+   "sceneCaption": "He washed his hands — Matthew 27",
+   "ownWords": {
+    "text": "Pilate answered, What I have written I have written.",
+    "ref": "John 19:22"
+   },
+   "hallLine": null,
+   "story": [
+    "Pontius Pilate governed Judaea for Rome, and it fell to him to judge Jesus when the chief priests delivered him up early in the morning (John 18). He examined Jesus in the judgment hall, asking about the kingship his accusers alleged, and went out to them again and again with the same finding, telling them plainly that he found no fault in him (John 18; John 19).",
+    "Pilate worked for a way out of the sentence. At the feast he was bound by custom to release a prisoner, and he put Jesus against Barabbas before the crowd — and the crowd, persuaded by the chief priests, chose Barabbas (Matthew 27). His own wife sent to him during the trial, warning him from a troubling dream to have nothing to do with that just man (Matthew 27). He had Jesus scourged and still brought him forth, crowned with thorns, insisting he found no fault in him (John 19).",
+    "What broke him was the political threat: if he let this man go, he was not Caesar's friend (John 19). Pilate took water and washed his hands before the multitude, declaring himself innocent of the blood of this just person, and delivered Jesus to be crucified (Matthew 27). He wrote the title for the cross in Hebrew, Greek, and Latin — Jesus of Nazareth, the King of the Jews — and when the chief priests protested, the governor who had yielded on everything else would not yield on the words: what he had written, he had written (John 19)."
+   ],
+   "verses": [
+    {
+     "text": "Pilate saith unto him, What is truth? And when he had said this, he went out again unto the Jews, and saith unto them, I find in him no fault at all.",
+     "ref": "John 18:38"
+    },
+    {
+     "text": "When Pilate saw that he could prevail nothing, but that rather a tumult was made, he took water, and washed his hands before the multitude, saying, I am innocent of the blood of this just person: see ye to it.",
+     "ref": "Matthew 27:24"
+    },
+    {
+     "text": "And Pilate wrote a title, and put it on the cross. And the writing was, JESUS OF NAZARETH THE KING OF THE JEWS.",
+     "ref": "John 19:19"
+    },
+    {
+     "text": "Pilate answered, What I have written I have written.",
+     "ref": "John 19:22"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 18%",
+   "framePos": "50% 20%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "caiaphas",
+   "name": "Caiaphas",
+   "identity": "He prophesied better than he knew",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-caiaphas.webp",
+   "scene": "assets/img/people/scene-caiaphas-council.webp",
+   "sceneCaption": "He rent his clothes — Matthew 26",
+   "ownWords": {
+    "text": "Nor consider that it is expedient for us, that one man should die for the people, and that the whole nation perish not.",
+    "ref": "John 11:50"
+   },
+   "hallLine": null,
+   "story": [
+    "Caiaphas held the high priesthood through the years of Jesus' ministry, son-in-law to Annas, who had held the office before him (John 18). When the raising of Lazarus drew the crowds after Jesus, Caiaphas counselled the council that it was expedient for them that one man should die for the people, rather than the whole nation perish (John 11).",
+    "John's Gospel records that he spoke better than he knew: as high priest that year he prophesied that Jesus would die for the nation, and not for that nation only, but to gather into one the scattered children of God (John 11). From that day the council took counsel together to put Jesus to death, and when he was arrested he was brought first to Annas, then bound to Caiaphas (John 18).",
+    "At the night trial in the high priest's house, Caiaphas pressed Jesus about his disciples and his teaching, and at last put him under oath to say whether he was the Christ, the Son of God (Matthew 26). At Jesus' answer he rent his clothes, charged him with blasphemy, and put the question the council answered with one voice: he was guilty of death (Matthew 26). Years later the same council, with Caiaphas still among its heads, would call Peter and John before it and marvel at men it could not silence (Acts 4)."
+   ],
+   "verses": [
+    {
+     "text": "Nor consider that it is expedient for us, that one man should die for the people, and that the whole nation perish not.",
+     "ref": "John 11:50"
+    },
+    {
+     "text": "Now Caiaphas was he, which gave counsel to the Jews, that it was expedient that one man should die for the people.",
+     "ref": "John 18:14"
+    },
+    {
+     "text": "Then the high priest rent his clothes, saying, He hath spoken blasphemy; what further need have we of witnesses? behold, now ye have heard his blasphemy.",
+     "ref": "Matthew 26:65"
+    },
+    {
+     "text": "And Annas the high priest, and Caiaphas, and John, and Alexander, and as many as were of the kindred of the high priest, were gathered together at Jerusalem.",
+     "ref": "Acts 4:6"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 21%",
+   "framePos": "50% 23%",
+   "scenePos": "49% 0%"
+  },
+  {
+   "slug": "stephen",
+   "name": "Stephen",
+   "identity": "The first martyr, face like an angel",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-stephen.webp",
+   "scene": "assets/img/people/scene-stephen-heaven.webp",
+   "sceneCaption": "He looked up into heaven — Acts 7",
+   "ownWords": {
+    "text": "And he kneeled down, and cried with a loud voice, Lord, lay not this sin to their charge. And when he had said this, he fell asleep.",
+    "ref": "Acts 7:60"
+   },
+   "hallLine": null,
+   "story": [
+    "When the Jerusalem church chose seven men to serve its widows, Stephen stood first in the list — a man full of faith and of the Holy Ghost, full of grace and power, who did great wonders and miracles among the people (Acts 6). Disputers from the synagogues rose against him and could not resist the wisdom and the spirit by which he spoke.",
+    "False witnesses accused him of blasphemy against Moses and the temple, and he was seized and brought before the council, where all who sat watching saw his face as it had been the face of an angel (Acts 6). Asked if the charges were true, Stephen answered with the longest defence in Acts, walking the council from Abraham through Moses and the prophets to the charge that they, like their fathers, had resisted the Holy Ghost (Acts 7).",
+    "Then, full of the Holy Ghost, he looked up steadfastly into heaven and saw the glory of God, and Jesus standing at the right hand of God — and saying so cost him his life (Acts 7). They cast him out of the city and stoned him, the witnesses laying their coats at the feet of a young man named Saul, while Stephen knelt and prayed aloud that the sin not be laid to their charge, and fell asleep (Acts 7)."
+   ],
+   "verses": [
+    {
+     "text": "And the saying pleased the whole multitude: and they chose Stephen, a man full of faith and of the Holy Ghost, and Philip, and Prochorus, and Nicanor, and Timon, and Parmenas, and Nicolas a proselyte of Antioch:",
+     "ref": "Acts 6:5"
+    },
+    {
+     "text": "And all that sat in the council, looking stedfastly on him, saw his face as it had been the face of an angel.",
+     "ref": "Acts 6:15"
+    },
+    {
+     "text": "But he, being full of the Holy Ghost, looked up stedfastly into heaven, and saw the glory of God, and Jesus standing on the right hand of God,",
+     "ref": "Acts 7:55"
+    },
+    {
+     "text": "And he kneeled down, and cried with a loud voice, Lord, lay not this sin to their charge. And when he had said this, he fell asleep.",
+     "ref": "Acts 7:60"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 44%",
+   "framePos": "50% 44%",
+   "scenePos": "43% 28%"
+  },
+  {
+   "slug": "philip-the-evangelist",
+   "name": "Philip the Evangelist",
+   "identity": "He ran to the chariot",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-philip-the-evangelist.webp",
+   "scene": "assets/img/people/scene-philip-the-evangelist-chariot.webp",
+   "sceneCaption": "He ran to the chariot — Acts 8",
+   "ownWords": {
+    "text": "And Philip said, If thou believest with all thine heart, thou mayest. And he answered and said, I believe that Jesus Christ is the Son of God.",
+    "ref": "Acts 8:37"
+   },
+   "hallLine": null,
+   "story": [
+    "Philip was chosen with Stephen among the seven who served the Jerusalem church, and when persecution scattered the believers after Stephen's death, Philip carried the word to Samaria (Acts 6; Acts 8). There he preached Christ and worked miracles, and the city that had long listened to Simon the sorcerer believed and was baptized with great joy (Acts 8).",
+    "An angel then sent him south to the desert road from Jerusalem to Gaza, where he overtook the chariot of a eunuch of Candace, queen of the Ethiopians, who was reading Esaias aloud and could not understand what he read (Acts 8). Philip began at the same scripture and preached Jesus to him, and at the first water along the road the eunuch was baptized — then the Spirit caught Philip away, and the treasurer went on his way rejoicing (Acts 8).",
+    "Philip was found at Azotus and preached through every city on the coast until he settled at Caesarea, where years later Paul's company lodged in his house on the way to Jerusalem (Acts 8; Acts 21). Luke names him there Philip the evangelist, one of the seven, the father of four daughters who prophesied — the runner of the Gaza road become the settled host of apostles (Acts 21)."
+   ],
+   "verses": [
+    {
+     "text": "And the saying pleased the whole multitude: and they chose Stephen, a man full of faith and of the Holy Ghost, and Philip, and Prochorus, and Nicanor, and Timon, and Parmenas, and Nicolas a proselyte of Antioch:",
+     "ref": "Acts 6:5"
+    },
+    {
+     "text": "And Philip ran thither to him, and heard him read the prophet Esaias, and said, Understandest thou what thou readest?",
+     "ref": "Acts 8:30"
+    },
+    {
+     "text": "Then Philip opened his mouth, and began at the same scripture, and preached unto him Jesus.",
+     "ref": "Acts 8:35"
+    },
+    {
+     "text": "And the next day we that were of Paul’s company departed, and came unto Cesarea: and we entered into the house of Philip the evangelist, which was one of the seven; and abode with him.",
+     "ref": "Acts 21:8"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 21%",
+   "framePos": "50% 23%",
+   "scenePos": "24% 0%"
+  },
+  {
+   "slug": "cornelius",
+   "name": "Cornelius",
+   "identity": "The first Gentile door opened",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-cornelius.webp",
+   "scene": "assets/img/people/scene-cornelius-angel.webp",
+   "sceneCaption": "The angel at his prayers — Acts 10",
+   "ownWords": {
+    "text": "Immediately therefore I sent to thee; and thou hast well done that thou art come. Now therefore are we all here present before God, to hear all things that are commanded thee of God.",
+    "ref": "Acts 10:33"
+   },
+   "hallLine": null,
+   "story": [
+    "Cornelius was a centurion of the Italian band at Caesarea — a devout man who feared God with all his house, gave much alms to the people, and prayed to God always, though he stood outside Israel as a Gentile (Acts 10). About the ninth hour of the day he saw a vision of an angel of God, who told him his prayers and alms had come up as a memorial before God, and sent him to Joppa for Simon Peter (Acts 10).",
+    "Cornelius sent two servants and a devout soldier, and while they travelled he gathered his kinsmen and near friends into his house to wait (Acts 10). When Peter arrived, Cornelius fell at his feet, then raised up, told the vision plainly, and spoke for the whole company: they were all present before God to hear everything commanded of God (Acts 10).",
+    "As Peter preached Jesus to that Gentile household, the Holy Ghost fell on all who heard, to the astonishment of the Jewish believers who had come — the Gentiles spoke with tongues and magnified God as at Pentecost (Acts 10). Peter answered with baptism, and defended it in Jerusalem with the sentence that settled the matter: God had granted the Gentiles also repentance unto life (Acts 11)."
+   ],
+   "verses": [
+    {
+     "text": "A devout man, and one that feared God with all his house, which gave much alms to the people, and prayed to God alway.",
+     "ref": "Acts 10:2"
+    },
+    {
+     "text": "And when he looked on him, he was afraid, and said, What is it, Lord? And he said unto him, Thy prayers and thine alms are come up for a memorial before God.",
+     "ref": "Acts 10:4"
+    },
+    {
+     "text": "Immediately therefore I sent to thee; and thou hast well done that thou art come. Now therefore are we all here present before God, to hear all things that are commanded thee of God.",
+     "ref": "Acts 10:33"
+    },
+    {
+     "text": "When they heard these things, they held their peace, and glorified God, saying, Then hath God also to the Gentiles granted repentance unto life.",
+     "ref": "Acts 11:18"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 11%",
+   "framePos": "50% 14%",
+   "scenePos": "41% 38%"
+  },
+  {
+   "slug": "barnabas",
+   "name": "Barnabas",
+   "identity": "The son of consolation",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-barnabas.webp",
+   "scene": "assets/img/people/scene-barnabas-offering.webp",
+   "sceneCaption": "He laid it at their feet — Acts 4",
+   "ownWords": {
+    "text": "And saying, Sirs, why do ye these things? We also are men of like passions with you, and preach unto you that ye should turn from these vanities unto the living God, which made heaven, and earth, and the sea, and all things that are therein:",
+    "ref": "Acts 14:15"
+   },
+   "hallLine": null,
+   "story": [
+    "Joses was a Levite of Cyprus whose name the apostles themselves replaced: they surnamed him Barnabas, the son of consolation (Acts 4). He proved the name at once — having land, he sold it and laid the money at the apostles' feet for the common need (Acts 4).",
+    "When Saul of Tarsus came to Jerusalem and the disciples were all afraid of him, it was Barnabas who took him, brought him to the apostles, and vouched for the preaching at Damascus (Acts 9). Sent later to Antioch, Barnabas saw the grace of God among the Gentile converts and was glad, then went to Tarsus to fetch Saul — and at Antioch the disciples were first called Christians (Acts 11).",
+    "Barnabas and Saul carried relief to famine-struck Judaea and were sent out together from Antioch on the first missionary journey, Barnabas named first (Acts 11; Acts 13). He stood with Paul at the Jerusalem council for the freedom of the Gentile churches (Acts 15). The partnership finally split over John Mark — Barnabas took Mark and sailed for Cyprus, and the encourager's last recorded act was giving a young man who had once deserted the work a second chance (Acts 15)."
+   ],
+   "verses": [
+    {
+     "text": "And Joses, who by the apostles was surnamed Barnabas, (which is, being interpreted, The son of consolation,) a Levite, and of the country of Cyprus,",
+     "ref": "Acts 4:36"
+    },
+    {
+     "text": "Having land, sold it, and brought the money, and laid it at the apostles’ feet.",
+     "ref": "Acts 4:37"
+    },
+    {
+     "text": "But Barnabas took him, and brought him to the apostles, and declared unto them how he had seen the Lord in the way, and that he had spoken to him, and how he had preached boldly at Damascus in the name of Jesus.",
+     "ref": "Acts 9:27"
+    },
+    {
+     "text": "For he was a good man, and full of the Holy Ghost and of faith: and much people was added unto the Lord.",
+     "ref": "Acts 11:24"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 25%",
+   "framePos": "50% 26%",
+   "scenePos": "43% 19%"
+  },
+  {
+   "slug": "silas",
+   "name": "Silas",
+   "identity": "He sang at midnight in the stocks",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-silas.webp",
+   "scene": "assets/img/people/scene-silas-midnight.webp",
+   "sceneCaption": "At midnight in the stocks — Acts 16",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Silas first appears among the chief men of the Jerusalem church, chosen with Judas Barsabas to carry the council's letter to Antioch — a prophet who exhorted the brethren with many words and confirmed them (Acts 15). When Paul set out on his second journey, he chose Silas to go with him, commended by the brethren to the grace of God (Acts 15).",
+    "At Philippi, after Paul cast out the spirit of divination from a slave girl, the two were beaten with rods and thrust into the inner prison with their feet in the stocks (Acts 16). At midnight, beaten and chained, Paul and Silas prayed and sang praises to God loudly enough for the other prisoners to hear — and an earthquake opened every door and loosed every chain (Acts 16).",
+    "Silas stayed through the jailer's conversion that same night and through the magistrates' apology in the morning, then travelled on with Paul to Thessalonica and Berea, remaining behind when Paul was sent on to Athens (Acts 16; Acts 17). He rejoined Paul at Corinth, where the two of them together preached the gospel Luke had watched them carry across Macedonia (Acts 18)."
+   ],
+   "verses": [
+    {
+     "text": "And Judas and Silas, being prophets also themselves, exhorted the brethren with many words, and confirmed them.",
+     "ref": "Acts 15:32"
+    },
+    {
+     "text": "And when her masters saw that the hope of their gains was gone, they caught Paul and Silas, and drew them into the marketplace unto the rulers,",
+     "ref": "Acts 16:19"
+    },
+    {
+     "text": "And at midnight Paul and Silas prayed, and sang praises unto God: and the prisoners heard them.",
+     "ref": "Acts 16:25"
+    },
+    {
+     "text": "And when Silas and Timotheus were come from Macedonia, Paul was pressed in the spirit, and testified to the Jews that Jesus was Christ.",
+     "ref": "Acts 18:5"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 25%",
+   "framePos": "50% 27%",
+   "scenePos": "85% 7%"
+  },
+  {
+   "slug": "timothy",
+   "name": "Timothy",
+   "identity": "Paul's true son in the faith",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-timothy.webp",
+   "scene": "assets/img/people/scene-timothy-lystra.webp",
+   "sceneCaption": "He joined the journey at Lystra — Acts 16",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Timothy was a young disciple at Lystra in Galatia, the son of a Jewish mother who believed and a Greek father (Acts 16). The faith in him did not begin with him: it had dwelt first in his grandmother Lois and in his mother Eunice, and from childhood he had known the holy scriptures (2 Timothy 1; 3). The brethren at Lystra and Iconium spoke well of him, and when Paul came through on his second journey, he chose the young man to travel with him.",
+    "He became a worker who could be trusted with hard assignments. Paul left him and Silas behind at Berea when trouble drove the apostle on, then sent for them to come to him at Athens, and they rejoined him at Corinth (Acts 17; 18). He was sent into Macedonia ahead of Paul (Acts 19), and travelled in the company that accompanied the apostle toward Jerusalem (Acts 20).",
+    "Paul called him his own son in the faith, and left him at Ephesus to charge the church to hold the true teaching, and to let no man despise his youth (1 Timothy 1; 4). Two of the letters in this Testament are addressed to him by name. Timothy stands in Scripture as the pattern of a faith handed down through a godly home, and proved in hard service beside an apostle."
+   ],
+   "verses": [
+    {
+     "text": "Then came he to Derbe and Lystra: and, behold, a certain disciple was there, named Timotheus, the son of a certain woman, which was a Jewess, and believed; but his father was a Greek:",
+     "ref": "Acts 16:1"
+    },
+    {
+     "text": "Unto Timothy, my own son in the faith: Grace, mercy, and peace, from God our Father and Jesus Christ our Lord.",
+     "ref": "1 Timothy 1:2"
+    },
+    {
+     "text": "When I call to remembrance the unfeigned faith that is in thee, which dwelt first in thy grandmother Lois, and thy mother Eunice; and I am persuaded that in thee also.",
+     "ref": "2 Timothy 1:5"
+    },
+    {
+     "text": "And that from a child thou hast known the holy scriptures, which are able to make thee wise unto salvation through faith which is in Christ Jesus.",
+     "ref": "2 Timothy 3:15"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 22%",
+   "framePos": "50% 24%",
+   "scenePos": "34% 43%"
+  },
+  {
+   "slug": "lydia",
+   "name": "Lydia",
+   "identity": "The seller of purple whose heart opened",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-lydia.webp",
+   "scene": "assets/img/people/scene-lydia-riverside.webp",
+   "sceneCaption": "Her heart opened by the riverside — Acts 16",
+   "ownWords": {
+    "text": "And when she was baptized, and her household, she besought us, saying, If ye have judged me to be faithful to the Lord, come into my house, and abide there. And she constrained us.",
+    "ref": "Acts 16:15"
+   },
+   "hallLine": null,
+   "story": [
+    "Lydia was a seller of purple from Thyatira, a city known for its dyed cloth, doing business far from home at Philippi in Macedonia (Acts 16). She was a worshipper of God in a place where the Jews were so few that prayer was made not in a synagogue but by a river side, where a small company of women gathered on the sabbath day.",
+    "Paul and his companions sat down and spoke to the women, and the Lord opened the heart of Lydia to attend to the things that were spoken (Acts 16). She believed, and she was baptized with her whole household — the first recorded convert of the gospel in Europe, won not in a crowded synagogue but at a quiet prayer meeting by the water.",
+    "Her faith took the practical shape of hospitality: she pressed the missionaries to come into her house and abide there, and they went (Acts 16). When Paul and Silas came out of prison, they entered the house of Lydia, saw the brethren gathered there, comforted them, and departed — her home had become the meeting place of the Philippian church."
+   ],
+   "verses": [
+    {
+     "text": "And on the sabbath we went out of the city by a river side, where prayer was wont to be made; and we sat down, and spake unto the women which resorted thither.",
+     "ref": "Acts 16:13"
+    },
+    {
+     "text": "And a certain woman named Lydia, a seller of purple, of the city of Thyatira, which worshipped God, heard us: whose heart the Lord opened, that she attended unto the things which were spoken of Paul.",
+     "ref": "Acts 16:14"
+    },
+    {
+     "text": "And when she was baptized, and her household, she besought us, saying, If ye have judged me to be faithful to the Lord, come into my house, and abide there. And she constrained us.",
+     "ref": "Acts 16:15"
+    },
+    {
+     "text": "And they went out of the prison, and entered into the house of Lydia: and when they had seen the brethren, they comforted them, and departed.",
+     "ref": "Acts 16:40"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 22%",
+   "framePos": "50% 24%",
+   "scenePos": "19% 0%"
+  },
+  {
+   "slug": "priscilla",
+   "name": "Priscilla",
+   "identity": "She explained the way more perfectly",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-priscilla.webp",
+   "scene": "assets/img/people/scene-priscilla-apollos.webp",
+   "sceneCaption": "The way explained more perfectly — Acts 18",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Priscilla was a Jewish believer who had lately come from Italy with her husband Aquila, because Claudius had commanded all Jews to depart from Rome (Acts 18). At Corinth they took up their trade of tentmaking, and when Paul arrived in the city he lodged with them and worked beside them, because he was of the same craft.",
+    "She was no silent partner in the work. When Paul sailed for Syria, Priscilla and Aquila sailed with him to Ephesus and remained there (Acts 18). In that city they heard Apollos, an eloquent man mighty in the scriptures, teaching boldly in the synagogue while knowing only the baptism of John — and together they took him aside and expounded to him the way of God more perfectly.",
+    "Paul remembered them with honour: he greeted Priscilla and Aquila at Rome as his helpers in Christ Jesus, who had laid down their own necks for his life, and he noted the church that met in their house (Romans 16). Priscilla stands in Scripture as a teacher of teachers — a working woman whose home in three cities became a base of the early church."
+   ],
+   "verses": [
+    {
+     "text": "And found a certain Jew named Aquila, born in Pontus, lately come from Italy, with his wife Priscilla; (because that Claudius had commanded all Jews to depart from Rome:) and came unto them.",
+     "ref": "Acts 18:2"
+    },
+    {
+     "text": "And Paul after this tarried there yet a good while, and then took his leave of the brethren, and sailed thence into Syria, and with him Priscilla and Aquila; having shorn his head in Cenchrea: for he had a vow.",
+     "ref": "Acts 18:18"
+    },
+    {
+     "text": "And he began to speak boldly in the synagogue: whom when Aquila and Priscilla had heard, they took him unto them, and expounded unto him the way of God more perfectly.",
+     "ref": "Acts 18:26"
+    },
+    {
+     "text": "Greet Priscilla and Aquila my helpers in Christ Jesus:",
+     "ref": "Romans 16:3"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 28%",
+   "framePos": "50% 30%",
+   "scenePos": "28% 0%"
+  },
+  {
+   "slug": "aquila",
+   "name": "Aquila",
+   "identity": "The tentmaker who housed the church",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-aquila.webp",
+   "scene": "assets/img/people/scene-aquila-tentmaking.webp",
+   "sceneCaption": "Tentmakers at their trade — Acts 18",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Aquila was a Jew born in Pontus who had lately come from Italy with his wife Priscilla, driven out by the decree of Claudius against the Jews of Rome (Acts 18). At Corinth he worked at his trade of tentmaking, and it was the shared craft that brought Paul to his door: the apostle abode with them, and wrought with them.",
+    "The workshop became a doorway to the mission. When Paul sailed from Corinth for Syria, Aquila and Priscilla sailed with him as far as Ephesus, and there they stayed to strengthen the young church (Acts 18). In Ephesus they heard Apollos teaching in the synagogue, took him to themselves, and expounded to him the way of God more perfectly.",
+    "Paul greeted Aquila and Priscilla at Rome as his helpers in Christ Jesus, who for his life laid down their own necks, and he greeted the church in their house (Romans 16). Aquila stands in Scripture as the craftsman whose bench, boat journeys, and open house served the gospel across three cities — Corinth, Ephesus, and Rome."
+   ],
+   "verses": [
+    {
+     "text": "And found a certain Jew named Aquila, born in Pontus, lately come from Italy, with his wife Priscilla; (because that Claudius had commanded all Jews to depart from Rome:) and came unto them.",
+     "ref": "Acts 18:2"
+    },
+    {
+     "text": "And because he was of the same craft, he abode with them, and wrought: for by their occupation they were tentmakers.",
+     "ref": "Acts 18:3"
+    },
+    {
+     "text": "And Paul after this tarried there yet a good while, and then took his leave of the brethren, and sailed thence into Syria, and with him Priscilla and Aquila; having shorn his head in Cenchrea: for he had a vow.",
+     "ref": "Acts 18:18"
+    },
+    {
+     "text": "Greet Priscilla and Aquila my helpers in Christ Jesus:",
+     "ref": "Romans 16:3"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 28%",
+   "framePos": "50% 29%",
+   "scenePos": "38% 0%"
+  },
+  {
+   "slug": "apollos",
+   "name": "Apollos",
+   "identity": "Eloquent, fervent, and teachable",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-apollos.webp",
+   "scene": "assets/img/people/scene-apollos-synagogue.webp",
+   "sceneCaption": "Bold in the synagogue at Ephesus — Acts 18",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Apollos was a Jew born at Alexandria, an eloquent man and mighty in the scriptures, who came to Ephesus instructed in the way of the Lord (Acts 18). Fervent in the spirit, he spoke and taught diligently the things of the Lord — yet he knew only the baptism of John, and his knowledge, for all his gifts, was incomplete.",
+    "He began to speak boldly in the synagogue, and Aquila and Priscilla, hearing him, took him to themselves and expounded to him the way of God more perfectly (Acts 18). The eloquent man proved teachable: he received the fuller teaching, and when he was disposed to pass into Achaia, the brethren sent him on with a commendation. There he helped the believers much, and mightily convinced the Jews, shewing by the scriptures that Jesus was Christ.",
+    "Paul reckoned him a partner in the one work: Paul planted, Apollos watered, and God gave the increase (1 Corinthians 3). Apollos stands in Scripture as the gifted teacher who stayed correctable — proof that eloquence and humility can live in the same man."
+   ],
+   "verses": [
+    {
+     "text": "And a certain Jew named Apollos, born at Alexandria, an eloquent man, and mighty in the scriptures, came to Ephesus.",
+     "ref": "Acts 18:24"
+    },
+    {
+     "text": "This man was instructed in the way of the Lord; and being fervent in the spirit, he spake and taught diligently the things of the Lord, knowing only the baptism of John.",
+     "ref": "Acts 18:25"
+    },
+    {
+     "text": "For he mightily convinced the Jews, and that publickly, shewing by the scriptures that Jesus was Christ.",
+     "ref": "Acts 18:28"
+    },
+    {
+     "text": "I have planted, Apollos watered; but God gave the increase.",
+     "ref": "1 Corinthians 3:6"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 35%",
+   "framePos": "50% 36%",
+   "scenePos": "52% 7%"
+  },
+  {
+   "slug": "john-mark",
+   "name": "John Mark",
+   "identity": "He turned back once — and was restored",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-john-mark.webp",
+   "scene": "assets/img/people/scene-john-mark-cyprus.webp",
+   "sceneCaption": "A second chance, sailing with Barnabas — Acts 15",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "John, whose surname was Mark, belonged to a praying house: his mother Mary kept the Jerusalem home where many were gathered together praying on the night Peter was delivered from prison (Acts 12). When Barnabas and Saul returned from Jerusalem, they took the young man with them, and he went out with them as their helper on the first missionary journey (Acts 12; 13).",
+    "At Perga in Pamphylia, Mark departed from them and returned to Jerusalem, leaving the work unfinished (Acts 13). The failure was not forgotten: when the second journey was planned, Paul thought it not good to take the man who had turned back, while Barnabas was determined to take Mark with him — and the contention between them was so sharp that they parted from one another (Acts 15).",
+    "Barnabas took Mark and sailed to Cyprus, and the story does not end in the failure (Acts 15). Years later Paul, near the end of his course, sent word that Mark should be brought to him, for he had become profitable to the apostle for the ministry (2 Timothy 4). The man who turned back was restored, both to the work and to the confidence of the apostle he had disappointed."
+   ],
+   "verses": [
+    {
+     "text": "And Barnabas and Saul returned from Jerusalem, when they had fulfilled their ministry, and took with them John, whose surname was Mark.",
+     "ref": "Acts 12:25"
+    },
+    {
+     "text": "Now when Paul and his company loosed from Paphos, they came to Perga in Pamphylia: and John departing from them returned to Jerusalem.",
+     "ref": "Acts 13:13"
+    },
+    {
+     "text": "And the contention was so sharp between them, that they departed asunder one from the other: and so Barnabas took Mark, and sailed unto Cyprus;",
+     "ref": "Acts 15:39"
+    },
+    {
+     "text": "Only Luke is with me. Take Mark, and bring him with thee: for he is profitable to me for the ministry.",
+     "ref": "2 Timothy 4:11"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 26%",
+   "framePos": "50% 28%",
+   "scenePos": "65% 0%"
+  },
+  {
+   "slug": "james-the-just",
+   "name": "James the Just",
+   "identity": "The Lord's brother, pillar at Jerusalem",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-james-the-just.webp",
+   "scene": "assets/img/people/scene-james-the-just-council.webp",
+   "sceneCaption": "His sentence at the council — Acts 15",
+   "ownWords": {
+    "text": "And after they had held their peace, James answered, saying, Men and brethren, hearken unto me: Simeon hath declared how God at the first did visit the Gentiles, to take out of them a people for his name. And to this agree the words of the prophets; as it is written, After this I will return, and will build again the tabernacle of David, which is fallen down; and I will build again the ruins thereof, and I will set it up: That the residue of men might seek after the Lord, and all the Gentiles, upon whom my name is called, saith the Lord, who doeth all these things. Known unto God are all his works from the beginning of the world. Wherefore my sentence is, that we trouble not them, which from among the Gentiles are turned to God: But that we write unto them, that they abstain from pollutions of idols, and from fornication, and from things strangled, and from blood. For Moses of old time hath in every city them that preach him, being read in the synagogues every sabbath day.",
+    "ref": "Acts 15:13–21"
+   },
+   "hallLine": null,
+   "story": [
+    "James was the brother of the Lord, named by Paul in his letter to the Galatians, and counted with Cephas and John among the pillars of the church at Jerusalem (Galatians 1; 2). When Peter was delivered from prison, his first instruction was that the news be carried to James and to the brethren — already James was the man to whom the church reported (Acts 12).",
+    "His defining hour came at the council of Jerusalem, when the church faced the question of what to require of Gentile believers (Acts 15). After Peter had spoken, and Barnabas and Paul had declared the works of God among the Gentiles, James rose and gave his sentence: the Gentiles who turned to God were not to be troubled with the yoke of the law, but written to with a few necessary things. The council adopted his judgment, and the letter went out in peace.",
+    "Paul dealt with him as an authority in his own right, reporting to James at Jerusalem on the final visit, with the elders gathered to hear what God had wrought among the Gentiles (Acts 21). James stands in Scripture as the brother of the Lord become the steady shepherd of the mother church — a pillar whose fairness settled the first great question of the Gentile mission."
+   ],
+   "verses": [
+    {
+     "text": "But other of the apostles saw I none, save James the Lord’s brother.",
+     "ref": "Galatians 1:19"
+    },
+    {
+     "text": "And after they had held their peace, James answered, saying, Men and brethren, hearken unto me:",
+     "ref": "Acts 15:13"
+    },
+    {
+     "text": "Wherefore my sentence is, that we trouble not them, which from among the Gentiles are turned to God:",
+     "ref": "Acts 15:19"
+    },
+    {
+     "text": "And the day following Paul went in with us unto James; and all the elders were present.",
+     "ref": "Acts 21:18"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 27%",
+   "framePos": "50% 29%",
+   "scenePos": "26% 2%"
+  },
+  {
+   "slug": "luke",
+   "name": "Luke",
+   "identity": "The beloved physician who wrote it down",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-luke.webp",
+   "scene": "assets/img/people/scene-luke-voyage.webp",
+   "sceneCaption": "The voyage to Rome — Acts 27",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Luke enters the book of Acts without introduction and without fanfare: at Troas the narrative of the journeys quietly turns from they to we, and the writer is suddenly inside the story (Acts 16). He was a companion of the apostle on the road and, as Paul names him in the letter to the Colossians, the beloved physician (Colossians 4).",
+    "The we passages trace his loyalty across the map: he sailed with the company from Troas to Philippi (Acts 16), rejoined them years later for the journey up to Jerusalem (Acts 20), and stayed through the long imprisonment at Caesarea to sail at last on the prisoner ship for Rome (Acts 27). Through storm, shipwreck, and the winter at Malta, the physician was still there, recording everything (Acts 27; 28).",
+    "His record is the gift he left the church: the careful narrative of Acts, in which the gospel travels from Jerusalem to Rome, was kept by the man who walked so much of the road himself. Luke stands in Scripture as the beloved physician — the companion who never sought the platform, and whose pen preserved the journey for every generation since."
+   ],
+   "verses": [
+    {
+     "text": "And after he had seen the vision, immediately we endeavoured to go into Macedonia, assuredly gathering that the Lord had called us for to preach the gospel unto them.",
+     "ref": "Acts 16:10"
+    },
+    {
+     "text": "And we sailed away from Philippi after the days of unleavened bread, and came unto them to Troas in five days; where we abode seven days.",
+     "ref": "Acts 20:6"
+    },
+    {
+     "text": "And when it was determined that we should sail into Italy, they delivered Paul and certain other prisoners unto one named Julius, a centurion of Augustus’ band.",
+     "ref": "Acts 27:1"
+    },
+    {
+     "text": "Luke, the beloved physician, and Demas, greet you.",
+     "ref": "Colossians 4:14"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 23%",
+   "framePos": "50% 25%",
+   "scenePos": "67% 0%"
   }
  ]
 }
