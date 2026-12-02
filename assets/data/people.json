@@ -2179,6 +2179,993 @@
    "cardPos": "60% 30%",
    "framePos": "50% 31%",
    "scenePos": "25% 0%"
+  },
+  {
+   "slug": "lot",
+   "name": "Lot",
+   "identity": "He chose the plain, and lost the city",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-lot.webp",
+   "scene": "assets/img/people/scene-lot-sodom.webp",
+   "sceneCaption": "The flight from Sodom — Genesis 19",
+   "ownWords": {
+    "text": "And he said, Behold now, my lords, turn in, I pray you, into your servant’s house, and tarry all night, and wash your feet, and ye shall rise up early, and go on your ways. And they said, Nay; but we will abide in the street all night.",
+    "ref": "Genesis 19:2"
+   },
+   "hallLine": null,
+   "story": [
+    "Lot was Abraham's nephew, the son of his brother Haran, and he journeyed with Abram out of Haran into Canaan. His flocks and herds grew alongside his uncle's until the land could not bear them both, and strife broke out between their herdmen (Genesis 13:1-8).",
+    "Given the choice of the land, Lot lifted up his eyes and chose the well-watered plain of Jordan, pitching his tent toward Sodom — a city whose men were wicked exceedingly. When the kings of the plain were defeated in war, Lot was carried away captive, and Abram armed his household and rescued him by night (Genesis 13:10-13; 14:12-16).",
+    "Years later Lot sat in the gate of Sodom and took two angels into his house; when the men of the city surrounded it, the angels struck them with blindness and urged him to flee. He escaped to Zoar as fire and brimstone fell, but his wife looked back and became a pillar of salt. In a cave above Zoar he became, through his daughters, the father of Moab and of Ammon (Genesis 19:1-38)."
+   ],
+   "verses": [
+    {
+     "text": "And Lot lifted up his eyes, and beheld all the plain of Jordan, that it was well watered every where, before the Lord destroyed Sodom and Gomorrah, even as the garden of the Lord, like the land of Egypt, as thou comest unto Zoar.",
+     "ref": "Genesis 13:10"
+    },
+    {
+     "text": "And while he lingered, the men laid hold upon his hand, and upon the hand of his wife, and upon the hand of his two daughters; the Lord being merciful unto him: and they brought him forth, and set him without the city.",
+     "ref": "Genesis 19:16"
+    },
+    {
+     "text": "But his wife looked back from behind him, and she became a pillar of salt.",
+     "ref": "Genesis 19:26"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 27%",
+   "framePos": "0% 29%",
+   "scenePos": "51% 0%"
+  },
+  {
+   "slug": "hagar",
+   "name": "Hagar",
+   "identity": "She named God: Thou God seest me",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-hagar.webp",
+   "scene": "assets/img/people/scene-hagar-wilderness.webp",
+   "sceneCaption": "God opened her eyes — Genesis 21",
+   "ownWords": {
+    "text": "And she called the name of the Lord that spake unto her, Thou God seest me: for she said, Have I also here looked after him that seeth me?",
+    "ref": "Genesis 16:13"
+   },
+   "hallLine": null,
+   "story": [
+    "Hagar was an Egyptian, the handmaid of Sarai, given to Abram as a wife when Sarai despaired of children. When she conceived, her mistress was despised in her eyes; Sarai dealt hardly with her, and Hagar fled into the wilderness (Genesis 16:1-6).",
+    "The angel of the Lord found her by a fountain of water in the wilderness and sent her back to submit, promising that her son Ishmael would be multiplied exceedingly. There she gave the Lord who spoke to her a name — the God who sees — and returned to bear Abram a son when he was eighty-six years old (Genesis 16:7-16).",
+    "After Isaac was born and weaned, Sarah saw Ishmael mocking and demanded that the bondwoman and her son be cast out. Abraham sent them away with bread and a bottle of water; when the water was spent, Hagar cast the child under a shrub and sat down to weep — but God heard the voice of the lad, called to her from heaven, and opened her eyes to a well of water. She raised Ishmael in the wilderness of Paran and took him a wife out of Egypt (Genesis 21:9-21)."
+   ],
+   "verses": [
+    {
+     "text": "And she called the name of the Lord that spake unto her, Thou God seest me: for she said, Have I also here looked after him that seeth me?",
+     "ref": "Genesis 16:13"
+    },
+    {
+     "text": "And God heard the voice of the lad; and the angel of God called to Hagar out of heaven, and said unto her, What aileth thee, Hagar? fear not; for God hath heard the voice of the lad where he is.",
+     "ref": "Genesis 21:17"
+    },
+    {
+     "text": "And God opened her eyes, and she saw a well of water; and she went, and filled the bottle with water, and gave the lad drink.",
+     "ref": "Genesis 21:19"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 35%",
+   "framePos": "0% 36%",
+   "scenePos": "10% 0%"
+  },
+  {
+   "slug": "ishmael",
+   "name": "Ishmael",
+   "identity": "The wild man of the wilderness",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ishmael.webp",
+   "scene": "assets/img/people/scene-ishmael-archer.webp",
+   "sceneCaption": "An archer in the wilderness — Genesis 21",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Ishmael was promised before he was born: the angel told Hagar his name, his wild-man character, and that he would dwell in the presence of all his brethren. He was born to Abram at eighty-six years old, the son of the Egyptian handmaid (Genesis 16:10-16).",
+    "At thirteen he was circumcised with his father on the day Abraham received the sign of the covenant. God promised Abraham that Ishmael would be fruitful, father twelve princes, and become a great nation — though the covenant itself would run through Isaac. At Isaac's weaning feast Sarah saw him mocking, and Abraham, grieved but obedient, sent mother and son away into the wilderness (Genesis 17:18-26; 21:9-14).",
+    "God heard the lad where he lay under the shrub, saved him at the well, and was with him as he grew in the wilderness of Paran, where he became an archer. His twelve sons are named in Scripture, princes of their tribes; he stood with Isaac to bury Abraham, and died at a hundred and thirty-seven years (Genesis 21:17-21; 25:8-18)."
+   ],
+   "verses": [
+    {
+     "text": "And as for Ishmael, I have heard thee: Behold, I have blessed him, and will make him fruitful, and will multiply him exceedingly; twelve princes shall he beget, and I will make him a great nation.",
+     "ref": "Genesis 17:20"
+    },
+    {
+     "text": "And God heard the voice of the lad; and the angel of God called to Hagar out of heaven, and said unto her, What aileth thee, Hagar? fear not; for God hath heard the voice of the lad where he is.",
+     "ref": "Genesis 21:17"
+    },
+    {
+     "text": "And God was with the lad; and he grew, and dwelt in the wilderness, and became an archer.",
+     "ref": "Genesis 21:20"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "8% 29%",
+   "framePos": "0% 30%",
+   "scenePos": "56% 0%"
+  },
+  {
+   "slug": "rebekah",
+   "name": "Rebekah",
+   "identity": "She said, I will go",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-rebekah.webp",
+   "scene": "assets/img/people/scene-rebekah-well.webp",
+   "sceneCaption": "Water for the camels — Genesis 24",
+   "ownWords": {
+    "text": "And they called Rebekah, and said unto her, Wilt thou go with this man? And she said, I will go.",
+    "ref": "Genesis 24:58"
+   },
+   "hallLine": null,
+   "story": [
+    "Rebekah was the daughter of Bethuel and the sister of Laban, very fair to look upon. When Abraham's servant came to Nahor seeking a wife for Isaac and prayed for a sign at the well, Rebekah came out with her pitcher, gave him drink, and drew water for all ten of his camels until they had done drinking (Genesis 24:10-21).",
+    "Asked whether she would go with the servant, she answered that she would go. She rode to Canaan and met Isaac in the field at eventide; he took her into his mother's tent, and she became his wife and his comfort after Sarah's death. Barren for years, she conceived twins after Isaac entreated the Lord for her, and was told that two nations were in her womb and the elder would serve the younger (Genesis 24:55-67; 25:21-23).",
+    "Rebekah loved Jacob, and when she heard Isaac preparing to bless Esau, she dressed Jacob in his brother's clothing and the skins of kids, and sent him in to receive the blessing. Fearing Esau's vengeance, she sent Jacob away to her brother Laban in Haran. She was buried in the cave of Machpelah, with Abraham and Sarah and Isaac (Genesis 25:28; 27:5-46; 49:31)."
+   ],
+   "verses": [
+    {
+     "text": "And they called Rebekah, and said unto her, Wilt thou go with this man? And she said, I will go.",
+     "ref": "Genesis 24:58"
+    },
+    {
+     "text": "And Isaac brought her into his mother Sarah’s tent, and took Rebekah, and she became his wife; and he loved her: and Isaac was comforted after his mother’s death.",
+     "ref": "Genesis 24:67"
+    },
+    {
+     "text": "And the Lord said unto her, Two nations are in thy womb, and two manner of people shall be separated from thy bowels; and the one people shall be stronger than the other people; and the elder shall serve the younger.",
+     "ref": "Genesis 25:23"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 27%",
+   "framePos": "0% 28%",
+   "scenePos": "35% 0%"
+  },
+  {
+   "slug": "esau",
+   "name": "Esau",
+   "identity": "He sold his birthright for bread",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-esau.webp",
+   "scene": "assets/img/people/scene-esau-pottage.webp",
+   "sceneCaption": "The mess of pottage — Genesis 25",
+   "ownWords": {
+    "text": "And Esau said unto his father, Hast thou but one blessing, my father? bless me, even me also, O my father. And Esau lifted up his voice, and wept.",
+    "ref": "Genesis 27:38"
+   },
+   "hallLine": null,
+   "story": [
+    "Esau was the firstborn of Isaac's twins, born red and all over like a hairy garment. He became a cunning hunter, a man of the field, and his father loved him for his venison; his brother Jacob was a plain man, dwelling in tents (Genesis 25:24-28).",
+    "Coming in faint from the field one day, Esau sold his birthright to Jacob for bread and a mess of red lentil pottage, and so despised what was his by birth. At forty he married wives of the Hittites, a grief of mind to his parents. When Isaac, old and dim-eyed, sent him to hunt venison for the blessing, Jacob went in first and took it; Esau cried with an exceeding bitter cry and begged for a blessing of his own, receiving a lesser word, and he hated Jacob and purposed to kill him when their father died (Genesis 25:29-34; 26:34-35; 27:1-41).",
+    "Years afterward, when Jacob returned from Haran, Esau came to meet him with four hundred men — and ran to meet him, embraced him, fell on his neck, and wept. The brothers were reconciled, and Esau returned to Mount Seir, where he became the father of Edom, its dukes and its kings (Genesis 33:1-16; 36:1-43)."
+   ],
+   "verses": [
+    {
+     "text": "And Esau said, Behold, I am at the point to die: and what profit shall this birthright do to me?",
+     "ref": "Genesis 25:32"
+    },
+    {
+     "text": "Then Jacob gave Esau bread and pottage of lentiles; and he did eat and drink, and rose up, and went his way: thus Esau despised his birthright.",
+     "ref": "Genesis 25:34"
+    },
+    {
+     "text": "And Esau said unto his father, Hast thou but one blessing, my father? bless me, even me also, O my father. And Esau lifted up his voice, and wept.",
+     "ref": "Genesis 27:38"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 25%",
+   "framePos": "0% 27%",
+   "scenePos": "56% 0%"
+  },
+  {
+   "slug": "leah",
+   "name": "Leah",
+   "identity": "Unloved, yet mother of the line",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-leah.webp",
+   "scene": "assets/img/people/scene-leah-judah.webp",
+   "sceneCaption": "The naming of Judah — Genesis 29",
+   "ownWords": {
+    "text": "And she conceived again, and bare a son: and she said, Now will I praise the Lord: therefore she called his name Judah; and left bearing.",
+    "ref": "Genesis 29:35"
+   },
+   "hallLine": null,
+   "story": [
+    "Leah was Laban's elder daughter, tender eyed beside her beautiful younger sister Rachel. Jacob served seven years for Rachel, but on the wedding night Laban gave him Leah in her place, pleading the custom of the country, and Jacob took Rachel a week later for seven more years of service (Genesis 29:16-30).",
+    "The Lord saw that Leah was hated, and opened her womb while Rachel remained barren. She bore Reuben, Simeon, Levi, and Judah, naming each son out of her affliction and her hope, until at Judah's naming her sorrow turned to praise. Through her maid Zilpah came Gad and Asher, and after the mandrakes she bore Issachar, Zebulun, and a daughter, Dinah (Genesis 29:31-35; 30:9-21).",
+    "Unloved in her husband's house, Leah became the mother of six of the twelve tribes of Israel — among them Judah, from whose line David and, in the fullness of time, Christ would come. She was laid to rest in the cave of Machpelah, in the burying place of Abraham and Sarah, Isaac and Rebekah, where Jacob himself would join her (Genesis 49:31)."
+   ],
+   "verses": [
+    {
+     "text": "And Leah conceived, and bare a son, and she called his name Reuben: for she said, Surely the Lord hath looked upon my affliction; now therefore my husband will love me.",
+     "ref": "Genesis 29:32"
+    },
+    {
+     "text": "And she conceived again, and bare a son: and she said, Now will I praise the Lord: therefore she called his name Judah; and left bearing.",
+     "ref": "Genesis 29:35"
+    },
+    {
+     "text": "There they buried Abraham and Sarah his wife; there they buried Isaac and Rebekah his wife; and there I buried Leah.",
+     "ref": "Genesis 49:31"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 30%",
+   "framePos": "0% 31%",
+   "scenePos": "41% 0%"
+  },
+  {
+   "slug": "rachel",
+   "name": "Rachel",
+   "identity": "Beloved, wept for at Ramah",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-rachel.webp",
+   "scene": "assets/img/people/scene-rachel-well.webp",
+   "sceneCaption": "The stone rolled away — Genesis 29",
+   "ownWords": {
+    "text": "And when Rachel saw that she bare Jacob no children, Rachel envied her sister; and said unto Jacob, Give me children, or else I die.",
+    "ref": "Genesis 30:1"
+   },
+   "hallLine": null,
+   "story": [
+    "Rachel was Laban's younger daughter, a shepherdess who kept her father's sheep, beautiful and well favoured. Jacob met her at the well in Haran, rolled the great stone from its mouth, and watered her flock; for love of her he served seven years, and they seemed to him but a few days (Genesis 29:6-20).",
+    "Deceived on the wedding night, Jacob took her as wife after Leah's week and served seven more years. Rachel was barren and envied her sister; she gave her maid Bilhah to Jacob and raised Dan and Naphtali as her own, until God remembered Rachel and opened her womb, and she bore Joseph (Genesis 29:26-30; 30:1-24).",
+    "When Jacob fled from Laban, Rachel took her father's household images and hid them from him, and Laban searched in vain. On the journey back she travailed with her second son and died bringing Benjamin into the world; Jacob buried her on the way to Bethlehem and set a pillar on her grave. Long after, Jeremiah heard her voice weeping at Ramah for her children (Genesis 31:19-35; 35:16-20; Jeremiah 31:15)."
+   ],
+   "verses": [
+    {
+     "text": "And when Rachel saw that she bare Jacob no children, Rachel envied her sister; and said unto Jacob, Give me children, or else I die.",
+     "ref": "Genesis 30:1"
+    },
+    {
+     "text": "And she called his name Joseph; and said, The Lord shall add to me another son.",
+     "ref": "Genesis 30:24"
+    },
+    {
+     "text": "Thus saith the Lord; A voice was heard in Ramah, lamentation, and bitter weeping; Rahel weeping for her children refused to be comforted for her children, because they were not.",
+     "ref": "Jeremiah 31:15"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 25%",
+   "framePos": "0% 27%",
+   "scenePos": "29% 0%"
+  },
+  {
+   "slug": "laban",
+   "name": "Laban",
+   "identity": "The deceiver out-deceived",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-laban.webp",
+   "scene": "assets/img/people/scene-laban-mizpah.webp",
+   "sceneCaption": "The heap of witness — Genesis 31",
+   "ownWords": {
+    "text": "And Mizpah; for he said, The Lord watch between me and thee, when we are absent one from another.",
+    "ref": "Genesis 31:49"
+   },
+   "hallLine": null,
+   "story": [
+    "Laban was Rebekah's brother, the son of Bethuel of Padanaram. When Abraham's servant arrived at the well with ten camels, Laban saw the gold he had given Rebekah, ran out to meet him, and brought him and his camels into the house, agreeing in the end to his sister's going to Isaac (Genesis 24:29-51).",
+    "A generation later he received Jacob, fleeing from Esau, and set his wages: seven years for Rachel. On the wedding night he gave Leah instead, pleading the custom of the place, and took seven more years for Rachel. He changed Jacob's wages ten times over the years, yet God prospered Jacob and let Laban gain nothing by it (Genesis 29:13-30; 31:6-7, 41).",
+    "When Jacob fled home to Canaan, Laban pursued him seven days' journey to Mount Gilead, warned by God in a dream to speak to Jacob neither good nor bad. He searched the tents in vain for his stolen images, then made a covenant with Jacob at a heap of stones — a pillar of witness between them — and in the morning kissed his children and went back to his place (Genesis 31:22-55)."
+   ],
+   "verses": [
+    {
+     "text": "And he said, Come in, thou blessed of the Lord; wherefore standest thou without? for I have prepared the house, and room for the camels.",
+     "ref": "Genesis 24:31"
+    },
+    {
+     "text": "Fulfil her week, and we will give thee this also for the service which thou shalt serve with me yet seven other years.",
+     "ref": "Genesis 29:27"
+    },
+    {
+     "text": "And Mizpah; for he said, The Lord watch between me and thee, when we are absent one from another.",
+     "ref": "Genesis 31:49"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 25%",
+   "framePos": "0% 27%",
+   "scenePos": "39% 0%"
+  },
+  {
+   "slug": "judah",
+   "name": "Judah",
+   "identity": "The lion of the line of promise",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-judah.webp",
+   "scene": "assets/img/people/scene-judah-plea.webp",
+   "sceneCaption": "The plea for Benjamin — Genesis 44",
+   "ownWords": {
+    "text": "Now therefore, I pray thee, let thy servant abide instead of the lad a bondman to my lord; and let the lad go up with his brethren.",
+    "ref": "Genesis 44:33"
+   },
+   "hallLine": null,
+   "story": [
+    "Judah was the fourth son of Jacob and Leah. When his brothers conspired against Joseph and sat down to decide what to do with him, it was Judah who proposed selling the boy to the Ishmaelite traders rather than shedding his blood, and Joseph was carried down into Egypt (Genesis 37:26–28). Years afterward Judah left his brothers and married a Canaanite woman, who bore him three sons — Er, Onan and Shelah (Genesis 38:1–5).",
+    "Judah took Tamar as wife for Er; Er died, and Onan after him, and Judah sent Tamar back to her father's house to remain a widow until Shelah was grown — a promise he did not keep (Genesis 38:6–11). When she later sent him his own signet, cord and staff, Judah acknowledged openly that she had been more righteous than he, and she bore him twin sons, Perez and Zerah (Genesis 38:24–30).",
+    "In the famine years Judah went down to Egypt with his brothers for grain, having pledged himself to his father Jacob as surety for the youngest, Benjamin (Genesis 43:8–9). When Joseph's silver cup was found in Benjamin's sack and the boy faced slavery, Judah stepped forward and pleaded to remain as slave in Benjamin's place, for his father's sake (Genesis 44:18–34). Dying, Jacob blessed Judah above his brothers: his brothers would praise him, and the sceptre would not depart from Judah (Genesis 49:8–10)."
+   ],
+   "verses": [
+    {
+     "text": "And Judah said unto his brethren, What profit is it if we slay our brother, and conceal his blood?",
+     "ref": "Genesis 37:26"
+    },
+    {
+     "text": "I will be surety for him; of my hand shalt thou require him: if I bring him not unto thee, and set him before thee, then let me bear the blame for ever:",
+     "ref": "Genesis 43:9"
+    },
+    {
+     "text": "Judah, thou art he whom thy brethren shall praise: thy hand shall be in the neck of thine enemies; thy father’s children shall bow down before thee.",
+     "ref": "Genesis 49:8"
+    },
+    {
+     "text": "The sceptre shall not depart from Judah, nor a lawgiver from between his feet, until Shiloh come; and unto him shall the gathering of the people be.",
+     "ref": "Genesis 49:10"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 23%",
+   "framePos": "50% 25%",
+   "scenePos": "0% 50%"
+  },
+  {
+   "slug": "tamar-judah",
+   "name": "Tamar (wife of Er)",
+   "identity": "More righteous than he",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-tamar-judah.webp",
+   "scene": "assets/img/people/scene-tamar-judah-pledges.webp",
+   "sceneCaption": "The signet, cord and staff — Genesis 38",
+   "ownWords": {
+    "text": "When she was brought forth, she sent to her father in law, saying, By the man, whose these are, am I with child: and she said, Discern, I pray thee, whose are these, the signet, and bracelets, and staff.",
+    "ref": "Genesis 38:25"
+   },
+   "hallLine": null,
+   "story": [
+    "Tamar was given in marriage to Er, the firstborn of Judah; when Er died, she was given to his brother Onan under the duty of raising up seed to the dead, and Onan died also (Genesis 38:6–10). Judah then sent her back to her father's house to remain a widow until his youngest son Shelah was grown — but when Shelah was grown, she was not given to him (Genesis 38:11, 14).",
+    "Hearing that Judah was going up to Timnath for the sheep-shearing, Tamar put off her widow's garments, veiled herself, and sat by the road at the entrance to Enaim; Judah, not knowing who she was, left with her his signet, his cord and his staff as a pledge (Genesis 38:13–18). When she was afterward accused and brought out, she sent the pledges to Judah, and he confessed publicly that she had been more righteous than he (Genesis 38:24–26).",
+    "Tamar bore twin sons, Perez and Zerah; at the birth one child put out a hand and a scarlet thread was tied upon it, but his brother broke forth first and was named Perez (Genesis 38:27–30). Through Perez her line continued in Israel: Perez stands in the genealogy of Boaz and of David (Ruth 4:18–22), and Tamar herself is named in the genealogy of Jesus Christ (Matthew 1:3)."
+   ],
+   "verses": [
+    {
+     "text": "And he said, What pledge shall I give thee? And she said, Thy signet, and thy bracelets, and thy staff that is in thine hand. And he gave it her, and came in unto her, and she conceived by him.",
+     "ref": "Genesis 38:18"
+    },
+    {
+     "text": "When she was brought forth, she sent to her father in law, saying, By the man, whose these are, am I with child: and she said, Discern, I pray thee, whose are these, the signet, and bracelets, and staff.",
+     "ref": "Genesis 38:25"
+    },
+    {
+     "text": "And Judah acknowledged them, and said, She hath been more righteous than I; because that I gave her not to Shelah my son. And he knew her again no more.",
+     "ref": "Genesis 38:26"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 16%",
+   "framePos": "50% 19%",
+   "scenePos": "23% 0%"
+  },
+  {
+   "slug": "aaron",
+   "name": "Aaron",
+   "identity": "The first high priest, Moses' voice",
+   "era": "exodus",
+   "eraLabel": "The Exodus",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-aaron.webp",
+   "scene": "assets/img/people/scene-aaron-garments.webp",
+   "sceneCaption": "The first high priest, in his holy garments — Exodus 28",
+   "ownWords": {
+    "text": "And Aaron said unto Moses, Alas, my lord, I beseech thee, lay not the sin upon us, wherein we have done foolishly, and wherein we have sinned.",
+    "ref": "Numbers 12:11"
+   },
+   "hallLine": null,
+   "story": [
+    "Aaron, the elder brother of Moses, was made his brother's spokesman when Moses pleaded that he was slow of speech: Aaron would speak to the people and be a mouth to him (Exodus 4:14–16). Together the brothers went in before Pharaoh, cast down the rod that became a serpent, and announced the plagues upon Egypt (Exodus 7–8).",
+    "At Sinai God called Aaron and his sons to the priesthood, and holy garments were made for Aaron for glory and for beauty — the ephod, the breastplate of twelve stones, the robe all of blue, and the golden plate upon his turban (Exodus 28). Yet while Moses delayed in the mountain, Aaron yielded to the people's demand, took their golden earrings, and fashioned the golden calf, and built an altar before it (Exodus 32:1–6). Later he and Miriam spoke against Moses, Miriam was struck with leprosy, and Aaron confessed their sin and pleaded for her (Numbers 12).",
+    "Aaron was not permitted to enter the promised land, because of the people's rebellion at the waters of Meribah, where the brothers failed to sanctify God before Israel (Numbers 20:12). At the end he went up Mount Hor with Moses and his son Eleazar; Moses stripped Aaron of his priestly garments and put them upon Eleazar, and Aaron died there on the top of the mount, and all the house of Israel mourned him thirty days (Numbers 20:23–29)."
+   ],
+   "verses": [
+    {
+     "text": "And he shall be thy spokesman unto the people: and he shall be, even he shall be to thee instead of a mouth, and thou shalt be to him instead of God.",
+     "ref": "Exodus 4:16"
+    },
+    {
+     "text": "And take thou unto thee Aaron thy brother, and his sons with him, from among the children of Israel, that he may minister unto me in the priest’s office, even Aaron, Nadab and Abihu, Eleazar and Ithamar, Aaron’s sons.",
+     "ref": "Exodus 28:1"
+    },
+    {
+     "text": "And Aaron said unto them, Break off the golden earrings, which are in the ears of your wives, of your sons, and of your daughters, and bring them unto me.",
+     "ref": "Exodus 32:2"
+    },
+    {
+     "text": "And Moses stripped Aaron of his garments, and put them upon Eleazar his son; and Aaron died there in the top of the mount: and Moses and Eleazar came down from the mount.",
+     "ref": "Numbers 20:28"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 29%",
+   "framePos": "50% 30%",
+   "scenePos": "85% 5%"
+  },
+  {
+   "slug": "miriam",
+   "name": "Miriam",
+   "identity": "She sang the sea's song first",
+   "era": "exodus",
+   "eraLabel": "The Exodus",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-miriam.webp",
+   "scene": "assets/img/people/scene-miriam-sea.webp",
+   "sceneCaption": "The song at the sea — Exodus 15",
+   "ownWords": {
+    "text": "And Miriam answered them, Sing ye to the Lord, for he hath triumphed gloriously; the horse and his rider hath he thrown into the sea.",
+    "ref": "Exodus 15:21"
+   },
+   "hallLine": null,
+   "story": [
+    "Miriam was the sister of Aaron and Moses. When her baby brother lay hidden in the ark of bulrushes at the river's brink, she stood afar off to know what would be done to him; and when Pharaoh's daughter found the child and had compassion, it was Miriam who offered to fetch a nurse of the Hebrew women — and fetched the child's own mother (Exodus 2:4–8).",
+    "After Israel came through the sea and Pharaoh's host was drowned, Miriam the prophetess took a timbrel in her hand, and all the women went out after her with timbrels and with dances, and she answered them with the song of the LORD's triumph (Exodus 15:20–21). Years later, at Hazeroth, she and Aaron spoke against Moses; the anger of the LORD was kindled against them, and Miriam became leprous, white as snow, and was shut out from the camp seven days before she was received in again (Numbers 12).",
+    "Miriam died at Kadesh in the wilderness of Zin, near the end of the forty years, and was buried there (Numbers 20:1). Long afterward the prophet Micah named her with Moses and Aaron as the three whom God sent before Israel in the days of the exodus (Micah 6:4)."
+   ],
+   "verses": [
+    {
+     "text": "Then said his sister to Pharaoh’s daughter, Shall I go and call to thee a nurse of the Hebrew women, that she may nurse the child for thee?",
+     "ref": "Exodus 2:7"
+    },
+    {
+     "text": "And Miriam the prophetess, the sister of Aaron, took a timbrel in her hand; and all the women went out after her with timbrels and with dances.",
+     "ref": "Exodus 15:20"
+    },
+    {
+     "text": "And Miriam answered them, Sing ye to the Lord, for he hath triumphed gloriously; the horse and his rider hath he thrown into the sea.",
+     "ref": "Exodus 15:21"
+    },
+    {
+     "text": "Then came the children of Israel, even the whole congregation, into the desert of Zin in the first month: and the people abode in Kadesh; and Miriam died there, and was buried there.",
+     "ref": "Numbers 20:1"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 30%",
+   "framePos": "50% 32%",
+   "scenePos": "11% 7%"
+  },
+  {
+   "slug": "caleb",
+   "name": "Caleb",
+   "identity": "Wholly followed, strong at eighty-five",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-caleb.webp",
+   "scene": "assets/img/people/scene-caleb-hebron.webp",
+   "sceneCaption": "The mountain he asked for at eighty-five — Joshua 14",
+   "ownWords": {
+    "text": "Now therefore give me this mountain, whereof the Lord spake in that day; for thou heardest in that day how the Anakims were there, and that the cities were great and fenced: if so be the Lord will be with me, then I shall be able to drive them out, as the Lord said.",
+    "ref": "Joshua 14:12"
+   },
+   "hallLine": null,
+   "story": [
+    "Caleb the son of Jephunneh, of the tribe of Judah, was one of the twelve men Moses sent from Kadesh-barnea to spy out the land of Canaan (Numbers 13:6). When the ten brought back an evil report and the whole congregation lifted up their voice and wept, Caleb stilled the people before Moses and urged them to go up at once and possess the land, for they were well able; he and Joshua tore their clothes and pleaded that the land was an exceeding good land (Numbers 13:30; 14:6–9).",
+    "Because Caleb had another spirit with him and had followed the LORD fully, God swore that he, alone of that generation with Joshua, would come into the land whereon his feet had trodden, and that his children would possess it (Numbers 14:24). Forty-five years passed in the wilderness and the wars of Canaan; then Caleb, now eighty-five years old, came to Joshua at Gilgal and reminded him of the promise made at Kadesh-barnea — he was as strong that day, he testified, as in the day Moses sent him (Joshua 14:6–11).",
+    "Caleb asked for the mountain country of Hebron itself, where the Anakim giants were and the cities were great and fenced; and Joshua blessed him and gave Hebron to Caleb for an inheritance, because he wholly followed the LORD (Joshua 14:12–14). From Hebron Caleb drove out the three sons of Anak, offered his daughter Achsah in marriage to the man who would take Kirjath-sepher, and when she asked, gave her the upper springs and the nether springs besides (Joshua 15:13–19)."
+   ],
+   "verses": [
+    {
+     "text": "And Caleb stilled the people before Moses, and said, Let us go up at once, and possess it; for we are well able to overcome it.",
+     "ref": "Numbers 13:30"
+    },
+    {
+     "text": "But my servant Caleb, because he had another spirit with him, and hath followed me fully, him will I bring into the land whereinto he went; and his seed shall possess it.",
+     "ref": "Numbers 14:24"
+    },
+    {
+     "text": "As yet I am as strong this day as I was in the day that Moses sent me: as my strength was then, even so is my strength now, for war, both to go out, and to come in.",
+     "ref": "Joshua 14:11"
+    },
+    {
+     "text": "Now therefore give me this mountain, whereof the Lord spake in that day; for thou heardest in that day how the Anakims were there, and that the cities were great and fenced: if so be the Lord will be with me, then I shall be able to drive them out, as the Lord said.",
+     "ref": "Joshua 14:12"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 11%",
+   "framePos": "50% 14%",
+   "scenePos": "2% 0%"
+  },
+  {
+   "slug": "balaam",
+   "name": "Balaam",
+   "identity": "The prophet whose donkey saw more",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-balaam.webp",
+   "scene": "assets/img/people/scene-balaam-angel.webp",
+   "sceneCaption": "The angel standing in the way — Numbers 22",
+   "ownWords": {
+    "text": "I shall see him, but not now: I shall behold him, but not nigh: there shall come a Star out of Jacob, and a Sceptre shall rise out of Israel, and shall smite the corners of Moab, and destroy all the children of Sheth.",
+    "ref": "Numbers 24:17"
+   },
+   "hallLine": null,
+   "story": [
+    "Balaam the son of Beor was a seer at Pethor by the river, far away to the east. When Israel camped in the plains of Moab, Balak the king of Moab sent princes with the rewards of divination in their hand to hire Balaam to come and curse the people; but God came to Balaam in the night and forbade him to go or to curse a people God had blessed, and he sent the princes away (Numbers 22:5–13).",
+    "Balak sent again, with more princes and promises of great honour, and Balaam went with them — but in the way the angel of the LORD stood against him as an adversary, with a drawn sword, seen by his donkey though not by him; three times the donkey turned aside from the angel, and at last the LORD opened the donkey's mouth and then Balaam's eyes (Numbers 22:21–35). He went on to Moab, warning Balak that he could speak only the word that God put in his mouth (Numbers 22:38).",
+    "Three times Balak brought Balaam to high places overlooking Israel to curse them, and three times Balaam blessed them instead, in parables — of Israel's goodly tents, of the people rising like a lion, and of a star and a sceptre that would come out of Jacob in a day he saw but that was not near (Numbers 23–24). Then Balaam rose up and returned to his place, and Balak also went his way (Numbers 24:25)."
+   ],
+   "verses": [
+    {
+     "text": "And God said unto Balaam, Thou shalt not go with them; thou shalt not curse the people: for they are blessed.",
+     "ref": "Numbers 22:12"
+    },
+    {
+     "text": "And Balaam said unto Balak, Lo, I am come unto thee: have I now any power at all to say any thing? the word that God putteth in my mouth, that shall I speak.",
+     "ref": "Numbers 22:38"
+    },
+    {
+     "text": "God is not a man, that he should lie; neither the son of man, that he should repent: hath he said, and shall he not do it? or hath he spoken, and shall he not make it good?",
+     "ref": "Numbers 23:19"
+    },
+    {
+     "text": "How goodly are thy tents, O Jacob, and thy tabernacles, O Israel!",
+     "ref": "Numbers 24:5"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 25%",
+   "framePos": "50% 26%",
+   "scenePos": "0% 37%"
+  },
+  {
+   "slug": "barak",
+   "name": "Barak",
+   "identity": "He would not go without her",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-barak.webp",
+   "scene": "assets/img/people/scene-barak-tabor.webp",
+   "sceneCaption": "Down from Mount Tabor — Judges 4",
+   "ownWords": {
+    "text": "And Barak said unto her, If thou wilt go with me, then I will go: but if thou wilt not go with me, then I will not go.",
+    "ref": "Judges 4:8"
+   },
+   "hallLine": {
+    "text": "And what shall I more say? for the time would fail me to tell of Gedeon, and of Barak, and of Samson, and of Jephthae; of David also, and Samuel, and of the prophets:",
+    "ref": "Hebrews 11:32"
+   },
+   "story": [
+    "In the days when Jabin king of Canaan mightily oppressed Israel, Deborah the prophetess sent and called Barak the son of Abinoam out of Kedesh-naphtali, and gave him the command of the LORD: take ten thousand men of Naphtali and Zebulun to Mount Tabor, and God would draw unto him Sisera, the captain of Jabin's army, with his chariots and his multitude, by the river Kishon, and deliver him into his hand (Judges 4:4–7).",
+    "Barak answered that he would go only if Deborah went with him; she went, warning him that the journey he took would not be for his honour, for the LORD would sell Sisera into the hand of a woman (Judges 4:8–9). At her word on the day of battle Barak went down from Mount Tabor with his ten thousand men after him; the LORD discomfited Sisera and all his chariots before Barak, Sisera fled away on his feet to the tent of Jael, and there he was slain (Judges 4:14–22).",
+    "Then Barak sang with Deborah the great song of Judges 5, praising the LORD for the avenging of Israel and blessing the tribes that came willingly to the help of the LORD against the mighty (Judges 5). And when the eleventh chapter of Hebrews rolls the faithful of the old covenant, Barak is named outright among them — set with Gideon, Jephthah and Samson in the company of whom it is written that time would fail to tell (Hebrews 11:32)."
+   ],
+   "verses": [
+    {
+     "text": "And she sent and called Barak the son of Abinoam out of Kedesh–naphtali, and said unto him, Hath not the Lord God of Israel commanded, saying, Go and draw toward mount Tabor, and take with thee ten thousand men of the children of Naphtali and of the children of Zebulun?",
+     "ref": "Judges 4:6"
+    },
+    {
+     "text": "And Deborah said unto Barak, Up; for this is the day in which the Lord hath delivered Sisera into thine hand: is not the Lord gone out before thee? So Barak went down from mount Tabor, and ten thousand men after him.",
+     "ref": "Judges 4:14"
+    },
+    {
+     "text": "Awake, awake, Deborah: awake, awake, utter a song: arise, Barak, and lead thy captivity captive, thou son of Abinoam.",
+     "ref": "Judges 5:12"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 17%",
+   "framePos": "50% 19%",
+   "scenePos": "9% 25%"
+  },
+  {
+   "slug": "abimelech-gideon",
+   "name": "Abimelech (son of Gideon)",
+   "identity": "The bramble king, crowned in blood",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-abimelech-gideon.webp",
+   "scene": "assets/img/people/scene-abimelech-gideon-shechem.webp",
+   "sceneCaption": "Crowned by the oak at Shechem — Judges 9",
+   "ownWords": {
+    "text": "Then he called hastily unto the young man his armourbearer, and said unto him, Draw thy sword, and slay me, that men say not of me, A woman slew him. And his young man thrust him through, and he died.",
+    "ref": "Judges 9:54"
+   },
+   "hallLine": null,
+   "story": [
+    "Abimelech was the son of Gideon by his concubine in Shechem. After his father's death he went to his mother's brethren and persuaded the men of Shechem to choose one ruler over them rather than the seventy sons of Gideon; with seventy pieces of silver from the house of Baal-berith he hired vain and light persons to follow him, and slew his brethren upon one stone — all but Jotham, the youngest, who hid himself (Judges 9:1–5).",
+    "And all the men of Shechem gathered together and made Abimelech king, by the oak of the pillar that was in Shechem (Judges 9:6). From the top of Mount Gerizim Jotham lifted up his voice and told them the parable of the trees that went to anoint a king, and chose the bramble; and he warned that if they had dealt falsely, fire would come out from Abimelech and devour the men of Shechem, and fire from the men of Shechem would devour Abimelech (Judges 9:7–20). After three years God sent an evil spirit between Abimelech and the men of Shechem, and they dealt treacherously with him (Judges 9:22–23).",
+    "Abimelech fought against Shechem and burned its tower with about a thousand men and women inside it; then he went to Thebez and took the city, and as he drew near unto the door of its tower to burn it with fire, a certain woman cast a piece of a millstone upon his head and broke his skull, and he called hastily to his armourbearer to thrust him through with his sword, that men should not say of him that a woman slew him (Judges 9:50–54). Thus God rendered the wickedness of Abimelech, which he did unto his father in slaying his seventy brethren, upon his own head, and the curse of Jotham came upon the men of Shechem (Judges 9:56–57)."
+   ],
+   "verses": [
+    {
+     "text": "And he went unto his father’s house at Ophrah, and slew his brethren the sons of Jerubbaal, being threescore and ten persons, upon one stone: notwithstanding yet Jotham the youngest son of Jerubbaal was left; for he hid himself.",
+     "ref": "Judges 9:5"
+    },
+    {
+     "text": "And all the men of Shechem gathered together, and all the house of Millo, and went, and made Abimelech king, by the plain of the pillar that was in Shechem.",
+     "ref": "Judges 9:6"
+    },
+    {
+     "text": "Thus God rendered the wickedness of Abimelech, which he did unto his father, in slaying his seventy brethren:",
+     "ref": "Judges 9:56"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 24%",
+   "framePos": "50% 26%",
+   "scenePos": "33% 44%"
+  },
+  {
+   "slug": "jephthah",
+   "name": "Jephthah",
+   "identity": "His vow cost more than his victory",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jephthah.webp",
+   "scene": "assets/img/people/scene-jephthah-vow.webp",
+   "sceneCaption": "The vow at Mizpeh — Judges 11",
+   "ownWords": {
+    "text": "And it came to pass, when he saw her, that he rent his clothes, and said, Alas, my daughter! thou hast brought me very low, and thou art one of them that trouble me: for I have opened my mouth unto the Lord, and I cannot go back.",
+    "ref": "Judges 11:35"
+   },
+   "hallLine": {
+    "text": "And what shall I more say? for the time would fail me to tell of Gedeon, and of Barak, and of Samson, and of Jephthae; of David also, and Samuel, and of the prophets:",
+    "ref": "Hebrews 11:32"
+   },
+   "story": [
+    "Jephthah the Gileadite was a mighty man of valour, the son of a harlot, and his half-brothers thrust him out of his father's house, denying him any share in the inheritance (Judges 11:1–2). He fled to the land of Tob, where worthless men gathered around him and went out raiding with him (Judges 11:3).",
+    "When Ammon made war on Israel, the elders of Gilead came to Tob and begged him to return as their captain; after hard words about the house that had cast him out, Jephthah came back with them and was made head and captain over Gilead at Mizpeh (Judges 11:4–11). He first sent messengers to Ammon's king with Israel's whole case from the Exodus onward, but the king would not listen (Judges 11:12–28). Then the Spirit of the LORD came upon Jephthah, and before the battle he vowed that whatever came out of his house to meet him on his return in peace would be offered up to the LORD (Judges 11:29–31). The LORD delivered Ammon into his hand, and he smote them through twenty cities (Judges 11:32–33).",
+    "Coming home to Mizpeh in triumph, he saw his daughter — his only child — coming out to meet him with timbrels and dances, and he tore his clothes, for he had opened his mouth to the LORD and could not go back (Judges 11:34–35). She asked only two months to bewail her virginity in the mountains, and at the end of the two months she returned, and he did according to the vow he had made; from that came the yearly lament of the daughters of Israel, four days in the year (Judges 11:36–40). Jephthah then fought off Ephraim's insulting army at the fords of Jordan and judged Israel six years before he died and was buried in Gilead (Judges 12:1–7) — and the New Testament still names him among the faithful (Hebrews 11:32)."
+   ],
+   "verses": [
+    {
+     "text": "Then the Spirit of the Lord came upon Jephthah, and he passed over Gilead, and Manasseh, and passed over Mizpeh of Gilead, and from Mizpeh of Gilead he passed over unto the children of Ammon.",
+     "ref": "Judges 11:29"
+    },
+    {
+     "text": "And Jephthah vowed a vow unto the Lord, and said, If thou shalt without fail deliver the children of Ammon into mine hands,",
+     "ref": "Judges 11:30"
+    },
+    {
+     "text": "And it came to pass, when he saw her, that he rent his clothes, and said, Alas, my daughter! thou hast brought me very low, and thou art one of them that trouble me: for I have opened my mouth unto the Lord, and I cannot go back.",
+     "ref": "Judges 11:35"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "67% 15%",
+   "framePos": "50% 18%",
+   "scenePos": "32% 0%"
+  },
+  {
+   "slug": "delilah",
+   "name": "Delilah",
+   "identity": "She pressed him daily, and he told all",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-delilah.webp",
+   "scene": "assets/img/people/scene-delilah-knees.webp",
+   "sceneCaption": "Asleep on her knees — Judges 16",
+   "ownWords": {
+    "text": "And she said unto him, How canst thou say, I love thee, when thine heart is not with me? thou hast mocked me these three times, and hast not told me wherein thy great strength lieth.",
+    "ref": "Judges 16:15"
+   },
+   "hallLine": null,
+   "story": [
+    "Delilah lived in the valley of Sorek, on the border between Israel and the Philistines, and Samson, the judge whose strength no chain had held, loved her (Judges 16:4). The lords of the Philistines came up to her with an offer no one in her valley could refuse: entice him, learn where his great strength lay, and each of the five lords would give her eleven hundred pieces of silver (Judges 16:5).",
+    "Three times she asked him the secret and three times he deceived her — new bowstrings, new ropes, the weaving of his locks — and three times she cried that the Philistines were upon him while men waited in her chamber, and three times he broke free (Judges 16:6–14). Then she pressed him daily with her words and urged him until his soul was vexed to death: how could he say he loved her, she asked, when his heart was not with her and he had mocked her three times (Judges 16:15–16).",
+    "At last he told her all his heart — that no razor had ever come upon his head, for he had been a Nazarite to God from the womb, and shaved, his strength would leave him (Judges 16:17). Knowing he had told her all, Delilah sent for the lords and their silver, made Samson sleep upon her knees, and called a man who shaved off the seven locks of his head while she afflicted him, and his strength went from him (Judges 16:18–19). She woke him with the same cry as before, but this time the Philistines seized him, put out his eyes, and carried him bound to Gaza (Judges 16:20–21) — and Delilah walks out of the record with her silver, unmentioned again."
+   ],
+   "verses": [
+    {
+     "text": "And Delilah said to Samson, Tell me, I pray thee, wherein thy great strength lieth, and wherewith thou mightest be bound to afflict thee.",
+     "ref": "Judges 16:6"
+    },
+    {
+     "text": "And she said unto him, How canst thou say, I love thee, when thine heart is not with me? thou hast mocked me these three times, and hast not told me wherein thy great strength lieth.",
+     "ref": "Judges 16:15"
+    },
+    {
+     "text": "And she made him sleep upon her knees; and she called for a man, and she caused him to shave off the seven locks of his head; and she began to afflict him, and his strength went from him.",
+     "ref": "Judges 16:19"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "66% 11%",
+   "framePos": "50% 14%",
+   "scenePos": "53% 0%"
+  },
+  {
+   "slug": "naomi",
+   "name": "Naomi",
+   "identity": "Call me Mara — and then, grandmother",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-naomi.webp",
+   "scene": "assets/img/people/scene-naomi-return.webp",
+   "sceneCaption": "The return to Bethlehem — Ruth 1",
+   "ownWords": {
+    "text": "And she said unto them, Call me not Naomi, call me Mara: for the Almighty hath dealt very bitterly with me.",
+    "ref": "Ruth 1:20"
+   },
+   "hallLine": null,
+   "story": [
+    "In the days when the judges ruled, a famine drove Elimelech of Bethlehem to sojourn in Moab with his wife Naomi and their two sons (Ruth 1:1–2). There Elimelech died, the sons married Moabite women, Orpah and Ruth — and after about ten years both sons died too, leaving Naomi bereaved of her husband and her children in a foreign land (Ruth 1:3–5).",
+    "Hearing that the LORD had visited His people with bread, Naomi set out for home, urging her daughters-in-law to return to their own mothers, for she had no more sons to give them (Ruth 1:6–13). Orpah kissed her and turned back, but Ruth clung to her and would not be sent away (Ruth 1:14–18). So the two came to Bethlehem at the beginning of barley harvest, and the whole city was moved at the sight of her; to the women who greeted her by name, Naomi answered that she should be called Mara, for she had gone out full and come home empty (Ruth 1:19–22).",
+    "In Bethlehem, Ruth's gleaning led her into the field of Boaz, a near kinsman, and Naomi — empty no longer — guided her daughter-in-law through the customs of redemption until Boaz took Ruth as wife before the elders at the gate (Ruth 2–4). The women of the city then blessed the LORD for not leaving Naomi without a redeemer, and when a son, Obed, was born, Naomi took the child, laid him in her bosom, and became his nurse (Ruth 4:14–16) — the grandmother, though no one yet knew it, of David's line (Ruth 4:17)."
+   ],
+   "verses": [
+    {
+     "text": "And she said unto them, Call me not Naomi, call me Mara: for the Almighty hath dealt very bitterly with me. I went out full, and the Lord hath brought me home again empty: why then call ye me Naomi, seeing the Lord hath testified against me, and the Almighty hath afflicted me?",
+     "ref": "Ruth 1:20–21"
+    },
+    {
+     "text": "And the women said unto Naomi, Blessed be the Lord, which hath not left thee this day without a kinsman, that his name may be famous in Israel.",
+     "ref": "Ruth 4:14"
+    },
+    {
+     "text": "And Naomi took the child, and laid it in her bosom, and became nurse unto it.",
+     "ref": "Ruth 4:16"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "75% 26%",
+   "framePos": "50% 27%",
+   "scenePos": "57% 13%"
+  },
+  {
+   "slug": "eli",
+   "name": "Eli",
+   "identity": "The old priest who fell at the news",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-eli.webp",
+   "scene": "assets/img/people/scene-eli-shiloh.webp",
+   "sceneCaption": "Watching Hannah at Shiloh — 1 Samuel 1",
+   "ownWords": {
+    "text": "And Samuel told him every whit, and hid nothing from him. And he said, It is the Lord: let him do what seemeth him good.",
+    "ref": "1 Samuel 3:18"
+   },
+   "hallLine": null,
+   "story": [
+    "Eli was the high priest at Shiloh, where the tabernacle stood and Israel came up yearly to worship; he sat on his seat by the post of the temple when Hannah came in her bitterness of soul to pray, weeping, her lips moving without sound (1 Samuel 1:9–12). Mistaking her silent prayer for drunkenness, he rebuked her — and when she answered that she had poured out her soul before the LORD, the old priest sent her away with his blessing instead (1 Samuel 1:13–17).",
+    "Eli's own house, though, was rotting beneath him: his sons Hophni and Phinehas, priests themselves, took the offerings by force and treated the LORD's sacrifice with contempt, and Eli's rebuke of them was too gentle and too late (1 Samuel 2:12–25). A man of God came with a word of judgment on his house (1 Samuel 2:27–36), and then, in the night, the child Samuel heard the voice his master had stopped hearing, and the message the boy had to carry back to Eli was the sentence itself — which Eli received with submission (1 Samuel 3:1–18).",
+    "When Israel went out against the Philistines at Aphek and carried the ark into battle, both of Eli's sons were killed and the ark of God was taken (1 Samuel 4:1–11). Eli, ninety-eight years old, his eyes set so that he could not see, sat by the wayside watching for news, his heart trembling for the ark; and when the messenger named its capture, the old man fell backward from his seat, broke his neck, and died, having judged Israel forty years (1 Samuel 4:12–18)."
+   ],
+   "verses": [
+    {
+     "text": "Wherefore the Lord God of Israel saith, I said indeed that thy house, and the house of thy father, should walk before me for ever: but now the Lord saith, Be it far from me; for them that honour me I will honour, and they that despise me shall be lightly esteemed.",
+     "ref": "1 Samuel 2:30"
+    },
+    {
+     "text": "And Samuel told him every whit, and hid nothing from him. And he said, It is the Lord: let him do what seemeth him good.",
+     "ref": "1 Samuel 3:18"
+    },
+    {
+     "text": "And it came to pass, when he made mention of the ark of God, that he fell from off the seat backward by the side of the gate, and his neck brake, and he died: for he was an old man, and heavy. And he had judged Israel forty years.",
+     "ref": "1 Samuel 4:18"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "57% 29%",
+   "framePos": "50% 31%",
+   "scenePos": "99% 0%"
+  },
+  {
+   "slug": "jonathan",
+   "name": "Jonathan",
+   "identity": "His soul was knit with David's",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jonathan.webp",
+   "scene": "assets/img/people/scene-jonathan-michmash.webp",
+   "sceneCaption": "The climb at Michmash — 1 Samuel 14",
+   "ownWords": {
+    "text": "And Jonathan said to the young man that bare his armour, Come, and let us go over unto the garrison of these uncircumcised: it may be that the Lord will work for us: for there is no restraint to the Lord to save by many or by few.",
+    "ref": "1 Samuel 14:6"
+   },
+   "hallLine": null,
+   "story": [
+    "Jonathan was Saul's eldest son and Israel's crown prince, a warrior who smote the Philistine garrison at Geba and blew the trumpet that rallied the nation (1 Samuel 13:2–4). At Michmash, with Israel's army melted away and only six hundred men left, Jonathan climbed the rocky pass on his hands and feet with only his armourbearer behind him, reasoning that the LORD could save by many or by few — and the garrison fell, and panic ran through the whole Philistine host (1 Samuel 14:1–23). That same day, bound unknowingly by his father's rash oath, he tasted honey in the wood and nearly died for it, until the people ransomed him (1 Samuel 14:24–45).",
+    "After David killed Goliath, Jonathan's soul was knit with David's, and he loved him as his own soul; the prince stripped off his own robe and gave it to the shepherd, with his sword, his bow and his girdle, and made a covenant with him (1 Samuel 18:1–4). When Saul's jealousy turned to murder, it was Jonathan who warned David by the sign of the arrows in the field, and the two parted in tears, bound by an oath between their houses forever (1 Samuel 20).",
+    "In the wilderness of Ziph, Jonathan sought David out one last time, strengthened his hand in God, and spoke the truth his own crown depended on: David would be king, and Jonathan himself would stand next to him — and Saul his father knew it (1 Samuel 23:16–18). The two never met again. On Mount Gilboa the Philistines overtook Saul's army, and Jonathan fell with his brothers in the battle (1 Samuel 31:1–2), and it was David who sang the lament over him, wondering at a love that had passed the love of women (2 Samuel 1:25–26)."
+   ],
+   "verses": [
+    {
+     "text": "And Jonathan said to the young man that bare his armour, Come, and let us go over unto the garrison of these uncircumcised: it may be that the Lord will work for us: for there is no restraint to the Lord to save by many or by few.",
+     "ref": "1 Samuel 14:6"
+    },
+    {
+     "text": "Then Jonathan and David made a covenant, because he loved him as his own soul.",
+     "ref": "1 Samuel 18:3"
+    },
+    {
+     "text": "And Jonathan said to David, Go in peace, forasmuch as we have sworn both of us in the name of the Lord, saying, The Lord be between me and thee, and between my seed and thy seed for ever. And he arose and departed: and Jonathan went into the city.",
+     "ref": "1 Samuel 20:42"
+    },
+    {
+     "text": "And he said unto him, Fear not: for the hand of Saul my father shall not find thee; and thou shalt be king over Israel, and I shall be next unto thee; and that also Saul my father knoweth.",
+     "ref": "1 Samuel 23:17"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "66% 14%",
+   "framePos": "50% 16%",
+   "scenePos": "55% 63%"
+  },
+  {
+   "slug": "michal",
+   "name": "Michal",
+   "identity": "She loved him, saved him, despised him",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-michal.webp",
+   "scene": "assets/img/people/scene-michal-window.webp",
+   "sceneCaption": "Through the window — 1 Samuel 19",
+   "ownWords": {
+    "text": "Then David returned to bless his household. And Michal the daughter of Saul came out to meet David, and said, How glorious was the king of Israel to day, who uncovered himself to day in the eyes of the handmaids of his servants, as one of the vain fellows shamelessly uncovereth himself!",
+    "ref": "2 Samuel 6:20"
+   },
+   "hallLine": null,
+   "story": [
+    "Michal was Saul's younger daughter, and she loved David — the only woman of whom Scripture first says that she loved the man (1 Samuel 18:20). Her father saw a snare in her love: he offered her to David for a bride-price of a hundred Philistine foreskins, hoping the Philistines would kill him, and David doubled the price and lived (1 Samuel 18:20–27).",
+    "When Saul's jealousy broke into open murder and his messengers watched David's house to kill him in the morning, Michal warned her husband and let him down through the window, and he fled and escaped (1 Samuel 19:11–12). She laid an image in his bed with a pillow of goats' hair and told the king's men David was sick, and when Saul confronted her she answered that David had threatened her life (1 Samuel 19:13–17). In his exile she was given as wife to another man, Phalti of Gallim (1 Samuel 25:44).",
+    "As David rose to the throne he demanded her back, and she was taken from Phalti, who followed her weeping as far as Bahurim before being sent home (2 Samuel 3:13–16). Years later, when David brought the ark up to Jerusalem dancing before the LORD, Michal watched through her window and despised him in her heart; she met him with scorn for his dancing, and he answered that he would be yet more undignified before the LORD who had chosen him over her father's house (2 Samuel 6:16–22). Michal had no child to the day of her death (2 Samuel 6:23)."
+   ],
+   "verses": [
+    {
+     "text": "So Michal let David down through a window: and he went, and fled, and escaped.",
+     "ref": "1 Samuel 19:12"
+    },
+    {
+     "text": "And as the ark of the Lord came into the city of David, Michal Saul’s daughter looked through a window, and saw king David leaping and dancing before the Lord; and she despised him in her heart.",
+     "ref": "2 Samuel 6:16"
+    },
+    {
+     "text": "Then David returned to bless his household. And Michal the daughter of Saul came out to meet David, and said, How glorious was the king of Israel to day, who uncovered himself to day in the eyes of the handmaids of his servants, as one of the vain fellows shamelessly uncovereth himself!",
+     "ref": "2 Samuel 6:20"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "82% 23%",
+   "framePos": "50% 25%",
+   "scenePos": "52% 0%"
+  },
+  {
+   "slug": "abigail",
+   "name": "Abigail",
+   "identity": "Her wisdom stopped a sword",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-abigail.webp",
+   "scene": "assets/img/people/scene-abigail-path.webp",
+   "sceneCaption": "She fell before David — 1 Samuel 25",
+   "ownWords": {
+    "text": "I pray thee, forgive the trespass of thine handmaid: for the Lord will certainly make my lord a sure house; because my lord fighteth the battles of the Lord, and evil hath not been found in thee all thy days.",
+    "ref": "1 Samuel 25:28"
+   },
+   "hallLine": null,
+   "story": [
+    "Abigail of Carmel was a woman of good understanding and a beautiful countenance, married to Nabal, a very wealthy sheepmaster — three thousand sheep and a thousand goats — who was churlish and evil in his doings (1 Samuel 25:2–3). At sheep-shearing time David, who had protected Nabal's flocks all season in the wilderness, sent ten young men asking provisions, and Nabal railed on them and refused, asking who David was (1 Samuel 25:4–11).",
+    "David girded on his sword and set out with four hundred men, but one of Nabal's servants ran to Abigail and told her everything — and without telling her husband, she hastily loaded asses with two hundred loaves, wine, dressed sheep, grain, raisins and figs, and rode down by the covert of the hill to meet him (1 Samuel 25:12–20). She fell on her face before David and took Nabal's guilt onto herself, pleading that the LORD had kept David from bloodshed, that his house would be sure and his enemies' souls bound up in the bundle of life, and begging him, when the LORD made him ruler, to remember her (1 Samuel 25:23–31).",
+    "David blessed her discretion and her counsel and turned back, and Abigail came home to a husband feasting like a king, too drunk to be told anything until morning (1 Samuel 25:32–37). When she told him, Nabal's heart died within him and he became as a stone, and about ten days later the LORD smote him and he died (1 Samuel 25:38). David sent and spoke for Abigail as his wife, and she rose in haste and rode after his messengers (1 Samuel 25:39–42); she bore David his second son, Chileab, at Hebron (2 Samuel 3:3)."
+   ],
+   "verses": [
+    {
+     "text": "I pray thee, forgive the trespass of thine handmaid: for the Lord will certainly make my lord a sure house; because my lord fighteth the battles of the Lord, and evil hath not been found in thee all thy days.",
+     "ref": "1 Samuel 25:28"
+    },
+    {
+     "text": "That this shall be no grief unto thee, nor offence of heart unto my lord, either that thou hast shed blood causeless, or that my lord hath avenged himself: but when the Lord shall have dealt well with my lord, then remember thine handmaid.",
+     "ref": "1 Samuel 25:31"
+    },
+    {
+     "text": "And she arose, and bowed herself on her face to the earth, and said, Behold, let thine handmaid be a servant to wash the feet of the servants of my lord.",
+     "ref": "1 Samuel 25:41"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "34% 8%",
+   "framePos": "50% 11%",
+   "scenePos": "53% 93%"
+  },
+  {
+   "slug": "goliath",
+   "name": "Goliath",
+   "identity": "The giant who defied the armies of God",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-goliath.webp",
+   "scene": "assets/img/people/scene-goliath-valley.webp",
+   "sceneCaption": "The defiance in the valley — 1 Samuel 17",
+   "ownWords": {
+    "text": "And the Philistine said unto David, Am I a dog, that thou comest to me with staves? And the Philistine cursed David by his gods.",
+    "ref": "1 Samuel 17:43"
+   },
+   "hallLine": null,
+   "story": [
+    "Goliath of Gath was the Philistines' champion, a giant of six cubits and a span, and Scripture arms him piece by piece: a helmet of brass on his head, a coat of mail of five thousand shekels of brass, greaves of brass on his legs, a brass javelin between his shoulders, and a spear like a weaver's beam whose iron head weighed six hundred shekels, with a shield-bearer going before him (1 Samuel 17:4–7).",
+    "Morning and evening for forty days he stood in the valley of Elah and cried his defiance at the armies of Israel camped on the opposite hill: choose a man, and if he could kill the champion, the Philistines would be Israel's servants — but if the champion prevailed, Israel would serve them (1 Samuel 17:8–10). Saul and all Israel heard him and were dismayed and greatly afraid, and no man answered (1 Samuel 17:11). It was the youngest son of Jesse, down from the sheep with provisions for his brothers, who heard the defiance in the camp and asked what would be done for the man who killed this Philistine and took away Israel's reproach (1 Samuel 17:17–27).",
+    "When David was brought out to him, Goliath disdained the youth and cursed him by his gods, promising to give his flesh to the fowls of the air and the beasts of the field (1 Samuel 17:41–44). He came on to the meeting of the armies — and one smooth stone from the brook, slung by the shepherd, sank into his forehead and he fell on his face to the earth (1 Samuel 17:48–49). David ran, stood on the giant, drew Goliath's own sword and cut off his head with it, and the Philistines fled when they saw their champion was dead (1 Samuel 17:50–51)."
+   ],
+   "verses": [
+    {
+     "text": "And there went out a champion out of the camp of the Philistines, named Goliath, of Gath, whose height was six cubits and a span.",
+     "ref": "1 Samuel 17:4"
+    },
+    {
+     "text": "And the Philistine said unto David, Am I a dog, that thou comest to me with staves? And the Philistine cursed David by his gods.",
+     "ref": "1 Samuel 17:43"
+    },
+    {
+     "text": "And David put his hand in his bag, and took thence a stone, and slang it, and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth.",
+     "ref": "1 Samuel 17:49"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "58% 8%",
+   "framePos": "50% 11%",
+   "scenePos": "28% 0%"
   }
  ]
 }
