@@ -112,7 +112,7 @@ function injectCss() {
   .pp-card .chip{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--bone);background:rgba(5,5,5,.55)}
   .pp-card .chip.thread{border-color:rgba(224,101,90,.6);color:#f0a49c}
   .pp-card.heart{grid-column:1/-1;border:2px solid var(--gold);box-shadow:0 0 34px rgba(212,175,55,.22)}
-  .pp-card.heart img{height:460px;object-fit:contain}
+  .pp-card.heart img{height:460px}
   @media(min-width:760px){.pp-card.heart img{height:540px}}
   /* ——— Church closing band ——— */
   .pp-church{position:relative;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;margin-top:44px}
@@ -262,7 +262,7 @@ async function loadPeople() {
 }
 
 const FRUITS = [[17,30],[25,19],[32,37],[40,15],[47,29],[54,13],[59,33],[65,21],[71,37],[77,17],[83,29],[49,43]];
-const ERA_ORDER = ['patriarchs', 'exodus', 'kingdom', 'exile', 'forerunner', 'witnesses', 'jesus', 'apostle', 'apostles'];
+const ERA_ORDER = ['patriarchs', 'exodus', 'wilderness', 'kingdom', 'exile', 'forerunner', 'witnesses', 'jesus', 'apostle', 'apostles', 'church'];
 
 function potwSlug(doc) {
   const epoch = Date.UTC(2026, 10, 23); // Monday of launch week — rotation starts with Jesus
