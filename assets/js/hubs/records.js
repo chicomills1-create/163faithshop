@@ -526,7 +526,7 @@ function featuredHtml(act) {
       </figure>`).join('')}
     </div>
     <div class="rec-act-main">
-      <h3>${esc(act.billing)}</h3>
+      <h3><a href="${esc(act.artistHash)}" style="color:inherit;text-decoration:none">${esc(act.billing)}</a></h3>
       <span class="rec-chip">${esc(act.chip)}</span>
       <p class="rec-actbio">${esc(act.actBio)}</p>
       <div class="rec-voicebios">
@@ -534,7 +534,7 @@ function featuredHtml(act) {
       </div>
       <div class="rec-actlinks">
         <a class="rec-goldbtn" href="${esc(act.artistHash)}">Hear the duo in Listen <span>↗</span></a>
-        ${hasPage(act.slug) ? `<button type="button" class="rec-goldbtn" data-artist-page="${esc(act.slug)}">Their page <span>↗</span></button>` : ''}
+        ${hasPage(act.slug) ? `<a class="rec-card-page" href="#/records/${esc(act.slug)}" data-artist-page="${esc(act.slug)}">Their page <span>↗</span></a>` : ''}
       </div>
     </div>
   </article>`;
