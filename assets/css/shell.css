@@ -420,6 +420,8 @@ a.gold-frame:hover,button.gold-frame:hover{transform:translateY(-3px)}
 #fg-btn .fg-spark{color:var(--gold);font-size:14px}
 .fg-bubble{max-width:250px;background:var(--coal);border:1px solid var(--gold-dim);border-radius:14px;padding:12px 14px;
   font-size:13px;line-height:1.5;color:var(--bone);box-shadow:0 14px 34px rgba(0,0,0,.6)}
+/* 390 CURE (2026-11-30, ticket-4 Leg G): on phone widths the first-visit greeting bubble takes a smaller footprint, so the fixed FaithGuide cluster covers less of the hub beneath it. The button itself does not move. */
+@media(max-width:520px){.fg-bubble{max-width:210px;padding:10px 12px;font-size:12.5px}}
 .fg-bubble b{color:var(--gold-hi)}
 .fg-bubble button{display:block;margin-top:8px;background:none;border:none;color:var(--gold);font-size:11.5px;
   letter-spacing:.1em;text-transform:uppercase;padding:0;cursor:pointer}
