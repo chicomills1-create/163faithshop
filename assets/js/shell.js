@@ -918,6 +918,7 @@ const Auth = {
   pendingIntent: null,     // legacy field (pre-page openAuth); cleared on load, no longer set
   _readyWaiters: [],       // mountIntoPage callbacks settled when Clerk load resolves/fails
   _pageNode: null,         // the sign-in page's Clerk mount node (for clean unmount on re-mount)
+  FAILSOFT_MS: 8000, // FAIL-SOFT CURE (2026-11-30): bounded wait on the account page — if Clerk is still not ready this long after the page asks, the honest note + retry replaces the wait text. The load keeps running underneath; a late success still mounts over the note.
   lastUserId: null,
   termsPromise: null,      // in-flight terms step, shared by concurrent 403s
 
@@ -1039,14 +1040,24 @@ const Auth = {
      hang, never a blank card. */
   mountIntoPage(node, kind) {
     if (!node) return;
+    const seq = (node._siSeq = (node._siSeq || 0) + 1);
     if (this.state === 'error') this.load(); // retry a failed Clerk load
-    if (this.state === 'ready' && window.Clerk) { this._mountPage(node, kind); return; }
+    if (this.state === 'ready' && window.Clerk) { this._mountPage(node, kind); this._armMountWatchdog(node, kind, seq); return; }
     node.innerHTML = '<p class="si-wait">One moment — the sign-in desk is opening…</p>';
+    let settled = false;
+    const wd = setTimeout(() => {
+      if (settled || (node._siSeq || 0) !== seq || !node.isConnected) return;
+      this._pageNote(node, kind);
+    }, this.FAILSOFT_MS);
     this.whenReady((err) => {
+      settled = true;
+      clearTimeout(wd);
       if (!node.isConnected) return; // the visitor moved on; the new page mounts its own node
+      if ((node._siSeq || 0) !== seq) return; // a newer mount call owns this node now
       if (err || !window.Clerk) { this._pageNote(node, kind); return; }
       if (this.signedIn()) { node.innerHTML = '<p class="si-wait">You are signed in — taking you back…</p>'; return; }
       this._mountPage(node, kind);
+      this._armMountWatchdog(node, kind, seq);
     });
   },
 
@@ -1072,6 +1083,25 @@ const Auth = {
       this._pageNote(node, kind);
     }
   },
+  /* FAIL-SOFT CURE (2026-11-30): post-mount watchdog. Clerk reported
+     ready and the mount call returned, yet nothing rendered into the
+     page node (its internal calls stalled): after a bounded wait with
+     a still-empty node — and the visitor still on an account route —
+     the honest note takes the card instead of an empty gold frame.
+     If Clerk's own runtime navigates to the hosted pages (its working
+     path), the document unloads and this timer dies with it. */
+  _armMountWatchdog(node, kind, seq) {
+    setTimeout(() => {
+      if (!node.isConnected || (node._siSeq || 0) !== seq) return;
+      if (!/^\/(signin|join)(\/|$)/.test(location.hash.replace(/^#/, ''))) return;
+      if (this.signedIn()) return;
+      if (node.childElementCount > 0) return;
+      if (node.shadowRoot && node.shadowRoot.childElementCount > 0) return;
+      if (node.textContent.trim() !== '') return;
+      this._pageNote(node, kind);
+    }, 6500);
+  },
+
 
   _pageNote(node, kind) {
     node.innerHTML = '<p class="si-note"><b>Sign-in couldn\'t load from this network.</b><br>The whole house stays open to read — nothing here is locked. <button type="button" class="si-retry">Try again</button></p>';
