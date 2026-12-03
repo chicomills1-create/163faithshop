@@ -113,8 +113,8 @@
           "art": "assets/img/label/label-compact.webp",
           "note": "The house anthem — Silas leads it hard, Amara sings behind it. The founder hears every master first; when this one passes his ear, it plays here through the house player.",
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/we-are-coming-163FR-001.mp3"
           }
         }
       ]
@@ -653,8 +653,38 @@
           "art": "assets/img/label/jonah-pierce.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/lifted-up-163FR-022-jonah-pierce.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "zaire-cole",
+      "name": "Zaire Cole",
+      "catalog": "163FR-023",
+      "lane": "Melodic R&B / pop-soul — pain-to-praise, hook first",
+      "portrait": "assets/img/label/zaire-cole.webp",
+      "bio": "Zaire Cole is an artist signed to 16:3 Faith Records — a melodic R&B singer with a warm, gospel-trained tenor, singing pain-to-praise songs built hook-first for the futuristic hip hop church.",
+      "identity": "A melodic R&B / pop-soul singer with a warm, church-rooted tenor — pain-to-praise songs, hook first, every time.",
+      "story": "Zaire Cole — Zaire, from the river name, the river that swallows all rivers: a voice that carries everything poured into it and keeps moving; Cole, the plain surname of an ordinary man whose gift is anything but (the name's story is inspiration only). He holds the label's melodic R&B seat. The wound is real in his verses; the healing is God's in the hook. His first person is present-tense faith only — what he brings, what he believes, what God gives — and his records are built to the standard the founder set for the lane: a melody living in the background, real vibrato on the held notes, a grown, unhurried groove. The arena slow-song moment: lighters in the air, everybody swaying.",
+      "sound": "Melodic R&B / pop-soul: warm keys and piano, deep round low end, soft-snap drums, Hammond and gospel warmth under the choruses — the voice close and front, stacked wide on the hook. 96 BPM, key of E-flat major; target length ~4:00.",
+      "scripture": {
+        "ref": "Isaiah 61:3",
+        "text": "You took the ashes, You gave me beauty",
+        "translation": "Paraphrase — the song's own words, after Isaiah 61:3"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-023",
+          "title": "Beauty for Ashes",
+          "billing": "ZAIRE",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/zaire-cole.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/beauty-for-ashes-163FR-023-zaire-cole.mp3"
           }
         }
       ]
