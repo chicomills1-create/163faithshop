@@ -145,6 +145,7 @@ const ACTS = [
   { slug: 'one-accord', billing: 'One Accord', catalog: '163FR-020', lane: 'A cappella — five voices, no instruments', single: 'We Speak, We Testify', art: 'assets/img/label/one-accord.webp' },
   { slug: 'marisol-vega', billing: 'Marisol Vega', catalog: '163FR-021', lane: 'Bilingual worship — English y español', single: 'Loved by the Father', art: 'assets/img/label/marisol-vega.webp' },
   { slug: 'jonah-pierce', billing: 'Jonah Pierce', catalog: '163FR-022', lane: 'Melodic pop-gospel — hooks that stick', single: 'Lifted Up', art: 'assets/img/label/jonah-pierce.webp' },
+  { slug: 'zaire-cole', billing: 'Zaire Cole', catalog: '163FR-023', lane: 'Melodic R&B / pop-soul — pain-to-praise, hook first', single: 'Beauty for Ashes', art: 'assets/img/label/zaire-cole.webp' },
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
@@ -156,7 +157,8 @@ const RELEASES = [
     artistName: 'Silas Reed feat. Amara Grace',
     kind: 'Single · 1 track',
     art: 'assets/img/label/label-compact.webp',
-    state: 'notyet',
+    state: 'playable',
+     src: 'assets/audio/we-are-coming-163FR-001.mp3',
     note: 'The house anthem — Silas leads it hard, Amara sings behind it. The founder hears every master first; when this one passes his ear, it plays here through the house player.',
   },
   {
