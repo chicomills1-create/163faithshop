@@ -417,6 +417,8 @@ const STYLE2 = `<style>
 .pr-bottomtape{margin:34px 0 6px;padding:14px 16px;display:flex;gap:12px;justify-content:space-between;background:#d0a645;color:#141009;font-size:10px;font-weight:1000;letter-spacing:1.3px;border-radius:3px}
 .pr-bottomtape span:nth-child(2){color:#4a3108}
 @media(max-width:740px){.pr-bottomtape{flex-direction:column;text-align:center;gap:6px}}
+/* 390 CURE (2026-11-30, ticket-4 Leg G): bottom clearance on every Pray view, so the REQUEST PRAYER button (and the request form's submit bar) can always be scrolled fully above the fixed FaithGuide cluster at the bottom-right. */
+@media(max-width:740px){.pr-wrap{padding-bottom:150px}}
 .pr-overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
 .pr-overlay .bk{position:absolute;inset:0;background:#020202cd}
 .pr-modal{position:relative;background:#161611;border:1px solid #a17b34;width:min(600px,100%);max-height:88vh;overflow:auto;box-shadow:0 30px 100px #000d;border-radius:4px}
