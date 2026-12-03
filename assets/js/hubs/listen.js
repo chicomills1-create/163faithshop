@@ -1367,7 +1367,17 @@ export function render(root, { player }) {
     else renderDig();
   });
 
-  Promise.all([loadIndex(), loadLanes()]).then(doorsView).catch((e) => {
-    viewEl.innerHTML = `<p class="lede">The Sanctuary index didn't load (${esc(String(e).slice(0, 80))}). The doors will open on a fresh visit once it does.</p>`;
+  Promise.all([loadIndex(), loadLanes()]).then(() => {
+    /* LABEL DEEP LINK (restored): #/listen/<slug> opens that artist's
+       page directly — the label page's roster card and the duo card
+       link to #/listen/malachi-amara. Unknown slugs fall back to the
+       doors, exactly like a bad tap. Slug charset includes digits
+       (generacion12, project86, redimi2 are real index slugs). */
+    const dm = location.hash.match(/^#/listen/([a-z0-9-])/);
+    if (dm && artistBySlug(dm[1])) artistView(dm[1]); else doorsView();
+  }).catch((e) => {
+    viewEl.innerHTML = `<p class="lede">The Sanctuary index didn't load (${esc(String(e).slice(0, 80))}). The doors will open on a fresh visit once it doe
+    
+    s.</p>`;
   });
 }
