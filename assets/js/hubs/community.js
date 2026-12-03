@@ -329,6 +329,12 @@ const CSS4 = `
  .bk-stripchip{border:1px solid #584c30;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:900;color:#e8dcbc;background:#1a1813;cursor:pointer;flex:none}
  .bk-stripchip.on{border-color:var(--gold);color:var(--gold);background:#2a2110}
  .bk-stripchip.grp{color:#bdb096;font-weight:700}
+ /* 390 CURES (2026-11-30, ticket-4 Leg G): the shortcut strip keeps its swipe but never shows a scrollbar; the section head stacks so its button leaves the FaithGuide cluster's right-side band; the hub gains bottom clearance so its tail can scroll fully above that fixed cluster. */
+ .bk-shortstrip{scrollbar-width:none;-ms-overflow-style:none}
+ .bk-shortstrip::-webkit-scrollbar{display:none}
+ .bk-sechead{flex-direction:column;align-items:flex-start;gap:2px}
+ .bk-sechead .bk-alltest{margin:0 0 12px}
+ .bk{padding-bottom:150px}
 }
 .bk-aicard{padding:16px 17px;border:1px solid #6c5021;border-radius:12px;background:linear-gradient(160deg,#221c10,#141310 60%);margin-bottom:14px}
 .bk-ailabel{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:900;display:flex;align-items:center;gap:7px}
@@ -789,6 +795,7 @@ async function loadLive() {
       because of that swap. */
     S.posts = b.filter((p) => p.type !== 'testimony');
     S.testimonies = b.filter((p) => p.type === 'testimony');
+    S.snapshotTestimonies = S.testimonies.length; // PULSE ELLIPSIS CURE (2026-11-30): the snapshot is a settled served set — its testimonies count stands on the count surfaces until the live chain settles (M4 rule kept: never the pulse total, never a climbing partial).
     S.bakedMembers = bakedMembers.members || [];
     S.groups = bakedGroups?.groups || [];
     S.counters = bakedMeta.counters?.livePulse20261119 || bakedMeta.counters;
@@ -917,7 +924,7 @@ function countersLine() {
      itself is an API-side fix, flagged as a named step in the cure
      record. Members and prayer cells stay pulse: no served-set
      equivalent exists for them. */
-  const t = countsSettled() ? S.testimonies.length : '…';
+  const t = countsSettled() ? S.testimonies.length : (typeof S.snapshotTestimonies === 'number' ? S.snapshotTestimonies : '…');
   return `<b>${c.members}</b> members · <b>${t}</b> testimonies<br><b>${c.prayerRequests}</b> prayer requests · <b>${c.prayersLifted}</b> prayers lifted`;
 }
 /* ---------- RESTORE R-6 — the profile card's stat trio ----------
@@ -1677,7 +1684,7 @@ function viewDoors() {
      while the live chain runs they read the loading glyph, never a
      climbing partial. */
   const postsCnt = countsSettled() ? `${S.posts.length} POSTS CARRIED` : '… POSTS CARRIED';
-  const testCnt = countsSettled() ? `${S.testimonies.length} TESTIMONIES` : '… TESTIMONIES';
+  const testCnt = countsSettled() ? `${S.testimonies.length} TESTIMONIES` : (typeof S.snapshotTestimonies === 'number' ? `${S.snapshotTestimonies} TESTIMONIES` : '… TESTIMONIES');
   const membCnt = c.members != null ? `${c.members} MEMBERS` : '… MEMBERS';
   const grpCnt = S.loaded ? `${S.groups.length} GROUPS LIVE` : '… GROUPS LIVE';
   const door = (view, art, no, title, text, cnt) => `
@@ -1791,7 +1798,7 @@ function pulseVals() {
   return {
     members: typeof c.members === 'number' ? c.members : null,
     lifted: typeof c.prayersLifted === 'number' ? c.prayersLifted : null,
-    stories: countsSettled() ? S.testimonies.length : null,
+    stories: countsSettled() ? S.testimonies.length : (typeof S.snapshotTestimonies === 'number' ? S.snapshotTestimonies : null),
     requests: typeof c.prayerRequests === 'number' ? c.prayerRequests : null,
   };
 }
