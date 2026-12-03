@@ -1367,7 +1367,27 @@ export function render(root, { player }) {
     else renderDig();
   });
 
-  Promise.all([loadIndex(), loadLanes()]).then(doorsView).catch((e) => {
+    Promise.all([loadIndex(), loadLanes()]).then(() => {
+    /* LABEL DEEP LINK (v2, doors-first): #/listen/<slug> opens that
+       artist's page directly — the label page's roster card and the
+       duo card link to #/listen/malachi-amara. The doors paint FIRST,
+       unconditionally — the exact pre-deep-link behavior — so the hub
+       floor can never regress: the artist view then replaces it when
+       its own data arrives, and if that load stalls or fails the
+       visitor is simply on the hub, never on a blank. (v1 called
+       artistView INSTEAD of doorsView and dropped its promise: any
+       stall or rejection in artistView's two extra fetches left the
+       “Opening the Sanctuary…” placeholder up forever, and the
+       chain's .catch — attached to the Promise.all, not to
+       artistView — could never fire for it. Grade FAIL 2026-12-03;
+       see listen-slug-route-packet-v2/DIAGNOSIS.md.) Unknown slugs
+       stay on the doors, exactly like a bad tap. Slug charset
+       includes digits (generacion12, project86, redimi2 are real
+       index slugs). */
+    doorsView();
+    const dm = location.hash.match(/^#\/listen\/([a-z0-9-]+)/);
+    if (dm && artistBySlug(dm[1])) artistView(dm[1]).catch(() => {});
+  }).catch((e) => {
     viewEl.innerHTML = `<p class="lede">The Sanctuary index didn't load (${esc(String(e).slice(0, 80))}). The doors will open on a fresh visit once it does.</p>`;
   });
 }
