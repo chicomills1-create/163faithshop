@@ -1376,8 +1376,6 @@ export function render(root, { player }) {
     const dm = location.hash.match(/^#/listen/([a-z0-9-])/);
     if (dm && artistBySlug(dm[1])) artistView(dm[1]); else doorsView();
   }).catch((e) => {
-    viewEl.innerHTML = `<p class="lede">The Sanctuary index didn't load (${esc(String(e).slice(0, 80))}). The doors will open on a fresh visit once it doe
-    
-    s.</p>`;
+    viewEl.innerHTML = `<p class="lede">The Sanctuary index didn't load (${esc(String(e).slice(0, 80))}). The doors will open on a fresh visit once it does.</p>`;
   });
 }
