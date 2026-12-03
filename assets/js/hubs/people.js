@@ -193,6 +193,20 @@ function injectCss() {
   .pp-loopvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
   .pp-loopvid.on{opacity:1}
   .pp-feature video{width:100%;height:320px;object-fit:cover;display:block;background:#000}
+  /* ——— WATCH THE FILM (2026-12-02, founder order): the feature films and
+     the Tree film are real films, not wallpaper — a centered gold play
+     button rides each film frame; one tap hands the visitor the real
+     player (sound + native controls) in the same frame. ——— */
+  .pp-playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:0;font-family:inherit}
+  .pp-playbtn .tri{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:var(--gold);color:#0a0803;font-size:30px;padding-left:7px;box-shadow:0 0 0 6px rgba(212,175,55,.28),0 12px 34px rgba(0,0,0,.55)}
+  .pp-playbtn .lab{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-hi);background:rgba(5,5,5,.66);border:1px solid var(--gold-dim);border-radius:999px;padding:8px 15px;backdrop-filter:blur(3px)}
+  .pp-playbtn:hover .tri,.pp-playbtn:focus-visible .tri{background:var(--gold-hi)}
+  @media(max-width:700px){.pp-playbtn .tri{width:74px;height:74px;font-size:26px}}
+  .pp-feature.playing .pp-playbtn,.pp-hero.playing .pp-playbtn{display:none}
+  .pp-feature .plate,.pp-hero .bot,.pp-hero .shade{transition:opacity .5s ease}
+  .pp-feature.playing .plate{opacity:0;pointer-events:none}
+  .pp-hero.playing .bot,.pp-hero.playing .shade{opacity:0;pointer-events:none}
+  .pp-feature.playing video{height:auto;max-height:78vh;object-fit:contain}
   /* ——— Own words: the gold-ruled pull-quote ——— */
   .pp-words{border-top:none;border-bottom:none;position:relative;padding:40px 18px}
   .pp-words::before,.pp-words::after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:min(680px,86%);height:1px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent)}
@@ -551,6 +565,46 @@ function armLiving(scope) {
   vids.forEach((v) => io.observe(v));
 }
 
+/* WATCH THE FILM (2026-12-02, founder order): every film frame that holds
+   a real film — the 18 person-page features (.pp-feature) and the Tree of
+   Life film over the hall (.pp-hero video.tree) — gets a centered gold
+   play button. The muted loop keeps living behind it; one tap upgrades
+   the same element in place: sound on, loop off, native controls on,
+   back to the start. When the film ends, the frame returns to its
+   living-portrait state and the button returns with it. Decorative
+   loops are never offered: the Moses Red Sea scene loop (.pp-loopvid,
+   aria-hidden, pointer-events:none) matches neither selector. Under
+   reduced motion nothing auto-plays, and this button is the deliberate
+   way in — it is armed independently of armLiving() for that reason. */
+function armPlayButtons(scope) {
+  scope.querySelectorAll('.pp-feature video[data-living], .pp-hero video.tree[data-living]').forEach((v) => {
+    if (v.dataset.playbtn) return;
+    const frame = v.closest('.pp-feature, .pp-hero');
+    if (!frame) return;
+    v.dataset.playbtn = '1';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pp-playbtn';
+    b.setAttribute('aria-label', 'Play the film — ' + (v.getAttribute('aria-label') || 'watch the film, with sound'));
+    b.innerHTML = '<span class="tri" aria-hidden="true">▶</span><span class="lab">Watch the film</span>';
+    b.addEventListener('click', () => {
+      frame.classList.add('playing');
+      v.loop = false;
+      v.muted = false;
+      v.removeAttribute('muted');
+      v.controls = true;
+      try { v.currentTime = 0; } catch { /* metadata not loaded yet — play() loads from the start */ }
+      const pr = v.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    });
+    v.addEventListener('ended', () => {
+      frame.classList.remove('playing');
+      v.controls = false;
+    });
+    frame.appendChild(b);
+  });
+}
+
 /* Ask-from-the-record: FaithGuide's panel is the house machinery; the hub
    adds ONE grounded block to it — the person's own sourced record, cited —
    and opens it. Nothing is generated; the answer IS the record. */
@@ -586,4 +640,5 @@ export async function render(root) {
   window.__people = { ready: true, count: doc.people.length, view: person ? person.slug : 'index', potw: potwSlug(doc) };
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   armLiving(root);
+  armPlayButtons(root);
 }
