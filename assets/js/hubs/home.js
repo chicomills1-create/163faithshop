@@ -212,6 +212,8 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
 .showcard-chip{align-self:flex-start;font-size:10px;letter-spacing:.26em;color:#050505;background:var(--gold);border-radius:999px;padding:4px 9px;text-transform:uppercase;font-weight:700}
 .showcard-title{font-family:var(--serif);font-size:21px;line-height:1.2;margin-top:10px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .showcard-sub{font-size:13px;color:var(--bone);line-height:1.45;margin-top:5px;opacity:.92}
+/* 390 CURE (2026-11-30, ticket-4 Leg G): at phone width two WHOLE showcase cards stand in the row — no card is cut at the frame's edge — and the row's own scrollbar never shows. Cards 3-4 stay one swipe away (snap unchanged). */
+@media(max-width:560px){.showcard{flex:0 0 calc(50% - 6px)}.showcase-row{scrollbar-width:none}.showcase-row::-webkit-scrollbar{display:none}}
 .motion .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .motion .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
