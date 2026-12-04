@@ -71,8 +71,8 @@
           "art": "assets/img/label/miriam-shiloh.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/more-of-you-163FR-002.mp3"
           }
         }
       ]
@@ -101,20 +101,20 @@
           "art": "assets/img/label/silas-reed.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/born-again-163FR-003.mp3"
           }
         },
         {
           "catalog": "163FR-001",
           "title": "We Are Coming",
-          "billing": "Silas Reed feat. Amara Grace",
+          "billing": "Silas Reed",
           "kind": "Single · 1 track · the house anthem",
           "art": "assets/img/label/label-compact.webp",
-          "note": "The house anthem — Silas leads it hard, Amara sings behind it. The founder hears every master first; when this one passes his ear, it plays here through the house player.",
+          "note": "The house anthem — Silas leads it hard. The founder hears every master first; when this one passes his ear, it plays here through the house player.",
           "play": {
             "state": "playable",
-            "src": "assets/audio/we-are-coming-163FR-001.mp3"
+            "src": "assets/audio/we-are-coming-163FR-001-v9.mp3"
           }
         }
       ]
