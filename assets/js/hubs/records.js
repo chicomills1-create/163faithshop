@@ -154,7 +154,7 @@ const RELEASES = [
   {
     catalog: '163FR-001',
     title: 'We Are Coming',
-    artistName: 'Silas Reed feat. Amara Grace',
+    artistName: 'Silas Reed',
     kind: 'Single · 1 track',
     art: 'assets/img/label/label-compact.webp',
     state: 'playable',
