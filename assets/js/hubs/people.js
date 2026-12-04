@@ -193,6 +193,8 @@ function injectCss() {
   .pp-loopvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
   .pp-loopvid.on{opacity:1}
   .pp-feature video{width:100%;height:320px;object-fit:cover;display:block;background:#000}
+  .pp-feature.cinema video{height:auto;aspect-ratio:16/9;object-fit:contain}
+  .pp-feature.trailer{margin-top:26px}
   /* ——— WATCH THE FILM (2026-12-02, founder order): the feature films and
      the Tree film are real films, not wallpaper — a centered gold play
      button rides each film frame; one tap hands the visitor the real
@@ -290,6 +292,16 @@ function potwSlug(doc) {
    still read 'Film in production' while their pages played the films. FILMS is the
    landed set; new hall members honestly read 'in production' until theirs lands. */
 const FILMS = new Set(['jesus', 'moses', 'david', 'mary', 'abraham', 'peter', 'paul', 'john-the-baptist', 'esther', 'ruth', 'daniel', 'joseph', 'adam', 'eve', 'noah', 'jacob', 'isaiah', 'mary-magdalene']);
+
+/* FULL-LENGTH FEATURES (film-landing-all packet): slug → the
+   person's feature in the faith-films bucket. A slug present here
+   turns that page's feature frame into the cinema player (CC track
+   included) and moves the 105-second film below as the trailer.
+   Removing an entry reverts the page completely — the scene-film
+   branches below stay as the fallback. */
+const FEATURES = {
+  // '<slug>': { src: 'https://storage.googleapis.com/faith-films/<film>.mp4', captions: 'https://storage.googleapis.com/faith-films/<film>.en.vtt', mins: <N>, plate: '<plate text>' },
+};
 
 function filmPlate(label) {
   return `<span class="pp-filmslot"><span class="dot"></span>${esc(label)} · Film in production</span>`;
@@ -433,6 +445,7 @@ function personHTML(doc, p) {
   const isJacob = p.slug === 'jacob';
   const isIsaiah = p.slug === 'isaiah';
   const isMagdalene = p.slug === 'mary-magdalene';
+  const feat = FEATURES[p.slug] || null;
   return `
   <div class="pp-atmo" aria-hidden="true"></div>
   <button type="button" class="pp-back" data-back>← Back to the Hall</button>
@@ -454,10 +467,13 @@ function personHTML(doc, p) {
     </div>
   </section>
   ${words ? `<section class="pp-words reveal"><span class="lab">${esc(words.lab)}</span><blockquote>“${esc(words.text)}”</blockquote><span class="ref">${esc(words.ref)} · KJV</span></section>` : ''}
-  <section class="pp-feature reveal">
-    ${isJesus ? `<video data-living src="assets/video/people/jesus-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Jesus: The Film — the full feature, from the baptism to the ascension"></video>` : isMoses ? `<video data-living src="assets/video/people/moses-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Moses: The Film — the full feature, from the burning bush to the blessing of Joshua"></video>` : isDavid ? `<video data-living src="assets/video/people/david-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="David: The Film — the full feature, from the shepherd's lyre to the blessing of Solomon"></video>` : isMary ? `<video data-living src="assets/video/people/mary-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Mary: The Film — the full feature, from the annunciation to the assumption"></video>` : isAbraham ? `<video data-living src="assets/video/people/abraham-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Abraham: The Film — the full feature, from the call out of Ur to the promise kept"></video>` : isPeter ? `<video data-living src="assets/video/people/peter-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Peter: The Film — the full feature, from the nets of Galilee to the rooftop at Joppa"></video>` : isPaul ? `<video data-living src="assets/video/people/paul-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Paul: The Film — the full feature, from the road to Damascus to the final charge"></video>` : isJohnBaptist ? `<video data-living src="assets/video/people/john-the-baptist-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="John the Baptist: The Film — the full feature, from the wilderness to the Jordan"></video>` : isEsther ? `<video data-living src="assets/video/people/esther-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Esther: The Film — the full feature, from the orphan of Susa to the deliverance"></video>` : isRuth ? `<video data-living src="assets/video/people/ruth-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Ruth: The Film — the full feature, from the road out of Moab to the child in Naomi's arms"></video>` : isDaniel ? `<video data-living src="assets/video/people/daniel-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Daniel: The Film — the full feature, from the exile to the lions' den at dawn"></video>` : isJoseph ? `<video data-living src="assets/video/people/joseph-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Joseph: The Film — the full feature, from the coat to the embrace"></video>` : isAdam ? `<video data-living src="assets/video/people/adam-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Adam: The Film — the full feature, from the dust of the ground to the promise in the field"></video>` : isEve ? `<video data-living src="assets/video/people/eve-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Eve: The Film — the full feature, from his side to a man from the Lord"></video>` : isNoah ? `<video data-living src="assets/video/people/noah-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Noah: The Film — the full feature, from the warning to the bow in the cloud"></video>` : isJacob ? `<video data-living src="assets/video/people/jacob-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Jacob: The Film — the full feature, from the pottage to the staff of worship"></video>` : isIsaiah ? `<video data-living src="assets/video/people/isaiah-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Isaiah: The Film — the full feature, from the vision of the King to the scroll for the nations"></video>` : isMagdalene ? `<video data-living src="assets/video/people/mary-magdalene-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Mary Magdalene: The Film — the full feature, from seven devils gone to go and tell"></video>` : `<img class="pp-live" style="object-position:${esc(p.framePos || '50% 35%')}" src="${esc(p.portrait)}" alt="${esc(p.name)} — portrait" loading="lazy">`}
+  <section class="pp-feature reveal${feat ? ' cinema' : ''}">
+    ${feat ? `<video src="${feat.src}" poster="${esc(p.scene)}" controls preload="none" playsinline aria-label="${esc(p.name)} — the full feature film, ${feat.mins} minutes, with narration${feat.scored ? ' and score' : ''}"><track kind="captions" srclang="en" label="English CC" src="${feat.captions}" default></video>` : isJesus ? `<video data-living src="assets/video/people/jesus-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Jesus: The Film — the full feature, from the baptism to the ascension"></video>` : isMoses ? `<video data-living src="assets/video/people/moses-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Moses: The Film — the full feature, from the burning bush to the blessing of Joshua"></video>` : isDavid ? `<video data-living src="assets/video/people/david-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="David: The Film — the full feature, from the shepherd's lyre to the blessing of Solomon"></video>` : isMary ? `<video data-living src="assets/video/people/mary-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Mary: The Film — the full feature, from the annunciation to the assumption"></video>` : isAbraham ? `<video data-living src="assets/video/people/abraham-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Abraham: The Film — the full feature, from the call out of Ur to the promise kept"></video>` : isPeter ? `<video data-living src="assets/video/people/peter-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Peter: The Film — the full feature, from the nets of Galilee to the rooftop at Joppa"></video>` : isPaul ? `<video data-living src="assets/video/people/paul-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Paul: The Film — the full feature, from the road to Damascus to the final charge"></video>` : isJohnBaptist ? `<video data-living src="assets/video/people/john-the-baptist-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="John the Baptist: The Film — the full feature, from the wilderness to the Jordan"></video>` : isEsther ? `<video data-living src="assets/video/people/esther-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Esther: The Film — the full feature, from the orphan of Susa to the deliverance"></video>` : isRuth ? `<video data-living src="assets/video/people/ruth-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Ruth: The Film — the full feature, from the road out of Moab to the child in Naomi's arms"></video>` : isDaniel ? `<video data-living src="assets/video/people/daniel-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Daniel: The Film — the full feature, from the exile to the lions' den at dawn"></video>` : isJoseph ? `<video data-living src="assets/video/people/joseph-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Joseph: The Film — the full feature, from the coat to the embrace"></video>` : isAdam ? `<video data-living src="assets/video/people/adam-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Adam: The Film — the full feature, from the dust of the ground to the promise in the field"></video>` : isEve ? `<video data-living src="assets/video/people/eve-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Eve: The Film — the full feature, from his side to a man from the Lord"></video>` : isNoah ? `<video data-living src="assets/video/people/noah-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Noah: The Film — the full feature, from the warning to the bow in the cloud"></video>` : isJacob ? `<video data-living src="assets/video/people/jacob-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Jacob: The Film — the full feature, from the pottage to the staff of worship"></video>` : isIsaiah ? `<video data-living src="assets/video/people/isaiah-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Isaiah: The Film — the full feature, from the vision of the King to the scroll for the nations"></video>` : isMagdalene ? `<video data-living src="assets/video/people/mary-magdalene-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Mary Magdalene: The Film — the full feature, from seven devils gone to go and tell"></video>` : `<img class="pp-live" style="object-position:${esc(p.framePos || '50% 35%')}" src="${esc(p.portrait)}" alt="${esc(p.name)} — portrait" loading="lazy">`}
     <div class="plate">
-      ${isJesus
+      ${feat
+        ? `<p class="t">✦ The Feature — 16:3 Faith Presents · ${esc(p.name)}: The Film</p>
+           <p class="s">${feat.plate}</p>`
+        : isJesus
         ? `<p class="t">✦ The Feature — 16:3 Faith Presents · Jesus: The Film</p>
            <p class="s">The feature has premiered — the whole story in one film, playing in this frame: the baptism in the Jordan, the sermon on the hillside, the feeding of the multitude, the walk on the water, the healings, the entry into Jerusalem, the Last Supper, the road of the cross, the empty tomb at dawn, and the ascension. 105 seconds, his whole road.</p>`
         : isMoses
@@ -515,6 +531,13 @@ function personHTML(doc, p) {
            <p class="s">The films of the hall are being produced in waves — Jesus first. Until ${esc(p.name.split(' ')[0])}'s film lands, this frame holds their portrait. No borrowed footage, no fake player — when the film arrives, it premieres here.</p>`}
     </div>
   </section>
+  ${feat && FILMS.has(p.slug) && p.slug !== 'samuel' ? `<section class="pp-feature trailer reveal">
+    <video data-living src="assets/video/people/${p.slug}-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="${esc(p.name)} — the short film, the whole story in 105 seconds"></video>
+    <div class="plate">
+      <p class="t">✦ The Short Film — ${esc(p.name)}: The Film in 105 Seconds</p>
+      <p class="s">The first film of this page — the whole story in 105 seconds. It stays here as the short companion to the feature above.</p>
+    </div>
+  </section>` : ''}
   <section class="pp-story reveal">
     <h3>THE STORY.</h3>
     ${p.story.map((t) => `<p>${esc(t)}</p>`).join('')}
@@ -577,7 +600,7 @@ function armLiving(scope) {
    reduced motion nothing auto-plays, and this button is the deliberate
    way in — it is armed independently of armLiving() for that reason. */
 function armPlayButtons(scope) {
-  scope.querySelectorAll('.pp-feature video[data-living], .pp-hero video.tree[data-living]').forEach((v) => {
+  scope.querySelectorAll('.pp-feature video[data-living], .pp-hero video.tree[data-living], .pp-feature.cinema video').forEach((v) => {
     if (v.dataset.playbtn) return;
     const frame = v.closest('.pp-feature, .pp-hero');
     if (!frame) return;
@@ -597,9 +620,12 @@ function armPlayButtons(scope) {
       const pr = v.play();
       if (pr && pr.catch) pr.catch(() => {});
     });
+    v.addEventListener('play', () => {
+      frame.classList.add('playing');
+    });
     v.addEventListener('ended', () => {
       frame.classList.remove('playing');
-      v.controls = false;
+      if (v.hasAttribute('data-living')) v.controls = false;
     });
     frame.appendChild(b);
   });
