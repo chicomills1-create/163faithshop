@@ -291,7 +291,7 @@ function potwSlug(doc) {
    (jesus/moses/david/mary) — after the Wave 3 train landed, the other eight cards
    still read 'Film in production' while their pages played the films. FILMS is the
    landed set; new hall members honestly read 'in production' until theirs lands. */
-const FILMS = new Set(['jesus', 'moses', 'david', 'mary', 'abraham', 'peter', 'paul', 'john-the-baptist', 'esther', 'ruth', 'daniel', 'joseph', 'adam', 'eve', 'noah', 'jacob', 'isaiah', 'mary-magdalene']);
+const FILMS = new Set(['jesus', 'moses', 'david', 'mary', 'abraham', 'peter', 'paul', 'john-the-baptist', 'esther', 'ruth', 'daniel', 'joseph', 'adam', 'eve', 'noah', 'jacob', 'isaiah', 'mary-magdalene', 'samuel']);
 
 /* FULL-LENGTH FEATURES (film-landing-all packet): slug → the
    person's feature in the faith-films bucket. A slug present here
@@ -302,6 +302,7 @@ const FILMS = new Set(['jesus', 'moses', 'david', 'mary', 'abraham', 'peter', 'p
 const FEATURES = {
   // '<slug>': { src: 'https://storage.googleapis.com/faith-films/<film>.mp4', captions: 'https://storage.googleapis.com/faith-films/<film>.en.vtt', mins: <N>, plate: '<plate text>' },
   'john-the-baptist': { src: 'https://storage.googleapis.com/faith-films/john-the-baptist-feature-v3.mp4', captions: 'https://storage.googleapis.com/faith-films/john-the-baptist-feature-v3.en.vtt', mins: 34, scored: true, plate: 'The full feature has premiered — his whole road at full length, with narration and score: the voice in the wilderness, the crowds descending into the Jordan, the baptism, the Lamb pointed out on the far shore, the warning in Herod\'s court, the question from the prison, and the voice at rest. 34 minutes — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
+  'samuel': { src: 'https://storage.googleapis.com/faith-films/samuel-the-prophet-who-anointed-kings.mp4', captions: 'https://storage.googleapis.com/faith-films/samuel-the-prophet-who-anointed-kings.en.vtt', mins: 35, plate: 'The full feature — the boy who heard God\'s voice in the night, the last judge of Israel, the prophet who anointed kings: the call at Shiloh, the ark and Ebenezer, the demand for a king, Saul anointed and rejected, and David called in from the fields. 35 minutes, narrated — press play.' },
 };
 
 function filmPlate(label) {
