@@ -538,8 +538,8 @@ function renderDoors() {
     </div>
     ${railHtml('continue', 'Continue Watching', 'On this device — your own viewing, stored only here', cont, { progress: true })}
     ${railHtml('mylist', 'My List', 'On this device — saved by you, stored only here', mine)}
-        ${railHtml('featured', 'Featured', 'From the 16:3 Faith Watch library', featured)}
-            ${railHtml('presents', '16:3 Faith Presents', 'Original features from our own house', catalog.filter((t) => t.presents))}
+    ${railHtml('featured', 'Featured', 'From the 16:3 Faith Watch library', featured)}
+    ${railHtml('presents', '16:3 Faith Presents', 'Original features from our own house', catalog.filter((t) => t.presents))}
     ${doors.filter((d) => doorTitles(d.slug).length > 0).map((d) => railHtml(d.slug, d.name, d.blurb, doorTitles(d.slug), { door: d.slug })).join('')}
     <img class="w-artbanner gold-frame" src="assets/img/watch/watch-header.webp" alt="The congregation watching a great light in the dark — a faith film night" loading="lazy">
     ${(() => {
@@ -798,7 +798,7 @@ async function openPlayer(t, episode) {
         allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   } else if (play.type === 'mp4') {
     stage = `<video data-player-media="mp4" data-src="${esc(play.src)}" ${play.apiStreamPath ? `data-api-stream="${esc(play.apiStreamPath)}"` : ''}
-        ${isHlsUrl(play.src) ? '' : `src="${esc(play.src)}"`} ${poster ? `poster="${esc(poster)}"` : ''} controls autoplay playsinline>${play.captions ? `<track kind="captions" srclang="en" label="English CC" src="${esc(play.captions)}" default>` : ''}</video>`;
+        ${isHlsUrl(play.src) ? '' : `src="${esc(play.src)}"`} ${poster ? `poster="${esc(poster)}"` : ''} controls autoplay playsinline crossorigin="anonymous">${play.captions ? `<track kind="captions" srclang="en" label="English CC" src="${esc(play.captions)}" default>` : ''}</video>`;
   } else if (play.type === 'jfp') {
     stage = `<div class="w-stage-msg" data-player-media="jfp" data-jfp-id="${esc(play.jfpId)}">
         <b>${esc(t.title)}</b><span data-jfp-status>Connecting to the Faith library to start this film…</span></div>`;
