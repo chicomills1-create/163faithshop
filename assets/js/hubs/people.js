@@ -301,6 +301,7 @@ const FILMS = new Set(['jesus', 'moses', 'david', 'mary', 'abraham', 'peter', 'p
    branches below stay as the fallback. */
 const FEATURES = {
   // '<slug>': { src: 'https://storage.googleapis.com/faith-films/<film>.mp4', captions: 'https://storage.googleapis.com/faith-films/<film>.en.vtt', mins: <N>, plate: '<plate text>' },
+  'john-the-baptist': { src: 'https://storage.googleapis.com/faith-films/john-the-baptist-feature-v3.mp4', captions: 'https://storage.googleapis.com/faith-films/john-the-baptist-feature-v3.en.vtt', mins: 34, scored: true, plate: 'The full feature has premiered — his whole road at full length, with narration and score: the voice in the wilderness, the crowds descending into the Jordan, the baptism, the Lamb pointed out on the far shore, the warning in Herod\'s court, the question from the prison, and the voice at rest. 34 minutes — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
 };
 
 function filmPlate(label) {
