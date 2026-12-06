@@ -152,6 +152,148 @@ const ACTS = [
    landing step, never by implication. */
 const RELEASES = [
 
+/* 163 FAITH CHRISTMAS — the EP (16:3 Faith Records), landed as one block in EP order, featured above the album. Both takes of every song are carried, mirroring the album's both-options structure. Catalog 163FR-029 (Go Tell It on the Mountain) is not in this block — the song is not yet created; its two cards slot between O Holy Night and Hark! when it exists. */
+{
+ catalog: '163FR-027',
+ title: 'Joy to the World',
+ artistName: 'The Multitude',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 1',
+ art: 'assets/img/label/multitude.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-joy-to-the-world-multitude-v1.mp3',
+ note: 'The house choir opens the doors \u2014 the Watts carol at full celebration, piano-led, violin over gospel drums.',
+},
+{
+ catalog: '163FR-027',
+ title: 'Joy to the World (Version 2)',
+ artistName: 'The Multitude',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 2',
+ art: 'assets/img/label/multitude.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-joy-to-the-world-multitude-v2.mp3',
+ note: 'The second take \u2014 the choir opens the doors again, another way through the same joy.',
+},
+{
+ catalog: '163FR-028',
+ title: 'O Holy Night',
+ artistName: 'Miriam Shiloh',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 3',
+ art: 'assets/img/label/miriam-shiloh.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-o-holy-night-miriam-v1.mp3',
+ note: 'Miriam carries the carol to its summit \u2014 fall on your knees.',
+},
+{
+ catalog: '163FR-028',
+ title: 'O Holy Night (Version 2)',
+ artistName: 'Miriam Shiloh',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 4',
+ art: 'assets/img/label/miriam-shiloh.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-o-holy-night-miriam-v2.mp3',
+ note: 'The second take \u2014 Miriam climbs to the same summit by another road.',
+},
+{
+ catalog: '163FR-030',
+ title: 'Hark! The Herald Angels Sing',
+ artistName: 'Malachi Reed & Amara Grace',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 5',
+ art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-hark-malachi-amara-v1.mp3',
+ note: 'Amara sings the carol; Malachi\'s verses weave between hers \u2014 herald verses, herald bars.',
+},
+{
+ catalog: '163FR-030',
+ title: 'Hark! The Herald Angels Sing (Version 2)',
+ artistName: 'Malachi Reed & Amara Grace',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 6',
+ art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-hark-malachi-amara-v2.mp3',
+ note: 'The second take \u2014 the herald song, sung and rapped again.',
+},
+{
+ catalog: '163FR-031',
+ title: 'Silent Night',
+ artistName: 'Amara Grace',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 7',
+ art: 'assets/img/label/amara-grace-portrait.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-silent-night-amara-v1.mp3',
+ note: 'The tender one \u2014 Amara, piano and violin, and the soft 163 Faith tag whispered on the outro.',
+},
+{
+ catalog: '163FR-031',
+ title: 'Silent Night (Version 2)',
+ artistName: 'Amara Grace',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 8',
+ art: 'assets/img/label/amara-grace-portrait.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-silent-night-amara-v2.mp3',
+ note: 'The second take \u2014 the same hush, breathed differently.',
+},
+{
+ catalog: '163FR-032',
+ title: 'Angels We Have Heard on High',
+ artistName: 'Zaire Cole',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 9',
+ art: 'assets/img/label/zaire-cole.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-angels-zaire-v1.mp3',
+ note: 'Zaire\'s showcase \u2014 the Gloria carried on melisma and falsetto.',
+},
+{
+ catalog: '163FR-032',
+ title: 'Angels We Have Heard on High (Version 2)',
+ artistName: 'Zaire Cole',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 10',
+ art: 'assets/img/label/zaire-cole.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-angels-zaire-v2.mp3',
+ note: 'The second take \u2014 the Gloria again, another flight.',
+},
+{
+ catalog: '163FR-033',
+ title: 'What Child Is This',
+ artistName: 'Jonah Pierce & Bars & Benediction',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 11',
+ art: 'assets/img/label/jonah-pierce.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-what-child-jonah-bars-v1.mp3',
+ note: 'Jonah sings the question in a grown soul register; Bars & Benediction answer between the verses.',
+},
+{
+ catalog: '163FR-033',
+ title: 'What Child Is This (Version 2)',
+ artistName: 'Jonah Pierce & Bars & Benediction',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 12',
+ art: 'assets/img/label/jonah-pierce.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-what-child-jonah-bars-v2.mp3',
+ note: 'The second take \u2014 the question asked again, the answer standing.',
+},
+{
+ catalog: '163FR-034',
+ title: 'Christmas at the House',
+ artistName: '16:3 Faith Records Family',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 13',
+ art: 'assets/img/label/label-compact.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-at-the-house-family-v1.mp3',
+ note: 'The original finale \u2014 the whole family in one song: nobody God loves sits outside in the cold.',
+},
+{
+ catalog: '163FR-034',
+ title: 'Christmas at the House (Version 2)',
+ artistName: '16:3 Faith Records Family',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 14',
+ art: 'assets/img/label/label-compact.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-at-the-house-family-v2.mp3',
+ note: 'The second take \u2014 the family finale again, the door still open.',
+},
+
 /* THE ONE — the album (16:3 Faith Presents 'The One'), landed as one block in album order. */
 {
  catalog: null,
@@ -390,6 +532,112 @@ const RELEASES = [
     note: 'The score of the John the Baptist feature — it arrives with the film, when the film lands in Watch.',
   },
 ];
+
+/* ================= ALBUM PAGES =================
+   The two house records get pages of their own — #/records/the-one
+   and #/records/163-faith-christmas — checked in render() BEFORE the
+   artist lookup, so the slugs stay reserved as the roster grows.
+   A page's tracklist is DERIVED from RELEASES by kind prefix, never
+   by array position: prepends and appends elsewhere in the list
+   cannot shift a record's tracks. The Christmas EP's cards are the
+   two takes of each song in sequence; its rows group the takes by
+   catalog — the main take plays from the row, Version 2 is one more
+   tap. Copy lives here and only here, like everything else in the
+   data layer. */
+const ALBUMS = [
+  {
+    slug: '163-faith-christmas',
+    kindPrefix: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track ',
+    groupVersions: true,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: '163 Faith Christmas',
+    title: '163 Faith Christmas',
+    docTitle: '163 Faith Christmas — The Label — 163 Faith',
+    cover: 'assets/img/label/christmas-cover.webp',
+    meta: '7 songs \u00b7 two takes of each \u00b7 27:11 \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'The Christmas EP — 7 songs, every one in two takes \u00b7 27:11',
+    hubAction: 'Open the EP \u2197',
+    aboutNo: 'The EP',
+    playLabel: 'Play the EP',
+    tracksBlurb: 'Every song in both its takes, the way this house keeps its music — one tap plays the main take; Version 2 is one more tap.',
+    durations: ['4:10', '5:04', '3:12', '3:42', '3:08', '3:17', '4:39'],
+    altDurations: ['3:22', '4:58', '3:09', '3:48', '3:14', '3:26', '4:52'],
+    about: [
+      '163 Faith Christmas is this house at Christmas — seven songs, and the old songs made new in this house\u2019s sound. The carols are the carols: sung as they were written, the way they have been sung for hundreds of years. What is new is who is carrying them — and the verses this house wove between theirs.',
+      'The Multitude opens the doors with \u201cJoy to the World.\u201d Miriam carries \u201cO Holy Night\u201d to its summit. Malachi and Amara trade the herald song, verse and bars. Amara hushes the house with \u201cSilent Night,\u201d Zaire carries the Gloria on \u201cAngels We Have Heard on High,\u201d and Jonah asks \u201cWhat Child Is This\u201d with Bars & Benediction answering between the verses. Then the whole family closes it with an original — \u201cChristmas at the House\u201d — because nobody God loves sits outside in the cold.',
+      'One more is still coming: \u201cGo Tell It on the Mountain,\u201d Silas Reed with The Multitude — it joins this record the moment it is made. And every song here is carried in two takes, the way this house keeps its music: hear it both ways.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d — Proverbs 16:3 (KJV). Even at Christmas — especially at Christmas — that is the ground this house stands on.',
+    ],
+    credits: 'The carols are traditional (public domain), arranged by 16:3 Faith Records; the verses woven into them are original to this house. \u201cChristmas at the House\u201d is an original song of this house. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'The Multitude', tracks: 'Track 1', page: 'multitude', art: 'assets/img/label/multitude.webp' },
+      { name: 'Miriam Shiloh', tracks: 'Track 2', page: 'miriam-shiloh', art: 'assets/img/label/miriam-shiloh.webp' },
+      { name: 'Malachi & Amara Grace', tracks: 'Track 3 (together) \u00b7 Track 4 (Amara solo)', page: 'malachi-amara', art: 'assets/img/label/malachi-amara-duo-cover-163.webp' },
+      { name: 'Zaire Cole', tracks: 'Track 5', page: 'zaire-cole', art: 'assets/img/label/zaire-cole.webp' },
+      { name: 'Jonah Pierce', tracks: 'Track 6 (with Bars & Benediction)', page: 'jonah-pierce', art: 'assets/img/label/jonah-pierce.webp' },
+      { name: 'Bars & Benediction', tracks: 'Track 6 (with Jonah Pierce)', page: 'bars-and-benediction', art: 'assets/img/label/bars-and-benediction.webp' },
+      { name: 'Silas Reed', tracks: 'Go Tell It on the Mountain — still coming, with The Multitude', page: 'silas-reed', art: 'assets/img/label/silas-reed.webp' },
+      { name: '16:3 Faith Records Family', tracks: 'Track 7 — the whole house', page: null, art: 'assets/img/label/label-compact.webp' },
+    ],
+  },
+  {
+    slug: 'the-one',
+    kindPrefix: 'Album \u00b7 "The One" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH PRESENTS',
+    name: 'The One',
+    title: "16:3 Faith Presents 'The One'",
+    docTitle: "16:3 Faith Presents 'The One' — The Label — 163 Faith",
+    cover: 'assets/img/label/the-one-cover.webp',
+    meta: '20 tracks \u00b7 1:19:01 \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'The first album — 20 tracks \u00b7 1:19:01',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'All twenty, in album order — one tap on a row\u2019s Play and the track plays.',
+    durations: ['2:32', '3:59', '3:53', '3:56', '4:30', '4:45', '4:00', '5:00', '3:53', '4:28', '4:00', '4:00', '4:05', '2:26', '3:07', '3:52', '3:49', '4:34', '3:58', '4:14'],
+    altDurations: [],
+    about: [
+      'The One is the first album from this house — twenty tracks, and one thread running through all of them: the one who wandered off matters to God, and He goes after the one.',
+      'It opens with Pastor Chico Mills in his own voice, telling the heart of Luke 15 — the shepherd who leaves the ninety-nine to find the one sheep. Everything after that is the house answering. The founding song, \u201c16:3 (God So Loved),\u201d is here sung together and carried solo, so you can hear it both ways. Miriam, Silas, Jonah, Zaire, and Bars & Benediction each take their own lane. Near the end, the flock turns around and sings \u201cFor the Shepherd\u201d — a thank you to God for their pastor — and then the whole family closes it with the anthem. Twice. Once wasn\u2019t enough.',
+      'Some of these songs live in the catalog on their own. Here they sit in order, as one record, the way they were made to be heard — front to back, like a story.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d — Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs — 16:3 Faith Records. Track 1 is Pastor Chico Mills\u2019 own recorded voice. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Pastor Chico Mills', tracks: 'Track 1 — in his own voice', page: null, art: 'assets/img/label/label-seal.webp' },
+      { name: 'Malachi & Amara Grace', tracks: 'Tracks 2 (together) \u00b7 3 (Malachi solo) \u00b7 4, 5 (Amara solo) \u00b7 9 (Amara, feat.) \u00b7 17 (Amara, with Miriam) \u00b7 18 (Amara)', page: 'malachi-amara', art: 'assets/img/label/malachi-amara-duo-cover-163.webp' },
+      { name: 'Miriam Shiloh', tracks: 'Tracks 6 \u00b7 13 \u00b7 17 \u00b7 18', page: 'miriam-shiloh', art: 'assets/img/label/miriam-shiloh.webp' },
+      { name: 'Silas Reed', tracks: 'Tracks 7 \u00b7 8 \u00b7 9 \u00b7 12 \u00b7 18', page: 'silas-reed', art: 'assets/img/label/silas-reed.webp' },
+      { name: 'Jonah Pierce', tracks: 'Track 10', page: 'jonah-pierce', art: 'assets/img/label/jonah-pierce.webp' },
+      { name: 'Zaire Cole', tracks: 'Tracks 11 \u00b7 16', page: 'zaire-cole', art: 'assets/img/label/zaire-cole.webp' },
+      { name: 'Bars & Benediction', tracks: 'Track 14', page: 'bars-and-benediction', art: 'assets/img/label/bars-and-benediction.webp' },
+      { name: 'The Multitude', tracks: 'Tracks 15 \u00b7 18', page: 'multitude', art: 'assets/img/label/multitude.webp' },
+      { name: '16:3 Faith Records Family', tracks: 'Tracks 19 \u00b7 20 — the whole house', page: null, art: 'assets/img/label/label-compact.webp' },
+    ],
+  },
+];
+
+/* An album's rows, derived from RELEASES by kind prefix (see the
+   ALBUMS note). Returns [{ rel, alt }] in album order — alt is the
+   Version 2 card for grouped releases, else null. */
+function albumRows(album) {
+  const found = [];
+  RELEASES.forEach((rel) => {
+    if (!rel.kind || !rel.kind.startsWith(album.kindPrefix)) return;
+    const n = parseInt(rel.kind.slice(album.kindPrefix.length), 10);
+    if (Number.isFinite(n)) found.push({ n, rel });
+  });
+  found.sort((a, b) => a.n - b.n);
+  if (!album.groupVersions) return found.map((f) => ({ rel: f.rel, alt: null }));
+  const songs = [];
+  found.forEach((f) => {
+    const last = songs[songs.length - 1];
+    if (last && f.rel.catalog && last.rel.catalog === f.rel.catalog) last.alt = f.rel;
+    else songs.push({ rel: f.rel, alt: null });
+  });
+  return songs;
+}
 
 /* ================= ARTIST PAGES DATA =================
    One data file carries every act's page: bio, identity, story,
@@ -688,6 +936,24 @@ const CSS = `
 .rec-railcard b{display:block;font-size:13px;color:var(--bone);line-height:1.3}
 .rec-railcard span{display:block;margin-top:3px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 @media(max-width:480px){.rec-rail{grid-template-columns:repeat(2,1fr)}.rec-railcard img{height:132px}.rec-ap-art{border-radius:14px}}
+/* ——— album pages (The One + 163 Faith Christmas, packet 2026-12-06) ——— */
+.rec-alb-card{display:grid;grid-template-columns:104px 1fr;gap:16px;border:1px solid var(--gold-dim);border-radius:18px;background:linear-gradient(150deg,#141003,#070707 70%);padding:16px;margin-top:14px;cursor:pointer}
+@media(min-width:760px){.rec-alb-card{grid-template-columns:150px 1fr;padding:20px}}
+.rec-alb-card img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;border:1px solid rgba(212,175,55,.4)}
+.rec-alb-card .t{font-family:var(--serif);font-size:clamp(21px,4.4vw,28px);color:var(--bone);line-height:1.15}
+.rec-alb-card .a{color:var(--mute);font-size:14px;margin-top:4px;line-height:1.5}
+.rec-alb-card-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px}
+.rec-alb-open{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.rec-alb-eyebrow{margin:24px 0 0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.rec-alb-playwrap{margin-top:22px}
+.rec-alb-playall{font-size:15px;padding:14px 30px}
+.rec-rel.rec-alb-row{grid-template-columns:24px 104px 1fr}
+@media(min-width:760px){.rec-rel.rec-alb-row{grid-template-columns:36px 150px 1fr}}
+.rec-alb-no{font-family:var(--loud);font-size:clamp(19px,3.6vw,28px);color:var(--gold);line-height:1.1;padding-top:8px}
+.rec-alb-altbtn{display:inline-flex;align-items:center;gap:8px;background:none;color:var(--gold-hi);border:1px solid var(--gold-dim);border-radius:999px;font-weight:700;font-size:12.5px;letter-spacing:.04em;padding:10px 18px;cursor:pointer}
+.rec-alb-altbtn:hover{border-color:var(--gold);color:var(--gold)}
+.rec-alb-static{cursor:default}
+.rec-alb-static:hover{border-color:var(--line)}
 
 `;
 
@@ -973,6 +1239,139 @@ function renderArtistPage(root, { player } = {}, page) {
   };
 }
 
+/* ================= ALBUM PAGE =================
+   The One and 163 Faith Christmas, one mechanism: the host presents
+   the record (Seal + imprint), the real cover large, the story of
+   the record, the voices on it, every track one tap from playing,
+   the credits. Anatomy mirrors the artist page; every row plays
+   through the house player — the same player.play({title, sub, src})
+   call as everywhere else in this module. No second player. */
+
+function albumArtistHtml(a) {
+  const inner = `
+      <img loading="lazy" src="${esc(a.art)}" alt="" onerror="this.remove()">
+      <div><b>${esc(a.name)}</b><span>${esc(a.tracks)}</span></div>`;
+  return a.page
+    ? `
+    <article class="rec-railcard" data-artist-page="${esc(a.page)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">${inner}
+    </article>`
+    : `
+    <article class="rec-railcard rec-alb-static">${inner}
+    </article>`;
+}
+
+function albumTrackHtml(album, row, i) {
+  const rel = row.rel;
+  const playable = rel.state === 'playable' && rel.src;
+  const kindLine = album.groupVersions ? album.kindPrefix + (i + 1) : rel.kind;
+  const dur = album.durations && album.durations[i] ? ` \u00b7 ${album.durations[i]}` : '';
+  const altDur = row.alt && album.altDurations && album.altDurations[i] ? ` \u00b7 ${album.altDurations[i]}` : '';
+  const altBtn = row.alt && row.alt.state === 'playable' && row.alt.src
+    ? `<button type="button" class="rec-alb-altbtn" data-play-src="${esc(row.alt.src)}" data-play-title="${esc(row.alt.title)}" data-play-sub="${esc(row.alt.artistName)}">\u25b6 Version 2${altDur}</button>`
+    : '';
+  const state = playable
+    ? `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.artistName)}">\u25b6 Play</button>${altBtn}
+    <p class="rec-notplay-note">${esc(rel.note)}</p>`
+    : stateHtml(rel);
+  return `
+  <article class="rec-rel rec-alb-row reveal">
+    <span class="rec-alb-no">${i + 1}</span>
+    <img loading="lazy" src="${esc(rel.art)}" alt="" onerror="this.remove()">
+    <div>
+      <div class="t">${esc(rel.title)}${rel.catalog ? `<span class="rec-cat">${esc(rel.catalog)}</span>` : ''}</div>
+      <div class="a">${esc(rel.artistName)}</div>
+      <div class="k">${esc(kindLine)} \u00b7 ${esc(LABEL.name)}${dur}</div>
+      <p class="credits">${LABEL.credits.map(esc).join(' \u00b7 ')}</p>
+      <div class="state">${state}</div>
+    </div>
+  </article>`;
+}
+
+function albumPageHtml(album) {
+  const rows = albumRows(album);
+  const first = rows.length ? rows[0].rel : null;
+  return `
+    <button type="button" class="rec-back" data-back>\u2190 The Label</button>
+    <section class="rec-ap-hero reveal" aria-label="${esc(album.title)}">
+      <img class="rec-ap-seal" src="${esc(LABEL.seal)}" alt="${esc(LABEL.name)} — the Seal" onerror="this.remove()">
+      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
+      <div class="rec-ap-art"><img src="${esc(album.cover)}" alt="${esc(album.title)} — the cover" onerror="this.remove()"></div>
+      <p class="rec-alb-eyebrow">${esc(album.eyebrow)}</p>
+      <h1 class="rec-ap-name">${esc(album.name)}</h1>
+      <p class="rec-ap-lane">${esc(album.meta)}</p>
+      ${first && first.state === 'playable' && first.src ? `<div class="rec-alb-playwrap"><button type="button" class="rec-playbtn rec-alb-playall" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}">\u25b6 ${esc(album.playLabel)}</button></div>` : ''}
+    </section>
+    <div class="rec-sechead reveal"><span class="no">${esc(album.aboutNo)}</span><h2>About <em>this record.</em></h2></div>
+    <div class="rec-ap-story reveal">
+      ${album.about.map((p) => `<p>${esc(p)}</p>`).join('')}
+    </div>
+    <div class="rec-sechead reveal"><span class="no">The Artists</span><h2>The <em>voices.</em></h2></div>
+    <div class="rec-rail">${album.artists.map(albumArtistHtml).join('')}</div>
+    <div class="rec-sechead reveal"><span class="no">The Tracks</span><h2>Every <em>track.</em></h2><p>${esc(album.tracksBlurb)}</p></div>
+    <div>${rows.map((row, i) => albumTrackHtml(album, row, i)).join('')}</div>
+    <div class="rec-sechead reveal"><span class="no">The Credits</span><h2>The <em>credits.</em></h2></div>
+    <div class="rec-ap-story reveal"><p>${esc(album.credits)}</p></div>
+    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' \u00b7 ')}</span></footer>`;
+}
+
+function renderAlbumPage(root, { player } = {}, album) {
+  document.title = album.docTitle;
+  root.classList.add('rec');
+  root.innerHTML = albumPageHtml(album);
+  const back = root.querySelector('[data-back]');
+  if (back) back.addEventListener('click', () => { location.hash = '#/records'; });
+  wirePageNav(root);
+  root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
+    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
+  }));
+  if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  window.__records = {
+    ready: true,
+    view: album.slug,
+    pages: pagesDoc ? pagesDoc.artists.length : 0,
+    acts: ACTS.length,
+    releases: RELEASES.length,
+    genres: GENRES.length,
+  };
+}
+
+/* The hub's album cards — a tap on the card opens the record's own
+   page; a tap on its play button plays track 1 and never navigates
+   (the guard in wireAlbumNav), so the one-tap law holds on the
+   card too. */
+function albumCardHtml(album) {
+  const rows = albumRows(album);
+  const first = rows.length ? rows[0].rel : null;
+  return `
+  <article class="rec-alb-card reveal" data-album-page="${esc(album.slug)}" role="link" tabindex="0" aria-label="Open ${esc(album.title)} — its page">
+    <img loading="lazy" src="${esc(album.cover)}" alt="" onerror="this.remove()">
+    <div>
+      <div class="t">${esc(album.title)}</div>
+      <div class="a">${esc(album.hubLine)}</div>
+      <div class="rec-alb-card-actions">
+        ${first && first.state === 'playable' && first.src ? `<button type="button" class="rec-playbtn" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}">\u25b6 Play</button>` : ''}
+        <span class="rec-alb-open">${esc(album.hubAction)}</span>
+      </div>
+    </div>
+  </article>`;
+}
+
+function albumCardsHtml() {
+  return ALBUMS.map(albumCardHtml).join('');
+}
+
+function wireAlbumNav(root) {
+  root.querySelectorAll('[data-album-page]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-play-src]')) return;
+      location.hash = '#/records/' + el.dataset.albumPage;
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#/records/' + el.dataset.albumPage; }
+    });
+  });
+}
+
 /* ================= RENDER + WIRING ================= */
 
 export async function render(root, { player } = {}) {
@@ -980,8 +1379,12 @@ export async function render(root, { player } = {}) {
   window.__records = { ready: false };
   /* Sub-route: the shell routes the first hash segment here; this
      module reads the rest — #/records/<slug> is the act's own page. */
-  const m = location.hash.match(/^#\/records(?:\/([a-z-]+))?/);
+  const m = location.hash.match(/^#\/records(?:\/([a-z0-9-]+))?/);
   const slug = m && m[1];
+  /* Reserved release slugs first — an album page wins over the
+     artist lookup, so the route holds even if the roster grows. */
+  const album = slug ? ALBUMS.find((a) => a.slug === slug) : null;
+  if (album) { renderAlbumPage(root, { player }, album); return; }
   pagesDoc = await loadArtistPages();
   const page = slug && pagesDoc ? pagesDoc.artists.find((a) => a.slug === slug) : null;
   if (page) { renderArtistPage(root, { player }, page); return; }
@@ -1009,6 +1412,7 @@ async function renderHub(root, { player } = {}) {
     <div class="rec-sechead reveal" id="rec-artists"><span class="no">01 / The Artists</span><h2>Signed to <em>the house.</em></h2><p>The founding duo first — then every act on the roster, in catalog order. Faces up front: this is who the label sounds like.</p></div>
     ${artistsHtml()}
     <div class="rec-sechead reveal" id="rec-releases"><span class="no">02 / The Releases</span><h2>The <em>records.</em></h2><p>Filed in catalog order, states stated plainly — a record plays here when its master is live, and not a moment before.</p></div>
+    ${albumCardsHtml()}
     <div id="rec-releases-list">${releasesHtml()}</div>
     <div class="rec-sechead reveal" id="rec-sound"><span class="no">03 / The Sounds</span><h2>We don&rsquo;t do <em>one</em> <span class="outl">sound.</span></h2><p>God never made everybody sound the same. Why should a label? These are the sounds this label is building toward — tap one to explore it, and if it&rsquo;s yours, the door below opens with your lane already chosen.</p></div>
     ${soundHtml()}
@@ -1030,6 +1434,7 @@ async function renderHub(root, { player } = {}) {
   /* Artist pages — a card tap opens the act's own page (the hash
      belongs to the router; this is navigation, not scrolling). */
   wirePageNav(root);
+  wireAlbumNav(root);
    /* R-2: wire the hub card's play control (same house-player call as the artist page). */
    root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
         if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
