@@ -1333,20 +1333,20 @@ function renderAlbumPage(root, { player } = {}, album) {
   albumRows(album).forEach(({ rel }) => {
     if (rel.state === 'playable' && rel.src) {
       queueIndexBySrc[rel.src] = albumTracks.length;
-      albumTracks.push({ title: `${rel.title} \u2014 ${rel.artistName}`, sub: albumTitle, src: rel.src });
+      albumTracks.push({ title: `${rel.title} \u2014 ${rel.artistName}`, sub: albumTitle, src: rel.src, cover: album.cover });
     }
   });
   root.querySelectorAll('[data-play-src]').forEach((btn) => {
     if (btn.classList.contains('rec-alb-playall')) return; /* the album button queues — wired below */
     btn.addEventListener('click', () => {
-      if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
+      if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: album.cover });
     });
   });
   const playAll = root.querySelector('.rec-alb-playall');
   if (playAll) playAll.addEventListener('click', () => {
     if (!player) return;
     if (player.playQueue && albumTracks.length) { player.playQueue(albumTracks, 0, albumTitle); return; }
-    player.play({ title: playAll.dataset.playTitle, sub: playAll.dataset.playSub, src: playAll.dataset.playSrc });
+    player.play({ title: playAll.dataset.playTitle, sub: playAll.dataset.playSub, src: playAll.dataset.playSrc, cover: album.cover });
   });
   /* Playlist rows: a row tap starts the album queue at that row.
      A tap on the row's V2 chip is the chip's own [data-play-src]
@@ -1356,7 +1356,7 @@ function renderAlbumPage(root, { player } = {}, album) {
       if (!player) return;
       const qi = queueIndexBySrc[rowEl.dataset.rowSrc];
       if (player.playQueue && albumTracks.length && qi !== undefined) { player.playQueue(albumTracks, qi, albumTitle); return; }
-      player.play({ title: rowEl.dataset.rowTitle, sub: rowEl.dataset.rowSub, src: rowEl.dataset.rowSrc });
+      player.play({ title: rowEl.dataset.rowTitle, sub: rowEl.dataset.rowSub, src: rowEl.dataset.rowSrc, cover: album.cover });
     };
     rowEl.addEventListener('click', (e) => { if (e.target.closest('button')) return; playRow(); });
     rowEl.addEventListener('keydown', (e) => {
