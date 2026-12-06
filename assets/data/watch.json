@@ -856,6 +856,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "joseph-feature",
+   "title": "Joseph",
+   "description": "The dreamer who forgave — the coat and the pit, the prison, Pharaoh's dreams, and the embrace that saved a family. Narrated.",
+   "poster": "assets/img/people/scene-joseph-brothers.webp",
+   "year": 2026,
+   "badge": "35 min",
+   "durationMs": 2077707,
+   "durationLabel": "35 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/joseph-the-dreamer-who-forgave.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/joseph-the-dreamer-who-forgave.en.vtt"
+   },
+   "scriptureReferences": ["Genesis 37", "Genesis 50", "Hebrews 11:22"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
