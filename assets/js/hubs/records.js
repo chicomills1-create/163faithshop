@@ -954,6 +954,19 @@ const CSS = `
 .rec-alb-altbtn:hover{border-color:var(--gold);color:var(--gold)}
 .rec-alb-static{cursor:default}
 .rec-alb-static:hover{border-color:var(--line)}
+/* ——— album pages v2: playlist rows (founder direction 2026-12-06 — cover on top, numbered song list below, no artist grid) ——— */
+.rec-pl-list{margin-top:28px;border-top:1px solid var(--line)}
+.rec-pl-row{display:flex;align-items:center;gap:14px;padding:13px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+.rec-pl-row:hover{background:rgba(212,175,55,.06)}
+.rec-pl-row:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.rec-pl-no{font-family:var(--loud);font-size:17px;color:var(--gold);min-width:26px;text-align:right;line-height:1}
+.rec-pl-main{flex:1;min-width:0}
+.rec-pl-t{font-size:15.5px;color:var(--bone);line-height:1.35}
+.rec-pl-dur{font-size:13px;color:var(--mute);white-space:nowrap}
+.rec-pl-v2{flex:none;padding:7px 14px;font-size:12px}
+.rec-pl-row.rec-pl-off{cursor:default}
+.rec-pl-row.rec-pl-off:hover{background:none}
+@media(max-width:480px){.rec-pl-row{gap:10px;padding:12px 6px}.rec-pl-t{font-size:14.5px}}
 
 `;
 
@@ -1240,51 +1253,46 @@ function renderArtistPage(root, { player } = {}, page) {
 }
 
 /* ================= ALBUM PAGE =================
-   The One and 163 Faith Christmas, one mechanism: the host presents
-   the record (Seal + imprint), the real cover large, the story of
-   the record, the voices on it, every track one tap from playing,
-   the credits. Anatomy mirrors the artist page; every row plays
-   through the house player — the same player.play({title, sub, src})
-   call as everywhere else in this module. No second player. */
-
-function albumArtistHtml(a) {
-  const inner = `
-      <img loading="lazy" src="${esc(a.art)}" alt="" onerror="this.remove()">
-      <div><b>${esc(a.name)}</b><span>${esc(a.tracks)}</span></div>`;
-  return a.page
-    ? `
-    <article class="rec-railcard" data-artist-page="${esc(a.page)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">${inner}
-    </article>`
-    : `
-    <article class="rec-railcard rec-alb-static">${inner}
-    </article>`;
-}
+   The One and 163 Faith Christmas, one mechanism, PLAYLIST anatomy
+   (founder direction 2026-12-06): the real cover large on top, the
+   title block under it, then the songs as a numbered list — each
+   row titled "Song Title — Artist Name", duration at the right,
+   the whole row one tap from playing. No artist grid, no About
+   block. Album pages play like an album (founder direction
+   2026-12-06, queue amendment): a row tap or the gold play button
+   hands the album's whole track list to the house player —
+   player.playQueue(tracks, index, albumTitle) — so the big player
+   opens with the album queued, auto-advances at track end, and
+   its prev/next arrows step through the album. No second player.
+   On the Christmas EP each row also carries its Version 2 chip;
+   the row queues the main (V1) takes, the chip plays Version 2
+   alone (the same player.play({title, sub, src}) call as
+   everywhere else in this module), so no audio is dropped. */
 
 function albumTrackHtml(album, row, i) {
   const rel = row.rel;
   const playable = rel.state === 'playable' && rel.src;
-  const kindLine = album.groupVersions ? album.kindPrefix + (i + 1) : rel.kind;
-  const dur = album.durations && album.durations[i] ? ` \u00b7 ${album.durations[i]}` : '';
+  const dur = album.durations && album.durations[i] ? album.durations[i] : '';
   const altDur = row.alt && album.altDurations && album.altDurations[i] ? ` \u00b7 ${album.altDurations[i]}` : '';
   const altBtn = row.alt && row.alt.state === 'playable' && row.alt.src
-    ? `<button type="button" class="rec-alb-altbtn" data-play-src="${esc(row.alt.src)}" data-play-title="${esc(row.alt.title)}" data-play-sub="${esc(row.alt.artistName)}">\u25b6 Version 2${altDur}</button>`
+    ? `<button type="button" class="rec-alb-altbtn rec-pl-v2" data-play-src="${esc(row.alt.src)}" data-play-title="${esc(row.alt.title)}" data-play-sub="${esc(row.alt.artistName)}">\u25b6 V2${altDur}</button>`
     : '';
-  const state = playable
-    ? `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.artistName)}">\u25b6 Play</button>${altBtn}
-    <p class="rec-notplay-note">${esc(rel.note)}</p>`
-    : stateHtml(rel);
+  const label = `${rel.title} \u2014 ${rel.artistName}`;
+  if (!playable) {
+    return `
+  <div class="rec-pl-row rec-pl-off reveal">
+    <span class="rec-pl-no">${i + 1}</span>
+    <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div>${stateHtml(rel)}</div>
+    ${dur ? `<span class="rec-pl-dur">${esc(dur)}</span>` : ''}
+  </div>`;
+  }
   return `
-  <article class="rec-rel rec-alb-row reveal">
-    <span class="rec-alb-no">${i + 1}</span>
-    <img loading="lazy" src="${esc(rel.art)}" alt="" onerror="this.remove()">
-    <div>
-      <div class="t">${esc(rel.title)}${rel.catalog ? `<span class="rec-cat">${esc(rel.catalog)}</span>` : ''}</div>
-      <div class="a">${esc(rel.artistName)}</div>
-      <div class="k">${esc(kindLine)} \u00b7 ${esc(LABEL.name)}${dur}</div>
-      <p class="credits">${LABEL.credits.map(esc).join(' \u00b7 ')}</p>
-      <div class="state">${state}</div>
-    </div>
-  </article>`;
+  <div class="rec-pl-row reveal" role="button" tabindex="0" data-row-src="${esc(rel.src)}" data-row-title="${esc(rel.title)}" data-row-sub="${esc(rel.artistName)}" aria-label="Play ${esc(label)}">
+    <span class="rec-pl-no">${i + 1}</span>
+    <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
+    ${altBtn}
+    ${dur ? `<span class="rec-pl-dur">${esc(dur)}</span>` : ''}
+  </div>`;
 }
 
 function albumPageHtml(album) {
@@ -1293,23 +1301,13 @@ function albumPageHtml(album) {
   return `
     <button type="button" class="rec-back" data-back>\u2190 The Label</button>
     <section class="rec-ap-hero reveal" aria-label="${esc(album.title)}">
-      <img class="rec-ap-seal" src="${esc(LABEL.seal)}" alt="${esc(LABEL.name)} — the Seal" onerror="this.remove()">
-      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
       <div class="rec-ap-art"><img src="${esc(album.cover)}" alt="${esc(album.title)} — the cover" onerror="this.remove()"></div>
       <p class="rec-alb-eyebrow">${esc(album.eyebrow)}</p>
       <h1 class="rec-ap-name">${esc(album.name)}</h1>
       <p class="rec-ap-lane">${esc(album.meta)}</p>
       ${first && first.state === 'playable' && first.src ? `<div class="rec-alb-playwrap"><button type="button" class="rec-playbtn rec-alb-playall" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}">\u25b6 ${esc(album.playLabel)}</button></div>` : ''}
     </section>
-    <div class="rec-sechead reveal"><span class="no">${esc(album.aboutNo)}</span><h2>About <em>this record.</em></h2></div>
-    <div class="rec-ap-story reveal">
-      ${album.about.map((p) => `<p>${esc(p)}</p>`).join('')}
-    </div>
-    <div class="rec-sechead reveal"><span class="no">The Artists</span><h2>The <em>voices.</em></h2></div>
-    <div class="rec-rail">${album.artists.map(albumArtistHtml).join('')}</div>
-    <div class="rec-sechead reveal"><span class="no">The Tracks</span><h2>Every <em>track.</em></h2><p>${esc(album.tracksBlurb)}</p></div>
-    <div>${rows.map((row, i) => albumTrackHtml(album, row, i)).join('')}</div>
-    <div class="rec-sechead reveal"><span class="no">The Credits</span><h2>The <em>credits.</em></h2></div>
+    <div class="rec-pl-list">${rows.map((row, i) => albumTrackHtml(album, row, i)).join('')}</div>
     <div class="rec-ap-story reveal"><p>${esc(album.credits)}</p></div>
     <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' \u00b7 ')}</span></footer>`;
 }
@@ -1321,9 +1319,51 @@ function renderAlbumPage(root, { player } = {}, album) {
   const back = root.querySelector('[data-back]');
   if (back) back.addEventListener('click', () => { location.hash = '#/records'; });
   wirePageNav(root);
-  root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
-    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
-  }));
+  /* ALBUM QUEUE (founder direction 2026-12-06): the queue is the
+     album's playable tracks in album order, each {title: "Song
+     Title — Artist Name", sub: <album title>, src} — Christmas
+     queues the main (V1) takes. A row tap and the gold play button
+     both hand the whole queue to the house player, so the album
+     plays through from the tapped song. If a shell without
+     playQueue ever serves this module, rows fall back to the
+     single-track call rather than going dead. */
+  const albumTitle = album.title;
+  const albumTracks = [];
+  const queueIndexBySrc = {};
+  albumRows(album).forEach(({ rel }) => {
+    if (rel.state === 'playable' && rel.src) {
+      queueIndexBySrc[rel.src] = albumTracks.length;
+      albumTracks.push({ title: `${rel.title} \u2014 ${rel.artistName}`, sub: albumTitle, src: rel.src });
+    }
+  });
+  root.querySelectorAll('[data-play-src]').forEach((btn) => {
+    if (btn.classList.contains('rec-alb-playall')) return; /* the album button queues — wired below */
+    btn.addEventListener('click', () => {
+      if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
+    });
+  });
+  const playAll = root.querySelector('.rec-alb-playall');
+  if (playAll) playAll.addEventListener('click', () => {
+    if (!player) return;
+    if (player.playQueue && albumTracks.length) { player.playQueue(albumTracks, 0, albumTitle); return; }
+    player.play({ title: playAll.dataset.playTitle, sub: playAll.dataset.playSub, src: playAll.dataset.playSrc });
+  });
+  /* Playlist rows: a row tap starts the album queue at that row.
+     A tap on the row's V2 chip is the chip's own [data-play-src]
+     click — the row handler steps aside for it. */
+  root.querySelectorAll('[data-row-src]').forEach((rowEl) => {
+    const playRow = () => {
+      if (!player) return;
+      const qi = queueIndexBySrc[rowEl.dataset.rowSrc];
+      if (player.playQueue && albumTracks.length && qi !== undefined) { player.playQueue(albumTracks, qi, albumTitle); return; }
+      player.play({ title: rowEl.dataset.rowTitle, sub: rowEl.dataset.rowSub, src: rowEl.dataset.rowSrc });
+    };
+    rowEl.addEventListener('click', (e) => { if (e.target.closest('button')) return; playRow(); });
+    rowEl.addEventListener('keydown', (e) => {
+      if (e.target !== rowEl) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playRow(); }
+    });
+  });
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   window.__records = {
     ready: true,
