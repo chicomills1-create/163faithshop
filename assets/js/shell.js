@@ -204,7 +204,8 @@ const Player = {
     this.stageQueueEl.hidden = !show;
     if (!show) { this.stageQueueRowsEl.innerHTML = ''; return; }
     const from = this.queueLabel || (this.current && this.current.sub) || '';
-    this.stageQueueLabelEl.textContent = from ? `Up next — from ${from}` : 'Up next';
+    const nextT = this.qIndex + 1 < this.queue.length ? this.queue[this.qIndex + 1] : null;
+    this.stageQueueLabelEl.textContent = nextT ? `Up next: ${nextT.title}` : (from ? `Up next — from ${from}` : 'Up next');
     this.stageQueueRowsEl.innerHTML = '';
     for (let i = this.qIndex; i < this.queue.length; i++) {
       const t = this.queue[i];
@@ -287,8 +288,9 @@ const Player = {
   renderNpQueue() {
     const hasQ = this.queue.length > 0 && this.qIndex >= 0;
     const from = this.queueLabel || (this.current && this.current.sub) || '';
+    const nextT = hasQ && this.qIndex + 1 < this.queue.length ? this.queue[this.qIndex + 1] : null;
     this.npQueueToggleEl.hidden = !hasQ;
-    this.npQueueToggleEl.textContent = from ? `Up next — from ${from}` : 'Up next';
+    this.npQueueToggleEl.textContent = nextT ? `Up next: ${nextT.title}` : (from ? `Up next — from ${from}` : 'Up next');
     this.npQueueToggleEl.setAttribute('aria-expanded', String(this.npQueueOpen));
     const show = this.npOpen && this.npQueueOpen && hasQ;
     this.npQueueEl.hidden = !show;
@@ -458,9 +460,12 @@ const Player = {
   },
   next() { if (this.qIndex + 1 < this.queue.length) this.playAt(this.qIndex + 1); },
   prev() {
-    if (this.engine === 'yt' && this.ytReady && this.yt.getCurrentTime() > 3) { this.yt.seekTo(0, true); return; }
-    if (this.engine === 'audio' && this.audio.currentTime > 3) { this.audio.currentTime = 0; return; }
-    if (this.qIndex > 0) this.playAt(this.qIndex - 1);
+    /* Founder ruling 2026-12-06: Previous goes to the previous song
+       whenever one exists — no restart-first threshold. Restart only
+       on the first track of the queue. */
+    if (this.qIndex > 0) { this.playAt(this.qIndex - 1); return; }
+    if (this.engine === 'yt' && this.ytReady) { this.yt.seekTo(0, true); return; }
+    if (this.engine === 'audio') { this.audio.currentTime = 0; }
   },
   seekTo(sec) {
     if (this.engine === 'yt' && this.ytReady) this.yt.seekTo(sec, true);
