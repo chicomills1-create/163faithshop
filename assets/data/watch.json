@@ -877,6 +877,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "david-feature",
+   "title": "David",
+   "description": "The shepherd king — the lyre in the fields, Goliath at dawn, the cave and the crown, and the old king blessing Solomon. Narrated, with an original score.",
+   "poster": "assets/img/people/scene-david-goliath.webp",
+   "year": 2026,
+   "badge": "34 min",
+   "durationMs": 2043610,
+   "durationLabel": "34 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/david-the-shepherd-king.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/david-the-shepherd-king.en.vtt"
+   },
+   "scriptureReferences": ["Psalm 23", "1 Samuel 17", "2 Samuel 7"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
