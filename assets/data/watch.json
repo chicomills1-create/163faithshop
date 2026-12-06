@@ -919,6 +919,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "abraham-feature",
+   "title": "Abraham",
+   "description": "The father of faith — the call out of Ur, the stars and the covenant, Sodom's shadow, and Isaac on the mountain. Narrated.",
+   "poster": "assets/img/people/scene-abraham-stars.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2143701,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/abraham-the-father-of-faith.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/abraham-the-father-of-faith.en.vtt"
+   },
+   "scriptureReferences": ["Genesis 12", "Genesis 22", "Hebrews 11:8", "Hebrews 11:17"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
