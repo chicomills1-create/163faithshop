@@ -835,6 +835,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "isaiah-feature",
+   "title": "Isaiah",
+   "description": "The prophet who saw the King in the temple — the coal from the altar, the sign to Ahaz, and the Suffering Servant. Narrated.",
+   "poster": "assets/img/people/scene-isaiah-throne.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2142208,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/isaiah-the-prophet-who-saw-the-king.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/isaiah-the-prophet-who-saw-the-king.en.vtt"
+   },
+   "scriptureReferences": ["Isaiah 6:5", "Isaiah 6:8", "Isaiah 9:6", "Isaiah 53:5"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
