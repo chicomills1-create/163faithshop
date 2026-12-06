@@ -44,6 +44,18 @@
             "state": "playable",
             "src": "assets/audio/16-3-god-so-loved-163FR-001.mp3"
           }
+        },
+        {
+          "catalog": null,
+          "title": "16:3 (God So Loved)",
+          "billing": "Malachi Reed & Amara Grace",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/malachi-amara-duo-cover-163.webp",
+          "note": "The founding song, sung together — from the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/god-so-loved-the-one-duet.mp3"
+          }
         }
       ]
     },
@@ -73,6 +85,30 @@
           "play": {
             "state": "playable",
             "src": "assets/audio/more-of-you-163FR-002.mp3"
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Always You",
+          "billing": "Miriam Shiloh",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/miriam-shiloh.webp",
+          "note": "Miriam alone — a love song to the Lord, and only to Him. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/always-you-miriam-solo.mp3"
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Where Two Agree",
+          "billing": "Miriam Shiloh & Amara Grace",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/miriam-shiloh.webp",
+          "note": "Matthew 18:20 — where two agree, He is in the midst. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/where-two-agree-miriam-amara.mp3"
           }
         }
       ]
@@ -116,6 +152,30 @@
             "state": "playable",
             "src": "assets/audio/we-are-coming-163FR-001-v9.mp3"
           }
+        },
+        {
+          "catalog": null,
+          "title": "We Are Coming",
+          "billing": "Silas Reed feat. Amara Grace",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/label-compact.webp",
+          "note": "The anthem with Amara singing the hook — from the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/we-are-coming-v2-silas-amara.mp3"
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Always You",
+          "billing": "Silas Reed",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/silas-reed.webp",
+          "note": "Silas alone — every \"You\" in this song is the Lord. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/always-you-silas-solo.mp3"
+          }
         }
       ]
     },
@@ -145,6 +205,18 @@
           "play": {
             "state": "notyet",
             "src": null
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Every Tribe, Every Tongue",
+          "billing": "The Multitude",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/multitude.webp",
+          "note": "Revelation 7:9 — every tribe, every tongue, one voice. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/every-tribe-every-tongue-multitude.mp3"
           }
         }
       ]
@@ -506,6 +578,18 @@
             "state": "notyet",
             "src": null
           }
+        },
+        {
+          "catalog": null,
+          "title": "Bars & Benediction",
+          "billing": "Bars & Benediction",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/bars-and-benediction.webp",
+          "note": "Bars first — then the benediction sung over everybody. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/bars-and-benediction-track.mp3"
+          }
         }
       ]
     },
@@ -656,6 +740,18 @@
             "state": "playable",
             "src": "assets/audio/lifted-up-163FR-022-jonah-pierce.mp3"
           }
+        },
+        {
+          "catalog": null,
+          "title": "Lifted Up",
+          "billing": "Jonah Pierce",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/jonah-pierce.webp",
+          "note": "The new take — grown and soulful. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/lifted-up-v2-jonah.mp3"
+          }
         }
       ]
     },
@@ -685,6 +781,18 @@
           "play": {
             "state": "playable",
             "src": "assets/audio/beauty-for-ashes-163FR-023-zaire-cole.mp3"
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Lighters in the Air",
+          "billing": "Zaire Cole",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/zaire-cole.webp",
+          "note": "Let your light so shine — from the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/lighters-in-the-air-zaire.mp3"
           }
         }
       ]
