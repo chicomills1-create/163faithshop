@@ -423,7 +423,7 @@ const Player = {
       this.audio.src = t.src;
       this.setFace({
         title: t.title, src: t.src,
-        sub: [t.sub, this.queueLabel].filter(Boolean).join(' · '),
+        sub: (t.sub && t.sub === this.queueLabel) ? t.sub : [t.sub, this.queueLabel].filter(Boolean).join(' · '),
         cover: t.cover || null,
       });
       this.syncTransport();
@@ -438,7 +438,7 @@ const Player = {
     this.audio.pause();
     this.setFace({
       title: t.title, youtubeId: t.youtubeId,
-      sub: [t.sub, this.queueLabel].filter(Boolean).join(' · '),
+      sub: (t.sub && t.sub === this.queueLabel) ? t.sub : [t.sub, this.queueLabel].filter(Boolean).join(' · '),
       cover: t.cover || null,
     });
     this._ytLoad(t.youtubeId);
