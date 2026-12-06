@@ -402,9 +402,7 @@ const Player = {
     if (!tracks || !tracks.length) return;
     this.queue = tracks.slice();
     this.queueLabel = label || '';
-    const first = tracks[index];
-  if (first && first.src && !first.youtubeId) { this.play(first); return; }
-  this.playAt(index);
+    this.playAt(index);
     /* Founder directive: picking a song opens the Now Playing page,
        labeled with the list it was picked from. */
     this.openNowPlaying(label);
@@ -413,6 +411,29 @@ const Player = {
     if (i < 0 || i >= this.queue.length) return;
     this.qIndex = i;
     const t = this.queue[i];
+    if (t.src) {
+      /* Direct-file track (audio engine): the queue can hold files,
+         not only YouTube ids — play the file, keep the queue, so an
+         album advances, steps, and ends like a record. */
+      if (this.yt && this.ytReady) this.yt.stopVideo();
+      this.engine = 'audio';
+      this.ended = false;
+      this.stageEndedEl.hidden = true;
+      this.npEndedEl.hidden = true;
+      this.audio.src = t.src;
+      this.setFace({
+        title: t.title, src: t.src,
+        sub: [t.sub, this.queueLabel].filter(Boolean).join(' · '),
+        cover: t.cover || null,
+      });
+      this.syncTransport();
+      this.renderQueue();
+      this.renderNpQueue();
+      this.applyVolume();
+      this.audio.play();
+      this.emit();
+      return;
+    }
     this.engine = 'yt';
     this.audio.pause();
     this.setFace({
@@ -438,6 +459,7 @@ const Player = {
   next() { if (this.qIndex + 1 < this.queue.length) this.playAt(this.qIndex + 1); },
   prev() {
     if (this.engine === 'yt' && this.ytReady && this.yt.getCurrentTime() > 3) { this.yt.seekTo(0, true); return; }
+    if (this.engine === 'audio' && this.audio.currentTime > 3) { this.audio.currentTime = 0; return; }
     if (this.qIndex > 0) this.playAt(this.qIndex - 1);
   },
   seekTo(sec) {
