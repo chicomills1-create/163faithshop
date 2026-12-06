@@ -898,6 +898,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "moses-feature",
+   "title": "Moses",
+   "description": "The deliverer — the burning bush, the plagues and the Passover night, the sea divided, and the blessing of Joshua from Pisgah's top. Narrated, with an original score.",
+   "poster": "assets/img/people/scene-moses-red-sea.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2153002,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/moses-the-deliverer.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/moses-the-deliverer.en.vtt"
+   },
+   "scriptureReferences": ["Exodus 3:14", "Exodus 14", "Hebrews 11:27", "Hebrews 11:29"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
