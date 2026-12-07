@@ -961,6 +961,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "mary-feature",
+   "title": "Mary",
+   "description": "The mother of Jesus — the angel's greeting in Nazareth, the manger, the jars at Cana, the cross, and the room of prayer. Narrated.",
+   "poster": "assets/img/people/scene-mary-annunciation.webp",
+   "year": 2026,
+   "badge": "34 min",
+   "durationMs": 2064203,
+   "durationLabel": "34 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/mary-the-mother-of-jesus.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/mary-the-mother-of-jesus.en.vtt"
+   },
+   "scriptureReferences": ["Luke 1:38", "Luke 2:19", "John 2:5"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
