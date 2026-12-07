@@ -940,6 +940,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "daniel-feature",
+   "title": "Daniel",
+   "description": "The exile who would not bow — the furnace, the writing on the wall, and the night in the lions' den. Narrated.",
+   "poster": "assets/img/people/scene-daniel-lions.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2132203,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/daniel-unshaken-in-the-lions-den.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/daniel-unshaken-in-the-lions-den.en.vtt"
+   },
+   "scriptureReferences": ["Hebrews 11:33"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
