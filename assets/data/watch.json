@@ -1066,6 +1066,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "peter-feature",
+   "title": "Peter",
+   "description": "The fisherman who became the rock — the call from the nets, the confession, the denial, and Pentecost. Narrated.",
+   "poster": "assets/img/people/scene-peter-water.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2160102,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/peter-the-fisherman-who-became-the-rock.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/peter-the-fisherman-who-became-the-rock.en.vtt"
+   },
+   "scriptureReferences": [],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
