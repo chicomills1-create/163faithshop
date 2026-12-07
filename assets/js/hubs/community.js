@@ -167,9 +167,10 @@ const CSS2 = `
 .bk-postmeta{padding:11px 18px;color:#938b7e;display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:10px;flex-wrap:wrap}
 .bk-postmeta .amen{color:#d7b66d}
 .bk-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 10px 9px;border-top:1px solid #302c26;gap:3px}
-.bk-act{padding:10px 0;background:transparent;color:#b7b0a4;font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;cursor:pointer;letter-spacing:.4px}
+.bk-act{padding:10px 0;background:transparent;border:0;color:#b7b0a4;font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;cursor:pointer;letter-spacing:.4px;min-width:0;overflow:hidden;white-space:nowrap}
 .bk-act:hover{background:#221f18;color:#e8c675}
-.bk-act .ic{font-size:15px;line-height:1}
+.bk-act .ic{font-size:15px;line-height:1;flex:none}
+.bk-act .bk-act-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bk-comments{display:none;padding:10px 17px 15px;border-top:1px solid #2b2822}
 .bk-comments.open{display:block}
 .bk-cline{display:flex;gap:8px;margin:7px 0 10px}
@@ -302,7 +303,7 @@ const CSS3 = `
  .bk-stories{gap:7px}.bk .bk-story{height:138px;padding:10px}.bk-story-label{font-size:16px}.bk-story-start strong{font-size:18px}
  .bk-story-plus{width:33px;height:33px;font-size:19px}.bk-story-mono{font-size:25px}.bk-story-foot{font-size:7px}
  .bk-comp-tools>span{display:none}.bk-comp-tools>div{justify-content:space-between;width:100%}
- .bk-feedtruth{display:none}.bk-actions{padding:5px 5px 8px}.bk-act{font-size:9px;gap:4px}
+ .bk-feedtruth{display:none}.bk-actions{padding:5px 6px 8px;gap:2px}.bk-act{flex-direction:column;font-size:8.5px;gap:2px;letter-spacing:.3px;padding:7px 0 8px}.bk-act .ic{font-size:13px}
  .bk-doors{grid-template-columns:1fr}.bk-doorhero{flex-direction:column;align-items:flex-start}
  .bk-mgrid{grid-template-columns:1fr}
 }
@@ -334,7 +335,8 @@ const CSS4 = `
  .bk-shortstrip::-webkit-scrollbar{display:none}
  .bk-sechead{flex-direction:column;align-items:flex-start;gap:2px}
  .bk-sechead .bk-alltest{margin:0 0 12px}
- .bk{padding-bottom:150px}
+ .bk{padding-bottom:calc(var(--bottombar-h) + 96px)}
+ body.player-on .bk{padding-bottom:calc(var(--bottombar-h) + var(--player-h) + 82px)}
 }
 .bk-aicard{padding:16px 17px;border:1px solid #6c5021;border-radius:12px;background:linear-gradient(160deg,#221c10,#141310 60%);margin-bottom:14px}
 .bk-ailabel{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:900;display:flex;align-items:center;gap:7px}
@@ -1333,6 +1335,7 @@ const CSS12 = `
 .bk-fab.off{opacity:0;pointer-events:none;transform:scale(.55)}
 body.player-on .bk-fab{bottom:calc(var(--bottombar-h) + var(--player-h) + 20px)}
 @media(min-width:861px){.bk-fab{left:24px;bottom:24px}body.player-on .bk-fab{bottom:calc(var(--player-h) + 28px)}}
+@media(max-width:860px){.bk-fab{left:12px;width:46px;height:46px;font-size:20px}}
 @keyframes bk-fab-in{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}
 .bk-scrim{position:fixed;inset:0;z-index:79;background:rgba(3,2,1,.68);opacity:1;transition:opacity .2s ease}
 .bk-scrim.off{opacity:0;pointer-events:none}
@@ -2029,11 +2032,11 @@ function postCard(p, inProfile = false) {
     </div>${media}${prayStrip}
     <div class="bk-postmeta"><span class="amen">${total ? `<span class="bk-rxchips">${rxChips}</span>${metaBits.length ? ' · ' + metaBits.join(' · ') : ''}` : (metaBits.length ? metaBits.join(' · ') : (isSignedIn() ? 'Be the first to say Amen' : 'Be the first to say Amen — reactions open with sign-in'))}</span><span>${p.commentCount} comment${p.commentCount === 1 ? '' : 's'} · ${p.shareCount} share${p.shareCount === 1 ? '' : 's'}</span></div>
     <div class="bk-actions">
-      <button type="button" class="bk-act${p.myReactionType === 'amen' ? ' mine-amen' : ''}" data-act="amen"><span class="ic">♥</span>AMEN${rx.amen ? ` · ${rx.amen}` : ''}</button>
-      <button type="button" class="bk-act" data-comments><span class="ic">❝</span>COMMENT${p.commentCount ? ` · ${p.commentCount}` : ''}</button>
-      <button type="button" class="bk-act${p.myReactionType === 'pray' ? ' mine-pray' : ''}" data-act="pray"><span class="ic">✛</span>PRAY${praying ? ` · ${praying}` : ''}</button>
-      <button type="button" class="bk-act" data-act="share"><span class="ic">↗</span>SHARE${p.shareCount ? ` · ${p.shareCount}` : ''}</button>
-      <button type="button" class="bk-act" data-act="save"><span class="ic">⚑</span>SAVE</button>
+      <button type="button" class="bk-act${p.myReactionType === 'amen' ? ' mine-amen' : ''}" data-act="amen"><span class="ic">♥</span><span class="bk-act-tx">AMEN${rx.amen ? ` · ${rx.amen}` : ''}</span></button>
+      <button type="button" class="bk-act" data-comments><span class="ic">❝</span><span class="bk-act-tx">COMMENT${p.commentCount ? ` · ${p.commentCount}` : ''}</span></button>
+      <button type="button" class="bk-act${p.myReactionType === 'pray' ? ' mine-pray' : ''}" data-act="pray"><span class="ic">✛</span><span class="bk-act-tx">PRAY${praying ? ` · ${praying}` : ''}</span></button>
+      <button type="button" class="bk-act" data-act="share"><span class="ic">↗</span><span class="bk-act-tx">SHARE${p.shareCount ? ` · ${p.shareCount}` : ''}</span></button>
+      <button type="button" class="bk-act" data-act="save"><span class="ic">⚑</span><span class="bk-act-tx">SAVE</span></button>
     </div>
     <div class="bk-gate" data-actgate></div>
     <div class="bk-comments" data-commentsbox></div>
