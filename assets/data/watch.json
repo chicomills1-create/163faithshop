@@ -1003,6 +1003,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "esther-feature",
+   "title": "Esther",
+   "description": "The orphan who became queen and stood in the gap for her people — the fast, the sceptre, and the deliverance. Narrated.",
+   "poster": "assets/img/people/scene-esther-king.webp",
+   "year": 2026,
+   "badge": "30 min",
+   "durationMs": 1829205,
+   "durationLabel": "30 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/esther-the-queen-who-stood-in-the-gap.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/esther-the-queen-who-stood-in-the-gap.en.vtt"
+   },
+   "scriptureReferences": ["Esther 4:14", "Esther 4:15", "Esther 4:16", "Esther 7:3"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
