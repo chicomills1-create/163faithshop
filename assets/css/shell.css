@@ -63,7 +63,7 @@ button{font-family:var(--sans);cursor:pointer}
 /* ---------- BOTTOM BAR (mobile) ---------- */
 .bottombar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;height:var(--bottombar-h);
   background:rgba(5,5,5,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
-.bottombar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+.bottombar a{flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   color:var(--mute);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
 .bottombar a .bn-ico{font-size:17px;line-height:1;color:var(--gold-dim)}
 .bottombar a.on{color:var(--gold-hi)}
@@ -479,3 +479,23 @@ body.player-on #faithguide{bottom:calc(var(--bottombar-h) + var(--player-h) + 20
 .pt-rule{width:64px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 @keyframes pt-title{0%{opacity:0;transform:translateY(10px)}30%{opacity:0}45%{opacity:1;transform:none}62%{opacity:1}84%{opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.pt-plane,.pt-chapter{animation:none}}
+
+/* ---------- COMMUNITY CLUTTER CURE (2026-12-06, founder: "The
+   community is all cluttered") — phone widths. The bottom bar's
+   labels step down so every label (COMMUNITY / DEVOTIONAL /
+   ASK FAITH included) fits its flex slot whole at phone widths,
+   on the five-wide and seven-wide bars alike; the FaithGuide
+   pill compacts so it floats over less of the feed. The pill's
+   player-on lift (body.player-on #faithguide, above) outranks
+   the bottom offset here, so the pill still rises clear of the
+   player exactly as before. ---------- */
+@media(max-width:860px){
+  .bottombar a{font-size:9px;letter-spacing:.02em;padding-left:2px;padding-right:2px}
+  .bottombar a .bn-ico{font-size:16px}
+  #faithguide{right:12px;bottom:calc(var(--bottombar-h) + 12px)}
+  #fg-btn{padding:9px 13px;font-size:11px;letter-spacing:.1em;gap:6px}
+  #fg-btn .fg-spark{font-size:12px}
+}
+@media(max-width:480px){
+  .bottombar a{font-size:8.5px;letter-spacing:.01em}
+}
