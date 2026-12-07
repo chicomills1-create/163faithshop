@@ -1045,6 +1045,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "elijah-feature",
+   "title": "Elijah",
+   "description": "The prophet who called down fire on Carmel — the ravens, the widow's jar, the still small voice, and the whirlwind. Narrated.",
+   "poster": "assets/img/people/scene-elijah-carmel.webp",
+   "year": 2026,
+   "badge": "35 min",
+   "durationMs": 2113707,
+   "durationLabel": "35 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/elijah-fire-on-the-mountain.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/elijah-fire-on-the-mountain.en.vtt"
+   },
+   "scriptureReferences": ["1 Kings 18:21", "1 Kings 18:37", "1 Kings 18:39"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
