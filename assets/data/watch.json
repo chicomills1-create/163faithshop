@@ -982,6 +982,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "ruth-feature",
+   "title": "Ruth",
+   "description": "The widow whose loyalty entered the line of David — the vow at the border, the gleaning fields of Boaz, and the child laid in Naomi's arms. Narrated.",
+   "poster": "assets/img/people/scene-ruth-fields.webp",
+   "year": 2026,
+   "badge": "33 min",
+   "durationMs": 1984203,
+   "durationLabel": "33 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/ruth-the-loyalty-that-entered-the-line.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/ruth-the-loyalty-that-entered-the-line.en.vtt"
+   },
+   "scriptureReferences": ["Ruth 1:16", "Ruth 1:17"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
