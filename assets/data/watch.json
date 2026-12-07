@@ -1024,6 +1024,27 @@
    "door": "faith",
    "kind": "film",
    "presents": true
+  },
+  {
+   "id": "noah-feature",
+   "title": "Noah",
+   "description": "The patriarch who found grace in a corrupt age — the warning, the ark, the flood, and the bow set in the cloud. Narrated.",
+   "poster": "assets/img/people/scene-noah-bow.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2168807,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/noah-he-found-grace-and-built.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/noah-he-found-grace-and-built.en.vtt"
+   },
+   "scriptureReferences": ["Genesis 1:1", "Genesis 6:8", "Genesis 6:9", "Genesis 6:22", "Genesis 1:9", "Hebrews 11:7"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }
