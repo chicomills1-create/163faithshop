@@ -170,7 +170,7 @@ const CSS2 = `
 .bk-act{padding:10px 0;background:transparent;border:0;color:#b7b0a4;font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;cursor:pointer;letter-spacing:.4px;min-width:0;overflow:hidden;white-space:nowrap}
 .bk-act:hover{background:#221f18;color:#e8c675}
 .bk-act .ic{font-size:15px;line-height:1;flex:none}
-.bk-act .bk-act-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-act .bk-act-tx{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bk-comments{display:none;padding:10px 17px 15px;border-top:1px solid #2b2822}
 .bk-comments.open{display:block}
 .bk-cline{display:flex;gap:8px;margin:7px 0 10px}
@@ -303,7 +303,7 @@ const CSS3 = `
  .bk-stories{gap:7px}.bk .bk-story{height:138px;padding:10px}.bk-story-label{font-size:16px}.bk-story-start strong{font-size:18px}
  .bk-story-plus{width:33px;height:33px;font-size:19px}.bk-story-mono{font-size:25px}.bk-story-foot{font-size:7px}
  .bk-comp-tools>span{display:none}.bk-comp-tools>div{justify-content:space-between;width:100%}
- .bk-feedtruth{display:none}.bk-actions{padding:5px 6px 8px;gap:2px}.bk-act{flex-direction:column;font-size:8.5px;gap:2px;letter-spacing:.3px;padding:7px 0 8px}.bk-act .ic{font-size:13px}
+ .bk-feedtruth{display:none}.bk-actions{padding:5px 2px 8px;gap:2px}.bk-act{flex-direction:column;font-size:7.5px;gap:2px;letter-spacing:.08px;padding:7px 0 8px}.bk-act .ic{font-size:13px}
  .bk-doors{grid-template-columns:1fr}.bk-doorhero{flex-direction:column;align-items:flex-start}
  .bk-mgrid{grid-template-columns:1fr}
 }
@@ -3214,17 +3214,78 @@ function syncFab() {
   const scrim = scrimEl();
   if (scrim.parentNode !== S.root) S.root.appendChild(scrim);
   syncSheet();
-  const show = (S.view === 'feed' || S.view === 'doors') && !S.sheetOpen && !S.compFocused;
+  const show = (S.view === 'feed' || S.view === 'doors') && !S.sheetOpen && !S.compFocused && !chromeHidden();
   fab.classList.toggle('off', !show);
 }
 function closeSheetSilent() { S.sheetOpen = false; S._flashAtOpen = null; }
 function mountFab() { syncFab(); }
+
+/* ---------- R2 — HIDE-ON-SCROLL CHROME (clutter cure round 2, 2026-12-07) ----------
+   Round 1 shrank the two fixed floaters (the compose FAB, the
+   FaithGuide pill) and cleared the feed's tail, but at phone width
+   they still ride over post text mid-scroll. Round 2 steps them
+   aside WHILE the member scrolls down the feed: they fade out on a
+   downward scroll and return on scroll-up, near the top, or after
+   ~1.2s of scroll rest. The rest timer is also the safety net: the
+   hidden state self-clears shortly after the last scroll event, so
+   it can never strand (hub switch included — a detached root makes
+   the handler bail, and the timer still fires the restore).
+   The feed's scroller is the document on phone (≤880px plain flow)
+   and .bk-main on desktop (≥881px, height:100% internal scroller),
+   so ONE capture-phase window listener hears both: scroll does not
+   bubble, but it travels the capture path from window down to the
+   scrolling element, and e.target names the scroller. paint()
+   replaces .bk-main wholesale, so no listener is ever attached to
+   the scroller node itself; the rail/side columns and the
+   FaithGuide panel are scrollers too but are not the feed, and
+   their scrolls are ignored. Guards: chromeHidden() refuses to
+   hide anything while the composer sheet is open or the
+   FaithGuide panel is open (the panel lives inside #faithguide
+   beside its button — shell.css fades the BUTTON only, the panel
+   is never touched). Neither open state can be entered while the
+   chrome is away: the sheet opens only through the FAB and the
+   panel only through its button, and the away state disables
+   both — and chromeHidden() re-checks both states on every flip
+   regardless. The FAB side needs no new CSS: it rides the
+   standing .off state through syncFab. */
+let chromeAway = false, chromeAwayTimer = null, chromeLastYDoc = 0, chromeLastYMain = 0, chromeScrollWired = false;
+function fgPanelOpen() {
+  const p = document.getElementById('fg-panel');
+  return !!p && !p.hidden;
+}
+function chromeHidden() { return chromeAway && !S.sheetOpen && !fgPanelOpen(); }
+function applyChromeAway() {
+  document.body.classList.toggle('bk-scrollaway', chromeHidden() && !!S.root);
+  syncFab();
+}
+function onChromeScroll(e) {
+  if (!S.root || !S.root.isConnected) return;
+  const t = e.target;
+  const isDoc = t === document;
+  if (!isDoc && !(t instanceof Element && t.classList.contains('bk-main'))) return;
+  const y = isDoc ? ((document.scrollingElement || document.documentElement).scrollTop || 0) : (t.scrollTop || 0);
+  if (chromeAwayTimer) clearTimeout(chromeAwayTimer);
+  chromeAwayTimer = setTimeout(() => { chromeAwayTimer = null; if (chromeAway) { chromeAway = false; applyChromeAway(); } }, 1200);
+  const lastY = isDoc ? chromeLastYDoc : chromeLastYMain;
+  let next = chromeAway;
+  if (y <= 60 || S.sheetOpen || fgPanelOpen()) next = false;
+  else if (y > lastY + 6) next = true;
+  else if (y < lastY - 6) next = false;
+  if (isDoc) chromeLastYDoc = y; else chromeLastYMain = y;
+  if (next !== chromeAway) { chromeAway = next; applyChromeAway(); }
+}
+function wireChromeScroll() {
+  if (chromeScrollWired) return;
+  chromeScrollWired = true;
+  window.addEventListener('scroll', onChromeScroll, { capture: true, passive: true });
+}
 /* Focus + Esc tracking, wired once per hub root: the FAB hides
    while the member is typing in the in-wall composer (it must never
    sit over the keyboard end of the box), and Esc closes the sheet. */
 function wireFabRoot(root) {
   if (!root || root.__fabWired) return;
   root.__fabWired = true;
+  wireChromeScroll();
   root.addEventListener('focusin', (e) => {
     if (e.target?.matches?.('[data-composer-input]')) { S.compFocused = true; syncFab(); }
   });
