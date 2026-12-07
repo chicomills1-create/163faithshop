@@ -291,7 +291,7 @@ function potwSlug(doc) {
    (jesus/moses/david/mary) — after the Wave 3 train landed, the other eight cards
    still read 'Film in production' while their pages played the films. FILMS is the
    landed set; new hall members honestly read 'in production' until theirs lands. */
-const FILMS = new Set(['jesus', 'moses', 'david', 'mary', 'abraham', 'peter', 'paul', 'john-the-baptist', 'esther', 'ruth', 'daniel', 'joseph', 'adam', 'eve', 'noah', 'jacob', 'isaiah', 'mary-magdalene', 'samuel']);
+const FILMS = new Set(['jesus', 'moses', 'david', 'mary', 'abraham', 'peter', 'paul', 'john-the-baptist', 'esther', 'ruth', 'daniel', 'joseph', 'adam', 'eve', 'noah', 'jacob', 'isaiah', 'mary-magdalene', 'samuel', 'elijah']);
 
 /* FULL-LENGTH FEATURES (film-landing-all packet): slug → the
    person's feature in the faith-films bucket. A slug present here
@@ -546,7 +546,7 @@ function personHTML(doc, p) {
            <p class="s">The films of the hall are being produced in waves — Jesus first. Until ${esc(p.name.split(' ')[0])}'s film lands, this frame holds their portrait. No borrowed footage, no fake player — when the film arrives, it premieres here.</p>`}
     </div>
   </section>
-  ${feat && FILMS.has(p.slug) && p.slug !== 'samuel' ? `<section class="pp-feature trailer reveal">
+  ${feat && FILMS.has(p.slug) && p.slug !== 'samuel' && p.slug !== 'elijah' ? `<section class="pp-feature trailer reveal">
     <video data-living src="assets/video/people/${p.slug}-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="${esc(p.name)} — the short film, the whole story in 105 seconds"></video>
     <div class="plate">
       <p class="t">✦ The Short Film — ${esc(p.name)}: The Film in 105 Seconds</p>
