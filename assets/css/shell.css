@@ -499,3 +499,18 @@ body.player-on #faithguide{bottom:calc(var(--bottombar-h) + var(--player-h) + 20
 @media(max-width:480px){
   .bottombar a{font-size:8.5px;letter-spacing:.01em}
 }
+
+/* ---------- COMMUNITY CLUTTER CURE ROUND 2 (2026-12-07) — the
+   FaithGuide pill steps aside while the Community feed scrolls.
+   community.js toggles body.bk-scrollaway (downward feed scrolls
+   only, and never while the guide panel is open); the BUTTON
+   fades/slides out and stops taking taps, then returns on
+   scroll-up, near the top, or at scroll rest. Only the button
+   (and the first-visit greeting bubble, which floats in the same
+   cluster over the same text) fades — the panel itself is never
+   touched, #faithguide does not move, and the player-on lift
+   (body.player-on #faithguide, above) is unaffected. ---------- */
+#fg-btn{transition:opacity .22s ease,transform .22s ease,box-shadow .18s ease}
+.fg-bubble{transition:opacity .22s ease,transform .22s ease}
+body.bk-scrollaway #fg-btn,body.bk-scrollaway .fg-bubble{opacity:0;pointer-events:none;transform:translateY(8px)}
+@media(prefers-reduced-motion:reduce){#fg-btn,.fg-bubble{transition:none}}
