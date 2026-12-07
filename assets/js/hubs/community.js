@@ -1330,7 +1330,7 @@ const CSS12 = `
    by reference — the blink cure's film pattern); only classes move.
    The sheet is a class on the existing #bk-composer: the node, its
    type map, its send wiring and the guest gate are untouched. */
-.bk-fab{position:fixed;left:16px;bottom:calc(var(--bottombar-h) + 16px);z-index:64;width:56px;height:56px;border-radius:50%;border:1px solid #ffe083;background:linear-gradient(145deg,#ffe083,#f5b52c 55%,#d79219);color:#241a05;font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 18px rgba(212,175,55,.35);animation:bk-fab-in .45s cubic-bezier(.34,1.56,.64,1) both;transition:opacity .18s ease,transform .18s ease}
+.bk-fab{position:fixed;left:16px;bottom:calc(var(--bottombar-h) + 16px);z-index:64;width:56px;height:56px;border-radius:50%;border:1px solid #ffe083;background:linear-gradient(145deg,#ffe083,#f5b52c 55%,#d79219);color:#241a05;font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 18px rgba(212,175,55,.35);animation:bk-fab-in .45s cubic-bezier(.34,1.56,.64,1) backwards;transition:opacity .18s ease,transform .18s ease}
 .bk-fab:hover{box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 28px rgba(212,175,55,.55)}
 .bk-fab.off{opacity:0;pointer-events:none;transform:scale(.55)}
 body.player-on .bk-fab{bottom:calc(var(--bottombar-h) + var(--player-h) + 20px)}
@@ -1552,7 +1552,32 @@ const CSS18 = `
 .cm-atmo::before{content:"";position:absolute;inset:-48px;background:url('assets/img/community/scene-pentecost.webp') center 40%/cover no-repeat;opacity:.16;filter:blur(9px) brightness(.55) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);animation:cmAtmoDrift 90s ease-in-out infinite alternate}
 @keyframes cmAtmoDrift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,1%,0)}}
 @media(max-width:768px){.cm-atmo::before{opacity:.07;animation:none}}
-@media(prefers-reduced-motion:reduce){.cm-atmo::before{animation:none}}`;
+@media(prefers-reduced-motion:reduce){.cm-atmo::before{animation:none}}
+/* ---------- R3 — CLUTTER CURE ROUND 3 (2026-12-07) ----------
+   Appended last in the hub <style>, so at equal-or-higher
+   specificity these rules win over the base action-row rules and
+   over the 730px block's action-row rules wherever they
+   conflict (the R3 phone rules are keyed to 768px, the breakpoint
+   whose rules are proven to render on phone: the phone tab bar and
+   .bk-main padding-inline both key off it).
+   (a) ACTION ROW: column layout (icon over label) with columns
+   WEIGHTED to each label's measured width, so the widest case,
+   "COMMENT - 99", fits its column whole at 390px and 360px
+   with margin - see round3/BUILD-NOTES.md for the arithmetic
+   (real font metrics, worst-case font included). The round-2
+   ellipsis hardening on .bk-act-tx stays as the backstop.
+   (c) FAB SCROLLAWAY BACKSTOP: the hide also lands as a direct
+   body-class rule on the pencil itself, not only through
+   syncFab's .off toggle - and the .bk-fab entrance animation
+   no longer fills forwards (see the CSS12 .bk-fab rule), which
+   is what had been silently overriding .off all along. */
+body.bk-scrollaway .bk-fab{opacity:0;pointer-events:none;transform:scale(.55)}
+@media(max-width:768px){
+ .bk .bk-actions{grid-template-columns:minmax(0,1.06fr) minmax(0,1.28fr) minmax(0,1fr) minmax(0,1.12fr) minmax(0,.8fr);padding:5px 0 8px;gap:2px}
+ .bk .bk-act{flex-direction:column;font-size:7.5px;letter-spacing:0;gap:1px;padding:7px 0 8px}
+ .bk .bk-act .ic{font-size:12px}
+}
+`;
 function frame(mainHtml) {
   return `<style>${CSS}${CSS2}${CSS3}${CSS4}${CSS5}${CSS6}${CSS7}${CSS8}${CSS9}${CSS10}${CSS11}${CSS12}${CSS13}${CSS14}${CSS15}${CSS16}${CSS17}${CSS18}</style><div class="cm-atmo" aria-hidden="true"></div><div class="bk"><div class="bk-shell">${railHtml()}<div class="bk-main">${mainHtml}</div>${sideHtml()}</div></div>`;
 }
