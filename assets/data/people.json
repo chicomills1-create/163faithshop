@@ -9494,6 +9494,43 @@
    "scenePos": "2% 12%"
   },
   {
+   "slug": "annas",
+   "name": "Annas",
+   "identity": "The power behind the priest's chair",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-annas.webp",
+   "scene": "assets/img/people/scene-annas-trial.webp",
+   "sceneCaption": "He questioned the bound prisoner in the night — John 18",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Annas had himself been high priest, and in the year John began to baptise, the word of God named the priesthood with his name first, before Caiaphas his son-in-law (Luke 3:2). The office had passed on, but the authority had not: when Jesus was arrested, the band of men took him to Annas first, before ever he came to the sitting high priest (John 18:13).",
+    "In the house of Annas that night, the prisoner was questioned of his disciples and of his doctrine (John 18:19). Jesus answered that he had spoken openly to the world, in the synagogue and in the temple, and in secret had said nothing — and asked why he was questioned, when those who heard him could bear witness (John 18:20-21). One of the officers standing by struck Jesus with the palm of his hand for answering so, and Annas sent him bound on to Caiaphas (John 18:22-24).",
+    "Years later, when the apostles were brought before the council for preaching the risen Christ, Annas the high priest is named first among those who sat to judge them, with Caiaphas and the kindred of the high priest (Acts 4:6). The old man outlasted his own term of office, and his name frames the record of both trials — the night his house questioned Jesus, and the day it questioned his witnesses (John 18:13; Acts 4:6)."
+   ],
+   "verses": [
+    {
+     "text": "Annas and Caiaphas being the high priests, the word of God came unto John the son of Zacharias in the wilderness.",
+     "ref": "Luke 3:2"
+    },
+    {
+     "text": "And led him away to Annas first; for he was father in law to Caiaphas, which was the high priest that same year.",
+     "ref": "John 18:13"
+    },
+    {
+     "text": "And Annas the high priest, and Caiaphas, and John, and Alexander, and as many as were of the kindred of the high priest, were gathered together at Jerusalem.",
+     "ref": "Acts 4:6"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 4%",
+   "framePos": "50% 7%",
+   "scenePos": "13% 10%"
+  },
+  {
    "slug": "stephen",
    "name": "Stephen",
    "identity": "The first martyr, face like an angel",
@@ -10043,6 +10080,844 @@
    "cardPos": "50% 23%",
    "framePos": "50% 25%",
    "scenePos": "67% 0%"
+  },
+  {
+   "slug": "simon-magus",
+   "name": "Simon Magus",
+   "identity": "He thought the Spirit could be bought",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-simon-magus.webp",
+   "scene": "assets/img/people/scene-simon-magus-offer.webp",
+   "sceneCaption": "He offered them money for the Holy Ghost — Acts 8",
+   "ownWords": {
+    "text": "Saying, Give me also this power, that on whomsoever I lay hands, he may receive the Holy Ghost.",
+    "ref": "Acts 8:19"
+   },
+   "hallLine": null,
+   "story": [
+    "Before the Gospel came to Samaria there was Simon, who used sorcery and bewitched the people, giving out that himself was some great one (Acts 8:9). To him the whole city gave heed, from the least to the greatest, calling his power the great power of God, for he had bewitched them with sorceries a long time (Acts 8:10-11).",
+    "Then Philip came preaching Christ, and the people believed and were baptised; and Simon himself believed also, and was baptised, and continued with Philip, wondering at the miracles and signs which were done (Acts 8:12-13). But when the apostles at Jerusalem sent Peter and John, and Simon saw that through the laying on of the apostles' hands the Holy Ghost was given, he offered them money, asking that the same power be given to him (Acts 8:14-19).",
+    "Peter's answer stripped the wonder-worker bare: his money would perish with him, for he had thought the gift of God could be purchased; his heart was not right in the sight of God, and he was in the gall of bitterness and the bond of iniquity (Acts 8:20-23). Simon asked the apostles to pray for him, that none of the things spoken came upon him (Acts 8:24). His name has stood ever since as the warning against buying what God gives freely."
+   ],
+   "verses": [
+    {
+     "text": "Then Simon himself believed also: and when he was baptized, he continued with Philip, and wondered, beholding the miracles and signs which were done.",
+     "ref": "Acts 8:13"
+    },
+    {
+     "text": "Saying, Give me also this power, that on whomsoever I lay hands, he may receive the Holy Ghost.",
+     "ref": "Acts 8:19"
+    },
+    {
+     "text": "Then answered Simon, and said, Pray ye to the Lord for me, that none of these things which ye have spoken come upon me.",
+     "ref": "Acts 8:24"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 4%",
+   "framePos": "50% 7%",
+   "scenePos": "22% 0%"
+  },
+  {
+   "slug": "ananias-of-damascus",
+   "name": "Ananias (of Damascus)",
+   "identity": "He laid hands on his enemy Saul",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ananias-of-damascus.webp",
+   "scene": "assets/img/people/scene-ananias-of-damascus-hands.webp",
+   "sceneCaption": "He laid his hands on Saul, and he received sight — Acts 9",
+   "ownWords": {
+    "text": "And Ananias went his way, and entered into the house; and putting his hands on him said, Brother Saul, the Lord, even Jesus, that appeared unto thee in the way as thou camest, hath sent me, that thou mightest receive thy sight, and be filled with the Holy Ghost.",
+    "ref": "Acts 9:17"
+   },
+   "hallLine": null,
+   "story": [
+    "Ananias was a certain disciple at Damascus, a devout man according to the law, having a good report of all the Jews which dwelt there (Acts 9:10; 22:12). To this man the Lord spoke in a vision, and sent him to the street which is called Straight, to the house of Judas, to ask for a man of Tarsus named Saul, who was praying (Acts 9:10-11).",
+    "Ananias answered honestly and in fear: he had heard by many of this man, how much evil he had done to the saints at Jerusalem, and that he had authority from the chief priests to bind all that called on the name of the Lord (Acts 9:13-14). But the Lord called Saul a chosen vessel, to bear his name before the Gentiles and kings and the children of Israel, and Ananias went his way and entered into the house (Acts 9:15-17).",
+    "Putting his hands on the blind persecutor, he called him Brother Saul, and told him the Lord Jesus, who had appeared to him in the way, had sent him, that he might receive his sight and be filled with the Holy Ghost (Acts 9:17). Immediately there fell from the eyes of Saul as it had been scales, and he received sight forthwith, and arose and was baptised (Acts 9:18). The disciple who obeyed a frightening vision opened the door to the apostle of the Gentiles."
+   ],
+   "verses": [
+    {
+     "text": "And there was a certain disciple at Damascus, named Ananias; and to him said the Lord in a vision, Ananias. And he said, Behold, I am here, Lord.",
+     "ref": "Acts 9:10"
+    },
+    {
+     "text": "And Ananias went his way, and entered into the house; and putting his hands on him said, Brother Saul, the Lord, even Jesus, that appeared unto thee in the way as thou camest, hath sent me, that thou mightest receive thy sight, and be filled with the Holy Ghost.",
+     "ref": "Acts 9:17"
+    },
+    {
+     "text": "And one Ananias, a devout man according to the law, having a good report of all the Jews which dwelt there,",
+     "ref": "Acts 22:12"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 3%",
+   "framePos": "50% 6%",
+   "scenePos": "71% 0%"
+  },
+  {
+   "slug": "ananias",
+   "name": "Ananias (husband of Sapphira)",
+   "identity": "He kept back part of the price",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ananias.webp",
+   "scene": "assets/img/people/scene-ananias-offering.webp",
+   "sceneCaption": "He laid the price at the apostles' feet — Acts 5",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Ananias, with Sapphira his wife, sold a possession in the first days of the Jerusalem church, and brought the price of it to the apostles, as the believers of those days were bringing the prices of the things that were sold (Acts 5:1-2).",
+    "But he kept back part of the price, his wife also being privy to it, and brought a certain part and laid it at the apostles' feet, as though it were the whole (Acts 5:2). Peter answered that Satan had filled his heart to lie to the Holy Ghost: while the land remained, was it not his own, and after it was sold, was it not in his own power? He had not lied unto men, but unto God (Acts 5:3-4).",
+    "Ananias, hearing these words, fell down and gave up the ghost, and great fear came on all them that heard these things; and the young men arose, wound him up, and carried him out and buried him (Acts 5:5-6). He is remembered not for the gift he brought but for the part he kept back — the first recorded judgment inside the young church, told as a warning and not a pattern (Acts 5:5)."
+   ],
+   "verses": [
+    {
+     "text": "But a certain man named Ananias, with Sapphira his wife, sold a possession,",
+     "ref": "Acts 5:1"
+    },
+    {
+     "text": "But Peter said, Ananias, why hath Satan filled thine heart to lie to the Holy Ghost, and to keep back part of the price of the land?",
+     "ref": "Acts 5:3"
+    },
+    {
+     "text": "And Ananias hearing these words fell down, and gave up the ghost: and great fear came on all them that heard these things.",
+     "ref": "Acts 5:5"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 5%",
+   "framePos": "50% 8%",
+   "scenePos": "40% 48%"
+  },
+  {
+   "slug": "sapphira",
+   "name": "Sapphira",
+   "identity": "She agreed to the lie",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-sapphira.webp",
+   "scene": "assets/img/people/scene-sapphira-assembly.webp",
+   "sceneCaption": "She came in and answered for herself — Acts 5",
+   "ownWords": {
+    "text": "And Peter answered unto her, Tell me whether ye sold the land for so much? And she said, Yea, for so much.",
+    "ref": "Acts 5:8"
+   },
+   "hallLine": null,
+   "story": [
+    "Sapphira was the wife of Ananias, and she was privy to the whole design: the possession was sold, and part of the price kept back, with her full knowledge and agreement (Acts 5:1-2). What her husband did at the apostles' feet, she had already consented to at home (Acts 5:2).",
+    "About the space of three hours after, when she had not yet heard what had happened to her husband, she came in (Acts 5:7). Peter asked her directly whether they had sold the land for so much, naming the sum that had been laid down; and she answered in her own words that the price was so (Acts 5:8).",
+    "Peter answered that they had agreed together to tempt the Spirit of the Lord, and that the feet of them which had buried her husband were at the door, and would carry her out (Acts 5:9). Then fell she down straightway at his feet and yielded up the ghost, and the young men found her dead, and buried her by her husband, and great fear came upon all the church (Acts 5:10-11)."
+   ],
+   "verses": [
+    {
+     "text": "But a certain man named Ananias, with Sapphira his wife, sold a possession,",
+     "ref": "Acts 5:1"
+    },
+    {
+     "text": "And Peter answered unto her, Tell me whether ye sold the land for so much? And she said, Yea, for so much.",
+     "ref": "Acts 5:8"
+    },
+    {
+     "text": "Then fell she down straightway at his feet, and yielded up the ghost: and the young men came in, and found her dead, and, carrying her forth, buried her by her husband.",
+     "ref": "Acts 5:10"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 1%",
+   "framePos": "50% 4%",
+   "scenePos": "36% 0%"
+  },
+  {
+   "slug": "dorcas",
+   "name": "Dorcas",
+   "identity": "Her garments testified for her",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-dorcas.webp",
+   "scene": "assets/img/people/scene-dorcas-garments.webp",
+   "sceneCaption": "The widows shewed the garments which she made — Acts 9",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "At Joppa there was a certain disciple named Tabitha, which by interpretation is called Dorcas, a woman full of good works and almsdeeds which she did (Acts 9:36). Her charity had hands: the coats and garments she made were on the backs of the widows of the city, and they kept them as the proof of her life (Acts 9:39).",
+    "In those days she was sick and died, and they washed her and laid her in an upper chamber (Acts 9:37). The disciples at Joppa, hearing that Peter was in Lydda nearby, sent two men to him, desiring that he would not delay to come to them (Acts 9:38). When he came, they brought him into the upper chamber, and all the widows stood by him weeping, and shewing the coats and garments which Dorcas made while she was with them (Acts 9:39).",
+    "Peter put them all forth, kneeled down and prayed, and turning to the body called her to arise, and she opened her eyes, and when she saw Peter she sat up (Acts 9:40). He gave her his hand and lifted her up, and called the saints and widows and presented her alive (Acts 9:41). It was known throughout all Joppa, and many believed in the Lord (Acts 9:42)."
+   ],
+   "verses": [
+    {
+     "text": "Now there was at Joppa a certain disciple named Tabitha, which by interpretation is called Dorcas: this woman was full of good works and almsdeeds which she did.",
+     "ref": "Acts 9:36"
+    },
+    {
+     "text": "Then Peter arose and went with them. When he was come, they brought him into the upper chamber: and all the widows stood by him weeping, and shewing the coats and garments which Dorcas made, while she was with them.",
+     "ref": "Acts 9:39"
+    },
+    {
+     "text": "And he gave her his hand, and lifted her up, and when he had called the saints and widows, presented her alive.",
+     "ref": "Acts 9:41"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 11%",
+   "framePos": "50% 13%",
+   "scenePos": "59% 35%"
+  },
+  {
+   "slug": "rhoda",
+   "name": "Rhoda",
+   "identity": "She ran with joy and forgot the door",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-rhoda.webp",
+   "scene": "assets/img/people/scene-rhoda-gate.webp",
+   "sceneCaption": "She knew his voice, and ran in with the news — Acts 12",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Rhoda was a damsel in the house of Mary, the mother of John whose surname was Mark, on the night when many were gathered together praying for Peter in prison (Acts 12:12). Herod had already killed James the brother of John with the sword and had taken Peter also, intending after the feast to bring him forth to the people, and the church's answer was prayer made without ceasing (Acts 12:2-5).",
+    "That night Peter, delivered out of the prison, came to the house of Mary and knocked at the door of the gate, and Rhoda came to hearken (Acts 12:12-13). She knew Peter's voice, and for gladness she opened not the gate, but ran in and told how Peter stood before the gate (Acts 12:14).",
+    "The praying household could not believe their own answer: they told her she was mad, and when she constantly affirmed that it was even so, they said it was his angel (Acts 12:15). But Peter continued knocking, and when they opened the door and saw him they were astonished (Acts 12:16). The servant girl who forgot the door in her joy was the first herald of the deliverance the church had prayed for and could hardly receive (Acts 12:14)."
+   ],
+   "verses": [
+    {
+     "text": "And as Peter knocked at the door of the gate, a damsel came to hearken, named Rhoda.",
+     "ref": "Acts 12:13"
+    },
+    {
+     "text": "And when she knew Peter’s voice, she opened not the gate for gladness, but ran in, and told how Peter stood before the gate.",
+     "ref": "Acts 12:14"
+    },
+    {
+     "text": "And they said unto her, Thou art mad. But she constantly affirmed that it was even so. Then said they, It is his angel.",
+     "ref": "Acts 12:15"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 23%",
+   "framePos": "50% 25%",
+   "scenePos": "45% 18%"
+  },
+  {
+   "slug": "agabus",
+   "name": "Agabus",
+   "identity": "He bound himself with Paul's belt",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-agabus.webp",
+   "scene": "assets/img/people/scene-agabus-belt.webp",
+   "sceneCaption": "He bound his own hands and feet with the girdle — Acts 21",
+   "ownWords": {
+    "text": "And when he was come unto us, he took Paul’s girdle, and bound his own hands and feet, and said, Thus saith the Holy Ghost, So shall the Jews at Jerusalem bind the man that owneth this girdle, and shall deliver him into the hands of the Gentiles.",
+    "ref": "Acts 21:11"
+   },
+   "hallLine": null,
+   "story": [
+    "Agabus was a prophet of Judaea, named among the prophets who came from Jerusalem to Antioch in the days of Claudius Caesar (Acts 11:27-28). He signified by the Spirit that there should be great dearth throughout all the world, which came to pass in the days of Claudius Caesar; and the disciples sent relief unto the brethren which dwelt in Judaea, by the hands of Barnabas and Saul (Acts 11:28-30).",
+    "Years later, when Paul was come down to Caesarea and tarried many days at the house of Philip, Agabus came down from Judaea and took Paul's girdle, and bound his own hands and feet with it (Acts 21:10-11). It was prophecy acted and not only spoken — the prophet put the binding on his own body before he put it into words (Acts 21:11).",
+    "His words declared that so should the Jews at Jerusalem bind the man that owned the girdle, and should deliver him into the hands of the Gentiles (Acts 21:11). The whole company begged Paul not to go up to Jerusalem, but Paul answered that he was ready not to be bound only, but also to die at Jerusalem for the name of the Lord Jesus; and when he would not be persuaded, they ceased, saying the will of the Lord be done (Acts 21:12-14)."
+   ],
+   "verses": [
+    {
+     "text": "And there stood up one of them named Agabus, and signified by the spirit that there should be great dearth throughout all the world: which came to pass in the days of Claudius Cesar.",
+     "ref": "Acts 11:28"
+    },
+    {
+     "text": "And as we tarried there many days, there came down from Judea a certain prophet, named Agabus.",
+     "ref": "Acts 21:10"
+    },
+    {
+     "text": "And when he was come unto us, he took Paul’s girdle, and bound his own hands and feet, and said, Thus saith the Holy Ghost, So shall the Jews at Jerusalem bind the man that owneth this girdle, and shall deliver him into the hands of the Gentiles.",
+     "ref": "Acts 21:11"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 6%",
+   "framePos": "50% 9%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "elymas",
+   "name": "Elymas",
+   "identity": "He withstood the apostles, groping for a hand",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-elymas.webp",
+   "scene": "assets/img/people/scene-elymas-mist.webp",
+   "sceneCaption": "A mist and a darkness fell on him — Acts 13",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "When Paul and Barnabas came through Cyprus to Paphos, they found a certain sorcerer, a false prophet, a Jew whose name was Bar-Jesus, called Elymas, who was with the deputy of the country, Sergius Paulus, a prudent man; and the deputy called for Barnabas and Saul, and desired to hear the word of God (Acts 13:6-7).",
+    "But Elymas the sorcerer withstood them, seeking to turn away the deputy from the faith; then Paul, filled with the Holy Ghost, set his eyes on him and rebuked him as a child of the devil and an enemy of all righteousness, asking whether he would not cease to pervert the right ways of the Lord (Acts 13:8-10).",
+    "And the rebuke fell at once: the hand of the Lord was upon Elymas, and immediately there fell on him a mist and a darkness, and he went about seeking some to lead him by the hand, blind for a season (Acts 13:11). The deputy, when he saw what was done, believed, being astonished at the doctrine of the Lord (Acts 13:12)."
+   ],
+   "verses": [
+    {
+     "text": "And when they had gone through the isle unto Paphos, they found a certain sorcerer, a false prophet, a Jew, whose name was Bar–jesus:",
+     "ref": "Acts 13:6"
+    },
+    {
+     "text": "But Elymas the sorcerer (for so is his name by interpretation) withstood them, seeking to turn away the deputy from the faith.",
+     "ref": "Acts 13:8"
+    },
+    {
+     "text": "And now, behold, the hand of the Lord is upon thee, and thou shalt be blind, not seeing the sun for a season. And immediately there fell on him a mist and a darkness; and he went about seeking some to lead him by the hand.",
+     "ref": "Acts 13:11"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 2%",
+   "framePos": "50% 6%",
+   "scenePos": "21% 10%"
+  },
+  {
+   "slug": "onesimus",
+   "name": "Onesimus",
+   "identity": "Once unprofitable, now a brother beloved",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-onesimus.webp",
+   "scene": "assets/img/people/scene-onesimus-return.webp",
+   "sceneCaption": "No longer a servant, but a brother beloved — Philemon 1",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Onesimus was a servant in the household of Philemon at Colossae, and for a season he was parted from his master; in that parting he came to Paul, then a prisoner in bonds, and became the apostle's son in the faith — Paul writes that he had begotten him in his bonds (Philemon 10; 15).",
+    "The servant who had once been unprofitable had become profitable, to Paul and to his master alike, and Paul sent him back — not as a possession carried off, but as his own heart going with him; he would gladly have kept Onesimus beside him in the bonds of the gospel, yet without Philemon's mind he would do nothing, that the benefit should be of free will and not of necessity (Philemon 11-14).",
+    "So the letter asks that the parting be read differently now: perhaps he departed for a season so that he might be received for ever, no longer as a servant, but above a servant, a brother beloved — and if he had wronged his master or owed him anything, Paul charged it to his own account and undertook to repay it (Philemon 15-19)."
+   ],
+   "verses": [
+    {
+     "text": "I beseech thee for my son Onesimus, whom I have begotten in my bonds:",
+     "ref": "Philemon 1:10"
+    },
+    {
+     "text": "Which in time past was to thee unprofitable, but now profitable to thee and to me:",
+     "ref": "Philemon 1:11"
+    },
+    {
+     "text": "Whom I have sent again: thou therefore receive him, that is, mine own bowels:",
+     "ref": "Philemon 1:12"
+    },
+    {
+     "text": "Not now as a servant, but above a servant, a brother beloved, specially to me, but how much more unto thee, both in the flesh, and in the Lord?",
+     "ref": "Philemon 1:16"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 4%",
+   "scenePos": "43% 0%"
+  },
+  {
+   "slug": "philemon",
+   "name": "Philemon",
+   "identity": "He was asked to forgive as he was forgiven",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-philemon.webp",
+   "scene": "assets/img/people/scene-philemon-welcome.webp",
+   "sceneCaption": "He received him as a brother — Philemon 1",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Philemon was a believer of Colossae, Paul's dearly beloved and fellowlabourer, in whose house the church met; Paul had heard of his love and faith toward the Lord Jesus and toward all saints, and testified that the hearts of the saints were refreshed by him (Philemon 1-2; 5; 7).",
+    "To this man came the hardest kind of letter: not a command, though Paul says he might have been bold to enjoin what was fitting, but an appeal for love's sake from Paul the aged, a prisoner of Jesus Christ — a plea for Onesimus, the servant who had left his house and had become Paul's son in prison (Philemon 8-12).",
+    "The appeal asks Philemon to receive Onesimus as he would receive Paul himself, to count any wrong or debt against Paul's account rather than the servant's, and to do even more than the letter says; and Paul, confident of his obedience, asks him also to prepare a lodging, hoping through the prayers of the church to be given unto them (Philemon 17-22)."
+   ],
+   "verses": [
+    {
+     "text": "Paul, a prisoner of Jesus Christ, and Timothy our brother, unto Philemon our dearly beloved, and fellowlabourer,",
+     "ref": "Philemon 1:1"
+    },
+    {
+     "text": "And to our beloved Apphia, and Archippus our fellowsoldier, and to the church in thy house:",
+     "ref": "Philemon 1:2"
+    },
+    {
+     "text": "For we have great joy and consolation in thy love, because the bowels of the saints are refreshed by thee, brother.",
+     "ref": "Philemon 1:7"
+    },
+    {
+     "text": "If thou count me therefore a partner, receive him as myself.",
+     "ref": "Philemon 1:17"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 6%",
+   "framePos": "50% 9%",
+   "scenePos": "28% 0%"
+  },
+  {
+   "slug": "gamaliel",
+   "name": "Gamaliel",
+   "identity": "His counsel spared the apostles",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-gamaliel.webp",
+   "scene": "assets/img/people/scene-gamaliel-council.webp",
+   "sceneCaption": "His counsel before the council — Acts 5",
+   "ownWords": {
+    "text": "And said unto them, Ye men of Israel, take heed to yourselves what ye intend to do as touching these men.",
+    "ref": "Acts 5:35"
+   },
+   "hallLine": null,
+   "story": [
+    "When the council at Jerusalem had taken counsel to slay the apostles, one man stood up in the midst: Gamaliel, a Pharisee and a doctor of the law, held in reputation among all the people, who commanded that the apostles be put forth a little space while he spoke (Acts 5:33-34).",
+    "His counsel reached back into Israel's own recent memory: Theudas had risen boasting himself to be somebody, and had perished, and his followers were scattered; Judas of Galilee had drawn away much people after him, and he also perished — therefore, he argued, the council should refrain from these men and let them alone, for if the work were of men it would come to nought, and if it were of God they could not overthrow it, lest they be found fighting against God (Acts 5:35-39).",
+    "To him the council agreed: the apostles were beaten, commanded not to speak in the name of Jesus, and let go, and they departed from the presence of the council rejoicing that they were counted worthy to suffer shame for his name (Acts 5:40-42). A generation later Paul, defending himself at Jerusalem, named his own schooling as his credential: he had been brought up at the feet of Gamaliel, taught according to the perfect manner of the law of the fathers (Acts 22:3)."
+   ],
+   "verses": [
+    {
+     "text": "Then stood there up one in the council, a Pharisee, named Gamaliel, a doctor of the law, had in reputation among all the people, and commanded to put the apostles forth a little space;",
+     "ref": "Acts 5:34"
+    },
+    {
+     "text": "And said unto them, Ye men of Israel, take heed to yourselves what ye intend to do as touching these men.",
+     "ref": "Acts 5:35"
+    },
+    {
+     "text": "And now I say unto you, Refrain from these men, and let them alone: for if this counsel or this work be of men, it will come to nought: But if it be of God, ye cannot overthrow it; lest haply ye be found even to fight against God.",
+     "ref": "Acts 5:38–39"
+    },
+    {
+     "text": "I am verily a man which am a Jew, born in Tarsus, a city in Cilicia, yet brought up in this city at the feet of Gamaliel, and taught according to the perfect manner of the law of the fathers, and was zealous toward God, as ye all are this day.",
+     "ref": "Acts 22:3"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 8%",
+   "framePos": "50% 11%",
+   "scenePos": "27% 1%"
+  },
+  {
+   "slug": "herod-agrippa",
+   "name": "Herod Agrippa",
+   "identity": "He took the glory that was God's",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-herod-agrippa.webp",
+   "scene": "assets/img/people/scene-herod-agrippa-throne.webp",
+   "sceneCaption": "Arrayed in royal apparel, he made an oration — Acts 12",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Herod the king stretched forth his hands to vex certain of the church: he killed James the brother of John with the sword, and because he saw it pleased the Jews, he proceeded to take Peter also, in the days of unleavened bread, and delivered him to four quaternions of soldiers to keep, intending after the passover to bring him forth to the people (Acts 12:1-4).",
+    "Peter therefore was kept in prison, but prayer was made without ceasing of the church unto God for him; and in the night before Herod would have brought him forth, the angel of the Lord stood by him in the prison, the chains fell from his hands, and the iron gate opened of its own accord — the king's prisoner was gone beyond the king's reach (Acts 12:5-11).",
+    "Herod, displeased with them of Tyre and Sidon, received their embassy on a set day: arrayed in royal apparel, he sat upon his throne and made an oration unto them, and the people gave a shout, acclaiming the voice of a god and not of a man; and immediately the angel of the Lord smote him, because he gave not God the glory, and he died — and the word of God grew and multiplied (Acts 12:20-24)."
+   ],
+   "verses": [
+    {
+     "text": "Now about that time Herod the king stretched forth his hands to vex certain of the church.",
+     "ref": "Acts 12:1"
+    },
+    {
+     "text": "And upon a set day Herod, arrayed in royal apparel, sat upon his throne, and made an oration unto them.",
+     "ref": "Acts 12:21"
+    },
+    {
+     "text": "And the people gave a shout, saying, It is the voice of a god, and not of a man.",
+     "ref": "Acts 12:22"
+    },
+    {
+     "text": "And immediately the angel of the Lord smote him, because he gave not God the glory: and he was eaten of worms, and gave up the ghost.",
+     "ref": "Acts 12:23"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 1%",
+   "scenePos": "51% 0%"
+  },
+  {
+   "slug": "herod-agrippa-ii",
+   "name": "Herod Agrippa II",
+   "identity": "Almost persuaded, never persuaded",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-herod-agrippa-ii.webp",
+   "scene": "assets/img/people/scene-herod-agrippa-ii-hearing.webp",
+   "sceneCaption": "Paul pleaded before the king — Acts 26",
+   "ownWords": {
+    "text": "Then Agrippa said unto Paul, Almost thou persuadest me to be a Christian.",
+    "ref": "Acts 26:28"
+   },
+   "hallLine": null,
+   "story": [
+    "Agrippa the king came to Caesarea with Bernice to salute Festus, and as the days passed Festus declared Paul's cause to him: the prisoner left in bonds by Felix, the questions of the Jews against him, and their dispute about one Jesus, who was dead, whom Paul affirmed to be alive — and Agrippa said he would hear the man himself (Acts 25:13-22).",
+    "On the morrow Agrippa and Bernice came with great pomp into the place of hearing, and Paul was brought forth; and when Festus had set out the case, Agrippa gave the prisoner leave to speak for himself, and Paul stretched forth the hand and answered, counting himself happy to stand before a king expert in all the customs and questions of the Jews (Acts 25:23-27; 26:1-3).",
+    "As Paul spoke of the hope of the resurrection, Festus cried out with a loud voice that much learning had made him mad; but Agrippa, pressed by Paul's direct appeal, answered that he was almost persuaded to be a Christian — and when the hearing broke up, the king's own judgment was that the man had done nothing worthy of death or of bonds, and might have been set at liberty had he not appealed unto Caesar (Acts 26:24-32)."
+   ],
+   "verses": [
+    {
+     "text": "Then Agrippa said unto Festus, I would also hear the man myself. To morrow, said he, thou shalt hear him.",
+     "ref": "Acts 25:22"
+    },
+    {
+     "text": "And on the morrow, when Agrippa was come, and Bernice, with great pomp, and was entered into the place of hearing, with the chief captains, and principal men of the city, at Festus’ commandment Paul was brought forth.",
+     "ref": "Acts 25:23"
+    },
+    {
+     "text": "Then Agrippa said unto Paul, Almost thou persuadest me to be a Christian.",
+     "ref": "Acts 26:28"
+    },
+    {
+     "text": "Then said Agrippa unto Festus, This man might have been set at liberty, if he had not appealed unto Cesar.",
+     "ref": "Acts 26:32"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 2%",
+   "scenePos": "66% 15%"
+  },
+  {
+   "slug": "felix",
+   "name": "Felix",
+   "identity": "He trembled, and put off the day",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-felix.webp",
+   "scene": "assets/img/people/scene-felix-trembling.webp",
+   "sceneCaption": "He trembled at the reasoning — Acts 24",
+   "ownWords": {
+    "text": "And as he reasoned of righteousness, temperance, and judgment to come, Felix trembled, and answered, Go thy way for this time; when I have a convenient season, I will call for thee.",
+    "ref": "Acts 24:25"
+   },
+   "hallLine": null,
+   "story": [
+    "Paul was sent by night from Jerusalem to Caesarea, guarded by horsemen and spearmen, and delivered with a letter from the chief captain to Felix the governor; Felix read the letter, asked of what province Paul was, and said he would hear him when his accusers were also come, commanding him to be kept in Herod's judgment hall (Acts 23:23-35).",
+    "After five days the high priest came down with the elders and an orator to accuse Paul before the governor, and Paul answered for himself; but Felix, having more perfect knowledge of that way, deferred them, saying he would know the uttermost of the matter when Lysias came down — and he ordered Paul kept with liberty, his friends free to come and minister to him (Acts 24:1-23).",
+    "After certain days Felix came with his wife Drusilla and sent for Paul, and heard him concerning the faith in Christ; and as Paul reasoned of righteousness, temperance and judgment to come, Felix trembled, and answered that Paul should go his way for that time, and when he had a convenient season he would call for him — he hoped also that money should have been given him of Paul, and after two years, willing to shew the Jews a pleasure, he left Paul bound (Acts 24:24-27)."
+   ],
+   "verses": [
+    {
+     "text": "And when Felix heard these things, having more perfect knowledge of that way, he deferred them, and said, When Lysias the chief captain shall come down, I will know the uttermost of your matter.",
+     "ref": "Acts 24:22"
+    },
+    {
+     "text": "And after certain days, when Felix came with his wife Drusilla, which was a Jewess, he sent for Paul, and heard him concerning the faith in Christ.",
+     "ref": "Acts 24:24"
+    },
+    {
+     "text": "And as he reasoned of righteousness, temperance, and judgment to come, Felix trembled, and answered, Go thy way for this time; when I have a convenient season, I will call for thee.",
+     "ref": "Acts 24:25"
+    },
+    {
+     "text": "But after two years Porcius Festus came into Felix’ room: and Felix, willing to shew the Jews a pleasure, left Paul bound.",
+     "ref": "Acts 24:27"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 21%",
+   "framePos": "50% 23%",
+   "scenePos": "24% 0%"
+  },
+  {
+   "slug": "festus",
+   "name": "Festus",
+   "identity": "He called the resurrection madness",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-festus.webp",
+   "scene": "assets/img/people/scene-festus-interruption.webp",
+   "sceneCaption": "He cried out with a loud voice — Acts 26",
+   "ownWords": {
+    "text": "And as he thus spake for himself, Festus said with a loud voice, Paul, thou art beside thyself; much learning doth make thee mad.",
+    "ref": "Acts 26:24"
+   },
+   "hallLine": null,
+   "story": [
+    "Festus came into the province in Felix's room, and after three days went up to Jerusalem, where the high priest and the chief of the Jews informed him against Paul and besought him to send for Paul to Jerusalem, laying wait in the way to kill him; but Festus answered that Paul should be kept at Caesarea, and that the accusers should go down and accuse him there (Acts 25:1-6).",
+    "At Caesarea the Jews laid many grievous complaints against Paul before the judgment seat, which they could not prove; and Festus, willing to do the Jews a pleasure, asked Paul whether he would go up to Jerusalem to be judged there — but Paul appealed unto Caesar, and when Festus had conferred with the council, the appeal was granted: unto Caesar he should go (Acts 25:7-12).",
+    "When King Agrippa came to Caesarea, Festus laid Paul's cause before him and brought the prisoner forth at the king's word; and as Paul made his defence and spoke of the resurrection of the dead, Festus said with a loud voice that Paul was beside himself, that much learning made him mad — yet when the hearing ended, he agreed with the king that the man had done nothing worthy of death or of bonds (Acts 25:13-26; 26:24; 26:31-32)."
+   ],
+   "verses": [
+    {
+     "text": "Now when Festus was come into the province, after three days he ascended from Cesarea to Jerusalem.",
+     "ref": "Acts 25:1"
+    },
+    {
+     "text": "But Festus, willing to do the Jews a pleasure, answered Paul, and said, Wilt thou go up to Jerusalem, and there be judged of these things before me?",
+     "ref": "Acts 25:9"
+    },
+    {
+     "text": "Then Festus, when he had conferred with the council, answered, Hast thou appealed unto Cesar? unto Cesar shalt thou go.",
+     "ref": "Acts 25:12"
+    },
+    {
+     "text": "And as he thus spake for himself, Festus said with a loud voice, Paul, thou art beside thyself; much learning doth make thee mad.",
+     "ref": "Acts 26:24"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 1%",
+   "framePos": "50% 4%",
+   "scenePos": "73% 0%"
+  },
+  {
+   "slug": "gallio",
+   "name": "Gallio",
+   "identity": "He cared for none of those things",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-gallio.webp",
+   "scene": "assets/img/people/scene-gallio-judgment-seat.webp",
+   "sceneCaption": "He drave them from the judgment seat — Acts 18",
+   "ownWords": {
+    "text": "But if it be a question of words and names, and of your law, look ye to it; for I will be no judge of such matters.",
+    "ref": "Acts 18:15"
+   },
+   "hallLine": null,
+   "story": [
+    "Gallio was deputy of Achaia when the Jews of Corinth made insurrection with one accord against Paul, and brought him to the judgment seat, saying that he persuaded men to worship God contrary to the law (Acts 18:12-13). Paul stood before the one Roman in the city whose word could have ended the preaching there — and the case turned on the deputy's answer, not on the accusation.",
+    "When Paul was now about to open his mouth, Gallio spoke first: if it were a matter of wrong or wicked lewdness, he would bear with them — but if it was a question of words and names, and of their law, they were to look to it themselves, for he would be no judge of such matters (Acts 18:14-15). And he drave them from the judgment seat (Acts 18:16). The hearing was over before the defence had begun.",
+    "Then all the Greeks took Sosthenes, the chief ruler of the synagogue, and beat him before the judgment seat — and Gallio cared for none of those things (Acts 18:17). He neither defended the apostle nor condemned him; he simply refused the case, and in that refusal Rome left the gospel at Corinth alone. Paul tarried there yet a good while after, and the church grew under the shelter of a governor who would not interfere (Acts 18:18)."
+   ],
+   "verses": [
+    {
+     "text": "And when Paul was now about to open his mouth, Gallio said unto the Jews, If it were a matter of wrong or wicked lewdness, O ye Jews, reason would that I should bear with you:",
+     "ref": "Acts 18:14"
+    },
+    {
+     "text": "But if it be a question of words and names, and of your law, look ye to it; for I will be no judge of such matters.",
+     "ref": "Acts 18:15"
+    },
+    {
+     "text": "Then all the Greeks took Sosthenes, the chief ruler of the synagogue, and beat him before the judgment seat. And Gallio cared for none of those things.",
+     "ref": "Acts 18:17"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 3%",
+   "framePos": "50% 6%",
+   "scenePos": "95% 11%"
+  },
+  {
+   "slug": "demetrius",
+   "name": "Demetrius",
+   "identity": "His silver shrines filled a theatre with rage",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-demetrius.webp",
+   "scene": "assets/img/people/scene-demetrius-craftsmen.webp",
+   "sceneCaption": "He called together the workmen of like occupation — Acts 19",
+   "ownWords": {
+    "text": "Whom he called together with the workmen of like occupation, and said, Sirs, ye know that by this craft we have our wealth.",
+    "ref": "Acts 19:25"
+   },
+   "hallLine": null,
+   "story": [
+    "Demetrius was a silversmith at Ephesus, who made silver shrines for Diana, and brought no small gain unto the craftsmen (Acts 19:24). His trade stood on the great temple of the goddess and on the pilgrims who carried her image home in silver — and after two years of Paul preaching in the city, that trade could feel the gospel in its purse (Acts 19:10, 20).",
+    "He called together the workmen of like occupation, and told them plainly that by this craft they had their wealth — and that Paul had persuaded and turned away much people, saying that they be no gods which are made with hands (Acts 19:25-26). Not only was the trade in danger of being set at nought, he warned, but the temple of the great goddess Diana would be despised, and her magnificence destroyed (Acts 19:27).",
+    "When they heard these sayings, they were full of wrath, and cried out that great was Diana of the Ephesians — and the whole city was filled with confusion, and they rushed with one accord into the theatre (Acts 19:28-29). The uproar ran on before the townclerk quieted the people and dismissed the assembly (Acts 19:35-41). Demetrius is not named again: the silversmith who saw, more plainly than most, that the gospel and his goddess could not both keep the city."
+   ],
+   "verses": [
+    {
+     "text": "For a certain man named Demetrius, a silversmith, which made silver shrines for Diana, brought no small gain unto the craftsmen;",
+     "ref": "Acts 19:24"
+    },
+    {
+     "text": "Whom he called together with the workmen of like occupation, and said, Sirs, ye know that by this craft we have our wealth.",
+     "ref": "Acts 19:25"
+    },
+    {
+     "text": "And when they heard these sayings, they were full of wrath, and cried out, saying, Great is Diana of the Ephesians.",
+     "ref": "Acts 19:28"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 21%",
+   "framePos": "50% 23%",
+   "scenePos": "11% 0%"
+  },
+  {
+   "slug": "eutychus",
+   "name": "Eutychus",
+   "identity": "He sank into sleep, and into grace",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-eutychus.webp",
+   "scene": "assets/img/people/scene-eutychus-upper-room.webp",
+   "sceneCaption": "They brought the young man alive — Acts 20",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "At Troas, upon the first day of the week, the disciples came together to break bread, and Paul, ready to depart on the morrow, preached unto them and continued his speech until midnight (Acts 20:7). There were many lights in the upper chamber where they were gathered together (Acts 20:8) — small clay dishes of oil, burning through a long night of teaching.",
+    "In a window sat a young man named Eutychus, who, being fallen into a deep sleep as Paul was long preaching, sank down with sleep, and fell down from the third loft, and was taken up dead (Acts 20:9). The record gives him no words and no warning — only a boy, a window, a sermon past midnight, and a fall that stopped the meeting cold.",
+    "Paul went down, and fell on him, and embracing him, told them not to trouble themselves, for his life was in him (Acts 20:10). Then he went up again, and broke bread and ate, and talked a long while, even till break of day, and so departed (Acts 20:11). And they brought the young man alive, and were not a little comforted (Acts 20:12) — the boy who sank into sleep was carried home in the morning, alive."
+   ],
+   "verses": [
+    {
+     "text": "And there sat in a window a certain young man named Eutychus, being fallen into a deep sleep: and as Paul was long preaching, he sunk down with sleep, and fell down from the third loft, and was taken up dead.",
+     "ref": "Acts 20:9"
+    },
+    {
+     "text": "And Paul went down, and fell on him, and embracing him said, Trouble not yourselves; for his life is in him.",
+     "ref": "Acts 20:10"
+    },
+    {
+     "text": "And they brought the young man alive, and were not a little comforted.",
+     "ref": "Acts 20:12"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 1%",
+   "framePos": "50% 5%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "ananias-high-priest",
+   "name": "Ananias (the high priest)",
+   "identity": "He ordered the apostle struck",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ananias-high-priest.webp",
+   "scene": "assets/img/people/scene-ananias-high-priest-council.webp",
+   "sceneCaption": "He commanded them that stood by to smite him — Acts 23",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Paul, brought down from the castle, stood before the council at Jerusalem and began to speak of a life lived in all good conscience before God (Acts 23:1). He got no further in peace: Ananias the high priest commanded them that stood by him to smite him on the mouth (Acts 23:2). The apostle's hearing opened with a blow ordered from the judge's own seat.",
+    "Paul answered that God would smite him, a whited wall — for he sat to judge him after the law, and commanded him to be smitten contrary to the law (Acts 23:3). When they that stood by rebuked Paul for reviling God's high priest, Paul answered that he had not known he was the high priest, and owned the Scripture that forbids speaking evil of the ruler of the people (Acts 23:4-5).",
+    "Perceiving that the council was part Sadducees and part Pharisees, Paul cried out that he was a Pharisee, called in question for the hope and resurrection of the dead — and the assembly split in two, the Pharisees declaring that they found no evil in him (Acts 23:6-9). The chief captain, fearing Paul would be pulled in pieces, took him back to the castle, and that night the Lord stood by him (Acts 23:10-11). Ananias remains in the record as the judge whose first act in the hearing was the blow, presiding over a council that broke apart under his hand."
+   ],
+   "verses": [
+    {
+     "text": "And the high priest Ananias commanded them that stood by him to smite him on the mouth.",
+     "ref": "Acts 23:2"
+    },
+    {
+     "text": "Then said Paul unto him, God shall smite thee, thou whited wall: for sittest thou to judge me after the law, and commandest me to be smitten contrary to the law?",
+     "ref": "Acts 23:3"
+    },
+    {
+     "text": "Then said Paul, I wist not, brethren, that he was the high priest: for it is written, Thou shalt not speak evil of the ruler of thy people.",
+     "ref": "Acts 23:5"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 38%",
+   "framePos": "50% 39%",
+   "scenePos": "52% 17%"
+  },
+  {
+   "slug": "claudius-lysias",
+   "name": "Claudius Lysias",
+   "identity": "The tribune who rescued Paul twice",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-claudius-lysias.webp",
+   "scene": "assets/img/people/scene-claudius-lysias-rescue.webp",
+   "sceneCaption": "The chief captain came, and rescued him — Acts 21",
+   "ownWords": {
+    "text": "And the chief captain answered, With a great sum obtained I this freedom. And Paul said, But I was free born.",
+    "ref": "Acts 22:28"
+   },
+   "hallLine": null,
+   "story": [
+    "Claudius Lysias was the chief captain of the Roman band at Jerusalem when the Jews of Asia stirred the crowd against Paul in the temple, and the city rose to kill him (Acts 21:27-31). Tidings came up to the chief captain that all Jerusalem was in an uproar, and he took soldiers and centurions and ran down unto them — and took Paul, and bound him with two chains, and demanded who he was and what he had done (Acts 21:31-33).",
+    "The crowd shouted one thing and another, so he commanded Paul to be carried into the castle, and on the stairs the prisoner asked leave to speak, and made his defence to the people from the steps (Acts 21:34-40). When the captain commanded him to be examined by scourging, Paul owned himself a Roman, and Lysias came to him in fear, for he had bound a citizen — and confessed that with a great sum he had obtained his own freedom, while Paul was free born (Acts 22:24-29). The next day he loosed him, and set him before the council (Acts 22:30).",
+    "Then came the plot: more than forty Jews bound themselves under a curse to kill Paul, and the chief captain, warned by Paul's nephew, called two centurions and sent the prisoner by night toward Caesarea with horsemen and spearmen, and a letter to Felix the governor (Acts 23:12-23). In the letter he wrote that he had rescued Paul, having understood that he was a Roman (Acts 23:26-27). Twice the tribune's soldiers stood between Paul and death in Jerusalem — and the second time, he sent the apostle out of the city alive under Rome's own guard."
+   ],
+   "verses": [
+    {
+     "text": "Then the chief captain came near, and took him, and commanded him to be bound with two chains; and demanded who he was, and what he had done.",
+     "ref": "Acts 21:33"
+    },
+    {
+     "text": "And the chief captain answered, With a great sum obtained I this freedom. And Paul said, But I was free born.",
+     "ref": "Acts 22:28"
+    },
+    {
+     "text": "Claudius Lysias unto the most excellent governor Felix sendeth greeting.",
+     "ref": "Acts 23:26"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 2%",
+   "framePos": "50% 6%",
+   "scenePos": "50% 13%"
+  },
+  {
+   "slug": "julius",
+   "name": "Julius",
+   "identity": "The centurion who courteously used Paul",
+   "era": "church",
+   "eraLabel": "The Early Church",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-julius.webp",
+   "scene": "assets/img/people/scene-julius-shore.webp",
+   "sceneCaption": "Willing to save Paul, he kept them from their purpose — Acts 27",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "When it was determined that Paul should sail into Italy, he and certain other prisoners were delivered to Julius, a centurion of Augustus' band (Acts 27:1). At Sidon the centurion showed his temper early: Julius courteously used Paul, and gave him liberty to go unto his friends to refresh himself (Acts 27:3).",
+    "The sailing was slow and hard, and at Myra they changed to a ship of Alexandria bound for Italy; past Crete, with much difficulty and the time already spent, Paul warned them that the voyage would end in hurt and damage, and much loss of life (Acts 27:6-10). But the centurion believed the master and the owner of the ship, more than those things which were spoken by Paul (Acts 27:11) — and the ship was caught by the tempestuous wind, Euroclydon (Acts 27:14).",
+    "After fourteen nights adrift they ran the ship aground, and the soldiers counselled to kill the prisoners, lest any of them should swim out and escape (Acts 27:42). But the centurion, willing to save Paul, kept them from their purpose, and commanded that the swimmers should cast themselves first into the sea, and the rest on boards and on broken pieces of the ship — and so it came to pass that they escaped all safe to land (Acts 27:43-44). The courtesy shown at Sidon had become, at the wreck, the difference between life and death for every soul aboard."
+   ],
+   "verses": [
+    {
+     "text": "And the next day we touched at Sidon. And Julius courteously entreated Paul, and gave him liberty to go unto his friends to refresh himself.",
+     "ref": "Acts 27:3"
+    },
+    {
+     "text": "Nevertheless the centurion believed the master and the owner of the ship, more than those things which were spoken by Paul.",
+     "ref": "Acts 27:11"
+    },
+    {
+     "text": "But the centurion, willing to save Paul, kept them from their purpose; and commanded that they which could swim should cast themselves first into the sea, and get to land:",
+     "ref": "Acts 27:43"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 9%",
+   "framePos": "50% 12%",
+   "scenePos": "22% 0%"
   }
  ]
 }
