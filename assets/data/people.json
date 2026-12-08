@@ -3757,6 +3757,323 @@
    "scenePos": "0% 52%"
   },
   {
+   "slug": "hoglah",
+   "name": "Hoglah",
+   "identity": "She stood with her sisters before Moses",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-hoglah.webp",
+   "scene": "assets/img/people/scene-hoglah-standing.webp",
+   "sceneCaption": "She stood with her sisters — Numbers 27",
+   "ownWords": {
+    "text": "Why should the name of our father be done away from among his family, because he hath no son? Give unto us therefore a possession among the brethren of our father.",
+    "ref": "Numbers 27:4"
+   },
+   "hallLine": null,
+   "story": [
+    "Hoglah was the third-named of the five daughters of Zelophehad, of the tribe of Manasseh, whose father died in the wilderness for his own sin — not in the rebellion of Korah — and left no son to carry his name (Numbers 27:1-3). In a generation where a family’s portion in the promised land passed through sons, Zelophehad’s name stood to vanish from among his brethren, and his five daughters stood to lose the ground that bore it.",
+    "With her sisters Mahlah, Noah, Milcah and Tirzah, Hoglah came near and stood before Moses, before Eleazar the priest and before the princes and all the congregation, at the door of the tabernacle of the congregation (Numbers 27:2). Their plea was plain: their father was not of the company that gathered against the Lord, and they asked that his name not be done away, and that a possession be given them among his father’s brethren (Numbers 27:3-4).",
+    "Moses brought their cause before the Lord, and the answer vindicated all five sisters together: the daughters of Zelophehad spoke right, and the inheritance law of Israel was written wider that day — a daughter would inherit where there was no son (Numbers 27:5-11). Years on, Hoglah married among her father’s brothers’ sons, within the tribe of Manasseh, and the inheritance her plea had won remained in the tribe (Numbers 36:11-12)."
+   ],
+   "verses": [
+    {
+     "text": "Then came the daughters of Zelophehad, the son of Hepher, the son of Gilead, the son of Machir, the son of Manasseh, of the families of Manasseh the son of Joseph: and these are the names of his daughters; Mahlah, Noah, and Hoglah, and Milcah, and Tirzah.",
+     "ref": "Numbers 27:1"
+    },
+    {
+     "text": "The daughters of Zelophehad speak right: thou shalt surely give them a possession of an inheritance among their father’s brethren; and thou shalt cause the inheritance of their father to pass unto them.",
+     "ref": "Numbers 27:7"
+    },
+    {
+     "text": "For Mahlah, Tirzah, and Hoglah, and Milcah, and Noah, the daughters of Zelophehad, were married unto their father’s brothers’ sons:",
+     "ref": "Numbers 36:11"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 13%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "milcah",
+   "name": "Milcah",
+   "identity": "She stood with her sisters before Moses",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-milcah.webp",
+   "scene": "assets/img/people/scene-milcah-wedding.webp",
+   "sceneCaption": "She married within the tribe — Numbers 36",
+   "ownWords": {
+    "text": "Why should the name of our father be done away from among his family, because he hath no son? Give unto us therefore a possession among the brethren of our father.",
+    "ref": "Numbers 27:4"
+   },
+   "hallLine": null,
+   "story": [
+    "Milcah was the fourth-named of Zelophehad’s five daughters, of the families of Manasseh the son of Joseph (Numbers 27:1). Her father died in the wilderness, as the whole generation did, for his own sin and not in Korah’s company, and because he had no sons his name faced erasure from the tribal rolls and his portion in the land faced return to his brethren (Numbers 27:3-4).",
+    "Milcah stood with Mahlah, Noah, Hoglah and Tirzah before Moses and the whole congregation at the tabernacle door and joined her voice to the plea (Numbers 27:2-4). It was a claim no custom supported and no daughter had made before them; Moses, rather than answer it from precedent, laid the cause before the Lord himself (Numbers 27:5).",
+    "The Lord judged the daughters’ cause right, and the statute that followed — inheritance to the daughter where there is no son — named their case forever (Numbers 27:6-11). When the chief fathers of Manasseh feared the portion might marry out of the tribe, the word came that the daughters should marry within their father’s tribe; Milcah is named among those who did, wedding her father’s brother’s son, and her inheritance stayed in Manasseh (Numbers 36:6-12)."
+   ],
+   "verses": [
+    {
+     "text": "Then came the daughters of Zelophehad, the son of Hepher, the son of Gilead, the son of Machir, the son of Manasseh, of the families of Manasseh the son of Joseph: and these are the names of his daughters; Mahlah, Noah, and Hoglah, and Milcah, and Tirzah.",
+     "ref": "Numbers 27:1"
+    },
+    {
+     "text": "The daughters of Zelophehad speak right: thou shalt surely give them a possession of an inheritance among their father’s brethren; and thou shalt cause the inheritance of their father to pass unto them.",
+     "ref": "Numbers 27:7"
+    },
+    {
+     "text": "For Mahlah, Tirzah, and Hoglah, and Milcah, and Noah, the daughters of Zelophehad, were married unto their father’s brothers’ sons:",
+     "ref": "Numbers 36:11"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 1%",
+   "framePos": "50% 13%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "tirzah",
+   "name": "Tirzah",
+   "identity": "She stood with her sisters before Moses",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-tirzah.webp",
+   "scene": "assets/img/people/scene-tirzah-sisters.webp",
+   "sceneCaption": "Youngest of the five sisters — Numbers 27",
+   "ownWords": {
+    "text": "Why should the name of our father be done away from among his family, because he hath no son? Give unto us therefore a possession among the brethren of our father.",
+    "ref": "Numbers 27:4"
+   },
+   "hallLine": null,
+   "story": [
+    "Tirzah was the last-named of the five daughters of Zelophehad — Mahlah, Noah, Hoglah, Milcah and Tirzah — of the tribe of Manasseh (Numbers 27:1). Her father had died in the wilderness for his own sin, leaving daughters only; and under the counting of that day a father with no son had no heir, so his name and his lot in the land would pass to others (Numbers 27:3-4).",
+    "The youngest sister stood in the same line as the eldest when the five came near before Moses, Eleazar the priest, the princes and all the congregation at the door of the tabernacle (Numbers 27:2). Together they asked the question their father’s death had forced: why should his name be done away from among his family because he had no son, and why should they not be given a possession among his brethren (Numbers 27:4).",
+    "The cause was carried to the Lord and the daughters were declared right; the law of inheritance in Israel turned on their plea, passing to the daughter where there was no son (Numbers 27:5-11). Tirzah married within her father’s tribe, as the later ruling required, and the portion she had helped to win remained in Manasseh — her name written in the book of Numbers to its final chapter (Numbers 36:11-12)."
+   ],
+   "verses": [
+    {
+     "text": "Then came the daughters of Zelophehad, the son of Hepher, the son of Gilead, the son of Machir, the son of Manasseh, of the families of Manasseh the son of Joseph: and these are the names of his daughters; Mahlah, Noah, and Hoglah, and Milcah, and Tirzah.",
+     "ref": "Numbers 27:1"
+    },
+    {
+     "text": "The daughters of Zelophehad speak right: thou shalt surely give them a possession of an inheritance among their father’s brethren; and thou shalt cause the inheritance of their father to pass unto them.",
+     "ref": "Numbers 27:7"
+    },
+    {
+     "text": "For Mahlah, Tirzah, and Hoglah, and Milcah, and Noah, the daughters of Zelophehad, were married unto their father’s brothers’ sons:",
+     "ref": "Numbers 36:11"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 4%",
+   "framePos": "50% 16%",
+   "scenePos": "88% 43%"
+  },
+  {
+   "slug": "achan",
+   "name": "Achan",
+   "identity": "The troubler of Israel",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-achan.webp",
+   "scene": "assets/img/people/scene-achan-achor.webp",
+   "sceneCaption": "The accursed thing uncovered — Joshua 7",
+   "ownWords": {
+    "text": "And Achan answered Joshua, and said, Indeed I have sinned against the Lord God of Israel, and thus and thus have I done: When I saw among the spoils a goodly Babylonish garment, and two hundred shekels of silver, and a wedge of gold of fifty shekels weight, then I coveted them, and took them; and, behold, they are hid in the earth in the midst of my tent, and the silver under it.",
+    "ref": "Joshua 7:20–21"
+   },
+   "hallLine": null,
+   "story": [
+    "Achan, the son of Carmi, of the tribe of Judah, broke faith at Jericho. God had devoted the city and all its spoil to himself, but Achan took of the accursed thing, and the anger of the Lord was kindled against all Israel for one man’s hidden sin (Joshua 7:1). At Ai the spies’ confidence turned to rout: Israel fled before a small city, some thirty-six men fell, and the hearts of the people melted and became as water (Joshua 7:4-5).",
+    "The lot was taken by tribe, by family, by household and by man, and it fell at last on Achan (Joshua 7:14-18). Joshua pleaded with him to give glory to God and confess what he had done, hiding nothing; and Achan answered with the truth: among the spoils he had seen a beautiful Babylonish garment, two hundred shekels of silver and a wedge of gold, had coveted them and taken them, and they lay hid in the earth in the midst of his tent (Joshua 7:19-21).",
+    "Messengers ran to the tent and found the spoil buried as he had said, and laid it before the Lord (Joshua 7:22-23). Then Joshua and all Israel took Achan, the spoil, his sons and daughters, his cattle and his tent, into the valley of Achor, and there he was stoned and burned, and a great heap of stones raised over him (Joshua 7:24-25). The valley kept the name of trouble, and the Lord turned from the fierceness of his anger (Joshua 7:26)."
+   ],
+   "verses": [
+    {
+     "text": "But the children of Israel committed a trespass in the accursed thing: for Achan, the son of Carmi, the son of Zabdi, the son of Zerah, of the tribe of Judah, took of the accursed thing: and the anger of the Lord was kindled against the children of Israel.",
+     "ref": "Joshua 7:1"
+    },
+    {
+     "text": "When I saw among the spoils a goodly Babylonish garment, and two hundred shekels of silver, and a wedge of gold of fifty shekels weight, then I coveted them, and took them; and, behold, they are hid in the earth in the midst of my tent, and the silver under it.",
+     "ref": "Joshua 7:21"
+    },
+    {
+     "text": "And Joshua said, Why hast thou troubled us? the Lord shall trouble thee this day. And all Israel stoned him with stones, and burned them with fire, after they had stoned them with stones.",
+     "ref": "Joshua 7:25"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 13%",
+   "framePos": "50% 22%",
+   "scenePos": "39% 19%"
+  },
+  {
+   "slug": "othniel",
+   "name": "Othniel",
+   "identity": "The first judge, and rest for forty years",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-othniel.webp",
+   "scene": "assets/img/people/scene-othniel-war.webp",
+   "sceneCaption": "He went out to war — Judges 3",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Othniel was the son of Kenaz, the younger brother of Caleb, of the tribe of Judah (Judges 1:13). When Caleb promised his daughter Achsah to the man who would smite Kirjath-sepher and take it, Othniel took the city and received Achsah as his wife (Judges 1:12-15). He enters Scripture first as a conqueror in Caleb’s own mould: a man who finished the fight the older generation had begun.",
+    "After that generation passed, Israel did evil in the sight of the Lord, forgot him and served Baalim and the groves, and in his anger the Lord sold them into the hand of Cushan-rishathaim, king of Mesopotamia, whom they served eight years (Judges 3:7-8). When the children of Israel cried unto the Lord, he raised up a deliverer — Othniel the son of Kenaz, Caleb’s younger brother (Judges 3:9).",
+    "The Spirit of the Lord came upon Othniel, and he judged Israel and went out to war, and the Lord delivered the king of Mesopotamia into his hand (Judges 3:10). The land had rest forty years under his judgment, and then Othniel died (Judges 3:11). He stands first in the roll of the judges: the pattern of crying, deliverance and rest that the whole book repeats begins with him."
+   ],
+   "verses": [
+    {
+     "text": "And Othniel the son of Kenaz, Caleb’s younger brother, took it: and he gave him Achsah his daughter to wife.",
+     "ref": "Judges 1:13"
+    },
+    {
+     "text": "And the Spirit of the Lord came upon him, and he judged Israel, and went out to war: and the Lord delivered Chushan–rishathaim king of Mesopotamia into his hand; and his hand prevailed against Chushan–rishathaim.",
+     "ref": "Judges 3:10"
+    },
+    {
+     "text": "And the land had rest forty years. And Othniel the son of Kenaz died.",
+     "ref": "Judges 3:11"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 8%",
+   "framePos": "50% 16%",
+   "scenePos": "44% 0%"
+  },
+  {
+   "slug": "ehud",
+   "name": "Ehud",
+   "identity": "The left-handed deliverer",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ehud.webp",
+   "scene": "assets/img/people/scene-ehud-message.webp",
+   "sceneCaption": "A message from God — Judges 3",
+   "ownWords": {
+    "text": "And Ehud came unto him; and he was sitting in a summer parlour, which he had for himself alone. And Ehud said, I have a message from God unto thee. And he arose out of his seat.",
+    "ref": "Judges 3:20"
+   },
+   "hallLine": null,
+   "story": [
+    "When Israel did evil again after Othniel’s rest, the Lord strengthened Eglon the king of Moab against them; Eglon gathered Ammon and Amalek, smote Israel and possessed the city of palm trees, and the children of Israel served him eighteen years (Judges 3:12-14). When they cried unto the Lord, he raised them up a deliverer: Ehud the son of Gera, a Benjamite, a man lefthanded (Judges 3:15).",
+    "By Ehud Israel sent a present to Eglon, and Ehud prepared his own instrument first: a dagger with two edges, a cubit long, which he girded under his raiment upon his right thigh — where a left-handed man’s weapon would not be sought (Judges 3:16). He bore the present to the king, a very fat man, and delivered it in the company of the tribute-bearers (Judges 3:17-18).",
+    "On the road back, at the quarries by Gilgal, Ehud turned and came again to the king with a secret errand; in the cool summer parlour, the servants dismissed, he announced a message from God, and as Eglon rose from his seat Ehud’s left hand drew the dagger and did the deed (Judges 3:19-21). He locked the parlour doors and escaped to Seirath, blew the trumpet in the mountain of Ephraim, led Israel down to the fords of Jordan, and Moab was subdued that day — ten thousand of her men slain, and the land rested eighty years (Judges 3:26-30)."
+   ],
+   "verses": [
+    {
+     "text": "But when the children of Israel cried unto the Lord, the Lord raised them up a deliverer, Ehud the son of Gera, a Benjamite, a man lefthanded: and by him the children of Israel sent a present unto Eglon the king of Moab.",
+     "ref": "Judges 3:15"
+    },
+    {
+     "text": "And Ehud came unto him; and he was sitting in a summer parlour, which he had for himself alone. And Ehud said, I have a message from God unto thee. And he arose out of his seat.",
+     "ref": "Judges 3:20"
+    },
+    {
+     "text": "And he said unto them, Follow after me: for the Lord hath delivered your enemies the Moabites into your hand. And they went down after him, and took the fords of Jordan toward Moab, and suffered not a man to pass over.",
+     "ref": "Judges 3:28"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 4%",
+   "framePos": "50% 14%",
+   "scenePos": "48% 0%"
+  },
+  {
+   "slug": "eglon",
+   "name": "Eglon",
+   "identity": "The king who rose to meet his end",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-eglon.webp",
+   "scene": "assets/img/people/scene-eglon-rising.webp",
+   "sceneCaption": "The king arose from his seat — Judges 3",
+   "ownWords": {
+    "text": "But he himself turned again from the quarries that were by Gilgal, and said, I have a secret errand unto thee, O king: who said, Keep silence. And all that stood by him went out from him.",
+    "ref": "Judges 3:19"
+   },
+   "hallLine": null,
+   "story": [
+    "Eglon was the king of Moab in the days when Israel, having done evil in the sight of the Lord, was given over to its neighbours. Eglon gathered unto him the children of Ammon and Amalek, went and smote Israel, and possessed the city of palm trees; and the children of Israel served the king of Moab eighteen years (Judges 3:12-14).",
+    "The tribute Israel sent him came by the hand of Ehud the son of Gera, a left-handed Benjamite, who had first made himself a two-edged dagger and girded it beneath his clothes upon his right thigh (Judges 3:15-16). Eglon received the present in state; Scripture remembers him in one blunt phrase — he was a very fat man — a king grown heavy on eighteen years of other men’s tribute (Judges 3:17).",
+    "After the present, Ehud returned from Gilgal claiming a secret errand; Eglon ordered silence, his servants withdrew, and alone in his summer parlour the king rose from his seat to hear what Ehud called a message from God (Judges 3:19-20). The left hand took the dagger from the right thigh and Eglon fell; his servants, finding the doors locked, waited in embarrassment until they opened them with a key and found their lord dead on the earth (Judges 3:21-25)."
+   ],
+   "verses": [
+    {
+     "text": "And he brought the present unto Eglon king of Moab: and Eglon was a very fat man.",
+     "ref": "Judges 3:17"
+    },
+    {
+     "text": "But he himself turned again from the quarries that were by Gilgal, and said, I have a secret errand unto thee, O king: who said, Keep silence. And all that stood by him went out from him.",
+     "ref": "Judges 3:19"
+    },
+    {
+     "text": "And Ehud put forth his left hand, and took the dagger from his right thigh, and thrust it into his belly:",
+     "ref": "Judges 3:21"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 16%",
+   "framePos": "50% 28%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "adoni-bezek",
+   "name": "Adoni-Bezek",
+   "identity": "As I have done, God hath requited me",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-adoni-bezek.webp",
+   "scene": "assets/img/people/scene-adoni-bezek-confession.webp",
+   "sceneCaption": "His own confession — Judges 1",
+   "ownWords": {
+    "text": "And Adoni–bezek said, Threescore and ten kings, having their thumbs and their great toes cut off, gathered their meat under my table: as I have done, so God hath requited me. And they brought him to Jerusalem, and there he died.",
+    "ref": "Judges 1:7"
+   },
+   "hallLine": null,
+   "story": [
+    "Adoni-Bezek was king in Bezek, a Canaanite stronghold, in the days after the death of Joshua, when Judah went up first against the Canaanites remaining in the land (Judges 1:1-3). Judah and Simeon met him in battle at Bezek and slew ten thousand of his men; the king himself fled from the field (Judges 1:4-5).",
+    "Judah pursued after him and caught him, and cut off his thumbs and his great toes, the maiming by which a warrior king could no longer grip a sword or stand in battle; the flight that began at Bezek ended with the king a prisoner in the hands of the tribe he had fought (Judges 1:5-6).",
+    "Brought to Jerusalem, Adoni-Bezek confessed what he had been: threescore and ten kings, their thumbs and great toes cut off, had gathered their food under his table; as he had done, so God had repaid him (Judges 1:7). No protest and no plea follow the confession — the record closes with his death at Jerusalem, and his own words standing as his epitaph (Judges 1:7)."
+   ],
+   "verses": [
+    {
+     "text": "And they found Adoni–bezek in Bezek: and they fought against him, and they slew the Canaanites and the Perizzites.",
+     "ref": "Judges 1:5"
+    },
+    {
+     "text": "But Adoni–bezek fled; and they pursued after him, and caught him, and cut off his thumbs and his great toes.",
+     "ref": "Judges 1:6"
+    },
+    {
+     "text": "And Adoni–bezek said, Threescore and ten kings, having their thumbs and their great toes cut off, gathered their meat under my table: as I have done, so God hath requited me. And they brought him to Jerusalem, and there he died.",
+     "ref": "Judges 1:7"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 24%",
+   "framePos": "50% 33%",
+   "scenePos": "50% 0%"
+  },
+  {
    "slug": "barak",
    "name": "Barak",
    "identity": "He would not go without her",
@@ -3800,6 +4117,86 @@
    "scenePos": "9% 25%"
   },
   {
+   "slug": "jael",
+   "name": "Jael",
+   "identity": "Blessed above women, with a tent peg",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jael.webp",
+   "scene": "assets/img/people/scene-jael-tent.webp",
+   "sceneCaption": "The tent peg and the hammer — Judges 4",
+   "ownWords": {
+    "text": "And Jael went out to meet Sisera, and said unto him, Turn in, my lord, turn in to me; fear not. And when he had turned in unto her into the tent, she covered him with a mantle.",
+    "ref": "Judges 4:18"
+   },
+   "hallLine": null,
+   "story": [
+    "Jael was the wife of Heber the Kenite, of the tent-dwelling people who had come down from Hobab the father-in-law of Moses and pitched at the plain of Zaanaim by Kedesh; and there was peace between her house and Jabin the king of Hazor (Judges 4:11, 17).",
+    "When the Lord sold Sisera into the hand of a woman, as Deborah had said (Judges 4:9), the captain lighted down off his chariot and fled on foot to her tent; Jael went out to meet him, covered him with a mantle, gave him milk when he asked water, and set him to sleep with her promise to stand in the door of the tent and answer any man who came asking (Judges 4:15, 18–20).",
+    "While he slept fast and weary, Jael took a nail of the tent and a hammer in her hand and smote the nail through his temples, so that Sisera died where he lay; and when Barak came in pursuit she went out to meet him and showed him the man he sought (Judges 4:21–22). The song of Deborah and Barak blessed her above women and above women in the tent (Judges 5:24), and remembered the peg, the hammer, and the milk she brought in a lordly dish (Judges 5:25–26)."
+   ],
+   "verses": [
+    {
+     "text": "Then Jael Heber’s wife took a nail of the tent, and took an hammer in her hand, and went softly unto him, and smote the nail into his temples, and fastened it into the ground: for he was fast asleep and weary. So he died.",
+     "ref": "Judges 4:21"
+    },
+    {
+     "text": "Blessed above women shall Jael the wife of Heber the Kenite be, blessed shall she be above women in the tent.",
+     "ref": "Judges 5:24"
+    },
+    {
+     "text": "She put her hand to the nail, and her right hand to the workmen’s hammer; and with the hammer she smote Sisera, she smote off his head, when she had pierced and stricken through his temples.",
+     "ref": "Judges 5:26"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 23%",
+   "framePos": "50% 24%",
+   "scenePos": "44% 0%"
+  },
+  {
+   "slug": "sisera",
+   "name": "Sisera",
+   "identity": "He asked water, and slept forever",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-sisera.webp",
+   "scene": "assets/img/people/scene-sisera-flight.webp",
+   "sceneCaption": "Down from the chariot, fleeing on foot — Judges 4",
+   "ownWords": {
+    "text": "Again he said unto her, Stand in the door of the tent, and it shall be, when any man doth come and enquire of thee, and say, Is there any man here? that thou shalt say, No.",
+    "ref": "Judges 4:20"
+   },
+   "hallLine": null,
+   "story": [
+    "Sisera was the captain of the host of Jabin king of Canaan, who reigned in Hazor; his strength was nine hundred chariots of iron, and with them he mightily oppressed the children of Israel twenty years (Judges 4:2–3).",
+    "When Deborah sent Barak against him with ten thousand men, Sisera gathered all his chariots and all his host to the river of Kishon, and the Lord discomfited him there with the edge of the sword, until not a man was left; Sisera lighted down off his chariot and fled away on his feet (Judges 4:13, 15–16).",
+    "He fled to the tent of Jael, asked water, drank milk, and slept under her covering, having charged her to stand in the door and deny that any man was there (Judges 4:18–20); there he died by the tent nail, and the song kept his mother waiting at her lattice in Hazor, looking out for a chariot that would never come (Judges 4:21; 5:28–30)."
+   ],
+   "verses": [
+    {
+     "text": "And the children of Israel cried unto the Lord: for he had nine hundred chariots of iron; and twenty years he mightily oppressed the children of Israel.",
+     "ref": "Judges 4:3"
+    },
+    {
+     "text": "And the Lord discomfited Sisera, and all his chariots, and all his host, with the edge of the sword before Barak; so that Sisera lighted down off his chariot, and fled away on his feet.",
+     "ref": "Judges 4:15"
+    },
+    {
+     "text": "Then Jael Heber’s wife took a nail of the tent, and took an hammer in her hand, and went softly unto him, and smote the nail into his temples, and fastened it into the ground: for he was fast asleep and weary. So he died.",
+     "ref": "Judges 4:21"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 33%",
+   "framePos": "50% 34%",
+   "scenePos": "49% 9%"
+  },
+  {
    "slug": "abimelech-gideon",
    "name": "Abimelech (son of Gideon)",
    "identity": "The bramble king, crowned in blood",
@@ -3838,6 +4235,46 @@
    "cardPos": "50% 24%",
    "framePos": "50% 26%",
    "scenePos": "33% 44%"
+  },
+  {
+   "slug": "jotham",
+   "name": "Jotham (son of Gideon)",
+   "identity": "He told the trees' parable and fled",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jotham.webp",
+   "scene": "assets/img/people/scene-jotham-gerizim.webp",
+   "sceneCaption": "The parable from Mount Gerizim — Judges 9",
+   "ownWords": {
+    "text": "And when they told it to Jotham, he went and stood in the top of mount Gerizim, and lifted up his voice, and cried, and said unto them, Hearken unto me, ye men of Shechem, that God may hearken unto you.",
+    "ref": "Judges 9:7"
+   },
+   "hallLine": null,
+   "story": [
+    "Jotham was the youngest son of Jerubbaal, who is Gideon; when Abimelech his brother persuaded the men of Shechem to make him king and slew his seventy brethren upon one stone, Jotham alone was left, because he hid himself (Judges 9:5).",
+    "When it was told him, Jotham went and stood in the top of mount Gerizim and lifted up his voice to the men of Shechem, and told them the parable of the trees: the olive, the fig tree, and the vine refused to leave their fruitfulness and be promoted over the trees, and the bramble accepted, with fire to come out of the bramble and devour the cedars of Lebanon (Judges 9:7–15). He ended with a curse on Abimelech and on Shechem if they had dealt falsely with the house of Jerubbaal, and ran away and dwelt in Beer for fear of his brother (Judges 9:20–21).",
+    "The curse stood. After three years God sent an evil spirit between Abimelech and the men of Shechem, that the cruelty done to the seventy sons of Jerubbaal might come and their blood be laid on the men who strengthened the hand that slew them (Judges 9:22–24); Shechem fell, the tower of Thebez fell, and Abimelech died by a millstone and his armourbearer's sword, and the record closes by saying that thus God rendered the wickedness of Abimelech and all the evil of the men of Shechem, and that the curse of Jotham came upon them (Judges 9:49–57)."
+   ],
+   "verses": [
+    {
+     "text": "And he went unto his father’s house at Ophrah, and slew his brethren the sons of Jerubbaal, being threescore and ten persons, upon one stone: notwithstanding yet Jotham the youngest son of Jerubbaal was left; for he hid himself.",
+     "ref": "Judges 9:5"
+    },
+    {
+     "text": "And when they told it to Jotham, he went and stood in the top of mount Gerizim, and lifted up his voice, and cried, and said unto them, Hearken unto me, ye men of Shechem, that God may hearken unto you.",
+     "ref": "Judges 9:7"
+    },
+    {
+     "text": "And Jotham ran away, and fled, and went to Beer, and dwelt there, for fear of Abimelech his brother.",
+     "ref": "Judges 9:21"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 3%",
+   "framePos": "50% 6%",
+   "scenePos": "81% 7%"
   },
   {
    "slug": "jephthah",
@@ -3923,6 +4360,86 @@
    "scenePos": "53% 0%"
   },
   {
+   "slug": "manoah",
+   "name": "Manoah",
+   "identity": "He asked the angel's name",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-manoah.webp",
+   "scene": "assets/img/people/scene-manoah-flame.webp",
+   "sceneCaption": "The angel ascended in the flame — Judges 13",
+   "ownWords": {
+    "text": "And Manoah said unto the angel of the Lord, What is thy name, that when thy sayings come to pass we may do thee honour?",
+    "ref": "Judges 13:17"
+   },
+   "hallLine": null,
+   "story": [
+    "Manoah was a man of Zorah, of the family of the Danites, whose wife was barren and bare no child, until the angel of the Lord appeared to her with the promise of a son who would be a Nazarite unto God from the womb and begin to deliver Israel out of the hand of the Philistines (Judges 13:2–5).",
+    "Manoah entreated the Lord that the man of God would come again to teach them what they should do unto the child that should be born, and the angel came a second time while the two sat in the field; Manoah asked after the manner of the child and how they should do unto him, and then sought to detain his visitor with a kid, not knowing that he was the angel of the Lord (Judges 13:8–16). He asked the angel his name, that they might do him honour when his sayings came to pass, and was answered that the name was secret (Judges 13:17–18).",
+    "As Manoah took a kid with a meat offering and offered it upon a rock, the angel ascended in the flame of the altar, and Manoah and his wife looked on and fell on their faces to the ground; Manoah feared they would surely die because they had seen God, but his wife reasoned that a God who had accepted their burnt offering and showed them all these things did not mean their death (Judges 13:19–23). And the woman bare a son, and called his name Samson (Judges 13:24)."
+   ],
+   "verses": [
+    {
+     "text": "Then Manoah intreated the Lord, and said, O my Lord, let the man of God which thou didst send come again unto us, and teach us what we shall do unto the child that shall be born.",
+     "ref": "Judges 13:8"
+    },
+    {
+     "text": "For it came to pass, when the flame went up toward heaven from off the altar, that the angel of the Lord ascended in the flame of the altar. And Manoah and his wife looked on it, and fell on their faces to the ground.",
+     "ref": "Judges 13:20"
+    },
+    {
+     "text": "And the woman bare a son, and called his name Samson: and the child grew, and the Lord blessed him.",
+     "ref": "Judges 13:24"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 33%",
+   "framePos": "50% 34%",
+   "scenePos": "22% 37%"
+  },
+  {
+   "slug": "micah-of-ephraim",
+   "name": "Micah (of Mount Ephraim)",
+   "identity": "His household god was stolen away",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-micah-of-ephraim.webp",
+   "scene": "assets/img/people/scene-micah-of-ephraim-pursuit.webp",
+   "sceneCaption": "The gods taken away — Judges 18",
+   "ownWords": {
+    "text": "And he said, Ye have taken away my gods which I made, and the priest, and ye are gone away: and what have I more? and what is this that ye say unto me, What aileth thee?",
+    "ref": "Judges 18:24"
+   },
+   "hallLine": null,
+   "story": [
+    "Micah was a man of mount Ephraim who took eleven hundred shekels of silver from his mother and restored them when he heard the curse she had uttered on the thief; his mother blessed him, hallowed the silver wholly to the Lord, and gave two hundred shekels of it to the founder, who made thereof a graven image and a molten image for her son's house (Judges 17:1–4).",
+    "In Micah's house of gods stood the images with an ephod and teraphim, and he consecrated one of his own sons, who became his priest, in the days when there was no king in Israel and every man did that which was right in his own eyes (Judges 17:5–6). When a young Levite of Bethlehem came wandering by, Micah hired him at ten shekels by the year, with a suit of apparel and his victuals, and consecrated him, reckoning that now the Lord would do him good, seeing he had a Levite to his priest (Judges 17:7–13).",
+    "The spies of Dan had lodged in his house and known the voice of his priest; when six hundred men of Dan came up appointed with weapons of war, they entered and took the graven image, the ephod, the teraphim, and the molten image, and persuaded the priest to go with them (Judges 18:2–4, 17–20). Micah gathered the men of his neighbourhood and overtook them, crying after them that they had taken away his gods which he made, and his priest, and all that he had; warned that his life and the lives of his household would answer for anger against stronger men, he saw that they were too strong for him, and turned and went back to his house (Judges 18:22–27)."
+   ],
+   "verses": [
+    {
+     "text": "And when he had restored the eleven hundred shekels of silver to his mother, his mother said, I had wholly dedicated the silver unto the Lord from my hand for my son, to make a graven image and a molten image: now therefore I will restore it unto thee.",
+     "ref": "Judges 17:3"
+    },
+    {
+     "text": "Then said Micah, Now know I that the Lord will do me good, seeing I have a Levite to my priest.",
+     "ref": "Judges 17:13"
+    },
+    {
+     "text": "And he said, Ye have taken away my gods which I made, and the priest, and ye are gone away: and what have I more? and what is this that ye say unto me, What aileth thee?",
+     "ref": "Judges 18:24"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 19%",
+   "framePos": "50% 21%",
+   "scenePos": "32% 0%"
+  },
+  {
    "slug": "naomi",
    "name": "Naomi",
    "identity": "Call me Mara — and then, grandmother",
@@ -3963,6 +4480,46 @@
    "scenePos": "57% 13%"
   },
   {
+   "slug": "orpah",
+   "name": "Orpah",
+   "identity": "She kissed her mother-in-law, and turned",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-orpah.webp",
+   "scene": "assets/img/people/scene-orpah-farewell.webp",
+   "sceneCaption": "She turned back to her people — Ruth 1",
+   "ownWords": {
+    "text": "And they said unto her, Surely we will return with thee unto thy people.",
+    "ref": "Ruth 1:10"
+   },
+   "hallLine": null,
+   "story": [
+    "Orpah was a woman of Moab who became the wife of one of the two sons of Elimelech and Naomi, the Bethlehem family that had sojourned in the country of Moab to escape the famine; Elimelech died there, and after they had dwelled about ten years both sons died also, and the woman was left of her two sons and her husband (Ruth 1:1–5).",
+    "When Naomi arose with her daughters in law to return from the country of Moab, Orpah went with her on the way to Judah with Ruth, her fellow widow; at Naomi's urging that both should return each to her mother's house, the two women lifted up their voice and wept again, and said unto her that they would surely return with her unto her people (Ruth 1:6–10).",
+    "Naomi pressed them a second time with the hard arithmetic of her age and emptiness, and they lifted up their voice and wept again; and Orpah kissed her mother-in-law, but Ruth clave unto her (Ruth 1:11–14). Naomi named the parting plainly: her sister-in-law was gone back unto her people and unto her gods (Ruth 1:15); and the chapter that leaves Orpah on the road ends with Naomi and Ruth come to Bethlehem in the beginning of barley harvest (Ruth 1:22)."
+   ],
+   "verses": [
+    {
+     "text": "And they took them wives of the women of Moab; the name of the one was Orpah, and the name of the other Ruth: and they dwelled there about ten years.",
+     "ref": "Ruth 1:4"
+    },
+    {
+     "text": "And they lifted up their voice, and wept again: and Orpah kissed her mother in law; but Ruth clave unto her.",
+     "ref": "Ruth 1:14"
+    },
+    {
+     "text": "And she said, Behold, thy sister in law is gone back unto her people, and unto her gods: return thou after thy sister in law.",
+     "ref": "Ruth 1:15"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 32%",
+   "framePos": "50% 33%",
+   "scenePos": "34% 0%"
+  },
+  {
    "slug": "eli",
    "name": "Eli",
    "identity": "The old priest who fell at the news",
@@ -4001,6 +4558,120 @@
    "cardPos": "57% 29%",
    "framePos": "50% 31%",
    "scenePos": "99% 0%"
+  },
+  {
+   "slug": "hophni",
+   "name": "Hophni",
+   "identity": "A priest who made men abhor the offering",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-hophni.webp",
+   "scene": "assets/img/people/scene-hophni-offering.webp",
+   "sceneCaption": "The fleshhook at Shiloh — 1 Samuel 2",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Hophni was a son of Eli the priest, and served with his brother Phinehas as a priest of the Lord at Shiloh; the record names the sons of Eli sons of Belial who knew not the Lord (1 Samuel 2:12).",
+    "His sin was at the altar: when any man offered sacrifice, the priest's servant came, while the flesh was in seething, with a fleshhook of three teeth in his hand, and all that the fleshhook brought up the priest took for himself; and raw flesh was demanded by force before the fat was burned, so that men abhorred the offering of the Lord (1 Samuel 2:13–17). Eli, who was very old, heard of all that his sons did and reproved them, but they hearkened not unto the voice of their father, and a man of God came unto Eli with the sentence upon his house: that his two sons, Hophni and Phinehas, would die in one day, a sign that the priesthood would pass to a faithful priest (1 Samuel 2:22–25, 34).",
+    "The day came at Aphek, whither Israel went out against the Philistines and fetched the ark of God from Shiloh, and the two sons of Eli, Hophni and Phinehas, were there with the ark of the covenant of God (1 Samuel 4:4). Israel was smitten before the Philistines with a very great slaughter, and the ark of God was taken, and Hophni and Phinehas were slain (1 Samuel 4:10–11)."
+   ],
+   "verses": [
+    {
+     "text": "Now the sons of Eli were sons of Belial; they knew not the Lord.",
+     "ref": "1 Samuel 2:12"
+    },
+    {
+     "text": "Wherefore the sin of the young men was very great before the Lord: for men abhorred the offering of the Lord.",
+     "ref": "1 Samuel 2:17"
+    },
+    {
+     "text": "And the ark of God was taken; and the two sons of Eli, Hophni and Phinehas, were slain.",
+     "ref": "1 Samuel 4:11"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 38%",
+   "framePos": "50% 39%",
+   "scenePos": "43% 0%"
+  },
+  {
+   "slug": "phinehas-eli",
+   "name": "Phinehas (son of Eli)",
+   "identity": "He fell where the ark was taken",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-phinehas-eli.webp",
+   "scene": "assets/img/people/scene-phinehas-eli-aphek.webp",
+   "sceneCaption": "Fell where the ark was taken — 1 Samuel 4",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Phinehas was a son of Eli the priest, and served with his brother Hophni as a priest of the Lord at Shiloh, where the ark of God rested; the record names the sons of Eli sons of Belial who knew not the Lord (1 Samuel 2:12).",
+    "He shared his brother's contempt at the altar, where the priest's portion was taken by the fleshhook and by force until men abhorred the offering, and he shared the sentence the man of God laid upon the house of Eli: that Hophni and Phinehas would both die in one day, for a sign against that house (1 Samuel 2:13–17, 34).",
+    "At Aphek he was with the ark of the covenant of God in the camp of Israel, and when the battle turned, Israel fled every man into his tent, the ark of God was taken, and the two sons of Eli, Hophni and Phinehas, were slain (1 Samuel 4:4, 10–11). When the tidings reached Shiloh, his wife, who was with child and near to be delivered, bowed herself and travailed at the news that the ark of God was taken and that her father in law and her husband were dead; and dying, she named the child Ichabod, saying the glory was departed from Israel (1 Samuel 4:19–22)."
+   ],
+   "verses": [
+    {
+     "text": "Now the sons of Eli were sons of Belial; they knew not the Lord.",
+     "ref": "1 Samuel 2:12"
+    },
+    {
+     "text": "And the ark of God was taken; and the two sons of Eli, Hophni and Phinehas, were slain.",
+     "ref": "1 Samuel 4:11"
+    },
+    {
+     "text": "And his daughter in law, Phinehas’ wife, was with child, near to be delivered: and when she heard the tidings that the ark of God was taken, and that her father in law and her husband were dead, she bowed herself and travailed; for her pains came upon her.",
+     "ref": "1 Samuel 4:19"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 44%",
+   "framePos": "50% 44%",
+   "scenePos": "60% 57%"
+  },
+  {
+   "slug": "jesse",
+   "name": "Jesse",
+   "identity": "The root from which the Branch grew",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jesse.webp",
+   "scene": "assets/img/people/scene-jesse-sons.webp",
+   "sceneCaption": "He made seven sons pass before Samuel — 1 Samuel 16",
+   "ownWords": {
+    "text": "And Jesse said unto David his son, Take now for thy brethren an ephah of this parched corn, and these ten loaves, and run to the camp to thy brethren;",
+    "ref": "1 Samuel 17:17"
+   },
+   "hallLine": null,
+   "story": [
+    "Jesse was an Ephrathite of Bethlehem-judah, an old man in the days of Saul with eight sons (1 Samuel 17:12). When the word of the Lord rejected Saul as king, God sent Samuel to Bethlehem with a horn of oil, saying he had provided himself a king among the sons of Jesse (1 Samuel 16:1). Jesse's three eldest, Eliab, Abinadab and Shammah, had followed Saul to the war against the Philistines, while David the youngest kept his father's sheep at Bethlehem (1 Samuel 17:13-15).",
+    "Samuel came to the sacrifice, and Jesse made his sons pass before him one by one. Eliab came first, tall and kingly to look at, and Samuel was sure — but the Lord refused him, teaching Samuel that man looketh on the outward appearance, but the Lord looketh on the heart (1 Samuel 16:6-7). Seven sons passed, and Samuel said the Lord had not chosen any of them. Asked if these were all his children, Jesse answered that the youngest remained, keeping the sheep (1 Samuel 16:10-11).",
+    "Samuel would not sit down until the boy was fetched. David came in from the sheep, and the Lord said, arise, anoint him, for this is he; Samuel anointed him in the midst of his brethren, and the Spirit of the Lord came upon David from that day forward (1 Samuel 16:11-13). Soon after, Jesse loaded David with an ephah of parched corn and ten loaves for his brothers at the camp, and ten cheeses for their captain, bidding him see how his brethren fared and bring back their pledge (1 Samuel 17:17-18) — a father's errand that set the shepherd in front of the giant's challenge (1 Samuel 17:20-23)."
+   ],
+   "verses": [
+    {
+     "text": "And the Lord said unto Samuel, How long wilt thou mourn for Saul, seeing I have rejected him from reigning over Israel? fill thine horn with oil, and go, I will send thee to Jesse the Beth–lehemite: for I have provided me a king among his sons.",
+     "ref": "1 Samuel 16:1"
+    },
+    {
+     "text": "And Samuel said unto Jesse, Are here all thy children? And he said, There remaineth yet the youngest, and, behold, he keepeth the sheep. And Samuel said unto Jesse, Send and fetch him: for we will not sit down till he come hither.",
+     "ref": "1 Samuel 16:11"
+    },
+    {
+     "text": "And Jesse said unto David his son, Take now for thy brethren an ephah of this parched corn, and these ten loaves, and run to the camp to thy brethren;",
+     "ref": "1 Samuel 17:17"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 6%",
+   "framePos": "50% 9%",
+   "scenePos": "44% 34%"
   },
   {
    "slug": "jonathan",
@@ -4127,6 +4798,46 @@
    "scenePos": "53% 93%"
   },
   {
+   "slug": "nabal",
+   "name": "Nabal",
+   "identity": "Folly was with him, as his name",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-nabal.webp",
+   "scene": "assets/img/people/scene-nabal-feast.webp",
+   "sceneCaption": "A feast like the feast of a king — 1 Samuel 25",
+   "ownWords": {
+    "text": "And Nabal answered David’s servants, and said, Who is David? and who is the son of Jesse? there be many servants now a days that break away every man from his master. Shall I then take my bread, and my water, and my flesh that I have killed for my shearers, and give it unto men, whom I know not whence they be?",
+    "ref": "1 Samuel 25:10–11"
+   },
+   "hallLine": null,
+   "story": [
+    "Nabal was a man of Maon whose possessions were in Carmel, very great: three thousand sheep and a thousand goats, and he was shearing his sheep when David heard of him in the wilderness (1 Samuel 25:2). The record's own verdict is plain — the man was churlish and evil in his doings, and he was of the house of Caleb — while his wife Abigail was a woman of good understanding and of a beautiful countenance (1 Samuel 25:3).",
+    "All the shearing season David's men had guarded Nabal's shepherds in Carmel, missing nothing of theirs, a wall unto them both by night and day (1 Samuel 25:7, 15-16). At the feast David sent ten young men with a courteous ask: provision for his men in a day of plenty (1 Samuel 25:4-8). Nabal railed on them instead — who was David, who was the son of Jesse, that he should take his bread and his water and his flesh and give it to men he knew not whence they were (1 Samuel 25:10-11)? The messengers returned empty, and David girded on his sword with four hundred men (1 Samuel 25:12-13).",
+    "Abigail rode out with laden asses and met David on the way, pleading him out of the bloodshed (1 Samuel 25:18-31). That night Nabal held a feast in his house like the feast of a king, his heart merry within him and very drunken, and she told him nothing until the morning light (1 Samuel 25:36). When the wine was gone out of him and she told him these things, his heart died within him and he became as a stone; about ten days later the Lord smote Nabal, that he died (1 Samuel 25:37-38)."
+   ],
+   "verses": [
+    {
+     "text": "Now the name of the man was Nabal; and the name of his wife Abigail: and she was a woman of good understanding, and of a beautiful countenance: but the man was churlish and evil in his doings; and he was of the house of Caleb.",
+     "ref": "1 Samuel 25:3"
+    },
+    {
+     "text": "And Nabal answered David’s servants, and said, Who is David? and who is the son of Jesse? there be many servants now a days that break away every man from his master.",
+     "ref": "1 Samuel 25:10"
+    },
+    {
+     "text": "And it came to pass about ten days after, that the Lord smote Nabal, that he died.",
+     "ref": "1 Samuel 25:38"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 8%",
+   "framePos": "50% 11%",
+   "scenePos": "30% 10%"
+  },
+  {
    "slug": "goliath",
    "name": "Goliath",
    "identity": "The giant who defied the armies of God",
@@ -4165,6 +4876,207 @@
    "cardPos": "58% 8%",
    "framePos": "50% 11%",
    "scenePos": "28% 0%"
+  },
+  {
+   "slug": "ahimelech",
+   "name": "Ahimelech",
+   "identity": "He gave the fugitive the holy bread",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ahimelech.webp",
+   "scene": "assets/img/people/scene-ahimelech-bread.webp",
+   "sceneCaption": "He gave him the hallowed bread — 1 Samuel 21",
+   "ownWords": {
+    "text": "Then Ahimelech answered the king, and said, And who is so faithful among all thy servants as David, which is the king’s son in law, and goeth at thy bidding, and is honourable in thine house?",
+    "ref": "1 Samuel 22:14"
+   },
+   "hallLine": null,
+   "story": [
+    "Ahimelech was the priest at Nob, the son of Ahitub (1 Samuel 22:9). David came to Nob alone, and Ahimelech was afraid at the meeting of him, asking why he was alone and no man with him (1 Samuel 21:1). David answered with a cover story — the king had commanded a secret business, and his young men were appointed to meet him elsewhere (1 Samuel 21:2). Watching it all that day, detained before the Lord at the sanctuary, was Doeg the Edomite, chief of Saul's herdmen (1 Samuel 21:7).",
+    "David asked for bread, and the priest had no common bread at hand — only the hallowed shewbread taken that day from before the Lord. On David's assurance that the vessels of the young men were holy, Ahimelech gave him the holy bread (1 Samuel 21:4-6). David asked also for a spear or sword, and the priest gave him the sword of Goliath, kept wrapped in a cloth behind the ephod — there was none like it, he said (1 Samuel 21:8-9). David took bread and sword from the priest's hands and fled on to Achish at Gath (1 Samuel 21:10).",
+    "Saul's suspicion came to its head at Gibeah, where Doeg told the king what he had seen at Nob (1 Samuel 22:9-10). Saul summoned Ahimelech and all his father's house, and Ahimelech answered the king's charge with open loyalty: who among all the king's servants was so faithful as David, the king's son in law — and did he then begin to enquire of God for him? Let not the king impute anything unto his servant, for he knew nothing of all this (1 Samuel 22:14-15). Saul ordered the priests slain anyway. His own footmen refused to stretch out a hand against the priests of the Lord, so Doeg did it — eighty-five persons that wore a linen ephod fell that day, and Nob itself was smitten with the sword (1 Samuel 22:16-19)."
+   ],
+   "verses": [
+    {
+     "text": "Then came David to Nob to Ahimelech the priest: and Ahimelech was afraid at the meeting of David, and said unto him, Why art thou alone, and no man with thee?",
+     "ref": "1 Samuel 21:1"
+    },
+    {
+     "text": "So the priest gave him hallowed bread: for there was no bread there but the shewbread, that was taken from before the Lord, to put hot bread in the day when it was taken away.",
+     "ref": "1 Samuel 21:6"
+    },
+    {
+     "text": "Then Ahimelech answered the king, and said, And who is so faithful among all thy servants as David, which is the king’s son in law, and goeth at thy bidding, and is honourable in thine house?",
+     "ref": "1 Samuel 22:14"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 6%",
+   "framePos": "50% 9%",
+   "scenePos": "45% 0%"
+  },
+  {
+   "slug": "doeg",
+   "name": "Doeg",
+   "identity": "His tongue did the king's murder",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-doeg.webp",
+   "scene": "assets/img/people/scene-doeg-priests.webp",
+   "sceneCaption": "He fell upon the priests of the Lord — 1 Samuel 22",
+   "ownWords": {
+    "text": "Then answered Doeg the Edomite, which was set over the servants of Saul, and said, I saw the son of Jesse coming to Nob, to Ahimelech the son of Ahitub.",
+    "ref": "1 Samuel 22:9"
+   },
+   "hallLine": null,
+   "story": [
+    "Doeg was an Edomite, the chiefest of the herdmen that belonged to Saul (1 Samuel 21:7). He was present at Nob the day David came to Ahimelech the priest, detained before the Lord — close enough to see the whole meeting: the questions asked, the hallowed bread given, the sword of Goliath handed over (1 Samuel 21:7). A foreign servant inside the king's household, he carried the sanctuary's secret away with him.",
+    "At Gibeah, Saul sat under a tree railing that none of his servants would show him the league between Jonathan and David, and that none was sorry for him (1 Samuel 22:6-8). Then Doeg stepped forward with his report: he had seen the son of Jesse coming to Nob, to Ahimelech the son of Ahitub, who enquired of the Lord for him and gave him victuals and the sword of Goliath the Philistine (1 Samuel 22:9-10). Every fact in the report was true; its framing made the bread and the sword a conspiracy.",
+    "Saul condemned the priests of Nob, and commanded his footmen to turn and slay them — but the servants of the king would not put forth their hand to fall upon the priests of the Lord (1 Samuel 22:17). So the king turned to the Edomite: turn thou, and fall upon the priests. Doeg turned, and slew on that day eighty-five persons that wore a linen ephod; then Nob, the city of the priests, he smote with the edge of the sword — men and women, children and sucklings, oxen and asses and sheep (1 Samuel 22:18-19). When Abiathar escaped and told David, David answered that he had known it that day, when Doeg the Edomite was there, that he would surely tell Saul (1 Samuel 22:22)."
+   ],
+   "verses": [
+    {
+     "text": "Now a certain man of the servants of Saul was there that day, detained before the Lord; and his name was Doeg, an Edomite, the chiefest of the herdmen that belonged to Saul.",
+     "ref": "1 Samuel 21:7"
+    },
+    {
+     "text": "Then answered Doeg the Edomite, which was set over the servants of Saul, and said, I saw the son of Jesse coming to Nob, to Ahimelech the son of Ahitub.",
+     "ref": "1 Samuel 22:9"
+    },
+    {
+     "text": "And the king said to Doeg, Turn thou, and fall upon the priests. And Doeg the Edomite turned, and he fell upon the priests, and slew on that day fourscore and five persons that did wear a linen ephod.",
+     "ref": "1 Samuel 22:18"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 6%",
+   "framePos": "50% 9%",
+   "scenePos": "0% 0%"
+  },
+  {
+   "slug": "achish",
+   "name": "Achish",
+   "identity": "The Philistine king who trusted David",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-achish.webp",
+   "scene": "assets/img/people/scene-achish-gath.webp",
+   "sceneCaption": "The king who vouched for David — 1 Samuel 29",
+   "ownWords": {
+    "text": "And Achish answered and said to David, I know that thou art good in my sight, as an angel of God: notwithstanding the princes of the Philistines have said, He shall not go up with us to the battle.",
+    "ref": "1 Samuel 29:9"
+   },
+   "hallLine": null,
+   "story": [
+    "Achish was the king of Gath, the son of Maoch (1 Samuel 21:10; 27:2). David, fleeing from Saul, arose and went to him — seeking refuge among Israel's enemies. But the servants of Achish recognised the fugitive: was this not David, the king of the land, of whom they sang in dances that Saul had slain his thousands and David his ten thousands (1 Samuel 21:11)? David laid the words up in his heart and feigned himself mad before them, scrabbling on the doors of the gate and letting his spittle fall on his beard, until Achish dismissed him, asking if he had need of mad men (1 Samuel 21:12-15).",
+    "David came a second time, now with six hundred men, and dwelt with Achish in Gath; Saul, hearing it, sought him no more (1 Samuel 27:1-4). At David's request for a country town, Achish gave him Ziklag (1 Samuel 27:5-6). From Ziklag David raided Israel's southern enemies while reporting raids against Judah itself, and Achish believed every word, reckoning that David had made his own people utterly abhor him and would be his servant for ever (1 Samuel 27:8-12).",
+    "When the Philistines gathered their armies against Israel, Achish made David keeper of his head for ever and took him up to the war (1 Samuel 28:1-2). The princes of the Philistines objected — what did these Hebrews here (1 Samuel 29:3)? Achish defended his captain before them all: he had found no fault in him from the day he came unto him until that day. Then he called David and sent him home in peace with the highest praise a Philistine king could give — thou art good in my sight, as an angel of God (1 Samuel 29:3-10)."
+   ],
+   "verses": [
+    {
+     "text": "And David arose, and fled that day for fear of Saul, and went to Achish the king of Gath.",
+     "ref": "1 Samuel 21:10"
+    },
+    {
+     "text": "And David arose, and he passed over with the six hundred men that were with him unto Achish, the son of Maoch, king of Gath.",
+     "ref": "1 Samuel 27:2"
+    },
+    {
+     "text": "And Achish answered and said to David, I know that thou art good in my sight, as an angel of God: notwithstanding the princes of the Philistines have said, He shall not go up with us to the battle.",
+     "ref": "1 Samuel 29:9"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 9%",
+   "framePos": "50% 12%",
+   "scenePos": "66% 0%"
+  },
+  {
+   "slug": "abiathar",
+   "name": "Abiathar",
+   "identity": "The one priest who escaped Nob",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-abiathar.webp",
+   "scene": "assets/img/people/scene-abiathar-ephod.webp",
+   "sceneCaption": "He came to David with the ephod in his hand — 1 Samuel 23",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Abiathar was the son of Ahimelech the priest of Nob (1 Samuel 22:20). When Saul's order fell on the priests and Doeg had done the killing, one of the sons of Ahimelech escaped — Abiathar — and fled after David (1 Samuel 22:20). He told David that Saul had slain the Lord's priests, and David answered with grief and responsibility together: he had known that day, when Doeg was there, that he would surely tell Saul, and he counted himself the occasion of the deaths — but Abiathar should abide with him and fear not, for he would be safeguarded with him (1 Samuel 22:21-23).",
+    "The priesthood of the exile travelled with this one man. Abiathar came down to David at Keilah with an ephod in his hand (1 Samuel 23:6), and through that ephod David enquired of the Lord when Saul threatened the city — would Saul come down, would the men of Keilah deliver him up — and the answers moved the fugitives out before the trap could close (1 Samuel 23:9-13). At Ziklag, with the town burned and the families carried off by the Amalekites, David again called for the ephod and enquired whether he should pursue the troop, and was promised he would recover all (1 Samuel 30:7-8).",
+    "Abiathar served through David's reign, but in the succession he stood with Adonijah's party, whom Solomon named together with Abiathar the priest and Joab (1 Kings 2:22). Solomon thrust him out of the priesthood to his fields at Anathoth — yet spared his life for two reasons: he had borne the ark of the Lord God before David, and he had been afflicted in all wherein David was afflicted (1 Kings 2:26). In his removal the word of the Lord concerning the house of Eli in Shiloh was fulfilled (1 Kings 2:27)."
+   ],
+   "verses": [
+    {
+     "text": "And one of the sons of Ahimelech the son of Ahitub, named Abiathar, escaped, and fled after David.",
+     "ref": "1 Samuel 22:20"
+    },
+    {
+     "text": "And it came to pass, when Abiathar the son of Ahimelech fled to David to Keilah, that he came down with an ephod in his hand.",
+     "ref": "1 Samuel 23:6"
+    },
+    {
+     "text": "And David said to Abiathar the priest, Ahimelech’s son, I pray thee, bring me hither the ephod. And Abiathar brought thither the ephod to David.",
+     "ref": "1 Samuel 30:7"
+    },
+    {
+     "text": "So Solomon thrust out Abiathar from being priest unto the Lord; that he might fulfil the word of the Lord, which he spake concerning the house of Eli in Shiloh.",
+     "ref": "1 Kings 2:27"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 10%",
+   "framePos": "50% 13%",
+   "scenePos": "66% 0%"
+  },
+  {
+   "slug": "agag",
+   "name": "Agag",
+   "identity": "The bitterness of death was past — it was not",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-agag.webp",
+   "scene": "assets/img/people/scene-agag-gilgal.webp",
+   "sceneCaption": "He came delicately to Samuel — 1 Samuel 15",
+   "ownWords": {
+    "text": "Then said Samuel, Bring ye hither to me Agag the king of the Amalekites. And Agag came unto him delicately. And Agag said, Surely the bitterness of death is past.",
+    "ref": "1 Samuel 15:32"
+   },
+   "hallLine": null,
+   "story": [
+    "Agag was the king of the Amalekites, the people who had waylaid Israel on the road up out of Egypt (1 Samuel 15:2, 8). God sent Saul by Samuel to smite Amalek utterly and spare nothing (1 Samuel 15:3). Saul gathered the people and smote the Amalekites from Havilah to Shur — but he took Agag alive, and spared the best of the sheep and of the oxen and of the fatlings, unwilling to destroy utterly the good things (1 Samuel 15:7-9).",
+    "At Gilgal the disobedience came into the open. Saul laid the sparing on the people and their sacrifice; Samuel answered that obedience is better than sacrifice, and that because Saul had rejected the word of the Lord, the Lord had rejected him from being king (1 Samuel 15:15-23). As Samuel turned to go, Saul caught his mantle and it rent — the picture of the kingdom torn from him that day and given to a neighbour better than he (1 Samuel 15:27-28).",
+    "Then Samuel called for the captive king: bring ye hither to me Agag the king of the Amalekites. And Agag came unto him delicately, and said that surely the bitterness of death was past (1 Samuel 15:32). It was not past. Samuel answered in the measure of Agag's own sword — as his sword had made women childless, so should his mother be childless among women — and Samuel hewed Agag in pieces before the Lord in Gilgal (1 Samuel 15:33)."
+   ],
+   "verses": [
+    {
+     "text": "And he took Agag the king of the Amalekites alive, and utterly destroyed all the people with the edge of the sword.",
+     "ref": "1 Samuel 15:8"
+    },
+    {
+     "text": "Then said Samuel, Bring ye hither to me Agag the king of the Amalekites. And Agag came unto him delicately. And Agag said, Surely the bitterness of death is past.",
+     "ref": "1 Samuel 15:32"
+    },
+    {
+     "text": "And Samuel said, As thy sword hath made women childless, so shall thy mother be childless among women. And Samuel hewed Agag in pieces before the Lord in Gilgal.",
+     "ref": "1 Samuel 15:33"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 13%",
+   "framePos": "50% 15%",
+   "scenePos": "66% 0%"
   },
   {
    "slug": "nathan",
@@ -4253,6 +5165,46 @@
    "cardPos": "50% 24%",
    "framePos": "50% 26%",
    "scenePos": "10% 7%"
+  },
+  {
+   "slug": "uriah",
+   "name": "Uriah",
+   "identity": "The faithful soldier the king betrayed",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-uriah.webp",
+   "scene": "assets/img/people/scene-uriah-door.webp",
+   "sceneCaption": "He slept at the door of the king's house — 2 Samuel 11",
+   "ownWords": {
+    "text": "And Uriah said unto David, The ark, and Israel, and Judah, abide in tents; and my lord Joab, and the servants of my lord, are encamped in the open fields; shall I then go into mine house, to eat and to drink, and to lie with my wife? as thou livest, and as thy soul liveth, I will not do this thing.",
+    "ref": "2 Samuel 11:11"
+   },
+   "hallLine": null,
+   "story": [
+    "Uriah was a Hittite soldier in Joab's army, and the husband of Bathsheba the daughter of Eliam (2 Samuel 11:3). While the army besieged Rabbah of the Ammonites and David tarried still at Jerusalem (2 Samuel 11:1), the king took Bathsheba, and she sent him word that she was with child (2 Samuel 11:4-5). David sent to Joab a short command: send me Uriah the Hittite (2 Samuel 11:6).",
+    "Uriah came, and David asked him how Joab did, and how the people did, and how the war prospered — then dismissed him: go down to thy house, and wash thy feet. A mess of meat from the king followed him home (2 Samuel 11:7-8). But Uriah slept at the door of the king's house with all the servants of his lord, and went not down to his house (2 Samuel 11:9).",
+    "Told of it, David asked why he had not gone down, and Uriah gave his reason: the ark, and Israel, and Judah, abide in tents, and Joab and the servants of his lord are encamped in the open fields — shall I then go into mine house, to eat and to drink, and to lie with my wife (2 Samuel 11:10-11)? David kept him two days more and made him drunk, and still he lay on his bed with the servants of his lord (2 Samuel 11:12-13). In the morning David wrote the letter that arranged his death — set Uriah in the forefront of the hottest battle, and retire ye from him — and sent it to Joab by Uriah's own hand (2 Samuel 11:14-15). Joab obeyed the order, and Uriah fell in the assault on the city, where the valiant men were (2 Samuel 11:16-17)."
+   ],
+   "verses": [
+    {
+     "text": "And David sent and enquired after the woman. And one said, Is not this Bath–sheba, the daughter of Eliam, the wife of Uriah the Hittite?",
+     "ref": "2 Samuel 11:3"
+    },
+    {
+     "text": "And Uriah said unto David, The ark, and Israel, and Judah, abide in tents; and my lord Joab, and the servants of my lord, are encamped in the open fields; shall I then go into mine house, to eat and to drink, and to lie with my wife? as thou livest, and as thy soul liveth, I will not do this thing.",
+     "ref": "2 Samuel 11:11"
+    },
+    {
+     "text": "And the men of the city went out, and fought with Joab: and there fell some of the people of the servants of David; and Uriah the Hittite died also.",
+     "ref": "2 Samuel 11:17"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 3%",
+   "framePos": "50% 6%",
+   "scenePos": "52% 62%"
   },
   {
    "slug": "absalom",
