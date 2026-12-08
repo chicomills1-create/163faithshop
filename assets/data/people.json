@@ -2181,6 +2181,50 @@
    "scenePos": "25% 0%"
   },
   {
+   "slug": "cain",
+   "name": "Cain",
+   "identity": "The first murderer, marked and wandering",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-cain.webp",
+   "scene": "assets/img/people/scene-cain-field.webp",
+   "sceneCaption": "His countenance fell — Genesis 4",
+   "ownWords": {
+    "text": "And the Lord said unto Cain, Where is Abel thy brother? And he said, I know not: Am I my brother’s keeper?",
+    "ref": "Genesis 4:9"
+   },
+   "hallLine": null,
+   "story": [
+    "Cain was the first child born to Adam and Eve, and he worked the ground as a tiller of the soil while his younger brother Abel kept sheep (Genesis 4:2). In process of time both brothers brought offerings: Cain from the fruit of the ground, Abel from the firstlings of his flock. The Lord had respect to Abel and his offering, but to Cain and his offering he had not respect, and Cain was very wroth, and his countenance fell (Genesis 4:3–5).",
+    "God warned him that sin was crouching at the door and that he could rule over it, but Cain talked with Abel his brother, and when they were in the field he rose up against him and slew him (Genesis 4:6–8). Asked where Abel was, Cain answered that he did not know, and asked whether he was his brother's keeper; but God said Abel's blood cried out from the ground, and the ground that had opened its mouth to receive it would no longer yield Cain its strength (Genesis 4:9–12).",
+    "Cain cried that his punishment was greater than he could bear, and the Lord set a mark upon him and appointed that whoever found him should not kill him, so the man who had shed blood went out from the presence of the Lord under God's own protection (Genesis 4:13–15). He dwelt in the land of Nod, east of Eden, and there he knew his wife, raised a son he named Enoch, and built a city that carried his son's name (Genesis 4:16–17)."
+   ],
+   "verses": [
+    {
+     "text": "And in process of time it came to pass, that Cain brought of the fruit of the ground an offering unto the Lord.",
+     "ref": "Genesis 4:3"
+    },
+    {
+     "text": "And Cain talked with Abel his brother: and it came to pass, when they were in the field, that Cain rose up against Abel his brother, and slew him.",
+     "ref": "Genesis 4:8"
+    },
+    {
+     "text": "And the Lord said unto Cain, Where is Abel thy brother? And he said, I know not: Am I my brother’s keeper?",
+     "ref": "Genesis 4:9"
+    },
+    {
+     "text": "And the Lord said unto him, Therefore whosoever slayeth Cain, vengeance shall be taken on him sevenfold. And the Lord set a mark upon Cain, lest any finding him should kill him.",
+     "ref": "Genesis 4:15"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "7% 13%",
+   "framePos": "0% 15%",
+   "scenePos": "50% 0%"
+  },
+  {
    "slug": "lot",
    "name": "Lot",
    "identity": "He chose the plain, and lost the city",
@@ -2296,6 +2340,94 @@
    "cardPos": "8% 29%",
    "framePos": "0% 30%",
    "scenePos": "56% 0%"
+  },
+  {
+   "slug": "melchizedek",
+   "name": "Melchizedek",
+   "identity": "Priest-king without beginning of days",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-melchizedek.webp",
+   "scene": "assets/img/people/scene-melchizedek-blessing.webp",
+   "sceneCaption": "Bread and wine, and a blessing — Genesis 14",
+   "ownWords": {
+    "text": "And he blessed him, and said, Blessed be Abram of the most high God, possessor of heaven and earth: And blessed be the most high God, which hath delivered thine enemies into thy hand. And he gave him tithes of all.",
+    "ref": "Genesis 14:19–20"
+   },
+   "hallLine": null,
+   "story": [
+    "Melchizedek enters Scripture without a genealogy: no father, mother or descent is recorded for him, and no beginning of days or end of life. He was king of Salem and priest of the most high God, and when Abram returned from the slaughter of the kings he came out to meet him in the king's dale, bringing forth bread and wine (Genesis 14:17–18).",
+    "He blessed Abram in the name of the most high God, possessor of heaven and earth, and blessed God for delivering Abram's enemies into his hand; and Abram gave him tithes of all he had recovered (Genesis 14:19–20). Then, as suddenly as he came, he is gone from the narrative, and Genesis never mentions him again.",
+    "His name returns in David's psalm, where the coming king is sworn a priest for ever after Melchizedek's order (Psalm 110:4). The letter to the Hebrews takes him up at length as a figure of Christ's priesthood: a king of righteousness and of peace whose priesthood stands outside the line of Levi and has no recorded end (Hebrews 7:1–3)."
+   ],
+   "verses": [
+    {
+     "text": "And Melchizedek king of Salem brought forth bread and wine: and he was the priest of the most high God.",
+     "ref": "Genesis 14:18"
+    },
+    {
+     "text": "And he blessed him, and said, Blessed be Abram of the most high God, possessor of heaven and earth:",
+     "ref": "Genesis 14:19"
+    },
+    {
+     "text": "And blessed be the most high God, which hath delivered thine enemies into thy hand. And he gave him tithes of all.",
+     "ref": "Genesis 14:20"
+    },
+    {
+     "text": "Without father, without mother, without descent, having neither beginning of days, nor end of life; but made like unto the Son of God; abideth a priest continually.",
+     "ref": "Hebrews 7:3"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 45%",
+   "framePos": "50% 45%",
+   "scenePos": "30% 0%"
+  },
+  {
+   "slug": "abimelech-gerar",
+   "name": "Abimelech of Gerar",
+   "identity": "The king warned in a dream",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-abimelech-gerar.webp",
+   "scene": "assets/img/people/scene-abimelech-gerar-dream.webp",
+   "sceneCaption": "Warned in a dream by night — Genesis 20",
+   "ownWords": {
+    "text": "Then Abimelech called Abraham, and said unto him, What hast thou done unto us? and what have I offended thee, that thou hast brought on me and on my kingdom a great sin? thou hast done deeds unto me that ought not to be done.",
+    "ref": "Genesis 20:9"
+   },
+   "hallLine": null,
+   "story": [
+    "Abimelech was king of Gerar, in the coastal plain, when Abraham sojourned there and said of Sarah that she was his sister. The king sent and took Sarah into his house, but before any wrong was done God came to him in a dream by night and told him he was a dead man for the woman he had taken, for she was a man's wife (Genesis 20:1–3).",
+    "Abimelech answered that he had acted in the integrity of his heart and innocence of his hands, since Abraham himself had called Sarah his sister; and God acknowledged it, telling him that he himself had been kept from sinning and from touching her (Genesis 20:4–6). At dawn the king confronted Abraham, restored Sarah with sheep, oxen and servants, added a thousand pieces of silver, and Abraham prayed for his household (Genesis 20:8–17).",
+    "A generation later Isaac repeated his father's story in the same city, and Abimelech, discovering the truth from a window, charged his people on pain of death not to touch the man or his wife (Genesis 26:6–11). After friction over wells his servants had dug, the king came to Isaac at Beersheba owning that the Lord was with him, and the two made a covenant of peace (Genesis 26:26–33)."
+   ],
+   "verses": [
+    {
+     "text": "But God came to Abimelech in a dream by night, and said to him, Behold, thou art but a dead man, for the woman which thou hast taken; for she is a man’s wife.",
+     "ref": "Genesis 20:3"
+    },
+    {
+     "text": "And God said unto him in a dream, Yea, I know that thou didst this in the integrity of thy heart; for I also withheld thee from sinning against me: therefore suffered I thee not to touch her.",
+     "ref": "Genesis 20:6"
+    },
+    {
+     "text": "Then Abimelech called Abraham, and said unto him, What hast thou done unto us? and what have I offended thee, that thou hast brought on me and on my kingdom a great sin? thou hast done deeds unto me that ought not to be done.",
+     "ref": "Genesis 20:9"
+    },
+    {
+     "text": "And they said, We saw certainly that the Lord was with thee: and we said, Let there be now an oath betwixt us, even betwixt us and thee, and let us make a covenant with thee;",
+     "ref": "Genesis 26:28"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "9% 22%",
+   "framePos": "0% 24%",
+   "scenePos": "36% 0%"
   },
   {
    "slug": "rebekah",
@@ -2582,6 +2714,208 @@
    "scenePos": "23% 0%"
   },
   {
+   "slug": "dinah",
+   "name": "Dinah",
+   "identity": "Her wrong fired her brothers' wrath",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-dinah.webp",
+   "scene": "assets/img/people/scene-dinah-shechem.webp",
+   "sceneCaption": "She went out to see the daughters of the land — Genesis 34",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Dinah was the daughter of Jacob by Leah, named in the very verse that opens her story, when the family had come into the land of Canaan and pitched before the city of Shechem (Genesis 34:1). She went out to see the daughters of the land, the ordinary curiosity of a young woman in a new country, and the chapter that bears her name turns on that single step outside the tents.",
+    "Shechem, the son of Hamor the prince of the country, saw her and took her and lay with her and defiled her; afterwards his soul clave to her, he loved her and spoke kindly to her, and pressed his father to get her for a wife (Genesis 34:2–4). Jacob heard what had been done and held his peace until his sons came in from the field; the sons of Jacob were grieved and very wroth, because Shechem had wrought folly in Israel (Genesis 34:5–7).",
+    "The brothers answered Shechem and Hamor with deceit, and on the third day Simeon and Levi fell on the city and slew its males, bringing Dinah out of Shechem's house (Genesis 34:13–26). Jacob rebuked them for troubling him among the inhabitants of the land, and the brothers answered him back (Genesis 34:30–31). Scripture records no word of Dinah's own anywhere in it; her story is told entirely in what others did around her."
+   ],
+   "verses": [
+    {
+     "text": "And Dinah the daughter of Leah, which she bare unto Jacob, went out to see the daughters of the land.",
+     "ref": "Genesis 34:1"
+    },
+    {
+     "text": "And Jacob heard that he had defiled Dinah his daughter: now his sons were with his cattle in the field: and Jacob held his peace until they were come.",
+     "ref": "Genesis 34:5"
+    },
+    {
+     "text": "And the sons of Jacob came out of the field when they heard it: and the men were grieved, and they were very wroth, because he had wrought folly in Israel in lying with Jacob’s daughter; which thing ought not to be done.",
+     "ref": "Genesis 34:7"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "13% 28%",
+   "framePos": "0% 30%",
+   "scenePos": "48% 0%"
+  },
+  {
+   "slug": "reuben",
+   "name": "Reuben",
+   "identity": "The firstborn who lost the first place",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-reuben.webp",
+   "scene": "assets/img/people/scene-reuben-pit.webp",
+   "sceneCaption": "He rent his clothes at the pit — Genesis 37",
+   "ownWords": {
+    "text": "And he returned unto his brethren, and said, The child is not; and I, whither shall I go?",
+    "ref": "Genesis 37:30"
+   },
+   "hallLine": null,
+   "story": [
+    "Reuben was the firstborn of Jacob, the son of Leah, who named him in the hope that the Lord had looked upon her affliction and her husband would love her (Genesis 29:32). As a boy he found mandrakes in the field in the days of wheat harvest and brought them to his mother, and they became a bargain between Leah and Rachel (Genesis 30:14). Years later came the disgrace Scripture records in a single sentence: Reuben went in to Bilhah, his father's concubine, and Israel heard it (Genesis 35:22).",
+    "When his brothers conspired to kill Joseph, Reuben alone spoke for the boy's life, urging them to shed no blood but cast him into a pit in the wilderness, meaning to deliver him back to his father (Genesis 37:21–22). He was absent when Judah sold Joseph to the Ishmaelites, and returning to the pit and finding it empty, he rent his clothes and cried that the child was gone and he did not know where to go (Genesis 37:29–30).",
+    "In Egypt his conscience spoke for all of them: he told his brothers they were guilty because they had seen Joseph's anguish and would not hear (Genesis 42:22). He offered his own two sons to Jacob as a pledge for Benjamin's safe return (Genesis 42:37). Jacob's dying blessing remembered both his dignity and his fall, calling him the excellency of strength who, unstable as water, would not excel because of Bilhah (Genesis 49:3–4)."
+   ],
+   "verses": [
+    {
+     "text": "And Reuben said unto them, Shed no blood, but cast him into this pit that is in the wilderness, and lay no hand upon him; that he might rid him out of their hands, to deliver him to his father again.",
+     "ref": "Genesis 37:22"
+    },
+    {
+     "text": "And he returned unto his brethren, and said, The child is not; and I, whither shall I go?",
+     "ref": "Genesis 37:30"
+    },
+    {
+     "text": "And Reuben answered them, saying, Spake I not unto you, saying, Do not sin against the child; and ye would not hear? therefore, behold, also his blood is required.",
+     "ref": "Genesis 42:22"
+    },
+    {
+     "text": "Reuben, thou art my firstborn, my might, and the beginning of my strength, the excellency of dignity, and the excellency of power: Unstable as water, thou shalt not excel; because thou wentest up to thy father’s bed; then defiledst thou it: he went up to my couch.",
+     "ref": "Genesis 49:3–4"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 17%",
+   "framePos": "0% 19%",
+   "scenePos": "65% 0%"
+  },
+  {
+   "slug": "simeon-son-of-jacob",
+   "name": "Simeon (son of Jacob)",
+   "identity": "Bound in Egypt as the pledge",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-simeon-son-of-jacob.webp",
+   "scene": "assets/img/people/scene-simeon-son-of-jacob-bound.webp",
+   "sceneCaption": "Bound before his brothers' eyes — Genesis 42",
+   "ownWords": {
+    "text": "And they said, Should he deal with our sister as with an harlot?",
+    "ref": "Genesis 34:31"
+   },
+   "hallLine": null,
+   "story": [
+    "Simeon was a son of Jacob and full brother to Levi, and his name stands joined to Levi's in the family's darkest violence: when their sister Dinah was defiled, the two of them took their swords on the third day and fell upon the city of Shechem while its men were sore, and slew all the males (Genesis 34:25–26).",
+    "Jacob rebuked the pair for making him odious to the inhabitants of the land, and the brothers answered that their sister should not have been treated as a harlot (Genesis 34:30–31). Years later, in Egypt, the governor his brothers did not know chose Simeon out of the ten, bound him before their eyes, and held him as the pledge that they would return with Benjamin (Genesis 42:24).",
+    "While the brothers stood accused in Canaan, Simeon remained behind in prison, and Jacob named him among his losses (Genesis 42:36–38). Only when the second journey brought Benjamin down did the steward bring Simeon out to them again, alive and restored to the family (Genesis 43:23)."
+   ],
+   "verses": [
+    {
+     "text": "And it came to pass on the third day, when they were sore, that two of the sons of Jacob, Simeon and Levi, Dinah’s brethren, took each man his sword, and came upon the city boldly, and slew all the males.",
+     "ref": "Genesis 34:25"
+    },
+    {
+     "text": "And he turned himself about from them, and wept; and returned to them again, and communed with them, and took from them Simeon, and bound him before their eyes.",
+     "ref": "Genesis 42:24"
+    },
+    {
+     "text": "And he said, Peace be to you, fear not: your God, and the God of your father, hath given you treasure in your sacks: I had your money. And he brought Simeon out unto them.",
+     "ref": "Genesis 43:23"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "12% 22%",
+   "framePos": "0% 24%",
+   "scenePos": "48% 0%"
+  },
+  {
+   "slug": "levi",
+   "name": "Levi",
+   "identity": "His scattered tribe became the priests",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-levi.webp",
+   "scene": "assets/img/people/scene-levi-gate.webp",
+   "sceneCaption": "He came to Moses in the gate — Exodus 32",
+   "ownWords": {
+    "text": "And they said, Should he deal with our sister as with an harlot?",
+    "ref": "Genesis 34:31"
+   },
+   "hallLine": null,
+   "story": [
+    "Levi was a son of Jacob and brother to Simeon, and the two are named together first in vengeance: on the third day after Shechem defiled their sister, Simeon and Levi took their swords and fell on the city and slew all its males (Genesis 34:25–26).",
+    "Jacob's dying words remembered the act without softening it: he called the brothers instruments of cruelty, cursed their fierce anger, and appointed their portion — divided in Jacob and scattered in Israel (Genesis 49:5–7). The scattering was certain; what it would mean was not yet visible.",
+    "At Mount Sinai, after the golden calf, Moses stood in the gate of the camp and called for whoever was on the Lord's side to come to him, and all the sons of Levi gathered themselves together to him (Exodus 32:26). They went through the camp at his word, and the tribe once scattered for its violence was set apart in service — the curse turned, in time, into the priesthood of Israel (Exodus 32:27–28)."
+   ],
+   "verses": [
+    {
+     "text": "And it came to pass on the third day, when they were sore, that two of the sons of Jacob, Simeon and Levi, Dinah’s brethren, took each man his sword, and came upon the city boldly, and slew all the males.",
+     "ref": "Genesis 34:25"
+    },
+    {
+     "text": "Simeon and Levi are brethren; instruments of cruelty are in their habitations.",
+     "ref": "Genesis 49:5"
+    },
+    {
+     "text": "Then Moses stood in the gate of the camp, and said, Who is on the Lord’s side? let him come unto me. And all the sons of Levi gathered themselves together unto him.",
+     "ref": "Exodus 32:26"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 20%",
+   "framePos": "0% 22%",
+   "scenePos": "48% 0%"
+  },
+  {
+   "slug": "benjamin",
+   "name": "Benjamin",
+   "identity": "The son of the right hand",
+   "era": "patriarchs",
+   "eraLabel": "The Patriarchs",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-benjamin.webp",
+   "scene": "assets/img/people/scene-benjamin-embrace.webp",
+   "sceneCaption": "He fell on his neck, and wept — Genesis 45",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Benjamin was the last of Jacob's sons, born on the road to Ephrath as his mother Rachel died in the bearing. Rachel called the child Benoni, son of her sorrow, but his father called him Benjamin, son of the right hand (Genesis 35:16–20). He was Joseph's only full brother, and after Joseph was lost he became the child of Jacob's old age, the one his father could not bear to lose.",
+    "When famine drove the family to Egypt, the governor demanded Benjamin as the proof of their honesty, and only hunger persuaded Jacob to let him go, sending double money and gifts of the land with him (Genesis 43:3–5; 43:11–14). At Joseph's table the youngest was honoured above them all: Benjamin's mess was five times as much as any of his brothers' (Genesis 43:34).",
+    "On the road home the steward's search found the governor's silver cup in Benjamin's sack, and the brothers tore their clothes and returned to the city (Genesis 44:12–13). Judah offered himself as a slave in the lad's place (Genesis 44:33), and at that the governor could no longer refrain himself: Joseph made himself known, fell on Benjamin's neck and wept, and Benjamin wept on his (Genesis 45:14–15)."
+   ],
+   "verses": [
+    {
+     "text": "And it came to pass, as her soul was in departing, (for she died) that she called his name Ben–oni: but his father called him Benjamin.",
+     "ref": "Genesis 35:18"
+    },
+    {
+     "text": "And he took and sent messes unto them from before him: but Benjamin’s mess was five times so much as any of theirs. And they drank, and were merry with him.",
+     "ref": "Genesis 43:34"
+    },
+    {
+     "text": "And he searched, and began at the eldest, and left at the youngest: and the cup was found in Benjamin’s sack.",
+     "ref": "Genesis 44:12"
+    },
+    {
+     "text": "And he fell upon his brother Benjamin’s neck, and wept; and Benjamin wept upon his neck.",
+     "ref": "Genesis 45:14"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "10% 18%",
+   "framePos": "0% 20%",
+   "scenePos": "62% 0%"
+  },
+  {
    "slug": "aaron",
    "name": "Aaron",
    "identity": "The first high priest, Moses' voice",
@@ -2670,6 +3004,383 @@
    "scenePos": "11% 7%"
   },
   {
+   "slug": "jethro",
+   "name": "Jethro",
+   "identity": "The priest of Midian who counselled Moses",
+   "era": "exodus",
+   "eraLabel": "The Exodus",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jethro.webp",
+   "scene": "assets/img/people/scene-jethro-counsel.webp",
+   "sceneCaption": "Counsel in the wilderness — Exodus 18",
+   "ownWords": {
+    "text": "And Jethro said, Blessed be the Lord, who hath delivered you out of the hand of the Egyptians, and out of the hand of Pharaoh, who hath delivered the people from under the hand of the Egyptians. Hearken now unto my voice, I will give thee counsel, and God shall be with thee: Be thou for the people to God-ward, that thou mayest bring the causes unto God:",
+    "ref": "Exodus 18:10; Exodus 18:19"
+   },
+   "hallLine": null,
+   "story": [
+    "Jethro was priest of Midian, a man with seven daughters who kept his flock, when Moses fled from Pharaoh into that desert and sat down by a well (Exodus 2). Moses defended the daughters when shepherds drove them from the water and drew for their flock himself, and the girls came home early and told their father an Egyptian had delivered them out of the hand of the shepherds.",
+    "Jethro would not let the stranger be left standing at the well — he asked why the man had been left there and had him called in to eat bread (Exodus 2). In time he gave Moses his daughter Zipporah, and Moses was content to dwell with him, keeping the flock of his father-in-law, and Zipporah bore him a son in that foreign land (Exodus 2).",
+    "After the exodus, Jethro came out to Moses in the wilderness by the mount of God, bringing Zipporah and the two sons, and when he heard all that the Lord had done for Israel he rejoiced, blessed the Lord, and offered sacrifice, and Aaron and the elders ate with him before God (Exodus 18). Then he watched Moses sit judging the people from morning to evening and warned him the burden would wear them all away, counselling rulers of thousands, of hundreds, of fifties and of tens to judge the small matters, so Moses hearkened to his father-in-law, did all that he had said, and let him go his way into his own land (Exodus 18)."
+   ],
+   "verses": [
+    {
+     "text": "And he said unto his daughters, And where is he? why is it that ye have left the man? call him, that he may eat bread.",
+     "ref": "Exodus 2:20"
+    },
+    {
+     "text": "And Jethro said, Blessed be the Lord, who hath delivered you out of the hand of the Egyptians, and out of the hand of Pharaoh, who hath delivered the people from under the hand of the Egyptians.",
+     "ref": "Exodus 18:10"
+    },
+    {
+     "text": "So Moses hearkened to the voice of his father in law, and did all that he had said.",
+     "ref": "Exodus 18:24"
+    },
+    {
+     "text": "And Moses let his father in law depart; and he went his way into his own land.",
+     "ref": "Exodus 18:27"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 45%",
+   "framePos": "50% 45%",
+   "scenePos": "27% 45%"
+  },
+  {
+   "slug": "zipporah",
+   "name": "Zipporah",
+   "identity": "A bride of blood in the desert",
+   "era": "exodus",
+   "eraLabel": "The Exodus",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-zipporah.webp",
+   "scene": "assets/img/people/scene-zipporah-stone.webp",
+   "sceneCaption": "The sharp stone at the lodging place — Exodus 4",
+   "ownWords": {
+    "text": "Then Zipporah took a sharp stone, and cut off the foreskin of her son, and cast it at his feet, and said, Surely a bloody husband art thou to me.",
+    "ref": "Exodus 4:25"
+   },
+   "hallLine": null,
+   "story": [
+    "Zipporah was one of the seven daughters of the priest of Midian, who kept their father's flock and came to draw water at the well where Moses sat down after fleeing Egypt (Exodus 2). When shepherds drove the sisters away, Moses stood up and helped them and watered their flock, and their father gave him Zipporah in marriage, and she bore him a son, Gershom (Exodus 2).",
+    "Years later she was travelling with Moses back toward Egypt when, at the lodging place on the way, the Lord met Moses and sought to kill him (Exodus 4). Zipporah acted in the instant: she took a sharp stone, circumcised her son, cast the foreskin at her husband's feet and named him a bloody husband because of the circumcision — and the Lord let Moses go (Exodus 4). It is the only speech Scripture records from her, and it was spoken in the moment she saved the deliverer's life.",
+    "After that night Moses sent her back with their sons to her father's house, and she stayed in Midian while the plagues fell and the sea opened (Exodus 18). When Israel was free, Jethro brought Zipporah and the boys out to Moses in the wilderness, and the family that the calling had divided was gathered again at the mountain of God (Exodus 18)."
+   ],
+   "verses": [
+    {
+     "text": "And Moses was content to dwell with the man: and he gave Moses Zipporah his daughter.",
+     "ref": "Exodus 2:21"
+    },
+    {
+     "text": "Then Zipporah took a sharp stone, and cut off the foreskin of her son, and cast it at his feet, and said, Surely a bloody husband art thou to me.",
+     "ref": "Exodus 4:25"
+    },
+    {
+     "text": "So he let him go: then she said, A bloody husband thou art, because of the circumcision.",
+     "ref": "Exodus 4:26"
+    },
+    {
+     "text": "Then Jethro, Moses’ father in law, took Zipporah, Moses’ wife, after he had sent her back,",
+     "ref": "Exodus 18:2"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 24%",
+   "framePos": "50% 25%",
+   "scenePos": "48% 17%"
+  },
+  {
+   "slug": "shiphrah",
+   "name": "Shiphrah",
+   "identity": "The midwife who feared God, not Pharaoh",
+   "era": "exodus",
+   "eraLabel": "The Exodus",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-shiphrah.webp",
+   "scene": "assets/img/people/scene-shiphrah-birth.webp",
+   "sceneCaption": "A son lifted alive — Exodus 1",
+   "ownWords": {
+    "text": "And the midwives said unto Pharaoh, Because the Hebrew women are not as the Egyptian women; for they are lively, and are delivered ere the midwives come in unto them.",
+    "ref": "Exodus 1:19"
+   },
+   "hallLine": null,
+   "story": [
+    "Shiphrah was a Hebrew midwife in Egypt, named first of the two when the king of Egypt spoke to the midwives of the Hebrews (Exodus 1). Pharaoh, afraid of a people grown too mighty, had already set taskmasters over Israel, and now he gave the two women a quieter and darker order: at the birthstool, every Hebrew son was to be killed, and only the daughters let live (Exodus 1).",
+    "But the midwives feared God, and did not as the king of Egypt commanded them — they saved the men children alive (Exodus 1). Called in and demanded of why the sons were living, Shiphrah and Puah answered together that the Hebrew women were not as the Egyptian women, but were lively, and were delivered before the midwives could come to them (Exodus 1).",
+    "So God dealt well with the midwives, and because they feared him he made them houses, and the people multiplied and waxed very mighty under the very decree meant to thin them (Exodus 1). The chapter that never names its Pharaoh names Shiphrah — the empire's order stopped at the door of two women who feared God more than a king."
+   ],
+   "verses": [
+    {
+     "text": "And the king of Egypt spake to the Hebrew midwives, of which the name of the one was Shiphrah, and the name of the other Puah:",
+     "ref": "Exodus 1:15"
+    },
+    {
+     "text": "But the midwives feared God, and did not as the king of Egypt commanded them, but saved the men children alive.",
+     "ref": "Exodus 1:17"
+    },
+    {
+     "text": "And the midwives said unto Pharaoh, Because the Hebrew women are not as the Egyptian women; for they are lively, and are delivered ere the midwives come in unto them.",
+     "ref": "Exodus 1:19"
+    },
+    {
+     "text": "And it came to pass, because the midwives feared God, that he made them houses.",
+     "ref": "Exodus 1:21"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 27%",
+   "framePos": "50% 29%",
+   "scenePos": "23% 0%"
+  },
+  {
+   "slug": "puah",
+   "name": "Puah",
+   "identity": "She let the Hebrew sons live",
+   "era": "exodus",
+   "eraLabel": "The Exodus",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-puah.webp",
+   "scene": "assets/img/people/scene-puah-pharaoh.webp",
+   "sceneCaption": "Unbowed before the throne — Exodus 1",
+   "ownWords": {
+    "text": "And the midwives said unto Pharaoh, Because the Hebrew women are not as the Egyptian women; for they are lively, and are delivered ere the midwives come in unto them.",
+    "ref": "Exodus 1:19"
+   },
+   "hallLine": null,
+   "story": [
+    "Puah was a Hebrew midwife in Egypt, named second of the two women the king of Egypt summoned when he moved against the children of Israel (Exodus 1). Israel had multiplied until Pharaoh feared the slaves would outnumber and outfight their masters, and after the brickfields and the taskmasters came a secret command meant for the birthing room: the sons were to die at birth (Exodus 1).",
+    "Puah feared God, and with Shiphrah she simply refused — the Hebrew sons kept being born, and kept living (Exodus 1). Brought before the king to answer for it, the two midwives told him the Hebrew women were lively and delivered before a midwife could reach them, and Pharaoh had no answer that could move them (Exodus 1).",
+    "God dealt well with the midwives, and because Puah and Shiphrah feared him, he made them houses of their own (Exodus 1). Her whole record is one chapter and one refusal, and it is enough: when the most powerful man alive ordered the sons killed, Puah let the Hebrew sons live (Exodus 1)."
+   ],
+   "verses": [
+    {
+     "text": "And the king of Egypt spake to the Hebrew midwives, of which the name of the one was Shiphrah, and the name of the other Puah:",
+     "ref": "Exodus 1:15"
+    },
+    {
+     "text": "But the midwives feared God, and did not as the king of Egypt commanded them, but saved the men children alive.",
+     "ref": "Exodus 1:17"
+    },
+    {
+     "text": "And the midwives said unto Pharaoh, Because the Hebrew women are not as the Egyptian women; for they are lively, and are delivered ere the midwives come in unto them.",
+     "ref": "Exodus 1:19"
+    },
+    {
+     "text": "And it came to pass, because the midwives feared God, that he made them houses.",
+     "ref": "Exodus 1:21"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 29%",
+   "framePos": "50% 31%",
+   "scenePos": "11% 35%"
+  },
+  {
+   "slug": "hur",
+   "name": "Hur",
+   "identity": "He held up the prophet's hands",
+   "era": "exodus",
+   "eraLabel": "The Exodus",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-hur.webp",
+   "scene": "assets/img/people/scene-hur-hands.webp",
+   "sceneCaption": "Hands stayed until sunset — Exodus 17",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Hur stood with Aaron beside Moses at Rephidim, where Amalek came out to fight Israel in the wilderness (Exodus 17). Joshua led the fighting men in the valley while Moses climbed the hill with the rod of God in his hand, and the battle turned on those hands: while Moses held them up Israel prevailed, and when he let them down Amalek prevailed (Exodus 17).",
+    "Moses was only a man, and his hands grew heavy and began to fall (Exodus 17). Aaron and Hur took a stone and set it under him to sit on, and then they stayed his hands, one on the one side and the other on the other side, and his hands were steady until the going down of the sun — and Joshua discomfited Amalek and his people with the edge of the sword (Exodus 17).",
+    "At Sinai, when Moses went up into the mount, it was Aaron and Hur he left over the camp, telling the elders to wait there and take any matter they had to those two men (Exodus 24). Scripture records not one word that Hur spoke — his testimony is a pair of hands that held up another man's calling all day and never let go."
+   ],
+   "verses": [
+    {
+     "text": "But Moses’ hands were heavy; and they took a stone, and put it under him, and he sat thereon; and Aaron and Hur stayed up his hands, the one on the one side, and the other on the other side; and his hands were steady until the going down of the sun.",
+     "ref": "Exodus 17:12"
+    },
+    {
+     "text": "And Joshua discomfited Amalek and his people with the edge of the sword.",
+     "ref": "Exodus 17:13"
+    },
+    {
+     "text": "And he said unto the elders, Tarry ye here for us, until we come again unto you: and, behold, Aaron and Hur are with you: if any man have any matters to do, let him come unto them.",
+     "ref": "Exodus 24:14"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 23%",
+   "framePos": "50% 25%",
+   "scenePos": "11% 50%"
+  },
+  {
+   "slug": "bezalel",
+   "name": "Bezalel",
+   "identity": "Filled with the Spirit to build",
+   "era": "exodus",
+   "eraLabel": "The Exodus",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-bezalel.webp",
+   "scene": "assets/img/people/scene-bezalel-craft.webp",
+   "sceneCaption": "Gold work in the camp — Exodus 35",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Bezalel was the son of Uri, of the tribe of Judah, and the Lord called him by name on the mountain (Exodus 31). God filled him with his own Spirit — in wisdom, and in understanding, and in knowledge, and in all manner of workmanship — to devise cunning works in gold, and in silver, and in brass, in the cutting of stones and the carving of timber, for the making of the tabernacle and all its vessels (Exodus 31).",
+    "When Moses came down and gathered the congregation, he set Bezalel before them as the man the Lord had called, and God had put it in his heart to teach, both he and Aholiab, and had filled the wise hearted with wisdom of heart to work all manner of work for the service of the sanctuary (Exodus 35). The people answered with a freewill offering so rich it had to be carried to the workmen morning by morning (Exodus 36).",
+    "The offering outgrew the work: the workmen came to Moses saying the people brought much more than enough, and the giving had to be restrained (Exodus 36). Under Bezalel's hand the great work went forward exactly as the Lord had commanded — the first craftsman in Scripture whose skill is not called talent, but a filling of the Spirit of God (Exodus 31)."
+   ],
+   "verses": [
+    {
+     "text": "See, I have called by name Bezaleel the son of Uri, the son of Hur, of the tribe of Judah:",
+     "ref": "Exodus 31:2"
+    },
+    {
+     "text": "And I have filled him with the spirit of God, in wisdom, and in understanding, and in knowledge, and in all manner of workmanship,",
+     "ref": "Exodus 31:3"
+    },
+    {
+     "text": "And Moses said unto the children of Israel, See, the Lord hath called by name Bezaleel the son of Uri, the son of Hur, of the tribe of Judah;",
+     "ref": "Exodus 35:30"
+    },
+    {
+     "text": "And Moses called Bezaleel and Aholiab, and every wise hearted man, in whose heart the Lord had put wisdom, even every one whose heart stirred him up to come unto the work to do it:",
+     "ref": "Exodus 36:2"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 19%",
+   "framePos": "50% 21%",
+   "scenePos": "57% 40%"
+  },
+  {
+   "slug": "nadab",
+   "name": "Nadab",
+   "identity": "Strange fire, sudden silence",
+   "era": "exodus",
+   "eraLabel": "The Exodus",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-nadab.webp",
+   "scene": "assets/img/people/scene-nadab-fire.webp",
+   "sceneCaption": "Strange fire before the Lord — Leviticus 10",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Nadab was Aaron's firstborn, named before his brother Abihu in the call that went up the mountain (Exodus 24). With Moses, Aaron and seventy elders of Israel, the two brothers climbed Sinai, and they saw the God of Israel, and under his feet a paved work of a sapphire stone, clear as the body of heaven — and upon the nobles of Israel he laid not his hand, and they did eat and drink (Exodus 24).",
+    "No Israelites stood higher or nearer than those men on that mountain, and Nadab stood among the nearest of all (Exodus 24). He came down to the priest's work in the tabernacle of the wilderness — a man who had seen God and lived, now set to handle holy things in the camp of Israel (Leviticus 10).",
+    "Then Nadab and Abihu took their censers, put fire in them and incense on it, and offered strange fire before the Lord, which he commanded them not (Leviticus 10). Fire went out from the Lord and devoured them, and they died before the Lord, and Moses told Aaron that God would be sanctified in them that come near him — and Aaron held his peace, while their cousins carried the two brothers out of the camp in their coats (Leviticus 10)."
+   ],
+   "verses": [
+    {
+     "text": "Then went up Moses, and Aaron, Nadab, and Abihu, and seventy of the elders of Israel:",
+     "ref": "Exodus 24:9"
+    },
+    {
+     "text": "And they saw the God of Israel: and there was under his feet as it were a paved work of a sapphire stone, and as it were the body of heaven in his clearness.",
+     "ref": "Exodus 24:10"
+    },
+    {
+     "text": "And Nadab and Abihu, the sons of Aaron, took either of them his censer, and put fire therein, and put incense thereon, and offered strange fire before the Lord, which he commanded them not.",
+     "ref": "Leviticus 10:1"
+    },
+    {
+     "text": "And there went out fire from the Lord, and devoured them, and they died before the Lord.",
+     "ref": "Leviticus 10:2"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 29%",
+   "framePos": "50% 30%",
+   "scenePos": "7% 30%"
+  },
+  {
+   "slug": "abihu",
+   "name": "Abihu",
+   "identity": "Strange fire, sudden silence",
+   "era": "exodus",
+   "eraLabel": "The Exodus",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-abihu.webp",
+   "scene": "assets/img/people/scene-abihu-mountain.webp",
+   "sceneCaption": "The meal on the mountain — Exodus 24",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Abihu was Aaron's second son, and with his brother Nadab he was called by name to climb the mountain of God (Exodus 24). They went up with Moses, Aaron and the seventy elders, and they saw the God of Israel — the sapphire pavement under his feet like the very body of heaven in its clearness — and God laid not his hand on them, and they did eat and drink (Exodus 24).",
+    "It is one of the highest moments given to any man in the Law: to see God, and live, and eat in his presence (Exodus 24). Abihu came down from that mountain to the priest's work, among the first men ever to serve at the altar of the new sanctuary in the wilderness (Leviticus 10).",
+    "But the nearness carried a strictness with it: when Abihu and Nadab took their censers and offered strange fire before the Lord, which he commanded them not, fire went out from the Lord and devoured them, and they died before the Lord (Leviticus 10). Aaron their father held his peace, and the brothers were carried out of the camp, and the warning stood over the priesthood from its first day: God will be sanctified in them that come near him (Leviticus 10)."
+   ],
+   "verses": [
+    {
+     "text": "Then went up Moses, and Aaron, Nadab, and Abihu, and seventy of the elders of Israel:",
+     "ref": "Exodus 24:9"
+    },
+    {
+     "text": "And upon the nobles of the children of Israel he laid not his hand: also they saw God, and did eat and drink.",
+     "ref": "Exodus 24:11"
+    },
+    {
+     "text": "And Nadab and Abihu, the sons of Aaron, took either of them his censer, and put fire therein, and put incense thereon, and offered strange fire before the Lord, which he commanded them not.",
+     "ref": "Leviticus 10:1"
+    },
+    {
+     "text": "And there went out fire from the Lord, and devoured them, and they died before the Lord.",
+     "ref": "Leviticus 10:2"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 27%",
+   "framePos": "50% 29%",
+   "scenePos": "14% 52%"
+  },
+  {
+   "slug": "eleazar",
+   "name": "Eleazar",
+   "identity": "Aaron's son, the second high priest",
+   "era": "exodus",
+   "eraLabel": "The Exodus",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-eleazar.webp",
+   "scene": "assets/img/people/scene-eleazar-hor.webp",
+   "sceneCaption": "Aaron's garments laid on his son — Numbers 20",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Eleazar was the third son of Aaron, and when his two elder brothers Nadab and Abihu died for offering strange fire, the priesthood's future fell to him (Numbers 3:2-4). God set him over the holiest charge in the camp: the oversight of all the tabernacle and everything in it — the oil for the light, the sweet incense, the daily offering and the anointing oil (Numbers 4:16). While Aaron his father bore the office, Eleazar carried its weight.",
+    "At Mount Hor the office itself passed to him. At God's command Moses took Aaron and Eleazar up the mountain before the whole congregation, stripped Aaron of his priestly garments and put them on Eleazar, and Aaron died there on the mountaintop (Numbers 20:25-29). The son came down wearing his father's garments, and Israel mourned Aaron thirty days, knowing the high priesthood had not died with him.",
+    "Eleazar stood beside Joshua when the conquered land was divided. At Shiloh, before the Lord at the door of the tabernacle, he and Joshua cast lots for the tribes and gave Israel its inheritance (Joshua 14:1). When the eastern tribes built an altar by the Jordan and war threatened, he sent his own son Phinehas to plead with them and turn the camp back from battle (Joshua 22:13-32). He died and was buried in the hill country of Ephraim, in land given to Phinehas (Joshua 24:33)."
+   ],
+   "verses": [
+    {
+     "text": "And to the office of Eleazar the son of Aaron the priest pertaineth the oil for the light, and the sweet incense, and the daily meat offering, and the anointing oil, and the oversight of all the tabernacle, and of all that therein is, in the sanctuary, and in the vessels thereof.",
+     "ref": "Numbers 4:16"
+    },
+    {
+     "text": "And Moses stripped Aaron of his garments, and put them upon Eleazar his son; and Aaron died there in the top of the mount: and Moses and Eleazar came down from the mount.",
+     "ref": "Numbers 20:28"
+    },
+    {
+     "text": "And these are the countries which the children of Israel inherited in the land of Canaan, which Eleazar the priest, and Joshua the son of Nun, and the heads of the fathers of the tribes of the children of Israel, distributed for inheritance to them.",
+     "ref": "Joshua 14:1"
+    },
+    {
+     "text": "And Eleazar the son of Aaron died; and they buried him in a hill that pertained to Phinehas his son, which was given him in mount Ephraim.",
+     "ref": "Joshua 24:33"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 37%",
+   "framePos": "50% 38%",
+   "scenePos": "50% 0%"
+  },
+  {
    "slug": "caleb",
    "name": "Caleb",
    "identity": "Wholly followed, strong at eighty-five",
@@ -2714,6 +3425,126 @@
    "scenePos": "2% 0%"
   },
   {
+   "slug": "korah",
+   "name": "Korah",
+   "identity": "The earth opened beneath his pride",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-korah.webp",
+   "scene": "assets/img/people/scene-korah-censers.webp",
+   "sceneCaption": "Two hundred and fifty censers — Numbers 16",
+   "ownWords": {
+    "text": "And they gathered themselves together against Moses and against Aaron, and said unto them, Ye take too much upon you, seeing all the congregation are holy, every one of them, and the Lord is among them: wherefore then lift ye up yourselves above the congregation of the Lord?",
+    "ref": "Numbers 16:3"
+   },
+   "hallLine": null,
+   "story": [
+    "Korah was a Kohathite, a Levite of the family that carried the tabernacle's holiest vessels, the son of Izhar and cousin to Moses and Aaron (Numbers 16:1). He gathered two hundred and fifty princes of the assembly, famous in the congregation and men of renown, and with Dathan and Abiram of Reuben rose up against Moses and Aaron (Numbers 16:1-2). Their charge was that Moses had lifted himself up above a congregation that was holy, every one of them.",
+    "Moses fell on his face and answered that the morning would show whom the Lord had chosen. Each man was to take his censer, put fire and incense in it, and come before the Lord — and the man God chose would be known as holy (Numbers 16:3-7). Moses pleaded with Korah as a Levite who already served at the tabernacle, asking whether the priesthood was a small thing to seek also (Numbers 16:8-11). Korah would not be turned; he gathered all the congregation against Moses and Aaron at the door of the tabernacle, censers in hand (Numbers 16:19).",
+    "Then the glory of the Lord appeared, and Moses interceded that one man's sin should not bring wrath on the whole congregation. The camp was commanded to clear from about the rebels' tents, and the earth opened her mouth and swallowed Korah's company alive, with their households and all their goods (Numbers 16:20-33). Fire came out from the Lord and consumed the two hundred and fifty men that offered incense (Numbers 16:35). But his sons did not die with him; the line of Korah endured in Israel (Numbers 26:11)."
+   ],
+   "verses": [
+    {
+     "text": "Now Korah, the son of Izhar, the son of Kohath, the son of Levi, and Dathan and Abiram, the sons of Eliab, and On, the son of Peleth, sons of Reuben, took men:",
+     "ref": "Numbers 16:1"
+    },
+    {
+     "text": "And the earth opened her mouth, and swallowed them up, and their houses, and all the men that appertained unto Korah, and all their goods.",
+     "ref": "Numbers 16:32"
+    },
+    {
+     "text": "And there came out a fire from the Lord, and consumed the two hundred and fifty men that offered incense.",
+     "ref": "Numbers 16:35"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 39%",
+   "framePos": "50% 40%",
+   "scenePos": "17% 44%"
+  },
+  {
+   "slug": "dathan",
+   "name": "Dathan",
+   "identity": "He would not come up",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-dathan.webp",
+   "scene": "assets/img/people/scene-dathan-tent.webp",
+   "sceneCaption": "At the door of his tent — Numbers 16",
+   "ownWords": {
+    "text": "Is it a small thing that thou hast brought us up out of a land that floweth with milk and honey, to kill us in the wilderness, except thou make thyself altogether a prince over us? Moreover thou hast not brought us into a land that floweth with milk and honey, or given us inheritance of fields and vineyards: wilt thou put out the eyes of these men? we will not come up.",
+    "ref": "Numbers 16:13–14"
+   },
+   "hallLine": null,
+   "story": [
+    "Dathan was a Reubenite, the son of Eliab, of the tribe of Israel's firstborn (Numbers 16:1). When Korah the Levite gathered his company against Moses and Aaron, Dathan and his brother Abiram joined the rising — laymen with no priestly claim at all, whose grievance was not the priesthood but Moses himself and the long road through the wilderness (Numbers 16:1-2).",
+    "Moses sent and called for Dathan and Abiram, and they refused to come up. Their answer charged Moses with bringing them out of a land flowing with milk and honey — meaning Egypt — to kill them in the wilderness, and with making himself a prince over them (Numbers 16:12-14). It was the rebellion's bitterest inversion: slavery remembered as plenty, and the deliverer renamed a tyrant.",
+    "When the congregation was commanded to get up from about the rebels' tents, Dathan and Abiram came out and stood in the doors of their tents with their wives, their sons and their little children (Numbers 16:27). Moses declared that if the earth opened her mouth and swallowed them, all Israel would know the Lord had sent him. Scarcely had he finished when the ground clave asunder beneath them, and they went down alive into the pit (Numbers 16:28-33)."
+   ],
+   "verses": [
+    {
+     "text": "And Moses sent to call Dathan and Abiram, the sons of Eliab: which said, We will not come up:",
+     "ref": "Numbers 16:12"
+    },
+    {
+     "text": "So they gat up from the tabernacle of Korah, Dathan, and Abiram, on every side: and Dathan and Abiram came out, and stood in the door of their tents, and their wives, and their sons, and their little children.",
+     "ref": "Numbers 16:27"
+    },
+    {
+     "text": "They, and all that appertained to them, went down alive into the pit, and the earth closed upon them: and they perished from among the congregation.",
+     "ref": "Numbers 16:33"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 35%",
+   "framePos": "50% 36%",
+   "scenePos": "64% 4%"
+  },
+  {
+   "slug": "abiram",
+   "name": "Abiram",
+   "identity": "Swallowed with his house",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-abiram.webp",
+   "scene": "assets/img/people/scene-abiram-earth.webp",
+   "sceneCaption": "The earth opened her mouth — Numbers 16",
+   "ownWords": {
+    "text": "Is it a small thing that thou hast brought us up out of a land that floweth with milk and honey, to kill us in the wilderness, except thou make thyself altogether a prince over us? Moreover thou hast not brought us into a land that floweth with milk and honey, or given us inheritance of fields and vineyards: wilt thou put out the eyes of these men? we will not come up.",
+    "ref": "Numbers 16:13–14"
+   },
+   "hallLine": null,
+   "story": [
+    "Abiram was a Reubenite, the son of Eliab and brother of Dathan, named with him in the rising that Korah led (Numbers 16:1). Reuben was Jacob's firstborn, yet the tribe held no priesthood and no rule in Israel; Abiram's company stood with a Levite's quarrel over the altar and added their own older grievance against Moses' leadership (Numbers 16:1-2).",
+    "Summoned with his brother to come up to Moses, Abiram answered with refusal. Speaking with Dathan, he charged Moses with promising fields and vineyards and giving none, and asked whether he would put out the eyes of men who had followed him out of Egypt's plenty (Numbers 16:12-14). The words are the rebellion at its most honest: the past rewritten, the promise disbelieved.",
+    "Abiram stood with Dathan in the door of his tent, his wife and children beside him, when Moses warned the congregation away and the earth opened her mouth (Numbers 16:27-32). He went down alive into the pit with all that appertained to the rebels, and the earth closed upon them, and they perished from among the congregation (Numbers 16:33)."
+   ],
+   "verses": [
+    {
+     "text": "Now Korah, the son of Izhar, the son of Kohath, the son of Levi, and Dathan and Abiram, the sons of Eliab, and On, the son of Peleth, sons of Reuben, took men:",
+     "ref": "Numbers 16:1"
+    },
+    {
+     "text": "So they gat up from the tabernacle of Korah, Dathan, and Abiram, on every side: and Dathan and Abiram came out, and stood in the door of their tents, and their wives, and their sons, and their little children.",
+     "ref": "Numbers 16:27"
+    },
+    {
+     "text": "And the earth opened her mouth, and swallowed them up, and their houses, and all the men that appertained unto Korah, and all their goods.",
+     "ref": "Numbers 16:32"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 50%",
+   "framePos": "50% 50%",
+   "scenePos": "88% 0%"
+  },
+  {
    "slug": "balaam",
    "name": "Balaam",
    "identity": "The prophet whose donkey saw more",
@@ -2756,6 +3587,174 @@
    "cardPos": "50% 25%",
    "framePos": "50% 26%",
    "scenePos": "0% 37%"
+  },
+  {
+   "slug": "balak",
+   "name": "Balak",
+   "identity": "The king who paid for a curse",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-balak.webp",
+   "scene": "assets/img/people/scene-balak-highplaces.webp",
+   "sceneCaption": "Seven altars on the high place — Numbers 23",
+   "ownWords": {
+    "text": "And Balak said unto Balaam, What hast thou done unto me? I took thee to curse mine enemies, and, behold, thou hast blessed them altogether.",
+    "ref": "Numbers 23:11"
+   },
+   "hallLine": null,
+   "story": [
+    "Balak was the son of Zippor and king of Moab when Israel, having defeated the Amorites, camped in the plains across the Jordan (Numbers 22:2-4). Moab was sore afraid of the people, because they were many, and Balak sent messengers to Pethor with the rewards of divination, asking Balaam to come and curse Israel, that Moab might smite them and drive them from the land (Numbers 22:5-7).",
+    "Balaam came, but could speak only the word God put in his mouth. Balak built seven altars on the high places of Baal and offered bullocks and rams, yet from the first high place and again from Pisgah the prophet opened his mouth in blessing: he saw a people dwelling alone, righteous and innumerable, and a king's shout among them (Numbers 22:41; 23:7-10, 18-24). Balak demanded to know what the Lord had spoken, and heard only what he feared.",
+    "At the third high place, Peor, Balak clapped his hands in anger and told Balaam to flee to his place: he had thought to promote him to honour, but the Lord had kept him back (Numbers 24:10-11). Before departing, Balaam gave him one last oracle unasked — a Star coming out of Jacob and a Sceptre out of Israel, who would smite the corners of Moab (Numbers 24:17). The king who paid for a curse received instead a prophecy of the very kingdom he feared."
+   ],
+   "verses": [
+    {
+     "text": "And Balak the son of Zippor saw all that Israel had done to the Amorites.",
+     "ref": "Numbers 22:2"
+    },
+    {
+     "text": "And Balak said unto Balaam, What hast thou done unto me? I took thee to curse mine enemies, and, behold, thou hast blessed them altogether.",
+     "ref": "Numbers 23:11"
+    },
+    {
+     "text": "And Balak’s anger was kindled against Balaam, and he smote his hands together: and Balak said unto Balaam, I called thee to curse mine enemies, and, behold, thou hast altogether blessed them these three times.",
+     "ref": "Numbers 24:10"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 34%",
+   "framePos": "50% 35%",
+   "scenePos": "18% 45%"
+  },
+  {
+   "slug": "phinehas-eleazar",
+   "name": "Phinehas (son of Eleazar)",
+   "identity": "His zeal turned back the plague",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-phinehas-eleazar.webp",
+   "scene": "assets/img/people/scene-phinehas-eleazar-javelin.webp",
+   "sceneCaption": "He rose with a javelin in his hand — Numbers 25",
+   "ownWords": {
+    "text": "Thus saith the whole congregation of the Lord, What trespass is this that ye have committed against the God of Israel, to turn away this day from following the Lord, in that ye have builded you an altar, that ye might rebel this day against the Lord?",
+    "ref": "Joshua 22:16"
+   },
+   "hallLine": null,
+   "story": [
+    "Phinehas was the son of Eleazar and grandson of Aaron, a priest of the coming generation when Israel camped at Shittim (Numbers 25:7). There the people joined themselves to Baal-peor, whoring after the daughters of Moab and bowing to their gods, and the anger of the Lord burned against Israel while a plague moved through the camp (Numbers 25:1-5).",
+    "Even as the congregation wept before the tabernacle, an Israelite prince brought a Midianite woman into camp in the sight of all. Phinehas rose from among the congregation, took a javelin in his hand, and followed the pair into the tent; his single act turned back the plague, though twenty-four thousand had already died (Numbers 25:6-9).",
+    "God answered the zeal with covenant: because Phinehas was zealous for his God and made atonement for Israel, he and his seed after him received the covenant of an everlasting priesthood (Numbers 25:10-13). Years later, when the eastern tribes' altar by the Jordan threatened civil war, Phinehas led the embassy across the river, spoke for the whole congregation, and came home with peace — reporting that Israel had not trespassed after all (Joshua 22:13-32)."
+   ],
+   "verses": [
+    {
+     "text": "And when Phinehas, the son of Eleazar, the son of Aaron the priest, saw it, he rose up from among the congregation, and took a javelin in his hand;",
+     "ref": "Numbers 25:7"
+    },
+    {
+     "text": "Phinehas, the son of Eleazar, the son of Aaron the priest, hath turned my wrath away from the children of Israel, while he was zealous for my sake among them, that I consumed not the children of Israel in my jealousy.",
+     "ref": "Numbers 25:11"
+    },
+    {
+     "text": "And he shall have it, and his seed after him, even the covenant of an everlasting priesthood; because he was zealous for his God, and made an atonement for the children of Israel.",
+     "ref": "Numbers 25:13"
+    },
+    {
+     "text": "And Phinehas the son of Eleazar the priest said unto the children of Reuben, and to the children of Gad, and to the children of Manasseh, This day we perceive that the Lord is among us, because ye have not committed this trespass against the Lord: now ye have delivered the children of Israel out of the hand of the Lord.",
+     "ref": "Joshua 22:31"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 63%",
+   "framePos": "50% 62%",
+   "scenePos": "52% 3%"
+  },
+  {
+   "slug": "mahlah",
+   "name": "Mahlah",
+   "identity": "She asked for her father's inheritance",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-mahlah.webp",
+   "scene": "assets/img/people/scene-mahlah-plea.webp",
+   "sceneCaption": "They stood before Moses — Numbers 27",
+   "ownWords": {
+    "text": "Why should the name of our father be done away from among his family, because he hath no son? Give unto us therefore a possession among the brethren of our father.",
+    "ref": "Numbers 27:4"
+   },
+   "hallLine": null,
+   "story": [
+    "Mahlah was the eldest of the five daughters of Zelophehad, of the tribe of Manasseh, who died in the wilderness for his own sin and left no sons (Numbers 27:1-3). Under the inheritance custom of the day, a name without a son simply ended — and with it, a family's portion in the promised land. The five sisters, Mahlah, Noah, Hoglah, Milcah and Tirzah, resolved not to let their father's name be done away from among his family (Numbers 27:1-4).",
+    "They came near and stood before Moses, before Eleazar the priest and the princes and all the congregation, at the door of the tabernacle — a formal plea in the most public place in Israel (Numbers 27:2). Their ask was exact and unheard of: a possession among their father's brethren, though they were daughters (Numbers 27:4). Moses did not rule from custom; he brought their cause before the Lord (Numbers 27:5).",
+    "The answer came back as verdict and statute together: the daughters of Zelophehad spoke right, and their plea became law — if a man died with no son, his inheritance passed to his daughter (Numbers 27:6-11). When the heads of Manasseh later raised the question of the land leaving the tribe, the daughters married within their father's tribe, and their inheritance remained in Manasseh (Numbers 36:6-12)."
+   ],
+   "verses": [
+    {
+     "text": "And they stood before Moses, and before Eleazar the priest, and before the princes and all the congregation, by the door of the tabernacle of the congregation, saying,",
+     "ref": "Numbers 27:2"
+    },
+    {
+     "text": "Why should the name of our father be done away from among his family, because he hath no son? Give unto us therefore a possession among the brethren of our father.",
+     "ref": "Numbers 27:4"
+    },
+    {
+     "text": "The daughters of Zelophehad speak right: thou shalt surely give them a possession of an inheritance among their father’s brethren; and thou shalt cause the inheritance of their father to pass unto them.",
+     "ref": "Numbers 27:7"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 38%",
+   "framePos": "50% 38%",
+   "scenePos": "26% 49%"
+  },
+  {
+   "slug": "noah-daughter-of-zelophehad",
+   "name": "Noah (daughter of Zelophehad)",
+   "identity": "She stood with her sisters before Moses",
+   "era": "wilderness",
+   "eraLabel": "The Wilderness Generation",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-noah-daughter-of-zelophehad.webp",
+   "scene": "assets/img/people/scene-noah-daughter-of-zelophehad-inheritance.webp",
+   "sceneCaption": "Their inheritance remained in the tribe — Numbers 36",
+   "ownWords": {
+    "text": "Why should the name of our father be done away from among his family, because he hath no son? Give unto us therefore a possession among the brethren of our father.",
+    "ref": "Numbers 27:4"
+   },
+   "hallLine": null,
+   "story": [
+    "Noah was the second-named of Zelophehad's five daughters — Mahlah, Noah, Hoglah, Milcah and Tirzah — of the family of Manasseh (Numbers 27:1). She is not the Noah of the ark; she is a young woman of the wilderness generation whose father died for his own sin, not in Korah's rebellion, and left five daughters and no son (Numbers 27:3).",
+    "With her sisters she stood before Moses and the congregation at the door of the tabernacle and asked for her father's possession (Numbers 27:2-4). The verdict declared the daughters spoke right, and the statute given that day — a daughter inherits where there is no son — carried Noah's name inside it, though history remembers the five together more than any one (Numbers 27:6-11).",
+    "Her story closes in the book of Numbers' last inheritance ruling. When the men of Gilead asked what would happen if the daughters married outside the tribe, Moses answered that they should marry within the family of their father's tribe, so no inheritance would remove from tribe to tribe (Numbers 36:1-9). The daughters did so, marrying their father's brothers' sons, and their inheritance remained in Manasseh (Numbers 36:11-12) — Noah among them, named to the end."
+   ],
+   "verses": [
+    {
+     "text": "Then came the daughters of Zelophehad, the son of Hepher, the son of Gilead, the son of Machir, the son of Manasseh, of the families of Manasseh the son of Joseph: and these are the names of his daughters; Mahlah, Noah, and Hoglah, and Milcah, and Tirzah.",
+     "ref": "Numbers 27:1"
+    },
+    {
+     "text": "The daughters of Zelophehad speak right: thou shalt surely give them a possession of an inheritance among their father’s brethren; and thou shalt cause the inheritance of their father to pass unto them.",
+     "ref": "Numbers 27:7"
+    },
+    {
+     "text": "For Mahlah, Tirzah, and Hoglah, and Milcah, and Noah, the daughters of Zelophehad, were married unto their father’s brothers’ sons:",
+     "ref": "Numbers 36:11"
+    },
+    {
+     "text": "And they were married into the families of the sons of Manasseh the son of Joseph, and their inheritance remained in the tribe of the family of their father.",
+     "ref": "Numbers 36:12"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 29%",
+   "framePos": "50% 30%",
+   "scenePos": "0% 52%"
   },
   {
    "slug": "barak",
