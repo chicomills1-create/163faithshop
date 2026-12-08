@@ -5207,6 +5207,86 @@
    "scenePos": "52% 62%"
   },
   {
+   "slug": "amnon",
+   "name": "Amnon",
+   "identity": "His desire became his destruction",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-amnon.webp",
+   "scene": "assets/img/people/scene-amnon-sickbed.webp",
+   "sceneCaption": "He feigned sickness, and sent for her — 2 Samuel 13",
+   "ownWords": {
+    "text": "And he said unto him, Why art thou, being the king’s son, lean from day to day? wilt thou not tell me? And Amnon said unto him, I love Tamar, my brother Absalom’s sister.",
+    "ref": "2 Samuel 13:4"
+   },
+   "hallLine": null,
+   "story": [
+    "Amnon was the firstborn son of David, and he fell sick with love for his beautiful sister Tamar, the sister of Absalom (2 Samuel 13:1-2). He had a friend named Jonadab, a very subtil man, who asked why the king's son was lean from day to day, and Amnon confessed it plainly: he loved Tamar, his brother Absalom's sister (2 Samuel 13:3-4).",
+    "Jonadab devised the trap: lie down on the bed and make thyself sick, and when the king comes, ask that Tamar make food in his sight (2 Samuel 13:5). David came, and sent Tamar to Amnon's house (2 Samuel 13:6-7). She took flour and kneaded it, made cakes in his sight and baked them, and brought them in — but he refused to eat, sent every man out, and called her into the chamber (2 Samuel 13:8-10).",
+    "She pleaded with him — nay, my brother, do not force me, for no such thing ought to be done in Israel — but he would not hearken to her voice, and being stronger than she, he forced her (2 Samuel 13:12-14). Then his love turned to a hatred greater than the love he had borne her: he put her out and had the door bolted after her, and she rent her garment of divers colours, laid ashes on her head, and went on crying (2 Samuel 13:15-19). Absalom comforted her and held his peace, and hated Amnon in silence; two full years later, at his sheepshearing feast in Baalhazor, Absalom's servants smote Amnon at his command, and he died (2 Samuel 13:20-29)."
+   ],
+   "verses": [
+    {
+     "text": "And it came to pass after this, that Absalom the son of David had a fair sister, whose name was Tamar; and Amnon the son of David loved her.",
+     "ref": "2 Samuel 13:1"
+    },
+    {
+     "text": "And he said unto him, Why art thou, being the king’s son, lean from day to day? wilt thou not tell me? And Amnon said unto him, I love Tamar, my brother Absalom’s sister.",
+     "ref": "2 Samuel 13:4"
+    },
+    {
+     "text": "Now Absalom had commanded his servants, saying, Mark ye now when Amnon’s heart is merry with wine, and when I say unto you, Smite Amnon; then kill him, fear not: have not I commanded you? be courageous, and be valiant.",
+     "ref": "2 Samuel 13:28"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 5%",
+   "framePos": "50% 8%",
+   "scenePos": "100% 43%"
+  },
+  {
+   "slug": "tamar-david",
+   "name": "Tamar (daughter of David)",
+   "identity": "Desolate in her brother's house",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-tamar-david.webp",
+   "scene": "assets/img/people/scene-tamar-david-ashes.webp",
+   "sceneCaption": "Ashes on her head, she went on crying — 2 Samuel 13",
+   "ownWords": {
+    "text": "And she answered him, Nay, my brother, do not force me; for no such thing ought to be done in Israel: do not thou this folly.",
+    "ref": "2 Samuel 13:12"
+   },
+   "hallLine": null,
+   "story": [
+    "Tamar was the beautiful sister of Absalom and daughter of David, a king's daughter and a virgin, apparelled in the garment of divers colours that the king's daughters wore (2 Samuel 13:1, 18). Her half-brother Amnon loved her until he was sick for her, and by Jonadab's counsel feigned sickness so the king would send her to his house to make him food (2 Samuel 13:2-7).",
+    "She came obediently, took flour and kneaded it, made cakes in his sight and did bake them, and took the pan and poured them out before him (2 Samuel 13:8-9). He refused to eat, sent all the men out, and bade her bring the meat into the chamber. When she brought it near, he took hold of her. She answered him with clear-eyed courage — there was no cause, this evil was greater than the other, and the king would not withhold her from him if he spoke (2 Samuel 13:10-13).",
+    "He would not hearken, and being stronger than she, he forced her; then he hated her exceedingly, called his servant, thrust her out and bolted the door after her (2 Samuel 13:14-17). Tamar put ashes on her head and rent her garment of divers colours that was on her, and laid her hand on her head, and went on crying (2 Samuel 13:19). Absalom took her in, bidding her hold her peace and take it not to heart, and so Tamar remained desolate in her brother Absalom's house (2 Samuel 13:20)."
+   ],
+   "verses": [
+    {
+     "text": "And it came to pass after this, that Absalom the son of David had a fair sister, whose name was Tamar; and Amnon the son of David loved her.",
+     "ref": "2 Samuel 13:1"
+    },
+    {
+     "text": "And she answered him, Nay, my brother, do not force me; for no such thing ought to be done in Israel: do not thou this folly.",
+     "ref": "2 Samuel 13:12"
+    },
+    {
+     "text": "And Tamar put ashes on her head, and rent her garment of divers colours that was on her, and laid her hand on her head, and went on crying.",
+     "ref": "2 Samuel 13:19"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 7%",
+   "framePos": "50% 10%",
+   "scenePos": "29% 0%"
+  },
+  {
    "slug": "absalom",
    "name": "Absalom",
    "identity": "Caught by the hair of his pride",
@@ -5249,6 +5329,126 @@
    "cardPos": "50% 12%",
    "framePos": "50% 15%",
    "scenePos": "49% 0%"
+  },
+  {
+   "slug": "ahithophel",
+   "name": "Ahithophel",
+   "identity": "The counsellor whose counsel failed",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ahithophel.webp",
+   "scene": "assets/img/people/scene-ahithophel-counsel.webp",
+   "sceneCaption": "His counsel was as the oracle of God — 2 Samuel 16",
+   "ownWords": {
+    "text": "Moreover Ahithophel said unto Absalom, Let me now choose out twelve thousand men, and I will arise and pursue after David this night:",
+    "ref": "2 Samuel 17:1"
+   },
+   "hallLine": null,
+   "story": [
+    "Ahithophel the Gilonite was David's counsellor, and his counsel in those days was as if a man had enquired at the oracle of God — so was all his counsel both with David and with Absalom (2 Samuel 16:23). When Absalom's conspiracy strengthened, Absalom sent for him from his city, even from Giloh, while he offered sacrifices, and Ahithophel was among the conspirators (2 Samuel 15:12). David, fleeing over the Mount of Olives, prayed the Lord would turn Ahithophel's counsel into foolishness (2 Samuel 15:31).",
+    "His counsel to Absalom was cold and total: go in unto thy father's concubines in the sight of all Israel, that the breach be made unhealable — and Absalom spread a tent upon the top of the house and did so (2 Samuel 16:21-22). Then he asked for twelve thousand chosen men to pursue David that very night, while the king was weary and weak handed, and to bring back all the people in peace with only the king struck down (2 Samuel 17:1-3). The saying pleased Absalom well, and all the elders of Israel (2 Samuel 17:4).",
+    "But Hushai was called in, and his contrary counsel — gather all Israel, and go to battle in thine own person — pleased Absalom above Ahithophel's, for the Lord had appointed to defeat the good counsel of Ahithophel, to bring evil upon Absalom (2 Samuel 17:7-14). Ahithophel saw that his counsel was not followed; he saddled his ass and arose and gat him home to his house, to his city, and put his household in order, and hanged himself, and died, and was buried in the sepulchre of his father (2 Samuel 17:23)."
+   ],
+   "verses": [
+    {
+     "text": "And the counsel of Ahithophel, which he counselled in those days, was as if a man had enquired at the oracle of God: so was all the counsel of Ahithophel both with David and with Absalom.",
+     "ref": "2 Samuel 16:23"
+    },
+    {
+     "text": "Moreover Ahithophel said unto Absalom, Let me now choose out twelve thousand men, and I will arise and pursue after David this night:",
+     "ref": "2 Samuel 17:1"
+    },
+    {
+     "text": "And when Ahithophel saw that his counsel was not followed, he saddled his ass, and arose, and gat him home to his house, to his city, and put his household in order, and hanged himself, and died, and was buried in the sepulchre of his father.",
+     "ref": "2 Samuel 17:23"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 9%",
+   "framePos": "50% 12%",
+   "scenePos": "30% 7%"
+  },
+  {
+   "slug": "hushai",
+   "name": "Hushai",
+   "identity": "The friend who defeated counsel with counsel",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-hushai.webp",
+   "scene": "assets/img/people/scene-hushai-council.webp",
+   "sceneCaption": "His counsel defeated the counsel of Ahithophel — 2 Samuel 17",
+   "ownWords": {
+    "text": "Therefore I counsel that all Israel be generally gathered unto thee, from Dan even to Beer–sheba, as the sand that is by the sea for multitude; and that thou go to battle in thine own person.",
+    "ref": "2 Samuel 17:11"
+   },
+   "hallLine": null,
+   "story": [
+    "Hushai the Archite was David's friend and companion (2 Samuel 15:37). When David fled and came to the top of the mount, Hushai met him with his coat rent and earth upon his head (2 Samuel 15:32). David would not take him along — thou shalt be a burden unto me — but sent him back into the city: there he might defeat the counsel of Ahithophel, and report all he heard through Zadok and Abiathar the priests and their sons (2 Samuel 15:33-36).",
+    "He came to Absalom and cried, God save the king, God save the king (2 Samuel 16:16). Challenged — is this thy kindness to thy friend? — he answered that whom the Lord and this people had chosen, his would he be, and with him would he abide; and Absalom received him into his council (2 Samuel 16:17-19). He warned the king not to trust the first counsel of Ahithophel this time, and painted David as a man of war who would not lodge with the people, mighty men bitter in their minds as a bear robbed of her whelps (2 Samuel 17:7-10).",
+    "His counsel was to gather all Israel from Dan even to Beersheba as the sand by the sea, and let Absalom go to battle in his own person, falling upon David like dew on the ground until not one remained (2 Samuel 17:11-13). Absalom and all the men of Israel judged it better than Ahithophel's — for the Lord had appointed to defeat the good counsel of Ahithophel (2 Samuel 17:14). Hushai sent the whole plan by the priests' sons to David, who crossed Jordan before morning with not one of his people lacking (2 Samuel 17:15-22)."
+   ],
+   "verses": [
+    {
+     "text": "So Hushai David’s friend came into the city, and Absalom came into Jerusalem.",
+     "ref": "2 Samuel 15:37"
+    },
+    {
+     "text": "And Absalom said to Hushai, Is this thy kindness to thy friend? why wentest thou not with thy friend?",
+     "ref": "2 Samuel 16:17"
+    },
+    {
+     "text": "And Absalom and all the men of Israel said, The counsel of Hushai the Archite is better than the counsel of Ahithophel. For the Lord had appointed to defeat the good counsel of Ahithophel, to the intent that the Lord might bring evil upon Absalom.",
+     "ref": "2 Samuel 17:14"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 4%",
+   "scenePos": "32% 43%"
+  },
+  {
+   "slug": "mephibosheth",
+   "name": "Mephibosheth",
+   "identity": "Lame in his feet, seated at the king's table",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-mephibosheth.webp",
+   "scene": "assets/img/people/scene-mephibosheth-table.webp",
+   "sceneCaption": "He did eat continually at the king's table — 2 Samuel 9",
+   "ownWords": {
+    "text": "And he bowed himself, and said, What is thy servant, that thou shouldest look upon such a dead dog as I am?",
+    "ref": "2 Samuel 9:8"
+   },
+   "hallLine": null,
+   "story": [
+    "Mephibosheth was the son of Jonathan and grandson of Saul, five years old when tidings came of Saul and Jonathan out of Jezreel; his nurse took him up and fled, and in her haste he fell, and became lame in both his feet (2 Samuel 4:4). He was carried to Lodebar, to the house of Machir, and there he stayed while David's kingdom was established and the house of Saul grew weaker (2 Samuel 9:4).",
+    "David asked, is there yet any that is left of the house of Saul, that I may shew him kindness for Jonathan's sake (2 Samuel 9:1)? Mephibosheth was fetched and fell on his face before the king, who spoke his name and told him to fear not: Saul's land was restored to him, and he should eat bread at the king's table continually (2 Samuel 9:5-7). He bowed and called himself a dead dog that the king should look upon him — yet he did eat at the king's table as one of the king's sons, being lame on both his feet (2 Samuel 9:8, 11-13).",
+    "In David's flight, his servant Ziba met the king with provisions and a slander: Mephibosheth stayed in Jerusalem hoping the kingdom would return to him — and David gave Ziba all that pertained to his master (2 Samuel 16:1-4). At the king's return Mephibosheth came down to meet him, his feet undressed, his beard untrimmed and his clothes unwashed from the day the king departed, and told the truth: his servant had deceived him, and he, lame, could not saddle an ass to ride with the king (2 Samuel 19:24-27). David divided the land between them; Mephibosheth answered, let him take all, forasmuch as my lord the king is come again in peace unto his own house (2 Samuel 19:29-30)."
+   ],
+   "verses": [
+    {
+     "text": "And Jonathan, Saul’s son, had a son that was lame of his feet. He was five years old when the tidings came of Saul and Jonathan out of Jezreel, and his nurse took him up, and fled: and it came to pass, as she made haste to flee, that he fell, and became lame. And his name was Mephibosheth.",
+     "ref": "2 Samuel 4:4"
+    },
+    {
+     "text": "Now when Mephibosheth, the son of Jonathan, the son of Saul, was come unto David, he fell on his face, and did reverence. And David said, Mephibosheth. And he answered, Behold thy servant!",
+     "ref": "2 Samuel 9:6"
+    },
+    {
+     "text": "And he bowed himself, and said, What is thy servant, that thou shouldest look upon such a dead dog as I am?",
+     "ref": "2 Samuel 9:8"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 13%",
+   "framePos": "50% 16%",
+   "scenePos": "95% 55%"
   },
   {
    "slug": "joab",
@@ -5295,6 +5495,557 @@
    "scenePos": "29% 40%"
   },
   {
+   "slug": "abner",
+   "name": "Abner",
+   "identity": "A great man fallen in Israel",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-abner.webp",
+   "scene": "assets/img/people/scene-abner-gibeon.webp",
+   "sceneCaption": "They sat by the pool of Gibeon — 2 Samuel 2",
+   "ownWords": {
+    "text": "And Abner sent messengers to David on his behalf, saying, Whose is the land? saying also, Make thy league with me, and, behold, my hand shall be with thee, to bring about all Israel unto thee.",
+    "ref": "2 Samuel 3:12"
+   },
+   "hallLine": null,
+   "story": [
+    "Abner the son of Ner was captain of Saul's host, the strong man of the falling house (2 Samuel 2:8). After Saul's death he took Ishbosheth the son of Saul over to Mahanaim and made him king over all Israel, while David reigned in Hebron over Judah (2 Samuel 2:8-10). At the pool of Gibeon his men met Joab's, and Abner proposed that the young men arise and play before them; the contest turned to sharp battle, and Abner's men were beaten before David's servants that day (2 Samuel 2:12-17).",
+    "In the pursuit Abner warned Asahel again and again to turn aside, unwilling to smite Joab's brother to the ground and then be unable to hold up his face to Joab; when Asahel refused, Abner smote him with the hinder end of the spear, and he died (2 Samuel 2:18-23). Through the long war Abner made himself strong for the house of Saul, even as David waxed stronger and stronger and Saul's house weaker and weaker (2 Samuel 3:1, 6).",
+    "When Ishbosheth charged him over Rizpah, Abner was very wroth and swore to do for David what the Lord had sworn to David — to translate the kingdom from the house of Saul (2 Samuel 3:7-10). He sent messengers to make a league, came to Hebron with twenty men, spoke in the ears of the elders of Israel and of Benjamin, feasted with David, and was sent away in peace (2 Samuel 3:12, 17-21). Joab, returned from the raid, fetched him back to the gate of Hebron and smote him there under the fifth rib for the blood of Asahel his brother (2 Samuel 3:26-27). David wept at the grave and said, know ye not that there is a prince and a great man fallen this day in Israel (2 Samuel 3:38)."
+   ],
+   "verses": [
+    {
+     "text": "And Joab the son of Zeruiah, and the servants of David, went out, and met together by the pool of Gibeon: and they sat down, the one on the one side of the pool, and the other on the other side of the pool.",
+     "ref": "2 Samuel 2:13"
+    },
+    {
+     "text": "And Abner sent messengers to David on his behalf, saying, Whose is the land? saying also, Make thy league with me, and, behold, my hand shall be with thee, to bring about all Israel unto thee.",
+     "ref": "2 Samuel 3:12"
+    },
+    {
+     "text": "And when Abner was returned to Hebron, Joab took him aside in the gate to speak with him quietly, and smote him there under the fifth rib, that he died, for the blood of Asahel his brother.",
+     "ref": "2 Samuel 3:27"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 1%",
+   "scenePos": "6% 51%"
+  },
+  {
+   "slug": "ishbosheth",
+   "name": "Ishbosheth",
+   "identity": "A king whose hands grew feeble",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ishbosheth.webp",
+   "scene": "assets/img/people/scene-ishbosheth-throne.webp",
+   "sceneCaption": "King over Israel at Mahanaim — 2 Samuel 2",
+   "ownWords": {
+    "text": "And Saul had a concubine, whose name was Rizpah, the daughter of Aiah: and Ish–bosheth said to Abner, Wherefore hast thou gone in unto my father’s concubine?",
+    "ref": "2 Samuel 3:7"
+   },
+   "hallLine": null,
+   "story": [
+    "Ishbosheth was Saul's son, forty years old when Abner brought him over Jordan to Mahanaim and made him king over Gilead and over all Israel, and he reigned two years, while the house of David held Hebron (2 Samuel 2:8-10). There was long war between the house of Saul and the house of David: but David waxed stronger and stronger, and the house of Saul waxed weaker and weaker (2 Samuel 3:1).",
+    "His kingdom rested on Abner's arm, and he knew it. When he charged Abner — wherefore hast thou gone in unto my father's concubine? — Abner answered with fury and defection, and Ishbosheth could not answer Abner a word again, because he feared him (2 Samuel 3:7-11). Abner made his league with David, was feasted at Hebron, and was murdered by Joab at the gate (2 Samuel 3:20-27).",
+    "When Saul's son heard that Abner was dead in Hebron, his hands were feeble, and all the Israelites were troubled (2 Samuel 4:1). Two captains of his own, Rechab and Baanah, came to his house in the heat of the day as he lay on a bed at noon, smote him and beheaded him, and carried the head to David at Hebron as glad tidings (2 Samuel 4:5-8). David answered by executing the murderers, and buried Ishbosheth's head in the sepulchre of Abner in Hebron (2 Samuel 4:9-12)."
+   ],
+   "verses": [
+    {
+     "text": "But Abner the son of Ner, captain of Saul’s host, took Ish–bosheth the son of Saul, and brought him over to Mahanaim;",
+     "ref": "2 Samuel 2:8"
+    },
+    {
+     "text": "And Saul had a concubine, whose name was Rizpah, the daughter of Aiah: and Ish–bosheth said to Abner, Wherefore hast thou gone in unto my father’s concubine?",
+     "ref": "2 Samuel 3:7"
+    },
+    {
+     "text": "And when Saul’s son heard that Abner was dead in Hebron, his hands were feeble, and all the Israelites were troubled.",
+     "ref": "2 Samuel 4:1"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 5%",
+   "framePos": "50% 9%",
+   "scenePos": "73% 13%"
+  },
+  {
+   "slug": "shimei",
+   "name": "Shimei",
+   "identity": "He cursed the king, and begged the king",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-shimei.webp",
+   "scene": "assets/img/people/scene-shimei-hillside.webp",
+   "sceneCaption": "He cursed, and threw stones at David — 2 Samuel 16",
+   "ownWords": {
+    "text": "And said unto the king, Let not my lord impute iniquity unto me, neither do thou remember that which thy servant did perversely the day that my lord the king went out of Jerusalem, that the king should take it to his heart.",
+    "ref": "2 Samuel 19:19"
+   },
+   "hallLine": null,
+   "story": [
+    "Shimei the son of Gera was a Benjamite of Bahurim, of the family of the house of Saul (2 Samuel 16:5). When King David fled from Absalom and came to Bahurim, Shimei came forth and cursed still as he came, and threw stones at David and at all his servants, though all the people and all the mighty men stood on the king's right hand and on his left (2 Samuel 16:5-6). He cried, come out, come out, thou bloody man, thou man of Belial — charging David with all the blood of the house of Saul (2 Samuel 16:7-8).",
+    "Abishai asked leave to go over and take off his head, but David refused: let him alone, and let him curse, for the Lord hath bidden him — who shall then say, wherefore hast thou done so (2 Samuel 16:9-11)? And as David and his men went by the way, Shimei went along on the hill's side over against him, and cursed as he went, and threw stones at him, and cast dust (2 Samuel 16:13). The king endured it, and refreshed himself at the Jordan (2 Samuel 16:14).",
+    "At the return, Shimei hasted and came down with the men of Judah and a thousand men of Benjamin to meet the king at Jordan, fell down before him, and begged that his lord would not impute iniquity unto him nor remember how he had cursed on the day the king went out of Jerusalem (2 Samuel 19:16-20). David swore he should not die (2 Samuel 19:23). Yet on his deathbed David charged Solomon concerning him — his grievous curse was not to be held guiltless (1 Kings 2:8-9). Solomon bound him to Jerusalem on pain of death; three years on, Shimei ran to Gath after two fled servants, broke the bound, and died by Benaiah's hand (1 Kings 2:36-46)."
+   ],
+   "verses": [
+    {
+     "text": "And thus said Shimei when he cursed, Come out, come out, thou bloody man, and thou man of Belial:",
+     "ref": "2 Samuel 16:7"
+    },
+    {
+     "text": "And said unto the king, Let not my lord impute iniquity unto me, neither do thou remember that which thy servant did perversely the day that my lord the king went out of Jerusalem, that the king should take it to his heart.",
+     "ref": "2 Samuel 19:19"
+    },
+    {
+     "text": "And, behold, thou hast with thee Shimei the son of Gera, a Benjamite of Bahurim, which cursed me with a grievous curse in the day when I went to Mahanaim: but he came down to meet me at Jordan, and I sware to him by the Lord, saying, I will not put thee to death with the sword.",
+     "ref": "1 Kings 2:8"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 3%",
+   "framePos": "50% 6%",
+   "scenePos": "23% 0%"
+  },
+  {
+   "slug": "ziba",
+   "name": "Ziba",
+   "identity": "The servant who slandered his master",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ziba.webp",
+   "scene": "assets/img/people/scene-ziba-olives.webp",
+   "sceneCaption": "Provision for the king, slander for his master — 2 Samuel 16",
+   "ownWords": {
+    "text": "And the king said, And where is thy master’s son? And Ziba said unto the king, Behold, he abideth at Jerusalem: for he said, To day shall the house of Israel restore me the kingdom of my father.",
+    "ref": "2 Samuel 16:3"
+   },
+   "hallLine": null,
+   "story": [
+    "Ziba enters the story as the servant of Saul's house whom David summoned when he asked whether any remained of that house to whom he could show kindness for Jonathan's sake (2 Samuel 9). Ziba told the king of Jonathan's lame son, and David set him, his fifteen sons and his twenty servants to till the land for Mephibosheth, who would eat at the king's table continually (2 Samuel 9).",
+    "When David fled from Absalom and had passed a little beyond the summit of the Mount of Olives, Ziba met him with saddled asses laden with bread, summer fruit and wine for the king's household (2 Samuel 16). There he told David that Mephibosheth had stayed in Jerusalem hoping the kingdom would be restored to him, and David, believing the report, gave Ziba all that had belonged to his master (2 Samuel 16).",
+    "At the Jordan, as David returned, Mephibosheth came down unkempt and unwashed to meet him and told his own account: that Ziba had deceived him, slandered him to the king, and left him behind when he would have ridden to the king's side (2 Samuel 19). David would not untangle the matter further and divided the land between the two men, and there Ziba's story closes — the steward enriched by a word the record leaves exposed as slander (2 Samuel 19)."
+   ],
+   "verses": [
+    {
+     "text": "And there was of the house of Saul a servant whose name was Ziba. And when they had called him unto David, the king said unto him, Art thou Ziba? And he said, Thy servant is he.",
+     "ref": "2 Samuel 9:2"
+    },
+    {
+     "text": "And the king said, And where is thy master’s son? And Ziba said unto the king, Behold, he abideth at Jerusalem: for he said, To day shall the house of Israel restore me the kingdom of my father.",
+     "ref": "2 Samuel 16:3"
+    },
+    {
+     "text": "And he hath slandered thy servant unto my lord the king; but my lord the king is as an angel of God: do therefore what is good in thine eyes.",
+     "ref": "2 Samuel 19:27"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "12% 38%",
+   "framePos": "50% 39%",
+   "scenePos": "11% 3%"
+  },
+  {
+   "slug": "amasa",
+   "name": "Amasa",
+   "identity": "Greeted with a kiss and a sword",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-amasa.webp",
+   "scene": "assets/img/people/scene-amasa-gibeon.webp",
+   "sceneCaption": "Joab took him by the beard to kiss him — 2 Samuel 20",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Amasa was David's own nephew, the son of Abigail, and when Absalom's rebellion gathered its army he set Amasa over the host in Joab's place (2 Samuel 17). The captain of the revolt was thus the king's near kinsman, leading Israel out against his uncle (2 Samuel 17).",
+    "After the rebellion fell, David sent word to the elders of Judah and to Amasa himself, reminding him that he was the king's own bone and flesh and promising to make him captain of the host in Joab's room (2 Samuel 19). Amasa took up the errand and swayed the men of Judah, as one heart, to bring the king back over Jordan (2 Samuel 19).",
+    "David then sent Amasa to gather the men of Judah within three days against Sheba's revolt, but he tarried longer than the set time (2 Samuel 20). At the great stone in Gibeon Joab met him, took him by the beard with his right hand as if to kiss him, and struck him with the sword hidden in his other hand, so that Amasa died in the road while the host passed by (2 Samuel 20)."
+   ],
+   "verses": [
+    {
+     "text": "And Absalom made Amasa captain of the host instead of Joab: which Amasa was a man’s son, whose name was Ithra an Israelite, that went in to Abigail the daughter of Nahash, sister to Zeruiah Joab’s mother.",
+     "ref": "2 Samuel 17:25"
+    },
+    {
+     "text": "And say ye to Amasa, Art thou not of my bone, and of my flesh? God do so to me, and more also, if thou be not captain of the host before me continually in the room of Joab.",
+     "ref": "2 Samuel 19:13"
+    },
+    {
+     "text": "But Amasa took no heed to the sword that was in Joab’s hand: so he smote him therewith in the fifth rib, and shed out his bowels to the ground, and struck him not again; and he died. So Joab and Abishai his brother pursued after Sheba the son of Bichri.",
+     "ref": "2 Samuel 20:10"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 14%",
+   "framePos": "50% 16%",
+   "scenePos": "74% 7%"
+  },
+  {
+   "slug": "abishai",
+   "name": "Abishai",
+   "identity": "Ever ready to strike for David",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-abishai.webp",
+   "scene": "assets/img/people/scene-abishai-camp.webp",
+   "sceneCaption": "He would have smitten Saul with one blow — 1 Samuel 26",
+   "ownWords": {
+    "text": "Then said Abishai to David, God hath delivered thine enemy into thine hand this day: now therefore let me smite him, I pray thee, with the spear even to the earth at once, and I will not smite him the second time.",
+    "ref": "1 Samuel 26:8"
+   },
+   "hallLine": null,
+   "story": [
+    "Abishai, David's nephew and Joab's brother, went down with David by night into Saul's camp, where the king slept within the trench with his spear stuck in the ground at his bolster (1 Samuel 26). Abishai begged leave to smite Saul once and end the pursuit, but David forbade him to lift his hand against the Lord's anointed, and they took the spear and the cruse of water and went out unheard (1 Samuel 26).",
+    "Years later, as David fled from Absalom, Shimei cursed him and threw stones along the road, and Abishai asked why this dead dog should curse the king and begged to go over and take off his head (2 Samuel 16). David rebuked his sons of Zeruiah and left Shimei to his cursing, and Abishai marched on with the king into exile (2 Samuel 16).",
+    "In the war with Absalom, David divided the host into thirds and set Abishai over one third, alongside Joab and Ittai (2 Samuel 18). And when David grew faint in battle against the Philistines and Ishbibenob the giant thought to slay him, Abishai succoured him and smote the giant, after which David's men swore he should go out to battle no more, lest the light of Israel be quenched (2 Samuel 21)."
+   ],
+   "verses": [
+    {
+     "text": "Then said Abishai to David, God hath delivered thine enemy into thine hand this day: now therefore let me smite him, I pray thee, with the spear even to the earth at once, and I will not smite him the second time.",
+     "ref": "1 Samuel 26:8"
+    },
+    {
+     "text": "Then said Abishai the son of Zeruiah unto the king, Why should this dead dog curse my lord the king? let me go over, I pray thee, and take off his head.",
+     "ref": "2 Samuel 16:9"
+    },
+    {
+     "text": "But Abishai the son of Zeruiah succoured him, and smote the Philistine, and killed him. Then the men of David sware unto him, saying, Thou shalt go no more out with us to battle, that thou quench not the light of Israel.",
+     "ref": "2 Samuel 21:17"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 7%",
+   "framePos": "50% 10%",
+   "scenePos": "31% 7%"
+  },
+  {
+   "slug": "benaiah",
+   "name": "Benaiah",
+   "identity": "He slew a lion in a pit on a snowy day",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-benaiah.webp",
+   "scene": "assets/img/people/scene-benaiah-pit.webp",
+   "sceneCaption": "He slew a lion in a pit in a snowy day — 2 Samuel 23",
+   "ownWords": {
+    "text": "And Benaiah the son of Jehoiada answered the king, and said, Amen: the Lord God of my lord the king say so too.",
+    "ref": "1 Kings 1:36"
+   },
+   "hallLine": null,
+   "story": [
+    "Benaiah the son of Jehoiada, of Kabzeel, stands in David's roll of mighty men for deeds the record delights to name (2 Samuel 23). He slew two lionlike men of Moab, and he went down into a pit on a snowy day and slew a lion there; he also met an Egyptian with a spear, plucked the spear from his hand, and slew him with his own weapon (2 Samuel 23).",
+    "David set him over his guard, and when Adonijah seized the throne in David's old age, Benaiah stayed with the king's party and answered the oath for Solomon with a wholehearted Amen (1 Kings 1). He went down with Zadok and Nathan to Gihon, set Solomon on the king's mule, and came up in the procession that made the city ring (1 Kings 1).",
+    "Under Solomon, Benaiah became the king's sword of judgment: he fell upon Joab at the altar and slew him, and afterwards upon Shimei, and Solomon set him over the host in Joab's place (1 Kings 2). The man who had faced a lion in the snow became the strong right hand of the settled kingdom (1 Kings 2)."
+   ],
+   "verses": [
+    {
+     "text": "And Benaiah the son of Jehoiada, the son of a valiant man, of Kabzeel, who had done many acts, he slew two lionlike men of Moab: he went down also and slew a lion in the midst of a pit in time of snow:",
+     "ref": "2 Samuel 23:20"
+    },
+    {
+     "text": "These things did Benaiah the son of Jehoiada, and had the name among three mighty men.",
+     "ref": "2 Samuel 23:22"
+    },
+    {
+     "text": "And Benaiah the son of Jehoiada answered the king, and said, Amen: the Lord God of my lord the king say so too.",
+     "ref": "1 Kings 1:36"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 1%",
+   "scenePos": "32% 25%"
+  },
+  {
+   "slug": "uzzah",
+   "name": "Uzzah",
+   "identity": "He steadied the ark, and fell",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-uzzah.webp",
+   "scene": "assets/img/people/scene-uzzah-ark.webp",
+   "sceneCaption": "He put forth his hand to the ark of God — 2 Samuel 6",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "When David brought up the ark of God from the house of Abinadab, it rode on a new cart, and Uzzah and his brother Ahio went before it, driving the cart out of their father's house (2 Samuel 6). David and all Israel played before the Lord on instruments as the procession moved toward Jerusalem (2 Samuel 6).",
+    "At Nachon's threshingfloor the oxen shook the cart, and Uzzah put forth his hand to the ark of God and took hold of it to steady it (2 Samuel 6). The anger of the Lord was kindled against him for his error, and God smote him there, and he died by the ark of God (2 Samuel 6).",
+    "David was displeased, and afraid of the Lord that day, and the place was called Perezuzzah, the breach of Uzzah (2 Samuel 6). The ark went no further toward the city then, but turned aside to the house of Obed-edom, where it rested three months and blessed his household — a solemn pause bought by one man's well-meant touch (2 Samuel 6)."
+   ],
+   "verses": [
+    {
+     "text": "And they set the ark of God upon a new cart, and brought it out of the house of Abinadab that was in Gibeah: and Uzzah and Ahio, the sons of Abinadab, drave the new cart.",
+     "ref": "2 Samuel 6:3"
+    },
+    {
+     "text": "And when they came to Nachon’s threshingfloor, Uzzah put forth his hand to the ark of God, and took hold of it; for the oxen shook it.",
+     "ref": "2 Samuel 6:6"
+    },
+    {
+     "text": "And the anger of the Lord was kindled against Uzzah; and God smote him there for his error; and there he died by the ark of God.",
+     "ref": "2 Samuel 6:7"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 3%",
+   "scenePos": "100% 18%"
+  },
+  {
+   "slug": "zadok",
+   "name": "Zadok",
+   "identity": "The priest who anointed Solomon",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-zadok.webp",
+   "scene": "assets/img/people/scene-zadok-gihon.webp",
+   "sceneCaption": "Zadok took the horn of oil and anointed Solomon — 1 Kings 1",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Zadok the priest stood with David in the day of his flight, coming out of Jerusalem with the Levites bearing the ark of the covenant as the king crossed toward the wilderness (2 Samuel 15). David sent him back into the city with the ark, trusting that if he found favour he would see it again, and Zadok and Abiathar became the king's eyes in Jerusalem, sending word by their sons (2 Samuel 15).",
+    "When Adonijah exalted himself in David's old age, Zadok stayed with the party of the dying king's command (1 Kings 1). At David's word he took the horn of oil from the tabernacle, went down to Gihon, and anointed Solomon king, while the trumpets sounded and the people cried out for the new king (1 Kings 1).",
+    "In the settling of the kingdom, Solomon removed Abiathar from the priesthood and set Zadok in his room, so that the word of the Lord was fulfilled and the priesthood came to rest in Zadok's line (1 Kings 2). The priest who had carried the ark back into a city in revolt became the priest of the kingdom at peace (1 Kings 2)."
+   ],
+   "verses": [
+    {
+     "text": "And lo Zadok also, and all the Levites were with him, bearing the ark of the covenant of God: and they set down the ark of God; and Abiathar went up, until all the people had done passing out of the city.",
+     "ref": "2 Samuel 15:24"
+    },
+    {
+     "text": "The king said also unto Zadok the priest, Art not thou a seer? return into the city in peace, and your two sons with you, Ahimaaz thy son, and Jonathan the son of Abiathar.",
+     "ref": "2 Samuel 15:27"
+    },
+    {
+     "text": "And Zadok the priest took an horn of oil out of the tabernacle, and anointed Solomon. And they blew the trumpet; and all the people said, God save king Solomon.",
+     "ref": "1 Kings 1:39"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 3%",
+   "framePos": "50% 6%",
+   "scenePos": "17% 0%"
+  },
+  {
+   "slug": "ittai",
+   "name": "Ittai",
+   "identity": "The stranger who would not leave the king",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ittai.webp",
+   "scene": "assets/img/people/scene-ittai-kidron.webp",
+   "sceneCaption": "The stranger's oath at the brook Kidron — 2 Samuel 15",
+   "ownWords": {
+    "text": "And Ittai answered the king, and said, As the Lord liveth, and as my lord the king liveth, surely in what place my lord the king shall be, whether in death or life, even there also will thy servant be.",
+    "ref": "2 Samuel 15:21"
+   },
+   "hallLine": null,
+   "story": [
+    "Ittai the Gittite was a stranger and an exile, come from Gath with six hundred men, and he had arrived only the day before David fled Jerusalem (2 Samuel 15). As the host passed over the brook Kidron, David urged him to return and abide with the new king, since he owed the fugitive nothing (2 Samuel 15).",
+    "But Ittai answered with an oath, swearing that wherever the king should be, in death or in life, there his servant would be also (2 Samuel 15). David told him to go and pass over, and Ittai crossed with all his men and all the little ones that were with him (2 Samuel 15).",
+    "When the host went out against Absalom, David divided it into thirds and gave Ittai command of one third, charging him and the other captains to deal gently with the young man for his sake (2 Samuel 18). The foreigner who would not leave a falling king stood among the trusted three of Israel's army (2 Samuel 18)."
+   ],
+   "verses": [
+    {
+     "text": "Then said the king to Ittai the Gittite, Wherefore goest thou also with us? return to thy place, and abide with the king: for thou art a stranger, and also an exile.",
+     "ref": "2 Samuel 15:19"
+    },
+    {
+     "text": "And Ittai answered the king, and said, As the Lord liveth, and as my lord the king liveth, surely in what place my lord the king shall be, whether in death or life, even there also will thy servant be.",
+     "ref": "2 Samuel 15:21"
+    },
+    {
+     "text": "And David sent forth a third part of the people under the hand of Joab, and a third part under the hand of Abishai the son of Zeruiah, Joab’s brother, and a third part under the hand of Ittai the Gittite. And the king said unto the people, I will surely go forth with you myself also.",
+     "ref": "2 Samuel 18:2"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 2%",
+   "framePos": "50% 6%",
+   "scenePos": "18% 31%"
+  },
+  {
+   "slug": "barzillai",
+   "name": "Barzillai",
+   "identity": "He fed the king, and asked nothing",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-barzillai.webp",
+   "scene": "assets/img/people/scene-barzillai-jordan.webp",
+   "sceneCaption": "He conducted the king over Jordan — 2 Samuel 19",
+   "ownWords": {
+    "text": "And Barzillai said unto the king, How long have I to live, that I should go up with the king unto Jerusalem? I am this day fourscore years old: and can I discern between good and evil? can thy servant taste what I eat or what I drink? can I hear any more the voice of singing men and singing women? wherefore then should thy servant be yet a burden unto my lord the king?",
+    "ref": "2 Samuel 19:34–35"
+   },
+   "hallLine": null,
+   "story": [
+    "Barzillai the Gileadite of Rogelim was a very great man, and very old — fourscore years — when David fled to Mahanaim before Absalom (2 Samuel 17). With Shobi and Machir he brought beds, basins, grain, honey, butter and sheep to feed the king and the people who were hungry and weary in the wilderness (2 Samuel 17).",
+    "After the victory he came down to conduct the king over Jordan, and David urged him to come up to Jerusalem and be fed at the king's table (2 Samuel 19). Barzillai answered that he was too old to taste or hear as once he had, and asked only to go a little way over Jordan and return to die in his own city, by the grave of his father and mother; instead he presented his servant Chimham to go in his place (2 Samuel 19).",
+    "The king kissed him and blessed him at the crossing, and Barzillai returned to his place (2 Samuel 19). David did not forget: on his deathbed he charged Solomon to bring Barzillai's sons to eat at the king's table, kindness repaid to the next generation (1 Kings 2)."
+   ],
+   "verses": [
+    {
+     "text": "And it came to pass, when David was come to Mahanaim, that Shobi the son of Nahash of Rabbah of the children of Ammon, and Machir the son of Ammiel of Lo–debar, and Barzillai the Gileadite of Rogelim,",
+     "ref": "2 Samuel 17:27"
+    },
+    {
+     "text": "Now Barzillai was a very aged man, even fourscore years old: and he had provided the king of sustenance while he lay at Mahanaim; for he was a very great man.",
+     "ref": "2 Samuel 19:32"
+    },
+    {
+     "text": "I am this day fourscore years old: and can I discern between good and evil? can thy servant taste what I eat or what I drink? can I hear any more the voice of singing men and singing women? wherefore then should thy servant be yet a burden unto my lord the king?",
+     "ref": "2 Samuel 19:35"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 3%",
+   "framePos": "50% 7%",
+   "scenePos": "9% 16%"
+  },
+  {
+   "slug": "sheba-bichri",
+   "name": "Sheba (son of Bichri)",
+   "identity": "His trumpet raised the last revolt",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-sheba-bichri.webp",
+   "scene": "assets/img/people/scene-sheba-bichri-trumpet.webp",
+   "sceneCaption": "He blew a trumpet, and Israel turned away — 2 Samuel 20",
+   "ownWords": {
+    "text": "And there happened to be there a man of Belial, whose name was Sheba, the son of Bichri, a Benjamite: and he blew a trumpet, and said, We have no part in David, neither have we inheritance in the son of Jesse: every man to his tents, O Israel.",
+    "ref": "2 Samuel 20:1"
+   },
+   "hallLine": null,
+   "story": [
+    "Sheba, the son of Bichri, was a Benjamite who happened to be at Gilgal when David crossed back over Jordan after Absalom's revolt, and the record calls him a man of Belial (2 Samuel 20:1). While Israel and Judah argued over the king on the riverbank, Sheba blew a trumpet and made his cry: no part in David, no inheritance in the son of Jesse, every man to his tents (2 Samuel 20:1). The trumpet turned a quarrel into a revolt.",
+    "Every man of Israel went up from after David and followed Sheba, while the men of Judah clave unto their king from Jordan to Jerusalem (2 Samuel 20:2). David, back in his house, sent the army after him under Abishai, with Joab among the mighty men, ordering them to pursue Sheba lest he get him fenced cities and escape (2 Samuel 20:6). On the march Joab murdered Amasa at the great stone of Gibeon and took the pursuit into his own hands (2 Samuel 20:8-10).",
+    "Sheba fled north through the tribes to Abel of Beth-maachah, and Joab's host came and besieged him there, casting up a bank against the city (2 Samuel 20:14-15). A wise woman cried from the wall, reasoned with Joab, and carried his terms back to her city — that Sheba alone was sought, and the city need not be swallowed up (2 Samuel 20:16-21). The people of Abel cut off the head of Sheba and cast it out to Joab; the trumpet blew, the host departed, and the last revolt of David's reign ended at one city wall (2 Samuel 20:22)."
+   ],
+   "verses": [
+    {
+     "text": "And there happened to be there a man of Belial, whose name was Sheba, the son of Bichri, a Benjamite: and he blew a trumpet, and said, We have no part in David, neither have we inheritance in the son of Jesse: every man to his tents, O Israel.",
+     "ref": "2 Samuel 20:1"
+    },
+    {
+     "text": "So every man of Israel went up from after David, and followed Sheba the son of Bichri: but the men of Judah clave unto their king, from Jordan even to Jerusalem.",
+     "ref": "2 Samuel 20:2"
+    },
+    {
+     "text": "The matter is not so: but a man of mount Ephraim, Sheba the son of Bichri by name, hath lifted up his hand against the king, even against David: deliver him only, and I will depart from the city. And the woman said unto Joab, Behold, his head shall be thrown to thee over the wall.",
+     "ref": "2 Samuel 20:21"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 1%",
+   "scenePos": "47% 0%"
+  },
+  {
+   "slug": "adonijah",
+   "name": "Adonijah",
+   "identity": "He exalted himself, saying, I will be king",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-adonijah.webp",
+   "scene": "assets/img/people/scene-adonijah-altar.webp",
+   "sceneCaption": "He caught hold on the horns of the altar — 1 Kings 1",
+   "ownWords": {
+    "text": "And now I ask one petition of thee, deny me not. And she said unto him, Say on. And he said, Speak, I pray thee, unto Solomon the king, (for he will not say thee nay,) that he give me Abishag the Shunammite to wife.",
+    "ref": "1 Kings 2:16–17"
+   },
+   "hallLine": null,
+   "story": [
+    "Adonijah, the son of Haggith, was a very goodly man whom his father had never crossed or questioned (1 Kings 1:5-6). As David lay old and stricken in years, Adonijah exalted himself, saying in his heart that he would be king: he prepared chariots and horsemen and fifty men to run before him, in his dead brother Absalom's pattern (1 Kings 1:1, 5). Joab the captain and Abiathar the priest joined his party, and he sacrificed sheep and oxen and fat cattle by the stone of Zoheleth, calling his brethren the king's sons to the feast — but Solomon his brother he called not (1 Kings 1:7-10).",
+    "Nathan the prophet and Bathsheba went in to the dying king, and David swore that Solomon should reign after him and sit upon his throne (1 Kings 1:17, 30). While Adonijah's guests were still at the feast, the sound of the trumpet and the shouting for king Solomon reached them from Gihon, and the feast broke up in fear, every man to his way (1 Kings 1:41-49). Adonijah himself fled to the altar and caught hold on its horns, refusing to come down until Solomon swore he would not fall by the sword (1 Kings 1:50-53).",
+    "Solomon spared him on one condition — if he would show himself a worthy man, not one hair of him should fall; but if wickedness were found in him, he should die — and Adonijah bowed and went to his house (1 Kings 1:52-53). After David's death he came to Bathsheba asking her to speak to Solomon for him, that he might be given Abishag the Shunammite to wife (1 Kings 2:16-17). Solomon read the ask for what it was — a second reach at the throne, since Abishag had been brought to his father — and sent Benaiah, who fell upon Adonijah so that he died that day (1 Kings 2:23-25)."
+   ],
+   "verses": [
+    {
+     "text": "Then Adonijah the son of Haggith exalted himself, saying, I will be king: and he prepared him chariots and horsemen, and fifty men to run before him.",
+     "ref": "1 Kings 1:5"
+    },
+    {
+     "text": "And Adonijah feared because of Solomon, and arose, and went, and caught hold on the horns of the altar.",
+     "ref": "1 Kings 1:50"
+    },
+    {
+     "text": "And he said, Speak, I pray thee, unto Solomon the king, (for he will not say thee nay,) that he give me Abishag the Shunammite to wife.",
+     "ref": "1 Kings 2:17"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 35%",
+   "framePos": "50% 36%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "rehoboam",
+   "name": "Rehoboam",
+   "identity": "His little finger split a kingdom",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-rehoboam.webp",
+   "scene": "assets/img/people/scene-rehoboam-shechem.webp",
+   "sceneCaption": "He answered the people roughly — 1 Kings 12",
+   "ownWords": {
+    "text": "And spake to them after the counsel of the young men, saying, My father made your yoke heavy, and I will add to your yoke: my father also chastised you with whips, but I will chastise you with scorpions.",
+    "ref": "1 Kings 12:14"
+   },
+   "hallLine": null,
+   "story": [
+    "Rehoboam, the son of Solomon, went up to Shechem to be made king, for all Israel had come there for the crowning (1 Kings 12:1). Jeroboam, back from his exile in Egypt, led the congregation's ask: Solomon's yoke had been grievous — lighten the service and the yoke, and the people would serve his son (1 Kings 12:3-4). Rehoboam sent them away for three days while he took counsel (1 Kings 12:5).",
+    "The old men who had stood before Solomon counselled softness: speak good words to this people and be a servant unto them, and they would be his servants for ever (1 Kings 12:6-7). But Rehoboam forsook the counsel of the old men and answered with the young men he had grown up with — that his little finger would be thicker than his father's loins, that his father chastised with whips and he would chastise with scorpions (1 Kings 12:8-14). The king answered the people roughly, and the turn was from the Lord, that the word spoken by Ahijah might stand (1 Kings 12:15).",
+    "Israel answered with the old cry — what portion have we in David — and departed to their tents, stoning Adoram the tribute-master when Rehoboam sent him out (1 Kings 12:16-18). Rehoboam fled to Jerusalem and mustered Judah and Benjamin to fight, but the word of God by Shemaiah stopped the war: this thing is from me (1 Kings 12:21-24). He reigned seventeen years in Jerusalem, but Judah did evil in the sight of the Lord under him, building high places and images (1 Kings 14:21-23), and in his fifth year Shishak of Egypt came up and carried away the treasures of the house of the Lord (1 Kings 14:25-26)."
+   ],
+   "verses": [
+    {
+     "text": "And the king answered the people roughly, and forsook the old men’s counsel that they gave him; And spake to them after the counsel of the young men, saying, My father made your yoke heavy, and I will add to your yoke: my father also chastised you with whips, but I will chastise you with scorpions.",
+     "ref": "1 Kings 12:13–14"
+    },
+    {
+     "text": "So when all Israel saw that the king hearkened not unto them, the people answered the king, saying, What portion have we in David? neither have we inheritance in the son of Jesse: to your tents, O Israel: now see to thine own house, David. So Israel departed unto their tents.",
+     "ref": "1 Kings 12:16"
+    },
+    {
+     "text": "And Rehoboam the son of Solomon reigned in Judah. Rehoboam was forty and one years old when he began to reign, and he reigned seventeen years in Jerusalem, the city which the Lord did choose out of all the tribes of Israel, to put his name there. And his mother’s name was Naamah an Ammonitess.",
+     "ref": "1 Kings 14:21"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 4%",
+   "scenePos": "44% 0%"
+  },
+  {
    "slug": "jeroboam",
    "name": "Jeroboam",
    "identity": "He made Israel to sin",
@@ -5337,6 +6088,123 @@
    "cardPos": "50% 15%",
    "framePos": "50% 18%",
    "scenePos": "19% 7%"
+  },
+  {
+   "slug": "ahijah",
+   "name": "Ahijah",
+   "identity": "He tore the cloak into twelve pieces",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ahijah.webp",
+   "scene": "assets/img/people/scene-ahijah-garment.webp",
+   "sceneCaption": "He rent the garment in twelve pieces — 1 Kings 11",
+   "ownWords": {
+    "text": "And he said to Jeroboam, Take thee ten pieces: for thus saith the Lord, the God of Israel, Behold, I will rend the kingdom out of the hand of Solomon, and will give ten tribes to thee:",
+    "ref": "1 Kings 11:31"
+   },
+   "hallLine": null,
+   "story": [
+    "Ahijah the Shilonite was the prophet of Shiloh in the last years of Solomon (1 Kings 11:29). Jeroboam, the young overseer Solomon had set over the burdens of the house of Joseph, went out of Jerusalem, and Ahijah found him in the way in the field, the two of them alone, the prophet wearing a new garment for the meeting (1 Kings 11:26-29).",
+    "Ahijah caught the new garment on him and rent it in twelve pieces, and gave ten to Jeroboam: thus saith the Lord, I will rend the kingdom out of the hand of Solomon and give ten tribes to thee, for the idolatry that had turned the king's heart (1 Kings 11:30-33). One tribe would remain to David's son for David's sake and for Jerusalem's, and Jeroboam's own house would stand only if he walked in God's ways as David did (1 Kings 11:34-38). Solomon sought to kill Jeroboam for the word, and he fled to Egypt until the king died (1 Kings 11:40).",
+    "Years later Jeroboam's son Abijah lay sick, and the king sent his wife disguised to Shiloh to ask the old prophet about the child — but Ahijah's eyes were set by reason of his age, and he could not see (1 Kings 14:2-4). God told him who was coming before she arrived, and the blind prophet met her at the door with heavy tidings: the child would die, and every male of Jeroboam's house would be cut off, for the sins that had made Israel to sin (1 Kings 14:6-16). She arose and came to Tirzah, and as she crossed the threshold of her house, the child died, as he had said (1 Kings 14:17)."
+   ],
+   "verses": [
+    {
+     "text": "And it came to pass at that time when Jeroboam went out of Jerusalem, that the prophet Ahijah the Shilonite found him in the way; and he had clad himself with a new garment; and they two were alone in the field: And Ahijah caught the new garment that was on him, and rent it in twelve pieces: And he said to Jeroboam, Take thee ten pieces: for thus saith the Lord, the God of Israel, Behold, I will rend the kingdom out of the hand of Solomon, and will give ten tribes to thee:",
+     "ref": "1 Kings 11:29–31"
+    },
+    {
+     "text": "And Jeroboam’s wife did so, and arose, and went to Shiloh, and came to the house of Ahijah. But Ahijah could not see; for his eyes were set by reason of his age.",
+     "ref": "1 Kings 14:4"
+    },
+    {
+     "text": "And it was so, when Ahijah heard the sound of her feet, as she came in at the door, that he said, Come in, thou wife of Jeroboam; why feignest thou thyself to be another? for I am sent to thee with heavy tidings.",
+     "ref": "1 Kings 14:6"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 14%",
+   "framePos": "50% 16%",
+   "scenePos": "32% 0%"
+  },
+  {
+   "slug": "asa",
+   "name": "Asa",
+   "identity": "His heart was perfect, his feet diseased",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-asa.webp",
+   "scene": "assets/img/people/scene-asa-mareshah.webp",
+   "sceneCaption": "He cried unto the Lord his God — 2 Chronicles 14",
+   "ownWords": {
+    "text": "And Asa cried unto the Lord his God, and said, Lord, it is nothing with thee to help, whether with many, or with them that have no power: help us, O Lord our God; for we rest on thee, and in thy name we go against this multitude. O Lord, thou art our God; let not man prevail against thee.",
+    "ref": "2 Chronicles 14:11"
+   },
+   "hallLine": null,
+   "story": [
+    "Asa, the son of Abijah, became king of Judah and reigned forty-one years in Jerusalem, doing that which was right in the eyes of the Lord as did David his father (1 Kings 15:9-11). He took away the sodomites out of the land and removed all the idols his fathers had made, and even Maachah his grandmother he removed from being queen because she had made an idol in a grove, which he cut down and burnt (1 Kings 15:12-13). His heart was perfect with the Lord all his days (1 Kings 15:14).",
+    "In his early reign Asa built fenced cities in Judah while the land had rest, saying the land was quiet because they had sought the Lord (2 Chronicles 14:6-7). Then Zerah the Ethiopian came out against him with a host of a thousand thousand and three hundred chariots to Mareshah, and Asa cried unto the Lord his God — it is nothing with thee to help, whether with many or with them that have no power; help us, for we rest on thee (2 Chronicles 14:9-11). The Lord smote the Ethiopians before Asa, and they fled, and Judah carried away very much spoil (2 Chronicles 14:12-13).",
+    "The Spirit of God came upon Azariah to meet the returning king: hear me, Asa — the Lord is with you while ye be with him (2 Chronicles 15:1-2). Asa took courage, put away the abominable idols, renewed the altar, and gathered Judah into a covenant to seek the Lord with all their heart (2 Chronicles 15:8-15). But late in his reign, when Baasha of Israel fortified Ramah against him, Asa bought Ben-hadad of Syria with the treasures of the house of the Lord instead of trusting God, and when Hanani the seer rebuked him he raged and put the seer in prison (2 Chronicles 16:1-10). In the thirty-ninth year he was diseased in his feet, and in his disease he sought not to the Lord, but to the physicians, and slept with his fathers (2 Chronicles 16:12-13)."
+   ],
+   "verses": [
+    {
+     "text": "And Asa did that which was right in the eyes of the Lord, as did David his father. And he took away the sodomites out of the land, and removed all the idols that his fathers had made. And also Maachah his mother, even her he removed from being queen, because she had made an idol in a grove; and Asa destroyed her idol, and burnt it by the brook Kidron. But the high places were not removed: nevertheless Asa’s heart was perfect with the Lord all his days.",
+     "ref": "1 Kings 15:11–14"
+    },
+    {
+     "text": "And Asa cried unto the Lord his God, and said, Lord, it is nothing with thee to help, whether with many, or with them that have no power: help us, O Lord our God; for we rest on thee, and in thy name we go against this multitude. O Lord, thou art our God; let not man prevail against thee.",
+     "ref": "2 Chronicles 14:11"
+    },
+    {
+     "text": "And Asa in the thirty and ninth year of his reign was diseased in his feet, until his disease was exceeding great: yet in his disease he sought not to the Lord, but to the physicians.",
+     "ref": "2 Chronicles 16:12"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 4%",
+   "scenePos": "34% 39%"
+  },
+  {
+   "slug": "zimri",
+   "name": "Zimri",
+   "identity": "Seven days a king, then the fire",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-zimri.webp",
+   "scene": "assets/img/people/scene-zimri-fire.webp",
+   "sceneCaption": "He burnt the king's house over him — 1 Kings 16",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Zimri was the captain of half of the chariots of Elah, king of Israel, the son of Baasha (1 Kings 16:8-9). While Elah was in Tirzah, drinking himself drunk in the house of Arza the steward of his house, Zimri conspired against his master, went in and smote him and killed him, and reigned in his stead (1 Kings 16:9-10).",
+    "As soon as he sat on the throne he did what usurpers did in Israel: he slew all the house of Baasha, leaving him not one male of his kin or his friends (1 Kings 16:11). The record reads it as the word of the Lord fulfilled — the judgment spoken by Jehu the prophet against Baasha for the sins by which he had made Israel to sin (1 Kings 16:12). Zimri reigned seven days in Tirzah (1 Kings 16:15).",
+    "The people encamped against Gibbethon heard that Zimri had conspired and slain the king, and all Israel made Omri, the captain of the host, king that day in the camp (1 Kings 16:16). Omri came up and besieged Tirzah, and when Zimri saw that the city was taken, he went into the palace of the king's house and burnt the king's house over him with fire, and died (1 Kings 16:17-18). So ended the shortest reign in Israel — seven days from the struck king to the fire — and the record closes it with the same charge: for his sins which he sinned in doing evil in the sight of the Lord (1 Kings 16:19)."
+   ],
+   "verses": [
+    {
+     "text": "And his servant Zimri, captain of half his chariots, conspired against him, as he was in Tirzah, drinking himself drunk in the house of Arza steward of his house in Tirzah. And Zimri went in and smote him, and killed him, in the twenty and seventh year of Asa king of Judah, and reigned in his stead.",
+     "ref": "1 Kings 16:9–10"
+    },
+    {
+     "text": "In the twenty and seventh year of Asa king of Judah did Zimri reign seven days in Tirzah. And the people were encamped against Gibbethon, which belonged to the Philistines.",
+     "ref": "1 Kings 16:15"
+    },
+    {
+     "text": "And it came to pass, when Zimri saw that the city was taken, that he went into the palace of the king’s house, and burnt the king’s house over him with fire, and died,",
+     "ref": "1 Kings 16:18"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 0%",
+   "framePos": "50% 2%",
+   "scenePos": "49% 34%"
   },
   {
    "slug": "ahab",
@@ -5425,6 +6293,86 @@
    "cardPos": "50% 25%",
    "framePos": "50% 26%",
    "scenePos": "84% 0%"
+  },
+  {
+   "slug": "naboth",
+   "name": "Naboth",
+   "identity": "He would not sell his fathers' inheritance",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-naboth.webp",
+   "scene": "assets/img/people/scene-naboth-vineyard.webp",
+   "sceneCaption": "The inheritance of my fathers — 1 Kings 21",
+   "ownWords": {
+    "text": "And Naboth said to Ahab, The Lord forbid it me, that I should give the inheritance of my fathers unto thee.",
+    "ref": "1 Kings 21:3"
+   },
+   "hallLine": null,
+   "story": [
+    "Naboth the Jezreelite had a vineyard in Jezreel, hard by the palace of Ahab the king of Samaria (1 Kings 21:1). Ahab came to him with a fair offer: give me thy vineyard, that I may have it for a garden of herbs, because it is near unto my house, and I will give thee a better vineyard, or its worth in money (1 Kings 21:2).",
+    "Naboth refused the king to his face: the Lord forbid it me, that I should give the inheritance of my fathers unto thee (1 Kings 21:3). The land was not a price to him — it was his fathers' inheritance, and it was not his to sell. Ahab went to his house heavy and displeased, lay down upon his bed, turned away his face, and would eat no bread (1 Kings 21:4).",
+    "Jezebel his wife took the matter out of his hands: she wrote letters in Ahab's name, sealed them with his seal, and sent them to the elders and nobles of Naboth's own city, commanding a proclaimed fast and two sons of Belial to witness that Naboth had blasphemed God and the king (1 Kings 21:8-10). The men of his city did as Jezebel sent them, and they carried Naboth forth out of the city and stoned him with stones, that he died (1 Kings 21:11-13). Then Ahab rose to go down to the vineyard to take possession of it — and Elijah the Tishbite was sent to meet him in it, with the word of the Lord for the field that had been bought with a life (1 Kings 21:16-19)."
+   ],
+   "verses": [
+    {
+     "text": "And it came to pass after these things, that Naboth the Jezreelite had a vineyard, which was in Jezreel, hard by the palace of Ahab king of Samaria.",
+     "ref": "1 Kings 21:1"
+    },
+    {
+     "text": "And Naboth said to Ahab, The Lord forbid it me, that I should give the inheritance of my fathers unto thee.",
+     "ref": "1 Kings 21:3"
+    },
+    {
+     "text": "And there came in two men, children of Belial, and sat before him: and the men of Belial witnessed against him, even against Naboth, in the presence of the people, saying, Naboth did blaspheme God and the king. Then they carried him forth out of the city, and stoned him with stones, that he died.",
+     "ref": "1 Kings 21:13"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 1%",
+   "framePos": "50% 5%",
+   "scenePos": "24% 0%"
+  },
+  {
+   "slug": "obadiah-steward",
+   "name": "Obadiah (Ahab's steward)",
+   "identity": "He hid a hundred prophets in a cave",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-obadiah-steward.webp",
+   "scene": "assets/img/people/scene-obadiah-steward-cave.webp",
+   "sceneCaption": "He hid the prophets by fifty in a cave — 1 Kings 18",
+   "ownWords": {
+    "text": "And he said, What have I sinned, that thou wouldest deliver thy servant into the hand of Ahab, to slay me?",
+    "ref": "1 Kings 18:9"
+   },
+   "hallLine": null,
+   "story": [
+    "Obadiah was the governor of Ahab's house, and he feared the Lord greatly (1 Kings 18:3). When Jezebel cut off the prophets of the Lord, Obadiah took an hundred prophets and hid them by fifty in a cave, and fed them with bread and water — keeping God's servants alive inside the court that was killing them (1 Kings 18:4).",
+    "In the third year of the drought Ahab sent Obadiah through the land to find grass for the horses and mules, and as he went, Elijah met him (1 Kings 18:5-7). Obadiah knew him and fell on his face: art thou that my lord Elijah? But the errand terrified him — go, tell thy lord, behold, Elijah is here — for if he carried the word and the Spirit carried Elijah away, Ahab would slay him; and he pleaded his record: it was told my lord what I did when Jezebel slew the prophets of the Lord (1 Kings 18:8-13).",
+    "Elijah swore by the Lord of hosts that he would surely show himself to Ahab that day, and Obadiah went and told his master, and Ahab came to meet the prophet (1 Kings 18:15-16). That meeting set the day of Carmel in motion — the gathering of all Israel and the prophets of Baal to the mountain, and the fire that answered by fire (1 Kings 18:19-20). The steward who had hidden the prophets by fifties in a cave is the hinge the chapter turns on, though his name does not appear again in it."
+   ],
+   "verses": [
+    {
+     "text": "And Ahab called Obadiah, which was the governor of his house. (Now Obadiah feared the Lord greatly: For it was so, when Jezebel cut off the prophets of the Lord, that Obadiah took an hundred prophets, and hid them by fifty in a cave, and fed them with bread and water.)",
+     "ref": "1 Kings 18:3–4"
+    },
+    {
+     "text": "And he said, What have I sinned, that thou wouldest deliver thy servant into the hand of Ahab, to slay me?",
+     "ref": "1 Kings 18:9"
+    },
+    {
+     "text": "So Obadiah went to meet Ahab, and told him: and Ahab went to meet Elijah.",
+     "ref": "1 Kings 18:16"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 1%",
+   "framePos": "50% 4%",
+   "scenePos": "56% 0%"
   },
   {
    "slug": "jehoshaphat",
