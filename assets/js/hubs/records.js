@@ -992,7 +992,7 @@ function heroHtml() {
     <p class="rec-whatitis">${esc(LABEL.whatItIs)}</p>
     <div class="rec-hero-actions">
       <button type="button" class="rec-btn gold" data-scrollto="rec-artists">Meet the artists <span>↗</span></button>
-      <button type="button" class="rec-btn ghost" data-scrollto="rec-releases">The releases</button>
+      <button type="button" class="rec-btn ghost" data-scrollto="rec-releases">The albums</button>
     </div>
     <p class="rec-hero-note">The sound is real. The roster is signed. <b>✦</b> Proverbs 16:3</p>
   </section>`;
@@ -1397,7 +1397,7 @@ function albumCardHtml(album) {
 }
 
 function albumCardsHtml() {
-  return ALBUMS.map(albumCardHtml).join('');
+  return [...ALBUMS].sort((a, b) => (a.slug === 'the-one' ? 0 : 1) - (b.slug === 'the-one' ? 0 : 1)).map(albumCardHtml).join('');
 }
 
 function wireAlbumNav(root) {
@@ -1443,7 +1443,7 @@ async function renderHub(root, { player } = {}) {
     <p class="rec-kicker"><span>The Label</span><span class="hair"></span><span class="tag">163FR Catalog</span></p>
     <nav class="rec-subnav" aria-label="On this page">
       <button type="button" data-scrollto="rec-artists">The Artists</button>
-      <button type="button" data-scrollto="rec-releases">The Releases</button>
+      <button type="button" data-scrollto="rec-releases">The Albums</button>
       <button type="button" data-scrollto="rec-sound">The Sounds</button>
       <button type="button" data-scrollto="rec-story">The Story</button>
       <button type="button" data-scrollto="rec-submit">Introduce Yourself</button>
@@ -1451,9 +1451,8 @@ async function renderHub(root, { player } = {}) {
     ${heroHtml()}
     <div class="rec-sechead reveal" id="rec-artists"><span class="no">01 / The Artists</span><h2>Signed to <em>the house.</em></h2><p>The founding duo first — then every act on the roster, in catalog order. Faces up front: this is who the label sounds like.</p></div>
     ${artistsHtml()}
-    <div class="rec-sechead reveal" id="rec-releases"><span class="no">02 / The Releases</span><h2>The <em>records.</em></h2><p>Filed in catalog order, states stated plainly — a record plays here when its master is live, and not a moment before.</p></div>
+    <div class="rec-sechead reveal" id="rec-releases"><span class="no">02 / The Albums</span><h2>The <em>albums.</em></h2><p>Every song this house makes lives on an album — tap one to open it. The songs are on the album&rsquo;s page, in order, ready to play.</p></div>
     ${albumCardsHtml()}
-    <div id="rec-releases-list">${releasesHtml()}</div>
     <div class="rec-sechead reveal" id="rec-sound"><span class="no">03 / The Sounds</span><h2>We don&rsquo;t do <em>one</em> <span class="outl">sound.</span></h2><p>God never made everybody sound the same. Why should a label? These are the sounds this label is building toward — tap one to explore it, and if it&rsquo;s yours, the door below opens with your lane already chosen.</p></div>
     ${soundHtml()}
     ${breakHtml()}
