@@ -7719,6 +7719,163 @@
    "scenePos": "39% 0%"
   },
   {
+   "slug": "jehoiakim",
+   "name": "Jehoiakim",
+   "identity": "He cut the scroll and burned it",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jehoiakim.webp",
+   "scene": "assets/img/people/scene-jehoiakim-scroll.webp",
+   "sceneCaption": "He cut it with the penknife, and cast it into the fire — Jeremiah 36",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Jehoiakim was the son of Josiah, and Pharaoh Necho made him king in his father's place after taking Jehoahaz captive to Egypt, changing his name from Eliakim (2 Kings 23:33-34). He was twenty-five years old when he began to reign, and he reigned eleven years in Jerusalem, and did that which was evil in the sight of the Lord, according to all that his fathers had done (2 Kings 23:36-37). To pay the silver and gold Pharaoh demanded, he taxed the land, exacting the money of every man according to his taxation (2 Kings 23:35).",
+    "In his days Nebuchadnezzar king of Babylon came up, and Jehoiakim became his servant three years; then he turned and rebelled against him (2 Kings 24:1). And the Lord sent against him bands of the Chaldees, and bands of the Syrians, and bands of the Moabites, and bands of the children of Ammon, to destroy Judah, according to the word the Lord had spoken by his prophets (2 Kings 24:2-3). The kingdom his father had served God in was being unmade around him, and the king rebelled in the middle of it.",
+    "In the fourth year of his reign the word of the Lord came to Jeremiah, and Baruch wrote it in a roll and read it in the house of the Lord (Jeremiah 36:1-8). When the roll was read before the king in the winter house, he sat before the fire on the hearth, and as Jehudi read three or four leaves, the king cut it with the penknife and cast it into the fire, until all the roll was consumed (Jeremiah 36:22-23). His princes had pleaded with him not to burn it, but he would not hear them, and he commanded Jeremiah and Baruch to be taken — but the Lord hid them (Jeremiah 36:25-26). So Jehoiakim slept with his fathers, and Jehoiachin his son reigned in his stead (2 Kings 24:6)."
+   ],
+   "verses": [
+    {
+     "text": "And he did that which was evil in the sight of the Lord, according to all that his fathers had done.",
+     "ref": "2 Kings 23:37"
+    },
+    {
+     "text": "In his days Nebuchadnezzar king of Babylon came up, and Jehoiakim became his servant three years: then he turned and rebelled against him.",
+     "ref": "2 Kings 24:1"
+    },
+    {
+     "text": "And it came to pass, that when Jehudi had read three or four leaves, he cut it with the penknife, and cast it into the fire that was on the hearth, until all the roll was consumed in the fire that was on the hearth.",
+     "ref": "Jeremiah 36:23"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 2%",
+   "framePos": "50% 5%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "zedekiah",
+   "name": "Zedekiah",
+   "identity": "He asked in secret, and feared to obey",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-zedekiah.webp",
+   "scene": "assets/img/people/scene-zedekiah-jericho.webp",
+   "sceneCaption": "He was taken in the plains of Jericho — 2 Kings 25",
+   "ownWords": {
+    "text": "Then Zedekiah the king sent, and took him out: and the king asked him secretly in his house, and said, Is there any word from the Lord? And Jeremiah said, There is: for, said he, thou shalt be delivered into the hand of the king of Babylon.",
+    "ref": "Jeremiah 37:17"
+   },
+   "hallLine": null,
+   "story": [
+    "Zedekiah was the son of Josiah, and Nebuchadnezzar made him king in the room of Jehoiachin, changing his name from Mattaniah (2 Kings 24:17). He was twenty-one years old when he began to reign, and he reigned eleven years in Jerusalem, and did evil in the sight of the Lord (2 Kings 24:18-19). For all the oath he had sworn to Babylon, he rebelled against the king of Babylon (2 Kings 24:20), and the last king of Judah set the city on the road to its end.",
+    "Twice in the siege he reached for the word of the Lord he would not obey. He sent messengers asking Jeremiah to pray for them (Jeremiah 37:3), and later called the prophet to the king's house and asked him in secret whether there was any word from the Lord (Jeremiah 37:17). In a second secret audience Jeremiah told him plainly that if he would go forth to the king of Babylon's princes, his soul would live and the city would not be burned — but Zedekiah answered that he feared the Jews who had already fallen away to the Chaldeans (Jeremiah 38:17-19). He heard the truth twice, and fear decided for him.",
+    "In the eleventh year the city was broken up, and Zedekiah fled by night by the way of the gate between two walls, and the army of the Chaldees pursued after him and overtook him in the plains of Jericho (2 Kings 25:4-5). They brought him to Nebuchadnezzar at Riblah, where they slew his sons before his eyes and put out his eyes, and bound him with fetters of brass and carried him to Babylon (2 Kings 25:6-7; Jeremiah 39:6-7). The last sight the last king of Judah ever saw was the judgment he had been warned of in secret."
+   ],
+   "verses": [
+    {
+     "text": "Zedekiah was twenty and one years old when he began to reign, and he reigned eleven years in Jerusalem. And his mother’s name was Hamutal, the daughter of Jeremiah of Libnah.",
+     "ref": "2 Kings 24:18"
+    },
+    {
+     "text": "Then said Jeremiah unto Zedekiah, Thus saith the Lord, the God of hosts, the God of Israel; If thou wilt assuredly go forth unto the king of Babylon’s princes, then thy soul shall live, and this city shall not be burned with fire; and thou shalt live, and thine house:",
+     "ref": "Jeremiah 38:17"
+    },
+    {
+     "text": "Moreover he put out Zedekiah’s eyes, and bound him with chains, to carry him to Babylon.",
+     "ref": "Jeremiah 39:7"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 12%",
+   "framePos": "50% 14%",
+   "scenePos": "47% 2%"
+  },
+  {
+   "slug": "gedaliah",
+   "name": "Gedaliah",
+   "identity": "The governor slain at Mizpah",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-gedaliah.webp",
+   "scene": "assets/img/people/scene-gedaliah-mizpah.webp",
+   "sceneCaption": "He sware to them at Mizpah — Jeremiah 40",
+   "ownWords": {
+    "text": "And Gedaliah the son of Ahikam the son of Shaphan sware unto them and to their men, saying, Fear not to serve the Chaldeans: dwell in the land, and serve the king of Babylon, and it shall be well with you.",
+    "ref": "Jeremiah 40:9"
+   },
+   "hallLine": null,
+   "story": [
+    "When Nebuchadnezzar had carried Jerusalem captive, he set Gedaliah the son of Ahikam over the cities of Judah and the poor of the people who were left in the land (Jeremiah 40:5-7). The captains of the forces in the fields heard of it and came to him at Mizpah, and the remnant of Judah began to gather back to the one man Babylon trusted with what was left (Jeremiah 40:7-8).",
+    "Gedaliah sware to the captains and their men that they need not fear to serve the Chaldeans: dwell in the land, he told them, and serve the king of Babylon, and it would be well with them — and he bade them gather wine and summer fruits and oil, and dwell in the cities they had taken (Jeremiah 40:9-10). Jews who had fled to Moab and Ammon and Edom heard of the remnant and came back to Mizpah, and gathered wine and summer fruits very much (Jeremiah 40:11-12). For a few months the land had a governor, a harvest, and a peace.",
+    "Johanan the son of Kareah warned him that Baalis the king of the Ammonites had sent Ishmael the son of Nethaniah to slay him, but Gedaliah believed him not (Jeremiah 40:13-14). When Johanan offered to go and slay Ishmael in secret, Gedaliah forbade him, saying that he spoke falsely of Ishmael (Jeremiah 40:15-16). In the seventh month Ishmael came to Mizpah with ten men and ate bread with him there — and rose up and slew Gedaliah, and the Jews and the Chaldeans who were with him (Jeremiah 41:1-3). The governor's trust was his undoing, and the remnant's peace died with him."
+   ],
+   "verses": [
+    {
+     "text": "Now when all the captains of the forces which were in the fields, even they and their men, heard that the king of Babylon had made Gedaliah the son of Ahikam governor in the land, and had committed unto him men, and women, and children, and of the poor of the land, of them that were not carried away captive to Babylon;",
+     "ref": "Jeremiah 40:7"
+    },
+    {
+     "text": "And Gedaliah the son of Ahikam the son of Shaphan sware unto them and to their men, saying, Fear not to serve the Chaldeans: dwell in the land, and serve the king of Babylon, and it shall be well with you.",
+     "ref": "Jeremiah 40:9"
+    },
+    {
+     "text": "Then arose Ishmael the son of Nethaniah, and the ten men that were with him, and smote Gedaliah the son of Ahikam the son of Shaphan with the sword, and slew him, whom the king of Babylon had made governor over the land.",
+     "ref": "Jeremiah 41:2"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 6%",
+   "framePos": "50% 9%",
+   "scenePos": "72% 0%"
+  },
+  {
+   "slug": "ishmael-nethaniah",
+   "name": "Ishmael (son of Nethaniah)",
+   "identity": "His sword ended the remnant's peace",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ishmael-nethaniah.webp",
+   "scene": "assets/img/people/scene-ishmael-nethaniah-meeting.webp",
+   "sceneCaption": "He went forth to meet them, weeping as he went — Jeremiah 41",
+   "ownWords": {
+    "text": "And Ishmael the son of Nethaniah went forth from Mizpah to meet them, weeping all along as he went: and it came to pass, as he met them, he said unto them, Come to Gedaliah the son of Ahikam.",
+    "ref": "Jeremiah 41:6"
+   },
+   "hallLine": null,
+   "story": [
+    "Ishmael the son of Nethaniah was of the seed royal, one of the king's own line left behind in a land ruled by others (Jeremiah 41:1). Johanan the son of Kareah told Gedaliah at Mizpah what was already set in motion: Baalis the king of the Ammonites had sent Ishmael to take the governor's life (Jeremiah 40:14). The warning was spoken plainly, and refused — and Ishmael came on toward Mizpah with ten men, as a guest.",
+    "He ate bread with Gedaliah at Mizpah, and then he and his ten men rose up and smote Gedaliah with the sword, and slew the Jews and the Chaldeans who were found with him (Jeremiah 41:1-3). On the second day after he had slain Gedaliah, when no man knew it, eighty men came from Shechem, from Shiloh and from Samaria with offerings for the house of the Lord, weeping as they came — and Ishmael went out to meet them weeping as he went, inviting them in to Gedaliah (Jeremiah 41:4-6). He slew them also, and cast them into the pit (Jeremiah 41:7).",
+    "Then he carried away captive all the residue of the people at Mizpah, even the king's daughters, and departed toward the Ammonites (Jeremiah 41:10). Johanan and the captains pursued him and overtook him by the great waters of Gibeon, and all the people he had taken turned back and went to Johanan (Jeremiah 41:11-14). But Ishmael escaped from Johanan with eight men, and went to the Ammonites (Jeremiah 41:15). The record leaves him there — the man whose sword ended the remnant's one brief peace."
+   ],
+   "verses": [
+    {
+     "text": "Then arose Ishmael the son of Nethaniah, and the ten men that were with him, and smote Gedaliah the son of Ahikam the son of Shaphan with the sword, and slew him, whom the king of Babylon had made governor over the land.",
+     "ref": "Jeremiah 41:2"
+    },
+    {
+     "text": "And Ishmael the son of Nethaniah went forth from Mizpah to meet them, weeping all along as he went: and it came to pass, as he met them, he said unto them, Come to Gedaliah the son of Ahikam.",
+     "ref": "Jeremiah 41:6"
+    },
+    {
+     "text": "But when Johanan the son of Kareah, and all the captains of the forces that were with him, heard of all the evil that Ishmael the son of Nethaniah had done,",
+     "ref": "Jeremiah 41:11"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 5%",
+   "framePos": "50% 8%",
+   "scenePos": "50% 0%"
+  },
+  {
    "slug": "nebuchadnezzar",
    "name": "Nebuchadnezzar",
    "identity": "The king who ate grass like an ox",
@@ -7903,6 +8060,86 @@
    "scenePos": "45% 0%"
   },
   {
+   "slug": "belshazzar",
+   "name": "Belshazzar",
+   "identity": "Weighed in the balances, and found wanting",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-belshazzar.webp",
+   "scene": "assets/img/people/scene-belshazzar-writing.webp",
+   "sceneCaption": "The fingers of a man's hand wrote over against the candlestick — Daniel 5",
+   "ownWords": {
+    "text": "The king cried aloud to bring in the astrologers, the Chaldeans, and the soothsayers. And the king spake, and said to the wise men of Babylon, Whosoever shall read this writing, and shew me the interpretation thereof, shall be clothed with scarlet, and have a chain of gold about his neck, and shall be the third ruler in the kingdom.",
+    "ref": "Daniel 5:7"
+   },
+   "hallLine": null,
+   "story": [
+    "Belshazzar the king made a great feast to a thousand of his lords, and drank wine before the thousand (Daniel 5:1). In the taste of the wine he commanded the golden and silver vessels that had been taken out of the temple at Jerusalem to be brought, and the king and his princes, his wives and his concubines, drank in them (Daniel 5:2-3). They drank wine, and praised the gods of gold, and of silver, of brass, of iron, of wood, and of stone (Daniel 5:4).",
+    "In the same hour came forth fingers of a man's hand, and wrote over against the candlestick upon the plaster of the wall of the king's palace — and the king saw the part of the hand that wrote (Daniel 5:5). Then his countenance was changed in him, and his thoughts troubled him, so that the joints of his loins were loosed, and his knees smote one against another (Daniel 5:6). He cried aloud for the astrologers and the Chaldeans and the soothsayers, promising scarlet and a chain of gold to any man who could read the writing — and none of them could (Daniel 5:7-8).",
+    "The queen remembered Daniel, and he was brought in, and he set the king's feast against his father's humbling: Nebuchadnezzar's heart had been lifted up, and he was deposed from his throne until he knew that the most high God ruled in the kingdom of men — and Belshazzar, who knew all this, had not humbled his heart (Daniel 5:18-22). Then he read the writing: God hath numbered thy kingdom, and finished it; thou art weighed in the balances, and art found wanting; thy kingdom is divided, and given to the Medes and Persians (Daniel 5:25-28). That night was Belshazzar the king of the Chaldeans slain, and Darius the Median took the kingdom (Daniel 5:30-31)."
+   ],
+   "verses": [
+    {
+     "text": "Belshazzar the king made a great feast to a thousand of his lords, and drank wine before the thousand.",
+     "ref": "Daniel 5:1"
+    },
+    {
+     "text": "And this is the writing that was written, MENE, MENE, TEKEL, UPHARSIN.",
+     "ref": "Daniel 5:25"
+    },
+    {
+     "text": "In that night was Belshazzar the king of the Chaldeans slain.",
+     "ref": "Daniel 5:30"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 3%",
+   "framePos": "50% 6%",
+   "scenePos": "0% 26%"
+  },
+  {
+   "slug": "darius-the-mede",
+   "name": "Darius the Mede",
+   "identity": "He spent the night fasting at the den",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-darius-the-mede.webp",
+   "scene": "assets/img/people/scene-darius-the-mede-den.webp",
+   "sceneCaption": "He rose very early in the morning, and went in haste unto the den — Daniel 6",
+   "ownWords": {
+    "text": "Then the king commanded, and they brought Daniel, and cast him into the den of lions. Now the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee.",
+    "ref": "Daniel 6:16"
+   },
+   "hallLine": null,
+   "story": [
+    "Darius the Mede took the kingdom when Belshazzar was slain, and in the first year of his reign the prophet Daniel was already high in his court (Daniel 6:1-2; 9:1). He set over the kingdom a hundred and twenty princes, and over them three presidents, of whom Daniel was first, because an excellent spirit was in him — and the king thought to set him over the whole realm (Daniel 6:1-3).",
+    "The presidents and princes, who could find no fault in Daniel, had the king establish a decree: that whosoever asked a petition of any God or man for thirty days, save of the king, would be cast into the den of lions — and Darius signed the writing, according to the law of the Medes and Persians, which altereth not (Daniel 6:7-9). When the men brought Daniel's praying before him, the king was sore displeased with himself, and set his heart on Daniel to deliver him, and laboured till the going down of the sun to deliver him (Daniel 6:14). The law he had signed would not bend, and he knew it.",
+    "He commanded Daniel cast into the den, and spoke the hope he could not perform: thy God, whom thou servest continually, he will deliver thee (Daniel 6:16). The king went to his palace and passed the night fasting; neither were instruments of music brought before him, and his sleep went from him (Daniel 6:18). Very early in the morning he rose and went in haste to the den, and cried with a lamentable voice, asking whether Daniel's God had been able to deliver him — and Daniel answered from the den that God had sent his angel and shut the lions' mouths (Daniel 6:19-22). Darius then made a decree to all his dominion, that men tremble and fear before the God of Daniel, for he is the living God (Daniel 6:25-26)."
+   ],
+   "verses": [
+    {
+     "text": "Then the king commanded, and they brought Daniel, and cast him into the den of lions. Now the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee.",
+     "ref": "Daniel 6:16"
+    },
+    {
+     "text": "And when he came to the den, he cried with a lamentable voice unto Daniel: and the king spake and said to Daniel, O Daniel, servant of the living God, is thy God, whom thou servest continually, able to deliver thee from the lions?",
+     "ref": "Daniel 6:20"
+    },
+    {
+     "text": "I make a decree, That in every dominion of my kingdom men tremble and fear before the God of Daniel: for he is the living God, and stedfast for ever, and his kingdom that which shall not be destroyed, and his dominion shall be even unto the end.",
+     "ref": "Daniel 6:26"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 12%",
+   "framePos": "50% 14%",
+   "scenePos": "19% 0%"
+  },
+  {
    "slug": "mordecai",
    "name": "Mordecai",
    "identity": "He would not bow, and the gallows turned",
@@ -7989,6 +8226,329 @@
    "cardPos": "50% 48%",
    "framePos": "50% 48%",
    "scenePos": "91% 40%"
+  },
+  {
+   "slug": "ahasuerus",
+   "name": "Ahasuerus",
+   "identity": "His sceptre meant life or death",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ahasuerus.webp",
+   "scene": "assets/img/people/scene-ahasuerus-sceptre.webp",
+   "sceneCaption": "The king held out the golden sceptre — Esther 5",
+   "ownWords": {
+    "text": "Then said the king unto her, What wilt thou, queen Esther? and what is thy request? it shall be even given thee to the half of the kingdom.",
+    "ref": "Esther 5:3"
+   },
+   "hallLine": null,
+   "story": [
+    "Ahasuerus reigned from India unto Ethiopia, over a hundred and seven and twenty provinces, and sat on the throne of his kingdom in Shushan the palace (Esther 1:1-2). In the third year of his reign he made a feast unto all his princes and servants, showing the riches of his glorious kingdom for a hundred and fourscore days, and after it a seven-day feast in the court of the garden for all the people (Esther 1:3-5). No throne on earth stood higher, and no man's word in it carried further.",
+    "On the seventh day, when his heart was merry with wine, he commanded queen Vashti to be brought before him with the crown royal, and she refused to come — and on Memucan's counsel the decree went out that she should come no more before the king, and that her royal estate be given to another (Esther 1:10-12, 19). The king afterwards took Esther to wife and set the royal crown upon her head, and loved her above all the women (Esther 2:17). He gave his signet ring to Haman, and letters were sealed with it for the destruction of the Jews in every province (Esther 3:10-12).",
+    "Twice at Esther's banquets the king asked what her petition was, promising it to the half of the kingdom (Esther 5:3; 7:2). In the night between them he could not sleep, and commanded the book of the records of the chronicles to be read before him — and found Mordecai's unrewarded loyalty, and had Haman honour him in the street (Esther 6:1-11). When Esther made her people known and Haman's plot was uncovered, the king's wrath turned: Haman was hanged on the gallows he had prepared for Mordecai, and the king's ring passed to Mordecai, who wrote the counter-decree in the king's name (Esther 7:9-10; 8:2, 8-10). The sceptre that meant death to approach uncalled had become, in the same hand, the instrument of a people's deliverance."
+   ],
+   "verses": [
+    {
+     "text": "On the seventh day, when the heart of the king was merry with wine, he commanded Mehuman, Biztha, Harbona, Bigtha, and Abagtha, Zethar, and Carcas, the seven chamberlains that served in the presence of Ahasuerus the king,",
+     "ref": "Esther 1:10"
+    },
+    {
+     "text": "Then said the king unto her, What wilt thou, queen Esther? and what is thy request? it shall be even given thee to the half of the kingdom.",
+     "ref": "Esther 5:3"
+    },
+    {
+     "text": "Then the king returned out of the palace garden into the place of the banquet of wine; and Haman was fallen upon the bed whereon Esther was. Then said the king, Will he force the queen also before me in the house? As the word went out of the king’s mouth, they covered Haman’s face.",
+     "ref": "Esther 7:8"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 6%",
+   "framePos": "50% 9%",
+   "scenePos": "69% 0%"
+  },
+  {
+   "slug": "vashti",
+   "name": "Vashti",
+   "identity": "The queen who refused the king's command",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-vashti.webp",
+   "scene": "assets/img/people/scene-vashti-feast.webp",
+   "sceneCaption": "She made a feast for the women in the royal house — Esther 1",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Vashti the queen made a feast for the women in the royal house which belonged to king Ahasuerus, in the days when the king was feasting all his princes and servants at Shushan (Esther 1:9; 1:3-5). She presided over her own court, in her own rooms, while the king showed the riches of his kingdom to the men — a queen with a household and a feast of her own.",
+    "On the seventh day, when the heart of the king was merry with wine, he commanded his chamberlains to bring Vashti the queen before the king with the crown royal, to show the people and the princes her beauty, for she was fair to look on (Esther 1:10-11). But the queen refused to come at the king's commandment by his chamberlains — and the king was very wroth, and his anger burned in him (Esther 1:12). The record gives her no speech and no reason; it gives only the refusal, and lets it stand.",
+    "The king asked his wise men what should be done, and Memucan answered before them all that Vashti had done wrong not only to the king but to every prince and people in the provinces — and advised that her royal estate be given to another who was better than she (Esther 1:13-20). The king did according to Memucan's word, and letters were sent into every province, that Vashti should come no more before the king (Esther 1:21-22). Her place stood empty at the head of the story — and everything that follows in the book of Esther follows from a queen who would not come."
+   ],
+   "verses": [
+    {
+     "text": "Also Vashti the queen made a feast for the women in the royal house which belonged to king Ahasuerus.",
+     "ref": "Esther 1:9"
+    },
+    {
+     "text": "But the queen Vashti refused to come at the king’s commandment by his chamberlains: therefore was the king very wroth, and his anger burned in him.",
+     "ref": "Esther 1:12"
+    },
+    {
+     "text": "If it please the king, let there go a royal commandment from him, and let it be written among the laws of the Persians and the Medes, that it be not altered, That Vashti come no more before king Ahasuerus; and let the king give her royal estate unto another that is better than she.",
+     "ref": "Esther 1:19"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 5%",
+   "framePos": "50% 8%",
+   "scenePos": "51% 41%"
+  },
+  {
+   "slug": "zerubbabel",
+   "name": "Zerubbabel",
+   "identity": "His hands laid the foundation",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-zerubbabel.webp",
+   "scene": "assets/img/people/scene-zerubbabel-foundation.webp",
+   "sceneCaption": "His hands laid the foundation of this house — Zechariah 4",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Zerubbabel the son of Shealtiel, of the seed of David through Jehoiachin, came up from Babylon at the head of the first return, in the company that numbered its families, its priests and its singers in the register of the return (Ezra 2:1-2). He was governor of Judah (Haggai 1:1), and with Jeshua the high priest he led the people who had come out of the captivity back to Jerusalem and Judah, every one unto his city (Ezra 2:1-2; 3:2).",
+    "In the second month of the second year of their coming, Zerubbabel and Jeshua set the Levites over the work of the house of the Lord, and the builders laid the foundation of the temple; the priests in their apparel with trumpets and the Levites with cymbals praised the Lord, and all the people shouted with a great shout, while the ancient men who had seen the first house wept with a loud voice (Ezra 3:8-13). When the work stopped under the adversaries and the decree of Artaxerxes, the prophesying of Haggai and Zechariah stirred Zerubbabel and Jeshua to rise and begin again to build the house of God (Ezra 4:24; 5:1-2).",
+    "The word of the Lord came to Zerubbabel by Haggai: yet once, it is a little while, and God would shake the heavens and the earth, and in that day he would take Zerubbabel his servant and make him as a signet, for he had chosen him (Haggai 2:6-7; 2:21-23). And Zechariah heard the word for the governor who had begun the work: not by might, nor by power, but by my Spirit; the hands of Zerubbabel had laid the foundation of the house, and his hands should also finish it, and the plummet should be in his hand amid shoutings of grace unto it (Zechariah 4:6-10). The house was finished in the sixth year of Darius, and the dedication was kept with joy (Ezra 6:14-16)."
+   ],
+   "verses": [
+    {
+     "text": "Now in the second year of their coming unto the house of God at Jerusalem, in the second month, began Zerubbabel the son of Shealtiel, and Jeshua the son of Jozadak, and the remnant of their brethren the priests and the Levites, and all they that were come out of the captivity unto Jerusalem; and appointed the Levites, from twenty years old and upward, to set forward the work of the house of the Lord.",
+     "ref": "Ezra 3:8"
+    },
+    {
+     "text": "Then rose up Zerubbabel the son of Shealtiel, and Jeshua the son of Jozadak, and began to build the house of God which is at Jerusalem: and with them were the prophets of God helping them.",
+     "ref": "Ezra 5:2"
+    },
+    {
+     "text": "In that day, saith the Lord of hosts, will I take thee, O Zerubbabel, my servant, the son of Shealtiel, saith the Lord, and will make thee as a signet: for I have chosen thee, saith the Lord of hosts.",
+     "ref": "Haggai 2:23"
+    },
+    {
+     "text": "The hands of Zerubbabel have laid the foundation of this house; his hands shall also finish it; and thou shalt know that the Lord of hosts hath sent me unto you.",
+     "ref": "Zechariah 4:9"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 22%",
+   "framePos": "50% 24%",
+   "scenePos": "21% 0%"
+  },
+  {
+   "slug": "joshua-high-priest",
+   "name": "Joshua (son of Jehozadak)",
+   "identity": "Filthy garments exchanged for clean",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-joshua-high-priest.webp",
+   "scene": "assets/img/people/scene-joshua-high-priest-garments.webp",
+   "sceneCaption": "Filthy garments exchanged for clean — Zechariah 3",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Joshua the son of Jozadak — Jehozadak, who went into captivity when Judah was carried away — stood with Zerubbabel at the head of the return, and the register of the company names him among the priests who came up (Ezra 2:2). He and his brethren the priests rose with Zerubbabel and builded the altar of the God of Israel, to offer burnt offerings thereon, before the foundation of the temple was laid (Ezra 3:2-3).",
+    "When the foundation was laid, Joshua's sons and brethren the Levites stood appointed over the work (Ezra 3:8-9); and when the adversaries stopped the building, Joshua rose with Zerubbabel under the prophesying of Haggai and Zechariah and began again to build the house of God, and the eye of their God was upon the elders of the Jews, so that the work could not be made to cease (Ezra 5:1-2; 5:5). Haggai's first word came to Zerubbabel and to Joshua the high priest together, and Joshua with all the remnant obeyed the voice of the Lord, and the Lord stirred up their spirit, and they came and did work in the house (Haggai 1:1; 1:12-14).",
+    "Zechariah saw Joshua the high priest standing before the angel of the Lord, clothed with filthy garments, with Satan standing at his right hand to resist him; and the Lord rebuked Satan, and caused the filthy garments to be taken away, and set a fair mitre upon his head and clothed him with change of raiment, charging him to walk in his ways and keep his charge (Zechariah 3:1-7). Afterward a crown of silver and gold was made and set in the temple of the Lord for a memorial, and Joshua and his fellows were named men wondered at, a sign of the Branch to come (Zechariah 6:11-15; 3:8)."
+   ],
+   "verses": [
+    {
+     "text": "And he answered and spake unto those that stood before him, saying, Take away the filthy garments from him. And unto him he said, Behold, I have caused thine iniquity to pass from thee, and I will clothe thee with change of raiment.",
+     "ref": "Zechariah 3:4"
+    },
+    {
+     "text": "Thus saith the Lord of hosts; If thou wilt walk in my ways, and if thou wilt keep my charge, then thou shalt also judge my house, and shalt also keep my courts, and I will give thee places to walk among these that stand by.",
+     "ref": "Zechariah 3:7"
+    },
+    {
+     "text": "Then take silver and gold, and make crowns, and set them upon the head of Joshua the son of Josedech, the high priest;",
+     "ref": "Zechariah 6:11"
+    },
+    {
+     "text": "And the Lord stirred up the spirit of Zerubbabel the son of Shealtiel, governor of Judah, and the spirit of Joshua the son of Josedech, the high priest, and the spirit of all the remnant of the people; and they came and did work in the house of the Lord of hosts, their God,",
+     "ref": "Haggai 1:14"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 11%",
+   "framePos": "50% 13%",
+   "scenePos": "52% 0%"
+  },
+  {
+   "slug": "sanballat",
+   "name": "Sanballat",
+   "identity": "He mocked the wall, and could not stop it",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-sanballat.webp",
+   "scene": "assets/img/people/scene-sanballat-mockery.webp",
+   "sceneCaption": "He mocked the Jews — Nehemiah 4",
+   "ownWords": {
+    "text": "And he spake before his brethren and the army of Samaria, and said, What do these feeble Jews? will they fortify themselves? will they sacrifice? will they make an end in a day? will they revive the stones out of the heaps of the rubbish which are burned?",
+    "ref": "Nehemiah 4:2"
+   },
+   "hallLine": null,
+   "story": [
+    "Sanballat the Horonite heard, with Tobiah the Ammonite, that there was come a man to seek the welfare of the children of Israel, and it grieved them exceedingly (Nehemiah 2:10). When Nehemiah came to Jerusalem with the king's letters and told the hand of God upon him and the king's words, Sanballat and Tobiah and Geshem laughed the builders to scorn and despised them, and accused them of rebelling against the king (Nehemiah 2:19-20).",
+    "When Sanballat heard that the wall was builded, he was very wroth and took great indignation, and mocked the Jews before his brethren and the army of Samaria, asking what these feeble Jews did — would they fortify themselves, would they sacrifice, would they revive the stones out of the heaps of rubbish which are burned (Nehemiah 4:1-2). He conspired with Tobiah and the Arabians and the Ammonites and the Ashdodites to come and fight against Jerusalem, and the building went on with a weapon in one hand because of him (Nehemiah 4:7-9; 4:16-18).",
+    "Four times Sanballat sent to Nehemiah to meet together in the villages of the plain of Ono, thinking to do him mischief, and the fifth time he sent an open letter charging that Nehemiah builded the wall to make himself a king, and he hired a prophet to make Nehemiah afraid; but the wall was finished in fifty and two days, and the heathen perceived that the work was wrought of God (Nehemiah 6:2-16). In the end Nehemiah chased from him a grandson of the high priest who had married Sanballat's daughter, and prayed God to remember Sanballat and Tobiah according to their works (Nehemiah 13:28; 6:14)."
+   ],
+   "verses": [
+    {
+     "text": "But when Sanballat the Horonite, and Tobiah the servant, the Ammonite, and Geshem the Arabian, heard it, they laughed us to scorn, and despised us, and said, What is this thing that ye do? will ye rebel against the king?",
+     "ref": "Nehemiah 2:19"
+    },
+    {
+     "text": "But it came to pass, that when Sanballat heard that we builded the wall, he was wroth, and took great indignation, and mocked the Jews. And he spake before his brethren and the army of Samaria, and said, What do these feeble Jews? will they fortify themselves? will they sacrifice? will they make an end in a day? will they revive the stones out of the heaps of the rubbish which are burned?",
+     "ref": "Nehemiah 4:1–2"
+    },
+    {
+     "text": "Now it came to pass, when Sanballat, and Tobiah, and Geshem the Arabian, and the rest of our enemies, heard that I had builded the wall, and that there was no breach left therein; (though at that time I had not set up the doors upon the gates;) That Sanballat and Geshem sent unto me, saying, Come, let us meet together in some one of the villages in the plain of Ono. But they thought to do me mischief.",
+     "ref": "Nehemiah 6:1–2"
+    },
+    {
+     "text": "And one of the sons of Joiada, the son of Eliashib the high priest, was son in law to Sanballat the Horonite: therefore I chased him from me.",
+     "ref": "Nehemiah 13:28"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 7%",
+   "framePos": "50% 10%",
+   "scenePos": "29% 0%"
+  },
+  {
+   "slug": "tobiah",
+   "name": "Tobiah",
+   "identity": "The enemy given a room in the temple",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-tobiah.webp",
+   "scene": "assets/img/people/scene-tobiah-chamber.webp",
+   "sceneCaption": "His goods cast out of the chamber — Nehemiah 13",
+   "ownWords": {
+    "text": "Now Tobiah the Ammonite was by him, and he said, Even that which they build, if a fox go up, he shall even break down their stone wall.",
+    "ref": "Nehemiah 4:3"
+   },
+   "hallLine": null,
+   "story": [
+    "Tobiah the Ammonite stood close beside Sanballat when the building of the wall was mocked, and added his own taunt to the scorn: even that which they build, he said, if a fox go up, he shall even break down their stone wall (Nehemiah 4:1-3). The builders answered not with words but with prayer and a watch, and the wall rose with the labourers bearing burdens and holding weapons because of the enemy (Nehemiah 4:4-9; 4:16-17).",
+    "Tobiah was bound by oath to many in Judah, for he was the son in law of Shechaniah, and his son had married the daughter of Meshullam; and the nobles of Judah sent many letters unto Tobiah, and the letters of Tobiah came unto them, and they reported his good deeds before Nehemiah and uttered Nehemiah's words to him, and Tobiah sent letters to put Nehemiah in fear (Nehemiah 6:17-19). So the enemy had a voice inside the city while he mocked it from outside.",
+    "In Nehemiah's absence Eliashib the priest, who was allied unto Tobiah, prepared for him a great chamber in the courts of the house of God, where aforetime the meat offerings and the frankincense and the tithes were laid up (Nehemiah 13:4-5). When Nehemiah returned it grieved him sore, and he cast forth all the household stuff of Tobiah out of the chamber, and commanded the chambers cleansed, and brought in again the vessels of the house of God with the meat offering and the frankincense (Nehemiah 13:7-9)."
+   ],
+   "verses": [
+    {
+     "text": "Now Tobiah the Ammonite was by him, and he said, Even that which they build, if a fox go up, he shall even break down their stone wall.",
+     "ref": "Nehemiah 4:3"
+    },
+    {
+     "text": "Moreover in those days the nobles of Judah sent many letters unto Tobiah, and the letters of Tobiah came unto them. For there were many in Judah sworn unto him, because he was the son in law of Shechaniah the son of Arah; and his son Johanan had taken the daughter of Meshullam the son of Berechiah. Also they reported his good deeds before me, and uttered my words to him. And Tobiah sent letters to put me in fear.",
+     "ref": "Nehemiah 6:17–19"
+    },
+    {
+     "text": "And I came to Jerusalem, and understood of the evil that Eliashib did for Tobiah, in preparing him a chamber in the courts of the house of God. And it grieved me sore: therefore I cast forth all the household stuff of Tobiah out of the chamber.",
+     "ref": "Nehemiah 13:7–8"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 1%",
+   "framePos": "50% 5%",
+   "scenePos": "89% 19%"
+  },
+  {
+   "slug": "cyrus",
+   "name": "Cyrus",
+   "identity": "The anointed shepherd who opened the doors",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-cyrus.webp",
+   "scene": "assets/img/people/scene-cyrus-decree.webp",
+   "sceneCaption": "He made a proclamation throughout all his kingdom — Ezra 1",
+   "ownWords": {
+    "text": "Thus saith Cyrus king of Persia, The Lord God of heaven hath given me all the kingdoms of the earth; and he hath charged me to build him an house at Jerusalem, which is in Judah.",
+    "ref": "Ezra 1:2"
+   },
+   "hallLine": null,
+   "story": [
+    "Cyrus king of Persia took Babylon, and in the first year of his reign the word of the Lord by Jeremiah was fulfilled: the Lord stirred up the spirit of Cyrus, and he made a proclamation throughout all his kingdom and put it also in writing, that the Lord God of heaven had given him all the kingdoms of the earth and had charged him to build him an house in Jerusalem (2 Chronicles 36:22-23; Ezra 1:1-2).",
+    "The proclamation opened the doors of the exile: whosoever among the people of God would go up to Jerusalem might go, and the men of his place were to help him with silver and gold and goods and beasts, beside the freewill offering for the house of God (Ezra 1:3-4). The chief of the fathers of Judah and Benjamin rose up to go, and Cyrus brought forth the vessels of the house of the Lord which Nebuchadnezzar had carried away, and numbered them unto Sheshbazzar the prince of Judah — five thousand and four hundred of gold and silver (Ezra 1:5-11).",
+    "Long before, Isaiah had named him: God called Cyrus his shepherd, who should perform all his pleasure, saying to Jerusalem, thou shalt be built, and to the temple, thy foundation shall be laid (Isaiah 44:28). He is the Lord's anointed, whose right hand God has holden, to subdue nations before him and loose the loins of kings, to open before him the two leaved gates — and all this for Jacob his servant's sake, though Cyrus had not known him (Isaiah 45:1-4)."
+   ],
+   "verses": [
+    {
+     "text": "Now in the first year of Cyrus king of Persia, that the word of the Lord spoken by the mouth of Jeremiah might be accomplished, the Lord stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom, and put it also in writing, saying, Thus saith Cyrus king of Persia, All the kingdoms of the earth hath the Lord God of heaven given me; and he hath charged me to build him an house in Jerusalem, which is in Judah. Who is there among you of all his people? The Lord his God be with him, and let him go up.",
+     "ref": "2 Chronicles 36:22–23"
+    },
+    {
+     "text": "Now in the first year of Cyrus king of Persia, that the word of the Lord by the mouth of Jeremiah might be fulfilled, the Lord stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom, and put it also in writing, saying, Thus saith Cyrus king of Persia, The Lord God of heaven hath given me all the kingdoms of the earth; and he hath charged me to build him an house at Jerusalem, which is in Judah.",
+     "ref": "Ezra 1:1–2"
+    },
+    {
+     "text": "That saith of Cyrus, He is my shepherd, and shall perform all my pleasure: even saying to Jerusalem, Thou shalt be built; and to the temple, Thy foundation shall be laid.",
+     "ref": "Isaiah 44:28"
+    },
+    {
+     "text": "Thus saith the Lord to his anointed, to Cyrus, whose right hand I have holden, to subdue nations before him; and I will loose the loins of kings, to open before him the two leaved gates; and the gates shall not be shut;",
+     "ref": "Isaiah 45:1"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 13%",
+   "framePos": "50% 16%",
+   "scenePos": "12% 0%"
+  },
+  {
+   "slug": "jabez",
+   "name": "Jabez",
+   "identity": "His prayer was granted",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jabez.webp",
+   "scene": "assets/img/people/scene-jabez-prayer.webp",
+   "sceneCaption": "Jabez called on the God of Israel — 1 Chronicles 4",
+   "ownWords": {
+    "text": "And Jabez called on the God of Israel, saying, Oh that thou wouldest bless me indeed, and enlarge my coast, and that thine hand might be with me, and that thou wouldest keep me from evil, that it may not grieve me! And God granted him that which he requested.",
+    "ref": "1 Chronicles 4:10"
+   },
+   "hallLine": null,
+   "story": [
+    "Jabez stands in the genealogy of the families of Judah, in the long roll of the sons and households of the tribe, and the record stops for him alone to say more: he was more honourable than his brethren, and his mother called his name Jabez, saying, because I bare him with sorrow (1 Chronicles 4:9).",
+    "Jabez called on the God of Israel in a prayer that fills his whole record: that God would bless him indeed, and enlarge his coast, and that his hand would be with him, and that he would keep him from evil, that it may not grieve him (1 Chronicles 4:10). It is the prayer of a man whose name meant sorrow, asking that sorrow not be his portion.",
+    "And God granted him that which he requested (1 Chronicles 4:10). Nothing more is told of him — no battle, no office, no sons named after him in the roll that resumes around him — only the honour, the sorrow in his name, the prayer, and the answer: a whole life carried in two verses of a genealogy (1 Chronicles 4:9-10)."
+   ],
+   "verses": [
+    {
+     "text": "And Jabez was more honourable than his brethren: and his mother called his name Jabez, saying, Because I bare him with sorrow.",
+     "ref": "1 Chronicles 4:9"
+    },
+    {
+     "text": "And Jabez called on the God of Israel, saying, Oh that thou wouldest bless me indeed, and enlarge my coast, and that thine hand might be with me, and that thou wouldest keep me from evil, that it may not grieve me! And God granted him that which he requested.",
+     "ref": "1 Chronicles 4:10"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 13%",
+   "framePos": "50% 16%",
+   "scenePos": "90% 29%"
   },
   {
    "slug": "joseph-of-nazareth",
@@ -8118,6 +8678,83 @@
    "cardPos": "50% 24%",
    "framePos": "50% 25%",
    "scenePos": "89% 4%"
+  },
+  {
+   "slug": "simeon",
+   "name": "Simeon",
+   "identity": "He held the Consolation of Israel",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-simeon.webp",
+   "scene": "assets/img/people/scene-simeon-temple.webp",
+   "sceneCaption": "He held the Consolation of Israel — Luke 2",
+   "ownWords": {
+    "text": "Lord, now lettest thou thy servant depart in peace, according to thy word:",
+    "ref": "Luke 2:29"
+   },
+   "hallLine": null,
+   "story": [
+    "There was a man in Jerusalem whose name was Simeon, and the same man was just and devout, waiting for the consolation of Israel, and the Holy Ghost was upon him (Luke 2:25). It had been revealed unto him by the Holy Ghost that he should not see death, before he had seen the Lord's Christ (Luke 2:26).",
+    "He came by the Spirit into the temple on the day the parents brought in the child Jesus, to do for him after the custom of the law; and Simeon took him up in his arms, and blessed God, and asked to depart in peace, for his eyes had seen God's salvation, a light to lighten the Gentiles and the glory of his people Israel (Luke 2:27-32). Joseph and his mother marvelled at those things which were spoken of him (Luke 2:33).",
+    "Simeon blessed them, and said unto Mary his mother that the child was set for the fall and rising again of many in Israel, and for a sign which shall be spoken against, and that a sword should pierce through her own soul also, that the thoughts of many hearts may be revealed (Luke 2:34-35). With that word his record closes — the promise kept, the waiting ended, the witness spoken to the child and to his mother together (Luke 2:34-35)."
+   ],
+   "verses": [
+    {
+     "text": "And, behold, there was a man in Jerusalem, whose name was Simeon; and the same man was just and devout, waiting for the consolation of Israel: and the Holy Ghost was upon him.",
+     "ref": "Luke 2:25"
+    },
+    {
+     "text": "Lord, now lettest thou thy servant depart in peace, according to thy word: For mine eyes have seen thy salvation,",
+     "ref": "Luke 2:29–30"
+    },
+    {
+     "text": "And Simeon blessed them, and said unto Mary his mother, Behold, this child is set for the fall and rising again of many in Israel; and for a sign which shall be spoken against; (Yea, a sword shall pierce through thy own soul also,) that the thoughts of many hearts may be revealed.",
+     "ref": "Luke 2:34–35"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 20%",
+   "framePos": "50% 22%",
+   "scenePos": "19% 17%"
+  },
+  {
+   "slug": "anna",
+   "name": "Anna",
+   "identity": "She departed not from the temple",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-anna.webp",
+   "scene": "assets/img/people/scene-anna-temple.webp",
+   "sceneCaption": "She departed not from the temple — Luke 2",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Anna was a prophetess, the daughter of Phanuel, of the tribe of Aser, and she was of a great age: she had lived with an husband seven years from her virginity, and was a widow of about fourscore and four years (Luke 2:36-37).",
+    "She departed not from the temple, but served God with fastings and prayers night and day (Luke 2:37). Her life was the temple's own rhythm — the widow who had outlived her marriage by a lifetime and filled the years with prayer, among the first in Jerusalem to be watching for the redemption of the city (Luke 2:37-38).",
+    "She coming in that instant — at the very hour Simeon held the child and spoke — gave thanks likewise unto the Lord, and spake of him to all them that looked for redemption in Jerusalem (Luke 2:38). Her words are not written down; her witness is: the oldest voice in the temple that day carried the news outward to everyone in the city who was waiting as she had waited (Luke 2:38)."
+   ],
+   "verses": [
+    {
+     "text": "And there was one Anna, a prophetess, the daughter of Phanuel, of the tribe of Aser: she was of a great age, and had lived with an husband seven years from her virginity;",
+     "ref": "Luke 2:36"
+    },
+    {
+     "text": "And she was a widow of about fourscore and four years, which departed not from the temple, but served God with fastings and prayers night and day.",
+     "ref": "Luke 2:37"
+    },
+    {
+     "text": "And she coming in that instant gave thanks likewise unto the Lord, and spake of him to all them that looked for redemption in Jerusalem.",
+     "ref": "Luke 2:38"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 14%",
+   "framePos": "50% 16%",
+   "scenePos": "23% 40%"
   },
   {
    "slug": "herod-the-great",
@@ -8552,6 +9189,309 @@
    "cardPos": "50% 21%",
    "framePos": "50% 23%",
    "scenePos": "49% 0%"
+  },
+  {
+   "slug": "bartimaeus",
+   "name": "Bartimaeus",
+   "identity": "He cried louder when they hushed him",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-bartimaeus.webp",
+   "scene": "assets/img/people/scene-bartimaeus-garment.webp",
+   "sceneCaption": "He cast away his garment and came to Him — Mark 10",
+   "ownWords": {
+    "text": "And when he heard that it was Jesus of Nazareth, he began to cry out, and say, Jesus, thou Son of David, have mercy on me.",
+    "ref": "Mark 10:47"
+   },
+   "hallLine": null,
+   "story": [
+    "Blind Bartimaeus, the son of Timaeus, sat by the highway side begging outside Jericho, as he did every day, when Jesus came out of the city with his disciples and a great number of people (Mark 10:46). Hearing that it was Jesus of Nazareth who passed, the beggar began to cry out for mercy, calling him by the name the prophets had promised: Jesus, thou Son of David (Mark 10:47).",
+    "Many of the crowd charged him that he should hold his peace, but he cried the more a great deal (Mark 10:48). And Jesus stood still, and commanded him to be called; and the men who had hushed him a moment before now told him to be of good comfort and rise, for he called him (Mark 10:49). Bartimaeus, casting away his garment, rose and came to Jesus (Mark 10:50).",
+    "Jesus asked him what he would have him do, and the blind man answered with the one thing he wanted: Lord, that I might receive my sight (Mark 10:51). Jesus told him to go his way, for his faith had made him whole; and immediately he received his sight, and followed Jesus in the way (Mark 10:52). The beggar who had sat by the road became a follower on it."
+   ],
+   "verses": [
+    {
+     "text": "And they came to Jericho: and as he went out of Jericho with his disciples and a great number of people, blind Bartimeus, the son of Timeus, sat by the highway side begging.",
+     "ref": "Mark 10:46"
+    },
+    {
+     "text": "And when he heard that it was Jesus of Nazareth, he began to cry out, and say, Jesus, thou Son of David, have mercy on me.",
+     "ref": "Mark 10:47"
+    },
+    {
+     "text": "And Jesus said unto him, Go thy way; thy faith hath made thee whole. And immediately he received his sight, and followed Jesus in the way.",
+     "ref": "Mark 10:52"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 15%",
+   "framePos": "50% 18%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "jairus",
+   "name": "Jairus",
+   "identity": "He fell at His feet for his daughter",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jairus.webp",
+   "scene": "assets/img/people/scene-jairus-raising.webp",
+   "sceneCaption": "He took her by the hand, and the damsel arose — Mark 5",
+   "ownWords": {
+    "text": "And besought him greatly, saying, My little daughter lieth at the point of death: I pray thee, come and lay thy hands on her, that she may be healed; and she shall live.",
+    "ref": "Mark 5:23"
+   },
+   "hallLine": null,
+   "story": [
+    "Jairus, one of the rulers of the synagogue, came to Jesus as he crossed back over the sea, and fell at his feet before the multitude (Mark 5:22). He besought him greatly for his little daughter, who lay at the point of death — his only daughter, about twelve years of age (Mark 5:23; Luke 8:42). Jesus went with him, and much people followed him and thronged him (Mark 5:24).",
+    "On the way, Jesus stopped for a woman who had suffered twelve years, who touched the border of his garment and was healed, and he would not go on until he had found her and spoken with her (Mark 5:25-34). Then came the message Jairus dreaded, from his own house: his daughter was dead, and he should trouble the Master no further (Mark 5:35). Jesus answered the news before the father could speak: be not afraid, only believe (Mark 5:36).",
+    "At the house the minstrels and the mourners were already weeping and wailing greatly, and Jesus put them all out, taking only the father and the mother of the child and Peter, James and John into the chamber (Mark 5:37-40). He took the damsel by the hand and called her to arise; and straightway she arose and walked, and they were astonished with a great astonishment, and he charged them straitly to tell no man, and commanded that something should be given her to eat (Mark 5:41-43)."
+   ],
+   "verses": [
+    {
+     "text": "And, behold, there cometh one of the rulers of the synagogue, Jairus by name; and when he saw him, he fell at his feet,",
+     "ref": "Mark 5:22"
+    },
+    {
+     "text": "And besought him greatly, saying, My little daughter lieth at the point of death: I pray thee, come and lay thy hands on her, that she may be healed; and she shall live.",
+     "ref": "Mark 5:23"
+    },
+    {
+     "text": "And he took the damsel by the hand, and said unto her, Talitha cumi; which is, being interpreted, Damsel, I say unto thee, arise.",
+     "ref": "Mark 5:41"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 21%",
+   "framePos": "50% 23%",
+   "scenePos": "60% 10%"
+  },
+  {
+   "slug": "simon-of-cyrene",
+   "name": "Simon of Cyrene",
+   "identity": "He bore the cross behind Jesus",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-simon-of-cyrene.webp",
+   "scene": "assets/img/people/scene-simon-of-cyrene-crossbeam.webp",
+   "sceneCaption": "They laid the cross on him, to bear it after Jesus — Luke 23",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Simon of Cyrene came in from the country that morning and was passing by as the procession came out of the city (Mark 15:21). He was a stranger to the quarrel — a father, the father of Alexander and Rufus, on his way in like any other man (Mark 15:21). The soldiers laid hold on him as he passed, and compelled him to bear the cross of Jesus (Mark 15:21).",
+    "They laid the cross on him, that he might bear it after Jesus (Luke 23:26). So the man who had come in from the fields walked the road under the beam, following behind the condemned Teacher, with a great company of people and of women following after, bewailing and lamenting (Luke 23:26-27).",
+    "That is the whole of his record — one compelled errand, told in a single verse of each Gospel (Mark 15:21; Luke 23:26). Yet Mark names him by his sons, Alexander and Rufus, as a man the first readers of the Gospel could place (Mark 15:21). The passer-by who carried the cross for a stretch of the road is remembered wherever the Gospel is read."
+   ],
+   "verses": [
+    {
+     "text": "And they compel one Simon a Cyrenian, who passed by, coming out of the country, the father of Alexander and Rufus, to bear his cross.",
+     "ref": "Mark 15:21"
+    },
+    {
+     "text": "And as they led him away, they laid hold upon one Simon, a Cyrenian, coming out of the country, and on him they laid the cross, that he might bear it after Jesus.",
+     "ref": "Luke 23:26"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 9%",
+   "framePos": "50% 11%",
+   "scenePos": "45% 12%"
+  },
+  {
+   "slug": "simon-the-pharisee",
+   "name": "Simon the Pharisee",
+   "identity": "He gave no water, no kiss, no oil",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-simon-the-pharisee.webp",
+   "scene": "assets/img/people/scene-simon-the-pharisee-feast.webp",
+   "sceneCaption": "She washed His feet with tears in the Pharisee's house — Luke 7",
+   "ownWords": {
+    "text": "Now when the Pharisee which had bidden him saw it, he spake within himself, saying, This man, if he were a prophet, would have known who and what manner of woman this is that toucheth him: for she is a sinner.",
+    "ref": "Luke 7:39"
+   },
+   "hallLine": null,
+   "story": [
+    "One of the Pharisees, a man named Simon, desired Jesus to eat with him; and Jesus went into the Pharisee's house, and sat down to meat (Luke 7:36). The invitation was honour on its face, and the Teacher accepted it and took his place at the table of a man who was watching him closely (Luke 7:36).",
+    "A woman in the city, which was a sinner, stood at his feet behind him weeping, and began to wash his feet with tears, and did wipe them with the hairs of her head, and kissed his feet, and anointed them with the ointment (Luke 7:37-38). Simon spake within himself that this man, if he were a prophet, would have known who and what manner of woman this was that touched him, for she was a sinner (Luke 7:39).",
+    "Jesus answered the unspoken thought with the parable of the two debtors, and Simon judged rightly that the one forgiven most would love most (Luke 7:40-43). Then came the reckoning of the table: Simon had given no water for his feet, no kiss, and no oil for his head, while the woman had not ceased to kiss his feet since she came in (Luke 7:44-46). Her sins, which were many, were forgiven, for she loved much; and she was sent away in peace (Luke 7:47-50)."
+   ],
+   "verses": [
+    {
+     "text": "And one of the Pharisees desired him that he would eat with him. And he went into the Pharisee’s house, and sat down to meat.",
+     "ref": "Luke 7:36"
+    },
+    {
+     "text": "Now when the Pharisee which had bidden him saw it, he spake within himself, saying, This man, if he were a prophet, would have known who and what manner of woman this is that toucheth him: for she is a sinner.",
+     "ref": "Luke 7:39"
+    },
+    {
+     "text": "And he turned to the woman, and said unto Simon, Seest thou this woman? I entered into thine house, thou gavest me no water for my feet: but she hath washed my feet with tears, and wiped them with the hairs of her head.",
+     "ref": "Luke 7:44"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 16%",
+   "framePos": "50% 18%",
+   "scenePos": "74% 0%"
+  },
+  {
+   "slug": "joanna",
+   "name": "Joanna",
+   "identity": "She ministered of her substance",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-joanna.webp",
+   "scene": "assets/img/people/scene-joanna-tomb.webp",
+   "sceneCaption": "She came unto the sepulchre early in the morning — Luke 24",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Joanna was the wife of Chuza, Herod's steward — a woman of the court, with substance of her own (Luke 8:3). She is named among the women who had been healed of evil spirits and infirmities, and who followed Jesus as he went throughout every city and village, preaching and shewing the glad tidings of the kingdom of God (Luke 8:1-3).",
+    "With Mary Magdalene and Susanna and many others, she ministered unto him of her substance (Luke 8:2-3). The steward's wife spent her own means on the travelling company, and her name is written into the Gospel's short list of the women who kept the ministry supplied (Luke 8:3).",
+    "When the Sabbath was past she came with the other women unto the sepulchre very early in the morning, and found the stone rolled away, and two men standing by in shining garments (Luke 24:1-4). They remembered his words, and returned from the sepulchre and told all these things unto the eleven and to all the rest — and Joanna is named in the telling, one of the first witnesses of the empty tomb (Luke 24:8-10)."
+   ],
+   "verses": [
+    {
+     "text": "And Joanna the wife of Chuza Herod’s steward, and Susanna, and many others, which ministered unto him of their substance.",
+     "ref": "Luke 8:3"
+    },
+    {
+     "text": "It was Mary Magdalene, and Joanna, and Mary the mother of James, and other women that were with them, which told these things unto the apostles.",
+     "ref": "Luke 24:10"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 9%",
+   "framePos": "50% 12%",
+   "scenePos": "14% 10%"
+  },
+  {
+   "slug": "mary-mother-of-james",
+   "name": "Mary (mother of James)",
+   "identity": "She watched the cross, and came to the tomb",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-mary-mother-of-james.webp",
+   "scene": "assets/img/people/scene-mary-mother-of-james-sepulchre.webp",
+   "sceneCaption": "She sat over against the sepulchre — Matthew 27",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Mary, the mother of James the less and of Joses, was among the many women who beheld the cross afar off, women who had followed Jesus from Galilee, ministering unto him (Matthew 27:55-56; Mark 15:40). She had come up with him to Jerusalem, and she stayed to the end of the day that took him (Matthew 27:55).",
+    "When the body was taken down and laid in Joseph's new tomb, and a great stone rolled to the door, Mary Magdalene and the other Mary were there, sitting over against the sepulchre, watching where he was laid (Matthew 27:59-61; Mark 15:46-47).",
+    "In the end of the Sabbath, as it began to dawn toward the first day of the week, she came again with Mary Magdalene and Salome, bringing the sweet spices they had bought, that they might come and anoint him (Matthew 28:1; Mark 16:1). The stone was rolled away and the angel's message given — he is risen — and they departed quickly from the sepulchre with fear and great joy, and did run to bring his disciples word (Matthew 28:5-8)."
+   ],
+   "verses": [
+    {
+     "text": "Among which was Mary Magdalene, and Mary the mother of James and Joses, and the mother of Zebedee’s children.",
+     "ref": "Matthew 27:56"
+    },
+    {
+     "text": "And there was Mary Magdalene, and the other Mary, sitting over against the sepulchre.",
+     "ref": "Matthew 27:61"
+    },
+    {
+     "text": "And when the sabbath was past, Mary Magdalene, and Mary the mother of James, and Salome, had bought sweet spices, that they might come and anoint him.",
+     "ref": "Mark 16:1"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 7%",
+   "framePos": "50% 10%",
+   "scenePos": "25% 40%"
+  },
+  {
+   "slug": "salome",
+   "name": "Salome",
+   "identity": "She asked for thrones, and stood at the cross",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-salome.webp",
+   "scene": "assets/img/people/scene-salome-spices.webp",
+   "sceneCaption": "They bought sweet spices, that they might anoint Him — Mark 16",
+   "ownWords": {
+    "text": "And he said unto her, What wilt thou? She saith unto him, Grant that these my two sons may sit, the one on thy right hand, and the other on the left, in thy kingdom.",
+    "ref": "Matthew 20:21"
+   },
+   "hallLine": null,
+   "story": [
+    "Salome, the mother of Zebedee's children, came to Jesus with her sons, kneeling down and desiring a certain thing of him (Matthew 20:20). Her request was a mother's ambition spoken plainly: that her two sons might sit, the one on his right hand and the other on the left, in his kingdom (Matthew 20:21).",
+    "Jesus answered that she knew not what she asked, and asked the sons whether they were able to drink of the cup he would drink of; and he told them they would drink of his cup indeed, but the thrones were not his to give (Matthew 20:22-23). The ten were moved with indignation against the two brethren, and the lesson of the least and the servant followed (Matthew 20:24-28).",
+    "The mother who asked for thrones was there at the end: Salome stood among the women beholding the cross afar off (Matthew 27:56; Mark 15:40). And when the Sabbath was past she bought sweet spices with the Marys and came very early in the morning, at the rising of the sun, to anoint him, and found the stone rolled away from the sepulchre (Mark 16:1-2)."
+   ],
+   "verses": [
+    {
+     "text": "And he said unto her, What wilt thou? She saith unto him, Grant that these my two sons may sit, the one on thy right hand, and the other on the left, in thy kingdom.",
+     "ref": "Matthew 20:21"
+    },
+    {
+     "text": "There were also women looking on afar off: among whom was Mary Magdalene, and Mary the mother of James the less and of Joses, and Salome;",
+     "ref": "Mark 15:40"
+    },
+    {
+     "text": "And when the sabbath was past, Mary Magdalene, and Mary the mother of James, and Salome, had bought sweet spices, that they might come and anoint him.",
+     "ref": "Mark 16:1"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 9%",
+   "framePos": "50% 11%",
+   "scenePos": "20% 28%"
+  },
+  {
+   "slug": "herodias",
+   "name": "Herodias",
+   "identity": "Her grudge asked for a prophet's head",
+   "era": "witnesses",
+   "eraLabel": "The First Witnesses",
+   "testament": "NT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-herodias.webp",
+   "scene": "assets/img/people/scene-herodias-court.webp",
+   "sceneCaption": "Her daughter danced before Herod at the feast — Mark 6",
+   "ownWords": {
+    "text": "And she went forth, and said unto her mother, What shall I ask? And she said, The head of John the Baptist.",
+    "ref": "Mark 6:24"
+   },
+   "hallLine": null,
+   "story": [
+    "Herodias had been the wife of Philip, Herod's brother, and Herod had married her; and John the Baptist had told Herod plainly that it was not lawful for him to have his brother's wife (Mark 6:17-18). Therefore Herodias had a quarrel against John, and would have killed him, but she could not, for Herod feared John, knowing he was a just man and an holy, and kept him safe (Mark 6:19-20).",
+    "When a convenient day was come, Herod on his birthday made a supper to his lords, high captains and chief estates of Galilee, and the daughter of Herodias came in and danced, and pleased Herod and them that sat with him (Mark 6:21-22). The king swore to give her whatsoever she would ask, unto the half of his kingdom (Mark 6:23).",
+    "The damsel went forth and asked her mother what she should ask, and her mother answered without hesitation: the head of John the Baptist (Mark 6:24). The king was exceeding sorry, yet for his oath's sake he sent an executioner, and the head was brought in a charger and given to the damsel, and the damsel gave it to her mother (Mark 6:25-28). When Jesus heard of it, he departed thence by ship into a desert place apart (Matthew 14:12-13)."
+   ],
+   "verses": [
+    {
+     "text": "Therefore Herodias had a quarrel against him, and would have killed him; but she could not:",
+     "ref": "Mark 6:19"
+    },
+    {
+     "text": "And she went forth, and said unto her mother, What shall I ask? And she said, The head of John the Baptist.",
+     "ref": "Mark 6:24"
+    },
+    {
+     "text": "And brought his head in a charger, and gave it to the damsel: and the damsel gave it to her mother.",
+     "ref": "Mark 6:28"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 20%",
+   "framePos": "50% 22%",
+   "scenePos": "2% 12%"
   },
   {
    "slug": "stephen",
