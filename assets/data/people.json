@@ -6419,6 +6419,86 @@
    "scenePos": "76% 40%"
   },
   {
+   "slug": "micaiah",
+   "name": "Micaiah",
+   "identity": "He saw the host of heaven, and was struck",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-micaiah.webp",
+   "scene": "assets/img/people/scene-micaiah-host.webp",
+   "sceneCaption": "He saw the Lord on his throne, and all the host of heaven — 1 Kings 22",
+   "ownWords": {
+    "text": "And he said, I saw all Israel scattered upon the hills, as sheep that have not a shepherd: and the Lord said, These have no master: let them return every man to his house in peace.",
+    "ref": "1 Kings 22:17"
+   },
+   "hallLine": null,
+   "story": [
+    "Ahab of Israel and Jehoshaphat of Judah sat in their robes on their thrones at the threshing floor by the gate of Samaria, and four hundred prophets promised Ahab victory at Ramoth-gilead (1 Kings 22:6, 10). Jehoshaphat asked whether there was not another prophet of the Lord to enquire of, and Ahab named the one man he hated — Micaiah the son of Imlah, who never prophesied good concerning him, but evil (1 Kings 22:7-8).",
+    "The messenger sent to fetch him pressed him to speak as the others had spoken, but Micaiah answered that as the Lord lived, what the Lord said unto him, that would he speak (1 Kings 22:13-14). Before the kings he first echoed the four hundred, and Ahab adjured him to tell nothing but the truth; then came the true vision — all Israel scattered upon the hills as sheep that have no shepherd, the Lord on his throne with the host of heaven standing by him, and a lying spirit sent into the mouths of Ahab's prophets (1 Kings 22:16-22).",
+    "Zedekiah the son of Chenaanah, who had made himself horns of iron, struck Micaiah on the cheek before them all (1 Kings 22:24). Ahab ordered him carried back to the city and fed with the bread and water of affliction until the king came in peace — and Micaiah answered that if Ahab returned at all in peace, the Lord had not spoken by him (1 Kings 22:26-28). Ahab went up to Ramoth-gilead and fell there, as the word had said (1 Kings 22:34-37)."
+   ],
+   "verses": [
+    {
+     "text": "And Micaiah said, As the Lord liveth, what the Lord saith unto me, that will I speak.",
+     "ref": "1 Kings 22:14"
+    },
+    {
+     "text": "And he said, I saw all Israel scattered upon the hills, as sheep that have not a shepherd: and the Lord said, These have no master: let them return every man to his house in peace.",
+     "ref": "1 Kings 22:17"
+    },
+    {
+     "text": "And Micaiah said, If thou return at all in peace, the Lord hath not spoken by me. And he said, Hearken, O people, every one of you.",
+     "ref": "1 Kings 22:28"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 14%",
+   "framePos": "50% 16%",
+   "scenePos": "14% 4%"
+  },
+  {
+   "slug": "benhadad",
+   "name": "Ben-Hadad",
+   "identity": "Twice defeated on the hills and the plain",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-benhadad.webp",
+   "scene": "assets/img/people/scene-benhadad-siege.webp",
+   "sceneCaption": "He besieged Samaria with all his host — 2 Kings 6",
+   "ownWords": {
+    "text": "Thy silver and thy gold is mine; thy wives also and thy children, even the goodliest, are mine.",
+    "ref": "1 Kings 20:3"
+   },
+   "hallLine": null,
+   "story": [
+    "Ben-hadad the king of Syria gathered all his host together, thirty-two kings with him, and horses and chariots, and went up and besieged Samaria and warred against it (1 Kings 20:1). His messengers demanded Ahab's silver and gold, his wives and his children, and when Ahab yielded, demanded to search and seize his whole house besides — and Ahab, counselled by the elders, refused (1 Kings 20:3-8). Ben-hadad swore the dust of Samaria would not suffice for handfuls for his people, and drank and boasted in the pavilions (1 Kings 20:10-12).",
+    "A young force of two hundred and thirty-two princes and seven thousand men struck his host at noon and routed it, and Ben-hadad escaped on a horse with the horsemen (1 Kings 20:19-21). His servants reasoned that Israel's gods were gods of the hills, so the next year he filled the plain of Aphek instead — and Israel smote a hundred thousand of his footmen in one day, and the wall of Aphek fell on twenty-seven thousand more (1 Kings 20:23-30). Hiding chamber to chamber, he came out to Ahab in sackcloth with a rope, and Ahab called him brother and made a covenant with him and sent him away — for which a prophet pronounced judgment on the king who had spared him (1 Kings 20:31-42).",
+    "After these years he besieged Samaria again, until the famine in the city was desperate, and the siege broke only when the Syrians fled by night from a noise of chariots no one had sent (2 Kings 6:24-25; 7:6-7). In his last sickness at Damascus he sent Hazael with forty camels bearing gifts to ask Elisha whether he would recover, and Elisha wept over what the messenger would do (2 Kings 8:7-13). Hazael told him he would surely recover — and the next day took a thick cloth, dipped it in water, spread it on his face, and Ben-hadad died, and Hazael reigned in his stead (2 Kings 8:14-15)."
+   ],
+   "verses": [
+    {
+     "text": "And Ben–hadad the king of Syria gathered all his host together: and there were thirty and two kings with him, and horses, and chariots: and he went up and besieged Samaria, and warred against it.",
+     "ref": "1 Kings 20:1"
+    },
+    {
+     "text": "And there came a man of God, and spake unto the king of Israel, and said, Thus saith the Lord, Because the Syrians have said, The Lord is God of the hills, but he is not God of the valleys, therefore will I deliver all this great multitude into thine hand, and ye shall know that I am the Lord.",
+     "ref": "1 Kings 20:28"
+    },
+    {
+     "text": "And it came to pass after this, that Ben–hadad king of Syria gathered all his host, and went up, and besieged Samaria.",
+     "ref": "2 Kings 6:24"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 5%",
+   "framePos": "50% 8%",
+   "scenePos": "100% 15%"
+  },
+  {
    "slug": "naaman",
    "name": "Naaman",
    "identity": "He dipped seven times, and was clean",
@@ -6457,6 +6537,166 @@
    "cardPos": "50% 11%",
    "framePos": "50% 14%",
    "scenePos": "49% 7%"
+  },
+  {
+   "slug": "gehazi",
+   "name": "Gehazi",
+   "identity": "Naaman's leprosy cleaved to him",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-gehazi.webp",
+   "scene": "assets/img/people/scene-gehazi-pursuit.webp",
+   "sceneCaption": "He followed after Naaman — 2 Kings 5",
+   "ownWords": {
+    "text": "And he said, All is well. My master hath sent me, saying, Behold, even now there be come to me from mount Ephraim two young men of the sons of the prophets: give them, I pray thee, a talent of silver, and two changes of garments.",
+    "ref": "2 Kings 5:22"
+   },
+   "hallLine": null,
+   "story": [
+    "Gehazi was the servant of Elisha the man of God, and it was at his word that the prophet promised the Shunammite woman a son (2 Kings 4:12-16). When the child died on his mother's knees, Elisha sent Gehazi ahead with his staff to lay it on the child's face — but there was neither voice nor hearing, and Gehazi met his master returning with the report that the child was not awaked (2 Kings 4:29-31). The raising of the boy was Elisha's own work, and the servant stood by it.",
+    "When Naaman the Syrian had been healed of his leprosy and Elisha refused all his gifts, Gehazi said in his heart that his master had spared this Naaman, and ran after the departing chariot (2 Kings 5:20-21). He invented an errand — two young men of the sons of the prophets come down from mount Ephraim — and took two talents of silver and two changes of garments, which he hid in the house (2 Kings 5:22-24). Standing before Elisha, he said he had gone nowhere; and the prophet answered that his heart had gone with him, and that the leprosy of Naaman would cleave to Gehazi and to his seed for ever — and he went out from his presence a leper as white as snow (2 Kings 5:25-27).",
+    "Years afterward Gehazi was telling the king of Israel all the great things Elisha had done — how he had restored a dead man to life — when the Shunammite woman herself came in to cry to the king for her house and her land (2 Kings 8:4-5). The king took the servant's tale as the confirmation it was, and appointed an officer to restore all that was hers, with all the fruits of the field since the day she left the land (2 Kings 8:6). The record leaves him there: the leprous servant, still the teller of his master's wonders."
+   ],
+   "verses": [
+    {
+     "text": "And he said to Gehazi his servant, Call this Shunammite. And when he had called her, she stood before him.",
+     "ref": "2 Kings 4:12"
+    },
+    {
+     "text": "So Gehazi followed after Naaman. And when Naaman saw him running after him, he lighted down from the chariot to meet him, and said, Is all well?",
+     "ref": "2 Kings 5:21"
+    },
+    {
+     "text": "The leprosy therefore of Naaman shall cleave unto thee, and unto thy seed for ever. And he went out from his presence a leper as white as snow.",
+     "ref": "2 Kings 5:27"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 9%",
+   "framePos": "50% 12%",
+   "scenePos": "50% 0%"
+  },
+  {
+   "slug": "hazael",
+   "name": "Hazael",
+   "identity": "The prophet wept over what he would do",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-hazael.webp",
+   "scene": "assets/img/people/scene-hazael-elisha.webp",
+   "sceneCaption": "The man of God wept — 2 Kings 8",
+   "ownWords": {
+    "text": "And Hazael said, But what, is thy servant a dog, that he should do this great thing? And Elisha answered, The Lord hath shewed me that thou shalt be king over Syria.",
+    "ref": "2 Kings 8:13"
+   },
+   "hallLine": null,
+   "story": [
+    "Ben-hadad king of Syria lay sick at Damascus, and hearing that the man of God had come thither, he sent his courtier Hazael with forty camels laden with every good thing of Damascus to ask Elisha whether he would recover of his disease (2 Kings 8:7-9). Elisha told him the king might certainly recover — and then fixed his eyes on Hazael and settled his countenance steadily upon him, until Hazael was ashamed; and the man of God wept (2 Kings 8:10-11).",
+    "Elisha wept because he knew the evil Hazael would do to the children of Israel — their strong holds set on fire, their young men slain with the sword (2 Kings 8:12). Hazael answered in protest: what, is thy servant a dog, that he should do this great thing? And Elisha answered that the Lord had shown him Hazael reigning as king over Syria (2 Kings 8:13). The courtier went back to his master and reported that he would surely recover (2 Kings 8:14).",
+    "On the morrow Hazael took a thick cloth and dipped it in water and spread it on Ben-hadad's face, so that he died, and Hazael reigned in his stead (2 Kings 8:15). In his days the Lord began to cut Israel short, and Hazael smote them in all their coasts, taking all the land of Gilead from Jordan eastward (2 Kings 10:32-33). He oppressed Israel all the days of Jehoahaz, until the Lord gave Israel a saviour (2 Kings 13:3-5, 22), and only after Hazael's death did Jehoash recover from his son's hand the cities he had taken (2 Kings 13:24-25)."
+   ],
+   "verses": [
+    {
+     "text": "And he settled his countenance stedfastly, until he was ashamed: and the man of God wept.",
+     "ref": "2 Kings 8:11"
+    },
+    {
+     "text": "And Hazael said, But what, is thy servant a dog, that he should do this great thing? And Elisha answered, The Lord hath shewed me that thou shalt be king over Syria.",
+     "ref": "2 Kings 8:13"
+    },
+    {
+     "text": "And it came to pass on the morrow, that he took a thick cloth, and dipped it in water, and spread it on his face, so that he died: and Hazael reigned in his stead.",
+     "ref": "2 Kings 8:15"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 4%",
+   "framePos": "50% 7%",
+   "scenePos": "67% 0%"
+  },
+  {
+   "slug": "joram",
+   "name": "Joram (son of Ahab)",
+   "identity": "He fell by Jehu's arrow at Naboth's field",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-joram.webp",
+   "scene": "assets/img/people/scene-joram-jezreel.webp",
+   "sceneCaption": "He turned his hands, and fled — 2 Kings 9",
+   "ownWords": {
+    "text": "And Joram turned his hands, and fled, and said to Ahaziah, There is treachery, O Ahaziah.",
+    "ref": "2 Kings 9:23"
+   },
+   "hallLine": null,
+   "story": [
+    "Joram the son of Ahab reigned over Israel in Samaria twelve years; he put away the image of Baal his father had made, yet cleaved to the sins of Jeroboam (2 Kings 3:1-3). When Mesha of Moab rebelled, Joram marched with Jehoshaphat of Judah and the king of Edom through the wilderness, and the host came to have no water for man or beast (2 Kings 3:6-10). Elisha, for Jehoshaphat's sake, promised the valley full of ditches and water without wind or rain, and the Moabites, seeing the water red as blood at sunrise, rushed into a camp that destroyed them (2 Kings 3:16-24).",
+    "Years later Joram fought Hazael of Syria at Ramah and was wounded, and returned to Jezreel to be healed of his wounds, and Ahaziah king of Judah came down to see him in his sickness (2 Kings 8:28-29). While the captains held Ramoth-gilead in his name, a young prophet came there by Elisha's sending and poured oil on Jehu's head in a private chamber, and Jehu drove for Jezreel, for Joram lay there (2 Kings 9:1-6, 15-16).",
+    "The watchman on the tower at Jezreel reported the company, and Joram sent out horsemen twice to ask if it was peace, and neither returned (2 Kings 9:17-20). Then Joram and Ahaziah rode out in their chariots and met Jehu in the portion of Naboth the Jezreelite; Joram asked if it was peace, heard Jehu's answer, and turned his hands and fled, crying to Ahaziah that there was treachery (2 Kings 9:21-23). Jehu drew his bow and struck Joram between his arms, and his body was cast into Naboth's field, as the word of the Lord had laid his blood there (2 Kings 9:24-26)."
+   ],
+   "verses": [
+    {
+     "text": "And he went and sent to Jehoshaphat the king of Judah, saying, The king of Moab hath rebelled against me: wilt thou go with me against Moab to battle? And he said, I will go up: I am as thou art, my people as thy people, and my horses as thy horses.",
+     "ref": "2 Kings 3:7"
+    },
+    {
+     "text": "And king Joram went back to be healed in Jezreel of the wounds which the Syrians had given him at Ramah, when he fought against Hazael king of Syria. And Ahaziah the son of Jehoram king of Judah went down to see Joram the son of Ahab in Jezreel, because he was sick.",
+     "ref": "2 Kings 8:29"
+    },
+    {
+     "text": "And Joram turned his hands, and fled, and said to Ahaziah, There is treachery, O Ahaziah.",
+     "ref": "2 Kings 9:23"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 4%",
+   "framePos": "50% 7%",
+   "scenePos": "41% 0%"
+  },
+  {
+   "slug": "ahaziah-israel",
+   "name": "Ahaziah (son of Ahab)",
+   "identity": "He fell through a lattice, and asked Baal",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ahaziah-israel.webp",
+   "scene": "assets/img/people/scene-ahaziah-israel-lattice.webp",
+   "sceneCaption": "He fell down through a lattice in his upper chamber — 2 Kings 1",
+   "ownWords": {
+    "text": "And Ahaziah fell down through a lattice in his upper chamber that was in Samaria, and was sick: and he sent messengers, and said unto them, Go, enquire of Baal–zebub the god of Ekron whether I shall recover of this disease.",
+    "ref": "2 Kings 1:2"
+   },
+   "hallLine": null,
+   "story": [
+    "Ahaziah the son of Ahab began to reign over Israel in Samaria and reigned two years; he did evil in the sight of the Lord and walked in the way of his father and of his mother, and in the way of Jeroboam (1 Kings 22:51-53). He joined himself to Jehoshaphat in making ships to go to Tarshish, and the ships were broken at Ezion-geber; and when Ahaziah afterwards asked that his servants go with Jehoshaphat's in new ships, Jehoshaphat would not (1 Kings 22:48-49).",
+    "Ahaziah fell down through a lattice in his upper chamber that was in Samaria, and was sick (2 Kings 1:2). From his bed he sent messengers with his errand: go, enquire of Baal-zebub the god of Ekron whether he would recover of his disease (2 Kings 1:2). But the angel of the Lord sent Elijah the Tishbite to meet the messengers on the road with the counter-question — was it because there was no God in Israel that they went to Ekron — and the sentence that the king would not come down from his bed, but would surely die (2 Kings 1:3-4). The messengers returned and described the prophet, and Ahaziah knew him: it is Elijah the Tishbite (2 Kings 1:5-8).",
+    "Twice Ahaziah sent a captain with his fifty to bring Elijah down, and twice fire came down from heaven and consumed them at the prophet's word (2 Kings 1:9-12). The third captain fell on his knees and pleaded for his life, and Elijah went down with him and spoke the sentence to the king's own face (2 Kings 1:13-16). So Ahaziah died according to the word of the Lord, and Jehoram his brother reigned in his stead, because he had no son (2 Kings 1:17)."
+   ],
+   "verses": [
+    {
+     "text": "Ahaziah the son of Ahab began to reign over Israel in Samaria the seventeenth year of Jehoshaphat king of Judah, and reigned two years over Israel.",
+     "ref": "1 Kings 22:51"
+    },
+    {
+     "text": "And Ahaziah fell down through a lattice in his upper chamber that was in Samaria, and was sick: and he sent messengers, and said unto them, Go, enquire of Baal–zebub the god of Ekron whether I shall recover of this disease.",
+     "ref": "2 Kings 1:2"
+    },
+    {
+     "text": "And he said unto him, Thus saith the Lord, Forasmuch as thou hast sent messengers to enquire of Baal–zebub the god of Ekron, is it not because there is no God in Israel to enquire of his word? therefore thou shalt not come down off that bed on which thou art gone up, but shalt surely die.",
+     "ref": "2 Kings 1:16"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 5%",
+   "framePos": "50% 8%",
+   "scenePos": "0% 41%"
   },
   {
    "slug": "jehu",
@@ -6503,6 +6743,287 @@
    "scenePos": "50% 0%"
   },
   {
+   "slug": "athaliah",
+   "name": "Athaliah",
+   "identity": "She nearly ended David's line",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-athaliah.webp",
+   "scene": "assets/img/people/scene-athaliah-treason.webp",
+   "sceneCaption": "She rent her clothes, and cried, Treason, Treason — 2 Kings 11",
+   "ownWords": {
+    "text": "And when she looked, behold, the king stood by a pillar, as the manner was, and the princes and the trumpeters by the king, and all the people of the land rejoiced, and blew with trumpets: and Athaliah rent her clothes, and cried, Treason, Treason.",
+    "ref": "2 Kings 11:14"
+   },
+   "hallLine": null,
+   "story": [
+    "Athaliah was the mother of Ahaziah king of Judah (2 Kings 11:1). When she saw that her son was dead, she arose and destroyed all the seed royal, and reigned over the land herself (2 Kings 11:1, 3). The line of David, to whom the promise stood, was cut down in one stroke to a single hidden life she did not know of.",
+    "For Jehosheba, the king's sister, had stolen Joash the infant son of Ahaziah from among the king's sons who were being slain, and hid him and his nurse in the bedchamber, and afterwards in the house of the Lord (2 Kings 11:2-3). There the child stayed hidden six years while Athaliah reigned over the land — a king growing up inside the temple courts, in the keeping of Jehoiada the priest (2 Kings 11:3-4).",
+    "In the seventh year Jehoiada made a covenant with the captains, showed them the king's son, and set the guard of the house; and he brought forth Joash, put the crown upon him and gave him the testimony, and they made him king and anointed him, and clapped their hands and cried, God save the king (2 Kings 11:4, 12). Athaliah heard the noise of the guard and the people and came into the house of the Lord, and saw the king stand by a pillar as the manner was — and she rent her clothes and cried, Treason, treason (2 Kings 11:13-14). Jehoiada commanded her taken forth and not slain in the house; they laid hands on her by the way the horses came into the king's house, and there she was slain — and all the people of the land rejoiced, and the city was in quiet (2 Kings 11:15-20)."
+   ],
+   "verses": [
+    {
+     "text": "And when Athaliah the mother of Ahaziah saw that her son was dead, she arose and destroyed all the seed royal.",
+     "ref": "2 Kings 11:1"
+    },
+    {
+     "text": "And when Athaliah heard the noise of the guard and of the people, she came to the people into the temple of the Lord.",
+     "ref": "2 Kings 11:13"
+    },
+    {
+     "text": "And all the people of the land rejoiced, and the city was in quiet: and they slew Athaliah with the sword beside the king’s house.",
+     "ref": "2 Kings 11:20"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 11%",
+   "framePos": "50% 14%",
+   "scenePos": "19% 0%"
+  },
+  {
+   "slug": "joash",
+   "name": "Joash",
+   "identity": "Hidden six years, crowned at seven",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-joash.webp",
+   "scene": "assets/img/people/scene-joash-crowned.webp",
+   "sceneCaption": "They made him king, and anointed him — 2 Kings 11",
+   "ownWords": {
+    "text": "Then king Jehoash called for Jehoiada the priest, and the other priests, and said unto them, Why repair ye not the breaches of the house? now therefore receive no more money of your acquaintance, but deliver it for the breaches of the house.",
+    "ref": "2 Kings 12:7"
+   },
+   "hallLine": null,
+   "story": [
+    "Joash was the infant son of Ahaziah, and when Athaliah destroyed the seed royal, his aunt Jehosheba stole him away from among the king's sons who were slain and hid him, with his nurse, in the house of the Lord (2 Kings 11:2). Six years he was hidden there while Athaliah reigned over the land — the whole surviving line of David kept in one guarded room of the temple (2 Kings 11:3).",
+    "In the seventh year Jehoiada the priest took the rulers and the captains into covenant, swore them in the house of the Lord, and showed them the king's son (2 Kings 11:4). He set the guard with their weapons round about the king, brought forth the boy, put the crown upon him and gave him the testimony, and made him king and anointed him; and they clapped their hands and said, God save the king (2 Kings 11:11-12). Athaliah was slain, the house of Baal broken down, and Joash sat on the throne of the kings — seven years old when he began to reign (2 Kings 11:18-21).",
+    "Joash reigned forty years in Jerusalem, and did that which was right in the sight of the Lord all his days wherein Jehoiada the priest instructed him (2 Kings 12:1-2). He commanded the money brought into the house of the Lord to be given to the workmen for the breaches of the house — but by the twenty-third year the priests had repaired nothing, and the king called Jehoiada to account: why repair ye not the breaches of the house (2 Kings 12:4-7). The chest set beside the altar then filled, and the house was repaired (2 Kings 12:9-15). Late in the reign he bought off Hazael of Syria with the hallowed things of the temple (2 Kings 12:17-18), and his own servants rose in conspiracy and slew him in the house of Millo, and Amaziah his son reigned in his stead (2 Kings 12:20-21)."
+   ],
+   "verses": [
+    {
+     "text": "And he brought forth the king’s son, and put the crown upon him, and gave him the testimony; and they made him king, and anointed him; and they clapped their hands, and said, God save the king.",
+     "ref": "2 Kings 11:12"
+    },
+    {
+     "text": "Seven years old was Jehoash when he began to reign.",
+     "ref": "2 Kings 11:21"
+    },
+    {
+     "text": "Then king Jehoash called for Jehoiada the priest, and the other priests, and said unto them, Why repair ye not the breaches of the house? now therefore receive no more money of your acquaintance, but deliver it for the breaches of the house.",
+     "ref": "2 Kings 12:7"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 11%",
+   "framePos": "50% 14%",
+   "scenePos": "15% 45%"
+  },
+  {
+   "slug": "jehoiada",
+   "name": "Jehoiada",
+   "identity": "The priest who set a child on the throne",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-jehoiada.webp",
+   "scene": "assets/img/people/scene-jehoiada-crown.webp",
+   "sceneCaption": "He put the crown upon the king's son — 2 Kings 11",
+   "ownWords": {
+    "text": "But Jehoiada the priest commanded the captains of the hundreds, the officers of the host, and said unto them, Have her forth without the ranges: and him that followeth her kill with the sword. For the priest had said, Let her not be slain in the house of the Lord.",
+    "ref": "2 Kings 11:15"
+   },
+   "hallLine": null,
+   "story": [
+    "Jehoiada the priest was the strength of Judah in the days when Athaliah had destroyed the royal seed and seized the throne for herself (2 Kings 11:1). For six years the child Joash, the one surviving son of Ahaziah, was hidden with his nurse in the house of the Lord, after Jehosheba the king's sister had stolen him away from among the king's sons who were slain (2 Kings 11:2-3). In the seventh year Jehoiada took courage, bound the captains of hundreds and the guard in a covenant, and showed them the king's son (2 Kings 11:4).",
+    "On the sabbath he set the guard in companies around the temple with the spears and shields of David, brought out the king's son, put the crown upon him, gave him the testimony, and made him king and anointed him, while the people clapped their hands and the trumpets sounded (2 Kings 11:9-12). Jehoiada made a covenant between the Lord and the king and the people, that they should be the Lord's people (2 Kings 11:17). Athaliah was slain by the sword, the house of Baal was broken down, and Jehoiada set the offices of the house of the Lord in order and brought the king down to his throne (2 Kings 11:16-20; 2 Chronicles 23:16-21).",
+    "While Jehoiada lived, Joash did right, and the burnt offerings were offered continually; and the priest set in order the repair of the house of the Lord, gathering the money in a chest set beside the altar (2 Kings 12:1-9; 2 Chronicles 24:4-14). Jehoiada waxed old and was full of days when he died — an hundred and thirty years old — and they buried him in the city of David among the kings, because he had done good in Israel, both toward God and toward his house (2 Chronicles 24:15-16). After his death the princes led Joash astray and the house of God was forsaken — the measure of what one priest's life had held back (2 Chronicles 24:17-18)."
+   ],
+   "verses": [
+    {
+     "text": "And he brought forth the king’s son, and put the crown upon him, and gave him the testimony; and they made him king, and anointed him; and they clapped their hands, and said, God save the king.",
+     "ref": "2 Kings 11:12"
+    },
+    {
+     "text": "And Jehoiada made a covenant between the Lord and the king and the people, that they should be the Lord’s people; between the king also and the people.",
+     "ref": "2 Kings 11:17"
+    },
+    {
+     "text": "And Jehoiada made a covenant between him, and between all the people, and between the king, that they should be the Lord’s people.",
+     "ref": "2 Chronicles 23:16"
+    },
+    {
+     "text": "But Jehoiada waxed old, and was full of days when he died; an hundred and thirty years old was he when he died.",
+     "ref": "2 Chronicles 24:15"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 10%",
+   "framePos": "50% 13%",
+   "scenePos": "39% 0%"
+  },
+  {
+   "slug": "zechariah-jehoiada",
+   "name": "Zechariah (son of Jehoiada)",
+   "identity": "Stoned in the court of the house of the Lord",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-zechariah-jehoiada.webp",
+   "scene": "assets/img/people/scene-zechariah-jehoiada-court.webp",
+   "sceneCaption": "He stood above the people and spoke — 2 Chronicles 24",
+   "ownWords": {
+    "text": "Thus Joash the king remembered not the kindness which Jehoiada his father had done to him, but slew his son. And when he died, he said, The Lord look upon it, and require it.",
+    "ref": "2 Chronicles 24:22"
+   },
+   "hallLine": null,
+   "story": [
+    "Zechariah was the son of Jehoiada the priest, who had hidden Joash in the temple, crowned him king, and held Judah to the Lord for as long as he lived (2 Chronicles 24:15-16). When Jehoiada died at an hundred and thirty years, the princes of Judah came and made obeisance to the king, and Joash hearkened unto them, and they left the house of the Lord God of their fathers and served groves and idols, and wrath came upon Judah and Jerusalem for this their trespass (2 Chronicles 24:17-18).",
+    "Yet God sent prophets to bring the people again unto the Lord, and they testified against them, but they would not give ear (2 Chronicles 24:19). Then the Spirit of God came upon Zechariah the son of Jehoiada the priest, and he stood above the people in the court of the house of the Lord and declared the charge of God against them — that they had transgressed and forsaken the Lord, and that he had forsaken them (2 Chronicles 24:20).",
+    "The people conspired against him, and stoned him with stones at the commandment of the king in the court of the house of the Lord — the king who owed his throne and his very life to Zechariah's father (2 Chronicles 24:21). Joash remembered not the kindness which Jehoiada had done him, but slew his son; and as Zechariah died, he called upon the Lord to look upon it and to require it (2 Chronicles 24:22). Within the year the host of Syria came up and executed judgment against Joash, and his own servants conspired against him for the blood of the sons of Jehoiada the priest, and slew him on his bed (2 Chronicles 24:23-25)."
+   ],
+   "verses": [
+    {
+     "text": "And the Spirit of God came upon Zechariah the son of Jehoiada the priest, which stood above the people, and said unto them, Thus saith God, Why transgress ye the commandments of the Lord, that ye cannot prosper? because ye have forsaken the Lord, he hath also forsaken you.",
+     "ref": "2 Chronicles 24:20"
+    },
+    {
+     "text": "And they conspired against him, and stoned him with stones at the commandment of the king in the court of the house of the Lord.",
+     "ref": "2 Chronicles 24:21"
+    },
+    {
+     "text": "Thus Joash the king remembered not the kindness which Jehoiada his father had done to him, but slew his son. And when he died, he said, The Lord look upon it, and require it.",
+     "ref": "2 Chronicles 24:22"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 13%",
+   "framePos": "50% 15%",
+   "scenePos": "46% 12%"
+  },
+  {
+   "slug": "amaziah",
+   "name": "Amaziah",
+   "identity": "He did right — but not with a perfect heart",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-amaziah.webp",
+   "scene": "assets/img/people/scene-amaziah-mercenaries.webp",
+   "sceneCaption": "He sent the hired host home — 2 Chronicles 25",
+   "ownWords": {
+    "text": "And Amaziah said to the man of God, But what shall we do for the hundred talents which I have given to the army of Israel? And the man of God answered, The Lord is able to give thee much more than this.",
+    "ref": "2 Chronicles 25:9"
+   },
+   "hallLine": null,
+   "story": [
+    "Amaziah, the son of Joash, began to reign at twenty-five years old and reigned twenty-nine years in Jerusalem; he did that which was right in the sight of the Lord, but not with a perfect heart (2 Chronicles 25:1-2). He slew the servants who had killed his father the king, but the children of the murderers he slew not, according to what is written in the law of Moses, that every man should die for his own sin (2 Kings 14:5-6).",
+    "He hired an hundred thousand mighty men of Israel for an hundred talents of silver to strengthen his war against Edom, but a man of God came and warned him that the Lord was not with Israel, and that God had power to help and to cast down (2 Chronicles 25:6-8). Amaziah asked what should be done for the hundred talents he had already given, and on the answer that the Lord was able to give him much more than this, he separated the hired host and sent them home, though their anger was greatly kindled against Judah (2 Chronicles 25:9-10). Then he strengthened himself, led forth his people to the valley of salt, and smote of the children of Seir ten thousand, and took Selah by war (2 Chronicles 25:11-12; 2 Kings 14:7).",
+    "But Amaziah brought back the gods of the children of Seir from Edom and set them up to be his gods, and bowed down himself before them and burned incense unto them, and the anger of the Lord was kindled against him (2 Chronicles 25:14-15). Then he sent messengers to Jehoash king of Israel with a challenge to look one another in the face, and would not hear Jehoash's parable of the thistle and the cedar (2 Chronicles 25:17-18; 2 Kings 14:8-10). At Beth-shemesh Judah was put to the worse before Israel; Amaziah was taken, the wall of Jerusalem broken down four hundred cubits, and the treasures of the house of the Lord carried away to Samaria (2 Kings 14:11-14). He fled from a conspiracy in Jerusalem to Lachish, and they slew him there (2 Kings 14:19-20)."
+   ],
+   "verses": [
+    {
+     "text": "And Amaziah said to the man of God, But what shall we do for the hundred talents which I have given to the army of Israel? And the man of God answered, The Lord is able to give thee much more than this.",
+     "ref": "2 Chronicles 25:9"
+    },
+    {
+     "text": "And it came to pass, as he talked with him, that the king said unto him, Art thou made of the king’s counsel? forbear; why shouldest thou be smitten? Then the prophet forbare, and said, I know that God hath determined to destroy thee, because thou hast done this, and hast not hearkened unto my counsel.",
+     "ref": "2 Chronicles 25:16"
+    },
+    {
+     "text": "But Amaziah would not hear. Therefore Jehoash king of Israel went up; and he and Amaziah king of Judah looked one another in the face at Beth–shemesh, which belongeth to Judah.",
+     "ref": "2 Kings 14:11"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 22%",
+   "framePos": "50% 24%",
+   "scenePos": "15% 0%"
+  },
+  {
+   "slug": "uzziah",
+   "name": "Uzziah",
+   "identity": "Strong, then proud, then leprous",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-uzziah.webp",
+   "scene": "assets/img/people/scene-uzziah-incense.webp",
+   "sceneCaption": "He went into the temple to burn incense — 2 Chronicles 26",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Uzziah, also called Azariah, was made king by all the people of Judah at sixteen years old after his father Amaziah, and he reigned fifty and two years in Jerusalem (2 Kings 15:1-2; 2 Chronicles 26:1-3). He did that which was right in the sight of the Lord, and God helped him against the Philistines and the Arabians and the Mehunims, and his name spread abroad even to the entering in of Egypt, for he strengthened himself exceedingly (2 Chronicles 26:6-8).",
+    "He built towers in Jerusalem at the corner gate and at the valley gate, and built cities and towers in the desert and digged many wells, for he loved husbandry; and he had an host of fighting men, and engines invented by cunning men to be on the towers and bulwarks, to shoot arrows and great stones withal (2 Chronicles 26:9-15). His name spread far abroad, for he was marvellously helped, till he was strong (2 Chronicles 26:15).",
+    "But when he was strong, his heart was lifted up to his destruction: he transgressed against the Lord his God and went into the temple of the Lord to burn incense upon the altar of incense, which pertained only to the priests (2 Chronicles 26:16). Azariah the chief priest went in after him with eighty priests of the Lord and withstood him, and while the king was wroth with the priests, the leprosy rose up in his forehead before them in the house of the Lord (2 Chronicles 26:17-20). Uzziah was a leper unto the day of his death, and dwelt in a several house, cut off from the house of the Lord, while Jotham his son judged the people of the land (2 Chronicles 26:21; 2 Kings 15:5)."
+   ],
+   "verses": [
+    {
+     "text": "But when he was strong, his heart was lifted up to his destruction: for he transgressed against the Lord his God, and went into the temple of the Lord to burn incense upon the altar of incense.",
+     "ref": "2 Chronicles 26:16"
+    },
+    {
+     "text": "Then Uzziah was wroth, and had a censer in his hand to burn incense: and while he was wroth with the priests, the leprosy even rose up in his forehead before the priests in the house of the Lord, from beside the incense altar.",
+     "ref": "2 Chronicles 26:19"
+    },
+    {
+     "text": "And Uzziah the king was a leper unto the day of his death, and dwelt in a several house, being a leper; for he was cut off from the house of the Lord: and Jotham his son was over the king’s house, judging the people of the land.",
+     "ref": "2 Chronicles 26:21"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 5%",
+   "framePos": "50% 8%",
+   "scenePos": "5% 17%"
+  },
+  {
+   "slug": "ahaz",
+   "name": "Ahaz",
+   "identity": "He shut the temple doors",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ahaz.webp",
+   "scene": "assets/img/people/scene-ahaz-altar.webp",
+   "sceneCaption": "He saw an altar that was at Damascus — 2 Kings 16",
+   "ownWords": {
+    "text": "But Ahaz said, I will not ask, neither will I tempt the Lord.",
+    "ref": "Isaiah 7:12"
+   },
+   "hallLine": null,
+   "story": [
+    "Ahaz, the son of Jotham, began to reign at twenty years old and reigned sixteen years in Jerusalem, but he did not that which was right in the sight of the Lord like David his father; he walked in the way of the kings of Israel, and made his son to pass through the fire according to the abominations of the heathen, and sacrificed and burnt incense in the high places and on the hills and under every green tree (2 Kings 16:1-4).",
+    "Then Rezin king of Syria and Pekah king of Israel came up to Jerusalem to war, and the heart of Ahaz and the heart of his people was moved as the trees of the wood are moved with the wind (Isaiah 7:1-2). By the conduit of the upper pool Isaiah met him with the word of the Lord — take heed, and be quiet, fear not — and offered him a sign of the Lord in the depth or in the height; but Ahaz refused, saying he would not ask, neither would he tempt the Lord (Isaiah 7:3-12). Isaiah answered with the sign nevertheless, given to the house of David: a virgin should conceive and bear a son, and call his name Immanuel (Isaiah 7:13-14).",
+    "Ahaz turned instead to Assyria: he sent messengers to Tiglath-Pileser with silver and gold taken out of the house of the Lord, calling himself that king's servant and his son, and the king of Assyria hearkened and took Damascus and slew Rezin (2 Kings 16:7-9). At Damascus Ahaz saw an altar and sent the fashion of it and its pattern to Uriah the priest, who built an altar according to all that the king had sent; and the king displaced the brasen altar, cut off the bases and the laver, and changed the worship of the house by the commandment of the king (2 Kings 16:10-16). Ahaz slept with his fathers and was buried with them in the city of David, and Hezekiah his son reigned in his stead (2 Kings 16:20)."
+   ],
+   "verses": [
+    {
+     "text": "So Ahaz sent messengers to Tiglath–pileser king of Assyria, saying, I am thy servant and thy son: come up, and save me out of the hand of the king of Syria, and out of the hand of the king of Israel, which rise up against me.",
+     "ref": "2 Kings 16:7"
+    },
+    {
+     "text": "And king Ahaz went to Damascus to meet Tiglath–pileser king of Assyria, and saw an altar that was at Damascus: and king Ahaz sent to Urijah the priest the fashion of the altar, and the pattern of it, according to all the workmanship thereof.",
+     "ref": "2 Kings 16:10"
+    },
+    {
+     "text": "But Ahaz said, I will not ask, neither will I tempt the Lord.",
+     "ref": "Isaiah 7:12"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 8%",
+   "framePos": "50% 11%",
+   "scenePos": "70% 0%"
+  },
+  {
    "slug": "hezekiah",
    "name": "Hezekiah",
    "identity": "He spread the letter before the Lord",
@@ -6545,6 +7066,83 @@
    "cardPos": "50% 21%",
    "framePos": "50% 23%",
    "scenePos": "10% 25%"
+  },
+  {
+   "slug": "sennacherib",
+   "name": "Sennacherib",
+   "identity": "His army melted in a night",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-sennacherib.webp",
+   "scene": "assets/img/people/scene-sennacherib-camp.webp",
+   "sceneCaption": "In the morning, they were all dead corpses — 2 Kings 19",
+   "ownWords": {
+    "text": "Thus shall ye speak to Hezekiah king of Judah, saying, Let not thy God in whom thou trustest deceive thee, saying, Jerusalem shall not be delivered into the hand of the king of Assyria.",
+    "ref": "2 Kings 19:10"
+   },
+   "hallLine": null,
+   "story": [
+    "Sennacherib king of Assyria came up against all the fenced cities of Judah in the fourteenth year of king Hezekiah, and took them (2 Kings 18:13). Hezekiah bought him off with three hundred talents of silver and thirty talents of gold, giving him all the silver found in the house of the Lord and cutting the gold from the doors of the temple to pay it (2 Kings 18:14-16).",
+    "Yet Sennacherib sent Rabshakeh with a great host to Jerusalem to shake the trust of the people, standing by the conduit of the upper pool and crying in the Jews' language that they should not let Hezekiah deceive them, for no god of any nation had been able to deliver his land out of the hand of the king of Assyria (2 Kings 18:17-35). When words failed, he sent letters by messengers to blaspheme the God of Israel, likening him to the gods of the nations his fathers had destroyed (2 Kings 19:9-13). Hezekiah received the letter, went up into the house of the Lord, and spread it before the Lord and prayed; and Isaiah sent the answer, that the king of Assyria should not shoot an arrow into the city, for God would defend it for his own sake and for David's sake (2 Kings 19:14-34).",
+    "That night the angel of the Lord went out and smote in the camp of the Assyrians an hundred fourscore and five thousand; and when men arose early in the morning, behold, they were all dead corpses (2 Kings 19:35). So Sennacherib departed and returned and dwelt at Nineveh; and as he was worshipping in the house of Nisroch his god, Adrammelech and Sharezer his sons smote him with the sword and escaped into the land of Armenia, and Esarhaddon his son reigned in his stead (2 Kings 19:36-37)."
+   ],
+   "verses": [
+    {
+     "text": "Now in the fourteenth year of king Hezekiah did Sennacherib king of Assyria come up against all the fenced cities of Judah, and took them.",
+     "ref": "2 Kings 18:13"
+    },
+    {
+     "text": "And it came to pass that night, that the angel of the Lord went out, and smote in the camp of the Assyrians an hundred fourscore and five thousand: and when they arose early in the morning, behold, they were all dead corpses.",
+     "ref": "2 Kings 19:35"
+    },
+    {
+     "text": "So Sennacherib king of Assyria departed, and went and returned, and dwelt at Nineveh. And it came to pass, as he was worshipping in the house of Nisroch his god, that Adrammelech and Sharezer his sons smote him with the sword: and they escaped into the land of Armenia. And Esarhaddon his son reigned in his stead.",
+     "ref": "2 Kings 19:36–37"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 14%",
+   "framePos": "50% 17%",
+   "scenePos": "15% 1%"
+  },
+  {
+   "slug": "manasseh-king",
+   "name": "Manasseh (king of Judah)",
+   "identity": "In affliction, he humbled himself greatly",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-manasseh-king.webp",
+   "scene": "assets/img/people/scene-manasseh-king-captivity.webp",
+   "sceneCaption": "He besought the Lord in his affliction — 2 Chronicles 33",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Manasseh began to reign at twelve years old and reigned fifty-five years in Jerusalem — longer than any king of Judah — and did that which was evil beyond the kings before him: he rebuilt the high places his father Hezekiah had broken down, raised up altars for Baalim, made a grove, worshipped all the host of heaven and served them, and built altars even in the two courts of the house of the Lord (2 Kings 21:1-5). He made his son pass through the fire, observed times, used enchantments and dealt with familiar spirits and wizards, set a graven image in the house of God, and shed innocent blood very much, till he had filled Jerusalem from one end to another (2 Kings 21:6-16).",
+    "The Lord spoke by his servants the prophets that he would bring such evil upon Jerusalem and Judah that both ears of every one that heard of it should tingle, and that he would wipe Jerusalem as a man wipeth a dish, wiping it and turning it upside down (2 Kings 21:10-15). And the captains of the host of the king of Assyria took Manasseh among the thorns, bound him with fetters, and carried him to Babylon (2 Chronicles 33:11).",
+    "In Babylon, when he was in affliction, Manasseh besought the Lord his God and humbled himself greatly before the God of his fathers, and prayed unto him; and God was intreated of him and heard his supplication, and brought him again to Jerusalem into his kingdom — then Manasseh knew that the Lord he was God (2 Chronicles 33:12-13). He took away the strange gods and the idol out of the house of the Lord, repaired the altar of the Lord, sacrificed peace offerings and thank offerings on it, and commanded Judah to serve the Lord God of Israel (2 Chronicles 33:15-16). He slept with his fathers and was buried in his own house, and Amon his son reigned in his stead (2 Chronicles 33:20)."
+   ],
+   "verses": [
+    {
+     "text": "And the Lord spake by his servants the prophets, saying, Because Manasseh king of Judah hath done these abominations, and hath done wickedly above all that the Amorites did, which were before him, and hath made Judah also to sin with his idols: Therefore thus saith the Lord God of Israel, Behold, I am bringing such evil upon Jerusalem and Judah, that whosoever heareth of it, both his ears shall tingle. And I will stretch over Jerusalem the line of Samaria, and the plummet of the house of Ahab: and I will wipe Jerusalem as a man wipeth a dish, wiping it, and turning it upside down. And I will forsake the remnant of mine inheritance, and deliver them into the hand of their enemies; and they shall become a prey and a spoil to all their enemies; Because they have done that which was evil in my sight, and have provoked me to anger, since the day their fathers came forth out of Egypt, even unto this day.",
+     "ref": "2 Kings 21:10–15"
+    },
+    {
+     "text": "And when he was in affliction, he besought the Lord his God, and humbled himself greatly before the God of his fathers, And prayed unto him: and he was intreated of him, and heard his supplication, and brought him again to Jerusalem into his kingdom. Then Manasseh knew that the Lord he was God.",
+     "ref": "2 Chronicles 33:12–13"
+    },
+    {
+     "text": "Now the rest of the acts of Manasseh, and his prayer unto his God, and the words of the seers that spake to him in the name of the Lord God of Israel, behold, they are written in the book of the kings of Israel. His prayer also, and how God was intreated of him, and all his sin, and his trespass, and the places wherein he built high places, and set up groves and graven images, before he was humbled: behold, they are written among the sayings of the seers.",
+     "ref": "2 Chronicles 33:18–19"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 10%",
+   "framePos": "50% 12%",
+   "scenePos": "44% 45%"
   },
   {
    "slug": "josiah",
@@ -6591,6 +7189,86 @@
    "scenePos": "86% 0%"
   },
   {
+   "slug": "huldah",
+   "name": "Huldah",
+   "identity": "The prophetess who confirmed the book",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-huldah.webp",
+   "scene": "assets/img/people/scene-huldah-delegation.webp",
+   "sceneCaption": "They went unto Huldah the prophetess — 2 Kings 22",
+   "ownWords": {
+    "text": "And she said unto them, Thus saith the Lord God of Israel, Tell the man that sent you to me,",
+    "ref": "2 Kings 22:15"
+   },
+   "hallLine": null,
+   "story": [
+    "Huldah the prophetess was the wife of Shallum the son of Tikvah, the keeper of the wardrobe, and she dwelt in Jerusalem in the college, in the days when Josiah reigned (2 Kings 22:14). In the eighteenth year of Josiah the book of the law was found in the house of the Lord, and Shaphan the scribe read it before the king; and when the king heard the words of the book he rent his clothes, and commanded that enquiry be made of the Lord for him and for all Judah, for great was the wrath of the Lord kindled against them because their fathers had not hearkened unto the words of the book (2 Kings 22:8-13).",
+    "Hilkiah the priest, Ahikam, Achbor, Shaphan and Asahiah — the king's own delegation — went to Huldah, and they communed with her (2 Kings 22:14). She answered them in the name of the Lord God of Israel: tell the man that sent you to me — God would bring evil upon Jerusalem and upon its inhabitants, even all the words of the book which the king of Judah had read, because they had forsaken him and burnt incense unto other gods, that they might provoke him to anger with all the works of their hands (2 Kings 22:15-17).",
+    "But to the king himself her word carried mercy folded inside the judgment: because his heart was tender, and he had humbled himself before the Lord when he heard what was spoken against the place, and had rent his clothes and wept before God, God had also heard him; he should be gathered into his grave in peace, and his eyes should not see all the evil brought upon the place (2 Kings 22:18-20). And the delegation brought the king word again (2 Kings 22:20)."
+   ],
+   "verses": [
+    {
+     "text": "So Hilkiah the priest, and Ahikam, and Achbor, and Shaphan, and Asahiah, went unto Huldah the prophetess, the wife of Shallum the son of Tikvah, the son of Harhas, keeper of the wardrobe; (now she dwelt in Jerusalem in the college;) and they communed with her.",
+     "ref": "2 Kings 22:14"
+    },
+    {
+     "text": "And she said unto them, Thus saith the Lord God of Israel, Tell the man that sent you to me,",
+     "ref": "2 Kings 22:15"
+    },
+    {
+     "text": "But to the king of Judah which sent you to enquire of the Lord, thus shall ye say to him, Thus saith the Lord God of Israel, As touching the words which thou hast heard; Because thine heart was tender, and thou hast humbled thyself before the Lord, when thou heardest what I spake against this place, and against the inhabitants thereof, that they should become a desolation and a curse, and hast rent thy clothes, and wept before me; I also have heard thee, saith the Lord. Behold therefore, I will gather thee unto thy fathers, and thou shalt be gathered into thy grave in peace; and thine eyes shall not see all the evil which I will bring upon this place. And they brought the king word again.",
+     "ref": "2 Kings 22:18–20"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 4%",
+   "framePos": "50% 7%",
+   "scenePos": "1% 15%"
+  },
+  {
+   "slug": "hilkiah",
+   "name": "Hilkiah",
+   "identity": "He found the book of the law",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-hilkiah.webp",
+   "scene": "assets/img/people/scene-hilkiah-temple.webp",
+   "sceneCaption": "He found the book of the law in the house of the Lord — 2 Kings 22",
+   "ownWords": {
+    "text": "And Hilkiah the high priest said unto Shaphan the scribe, I have found the book of the law in the house of the Lord. And Hilkiah gave the book to Shaphan, and he read it.",
+    "ref": "2 Kings 22:8"
+   },
+   "hallLine": null,
+   "story": [
+    "In the eighteenth year of King Josiah, the king sent Shaphan the scribe to the house of the Lord to count the money gathered for the repair of the breaches of the house, and Hilkiah the high priest oversaw the work with the keepers of the door (2 Kings 22:3-5). In the midst of the repairs Hilkiah told Shaphan the thing that changed the reign: he had found the book of the law in the house of the Lord, and he gave the book into the scribe's hand (2 Kings 22:8).",
+    "Shaphan read the book before the king, and when Josiah heard the words of the book of the law he rent his clothes (2 Kings 22:10-11). The king sent Hilkiah with Ahikam, Achbor, Shaphan and Asahiah to enquire of the Lord for him and for the people, and they went to Huldah the prophetess in Jerusalem (2 Kings 22:12-14). Her answer joined judgment on the place to mercy for the king whose heart was tender and who had wept before the Lord (2 Kings 22:15-20).",
+    "Josiah gathered the elders of Judah and Jerusalem, went up into the house of the Lord, read in their ears all the words of the book of the covenant, and made a covenant before the Lord, and all the people stood to it (2 Kings 23:1-3). Hilkiah the high priest, with the priests of the second order and the keepers of the door, brought out of the temple all the vessels made for Baal and for the grove, and the king burned them without Jerusalem (2 Kings 23:4). And the king kept a Passover in Jerusalem such as had not been holden from the days of the judges (2 Kings 23:21-23)."
+   ],
+   "verses": [
+    {
+     "text": "And Hilkiah the high priest said unto Shaphan the scribe, I have found the book of the law in the house of the Lord. And Hilkiah gave the book to Shaphan, and he read it.",
+     "ref": "2 Kings 22:8"
+    },
+    {
+     "text": "So Hilkiah the priest, and Ahikam, and Achbor, and Shaphan, and Asahiah, went unto Huldah the prophetess, the wife of Shallum the son of Tikvah, the son of Harhas, keeper of the wardrobe; (now she dwelt in Jerusalem in the college;) and they communed with her.",
+     "ref": "2 Kings 22:14"
+    },
+    {
+     "text": "And the king commanded Hilkiah the high priest, and the priests of the second order, and the keepers of the door, to bring forth out of the temple of the Lord all the vessels that were made for Baal, and for the grove, and for all the host of heaven: and he burned them without Jerusalem in the fields of Kidron, and carried the ashes of them unto Beth–el.",
+     "ref": "2 Kings 23:4"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 64%",
+   "framePos": "50% 63%",
+   "scenePos": "26% 1%"
+  },
+  {
    "slug": "queen-of-sheba",
    "name": "Queen of Sheba",
    "identity": "The half was not told her",
@@ -6633,6 +7311,46 @@
    "cardPos": "50% 13%",
    "framePos": "50% 16%",
    "scenePos": "13% 0%"
+  },
+  {
+   "slug": "hiram",
+   "name": "Hiram of Tyre",
+   "identity": "His cedars built the house of God",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-hiram.webp",
+   "scene": "assets/img/people/scene-hiram-cedars.webp",
+   "sceneCaption": "Cedar trees out of Lebanon, in floats by sea — 1 Kings 5",
+   "ownWords": {
+    "text": "And he said, What cities are these which thou hast given me, my brother? And he called them the land of Cabul unto this day.",
+    "ref": "1 Kings 9:13"
+   },
+   "hallLine": null,
+   "story": [
+    "Hiram king of Tyre had been ever a lover of David, and when he heard that Solomon was anointed king in his father's room he sent his servants unto him (1 Kings 5:1). Solomon sent back word of the house he purposed to build for the name of the Lord, and asked that cedars be hewn for him out of Lebanon, promising wages for Hiram's servants and that his own servants would be with them (1 Kings 5:2-6).",
+    "When Hiram heard the words of Solomon he rejoiced greatly and blessed the Lord, who had given David a wise son over so great a people (1 Kings 5:7). He sent back answer that he would do all Solomon desired: his servants brought the cedar and fir trees down from Lebanon to the sea and laid them in floats, to be broken up at whatever place Solomon appointed (1 Kings 5:8-9). Solomon gave Hiram wheat and oil year by year for his household, and there was peace between them, and the two made a league together (1 Kings 5:11-12); Solomon's builders and Hiram's builders prepared the timber and the stones together (1 Kings 5:18).",
+    "At the end of twenty years, when the two houses were built, Solomon gave Hiram twenty cities in the land of Galilee (1 Kings 9:10-11). Hiram came out from Tyre to see them, and they pleased him not: he asked what cities these were that his brother had given him, and he called them the land of Cabul unto this day (1 Kings 9:12-13). Yet the partnership held — Hiram sent the king sixscore talents of gold (1 Kings 9:14), his navy served with Solomon's at Eziongeber and brought gold from Ophir (1 Kings 9:27-28), and his ships brought in almug trees and precious stones in great abundance (1 Kings 10:11-12)."
+   ],
+   "verses": [
+    {
+     "text": "And Hiram king of Tyre sent his servants unto Solomon; for he had heard that they had anointed him king in the room of his father: for Hiram was ever a lover of David.",
+     "ref": "1 Kings 5:1"
+    },
+    {
+     "text": "And it came to pass, when Hiram heard the words of Solomon, that he rejoiced greatly, and said, Blessed be the Lord this day, which hath given unto David a wise son over this great people.",
+     "ref": "1 Kings 5:7"
+    },
+    {
+     "text": "And he said, What cities are these which thou hast given me, my brother? And he called them the land of Cabul unto this day.",
+     "ref": "1 Kings 9:13"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "2% 24%",
+   "framePos": "50% 25%",
+   "scenePos": "50% 0%"
   },
   {
    "slug": "hosea",
@@ -6720,6 +7438,86 @@
    "scenePos": "0% 7%"
   },
   {
+   "slug": "amos",
+   "name": "Amos",
+   "identity": "A herdsman who answered a priest",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-amos.webp",
+   "scene": "assets/img/people/scene-amos-bethel.webp",
+   "sceneCaption": "He answered Amaziah at Bethel — Amos 7",
+   "ownWords": {
+    "text": "Then answered Amos, and said to Amaziah, I was no prophet, neither was I a prophet’s son; but I was an herdman, and a gatherer of sycomore fruit:",
+    "ref": "Amos 7:14"
+   },
+   "hallLine": null,
+   "story": [
+    "Amos was among the herdmen of Tekoa, a gatherer of sycomore fruit, when the words came to him that he saw concerning Israel (Amos 1:1; 7:14). The word of the Lord came to him in the days of Uzziah king of Judah and of Jeroboam king of Israel, two years before the earthquake, and he went up into the northern kingdom with a burden against the nations and against Israel itself (Amos 1:1).",
+    "He prophesied at Bethel, where the king's chapel stood, and Amaziah the priest of Bethel sent to Jeroboam accusing him of conspiracy in the midst of the house of Israel, saying the land was not able to bear all his words (Amos 7:10). Then Amaziah spoke to Amos himself: flee away into the land of Judah, eat bread there and prophesy there, but prophesy not again any more at Bethel, for it was the king's sanctuary and the king's court (Amos 7:12-13).",
+    "Amos answered Amaziah with the plain account of his calling: he was no prophet, neither was he a prophet's son, but a herdman and a gatherer of sycomore fruit, and the Lord took him as he followed the flock and sent him to prophesy unto his people Israel (Amos 7:14-15). He would not be silenced, and he pronounced the word of the Lord against Amaziah's own house and the captivity of Israel beyond Damascus (Amos 7:16-17)."
+   ],
+   "verses": [
+    {
+     "text": "The words of Amos, who was among the herdmen of Tekoa, which he saw concerning Israel in the days of Uzziah king of Judah, and in the days of Jeroboam the son of Joash king of Israel, two years before the earthquake.",
+     "ref": "Amos 1:1"
+    },
+    {
+     "text": "Then answered Amos, and said to Amaziah, I was no prophet, neither was I a prophet’s son; but I was an herdman, and a gatherer of sycomore fruit:",
+     "ref": "Amos 7:14"
+    },
+    {
+     "text": "And the Lord took me as I followed the flock, and the Lord said unto me, Go, prophesy unto my people Israel.",
+     "ref": "Amos 7:15"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 20%",
+   "framePos": "50% 22%",
+   "scenePos": "19% 7%"
+  },
+  {
+   "slug": "micah-prophet",
+   "name": "Micah (the prophet)",
+   "identity": "He named the town of the coming King",
+   "era": "kingdom",
+   "eraLabel": "The Kingdom Road",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-micah-prophet.webp",
+   "scene": "assets/img/people/scene-micah-prophet-bethlehem.webp",
+   "sceneCaption": "He named Bethlehem for the coming Ruler — Micah 5",
+   "ownWords": {
+    "text": "Therefore I will look unto the Lord; I will wait for the God of my salvation: my God will hear me.",
+    "ref": "Micah 7:7"
+   },
+   "hallLine": null,
+   "story": [
+    "The word of the Lord came to Micah the Morasthite in the days of Jotham, Ahaz and Hezekiah, kings of Judah, which he saw concerning Samaria and Jerusalem (Micah 1:1). From his small town he spoke against the cities of both kingdoms — against their graven images, their covetous houses and their prophets who divined for money — declaring that Zion should be plowed as a field and Jerusalem become heaps (Micah 1:5-6; 3:12).",
+    "Yet out of the same book came the promise by which his name is remembered in every generation: Bethlehem Ephratah, little among the thousands of Judah, was named as the place from which the Ruler in Israel should come forth unto the Lord, whose goings forth have been from of old, from everlasting (Micah 5:2). The prophet who pronounced the ruin of Jerusalem also fixed the town of the coming King.",
+    "Micah set down what the Lord requires of his people — to do justly, and to love mercy, and to walk humbly with thy God (Micah 6:8). And he closed his own testimony with a resolve rather than a despair: he would look unto the Lord, he would wait for the God of his salvation, and his God would hear him (Micah 7:7)."
+   ],
+   "verses": [
+    {
+     "text": "The word of the Lord that came to Micah the Morasthite in the days of Jotham, Ahaz, and Hezekiah, kings of Judah, which he saw concerning Samaria and Jerusalem.",
+     "ref": "Micah 1:1"
+    },
+    {
+     "text": "But thou, Beth–lehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting.",
+     "ref": "Micah 5:2"
+    },
+    {
+     "text": "Therefore I will look unto the Lord; I will wait for the God of my salvation: my God will hear me.",
+     "ref": "Micah 7:7"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 29%",
+   "framePos": "50% 30%",
+   "scenePos": "71% 0%"
+  },
+  {
    "slug": "ezekiel",
    "name": "Ezekiel",
    "identity": "He saw wheels, bones, and a river",
@@ -6762,6 +7560,163 @@
    "cardPos": "50% 29%",
    "framePos": "50% 30%",
    "scenePos": "53% 27%"
+  },
+  {
+   "slug": "baruch",
+   "name": "Baruch",
+   "identity": "He wrote the words, and watched them burn",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-baruch.webp",
+   "scene": "assets/img/people/scene-baruch-scroll.webp",
+   "sceneCaption": "He wrote the words in ink in the book — Jeremiah 36",
+   "ownWords": {
+    "text": "Then Baruch answered them, He pronounced all these words unto me with his mouth, and I wrote them with ink in the book.",
+    "ref": "Jeremiah 36:18"
+   },
+   "hallLine": null,
+   "story": [
+    "Baruch the son of Neriah was Jeremiah's scribe and trusted hand. When the prophet, shut up in the court of the prison, bought the field of Hanameel at Anathoth in the year Jerusalem was besieged, he delivered the evidence of the purchase, both the sealed deed and the open copy, to Baruch before the witnesses, and charged him to keep them in an earthen vessel that they might continue many days (Jeremiah 32:12-14).",
+    "In the fourth year of Jehoiakim, Baruch wrote from the mouth of Jeremiah all the words of the Lord in a roll of a book, and read the roll in the ears of the people in the house of the Lord (Jeremiah 36:4-10). The princes sent for him, heard the words, and asked him plainly how he had written them; Baruch answered that the prophet pronounced all these words unto him with his mouth, and he wrote them with ink in the book (Jeremiah 36:17-18). The king heard three or four leaves read, cut the roll with the penknife and cast it into the fire until all was consumed (Jeremiah 36:23). Then Jeremiah took another roll and gave it to Baruch, who wrote in it all the words of the first roll, and many like words were added besides (Jeremiah 36:32).",
+    "After the city fell, the princes who remained accused Baruch of setting Jeremiah against them to deliver them into the hand of the Chaldeans (Jeremiah 43:3), and both men were carried down into Egypt against the word of the Lord (Jeremiah 43:6-7). But God had already given the scribe a word of his own through Jeremiah: he was not to seek great things for himself in a land marked for plucking up, for his life would be given him for a prey in all places whither he went (Jeremiah 45:1-5)."
+   ],
+   "verses": [
+    {
+     "text": "Then Baruch answered them, He pronounced all these words unto me with his mouth, and I wrote them with ink in the book.",
+     "ref": "Jeremiah 36:18"
+    },
+    {
+     "text": "Then took Jeremiah another roll, and gave it to Baruch the scribe, the son of Neriah; who wrote therein from the mouth of Jeremiah all the words of the book which Jehoiakim king of Judah had burned in the fire: and there were added besides unto them many like words.",
+     "ref": "Jeremiah 36:32"
+    },
+    {
+     "text": "The word that Jeremiah the prophet spake unto Baruch the son of Neriah, when he had written these words in a book at the mouth of Jeremiah, in the fourth year of Jehoiakim the son of Josiah king of Judah, saying,",
+     "ref": "Jeremiah 45:1"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 48%",
+   "framePos": "50% 48%",
+   "scenePos": "13% 0%"
+  },
+  {
+   "slug": "hananiah",
+   "name": "Hananiah",
+   "identity": "He broke the yoke, and died that year",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-hananiah.webp",
+   "scene": "assets/img/people/scene-hananiah-yoke.webp",
+   "sceneCaption": "He brake the yoke from off the prophet's neck — Jeremiah 28",
+   "ownWords": {
+    "text": "And Hananiah spake in the presence of all the people, saying, Thus saith the Lord; Even so will I break the yoke of Nebuchadnezzar king of Babylon from the neck of all nations within the space of two full years. And the prophet Jeremiah went his way.",
+    "ref": "Jeremiah 28:11"
+   },
+   "hallLine": null,
+   "story": [
+    "In the beginning of the reign of Zedekiah, Hananiah the son of Azur, the prophet of Gibeon, spake in the house of the Lord in the presence of the priests and of all the people (Jeremiah 28:1). His message was everything the city longed to hear: within two full years the Lord would break the yoke of the king of Babylon and bring back the vessels of the Lord's house, and Jeconiah the king, and all the captives of Judah, from Babylon to this place (Jeremiah 28:2-4).",
+    "Jeremiah answered him with an amen, and then with the old rule of prophecy: the prophets of old prophesied war and evil and pestilence, and the prophet who prophesied peace would be known as the Lord's only when his word came to pass (Jeremiah 28:5-9). Hananiah answered with theatre instead of truth — he took the yoke from off Jeremiah's neck and brake it, and repeated his promise before all the people, that so the Lord would break the yoke of Nebuchadnezzar from the neck of all nations within two years (Jeremiah 28:10-11).",
+    "Then the word of the Lord came to Jeremiah after the breaking: the yokes of wood were broken, but yokes of iron would be made instead, and the nations would serve Nebuchadnezzar (Jeremiah 28:12-14). Jeremiah told Hananiah to his face that the Lord had not sent him, that he made this people to trust in a lie, and that he would die that same year, because he had taught rebellion against the Lord (Jeremiah 28:15-16). So Hananiah the prophet died the same year in the seventh month (Jeremiah 28:17)."
+   ],
+   "verses": [
+    {
+     "text": "Thus speaketh the Lord of hosts, the God of Israel, saying, I have broken the yoke of the king of Babylon.",
+     "ref": "Jeremiah 28:2"
+    },
+    {
+     "text": "And Hananiah spake in the presence of all the people, saying, Thus saith the Lord; Even so will I break the yoke of Nebuchadnezzar king of Babylon from the neck of all nations within the space of two full years. And the prophet Jeremiah went his way.",
+     "ref": "Jeremiah 28:11"
+    },
+    {
+     "text": "So Hananiah the prophet died the same year in the seventh month.",
+     "ref": "Jeremiah 28:17"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 30%",
+   "framePos": "50% 31%",
+   "scenePos": "43% 0%"
+  },
+  {
+   "slug": "pashhur",
+   "name": "Pashhur",
+   "identity": "He put the prophet in the stocks",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-pashhur.webp",
+   "scene": "assets/img/people/scene-pashhur-stocks.webp",
+   "sceneCaption": "The prophet in the stocks at the gate of Benjamin — Jeremiah 20",
+   "ownWords": null,
+   "hallLine": null,
+   "story": [
+    "Pashhur the son of Immer the priest was chief governor in the house of the Lord, and he heard Jeremiah prophesying in the court of the Lord's house the judgment that stood against Jerusalem and all her cities (Jeremiah 20:1). The prophet's words named the valley of slaughter and the captivity of Judah, and the temple's chief officer answered not with repentance but with force (Jeremiah 20:1).",
+    "Pashhur smote Jeremiah the prophet, and put him in the stocks that were in the high gate of Benjamin, which was by the house of the Lord (Jeremiah 20:2). There the prophet spent the night held fast in the public gate, a spectacle to the city he had warned, and on the morrow Pashhur brought him forth out of the stocks (Jeremiah 20:3).",
+    "Jeremiah's release carried the sentence back to the man who had bound him: the Lord did not call his name Pashhur, but Magormissabib — fear on every side (Jeremiah 20:3). He and all that dwelt in his house would go into captivity; he would come to Babylon, and there he would die, and there he would be buried, he and all his friends to whom he had prophesied lies (Jeremiah 20:4-6). It is the whole of Pashhur's record — one chapter, in which the officer who silenced the prophet is remembered by the prophet's word against him."
+   ],
+   "verses": [
+    {
+     "text": "Now Pashur the son of Immer the priest, who was also chief governor in the house of the Lord, heard that Jeremiah prophesied these things.",
+     "ref": "Jeremiah 20:1"
+    },
+    {
+     "text": "Then Pashur smote Jeremiah the prophet, and put him in the stocks that were in the high gate of Benjamin, which was by the house of the Lord.",
+     "ref": "Jeremiah 20:2"
+    },
+    {
+     "text": "And thou, Pashur, and all that dwell in thine house shall go into captivity: and thou shalt come to Babylon, and there thou shalt die, and shalt be buried there, thou, and all thy friends, to whom thou hast prophesied lies.",
+     "ref": "Jeremiah 20:6"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "0% 36%",
+   "framePos": "50% 37%",
+   "scenePos": "92% 3%"
+  },
+  {
+   "slug": "ebed-melech",
+   "name": "Ebed-Melech",
+   "identity": "He lifted Jeremiah from the pit",
+   "era": "exile",
+   "eraLabel": "The Exile & the Court",
+   "testament": "OT",
+   "thread": false,
+   "portrait": "assets/img/people/portrait-ebed-melech.webp",
+   "scene": "assets/img/people/scene-ebed-melech-pit.webp",
+   "sceneCaption": "He let down the ropes into the dungeon — Jeremiah 38",
+   "ownWords": {
+    "text": "My lord the king, these men have done evil in all that they have done to Jeremiah the prophet, whom they have cast into the dungeon; and he is like to die for hunger in the place where he is: for there is no more bread in the city.",
+    "ref": "Jeremiah 38:9"
+   },
+   "hallLine": null,
+   "story": [
+    "Jeremiah had been cast into the dungeon of Malchiah in the court of the prison, let down with cords into a cistern where there was no water, but mire, so that he sank in the mire (Jeremiah 38:6). Ebed-Melech the Ethiopian, one of the eunuchs in the king's house, heard that the prophet had been put in the dungeon, while the king sat in the gate of Benjamin (Jeremiah 38:7).",
+    "The foreigner went out of the king's house and spake to the king himself: these men had done evil in all that they had done to Jeremiah the prophet, whom they had cast into the dungeon, and he would die for hunger in the place where he was, for there was no more bread in the city (Jeremiah 38:8-9). Zedekiah, who had feared to say as much himself, commanded him to take thirty men from thence and take up Jeremiah the prophet out of the dungeon before he died (Jeremiah 38:10).",
+    "Ebed-Melech took the men, and went into the house of the king under the treasury, and took thence old cast clouts and old rotten rags, and let them down by cords into the dungeon to Jeremiah (Jeremiah 38:11). He told the prophet to put the old clouts and rotten rags under his armholes under the cords, and Jeremiah did so, and was drawn up gently and remained in the court of the prison (Jeremiah 38:12-13). Afterward the word of the Lord came to Jeremiah with a promise for the Ethiopian alone among that court: his life would be given him for a prey, and he would not fall by the sword, because he had put his trust in the Lord (Jeremiah 39:15-18)."
+   ],
+   "verses": [
+    {
+     "text": "My lord the king, these men have done evil in all that they have done to Jeremiah the prophet, whom they have cast into the dungeon; and he is like to die for hunger in the place where he is: for there is no more bread in the city.",
+     "ref": "Jeremiah 38:9"
+    },
+    {
+     "text": "And Ebed–melech the Ethiopian said unto Jeremiah, Put now these old cast clouts and rotten rags under thine armholes under the cords. And Jeremiah did so.",
+     "ref": "Jeremiah 38:12"
+    },
+    {
+     "text": "Go and speak to Ebed–melech the Ethiopian, saying, Thus saith the Lord of hosts, the God of Israel; Behold, I will bring my words upon this city for evil, and not for good; and they shall be accomplished in that day before thee.",
+     "ref": "Jeremiah 39:16"
+    }
+   ],
+   "versesPending": null,
+   "cardPos": "50% 56%",
+   "framePos": "50% 55%",
+   "scenePos": "39% 0%"
   },
   {
    "slug": "nebuchadnezzar",
