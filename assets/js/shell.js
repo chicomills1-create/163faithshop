@@ -12,7 +12,18 @@
    element (direct-file tracks, e.g. the scaffold demo tone). The face is the
    track's exact album cover + this shell's own transport: play/pause,
    prev/next, seek, queue. Queue + position survive hub switches because the
-   player DOM and this state object are never rebuilt. */
+   player DOM and this state object are never rebuilt.
+
+   MUSIC VIDEO ADDENDUM (founder directive 2026-12-08 — "every artist
+   can have a music video; just upgrade the music video player"): a
+   track may carry a `video` URL. When it does, a third engine
+   ('video') — a single <video> element that lives in the Now Playing
+   page's video slot — IS the playback source: no second stream, no
+   sync problem. The bar and the Stage stay cover-led for every track
+   (the 2026-12-06 cover ruling owns those faces); the video surface
+   exists only on the dedicated Now Playing page. Tracks without a
+   video behave exactly as before — the YouTube engine still shows no
+   video surface, ever. */
 
 const HUB_ORDER = ['watch', 'listen', 'read', 'pray', 'community', 'give', 'shop'];
 const root = document.getElementById('hub-root');
@@ -77,10 +88,12 @@ const Player = {
   npQueueEl: $('np-queue'),
   npQueueRowsEl: $('np-queue-rows'),
   npFilmEl: $('np-film'),
+  npVideoSlotEl: $('np-video-slot'),
+  videoEl: $('player-video'),
   npVolumeEl: $('np-volume'),
-  engine: null,          // 'yt' | 'audio' | null
-  current: null,         // { title, sub, cover, youtubeId? , src? }
-  queue: [],             // [{ youtubeId, title, sub, cover }]
+  engine: null,          // 'yt' | 'audio' | 'video' | null
+  current: null,         // { title, sub, cover, youtubeId? , src? , video? }
+  queue: [],             // [{ youtubeId, title, sub, cover, src?, video? }]
   qIndex: -1,
   queueLabel: '',
   yt: null,              // YT.Player instance
@@ -126,7 +139,8 @@ const Player = {
     this.npCoverEl.innerHTML = coverHtml;
     /* G-07 provenance: the source fact rides the face. Wording is Faith's
        (full songs, YouTube source) — shown only for the YouTube engine. */
-    const prov = this.engine === 'yt' ? 'Full song · YouTube' : '';
+    const prov = this.engine === 'yt' ? 'Full song · YouTube'
+      : this.engine === 'video' ? 'Official music video' : '';
     this.provEl.hidden = !prov;
     this.stageProvEl.hidden = !prov;
     this.npProvEl.hidden = !prov;
@@ -145,6 +159,51 @@ const Player = {
     this.syncDock();
     this.renderQueue();
     this.renderNpQueue();
+    this.syncVideoSurface();
+    this.emit();
+  },
+  /* MUSIC VIDEO surface sync — the ONLY place the video slot and the
+     Now Playing cover trade places. A video track: slot shown, cover
+     hidden, page flagged has-video (the ambience film stands down).
+     Anything else: slot hidden, cover stands — the pre-video behavior,
+     byte for byte. The <video> element itself never moves; it is a
+     permanent child of the slot, so hiding the page never interrupts
+     the song. */
+  syncVideoSurface() {
+    const hasVideo = !!(this.current && this.current.video);
+    if (this.npVideoSlotEl) this.npVideoSlotEl.hidden = !hasVideo;
+    if (this.npCoverEl) this.npCoverEl.hidden = hasVideo;
+    if (this.npEl) this.npEl.classList.toggle('has-video', hasVideo);
+  },
+  /* Stop + clear the video engine's element (engine switches and
+     close). Guarded: an older index.html without the slot leaves
+     videoEl null and video tracks fall back to their audio src. */
+  _stopVideo() {
+    const v = this.videoEl;
+    if (!v) return;
+    v.pause();
+    if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); }
+  },
+  /* Load a video track into the video engine. The element is the
+     source: its own clock drives position(), seek, and the ticker,
+     exactly like the <audio> element does for direct-file tracks. */
+  _loadVideo(track) {
+    if (this.yt && this.ytReady) this.yt.stopVideo();
+    this.audio.pause();
+    this.engine = 'video';
+    this.ended = false;
+    this.stageEndedEl.hidden = true;
+    this.npEndedEl.hidden = true;
+    const v = this.videoEl;
+    if (!this.current || this.current.video !== track.video) v.src = track.video;
+    v.poster = track.cover || '';
+    this.setFace(track);
+    this.syncTransport();
+    this.renderQueue();
+    this.renderNpQueue();
+    this.applyVolume();
+    const pr = v.play();
+    if (pr && pr.catch) pr.catch(() => { /* face stands; transport stays live */ });
     this.emit();
   },
   setPlayingUI(playing) {
@@ -169,7 +228,8 @@ const Player = {
     const title = has ? (this.current.title || 'Untitled') : '';
     const isPlaying = typeof playing === 'boolean' ? playing
       : (this.engine === 'yt' && this.ytReady ? this.yt.getPlayerState() === 1
-        : this.engine === 'audio' ? !this.audio.paused : false);
+        : this.engine === 'audio' ? !this.audio.paused
+        : this.engine === 'video' && this.videoEl ? !this.videoEl.paused : false);
     for (const b of [this.playBtn, this.play2Btn, this.npPlayBtn]) {
       b.hidden = !has;
       b.setAttribute('aria-label', !has ? 'Play'
@@ -277,6 +337,8 @@ const Player = {
   startFilm() {
     const film = this.npFilmEl;
     if (!film) return;
+    /* A music video owns the page — no ambience film behind it. */
+    if (this.current && this.current.video) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!film.getAttribute('src') && film.dataset.src) film.src = film.dataset.src;
     const p = film.play();
@@ -341,6 +403,7 @@ const Player = {
   applyVolume() {
     if (this.engine === 'yt' && this.ytReady && this.yt.setVolume) this.yt.setVolume(this.volume);
     if (this.engine === 'audio') this.audio.volume = this.volume / 100;
+    if (this.engine === 'video' && this.videoEl) this.videoEl.volume = this.volume / 100;
   },
 
   /* ---------- YouTube engine ---------- */
@@ -380,9 +443,16 @@ const Player = {
   },
 
   /* ---------- transport ---------- */
-  play(track) {  // direct-file track (audio engine)
+  play(track) {  // direct-file track (audio engine — or the video engine when the track carries a video)
     if (!track || !track.src) return;
+    if (track.video && this.videoEl) {
+      this.queue = []; this.qIndex = -1;
+      this._loadVideo(track);
+      this.openNowPlaying(track.sub || 'Listen');
+      return;
+    }
     if (this.yt && this.ytReady) this.yt.stopVideo();
+    this._stopVideo();
     this.engine = 'audio';
     this.queue = []; this.qIndex = -1;
     this.ended = false;
@@ -413,11 +483,23 @@ const Player = {
     if (i < 0 || i >= this.queue.length) return;
     this.qIndex = i;
     const t = this.queue[i];
+    if (t.video && this.videoEl) {
+      /* Music video track: the <video> element is the source. The
+         track's audio src stays on the queue entry untouched — it is
+         the fallback if this shell ever serves without the slot. */
+      this._loadVideo({
+        title: t.title, video: t.video, src: t.src || null,
+        sub: (t.sub && t.sub === this.queueLabel) ? t.sub : [t.sub, this.queueLabel].filter(Boolean).join(' · '),
+        cover: t.cover || null,
+      });
+      return;
+    }
     if (t.src) {
       /* Direct-file track (audio engine): the queue can hold files,
          not only YouTube ids — play the file, keep the queue, so an
          album advances, steps, and ends like a record. */
       if (this.yt && this.ytReady) this.yt.stopVideo();
+      this._stopVideo();
       this.engine = 'audio';
       this.ended = false;
       this.stageEndedEl.hidden = true;
@@ -438,6 +520,7 @@ const Player = {
     }
     this.engine = 'yt';
     this.audio.pause();
+    this._stopVideo();
     this.setFace({
       title: t.title, youtubeId: t.youtubeId,
       sub: (t.sub && t.sub === this.queueLabel) ? t.sub : [t.sub, this.queueLabel].filter(Boolean).join(' · '),
@@ -456,6 +539,8 @@ const Player = {
       if (st === window.YT.PlayerState.PLAYING) this.yt.pauseVideo(); else this.yt.playVideo();
     } else if (this.engine === 'audio') {
       if (this.audio.paused) this.audio.play(); else this.audio.pause();
+    } else if (this.engine === 'video' && this.videoEl) {
+      if (this.videoEl.paused) this.videoEl.play(); else this.videoEl.pause();
     }
   },
   next() { if (this.qIndex + 1 < this.queue.length) this.playAt(this.qIndex + 1); },
@@ -466,10 +551,12 @@ const Player = {
     if (this.qIndex > 0) { this.playAt(this.qIndex - 1); return; }
     if (this.engine === 'yt' && this.ytReady) { this.yt.seekTo(0, true); return; }
     if (this.engine === 'audio') { this.audio.currentTime = 0; }
+    if (this.engine === 'video' && this.videoEl) { this.videoEl.currentTime = 0; }
   },
   seekTo(sec) {
     if (this.engine === 'yt' && this.ytReady) this.yt.seekTo(sec, true);
     else if (this.engine === 'audio') this.audio.currentTime = sec;
+    else if (this.engine === 'video' && this.videoEl) this.videoEl.currentTime = sec;
   },
   /* G-03: repeat-one — on track end the same track restarts. */
   toggleRepeat() {
@@ -513,17 +600,20 @@ const Player = {
       this._ytLoad(this.current.youtubeId);
       return;
     }
+    if (this.engine === 'video' && this.videoEl) { this.videoEl.currentTime = 0; this.videoEl.play(); return; }
     if (this.engine === 'audio') { this.audio.currentTime = 0; this.audio.play(); }
   },
   close() {
     if (this.yt && this.ytReady) this.yt.stopVideo();
     this.audio.pause(); this.audio.removeAttribute('src'); this.audio.load();
+    this._stopVideo();
     this.engine = null; this.queue = []; this.qIndex = -1; this.queueLabel = '';
     this.current = null;
     this.repeatOne = false; this.ended = false;
     this.setBuffering(false);
     this.closeStage();
     this.closeNowPlaying();
+    this.syncVideoSurface();
     this.npQueueOpen = false;
     this.titleEl.textContent = 'Nothing playing';
     this.subEl.textContent = 'Pick a song in the Listen hub';
@@ -557,6 +647,7 @@ const Player = {
       return { t: this.yt.getCurrentTime() || 0, d: this.yt.getDuration() || 0 };
     }
     if (this.engine === 'audio') return { t: this.audio.currentTime || 0, d: this.audio.duration || 0 };
+    if (this.engine === 'video' && this.videoEl) return { t: this.videoEl.currentTime || 0, d: this.videoEl.duration || 0 };
     return { t: 0, d: 0 };
   },
   state() {
@@ -565,11 +656,13 @@ const Player = {
       engine: this.engine,
       youtubeId: this.current ? (this.current.youtubeId || null) : null,
     src: this.current ? (this.current.src || null) : null,
+      video: this.current ? (this.current.video || null) : null,
       title: this.current ? this.current.title : null,
       queueLength: this.queue.length, qIndex: this.qIndex, queueLabel: this.queueLabel,
       currentTime: p.t, duration: p.d,
       paused: this.engine === 'yt' ? (this.ytReady ? this.yt.getPlayerState() !== 1 : null)
-        : this.engine === 'audio' ? this.audio.paused : null,
+        : this.engine === 'audio' ? this.audio.paused
+        : this.engine === 'video' && this.videoEl ? this.videoEl.paused : null,
       ytState: this.engine === 'yt' && this.ytReady ? this.yt.getPlayerState() : null,
       repeatOne: this.repeatOne, ended: this.ended,
       buffering: this.buffering, stageOpen: this.stageOpen,
@@ -584,6 +677,16 @@ Player.audio.addEventListener('ended', () => Player.onEnded());
 Player.audio.addEventListener('waiting', () => Player.setBuffering(true));
 Player.audio.addEventListener('playing', () => Player.setBuffering(false));
 Player.audio.addEventListener('canplay', () => Player.setBuffering(false));
+/* The video engine's element carries the same transport wiring as the
+   <audio> element — one face, three engines. */
+if (Player.videoEl) {
+  Player.videoEl.addEventListener('play', () => Player.setPlayingUI(true));
+  Player.videoEl.addEventListener('pause', () => Player.setPlayingUI(false));
+  Player.videoEl.addEventListener('ended', () => Player.onEnded());
+  Player.videoEl.addEventListener('waiting', () => Player.setBuffering(true));
+  Player.videoEl.addEventListener('playing', () => Player.setBuffering(false));
+  Player.videoEl.addEventListener('canplay', () => Player.setBuffering(false));
+}
 $('btn-play').addEventListener('click', () => Player.toggle());
 $('btn-next').addEventListener('click', () => Player.next());
 $('btn-prev').addEventListener('click', () => Player.prev());
