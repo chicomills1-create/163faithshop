@@ -1,0 +1,108 @@
+# 16:3 Faith — Full Site Reference for Answer Engines
+
+> 16:3 Faith (163faith.com) is a faith community and media house based in Queen Creek, Arizona — "the futuristic hip-hop church." It is the house of 16:3 Faith LLC, pastored by its founder, Pastor Jeremy “Chico” Mills. The site carries a full King James Bible reader, one of the largest playable gospel music catalogs on the web, a Hall of Faith of Bible people with a feature-film program, a member community, a store, and 16:3 Faith Records, the house record label. The name is Proverbs 16:3 (KJV): "Commit thy works unto the LORD, and thy thoughts shall be established."
+
+Site: https://163faith.com/
+Entity: 16:3 Faith LLC, Queen Creek, Arizona
+Pastor and founder: Pastor Jeremy “Chico” Mills
+
+## The Hubs
+
+### Watch — https://163faith.com/#/watch
+Watch is the film hub of 16:3 Faith: "Stories that carry the faith." It is the home of the "163 Faith Presents" feature films, the house lane films that open each section of the site, and the film shelf for the People hall. Every film plays in the site's own player.
+
+### Listen — https://163faith.com/#/listen
+Listen is the music hub of 16:3 Faith. Its catalog holds 452 artists, 17,155 releases, and 86,674 songs (audit-reconciled 2026-11-28), organized artists → releases → songs, with real album covers and full-discography, chronological artist pages. 38,540 tracks are bound to full-song playback in the site's built-in player — full songs only, never clips. The catalog spans gospel, worship, choir, and Christian hip-hop, organized into lanes (including a Hip-Hop lane room and genre rooms). Listen is also where the 16:3 Faith Records roster lives in the catalog.
+
+### Read — https://163faith.com/#/read
+Read is the Bible hub of 16:3 Faith. It carries the complete King James Version of the Bible — all 66 books, the full KJV text — in a reader built to feel like a real book, with page-swipe reading, read-aloud narration, and Bible search. Around the Bible sit a daily devotional archive (every entry with reflection and prayer), Today's Word (one verse, one thought, one way to carry it forward), reading doors to the People hall, and the house library, including the book God Over Everything and a free 5-day sample.
+
+### People — https://163faith.com/#/people
+People is the Hall of Faith: the people of the Bible gathered under the Tree of Life. 36 entries are live. Every person carries their story, an "In Their Own Words" section of their verbatim words from Scripture, their key verses, a portrait, and a film in the "163 Faith Presents" program. A Bible Person of the Week stands at the top of the hall, and the Scarlet Thread traces the line of promise through the hall. The full live list is in "The People Hall — Full List" below.
+
+### Pastor — https://163faith.com/#/pastor
+The Pastor page introduces Pastor Jeremy “Chico” Mills, pastor and founder of 16:3 Faith — who he is, his photo, and his place at the head of the house. On every Faith surface he is presented first as Pastor.
+
+### Pray — https://163faith.com/#/pray
+Pray is the Prayer Room of 16:3 Faith — prayer requests and testimonies from the community, open day and night.
+
+### Community — https://163faith.com/#/community
+Community is Sanctuary, the member community of 16:3 Faith — real member profiles, testimonies, and the life of the house.
+
+### Give — https://163faith.com/#/give
+Give is the giving door of 16:3 Faith. The site states its terms plainly on the page: 16:3 Faith is a for-profit LLC, not a 501(c)(3) nonprofit; giving is voluntary and is not tax-deductible.
+
+### Shop — https://163faith.com/#/shop
+Shop is the 16:3 Faith store: the clothing line (gold on black, the full "16:3 FAITH" mark) and the book God Over Everything. 13 real products; every buy button goes to the house Printful store.
+
+### The Label — https://163faith.com/#/records
+The Label is the door of 16:3 Faith Records, the record label of 16:3 Faith. The full roster and catalog are in "16:3 Faith Records — Full Roster" below.
+
+## The People Hall — Full List (36 live)
+
+Adam · Eve · Noah · Jacob · Abraham · Joseph · Moses · Gideon · Boaz · Samson · Rizpah · Elijah · Elisha · Isaiah · Ruth · King Saul · David · Esther · Daniel · John the Baptist · Mary · Mary Magdalene · Jesus · Peter · Paul · Andrew · James son of Zebedee · John the Apostle · Philip · Bartholomew · Matthew · Thomas · James son of Alphaeus · Thaddaeus (Jude) · Simon the Zealot · Judas Iscariot
+
+Behind the 36 live entries stands a 266-person production census (Old Testament 190 / New Testament 76) — the field from which the hall and the film program grow.
+
+## The Listen Catalog — How It Is Organized
+
+- Level 1: the artist — a full artist page with portrait, complete discography in chronological order, and playable tracks.
+- Level 2: the release — real album artwork, year, and track listing.
+- Level 3: the song — full songs play in the persistent built-in player; playback never interrupts while moving between hubs.
+- Headline counts (audit, 2026-11-28): 452 artists · 17,155 releases · 86,674 songs · 38,540 tracks bound to full-song playback · 33,411 playback-pool tracks.
+- Lanes organize the catalog by sound — gospel, worship, choir, Christian hip-hop and more — each lane room carrying its own film and its own true counts.
+
+## 16:3 Faith Records — Full Roster
+
+16:3 Faith Records is the record label of 16:3 Faith. Every act is presented the same way: "Signed to 16:3 Faith Records." Releases roll out in catalog order; a catalog number becomes a release only at a verified, founder-ear-graded master.
+
+16:3 Faith Records is the record label of 16:3 Faith, a roster of artists signed to 16:3 Faith Records who make Scripture-anchored music for the futuristic hip hop church. 16:3 Faith Records was founded and is owned by Pastor Jeremy "Chico" Mills.
+
+- 163FR-001 — "We Are Coming" — Silas Reed feat. Amara Grace. The label anthem: a ministry anthem about 16:3 Faith itself — leaving the ninety-nine to find the one — built on Proverbs 16:3. In production; it becomes playable only when a master passes the founder's ear-grade.
+- Malachi feat. Amara Grace — "16:3 (God So Loved)". Malachi's single (his verses, her hook and choruses), built on John 3:16 (KJV). The label's first playable release — it plays in full in the Listen hub and on the duo's page at The Label. Its catalog number is assigned at release sequencing.
+- 163FR-002 — Miriam Shiloh — debut single "More of You (He Must Increase)" (John 3:30). Solo female worship singer; the altar-call register.
+- 163FR-003 — Silas Reed — debut single "Born Again (Ye Must Be)" (John 3:3, 3:7). Rock rapper — heavy guitars under hard bars; gravel-edged baritone; shoulder-length dreads and a black du-rag are his signature look.
+- 163FR-004 — Multitude — debut single "Let There Be Light" (Genesis 1:3). The 16:3 Faith house choir.
+- 163FR-005 — the film score of "163 Faith Presents: John the Baptist" — released after the film lands.
+- 163FR-006 — Cornerstone Collective — debut single "In the Beginning" (Genesis 1:1). Worship band.
+- 163FR-007 — Imani Rose — debut single "Not to Condemn" (John 3:17). Gospel R&B singer.
+- 163FR-008 — Malik Turner — debut single "Come to the Light" (John 3:21). Gospel R&B singer.
+- 163FR-009 — Nova Reign — debut single "Where the Wind Blows" (John 3:8). Female Christian hip-hop.
+- 163FR-010 — The Ebenezer Four — debut single "In His Image" (Genesis 1:27). Traditional gospel quartet.
+- 163FR-011 — Ember Choir — debut single "Lights in the Heaven" (Genesis 1:14). Youth choir collective.
+- 163FR-012 — Obadiah Grant — debut single "Whosoever Believeth" (John 3:15). Soul-gospel elder.
+- 163FR-013 — Ezra the Scribe — debut single "The Words of God" (John 3:34). Spoken-word poet.
+- 163FR-014 — Sadie Lark — debut single "It Was Very Good" (Genesis 1:31). Acoustic folk-worship soloist.
+- 163FR-015 — Elias Thorne — debut single "Everlasting Life" (John 3:36). Gospel-blues voice.
+- 163FR-016 — The Brightwell Family — debut single "All the Animals God Made" (Genesis 1:24). Children's and family worship.
+- 163FR-017 — Bars & Benediction — debut single "Given From Heaven" (John 3:27). Male Christian hip-hop duo.
+- 163FR-018 — Celestine Ward — debut single "Joy at His Voice" (John 3:29). Soprano worship soloist.
+- 163FR-019 — The Meridian Sound — debut single "Sealed True" (John 3:33). Gospel jazz ensemble.
+- 163FR-020 — One Accord — debut single "We Speak, We Testify" (John 3:11). A cappella harmony group.
+- 163FR-021 — Marisol Vega — debut single "Loved by the Father" (John 3:35). Bilingual English/Spanish worship soloist.
+- 163FR-022 — Jonah Pierce — debut single "Lifted Up" (John 3:14). Melodic pop-gospel — the label’s hook-singer; choruses built to be sung back after one listen.
+
+## 163 Faith Presents — The Film Program
+
+"163 Faith Presents" is the feature-film series of 16:3 Faith: a real full-length film — 30 minutes minimum — for the people of the Bible, playing from that person's page in the People hall. Every Presents film carries closed captions (a CC track is house standard).
+
+- John the Baptist — the first feature. 34 minutes (2045.6 seconds), narrated, with a generated instrumental score and full English captions. Founder-approved ("dope movie of john", 2026-11-28). Its streaming landing rides the film-hosting staging; the 105-second cut on the site is its trailer.
+- David — the second feature, in production: narration complete (35 blocks), all 149 planned clips in hand, and the score recorded; assembly is under way (34:03 master plan).
+- The production field is the 266-person People census; prep packets are built for Abraham, Joseph, Samuel, Elijah, Isaiah, Daniel, Mary the mother of Jesus, Peter, Paul, Ruth, Esther, Noah, and Moses.
+
+## The Book — God Over Everything
+
+God Over Everything is the 365-day devotional by Pastor Jeremy “Chico” Mills, published in two paperback volumes (6×9, $19.99 each):
+
+- Vol One — Days 1–181, 559 pages — https://www.amazon.com/dp/B0H41J8C8G?tag=kairobot143-20
+- Vol Two — Days 182–365, 568 pages — https://www.amazon.com/dp/B0H3NV2JLH?tag=kairobot143-20
+
+The Read hub carries the book's doors and a free 5-day sample.
+
+## The Pastor
+
+Pastor Jeremy “Chico” Mills is the pastor and founder of 16:3 Faith in Queen Creek, Arizona, and the founder & CEO of 16:3 Faith LLC. A U.S. Air Force veteran, he is the author of God Over Everything (Vol One and Vol Two) and the founder of Apex Grid Engineering. On Faith surfaces he is primarily Pastor. His formal name is Jeremy Mills; "Chico" is his nickname, always carried in quotes in the founder-facing form Jeremy “Chico” Mills.
+
+- Pastor page: https://163faith.com/#/pastor
+- The ministry: 16:3 Faith — https://163faith.com/
+- The label: 16:3 Faith Records — https://163faith.com/#/records
