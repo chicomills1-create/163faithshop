@@ -63,7 +63,7 @@ button{font-family:var(--sans);cursor:pointer}
 /* ---------- BOTTOM BAR (mobile) ---------- */
 .bottombar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;height:var(--bottombar-h);
   background:rgba(5,5,5,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
-.bottombar a{flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+.bottombar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   color:var(--mute);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
 .bottombar a .bn-ico{font-size:17px;line-height:1;color:var(--gold-dim)}
 .bottombar a.on{color:var(--gold-hi)}
@@ -127,9 +127,9 @@ h2 .g{color:var(--gold)}
    Thin antique-gold hairline border; hub name in bold white over a dark
    bottom gradient; subtle gold glow on hover/active. SHOP runs full-width
    (16:9) as the commercial destination. ---------- */
-.hubgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
-@media(min-width:861px){.hubgrid{grid-template-columns:1fr;gap:16px;margin-top:20px}}
-.tile{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;overflow:hidden;text-align:left;color:var(--bone);
+.hubgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media(min-width:861px){.hubgrid{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}}
+.tile{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;overflow:hidden;text-align:left;color:var(--bone);
   background:#000;border:1px solid rgba(212,175,55,.35);border-radius:16px;
   transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .tile:hover,.tile:active{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 18px rgba(212,175,55,.22)}
@@ -251,14 +251,15 @@ body.np-open{overflow:hidden}
   background:#000;border:1px solid var(--gold-dim);box-shadow:0 26px 64px rgba(0,0,0,.85);
   display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--gold);font-size:34px}
 .np-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.np-video{position:relative;width:min(560px,calc(100vw - 24px));aspect-ratio:16/9;flex:none;margin:26px auto 18px;border-radius:16px;overflow:hidden;background:#000}
+.np-video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+#nowplaying.has-video #np-film{display:none}
+#nowplaying.has-video .np-poster{opacity:.35}
 .np-card{width:min(560px,calc(100vw - 24px));flex:none;background:rgba(11,9,5,.74);border:1px solid var(--gold-dim);
   border-radius:20px;padding:20px 22px 18px;backdrop-filter:blur(12px);text-align:center;box-shadow:0 26px 64px rgba(0,0,0,.88)}
 .np-prov{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .np-title{font-family:var(--serif);font-size:23px;line-height:1.25;color:var(--bone);margin-top:7px}
 .np-sub{margin-top:4px;font-size:13.5px;color:var(--mute)}
-.np-imprint{display:inline-block;margin-top:9px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-.np-imprint:hover{color:var(--gold-hi)}
-.np-imprint[hidden]{display:none}
 .np-ended{margin-top:14px;border:1px dashed var(--gold-dim);border-radius:14px;padding:12px 14px;color:var(--bone);font-size:14px}
 .np-ended .btn-gold{margin-left:10px;padding:9px 18px;font-size:11.5px}
 .np-seekrow{margin-top:16px}
@@ -420,8 +421,6 @@ a.gold-frame:hover,button.gold-frame:hover{transform:translateY(-3px)}
 #fg-btn .fg-spark{color:var(--gold);font-size:14px}
 .fg-bubble{max-width:250px;background:var(--coal);border:1px solid var(--gold-dim);border-radius:14px;padding:12px 14px;
   font-size:13px;line-height:1.5;color:var(--bone);box-shadow:0 14px 34px rgba(0,0,0,.6)}
-/* 390 CURE (2026-11-30, ticket-4 Leg G): on phone widths the first-visit greeting bubble takes a smaller footprint, so the fixed FaithGuide cluster covers less of the hub beneath it. The button itself does not move. */
-@media(max-width:520px){.fg-bubble{max-width:210px;padding:10px 12px;font-size:12.5px}}
 .fg-bubble b{color:var(--gold-hi)}
 .fg-bubble button{display:block;margin-top:8px;background:none;border:none;color:var(--gold);font-size:11.5px;
   letter-spacing:.1em;text-transform:uppercase;padding:0;cursor:pointer}
@@ -479,38 +478,3 @@ body.player-on #faithguide{bottom:calc(var(--bottombar-h) + var(--player-h) + 20
 .pt-rule{width:64px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 @keyframes pt-title{0%{opacity:0;transform:translateY(10px)}30%{opacity:0}45%{opacity:1;transform:none}62%{opacity:1}84%{opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.pt-plane,.pt-chapter{animation:none}}
-
-/* ---------- COMMUNITY CLUTTER CURE (2026-12-06, founder: "The
-   community is all cluttered") — phone widths. The bottom bar's
-   labels step down so every label (COMMUNITY / DEVOTIONAL /
-   ASK FAITH included) fits its flex slot whole at phone widths,
-   on the five-wide and seven-wide bars alike; the FaithGuide
-   pill compacts so it floats over less of the feed. The pill's
-   player-on lift (body.player-on #faithguide, above) outranks
-   the bottom offset here, so the pill still rises clear of the
-   player exactly as before. ---------- */
-@media(max-width:860px){
-  .bottombar a{font-size:9px;letter-spacing:.02em;padding-left:2px;padding-right:2px}
-  .bottombar a .bn-ico{font-size:16px}
-  #faithguide{right:12px;bottom:calc(var(--bottombar-h) + 12px)}
-  #fg-btn{padding:9px 13px;font-size:11px;letter-spacing:.1em;gap:6px}
-  #fg-btn .fg-spark{font-size:12px}
-}
-@media(max-width:480px){
-  .bottombar a{font-size:8.5px;letter-spacing:.01em}
-}
-
-/* ---------- COMMUNITY CLUTTER CURE ROUND 2 (2026-12-07) — the
-   FaithGuide pill steps aside while the Community feed scrolls.
-   community.js toggles body.bk-scrollaway (downward feed scrolls
-   only, and never while the guide panel is open); the BUTTON
-   fades/slides out and stops taking taps, then returns on
-   scroll-up, near the top, or at scroll rest. Only the button
-   (and the first-visit greeting bubble, which floats in the same
-   cluster over the same text) fades — the panel itself is never
-   touched, #faithguide does not move, and the player-on lift
-   (body.player-on #faithguide, above) is unaffected. ---------- */
-#fg-btn{transition:opacity .22s ease,transform .22s ease,box-shadow .18s ease}
-.fg-bubble{transition:opacity .22s ease,transform .22s ease}
-body.bk-scrollaway #fg-btn,body.bk-scrollaway .fg-bubble{opacity:0;pointer-events:none;transform:translateY(8px)}
-@media(prefers-reduced-motion:reduce){#fg-btn,.fg-bubble{transition:none}}
