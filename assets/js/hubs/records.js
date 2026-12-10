@@ -963,6 +963,7 @@ const CSS = `
 .rec-pl-main{flex:1;min-width:0}
 .rec-pl-t{font-size:15.5px;color:var(--bone);line-height:1.35}
 .rec-pl-dur{font-size:13px;color:var(--mute);white-space:nowrap}
+.rec-pl-video{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.18em;color:var(--gold);border:1px solid var(--gold-dim);border-radius:999px;padding:4px 9px;white-space:nowrap}
 .rec-pl-v2{flex:none;padding:7px 14px;font-size:12px}
 .rec-pl-row.rec-pl-off{cursor:default}
 .rec-pl-row.rec-pl-off:hover{background:none}
@@ -1049,7 +1050,7 @@ function artistsHtml() {
    
 function stateHtml(rel) {
      if (rel.state === 'playable' && rel.src) {
-          return `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.artistName)}">▶ Play</button>`;
+          return `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.artistName)}"${rel.video ? ` data-play-video="${esc(rel.video)}"` : ''}>▶ Play</button>`;
      }
   const label = rel.state === 'coming' ? 'Arrives with the film' : 'Not yet playable';
   return `<span class="rec-notplay"><span class="dot"></span>${label}</span>
@@ -1156,7 +1157,7 @@ function submitHtml() {
 function apReleaseHtml(rel) {
   const playable = !!(rel.play && rel.play.state === 'playable' && rel.play.src);
   const state = playable
-    ? `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.play.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.billing)}">▶ Play</button>`
+    ? `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.play.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.billing)}"${rel.play.video ? ` data-play-video="${esc(rel.play.video)}"` : ''}>▶ Play</button>`
     : `<span class="rec-notplay"><span class="dot"></span>Not yet playable</span>
     <p class="rec-notplay-note">${esc(rel.note || 'On paper in the 163FR catalog. A record plays here the moment its master is live on this site — the founder hears every master first.')}</p>`;
   return `
@@ -1239,7 +1240,7 @@ function renderArtistPage(root, { player } = {}, page) {
   if (back) back.addEventListener('click', () => { location.hash = '#/records'; });
   wirePageNav(root);
   root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
-    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
+    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, video: btn.dataset.playVideo || null });
   }));
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   window.__records = {
@@ -1275,8 +1276,13 @@ function albumTrackHtml(album, row, i) {
   const dur = album.durations && album.durations[i] ? album.durations[i] : '';
   const altDur = row.alt && album.altDurations && album.altDurations[i] ? ` \u00b7 ${album.altDurations[i]}` : '';
   const altBtn = row.alt && row.alt.state === 'playable' && row.alt.src
-    ? `<button type="button" class="rec-alb-altbtn rec-pl-v2" data-play-src="${esc(row.alt.src)}" data-play-title="${esc(row.alt.title)}" data-play-sub="${esc(row.alt.artistName)}">\u25b6 V2${altDur}</button>`
+    ? `<button type="button" class="rec-alb-altbtn rec-pl-v2" data-play-src="${esc(row.alt.src)}" data-play-title="${esc(row.alt.title)}" data-play-sub="${esc(row.alt.artistName)}"${row.alt.video ? ` data-play-video="${esc(row.alt.video)}"` : ''}>\u25b6 V2${altDur}</button>`
     : '';
+  /* MUSIC VIDEO marker (2026-12-08): a small gold chip, shown only
+     when this song carries a video on either take — no marker, no
+     clutter, for every audio-only row. */
+  const videoMark = (rel.video || (row.alt && row.alt.video))
+    ? `<span class="rec-pl-video" title="This song has a music video">\u25b6 VIDEO</span>` : '';
   const label = `${rel.title} \u2014 ${rel.artistName}`;
   if (!playable) {
     return `
@@ -1287,10 +1293,11 @@ function albumTrackHtml(album, row, i) {
   </div>`;
   }
   return `
-  <div class="rec-pl-row reveal" role="button" tabindex="0" data-row-src="${esc(rel.src)}" data-row-title="${esc(rel.title)}" data-row-sub="${esc(rel.artistName)}" aria-label="Play ${esc(label)}">
+  <div class="rec-pl-row reveal" role="button" tabindex="0" data-row-src="${esc(rel.src)}" data-row-title="${esc(rel.title)}" data-row-sub="${esc(rel.artistName)}"${rel.video ? ` data-row-video="${esc(rel.video)}"` : ''} aria-label="Play ${esc(label)}">
     <span class="rec-pl-no">${i + 1}</span>
     <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
     ${altBtn}
+    ${videoMark}
     ${dur ? `<span class="rec-pl-dur">${esc(dur)}</span>` : ''}
   </div>`;
 }
@@ -1305,7 +1312,7 @@ function albumPageHtml(album) {
       <p class="rec-alb-eyebrow">${esc(album.eyebrow)}</p>
       <h1 class="rec-ap-name">${esc(album.name)}</h1>
       <p class="rec-ap-lane">${esc(album.meta)}</p>
-      ${first && first.state === 'playable' && first.src ? `<div class="rec-alb-playwrap"><button type="button" class="rec-playbtn rec-alb-playall" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}">\u25b6 ${esc(album.playLabel)}</button></div>` : ''}
+      ${first && first.state === 'playable' && first.src ? `<div class="rec-alb-playwrap"><button type="button" class="rec-playbtn rec-alb-playall" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}"${first.video ? ` data-play-video="${esc(first.video)}"` : ''}>\u25b6 ${esc(album.playLabel)}</button></div>` : ''}
     </section>
     <div class="rec-pl-list">${rows.map((row, i) => albumTrackHtml(album, row, i)).join('')}</div>
     <div class="rec-ap-story reveal"><p>${esc(album.credits)}</p></div>
@@ -1333,20 +1340,20 @@ function renderAlbumPage(root, { player } = {}, album) {
   albumRows(album).forEach(({ rel }) => {
     if (rel.state === 'playable' && rel.src) {
       queueIndexBySrc[rel.src] = albumTracks.length;
-      albumTracks.push({ title: `${rel.title} \u2014 ${rel.artistName}`, sub: albumTitle, src: rel.src, cover: album.cover });
+      albumTracks.push({ title: `${rel.title} \u2014 ${rel.artistName}`, sub: albumTitle, src: rel.src, cover: album.cover, video: rel.video || null });
     }
   });
   root.querySelectorAll('[data-play-src]').forEach((btn) => {
     if (btn.classList.contains('rec-alb-playall')) return; /* the album button queues — wired below */
     btn.addEventListener('click', () => {
-      if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: album.cover });
+      if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: album.cover, video: btn.dataset.playVideo || null });
     });
   });
   const playAll = root.querySelector('.rec-alb-playall');
   if (playAll) playAll.addEventListener('click', () => {
     if (!player) return;
     if (player.playQueue && albumTracks.length) { player.playQueue(albumTracks, 0, albumTitle); return; }
-    player.play({ title: playAll.dataset.playTitle, sub: playAll.dataset.playSub, src: playAll.dataset.playSrc, cover: album.cover });
+    player.play({ title: playAll.dataset.playTitle, sub: playAll.dataset.playSub, src: playAll.dataset.playSrc, cover: album.cover, video: playAll.dataset.playVideo || null });
   });
   /* Playlist rows: a row tap starts the album queue at that row.
      A tap on the row's V2 chip is the chip's own [data-play-src]
@@ -1356,7 +1363,7 @@ function renderAlbumPage(root, { player } = {}, album) {
       if (!player) return;
       const qi = queueIndexBySrc[rowEl.dataset.rowSrc];
       if (player.playQueue && albumTracks.length && qi !== undefined) { player.playQueue(albumTracks, qi, albumTitle); return; }
-      player.play({ title: rowEl.dataset.rowTitle, sub: rowEl.dataset.rowSub, src: rowEl.dataset.rowSrc, cover: album.cover });
+      player.play({ title: rowEl.dataset.rowTitle, sub: rowEl.dataset.rowSub, src: rowEl.dataset.rowSrc, cover: album.cover, video: rowEl.dataset.rowVideo || null });
     };
     rowEl.addEventListener('click', (e) => { if (e.target.closest('button')) return; playRow(); });
     rowEl.addEventListener('keydown', (e) => {
@@ -1389,7 +1396,7 @@ function albumCardHtml(album) {
       <div class="t">${esc(album.title)}</div>
       <div class="a">${esc(album.hubLine)}</div>
       <div class="rec-alb-card-actions">
-        ${first && first.state === 'playable' && first.src ? `<button type="button" class="rec-playbtn" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}">\u25b6 Play</button>` : ''}
+        ${first && first.state === 'playable' && first.src ? `<button type="button" class="rec-playbtn" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}"${first.video ? ` data-play-video="${esc(first.video)}"` : ''}>\u25b6 Play</button>` : ''}
         <span class="rec-alb-open">${esc(album.hubAction)}</span>
       </div>
     </div>
@@ -1476,7 +1483,7 @@ async function renderHub(root, { player } = {}) {
   wireAlbumNav(root);
    /* R-2: wire the hub card's play control (same house-player call as the artist page). */
    root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
-        if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
+        if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, video: btn.dataset.playVideo || null });
    }));
 
   /* The sounds door — the landed door's behavior, unchanged: select
