@@ -184,7 +184,7 @@ const RELEASES = [
 },
 {
  catalog: '163FR-027',
- title: 'Joy to the World (Version 2)',
+ title: 'Joy to the World (Remix)',
  artistName: 'The Multitude',
  kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 2',
  art: 'assets/img/label/multitude.webp',
@@ -204,7 +204,7 @@ const RELEASES = [
 },
 {
  catalog: '163FR-028',
- title: 'O Holy Night (Version 2)',
+ title: 'O Holy Night (Remix)',
  artistName: 'Miriam Shiloh',
  kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 4',
  art: 'assets/img/label/miriam-shiloh.webp',
@@ -224,7 +224,7 @@ const RELEASES = [
 },
 {
  catalog: '163FR-030',
- title: 'Hark! The Herald Angels Sing (Version 2)',
+ title: 'Hark! The Herald Angels Sing (Remix)',
  artistName: 'Malachi Reed & Amara Grace',
  kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 6',
  art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
@@ -244,7 +244,7 @@ const RELEASES = [
 },
 {
  catalog: '163FR-031',
- title: 'Silent Night (Version 2)',
+ title: 'Silent Night (Remix)',
  artistName: 'Amara Grace',
  kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 8',
  art: 'assets/img/label/amara-grace-portrait.webp',
@@ -264,7 +264,7 @@ const RELEASES = [
 },
 {
  catalog: '163FR-032',
- title: 'Angels We Have Heard on High (Version 2)',
+ title: 'Angels We Have Heard on High (Remix)',
  artistName: 'Zaire Cole',
  kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 10',
  art: 'assets/img/label/zaire-cole.webp',
@@ -284,7 +284,7 @@ const RELEASES = [
 },
 {
  catalog: '163FR-033',
- title: 'What Child Is This (Version 2)',
+ title: 'What Child Is This (Remix)',
  artistName: 'Jonah Pierce & Bars & Benediction',
  kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 12',
  art: 'assets/img/label/jonah-pierce.webp',
@@ -304,7 +304,7 @@ const RELEASES = [
 },
 {
  catalog: '163FR-034',
- title: 'Christmas at the House (Version 2)',
+ title: 'Christmas at the House (Remix)',
  artistName: '16:3 Faith Records Family',
  kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 14',
  art: 'assets/img/label/label-compact.webp',
@@ -578,7 +578,7 @@ const ALBUMS = [
     hubAction: 'Open the EP \u2197',
     aboutNo: 'The EP',
     playLabel: 'Play the EP',
-    tracksBlurb: 'Every song in both its takes, the way this house keeps its music — one tap plays the main take; Version 2 is one more tap.',
+    tracksBlurb: 'Every song in both its takes, the way this house keeps its music — one tap plays the main take; the remix is one more tap.',
     durations: ['4:10', '5:04', '3:12', '3:42', '3:08', '3:17', '4:39'],
     altDurations: ['3:22', '4:58', '3:09', '3:48', '3:14', '3:26', '4:52'],
     about: [
