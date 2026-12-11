@@ -221,9 +221,17 @@ body.stage-open{overflow:hidden}
 .stage-controls{justify-content:center;margin-top:12px;gap:10px}
 .stage-controls button{width:48px;height:48px;font-size:23px}
 #btn-play2{width:58px;height:58px;border:1px solid var(--gold-dim);font-size:24px}
+/* REPEAT (founder directive 2026-12-10): one rule set paints
+   the mode on all three repeat faces (dock / Stage / Now
+   Playing). Off = dim, no badge; all = gold ↻; one = gold ↻
+   with the ¹ badge shown. The mode rides the button as
+   data-repeat, set by Player.syncRepeat(). */
+#btn-bar-repeat{font-size:17px;opacity:.45}
 #btn-repeat{font-size:21px;opacity:.45}
-#btn-repeat .rep-one{font-size:11px;margin-left:1px}
-#btn-repeat.on,#btn-repeat[aria-pressed="true"]{opacity:1;background:rgba(212,175,55,.16);color:var(--gold-hi)}
+#btn-np-repeat{font-size:20px;opacity:.45}
+#btn-bar-repeat .rep-one,#btn-repeat .rep-one,#btn-np-repeat .rep-one{font-size:11px;margin-left:1px;display:none}
+#btn-bar-repeat[data-repeat="one"] .rep-one,#btn-repeat[data-repeat="one"] .rep-one,#btn-np-repeat[data-repeat="one"] .rep-one{display:inline}
+#btn-bar-repeat.on,#btn-repeat.on,#btn-np-repeat.on{opacity:1;background:rgba(212,175,55,.16);color:var(--gold-hi)}
 /* ---------- NOW PLAYING PAGE (founder directive 2026-11-19) ----------
    The dedicated player page, Kairo's separate-page effect in Faith's
    grammar: a cinematic concert-crowd film lives behind everything,
@@ -274,9 +282,6 @@ body.np-open{overflow:hidden}
 .np-transport button{width:46px;height:46px;border-radius:50%;background:none;border:none;color:var(--bone);font-size:20px;cursor:pointer}
 .np-transport button:hover{background:rgba(212,175,55,.12)}
 .np-transport .skip-n{font-size:10px;margin-left:1px}
-#btn-np-repeat{font-size:20px;opacity:.45}
-#btn-np-repeat .rep-one{font-size:11px;margin-left:1px}
-#btn-np-repeat.on,#btn-np-repeat[aria-pressed="true"]{opacity:1;background:rgba(212,175,55,.16);color:var(--gold-hi)}
 .np-volume{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:300px;color:var(--gold)}
 #np-volume{flex:1;accent-color:var(--gold);height:14px;cursor:pointer;background:transparent}
 .np-queue-toggle{margin-top:16px;background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);
