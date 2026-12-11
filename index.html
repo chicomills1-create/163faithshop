@@ -199,6 +199,17 @@
       <div class="np-brand">16:3 Faith Presents</div>
       <div class="np-now">NOW PLAYING</div>
     </header>
+        <!-- MUSIC VIDEO (founder directive 2026-12-08 — "every artist can
+         have a music video; just upgrade the music video player"): the
+         house Player's video engine lives here. The slot stands hidden
+         for every audio-only track — the cover below is the face,
+         exactly as before — and when a track carries a video, this
+         <video> element IS the playback source (never a second stream
+         to sync) and the cover yields to it. preload="none": nothing
+         about a video loads until a song that has one is picked. -->
+    <div class="np-video" id="np-video-slot" hidden>
+      <video id="player-video" playsinline preload="none"></video>
+    </div>
     <div class="np-cover" id="np-cover"><span>16:3</span></div>
     <div class="np-card">
       <div class="np-prov" id="np-prov" hidden>Full song · YouTube</div>
