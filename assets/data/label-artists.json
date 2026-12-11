@@ -798,6 +798,60 @@
       ]
     },
     {
+      "slug": "micah-sterling",
+      "name": "Micah Sterling",
+      "catalog": "163FR-035",
+      "lane": "Slow acoustic R&B — a light honeyed tenor",
+      "portrait": "assets/img/label/micah-sterling.webp",
+      "bio": "Micah Sterling is an artist signed to 16:3 Faith Records — a light, honeyed tenor carrying the label's 'Caught in Your Feelings' register: slow acoustic R&B, tender first, with the feeling burning through on the peaks.",
+      "identity": "The light tenor — a soft, tender voice that carries you with him, singing like he means every word: beautiful first, soul kept light, vibrato hitting hard, conviction on the peaks.",
+      "story": "Micah Sterling sings the nearness of a God who does not let go. His debut, 'You Stayed,' opens on the hook — no intro, no distance: when the whole world walked away, through the fire and the rain, God stayed. 'You Never Let Me Go' carries the same promise from the other side — an unconditional love that never releases its hold. And 'Closer Still,' his 'The One' Volume 2 lead, brings the register to a whisper: God closer than breath, closer in the night than the doubt is loud, walking through every wall we build. His is the label's 'Caught in Your Feelings' register — the voice cracking with feeling on the biggest lines, the melody carrying the listener with him — songs about being kept, written to get a listener caught in their feelings about the God who keeps them.",
+      "sound": "Slow acoustic R&B, ~85 BPM, warm major-key intimacy: a sensitive light tenor with subtly synthesized doubled phrases alternating line to line, fingerpicked guitar and warm piano, deep rounded bass and restrained percussion, soft falsetto transitions; target length ~2:50–3:30.",
+      "scripture": {
+        "ref": "John 6:37",
+        "text": "All that the Father giveth me shall come to me; and him that cometh to me I will in no wise cast out.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-035",
+          "title": "You Stayed",
+          "billing": "Micah Sterling",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/micah-sterling.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-036",
+          "title": "You Never Let Me Go",
+          "billing": "Micah Sterling",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/micah-sterling.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-037",
+          "title": "Closer Still",
+          "billing": "Micah Sterling",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/micah-sterling.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
       "slug": "gideon-vale",
       "name": "Gideon Vale",
       "catalog": "163FR-075",
