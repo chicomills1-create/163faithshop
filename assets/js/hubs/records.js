@@ -748,10 +748,10 @@ const GENRES = [
    data the artist pages read), so a shelf never promises a card
    that is not there; counts are counted from what renders. */
 const ROSTER_GENRES = [
-  { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale'], cross: [] },
-  { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce'], cross: ['malachi-amara'] },
+  { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale'], cross: [] },
+  { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'selah-brooks', 'tobias-kane', 'hadassah-wynn', 'ruth-selene', 'judah-cross', 'talitha-grey', 'asher-blake', 'ezekiel-ford', 'priscilla-aquila', 'mara-naomi', 'barnabas-wells', 'chloe-bennett'], cross: ['malachi-amara'] },
   { slug: 'worship', n: 'Worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.', acts: ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family'], cross: [] },
-  { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord'], cross: [] },
+  { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights'], cross: [] },
   { slug: 'roots-word', n: 'Roots & Word', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.', acts: ['elias-thorne', 'the-meridian-sound', 'ezra-the-scribe'], cross: ['sadie-lark'] },
 ];
 
