@@ -180,7 +180,7 @@ const ACTS = [
 { slug: 'wren-ellison', billing: 'Wren Ellison', catalog: '163FR-112', lane: 'Lo-Fi / Ambient — A light honeyed voice singing lullabies that refuse to be weak', single: 'As a Child', art: 'assets/img/label/wren-ellison.webp'},
 { slug: 'darius-osei', billing: 'Darius Osei', catalog: '163FR-113', lane: 'Spoken Word — A spoken-word artist whose instrument is the unaccompanied force of his own voice', single: 'Fire in My Bones', art: 'assets/img/label/darius-osei.webp'},
 { slug: 'ambrose-keller', billing: 'Ambrose Keller', catalog: '163FR-114', lane: 'Rock / Alternative — Low spoken-sung night voice over washed-guitar texture, hooks opening like morning', single: 'Fail Not', art: 'assets/img/label/ambrose-keller.webp'},
-{ slug: 'iona-marlowe', billing: 'Iona Marlowe', catalog: '163FR-115', lane: 'Rock / Alternative — Calm spoken-sung verses, blooming hooks, guitar swells like weather over water', single: 'Through the Waters', art: 'assets/img/label/iona-marlowe.webp'}, },
+{ slug: 'iona-marlowe', billing: 'Iona Marlowe', catalog: '163FR-115', lane: 'Rock / Alternative — Calm spoken-sung verses, blooming hooks, guitar swells like weather over water', single: 'Through the Waters', art: 'assets/img/label/iona-marlowe.webp'},
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
