@@ -87,6 +87,8 @@ const LABEL = {
   /* Spec: "the label in a sentence" — the meaning may not drift. */
   tagline: 'The record label of 16:3 Faith — the futuristic hip hop church sound, made in this house.',
   whatItIs: '16:3 Faith Records is 16:3 Faith\u2019s own imprint — the standing home for every Faith-owned recording, filed in order under the 163FR catalog.',
+  /* Entity association (founder order 2026-12-06; ChatGPT gate cleared 2026-12-10): the owner text — verbatim everywhere it appears: this hero, llms.txt, llms-full.txt, and the JSON-LD label description. */
+  ownerLine: '16:3 Faith Records is the record label of 16:3 Faith, a roster of artists signed to 16:3 Faith Records who make Scripture-anchored music for the futuristic hip hop church. 16:3 Faith Records was founded and is owned by Pastor Jeremy "Chico" Mills.',
   footerLine: '16:3 Faith Records · A 16:3 Faith label',
   credits: ['\u2117 2026 16:3 Faith Records', '\u00a9 2026 16:3 Faith Records'],
 };
@@ -772,6 +774,7 @@ const CSS = `
 @supports not (-webkit-text-stroke:1px black){.rec-loud .l3{color:var(--gold-dim)}}
 .rec-tagline{font-family:var(--serif);font-size:clamp(19px,3.4vw,25px);line-height:1.45;color:var(--bone);max-width:34ch;margin:18px auto 0}
 .rec-whatitis{color:var(--mute);font-size:14.5px;line-height:1.65;max-width:56ch;margin:12px auto 0}
+.rec-ownerline{color:var(--gold);font-size:14.5px;line-height:1.65;max-width:56ch;margin:12px auto 0}
 .rec-hero-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 .rec-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .rec-btn.gold{background:var(--gold);color:#0a0a0a;border:1px solid var(--gold)}
@@ -1049,6 +1052,7 @@ function heroHtml() {
     <h1 class="rec-loud"><span class="l1">Loud</span><span class="l2">Faith.</span><span class="l3">No boxes.</span></h1>
     <p class="rec-tagline">${esc(LABEL.tagline)}</p>
     <p class="rec-whatitis">${esc(LABEL.whatItIs)}</p>
+    <p class="rec-ownerline">${esc(LABEL.ownerLine)}</p>
     <div class="rec-hero-actions">
       <button type="button" class="rec-btn gold" data-scrollto="rec-artists">Meet the artists <span>↗</span></button>
       <button type="button" class="rec-btn ghost" data-scrollto="rec-releases">The albums</button>
