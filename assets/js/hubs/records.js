@@ -165,8 +165,6 @@ const ACTS = [
   { slug: 'barnabas-wells', billing: 'Barnabas Wells', catalog: '163FR-073', lane: 'Warm tenor R&B — sung to one person in the room', single: 'One Another', art: 'assets/img/label/barnabas-wells.webp' },
   { slug: 'chloe-bennett', billing: 'Chloe Bennett', catalog: '163FR-074', lane: 'Youth pop-R&B — the youngest voice, all morning light', single: 'Young and Believing', art: 'assets/img/label/chloe-bennett.webp' },
 { slug: 'gideon-vale', billing: 'Gideon Vale', catalog: '163FR-075', lane: 'Christian hip-hop — classical violin, bars like orders', single: 'Heartstrings', art: 'assets/img/label/gideon-vale.webp' },
-  { slug: 'levi-hart', billing: 'Levi Hart', catalog: '163FR-085', lane: 'Christian hip-hop — piano as a weapon, bars like orders', single: 'Teach My Hands to War', art: 'assets/img/label/levi-hart.webp' },
-  { slug: 'jubal-banks', billing: 'Jubal Banks', catalog: '163FR-086', lane: 'Christian hip-hop — tenor saxophone, bars like the shout', single: 'The Seventh Time', art: 'assets/img/label/jubal-banks.webp' },
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
@@ -716,22 +714,22 @@ const VALUES = [
    the sounds this label is building toward. Presentation only: the
    wall of tiles is now one list + one detail panel. */
 const GENRES = [
-  { n: 'HIP-HOP / TRAP', mini: '808S / BARS', accent: '#d4af37', description: 'Raw honesty over hard drums. Your testimony does not need to whisper.', select: 'Hip-Hop / Rap / Trap' },
-  { n: 'GOSPEL / CHOIR', mini: 'SOUL / POWER', accent: '#e8c36d', description: 'Voices together. A full-room kind of joy, built from the traditions that move generations.', select: 'Gospel / Choir' },
-  { n: 'R&B / NEO-SOUL', mini: 'GROOVE / FEELING', accent: '#c9a227', description: 'Real love, real questions and real hope, carried by melody, warmth and the pocket.', select: 'R&B / Neo-Soul' },
-  { n: 'WORSHIP', mini: 'HEART / PRAISE', accent: '#f3d27a', description: 'Space for the quiet prayer and the loud declaration — and everything in between.', select: 'Worship' },
-  { n: 'AFROBEATS / AMAPIANO', mini: 'RHYTHM / ROOTS', accent: '#b8912f', description: 'Global rhythm with joy, bounce and soul. Bring the sound of where you come from.', select: 'Afrobeats / Amapiano' },
-  { n: 'LATIN / REGGAETÓN', mini: 'FUEGO / FE', accent: '#d9b45b', description: 'Heart, heritage and movement. Spanish, English, both — or your own language.', select: 'Latin / Reggaetón' },
-  { n: 'ROCK / ALTERNATIVE', mini: 'GUITARS / GRIT', accent: '#a8873a', description: 'Turn up the distortion. Tell the truth. Sing through the struggle.', select: 'Rock / Alternative' },
-  { n: 'COUNTRY / FOLK', mini: 'STORY / STRINGS', accent: '#e3c878', description: 'Every road has a story. Acoustic honesty and big-hearted songwriting belong here.', select: 'Country / Folk' },
-  { n: 'POP', mini: 'HOOKS / HEART', accent: '#caa93f', description: 'Huge melodies, bright energy, unashamed meaning. Make something the whole world can sing.', select: 'Pop' },
-  { n: 'EDM / ELECTRONIC', mini: 'FREQUENCY / LIGHT', accent: '#9a7f2c', description: 'Electronic pulse. Festival-sized moments. Sound design without limits.', select: 'EDM / Electronic' },
-  { n: 'JAZZ / BLUES', mini: 'BRASS / SOUL', accent: '#dfc06a', description: 'Improvisation, legacy, musicianship and feeling in every note.', select: 'Jazz / Blues' },
-  { n: 'LO-FI / AMBIENT', mini: 'STILL / DEEP', accent: '#bfa04a', description: 'For late nights, quiet minds and the spaces between words.', select: 'Lo-Fi / Ambient' },
-  { n: 'SPOKEN WORD', mini: 'VOICE / TRUTH', accent: '#eed289', description: 'Poetry, testimony and the power of a voice that refuses to be invisible.', select: 'Spoken Word' },
-  { n: 'METAL / HARDCORE', mini: 'HEAVY / HOPE', accent: '#8f7124', description: 'Big sound, honest battles. Even the heaviest music can carry light.', select: 'Metal / Hardcore' },
-  { n: 'INDIE / ACOUSTIC', mini: 'ORIGINAL / RAW', accent: '#d4af37', description: 'Unfiltered songcraft. Your voice and your instrument are enough.', select: 'Indie / Acoustic' },
-  { n: 'GENRELESS', mini: 'NEXT / UNKNOWN', accent: '#cbb26a', description: 'Your sound does not need a category. Bring us something we have never heard before.', select: 'Other / Genre-blending' },
+  { n: 'HIP-HOP / TRAP', mini: '808S / BARS', accent: '#d4af37', description: 'Raw honesty over hard drums. Your testimony does not need to whisper.', select: 'Hip-Hop / Rap / Trap', slug: 'hip-hop-trap', art: 'assets/img/label/sounds/sound-hip-hop-trap.webp', shelf: 'hip-hop' },
+  { n: 'GOSPEL / CHOIR', mini: 'SOUL / POWER', accent: '#e8c36d', description: 'Voices together. A full-room kind of joy, built from the traditions that move generations.', select: 'Gospel / Choir', slug: 'gospel-choir', art: 'assets/img/label/sounds/sound-gospel-choir.webp', shelf: 'choir-harmony' },
+  { n: 'R&B / NEO-SOUL', mini: 'GROOVE / FEELING', accent: '#c9a227', description: 'Real love, real questions and real hope, carried by melody, warmth and the pocket.', select: 'R&B / Neo-Soul', slug: 'rnb-neo-soul', art: 'assets/img/label/sounds/sound-rnb-neo-soul.webp', shelf: 'rnb-soul' },
+  { n: 'WORSHIP', mini: 'HEART / PRAISE', accent: '#f3d27a', description: 'Space for the quiet prayer and the loud declaration — and everything in between.', select: 'Worship', slug: 'worship', art: 'assets/img/label/sounds/sound-worship.webp', shelf: 'worship' },
+  { n: 'AFROBEATS / AMAPIANO', mini: 'RHYTHM / ROOTS', accent: '#b8912f', description: 'Global rhythm with joy, bounce and soul. Bring the sound of where you come from.', select: 'Afrobeats / Amapiano', slug: 'afrobeats-amapiano', art: 'assets/img/label/sounds/sound-afrobeats-amapiano.webp' },
+  { n: 'LATIN / REGGAETÓN', mini: 'FUEGO / FE', accent: '#d9b45b', description: 'Heart, heritage and movement. Spanish, English, both — or your own language.', select: 'Latin / Reggaetón', slug: 'latin-reggaeton', art: 'assets/img/label/sounds/sound-latin-reggaeton.webp' },
+  { n: 'ROCK / ALTERNATIVE', mini: 'GUITARS / GRIT', accent: '#a8873a', description: 'Turn up the distortion. Tell the truth. Sing through the struggle.', select: 'Rock / Alternative', slug: 'rock-alternative', art: 'assets/img/label/sounds/sound-rock-alternative.webp' },
+  { n: 'COUNTRY / FOLK', mini: 'STORY / STRINGS', accent: '#e3c878', description: 'Every road has a story. Acoustic honesty and big-hearted songwriting belong here.', select: 'Country / Folk', slug: 'country-folk', art: 'assets/img/label/sounds/sound-country-folk.webp' },
+  { n: 'POP', mini: 'HOOKS / HEART', accent: '#caa93f', description: 'Huge melodies, bright energy, unashamed meaning. Make something the whole world can sing.', select: 'Pop', slug: 'pop', art: 'assets/img/label/sounds/sound-pop.webp' },
+  { n: 'EDM / ELECTRONIC', mini: 'FREQUENCY / LIGHT', accent: '#9a7f2c', description: 'Electronic pulse. Festival-sized moments. Sound design without limits.', select: 'EDM / Electronic', slug: 'edm-electronic', art: 'assets/img/label/sounds/sound-edm-electronic.webp' },
+  { n: 'JAZZ / BLUES', mini: 'BRASS / SOUL', accent: '#dfc06a', description: 'Improvisation, legacy, musicianship and feeling in every note.', select: 'Jazz / Blues', slug: 'jazz-blues', art: 'assets/img/label/sounds/sound-jazz-blues.webp', shelf: 'roots-word' },
+  { n: 'LO-FI / AMBIENT', mini: 'STILL / DEEP', accent: '#bfa04a', description: 'For late nights, quiet minds and the spaces between words.', select: 'Lo-Fi / Ambient', slug: 'lofi-ambient', art: 'assets/img/label/sounds/sound-lofi-ambient.webp' },
+  { n: 'SPOKEN WORD', mini: 'VOICE / TRUTH', accent: '#eed289', description: 'Poetry, testimony and the power of a voice that refuses to be invisible.', select: 'Spoken Word', slug: 'spoken-word' },
+  { n: 'METAL / HARDCORE', mini: 'HEAVY / HOPE', accent: '#8f7124', description: 'Big sound, honest battles. Even the heaviest music can carry light.', select: 'Metal / Hardcore', slug: 'metal-hardcore' },
+  { n: 'INDIE / ACOUSTIC', mini: 'ORIGINAL / RAW', accent: '#d4af37', description: 'Unfiltered songcraft. Your voice and your instrument are enough.', select: 'Indie / Acoustic', slug: 'indie-acoustic' },
+  { n: 'GENRELESS', mini: 'NEXT / UNKNOWN', accent: '#cbb26a', description: 'Your sound does not need a category. Bring us something we have never heard before.', select: 'Other / Genre-blending', slug: 'genreless' },
 ];
 
 /* ================= ROSTER GENRES (browse layer) =================
@@ -750,12 +748,67 @@ const GENRES = [
    data the artist pages read), so a shelf never promises a card
    that is not there; counts are counted from what renders. */
 const ROSTER_GENRES = [
-  { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'levi-hart', 'jubal-banks'], cross: [] },
-  { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'selah-brooks', 'tobias-kane', 'hadassah-wynn', 'ruth-selene', 'judah-cross', 'talitha-grey', 'asher-blake', 'ezekiel-ford', 'priscilla-aquila', 'mara-naomi', 'barnabas-wells', 'chloe-bennett'], cross: ['malachi-amara'] },
+  { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale'], cross: [] },
+  { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce'], cross: ['malachi-amara'] },
   { slug: 'worship', n: 'Worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.', acts: ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family'], cross: [] },
-  { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights'], cross: [] },
+  { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord'], cross: [] },
   { slug: 'roots-word', n: 'Roots & Word', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.', acts: ['elias-thorne', 'the-meridian-sound', 'ezra-the-scribe'], cross: ['sadie-lark'] },
 ];
+
+/* THE GRID (founder order 2026-12-10 — "a cool grid like Kairo, with
+   pics to match... more interactive. AI intense."): the first
+   SOUND_GRID_COUNT sounds render as cinematic image cards; the
+   remaining sounds keep the list + detail door below the grid, so no
+   existing door dies. SOUND_ACTS assigns roster acts to sounds —
+   built from the genre-cards taxonomy (TAXONOMY.md) and each New
+   Voices act's own GENRE-ASSIGNMENT note. A card's artist count is
+   COUNTED at render from this table against the page records that
+   actually exist (hasPage) — never hand-typed — so the grid
+   re-counts itself as Gideon, Micah and the New Voices land, with
+   no code change: a signing joins a sound with one line here plus
+   its page record. Sounds with no assigned page-backed act are
+   OPEN LANES and say so. */
+const SOUND_GRID_COUNT = 12;
+const SOUND_ACTS = {
+  'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale'],
+  'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights'],
+  'rnb-neo-soul': ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'hadassah-wynn', 'selah-brooks', 'tobias-kane', 'asher-blake', 'judah-cross', 'ruth-selene', 'talitha-grey', 'barnabas-wells', 'chloe-bennett', 'ezekiel-ford', 'mara-naomi', 'priscilla-aquila'],
+  'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family'],
+  'jazz-blues': ['elias-thorne', 'the-meridian-sound'],
+};
+const soundActs = (g) => (SOUND_ACTS[g.slug] || []).filter((s) => hasPage(s));
+
+/* FIND YOUR SOUND — the mood picker (founder order 2026-12-10).
+   Self-contained and honest: FaithGuide (shell.js mountFaithGuide)
+   is a static FAQ/door panel with no text input and no query API,
+   so there is no clean hook to route a typed question into it.
+   This matcher is the page's own — labeled as such — and maps mood
+   words to a sound locally; the strip's second action opens the
+   real FaithGuide panel via its shell button. No dead buttons. */
+const MOOD_MAP = [
+  ['hip-hop-trap', ['rap', 'bars', 'hype', 'energy', 'hard', 'fire', 'battle', 'fight', 'street', 'testimony hard', 'workout', 'drive']],
+  ['gospel-choir', ['joy', 'joyful', 'celebrate', 'celebration', 'choir', 'together', 'family', 'sunday', 'happy', 'praise party']],
+  ['rnb-neo-soul', ['love', 'feelings', 'heart', 'slow', 'smooth', 'romantic', 'cry', 'healing', 'feel', 'soulful', 'night drive']],
+  ['worship', ['worship', 'pray', 'prayer', 'quiet with god', 'surrender', 'holy', 'presence', 'altar', 'morning', 'devotion']],
+  ['afrobeats-amapiano', ['dance', 'party', 'bounce', 'rhythm', 'celebrate big', 'cookout', 'summer', 'move']],
+  ['latin-reggaeton', ['fuego', 'fiesta', 'spanish', 'español', 'heritage', 'perreo', 'caliente']],
+  ['rock-alternative', ['rock', 'guitar', 'struggle', 'raw', 'angry', 'fight through', 'grit']],
+  ['country-folk', ['story', 'road', 'home', 'country', 'acoustic story', 'front porch', 'small town', 'journey']],
+  ['pop', ['hook', 'sing along', 'singalong', 'bright', 'catchy', 'radio', 'anthem', 'upbeat']],
+  ['edm-electronic', ['edm', 'electronic', 'festival', 'light', 'pulse', 'rave', 'future', 'run', 'gym']],
+  ['jazz-blues', ['jazz', 'blues', 'sax', 'saxophone', 'late night', 'legacy', 'musicianship', 'improv']],
+  ['lofi-ambient', ['calm', 'peace', 'sleep', 'study', 'focus', 'anxious', 'anxiety', 'still', 'deep', 'breathe', 'rest', 'quiet']],
+];
+function matchMood(text) {
+  const t = ' ' + String(text || '').toLowerCase().replace(/[^a-zñ ]/g, ' ') + ' ';
+  let best = null, bestScore = 0;
+  for (const [slug, words] of MOOD_MAP) {
+    let score = 0;
+    for (const w of words) if (t.includes(' ' + w + ' ') || t.includes(' ' + w)) score += w.length;
+    if (score > bestScore) { bestScore = score; best = slug; }
+  }
+  return best ? GENRES.findIndex((g) => g.slug === best) : -1;
+}
 
 /* ================= PRESENTATION (CSS) =================
    House register: gold #d4af37 on #050505, shell tokens throughout.
@@ -860,6 +913,40 @@ const CSS = `
 .rec-rel .state{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .rec-cat{display:inline-block;font-size:10px;letter-spacing:.22em;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:3px 9px;font-weight:700;vertical-align:2px;margin-left:8px}
 /* ——— THE SOUNDS: one refined list, one detail panel ——— */
+/* ——— THE SOUNDS GRID (2026-12-10): cinematic image cards ——— */
+.rec-sgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media(min-width:820px){.rec-sgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1200px){.rec-sgrid{grid-template-columns:1fr 1fr 1fr}}
+.rec-scard{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--coal);color:var(--bone);cursor:pointer;font:inherit;text-align:left;padding:0;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.rec-scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:saturate(.82) brightness(.88);transform:scale(1.001);transition:filter .45s ease,transform .6s ease}
+.rec-scard .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.14) 34%,rgba(5,5,5,.58) 68%,rgba(5,5,5,.92) 100%)}
+.rec-scard .num{position:absolute;top:12px;left:14px;font-size:9.5px;letter-spacing:.18em;font-weight:700;color:var(--bone);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.rec-scard .chip{position:absolute;top:10px;right:12px;background:var(--gold);color:#0a0a0a;font-size:9px;font-weight:800;letter-spacing:.14em;padding:5px 9px;border-radius:999px}
+.rec-scard .chip.open{background:rgba(5,5,5,.55);color:var(--gold);border:1px solid var(--gold)}
+.rec-scard .body{position:absolute;left:16px;right:16px;bottom:13px}
+.rec-scard .name{font-family:var(--loud);text-transform:uppercase;line-height:.98;font-size:clamp(30px,6.4vw,42px);letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.rec-scard .mini{margin-top:5px;font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+.rec-scard .go{margin-top:7px;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--bone)}
+.rec-scard .go b{color:var(--gold)}
+@media(hover:hover){.rec-scard:hover{transform:translateY(-3px);border-color:var(--gold)} .rec-scard:hover img{filter:saturate(1.06) brightness(1);transform:scale(1.045)}}
+.rec-scard:active{transform:translateY(-1px) scale(.995)}
+.rec-scard[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold),0 10px 30px rgba(0,0,0,.45)}
+.rec-scard:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@keyframes rec-scard-pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 0 4px rgba(212,175,55,.85),0 14px 34px rgba(0,0,0,.5)}}
+.rec-scard.pulse{animation:rec-scard-pulse 1.1s ease-in-out 2;border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.rec-scard,.rec-scard img{transition:none}.rec-scard.pulse{animation:none}}
+.rec-soundlist.more{margin-top:14px}
+.rec-mood{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--coal);padding:16px 18px}
+.rec-mood .k{font-size:9.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.rec-mood h4{font-family:var(--loud);text-transform:uppercase;font-size:clamp(22px,4.6vw,30px);line-height:1;margin-top:6px}
+.rec-mood .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.rec-mood input{flex:1 1 220px;background:#0a0a0a;border:1px solid var(--line);border-radius:999px;color:var(--bone);padding:13px 18px;font:inherit;font-size:14px}
+.rec-mood input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rec-mood .find{background:var(--gold);color:#0a0a0a;border:0;border-radius:999px;padding:13px 20px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.rec-mood .ask{background:none;border:1px solid var(--gold-dim);color:var(--bone);border-radius:999px;padding:13px 18px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.rec-mood .ask:hover{border-color:var(--gold);color:var(--gold)}
+.rec-mood .ans{margin-top:11px;font-size:13.5px;color:var(--bone);min-height:1.2em}
+.rec-mood .ans b{color:var(--gold)}
 .rec-soundlist{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:16px;background:var(--coal)}
 .rec-sound-row{display:flex;width:100%;align-items:baseline;gap:14px;text-align:left;padding:15px 18px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--bone);cursor:pointer;font:inherit}
 .rec-sound-row:last-child{border-bottom:0}
@@ -1150,22 +1237,58 @@ function releasesHtml() {
   </article>`).join('');
 }
 
+function soundCardHtml(g, i) {
+  const acts = soundActs(g);
+  const count = acts.length;
+  const chip = count ? `<span class="chip">${count} ARTIST${count === 1 ? '' : 'S'}</span>` : '<span class="chip open">OPEN LANE</span>';
+  const go = g.shelf && count
+    ? 'Meet the artists <b>\u2192</b>'
+    : (count ? 'Explore the sound <b>\u2197</b>' : 'Bring us this sound <b>\u2197</b>');
+  return `
+    <button type="button" class="rec-scard" data-genre-card="${i}" aria-pressed="${i === 0}" aria-label="Explore ${esc(g.n)}${count ? ` \u2014 ${count} artists on the roster` : ' \u2014 an open lane'}">
+      <img loading="lazy" src="${esc(g.art)}" alt="" onerror="this.remove()">
+      <span class="shade"></span>
+      <span class="num">SOUND ${String(i + 1).padStart(2, '0')}</span>
+      ${chip}
+      <span class="body">
+        <span class="name">${esc(g.n)}</span>
+        <span class="mini" style="display:block">${esc(g.mini)}</span>
+        <span class="go" style="display:block">${go}</span>
+      </span>
+    </button>`;
+}
+
 function soundHtml() {
   const g0 = GENRES[0];
+  const gridGenres = GENRES.slice(0, SOUND_GRID_COUNT);
+  const moreGenres = GENRES.slice(SOUND_GRID_COUNT);
   return `
-  <div class="rec-soundlist" id="rec-genre-grid" role="group" aria-label="Choose a music genre">
-    ${GENRES.map((g, i) => `
-    <button type="button" class="rec-sound-row" data-genre="${i}" aria-pressed="${i === 0}" aria-label="Explore ${esc(g.n)}">
-      <span class="rec-sound-num">SOUND ${String(i + 1).padStart(2, '0')}</span>
+  <div class="rec-mood reveal" id="rec-mood">
+    <span class="k">\u2726 Find your sound</span>
+    <h4>What are you carrying today?</h4>
+    <div class="row">
+      <input id="rec-mood-input" type="text" maxlength="90" placeholder="Tell the page your mood \u2014 joy, battle, late-night peace\u2026" aria-label="Your mood">
+      <button type="button" class="find" id="rec-mood-find">Find my sound</button>
+      <button type="button" class="ask" id="rec-mood-ask">Ask FaithGuide \u2726</button>
+    </div>
+    <p class="ans" id="rec-mood-answer" aria-live="polite">The page\u2019s own picker \u2014 it reads your words and lights up your sound. For doors and questions, FaithGuide is one tap away.</p>
+  </div>
+  <div class="rec-sgrid" id="rec-genre-grid" role="group" aria-label="The sounds of the label \u2014 choose one">
+    ${gridGenres.map((g, i) => soundCardHtml(g, i)).join('')}
+  </div>
+  <div class="rec-soundlist more" id="rec-genre-more" role="group" aria-label="More sounds">
+    ${moreGenres.map((g, j) => `
+    <button type="button" class="rec-sound-row" data-genre="${SOUND_GRID_COUNT + j}" aria-pressed="false" aria-label="Explore ${esc(g.n)}">
+      <span class="rec-sound-num">SOUND ${String(SOUND_GRID_COUNT + j + 1).padStart(2, '0')}</span>
       <span class="rec-sound-name">${esc(g.n)}</span>
       <span class="rec-sound-mini">${esc(g.mini)}</span>
-      <span class="arr">↗</span>
+      <span class="arr">\u2197</span>
     </button>`).join('')}
   </div>
   <div class="rec-genre-detail" id="rec-genre-detail" aria-live="polite">
     <div class="rec-genre-detail-index" id="rec-genre-detail-index">SOUND 01 / ${GENRES.length}</div>
     <div><h4 id="rec-genre-detail-title">${esc(g0.n)}</h4><p id="rec-genre-detail-copy">${esc(g0.description)}</p></div>
-    <button type="button" class="rec-genre-pitch" id="rec-genre-pitch">Bring us this sound <span>↗</span></button>
+    <button type="button" class="rec-genre-pitch" id="rec-genre-pitch">Bring us this sound <span>\u2197</span></button>
   </div>`;
 }
 
@@ -1735,11 +1858,19 @@ async function renderHub(root, { player } = {}) {
         if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, video: btn.dataset.playVideo || null });
    }));
 
-  /* The sounds door — the landed door's behavior, unchanged: select
-     a sound, read its vision, pitch it straight into the
-     introduction form with the lane already chosen. */
+  /* The sounds door — upgraded 2026-12-10 to the image grid. The
+     landed door's core behavior is unchanged: select a sound, read
+     its vision in the detail panel, pitch it straight into the
+     introduction form with the lane already chosen. The grid adds:
+     a card for a sound with a roster shelf deep-links to that
+     shelf's genre view (the genre-cards route — until that packet
+     lands, the router's unknown-slug fall-through returns the hub,
+     no dead end); an open-lane card selects + scrolls to the
+     detail panel where the pitch lives. Returning from a shelf
+     view re-selects the sound via a spent-on-use marker. */
   let selectedGenre = 0;
   const grid = root.querySelector('#rec-genre-grid');
+  const moreList = root.querySelector('#rec-genre-more');
   const detail = root.querySelector('#rec-genre-detail');
   const dTitle = root.querySelector('#rec-genre-detail-title');
   const dCopy = root.querySelector('#rec-genre-detail-copy');
@@ -1747,14 +1878,75 @@ async function renderHub(root, { player } = {}) {
   function selectGenre(i) {
     selectedGenre = i;
     const g = GENRES[i];
-    if (grid) grid.querySelectorAll('.rec-sound-row').forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    if (grid) grid.querySelectorAll('[data-genre-card]').forEach((b) => b.setAttribute('aria-pressed', String(i === +b.dataset.genreCard)));
+    if (moreList) moreList.querySelectorAll('.rec-sound-row').forEach((b) => b.setAttribute('aria-pressed', String(i === +b.dataset.genre)));
     if (dTitle) dTitle.textContent = g.n;
     if (dCopy) dCopy.textContent = g.description;
     if (dIndex) dIndex.textContent = 'SOUND ' + String(i + 1).padStart(2, '0') + ' / ' + GENRES.length;
     if (detail) detail.style.borderLeftColor = g.accent;
   }
-  if (grid) grid.querySelectorAll('.rec-sound-row').forEach((b) =>
+  if (grid) grid.querySelectorAll('[data-genre-card]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const i = +b.dataset.genreCard;
+      const g = GENRES[i];
+      selectGenre(i);
+      if (g.shelf && soundActs(g).length) {
+        try { sessionStorage.setItem('rec-sound-return', String(i)); } catch { /* private mode: return lands at hub top */ }
+        location.hash = '#/records/genre/' + g.shelf;
+      } else if (detail) {
+        detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    }));
+  if (moreList) moreList.querySelectorAll('.rec-sound-row').forEach((b) =>
     b.addEventListener('click', () => selectGenre(+b.dataset.genre)));
+
+  /* Find your sound — the mood picker (see MOOD_MAP note at the
+     data). Local matcher; pulses + selects + reveals the card.
+     The Ask button opens the real FaithGuide panel (shell-owned
+     #fg-btn) — the one clean hook that exists. */
+  const moodInput = root.querySelector('#rec-mood-input');
+  const moodAnswer = root.querySelector('#rec-mood-answer');
+  function runMood() {
+    const i = matchMood(moodInput ? moodInput.value : '');
+    if (i < 0) {
+      if (moodAnswer) moodAnswer.innerHTML = 'No match in those words \\u2014 try <b>joy</b>, <b>battle</b>, <b>love</b>, <b>late-night peace</b>\\u2026 or tap any sound below.';
+      return;
+    }
+    const g = GENRES[i];
+    selectGenre(i);
+    const acts = soundActs(g);
+    if (moodAnswer) moodAnswer.innerHTML = 'Your sound: <b>' + esc(g.n) + '</b> \\u2014 ' + esc(g.description) + (acts.length ? ' ' + acts.length + ' artist' + (acts.length === 1 ? '' : 's') + ' on the roster carry it.' : ' An open lane \\u2014 the door below is how it gets its first voice.');
+    const card = grid ? grid.querySelector('[data-genre-card="' + i + '"]') : null;
+    if (card) {
+      card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      if (!reduced) { card.classList.remove('pulse'); void card.offsetWidth; card.classList.add('pulse'); }
+    } else if (detail) {
+      detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+    }
+  }
+  const moodFind = root.querySelector('#rec-mood-find');
+  if (moodFind) moodFind.addEventListener('click', runMood);
+  if (moodInput) moodInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runMood(); } });
+  const moodAsk = root.querySelector('#rec-mood-ask');
+  if (moodAsk) moodAsk.addEventListener('click', () => {
+    const fg = document.querySelector('#fg-btn');
+    if (fg) fg.click();
+  });
+
+  /* Return from a shelf view: re-select the sound the visitor left
+     from and bring the section back into view (spent-on-use). */
+  try {
+    const back = sessionStorage.getItem('rec-sound-return');
+    if (back !== null) {
+      sessionStorage.removeItem('rec-sound-return');
+      const i = +back;
+      if (GENRES[i]) {
+        selectGenre(i);
+        const sec = root.querySelector('#rec-sound');
+        if (sec) sec.scrollIntoView({ block: 'start' });
+      }
+    }
+  } catch { /* private mode: no restore, hub renders as usual */ }
   const genreSel = root.querySelector('#recf-genre');
   const pitch = root.querySelector('#rec-genre-pitch');
   if (pitch) pitch.addEventListener('click', () => {
@@ -1833,5 +2025,6 @@ async function renderHub(root, { player } = {}) {
     releases: RELEASES.length,
     genres: GENRES.length,
     browse: ROSTER_GENRES.length,
+    soundGrid: { cards: SOUND_GRID_COUNT, counts: GENRES.slice(0, SOUND_GRID_COUNT).map((g) => soundActs(g).length) },
   };
 }
