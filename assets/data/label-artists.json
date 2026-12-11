@@ -911,8 +911,8 @@
           "art": "assets/img/label/gideon-vale.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/hands-strengthened-163FR-078.mp3"
           }
         },
         {
@@ -959,8 +959,8 @@
           "art": "assets/img/label/gideon-vale.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/more-are-with-us-163FR-082.mp3"
           }
         },
         {
@@ -1639,6 +1639,30 @@
           }
         },
         {
+          "catalog": "163FR-087",
+          "title": "I Will Give You Rest (Hard Cut)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/i-will-give-you-rest-hardcut-163FR-087-v1.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-087",
+          "title": "I Will Give You Rest (Hard Cut) (Version 2)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/i-will-give-you-rest-hardcut-163FR-087-v2.mp3"
+          }
+        },
+        {
           "catalog": "163FR-088",
           "title": "Look Unto Me",
           "billing": "Jubal Banks",
@@ -1670,8 +1694,8 @@
           "art": "assets/img/label/jubal-banks.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/the-armor-of-god-163FR-089-v1.mp3"
           }
         },
         {
@@ -1682,8 +1706,8 @@
           "art": "assets/img/label/jubal-banks.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/the-armor-of-god-163FR-089-v2.mp3"
           }
         }
       ]
