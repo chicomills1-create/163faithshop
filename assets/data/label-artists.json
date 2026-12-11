@@ -796,6 +796,132 @@
           }
         }
       ]
+    },
+    {
+      "slug": "gideon-vale",
+      "name": "Gideon Vale",
+      "catalog": "163FR-075",
+      "lane": "Christian hip-hop — classical violin, bars like orders",
+      "portrait": "assets/img/label/gideon-vale.webp",
+      "bio": "Gideon Vale is an artist signed to 16:3 Faith Records — a classically trained violinist who raps: tender sung hooks, bars delivered like orders, and a violin that plays through all of it like a second singer.",
+      "identity": "The watchman-violinist — two voices, one man: the winepress voice, a sensitive light tenor that sings the promise, and the called voice, a commanding baritone rap with a trumpet-and-pitcher cadence; his classical violin answers both.",
+      "story": "The watchman-violinist, built on Judges 6. Gideon threshed wheat in hiding, the least in his father's house, and Heaven addressed him by a name his circumstances contradicted: thou mighty man of valour. Gideon Vale writes from that book the way other men write from a diary — the winepress, the fleece, the three hundred, the altar called Jehovah-shalom. His records run on the two voices of the same man: a tender light tenor that sings the promise, and a commanding baritone rap that gives the orders he has already obeyed. The violin is his second singer — stating the hooks, answering the verses, carrying the moments words can't. Faith, redemption, spiritual warfare and perseverance: sung tender, rapped like orders, played like prayer.",
+      "sound": "Christian hip-hop / melodic R&B-pop at an ~85 BPM pocket: classical violin as a featured lead voice, beautiful piano, atmospheric synthesizers and deep rounded low end; full-bar doubling on the hooks, triple-layered synth vocals on the final choruses. Target length ~3:30–4:45.",
+      "scripture": {
+        "ref": "Judges 6:12",
+        "text": "The Lord is with thee, thou mighty man of valour.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-075",
+          "title": "Heartstrings",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-076",
+          "title": "Mighty Man of Valour",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-077",
+          "title": "Return Unto Me",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-078",
+          "title": "Hands Strengthened",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-079",
+          "title": "Still Small Voice",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-080",
+          "title": "One Hand on the Wall",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-081",
+          "title": "Change of Raiment",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-082",
+          "title": "More Are With Us",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-083",
+          "title": "Ransomed",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
     }
   ]
 }
