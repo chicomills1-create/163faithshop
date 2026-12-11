@@ -146,6 +146,7 @@ const ACTS = [
   { slug: 'marisol-vega', billing: 'Marisol Vega', catalog: '163FR-021', lane: 'Bilingual worship — English y español', single: 'Loved by the Father', art: 'assets/img/label/marisol-vega.webp' },
   { slug: 'jonah-pierce', billing: 'Jonah Pierce', catalog: '163FR-022', lane: 'Melodic pop-gospel — hooks that stick', single: 'Lifted Up', art: 'assets/img/label/jonah-pierce.webp' },
   { slug: 'zaire-cole', billing: 'Zaire Cole', catalog: '163FR-023', lane: 'Melodic R&B / pop-soul — pain-to-praise, hook first', single: 'Beauty for Ashes', art: 'assets/img/label/zaire-cole.webp' },
+  { slug: 'gideon-vale', billing: 'Gideon Vale', catalog: '163FR-075', lane: 'Christian hip-hop — classical violin, bars like orders', single: 'Heartstrings', art: 'assets/img/label/gideon-vale.webp' },
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
