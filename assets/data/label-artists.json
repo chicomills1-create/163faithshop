@@ -1974,6 +1974,262 @@
           }
         }
       ]
+    },
+{
+  "slug": "aria-monroe",
+  "name": "Aria Monroe",
+  "catalog": "163FR-108",
+  "lane": "EDM / Electronic — A dance-floor worshipper in the line of David",
+  "portrait": "assets/img/label/aria-monroe.webp",
+  "bio": "Aria Monroe is an electronic dance artist signed to 16:3 Faith Records. She leads worship the way David danced — with everything, in front of everybody, holding nothing back. Monroe raps the verses with precision and command, sings the hooks luminous over euphoric drops, and keeps a timbrel's brightness running through her electronic kit, because her charter verse put it there: \"Let them praise his name in the dance.\" Her debut single, \"Timbrel and Harp,\" is Psalm 149:3 set to a four-on-the-floor heartbeat.",
+  "identity": "A dance-floor worshipper in the line of David — she raps the verses with command and sings the hooks luminous over the drop, and the whole room moves: praise in the dance, timbrel in hand.",
+  "story": "The worship leader who leads with her feet. Joyful without apology, undignified on purpose — her posture is David before the ark: if the King is in the room, the body moves. Present-tense faith only; no fabricated personal testimony — her story on record is the dance and the Scripture she carries (Psalm 149 is her charter).",
+  "sound": "Movement-first writing: the beat is choreography; every section is built to be danced, not just heard. Precise female rap verses over the builds — commanding delivery, rhythmically exact, never soft. Luminous soulful female sung hooks over euphoric melodic drops. Timbrel-bright percussion woven through the electronic kit — the anchor verse audible in the arrangement. Sparkling arpeggios and deep sidechained bass; intensity from density, builds and register shifts. Themes: joy as warfare, undignified praise, David's dance, freedom in the body.",
+  "scripture": {
+    "ref": "Psalm 149:3",
+    "text": "Let them praise his name in the dance: let them sing praises unto him with the timbrel and harp.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Timbrel and Harp",
+  "releases": [
+    {
+      "catalog": "163FR-108",
+      "title": "Timbrel and Harp",
+      "billing": "Aria Monroe",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/aria-monroe.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
     }
   ]
+},
+{
+  "slug": "otis-beaumont",
+  "name": "Otis Beaumont",
+  "catalog": "163FR-109",
+  "lane": "Jazz / Blues — Tenor saxophone lead — the horn carries the praise",
+  "portrait": "assets/img/label/otis-beaumont.webp",
+  "bio": "Otis Beaumont is a saxophonist and vocalist signed to 16:3 Faith Records. For Beaumont, the horn is not decoration — it is the commanded sound: \"With trumpets and sound of cornet make a joyful noise before the Lord, the King.\" He plays the tenor saxophone the way this label plays every featured instrument, as a weapon — militant lines in the war songs, crying bends in the heart songs — over a weathered baritone that blues-raps the verses and sings the hooks wide. His debut single, \"Sound of the Cornet,\" is Psalm 98:6 with a walking bassline.",
+  "identity": "A tenor saxophonist who treats the horn like ordained artillery — militant lead lines when the song goes to war, crying bends when it carries the heart — over a weathered baritone that blues-raps the verses and sings the hooks wide.",
+  "story": "The bandstand elder who still plays like he's proving something — because he is: that the horn belongs at the front of the King's procession. Quiet offstage, absolute onstage. Present-tense faith only; no fabricated personal testimony — his story on record is the horn and the Scripture he carries (Psalm 98 is his charter).",
+  "sound": "Tenor saxophone as the featured instrument played as a weapon — theme statements, hook answers, a full war solo on the debut. Weathered baritone lead: blues-rap verses (gritty, commanding), soulful sung hooks. Walking upright bass, brushed-and-stick drums, Hammond organ swells, piano comping — a working jazz-blues band, never a backing track feel. Intensity from texture, density and register shifts — the horn climbing, the band leaning in. Themes: the commanded sound, horns before the King, testimony from the bandstand, joy as noise.",
+  "scripture": {
+    "ref": "Psalm 98:6",
+    "text": "With trumpets and sound of cornet make a joyful noise before the Lord, the King.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Sound of the Cornet",
+  "releases": [
+    {
+      "catalog": "163FR-109",
+      "title": "Sound of the Cornet",
+      "billing": "Otis Beaumont",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/otis-beaumont.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "dinah-reyes",
+  "name": "Dinah Reyes",
+  "catalog": "163FR-110",
+  "lane": "Jazz / Blues — Grand piano lead — the keys that drove the shadow out",
+  "portrait": "assets/img/label/dinah-reyes.webp",
+  "bio": "Dinah Reyes is a pianist and vocalist signed to 16:3 Faith Records. She plays the grand piano the way David played the harp — as an assignment, not an accompaniment: when the music started, the heaviness had to leave. Reyes carries the label's war-strings standard at the keyboard, rolling militant arpeggios under a warm soulful alto, singing the verses close and the hooks wide, with one hard rap verse standing guard in every record. Her debut single, \"Until the Shadow Left,\" is 1 Samuel 16:23 told from the player's side of the keys.",
+  "identity": "A pianist who plays the grand like David played the harp — to make the darkness leave the room: rolling militant arpeggios for the war, tender crying chords for the heart, a warm alto that sings close and one hard rap verse that stands its ground.",
+  "story": "The church musician who learned that playing is a form of intercession — she has played rooms back to peace. Calm hands, absolute conviction: the music is not atmosphere, it is assignment. Present-tense faith only; no fabricated personal testimony — the Saul-and-David narrative is Scripture she carries, not a biography she claims.",
+  "sound": "Grand piano as the featured instrument played as a weapon — arpeggio figures, hook statements, bridge carries; the piano owns her records. Warm soulful alto lead: verses sung low and close, hooks opened wide. One hard rap verse per record, commanding grit (the Jubal calibration: hard rap presence + singing hook, every record, ballads included). Upright bass, brushed drums, soft sax answers as the room's second witness — support, never the lead. Intensity from arrangement density and register shifts: single notes → full-band swell. Themes: music as deliverance, the healed room, David at the harp, peace that fights.",
+  "scripture": {
+    "ref": "1 Samuel 16:23",
+    "text": "And it came to pass, when the evil spirit from God was upon Saul, that David took an harp, and played with his hand: so Saul was refreshed, and was well, and the evil spirit departed from him.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Until the Shadow Left",
+  "releases": [
+    {
+      "catalog": "163FR-110",
+      "title": "Until the Shadow Left",
+      "billing": "Dinah Reyes",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/dinah-reyes.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "theo-marchetti",
+  "name": "Theo Marchetti",
+  "catalog": "163FR-111",
+  "lane": "Lo-Fi / Ambient — A light honeyed tenor singing over dusty felt-piano loops and vinyl crackle",
+  "portrait": "assets/img/label/theo-marchetti.webp",
+  "bio": "Theo Marchetti is a lo-fi worship artist signed to 16:3 Faith Records. His voice is the label's quietest weapon: a light honeyed tenor, tender and doubled, floating over felt-piano loops, vinyl crackle and soft sub bass. Marchetti makes records for the middle of the night — for the listener whose head won't stop — and his whole catalog stands on one command spoken in the middle of a shaking world: \"Be still, and know that I am God.\" His debut single, \"Be Still,\" is Psalm 46:10 at 72 BPM.",
+  "identity": "A light honeyed tenor singing over dusty felt-piano loops and vinyl crackle — the ZERO register as a whole artist: stillness that is not surrender but a stand, peace with a spine.",
+  "story": "The night-shift friend. Theo's songs are made for 2 a.m. — for the listener whose head won't stop. His posture is Psalm 46 itself: the world shakes, the voice in the middle of it says be still. Present-tense faith only; no fabricated personal testimony — his story on record is the stillness and the Scripture he carries (Psalm 46 is his charter).",
+  "sound": "The ZERO calibration as an identity: light honeyed tenor, tender texture, gentle vibrato, heavy vocal doubling, infectious pocket over minimal accompaniment. Felt piano loops, vinyl crackle, soft sub bass, muted tape-saturated drums, ambient synth wash. One soft spoken verse per record — close to the mic, firm with conviction: the warrior stance at whisper volume. Intensity from texture, arrangement density and register shifts — never a massive loud chorus, ever. Themes: stillness, anxiety laid down, the quiet voice of God, rest as warfare.",
+  "scripture": {
+    "ref": "Psalm 46:10",
+    "text": "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Be Still",
+  "releases": [
+    {
+      "catalog": "163FR-111",
+      "title": "Be Still",
+      "billing": "Theo Marchetti",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/theo-marchetti.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "wren-ellison",
+  "name": "Wren Ellison",
+  "catalog": "163FR-112",
+  "lane": "Lo-Fi / Ambient — A light honeyed voice singing lullabies that refuse to be weak",
+  "portrait": "assets/img/label/wren-ellison.webp",
+  "bio": "Wren Ellison is a lo-fi worship artist signed to 16:3 Faith Records. She sings lullabies with a spine: a light honeyed voice, tender and doubled, over felt piano, warm tape hiss and soft brushed loops. Ellison's records are built for the listener who is tired of striving — her whole catalog leans on David's shortest psalm, the soul quieted like a weaned child, learning that rest is not weakness but trust. Her debut single, \"As a Child,\" is Psalm 131:2 sung at the speed of a held breath.",
+  "identity": "A light honeyed voice singing lullabies that refuse to be weak — felt piano, tape hiss and a quieted soul: rest as trust, the heart of the label at its softest and surest.",
+  "story": "The voice at the bedside and the kitchen table at midnight. Wren sings to the part of the listener that is tired of performing faith — her posture is David's in Psalm 131: a soul that has stopped climbing and learned to rest. Present-tense faith only; no fabricated personal testimony — her story on record is the rest and the Scripture she carries (Psalm 131 is her charter).",
+  "sound": "The ZERO calibration in a woman's voice: light, honeyed, tender, gentle vibrato, heavy vocal doubling. Felt piano, warm tape hiss, soft brushed loops, gentle sub bass, ambient guitar swells. Lullaby-true hooks — melodies a tired listener can hold after one hearing. One soft spoken verse per record — close, unhurried, the laying-down moment of each song. Intensity from texture, density and register shifts — never a massive loud chorus, ever. Themes: the quieted soul, rest as trust, home, being held, the end of striving.",
+  "scripture": {
+    "ref": "Psalm 131:2",
+    "text": "Surely I have behaved and quieted myself, as a child that is weaned of his mother: my soul is even as a weaned child.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "As a Child",
+  "releases": [
+    {
+      "catalog": "163FR-112",
+      "title": "As a Child",
+      "billing": "Wren Ellison",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/wren-ellison.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "darius-osei",
+  "name": "Darius Osei",
+  "catalog": "163FR-113",
+  "lane": "Spoken Word — A spoken-word artist whose instrument is the unaccompanied force of his own voice",
+  "portrait": "assets/img/label/darius-osei.webp",
+  "bio": "Darius Osei is a spoken-word artist signed to 16:3 Faith Records. His instrument is his own voice, unaccompanied and unrelenting — spoken the way a drummer plays, breath as rhythm, silence as a hit, over a minimal bed of piano strikes, low strings and a heartbeat kick. Osei works in Jeremiah's register: the prophet who resolved to stop speaking and found the word burning in his bones until silence was the one thing he could not do. His debut single, \"Fire in My Bones,\" is Jeremiah 20:9 spoken at full force, with a plain sung hook for the heart to land on.",
+  "identity": "A spoken-word artist whose instrument is the unaccompanied force of his own voice — percussive, rhythmic, impossible to hold in: Jeremiah's fire, spoken like a drum, with a plain sung hook for the heart to land on.",
+  "story": "The man who tried to quit and couldn't. Darius's posture is Jeremiah 20 itself: silence attempted, fire undefeated. He speaks like someone the word costs something — because in his charter text, it does. Present-tense faith only; no fabricated personal testimony — Jeremiah's confession is Scripture he carries, not a biography he claims.",
+  "sound": "The voice IS the lead instrument: hard spoken delivery, breath as rhythm, silence as a hit — verses fully spoken, never melodic rap-sung. A minimal cinematic bed: deep piano strikes, low strings, a heartbeat kick — built to serve the voice, never compete with it. A plain soulful baritone sung hook — the contrast is the design: the fire speaks, the heart sings. Intensity from delivery, density and register shifts — a whisper after full force lands like a blow. Themes: compulsion to speak, the cost of silence, prophetic fire, standing when it costs.",
+  "scripture": {
+    "ref": "Jeremiah 20:9",
+    "text": "Then I said, I will not make mention of him, nor speak any more in his name. But his word was in mine heart as a burning fire shut up in my bones, and I was weary with forbearing, and I could not stay.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Fire in My Bones",
+  "releases": [
+    {
+      "catalog": "163FR-113",
+      "title": "Fire in My Bones",
+      "billing": "Darius Osei",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/darius-osei.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "ambrose-keller",
+  "name": "Ambrose Keller",
+  "catalog": "163FR-114",
+  "lane": "Rock / Alternative — Low spoken-sung night voice over washed-guitar texture, hooks opening like morning",
+  "portrait": "assets/img/label/ambrose-keller.webp",
+  "bio": "Ambrose Keller is an alternative artist signed to 16:3 Faith Records. He spent ten years in the dark behind other people's stages, running lights on the road, hearing a thousand songs from behind the curtain — until the mercy he kept hearing about from the shadows started singing back. His records are built for the small hours: washed guitars, piano anchors, and a low voice that tells the truth plainly before it opens into melody. His debut single, \"Fail Not,\" is a night-drive testimony from Lamentations 3 — the confession of a man who should have been consumed, and wasn't.",
+  "identity": "An atmospheric alternative singer whose guitars wash like weather instead of striking — a low, commanding spoken-sung storyteller who sounds like a man driving through the night toward morning, singing about the mercy that never once let go.",
+  "story": "The man who drove all night and arrived different. A former touring lighting tech who spent a decade behind other people's stages and heard the songs from the dark — now he stands in the light he used to aim. Quiet, dry, unadorned. Present-tense faith only; no fabricated personal testimony — his story on record is the Scripture he carries (Lamentations 3 is his home territory) and the faith he sings in the present tense.",
+  "sound": "**Guitar as texture, never aggression** — reverb-washed arpeggios, delay trails, open tunings; the guitar is fog and headlights, never a wall, never a weapon. Piano as the anchor instrument — low chords, sparse right-hand figures. A driving, infectious pocket underneath the atmosphere (label \"hard\" mechanism: low-end weight, tight electronic-acoustic drums with real thump, arrangement density) — the record moves even when it floats. Verses in a low spoken-sung cadence — rhythmic, commanding, close to the microphone; hooks open into full sung melody a register up. Ambient pads and distant harmony stacks on final choruses — the sky widening. Themes: mercy that outlasts failure, the night drive, starting over, faithfulness in the small hours.",
+  "scripture": {
+    "ref": "Lamentations 3:22",
+    "text": "It is of the LORD's mercies that we are not consumed, because his compassions fail not.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Fail Not",
+  "releases": [
+    {
+      "catalog": "163FR-114",
+      "title": "Fail Not",
+      "billing": "Ambrose Keller",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/ambrose-keller.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "iona-marlowe",
+  "name": "Iona Marlowe",
+  "catalog": "163FR-115",
+  "lane": "Rock / Alternative — Calm spoken-sung verses, blooming hooks, guitar swells like weather over water",
+  "portrait": "assets/img/label/iona-marlowe.webp",
+  "bio": "Iona Marlowe is an alternative artist signed to 16:3 Faith Records. She comes from the cold coast, where the ferries run through fog and the water teaches everybody the same lesson: hold on, and don't panic. Her records carry that weather — fingerpicked guitar figures, swelling chords, and a voice that stays calm in the middle of the flood. Her debut single, \"Through the Waters,\" is built on Isaiah 43 — the promise that the river will not overflow the one God walks with, and the flame will not kindle on her.",
+  "identity": "An atmospheric alternative singer from the cold coast — a voice like dusk settling over water, soft and unshaken, singing about the God who walks through the flood and the fire beside His people and never once lets the river take them.",
+  "story": "The keeper's daughter. Raised where the ferries run and the fog comes in like a second tide, she sings the way her people endure: quietly, without panic, certain of the shore. Present-tense faith only; no fabricated personal testimony — her story on record is the Scripture she carries (Isaiah 43 is her home territory) and the faith she sings in the present tense: the water, the fire, and the God who is with her in both.",
+  "sound": "**Guitar as texture, never aggression** — clean fingerpicked electric figures, swelling volume-pedal chords, echoing single notes like light on water; no distortion walls, no striking. Piano and soft synth pads as the water underneath; brushed, heartbeat drums; a low, steady pulse that keeps the record moving (the house \"hard\" mechanism in soft dress: pocket, low-end weight, density). Verses in a rhythmic spoken-sung cadence — quiet command, close and intimate; hooks bloom into full, warm singing with harmony layers gathering like a tide. Space is an instrument: verses sparse and close, choruses wide and luminous. Themes: God's presence in the flood and the fire, coastal faith, endurance, being carried through what should have taken you under.",
+  "scripture": {
+    "ref": "Isaiah 43:2",
+    "text": "When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Through the Waters",
+  "releases": [
+    {
+      "catalog": "163FR-115",
+      "title": "Through the Waters",
+      "billing": "Iona Marlowe",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/iona-marlowe.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+}
+]
 }
