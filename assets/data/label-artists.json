@@ -845,8 +845,8 @@
           "art": "assets/img/label/micah-sterling.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/closer-still-163FR-037.mp3"
           }
         }
       ]
