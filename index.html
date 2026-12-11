@@ -237,6 +237,17 @@
         <svg class="np-vol-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
         <input type="range" id="np-volume" min="0" max="100" value="100" step="1" aria-label="Volume">
       </div>
+      <!-- LYRICS (founder directive 2026-12-10 — "match Kairo for this
+           label: a lyric adder"): the toggle + panel for the song's
+           words. Both stand hidden until the Player proves the current
+           track has lyrics in assets/data/label-lyrics.json — a track
+           without words never shows a dead button. The panel is filled
+           with textContent (the words as written, never markup) and
+           toggling it touches no engine: the song never interrupts. -->
+      <button type="button" class="np-lyrics-toggle" id="btn-np-lyrics" aria-expanded="false" hidden>Lyrics</button>
+      <div class="np-lyrics" id="np-lyrics" hidden>
+        <div class="np-lyrics-body" id="np-lyrics-body" tabindex="0" aria-label="Song lyrics"></div>
+      </div>
       <button type="button" class="np-queue-toggle" id="btn-np-queue" aria-expanded="false" hidden>Up next</button>
       <div class="np-queue" id="np-queue" hidden>
         <div class="trows stage-queue-rows" id="np-queue-rows"></div>
