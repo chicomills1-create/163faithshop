@@ -203,8 +203,8 @@
           "art": "assets/img/label/multitude.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/closer-still-163FR-037.mp3"
           }
         },
         {
@@ -845,8 +845,8 @@
           "art": "assets/img/label/micah-sterling.webp",
           "note": null,
           "play": {
-            "state": "playable",
-            "src": "assets/audio/closer-still-163FR-037.mp3"
+            "state": "notyet",
+            "src": null
           }
         }
       ]
@@ -969,6 +969,499 @@
           "billing": "Gideon Vale",
           "kind": "Single · 1 track",
           "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "caleb-hale",
+      "name": "Caleb Hale",
+      "catalog": "163FR-060",
+      "lane": "Melodic hip-hop — rap cadence carried entirely on pitch",
+      "single": "You Go Before Me",
+      "portrait": "assets/img/label/caleb-hale.webp",
+      "bio": "Caleb Hale is an artist signed to 16:3 Faith Records — a former college walk-on athlete from Atlanta, Georgia, who sings for the people walking into rooms they didn’t choose: the first day, the hard appointment, the new city — with the settled conviction that God is already inside the room ahead of them.",
+      "identity": "The first one through the door — a baritone-tenor whose verses ride the pocket in one continuous sung melodic flow, hooks opening into full doubled tenor; warm, unhesitating, allergic to self-pity.",
+      "story": "A walk-on who spent his playing years as the man who showed up first and left last without ever being the star. That is his whole perspective: his songs are pre-game music for ordinary courage. His confidence is never about himself — every record points forward, at the One who went first, and his word to anyone standing at a threshold is simple: we’re already covered.",
+      "sound": "Melodic hip-hop / R&B at an ~85 BPM pocket: rap rhythm carried entirely on pitch — never an unsung bar — with a dry, close verse vocal forward on top of the beat and hooks that leap up a fourth into wide doubled tenor stacks. Handclaps, muted kick, soft synth bass, and a single piano figure under the hooks.",
+      "scripture": {
+        "ref": "Deuteronomy 31:8",
+        "text": "And the LORD, he it is that doth go before thee; he will be with thee, he will not fail thee, neither forsake thee: fear not, neither be dismayed.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-060",
+          "title": "You Go Before Me",
+          "billing": "Caleb Hale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/caleb-hale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "selah-brooks",
+      "name": "Selah Brooks",
+      "catalog": "163FR-061",
+      "lane": "Slow R&B — a velvet contralto, stillness as strength",
+      "single": "They That Wait",
+      "portrait": "assets/img/label/selah-brooks.webp",
+      "bio": "Selah Brooks is an artist signed to 16:3 Faith Records — a night-shift nurse from New Orleans, Louisiana, who learned her theology in hospital corridors at 3 a.m.; her records sit beside the people in the long middle of an unanswered prayer.",
+      "identity": "The calm center — the lowest female voice on the label: low, warm and unhurried, doubled close to the ear, phrases landing late and soft. Her intensity comes from stillness and density, never volume.",
+      "story": "Where she works, waiting is not passive — it is the work. Selah Brooks sings that truth: stillness as a form of strength, patience as worship, records sung low enough to sit beside the listener. Nothing she sings is in a hurry, ever; people lower their voices around her without knowing why, and her songs keep that same unhurried company.",
+      "sound": "Slow R&B / soul at the pocket’s floor — ~85 BPM felt at half-weight: descending melodic lines with small intervals that settle rather than climb, long sustained tones over stacked low harmonies, breath audible at phrase starts. Rhodes-style warm keys, a low strings pad, brushed percussion color and soft upright-feel bass; space between phrases treated as an instrument.",
+      "scripture": {
+        "ref": "Isaiah 40:31",
+        "text": "But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-061",
+          "title": "They That Wait",
+          "billing": "Selah Brooks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/selah-brooks.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tobias-kane",
+      "name": "Tobias Kane",
+      "catalog": "163FR-062",
+      "lane": "Pop-soul R&B — a falsetto-led tenor, airborne",
+      "single": "Clean Heart",
+      "portrait": "assets/img/label/tobias-kane.webp",
+      "bio": "Tobias Kane is an artist signed to 16:3 Faith Records — a choir kid from Chicago, Illinois, who grew up singing the top line in his church’s youth choir because his voice simply lived up there; he is the label’s only falsetto-led male lead.",
+      "identity": "Weightless and earnest — the lead lives in a light, airy head voice with emotional vibrato at phrase ends; verses drop to a soft chest register and choruses bloom into stacked falsetto doubles.",
+      "story": "He spent years apologizing for a high voice in rooms that wanted him lower. His perspective is release: the clean heart his debut asks for is sung from the top of his range on purpose — the sound of a man who stopped shrinking. He laughs easily, cries easier, and sings completely without guile.",
+      "sound": "Pop-soul R&B at an ~85 BPM pocket with the lightest low end on the roster: hooks written high and held in stacked falsetto doubles over conversational low-register verses. High piano figures and piano sparkle, airy synth pads, and finger-snap percussion kept small under the voice.",
+      "scripture": {
+        "ref": "Psalm 51:10",
+        "text": "Create in me a clean heart, O God; and renew a right spirit within me.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-062",
+          "title": "Clean Heart",
+          "billing": "Tobias Kane",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/tobias-kane.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hadassah-wynn",
+      "name": "Hadassah Wynn",
+      "catalog": "163FR-063",
+      "lane": "Poised R&B — a warm mezzo, phrases placed like decisions",
+      "single": "For Such a Time",
+      "portrait": "assets/img/label/hadassah-wynn.webp",
+      "bio": "Hadassah Wynn is an artist signed to 16:3 Faith Records — a corporate paralegal from Charlotte, North Carolina, who spent a decade preparing other people’s decisive moments before concluding her own voice belonged in the room where decisions land.",
+      "identity": "Composed to the bone — a poised, deliberate R&B lead, doubled, with light melismatic turns at line ends only and a low, steady vibrato; she speaks in complete sentences, decides once, and carries a room’s tension without absorbing it.",
+      "story": "Her perspective is placement: her records are for the person who has just realized that where they’re standing is exactly where they were put. Her drama is quiet — every song is a held breath before a brave sentence, sung in present-tense faith for the moment a person steps into the room they were made for.",
+      "sound": "Poised R&B at exact pocket center (~85 BPM, neither laid back nor pushed): tailored, uncluttered arrangements kept around the voice — piano, muted strings, soft electronic percussion. Stepwise melodic lines with one considered leap per chorus; hooks land on held tones.",
+      "scripture": {
+        "ref": "Esther 4:14",
+        "text": "and who knoweth whether thou art come to the kingdom for such a time as this?",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-063",
+          "title": "For Such a Time",
+          "billing": "Hadassah Wynn",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/hadassah-wynn.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kingdom-sound",
+      "name": "Kingdom Sound",
+      "catalog": "163FR-064",
+      "lane": "R&B vocal trio — three voices in close harmony, one blend",
+      "single": "Dwell Together",
+      "portrait": "assets/img/label/kingdom-sound.webp",
+      "bio": "Kingdom Sound is an act signed to 16:3 Faith Records — three friends from Detroit, Michigan, who met singing in a high-school hallway because the acoustics were good, and never really stopped arranging themselves around one note; the label’s only produced R&B vocal group.",
+      "identity": "Brothers in one blend — three men in close R&B harmony: a lead tenor rotating among the three, the other two carrying doubled harmony stacks and answered phrases. No soloist leaves the blend for long.",
+      "story": "Their perspective is the sound itself: three voices that refuse to separate are their whole argument that brethren dwelling together is not a metaphor. Fraternal and playful in person, surgical in the studio, they finish each other’s arrangements the way they finish each other’s sentences — hooks written for three voices at once, melody and harmony composed together.",
+      "sound": "Produced R&B vocal-group pocket at ~85 BPM, tight to the grid: harmony stacks high in the mix, unison hits on the hook titles, answered phrases between the members. Synth bass, warm keys, finger-snaps and a soft kit under the voices — the most produced sound of the New Voices wave.",
+      "scripture": {
+        "ref": "Psalm 133:1",
+        "text": "Behold, how good and how pleasant it is for brethren to dwell together in unity!",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-064",
+          "title": "Dwell Together",
+          "billing": "Kingdom Sound",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/kingdom-sound.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ruth-selene",
+      "name": "Ruth Selene",
+      "catalog": "163FR-065",
+      "lane": "Intimate acoustic R&B — fingerpicked guitar, whisper-distance alto",
+      "single": "Where You Go",
+      "portrait": "assets/img/label/ruth-selene.webp",
+      "bio": "Ruth Selene is an artist signed to 16:3 Faith Records — a soft alto who sings devotion at whisper distance: fingerpicked guitar up front, a voice kept close and nearly dry, and a vow that stays.",
+      "identity": "The one who stays — a night-watch voice: close, quiet, unstartled by silence, singing devotion to the Lord alone as a vow, not a romance.",
+      "story": "Ruth Selene sings devotion the way she works, close and quiet and staying. A hospice companion-sitter from Knoxville, Tennessee — the person families call to sit through the night watch — her whole musical perspective is nearness: records addressed to the Lord alone, wherever You go, sung as a vow. Her intimacy is guitar-led and nearly dry, her dynamic barely rises, and the staying is the point.",
+      "sound": "Intimate acoustic R&B at an ~85 BPM pocket, felt gentle: fingerpicked acoustic guitar as the lead instrument, a close alto lightly doubled and kept natural — no synthesized sheen on her lead — narrow lullaby-adjacent lines, small harmony shadows on the hooks, soft piano and audible room tone. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Ruth 1:16",
+        "text": "And Ruth said, Intreat me not to leave thee, or to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people shall be my people, and thy God my God:",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-065",
+          "title": "Where You Go",
+          "billing": "Ruth Selene",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/ruth-selene.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "judah-cross",
+      "name": "Judah Cross",
+      "catalog": "163FR-066",
+      "lane": "Chant-led R&B — baritone praise-chant, praise out front",
+      "single": "Singers Out Front",
+      "portrait": "assets/img/label/judah-cross.webp",
+      "bio": "Judah Cross is an artist signed to 16:3 Faith Records — the label's praise-chant soloist: a baritone front line proclaiming on pitch over a marched pocket, one man answering himself.",
+      "identity": "The front of the march — certain and loud-hearted: praise as the formation that goes before the battle, not the celebration after it.",
+      "story": "A high-school marching-band drum major from Jackson, Mississippi, Judah Cross learned that the band moves when the voice out front is certain — and carried that into worship. His records are sung at march tempo in the heart: declarative, rhythmic, answered by his own doubled voice in call-and-response with himself. Praise is not the celebration after the battle; it is the line that goes first — and the Lord fights what the song cannot.",
+      "sound": "Chant-led R&B at an ~85 BPM marched pocket: baritone praise-chant kept high and dry, chant lines riding one or two pitches, short sung bridges opening into full melody before the march returns, marching-inflected percussion like a drumline softened into R&B, deep kick and a low synth floor. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "2 Chronicles 20:22",
+        "text": "And when they began to sing and to praise, the Lord set ambushments against the children of Ammon, Moab, and mount Seir, which were come against Judah; and they were smitten.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-066",
+          "title": "Singers Out Front",
+          "billing": "Judah Cross",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/judah-cross.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "talitha-grey",
+      "name": "Talitha Grey",
+      "catalog": "163FR-067",
+      "lane": "Pop-R&B — breathy alto, whisper to bloom",
+      "single": "Talitha, Arise",
+      "portrait": "assets/img/label/talitha-grey.webp",
+      "bio": "Talitha Grey is an artist signed to 16:3 Faith Records — a breathy alto whose every record travels from her smallest voice to her fullest stack: the counted-out, called up.",
+      "identity": "The moment of waking — verses at a near-whisper, hooks blooming open into wide doubled choruses; the arc from smallest to fullest is the act.",
+      "story": "A pediatric nurse from Columbus, Ohio, Talitha Grey works the ward where children wake up from hard procedures — and built her whole perspective around the moment of waking: groggy, surprised, alive. Her records are for anyone who has been counted out or laid down by life; the word spoken over them is arise. Tender and quietly funny, she sits on the floor beside you until you're ready to stand — then stands with you.",
+      "sound": "Pop-R&B at a constant ~85 BPM pocket: breathy alto verses at near-whisper with the breath kept in the vocal, verse melodies low and narrow, hooks opening upward as the arrangement densifies, piano up front, layered synth pads entering in waves, soft kit — intensity by density, never by volume or tempo. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Mark 5:41",
+        "text": "And he took the damsel by the hand, and said unto her, Talitha cumi; which is, being interpreted, Damsel, I say unto thee, arise.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-067",
+          "title": "Talitha, Arise",
+          "billing": "Talitha Grey",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/talitha-grey.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "asher-blake",
+      "name": "Asher Blake",
+      "catalog": "163FR-068",
+      "lane": "Pop-R&B gratitude groove — sunlit tenor, handclap-and-strum",
+      "single": "Joy Is My Strength",
+      "portrait": "assets/img/label/asher-blake.webp",
+      "bio": "Asher Blake is an artist signed to 16:3 Faith Records — the label's pure-gratitude soloist: a sunlit tenor singing straight to God, joy practiced on purpose, in advance.",
+      "identity": "Morning light in human form — one man singing to God with no congregation in the arrangement and no sing-back anywhere: thankfulness as strength training.",
+      "story": "A wedding photographer from Austin, Texas, Asher Blake has spent a decade watching people on the best day of their lives — and concluded that joy is a discipline before it is a feeling. His records practice gratitude on purpose, in advance, as equipment for the fight rather than the reward after it: hooks leaping and landing smiling, laughed-in ad-libs at the tails, a solo adult voice addressed to God from the first line to the last.",
+      "sound": "Gratitude-groove pop-R&B at an ~85 BPM pocket: bright, smiling tenor doubled wide and high, strummed acoustic guitar and handclaps forward as the pocket's spine, bright piano, synth kept as sheen only — and no congregational sing-back or call-and-response anywhere, by lane lock. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Nehemiah 8:10",
+        "text": "neither be ye sorry; for the joy of the Lord is your strength.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-068",
+          "title": "Joy Is My Strength",
+          "billing": "Asher Blake",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/asher-blake.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "harbor-lights",
+      "name": "Harbor Lights",
+      "catalog": "163FR-069",
+      "lane": "Female-group R&B — three voices, stacks like a skyline",
+      "single": "City on a Hill",
+      "portrait": "assets/img/label/harbor-lights.webp",
+      "bio": "Harbor Lights are an artist signed to 16:3 Faith Records — the label's only female vocal group: three women in bright R&B harmony, a blend built to sound like a skyline holding together.",
+      "identity": "The block's big sisters — a mezzo lead with two harmony voices weaving around her; light is not a metaphor to them but a job, carried into the actual city.",
+      "story": "Three friends from Baltimore, Maryland — a schoolteacher, a transit worker, and a church administrator — sang together in a stairwell choir and kept the harmony when the choir ended. Their perspective is witness: their records are sung to the neighborhood, to actual streets. Unison hooks open into three-part stacks — civic, warm, and organized, sung by women who intend to go live out every song.",
+      "sound": "Female-group R&B at an ~85 BPM produced pocket: a mezzo lead with two harmony voices weaving doubled lines around her, lead melodies composed to be harmonized, unison hook entries opening into three-part stack releases on the hook titles, warm keys and synth pads under a harmony-forward mix, percussion kept civic and clean. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Matthew 5:14",
+        "text": "Ye are the light of the world. A city that is set on an hill cannot be hid.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-069",
+          "title": "City on a Hill",
+          "billing": "Harbor Lights",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/harbor-lights.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ezekiel-ford",
+      "name": "Ezekiel Ford",
+      "catalog": "163FR-070",
+      "lane": "Deep bass-baritone R&B — a young croon from the cellar",
+      "single": "You Shall Live",
+      "portrait": "assets/img/label/ezekiel-ford.webp",
+      "bio": "Ezekiel Ford is an artist signed to 16:3 Faith Records — the label's lowest male voice in one of its youngest faces: a deep bass-baritone croon that sings life back into dry places, from the bottom of the register up.",
+      "identity": "The young bass-baritone — an old-soul register in a young man: verses carried in a low doubled croon that makes the room feel the floor.",
+      "story": "A funeral-home apprentice from Memphis, Tennessee — a young man who works in the rooms where families say the hardest goodbyes, and who has made his perspective out of what he hears there: that breath returning to what looked finished is the oldest story there is. His records sing life back into dry places, from the bottom of the register up. Grounded beyond his years — unhurried, dry-humored, comfortable around grief without being defined by it — he carries the label's lowest male voice in one of its youngest faces.",
+      "sound": "Deep bass-baritone R&B at an ~85 BPM pocket: melodies written in the cellar — small intervals, weight carried by placement — over sub-weighted bass featured as a voice of its own, piano lows, sparse keys and a soft synth floor; low harmony self-stacks and spoken-low verse tags. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Ezekiel 37:14",
+        "text": "And shall put my spirit in you, and ye shall live, and I shall place you in your own land: then shall ye know that I the Lord have spoken it, and performed it, saith the Lord.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-070",
+          "title": "You Shall Live",
+          "billing": "Ezekiel Ford",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/ezekiel-ford.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "priscilla-aquila",
+      "name": "Priscilla & Aquila",
+      "catalog": "163FR-071",
+      "lane": "Duet R&B — line for line, every hook in unison",
+      "single": "Peace That Guards",
+      "portrait": "assets/img/label/priscilla-aquila.webp",
+      "bio": "Priscilla & Aquila are artists signed to 16:3 Faith Records — the label's settled-couple duet: her warm mezzo and his warm baritone trading verses line for line as equals, meeting on every hook in unison.",
+      "identity": "The kitchen-table teachers — a married couple who sing the way they teach: line traded for line, nothing hurried, every hook met together. Maturity as a sound.",
+      "story": "A married couple from San Antonio, Texas — she a Bible-study teacher, he a high-school history teacher — who have explained the way to people at their kitchen table for twenty years. Their perspective is settled peace: not the peace of people who avoided the storm, but of people who learned Who stands watch. Patient explainers, gentle correctors, completely at peace with each other on and off the record.",
+      "sound": "Duet R&B at a measured ~85 BPM pocket: line-traded mezzo and baritone verses with the space between them kept audible, hooks written for two voices in unison — singable by a kitchen table — over piano, warm keys, a warm synth pad, soft bass and soft percussion; harmonized final lines only. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Philippians 4:7",
+        "text": "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.",
+        "translation": "KJV"
+      },
+      "members": [
+        {
+          "name": "Priscilla",
+          "role": "Her mezzo",
+          "portrait": "assets/img/label/priscilla-aquila.webp",
+          "bio": "Priscilla is an artist signed to 16:3 Faith Records — a Bible-study teacher whose warm mezzo trades verses line for line with her husband, the way she has explained the way at her kitchen table for twenty years."
+        },
+        {
+          "name": "Aquila",
+          "role": "His baritone",
+          "portrait": "assets/img/label/priscilla-aquila.webp",
+          "bio": "Aquila is an artist signed to 16:3 Faith Records — a high-school history teacher whose warm baritone meets his wife's mezzo on every hook in unison, steady as a man standing watch."
+        }
+      ],
+      "releases": [
+        {
+          "catalog": "163FR-071",
+          "title": "Peace That Guards",
+          "billing": "Priscilla & Aquila",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/priscilla-aquila.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "mara-naomi",
+      "name": "Mara & Naomi",
+      "catalog": "163FR-072",
+      "lane": "Generations-duet R&B — an elder's alto, a granddaughter's answer",
+      "single": "Two Are Better",
+      "portrait": "assets/img/label/mara-naomi.webp",
+      "bio": "Mara & Naomi are artists signed to 16:3 Faith Records — the label's generations duet: a grandmother's low, sure alto carrying the verses and a granddaughter's tender soprano-mezzo answering and rising, lifting each other in both directions.",
+      "identity": "Two women, one family sound — the elder carries, the younger answers, and the hooks are sung together in a blend inherited rather than arranged.",
+      "story": "A grandmother and granddaughter from Savannah, Georgia — Naomi, who has sung in church choirs for forty years, and Mara, who grew up harmonizing against her grandmother's alto from the back seat of a car. Their perspective is the lift in both directions: the elder carries the younger through the low place, and is carried in return. Present-tense loyalty across a lifetime — sixty years between the same note.",
+      "sound": "Generations-duet R&B at a gentle ~85 BPM pocket: verses written low for the elder, answers written to rise, hooks in the shared middle, unison passages where the generations meet on one line — over piano, warm string pads and soft percussion, voices forward, the elder setting the tempo of every record. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Ecclesiastes 4:9",
+        "text": "Two are better than one; because they have a good reward for their labour.",
+        "translation": "KJV"
+      },
+      "members": [
+        {
+          "name": "Naomi",
+          "role": "The elder's alto",
+          "portrait": "assets/img/label/mara-naomi.webp",
+          "bio": "Naomi is an artist signed to 16:3 Faith Records — forty years of church choirs in a low, sure alto; dry wit, deep calm, and the tempo every record in this family follows."
+        },
+        {
+          "name": "Mara",
+          "role": "The granddaughter's answer",
+          "portrait": "assets/img/label/mara-naomi.webp",
+          "bio": "Mara is an artist signed to 16:3 Faith Records — a soprano-mezzo who grew up harmonizing against her grandmother's alto and now answers her, verse for verse, rising."
+        }
+      ],
+      "releases": [
+        {
+          "catalog": "163FR-072",
+          "title": "Two Are Better",
+          "billing": "Mara & Naomi",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/mara-naomi.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "barnabas-wells",
+      "name": "Barnabas Wells",
+      "catalog": "163FR-073",
+      "lane": "Warm tenor R&B — sung to one person in the room",
+      "single": "One Another",
+      "portrait": "assets/img/label/barnabas-wells.webp",
+      "bio": "Barnabas Wells is an artist signed to 16:3 Faith Records — a warm tenor who sings the way a good chaplain talks: close, unhurried, one person at a time, his hooks built like a hand on a shoulder.",
+      "identity": "The encourager — every record sung TO one specific person in the room: the believer in the back row who almost didn't come.",
+      "story": "A hospital chaplain from Kansas City, Missouri, whose whole ministry is the visit — one room, one person, one conversation at a time. His perspective is aim: he remembers everyone's name, speaks last in meetings and is believed first, and he makes records the way he makes visits — conversational, close, and aimed at a single listener. The opposite of the arena record.",
+      "sound": "Warm tenor R&B at a relaxed ~85 BPM pocket: speech-range melodies, half-spoken verse openings that resolve into sung lines, hooks that rise just enough to be remembered and repeated back — over piano, soft synth warmth, brushed percussion and soft bass, the vocal forward and dry-ish, no grit anywhere. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Hebrews 10:24",
+        "text": "And let us consider one another to provoke unto love and to good works:",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-073",
+          "title": "One Another",
+          "billing": "Barnabas Wells",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/barnabas-wells.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "chloe-bennett",
+      "name": "Chloe Bennett",
+      "catalog": "163FR-074",
+      "lane": "Youth pop-R&B — the youngest voice, all morning light",
+      "single": "Young and Believing",
+      "portrait": "assets/img/label/chloe-bennett.webp",
+      "bio": "Chloe Bennett is an artist signed to 16:3 Faith Records — the label's youngest solo voice: a bright soprano pop-R&B singer who leads her youth group's worship team and refuses to be the quietest believer in the building.",
+      "identity": "The young-and-believing voice — her anchor said out loud: let no one despise your youth, sung as example, not apology. One girl, all morning light.",
+      "story": "A 19-year-old from Phoenix, Arizona — the label's hometown — who leads her youth group's worship team and got tired of being told to wait until she's older to be taken seriously. Eager and unguarded, she asks the question everyone else is embarrassed to ask and believes at full volume; her records are the sound of the youngest believer in the building refusing to be the quietest.",
+      "sound": "Youth pop-R&B at the brightest ~85 BPM pocket: a young, clear, quick soprano — verses bouncing lightly over the pocket, hooks high, short, and doubled bright and immediate — over bright synths, piano sparkle and a pop kit; everything lighter than worship weight, never worship-ballad slow. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "1 Timothy 4:12",
+        "text": "Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-074",
+          "title": "Young and Believing",
+          "billing": "Chloe Bennett",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/chloe-bennett.webp",
           "note": null,
           "play": {
             "state": "notyet",
