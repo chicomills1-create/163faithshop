@@ -1711,6 +1711,269 @@
           }
         }
       ]
+    },
+    {
+      "slug": "adaeze-okafor",
+      "name": "Adaeze Okafor",
+      "catalog": "163FR-100",
+      "lane": "Afrobeats / Amapiano — Bright Nigerian female lead — quick melodic rap on the log drum, hooks for the whole room",
+      "portrait": "assets/img/label/adaeze-okafor.webp",
+      "bio": "Adaeze Okafor is an Afrobeats artist signed to 16:3 Faith Records. Her records turn the dance floor into an altar — log drums and talking drums under melodic rap verses, and hooks built so the whole room can praise in the dance. Her debut single, \"Praise in the Dance,\" takes its orders straight from Psalm 149: let them praise His name in the dance.",
+      "identity": "A Nigerian Afrobeats praise carrier — a bright, quick-tongued female lead whose whole record is a dance floor turned into an altar: melodic rap verses riding the log drum, and a hook the whole room can shout back.",
+      "story": "The praise leader who starts the dancing. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Psalm 149's dancing saints) and the joy she sings in the present tense.",
+      "sound": "Afrobeats/amapiano pocket ~112 BPM: log drum heartbeat, shakers, talking drum answers, warm synth pads under everything. Verses in melodic rap — quick, rhythmic, smiling delivery; the cadence dances even before the hook opens. Hooks sung wide and simple — built for a crowd to catch in one listen and carry out the door. Call-and-response with her own doubled voice and a small choir stack on final choruses. Themes: praise as movement, joy as warfare, the congregation dancing like David's procession come through the door.",
+      "scripture": {
+        "ref": "Psalm 149:3",
+        "text": "Let them praise his name in the dance: let them sing praises unto him with the timbrel and harp.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Praise in the Dance",
+      "releases": [
+        {
+          "catalog": "163FR-100",
+          "title": "Praise in the Dance",
+          "billing": "Adaeze Okafor",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/adaeze-okafor.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    }    ,
+    {
+      "slug": "kwame-asante",
+      "name": "Kwame Asante",
+      "catalog": "163FR-101",
+      "lane": "Afrobeats / Amapiano — Warm Ghanaian baritone-tenor — laid-back commanding rap in the deep pocket, hooks sung full",
+      "portrait": "assets/img/label/kwame-asante.webp",
+      "bio": "Kwame Asante is an amapiano artist signed to 16:3 Faith Records. His records walk like a procession — deep log drum, soft piano, rap verses swaying in the pocket, and hooks sung with everything he has. His debut single, \"With All My Might,\" is David's dance before the ark set to an amapiano groove: no half-measures, all his might.",
+      "identity": "A Ghanaian amapiano praise carrier — a warm baritone-tenor whose laid-back, commanding rap verses ride the log drum's deep pocket, and whose hooks open into full-voice singing: David's procession, danced with all his might.",
+      "story": "The man who brings the King in dancing. Present-tense faith only; no fabricated personal testimony — his story on record is the Scripture he carries (David before the ark, 2 Samuel 6) and the praise he sings in the present tense.",
+      "sound": "Amapiano pocket ~113 BPM: deep log drum bass, shakers, soft piano chords, airy pads — a groove that walks like a procession. Verses in melodic rap — unhurried, commanding, smiling behind the words; the cadence sways in the pocket. Hooks sung full and round — simple lines a congregation can carry. Piano answers between lines like a second witness; choir warmth gathers on the final chorus. Themes: whole-hearted praise, no half-measures, the joy of bringing the King in.",
+      "scripture": {
+        "ref": "2 Samuel 6:14",
+        "text": "And David danced before the Lord with all his might; and David was girded with a linen ephod.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "With All My Might",
+      "releases": [
+        {
+          "catalog": "163FR-101",
+          "title": "With All My Might",
+          "billing": "Kwame Asante",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/kwame-asante.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+  
+    },
+    {
+      "slug": "efua-mensah",
+      "name": "Efua Mensah",
+      "catalog": "163FR-102",
+      "lane": "Afrobeats / Amapiano — Smooth Ghanaian alto — honest melodic rap through the heavy season, tender wide hooks",
+      "portrait": "assets/img/label/efua-mensah.webp",
+      "bio": "Efua Mensah is an Afrobeats/amapiano artist signed to 16:3 Faith Records. Her records carry the exchange at the center of Isaiah 61 — beauty for ashes, the oil of joy for mourning, the garment of praise for the spirit of heaviness — sung over a smooth, deep groove, with melodic rap verses that tell the truth about the heavy season first. Her debut single is \"Garment of Praise.\"",
+      "identity": "A Ghanaian amapiano soul voice — a smooth, warm alto whose melodic rap verses walk through the heavy seasons honestly, and whose sung hooks are the moment the garment changes: praise put on like clothing over a smooth, deep groove.",
+      "story": "The woman who changed her garment. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Isaiah 61's exchange) and the praise she sings in the present tense.",
+      "sound": "Smooth amapiano pocket ~110 BPM: log drum warm and round, soft keys, gentle shakers, deep sub warmth. Verses in melodic rap cadence — unhurried, conversational, honest about the weight before it lifts. Hooks sung tender and wide — the exchange sung like a testimony: beauty for ashes, joy for mourning. Soft choir shadows gather under the final chorus; piano carries the bridge into the Word. Themes: the divine exchange, mourning turned, praise as the garment God hands His people.",
+      "scripture": {
+        "ref": "Isaiah 61:3",
+        "text": "To appoint unto them that mourn in Zion, to give unto them beauty for ashes, the oil of joy for mourning, the garment of praise for the spirit of heaviness; that they might be called trees of righteousness, the planting of the Lord, that he might be glorified.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Garment of Praise",
+      "releases": [
+        {
+          "catalog": "163FR-102",
+          "title": "Garment of Praise",
+          "billing": "Efua Mensah",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/efua-mensah.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    
+    },
+    
+    {
+      "slug": "mateo-delgado",
+      "name": "Mateo Delgado",
+      "catalog": "163FR-103",
+      "lane": "Latin / Reggaetón — Spanish-accented male lead — hard rap on the dembow, English-led with Spanish praise woven in",
+      "portrait": "assets/img/label/mateo-delgado.webp",
+      "bio": "Mateo Delgado is a Latin reggaetón artist signed to 16:3 Faith Records. His records bring the block into the presence — dembow underneath, hard rap verses in English with Spanish praise woven through, and hooks sung like an open door. His debut single, \"Come With Singing,\" takes Psalm 100 at its word: serve the Lord with gladness, come before His presence with singing.",
+      "identity": "A Latin reggaetón praise carrier — a Spanish-accented male lead whose hard rap verses ride the dembow, whose hooks open in English with Spanish praise phrases woven through, bringing the whole block into His presence with singing.",
+      "story": "The corner turned into a choir. Present-tense faith only; no fabricated personal testimony, no invented life story — his story on record is the Scripture he carries (Psalm 100's joyful noise) and the praise he sings in the present tense.",
+      "sound": "Reggaetón pocket ~88 BPM: dembow 3+3+2 heartbeat, deep sub, bright piano montuno touches, synth brass stabs kept warm. Verses in hard melodic rap — English-led with a Spanish lilt, occasional Spanish praise phrases (\"gloria a Dios\") woven as seasoning, never a language barrier. Hooks sung wide and simple — the invitation itself: come before Him singing; a short Spanish answer line (\"venimos cantando\") answers his own call. Themes: joyful noise in the streets, gladness as service, praise that gathers a neighborhood.",
+      "scripture": {
+        "ref": "Psalm 100:2",
+        "text": "Serve the Lord with gladness: come before his presence with singing.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Come With Singing",
+      "releases": [
+        {
+          "catalog": "163FR-103",
+          "title": "Come With Singing",
+          "billing": "Mateo Delgado",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/mateo-delgado.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    
+    },
+    {
+      "slug": "lucia-herrera",
+      "name": "Lucia Herrera",
+      "catalog": "163FR-104",
+      "lane": "Latin / Reggaetón — Clear warm mezzo — close sung night verse, melodic rap rising, hooks like sunrise",
+      "portrait": "assets/img/label/lucia-herrera.webp",
+      "bio": "Lucia Herrera is a Latin pop artist signed to 16:3 Faith Records. Her records walk the night through to morning — melodic reggaetón under piano and warm synths, one verse in honest melodic rap, and hooks that rise like sunrise. Her debut single, \"Joy Comes in the Morning,\" holds Psalm 30's promise the way she sings it: weeping may endure for a night, but joy cometh in the morning.",
+      "identity": "A Latin pop-reggaetón singer — a clear, warm mezzo whose verses carry the long night honestly (one in melodic rap), and whose hooks are the sunrise: joy cometh in the morning, sung like she waited for it and watched it arrive.",
+      "story": "The woman who waited out the night singing. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Psalm 30's promise) and the joy she sings in the present tense.",
+      "sound": "Melodic reggaetón/pop pocket ~92 BPM: softened dembow under piano and warm synths, the groove breathing like a night turning. Verse 1 sung close and honest; verse 2 in melodic rap — rhythmic, confessional, rising with the light. Hooks sung bright and wide — the morning itself, a melody built to be sung back through tears. Spanish warmth in the vowels and an occasional praise phrase (\"gloria\") kept as seasoning; English-led so the whole house can sing it. Themes: the night that ends, weeping that does not get the last word, joy arriving on schedule.",
+      "scripture": {
+        "ref": "Psalm 30:5",
+        "text": "For his anger endureth but a moment; in his favour is life: weeping may endure for a night, but joy cometh in the morning.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Joy Comes in the Morning",
+      "releases": [
+        {
+          "catalog": "163FR-104",
+          "title": "Joy Comes in the Morning",
+          "billing": "Lucia Herrera",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/lucia-herrera.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    
+    },
+    {
+      "slug": "ivy-callahan",
+      "name": "Ivy Callahan",
+      "catalog": "163FR-105",
+      "lane": "Pop — Bright clear mezzo — piano-led pop, questioning rap verses, invitation hooks",
+      "portrait": "assets/img/label/ivy-callahan.webp",
+      "bio": "Ivy Callahan is a pop artist signed to 16:3 Faith Records. Her records are an open door — piano-led pop, verses that ask the honest questions in melodic rap, and hooks that simply invite: taste and see. Her debut single, \"Taste and See,\" carries Psalm 34's invitation the way she sings everything: not argued, experienced.",
+      "identity": "A pop invitation singer — a bright, clear mezzo whose melodic rap verses ask the honest questions, and whose piano-led pop hooks are the open door: come and taste, come and see that He is good.",
+      "story": "The friend who says \"just come and see.\" Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Psalm 34's invitation) and the goodness she sings in the present tense.",
+      "sound": "Piano-led pop ~100 BPM: bright piano up front, warm synth pads, clean pop drums with real thump, sub kept round. Verses in melodic rap — conversational, questioning, the seeker's own voice. Hooks sung big and simple — an invitation melody built to be sung by someone hearing it for the first time. Her own doubled voice answers the hook lines; choir light gathers on the final chorus. Themes: the goodness of God experienced, not argued — trust built by tasting.",
+      "scripture": {
+        "ref": "Psalm 34:8",
+        "text": "O taste and see that the Lord is good: blessed is the man that trusteth in him.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Taste and See",
+      "releases": [
+        {
+          "catalog": "163FR-105",
+          "title": "Taste and See",
+          "billing": "Ivy Callahan",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/ivy-callahan.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    
+    },
+    {
+      "slug": "owen-beckett",
+      "name": "Owen Beckett",
+      "catalog": "163FR-106",
+      "lane": "Pop — Warm tenor — guitar-pop, grateful rap verses, benediction hooks",
+      "portrait": "assets/img/label/owen-beckett.webp",
+      "bio": "Owen Beckett is a pop artist signed to 16:3 Faith Records. His records carry a benediction — guitar-pop under warm pads, melodic rap verses counting the reasons, and hooks that overflow with joy and peace in believing. His debut single, \"Overflow,\" sings Paul's prayer in Romans 15 the way a chorus should be sung: until hope abounds.",
+      "identity": "A pop benediction singer — a warm tenor whose guitar-pop records carry Paul's prayer as a chorus: melodic rap verses counting the reasons, and hooks that overflow — joy and peace in believing, hope abounding.",
+      "story": "The man praying the benediction over the room. Present-tense faith only; no fabricated personal testimony, no invented life story — his story on record is the Scripture he carries (Paul's prayer in Romans 15) and the hope he sings in the present tense.",
+      "sound": "Guitar-pop ~102 BPM: bright acoustic guitar strum up front, warm synth pads, clean pop drums, piano answering the hooks. Verses in melodic rap — rhythmic gratitude, reasons counted on the beat. Hooks sung anthemic and simple — a benediction built to be sung back by a crowd. His doubled voice and light choir stacks widen the final chorus like a room filling. Themes: hope as overflow, joy and peace as the fruit of believing, the God of hope filling His people.",
+      "scripture": {
+        "ref": "Romans 15:13",
+        "text": "Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Overflow",
+      "releases": [
+        {
+          "catalog": "163FR-106",
+          "title": "Overflow",
+          "billing": "Owen Beckett",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/owen-beckett.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    
+    },
+    {
+      "slug": "josiah-renn",
+      "name": "Josiah Renn",
+      "catalog": "163FR-107",
+      "lane": "EDM / Electronic — A producer who builds festival-scale electronic tracks like temple instruments and then raps over his own builds",
+      "portrait": "assets/img/label/josiah-renn.webp",
+      "bio": "Josiah Renn is an electronic music producer and artist signed to 16:3 Faith Records. He builds tracks the way the psalm commands them: new, skillful, and loud. A producer first, Renn writes the drop before the verse, stacks synthesizers like a horn section, and then steps to the front of his own build — rapping the verses with command and singing the hooks wide over the release. His debut single, \"Skillful Noise,\" takes its orders straight from Psalm 33:3: a new song, played skillfully, with a loud noise.",
+      "identity": "A producer who builds festival-scale electronic tracks like temple instruments and then raps over his own builds — skill and volume as obedience: a new song, played skillfully, with a loud noise.",
+      "story": "The sound engineer of the sanctuary, promoted to the stage. A craftsman who talks about frequencies the way David talked about strings — as things God can be praised with, skillfully. Present-tense faith only; no fabricated personal testimony — his story on record is the craft and the Scripture he carries (Psalm 33 is his charter).",
+      "sound": "Producer-first construction: he writes the drop before he writes the verse; the track is the testimony's architecture. Hard male rap verses over the builds — gritty, commanding, the war-strings rap standard at dance tempo. Soulful male sung hooks over the drops — the heart carried wide, stacked voices, no pop sheen. The synthesizer stack as the featured instrument played as a weapon: supersaw leads like trumpet lines, chopped vocal chops as percussion. Four-on-the-floor drive, risers and snare builds; intensity from arrangement density and register shifts. Themes: craft as worship, volume as obedience, the new song, joy as warfare.",
+      "scripture": {
+        "ref": "Psalm 33:3",
+        "text": "Sing unto him a new song; play skilfully with a loud noise.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Skillful Noise",
+      "releases": [
+        {
+          "catalog": "163FR-107",
+          "title": "Skillful Noise",
+          "billing": "Josiah Renn",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/josiah-renn.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
     }
   ]
 }
