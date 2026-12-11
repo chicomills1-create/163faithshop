@@ -149,7 +149,22 @@ const ACTS = [
   { slug: 'jonah-pierce', billing: 'Jonah Pierce', catalog: '163FR-022', lane: 'Melodic pop-gospel — hooks that stick', single: 'Lifted Up', art: 'assets/img/label/jonah-pierce.webp' },
   { slug: 'zaire-cole', billing: 'Zaire Cole', catalog: '163FR-023', lane: 'Melodic R&B / pop-soul — pain-to-praise, hook first', single: 'Beauty for Ashes', art: 'assets/img/label/zaire-cole.webp' },
   { slug: 'micah-sterling', billing: 'Micah Sterling', catalog: '163FR-035', lane: 'Slow acoustic R&B — a light honeyed tenor', single: 'You Stayed', art: 'assets/img/label/micah-sterling.webp' },
-  { slug: 'gideon-vale', billing: 'Gideon Vale', catalog: '163FR-075', lane: 'Christian hip-hop — classical violin, bars like orders', single: 'Heartstrings', art: 'assets/img/label/gideon-vale.webp' },
+    { slug: 'caleb-hale', billing: 'Caleb Hale', catalog: '163FR-060', lane: 'Melodic hip-hop — rap cadence carried entirely on pitch', single: 'You Go Before Me', art: 'assets/img/label/caleb-hale.webp' },
+  { slug: 'selah-brooks', billing: 'Selah Brooks', catalog: '163FR-061', lane: 'Slow R&B — a velvet contralto, stillness as strength', single: 'They That Wait', art: 'assets/img/label/selah-brooks.webp' },
+  { slug: 'tobias-kane', billing: 'Tobias Kane', catalog: '163FR-062', lane: 'Pop-soul R&B — a falsetto-led tenor, airborne', single: 'Clean Heart', art: 'assets/img/label/tobias-kane.webp' },
+  { slug: 'hadassah-wynn', billing: 'Hadassah Wynn', catalog: '163FR-063', lane: 'Poised R&B — a warm mezzo, phrases placed like decisions', single: 'For Such a Time', art: 'assets/img/label/hadassah-wynn.webp' },
+  { slug: 'kingdom-sound', billing: 'Kingdom Sound', catalog: '163FR-064', lane: 'R&B vocal trio — three voices in close harmony, one blend', single: 'Dwell Together', art: 'assets/img/label/kingdom-sound.webp' },
+  { slug: 'ruth-selene', billing: 'Ruth Selene', catalog: '163FR-065', lane: 'Intimate acoustic R&B — fingerpicked guitar, whisper-distance alto', single: 'Where You Go', art: 'assets/img/label/ruth-selene.webp' },
+  { slug: 'judah-cross', billing: 'Judah Cross', catalog: '163FR-066', lane: 'Chant-led R&B — baritone praise-chant, praise out front', single: 'Singers Out Front', art: 'assets/img/label/judah-cross.webp' },
+  { slug: 'talitha-grey', billing: 'Talitha Grey', catalog: '163FR-067', lane: 'Pop-R&B — breathy alto, whisper to bloom', single: 'Talitha, Arise', art: 'assets/img/label/talitha-grey.webp' },
+  { slug: 'asher-blake', billing: 'Asher Blake', catalog: '163FR-068', lane: 'Pop-R&B gratitude groove — sunlit tenor, handclap-and-strum', single: 'Joy Is My Strength', art: 'assets/img/label/asher-blake.webp' },
+  { slug: 'harbor-lights', billing: 'Harbor Lights', catalog: '163FR-069', lane: 'Female-group R&B — three voices, stacks like a skyline', single: 'City on a Hill', art: 'assets/img/label/harbor-lights.webp' },
+  { slug: 'ezekiel-ford', billing: 'Ezekiel Ford', catalog: '163FR-070', lane: 'Deep bass-baritone R&B — a young croon from the cellar', single: 'You Shall Live', art: 'assets/img/label/ezekiel-ford.webp' },
+  { slug: 'priscilla-aquila', billing: 'Priscilla & Aquila', catalog: '163FR-071', lane: 'Duet R&B — line for line, every hook in unison', single: 'Peace That Guards', art: 'assets/img/label/priscilla-aquila.webp' },
+  { slug: 'mara-naomi', billing: 'Mara & Naomi', catalog: '163FR-072', lane: 'Generations-duet R&B — an elder\'s alto, a granddaughter\'s answer', single: 'Two Are Better', art: 'assets/img/label/mara-naomi.webp' },
+  { slug: 'barnabas-wells', billing: 'Barnabas Wells', catalog: '163FR-073', lane: 'Warm tenor R&B — sung to one person in the room', single: 'One Another', art: 'assets/img/label/barnabas-wells.webp' },
+  { slug: 'chloe-bennett', billing: 'Chloe Bennett', catalog: '163FR-074', lane: 'Youth pop-R&B — the youngest voice, all morning light', single: 'Young and Believing', art: 'assets/img/label/chloe-bennett.webp' },
+{ slug: 'gideon-vale', billing: 'Gideon Vale', catalog: '163FR-075', lane: 'Christian hip-hop — classical violin, bars like orders', single: 'Heartstrings', art: 'assets/img/label/gideon-vale.webp' },
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
