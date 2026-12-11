@@ -1469,6 +1469,212 @@
           }
         }
       ]
+    },
+    {
+      "slug": "levi-hart",
+      "name": "Levi Hart",
+      "catalog": "163FR-085",
+      "lane": "Christian hip-hop — piano as a weapon, bars like orders",
+      "single": "Teach My Hands to War",
+      "portrait": "assets/img/label/levi-hart.webp",
+      "bio": "Levi Hart is an artist signed to 16:3 Faith Records — a pianist who raps: gritty hardcore bars, beautiful soulful R&B singing, and a piano played like a weapon that plays through all of it like a second singer.",
+      "identity": "The king at the keys — two voices, one man: the shepherd voice, beautiful soulful R&B singing that carries the promise, and the king voice, a gritty hardcore baritone rap with the five-stones cadence — bars gathered measured and deliberate, then released in a double-time run; his piano answers both.",
+      "story": "A pianist who writes from the Psalms and the life of David the way other men write from a diary — the shepherd's harp, the warrior's sling, the king's prayer at midnight. His hands were trained in secret, in the field and the practice room, for a fight nobody saw coming: the instrument the world called soft, Heaven taught to war. His records run on the two Davids of the same man — the rap builds the battle, the singing carries the promise, and the piano is the sound of the altar and the battlefield at once. Faith, redemption, spiritual warfare and perseverance — sung beautiful, rapped like orders, played like prayer.",
+      "sound": "Christian hip-hop / soulful R&B at an ~85–90 BPM pocket: piano as a featured lead weapon — thundering low-end ostinatos and fierce runs dueling the rap in the war songs, tender felt-piano carrying the prayer in the heart songs, opening broken and sparse into full warm chords in the redemption songs — over atmospheric synthesizers and deep rounded low end; full-bar doubling on the hooks, triple-layered synth vocals on the final choruses. Target length ~3:10–3:40.",
+      "scripture": {
+        "ref": "Psalm 144:1",
+        "text": "Blessed be the LORD my strength, which teacheth my hands to war, and my fingers to fight",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-085",
+          "title": "Teach My Hands to War",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-085",
+          "title": "Teach My Hands to War (Version 2)",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Higher Than I",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Higher Than I (Version 2)",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Robed in Mercy",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Robed in Mercy (Version 2)",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "jubal-banks",
+      "name": "Jubal Banks",
+      "catalog": "163FR-086",
+      "lane": "Christian hip-hop — tenor saxophone, bars like the shout",
+      "single": "The Seventh Time",
+      "portrait": "assets/img/label/jubal-banks.webp",
+      "bio": "Jubal Banks is an artist signed to 16:3 Faith Records — a tenor saxophonist who raps: gritty hardcore bars, beautiful soulful R&B singing, and a saxophone that plays through all of it like a second singer — wailing over the battle songs, crying through the heart songs.",
+      "identity": "The watchman-hornist — two voices, one man: the circling voice, beautiful soulful R&B singing, patient as six silent days around a wall, and the blast voice, a gritty hardcore baritone rap with the seventh-circuit cadence — bars circling measured and patient, then flipping into a double-time blast; his tenor saxophone answers both.",
+      "story": "A saxophonist who writes from the book of Joshua the way other men write from a diary — the silent circuits, the seventh day, the blast, the wall flat on the ground. He does not perform bravado; his confidence is patience — six days of silence around a wall other men would have charged on day one, and a horn already at his lips when the order finally comes. His records run on the two sounds of the same man — the rap builds the siege, the singing carries the promise, and the sax is the sound of the order he waited for. Faith, redemption, spiritual warfare, perseverance and rest — sung tender, rapped like the shout, played like the blast.",
+      "sound": "Christian hip-hop / soulful R&B at an ~85 BPM pocket: tenor saxophone as a featured lead weapon — wailing full-blast lines in the war songs, breathy crying lines in the heart songs, the melody sung plain in the redemption songs, soulful always, never smooth — over piano, atmospheric synthesizers and deep modern low end; full-bar doubling on the hooks, triple-layered synth vocals on the final choruses.",
+      "scripture": {
+        "ref": "Joshua 6:16",
+        "text": "Shout; for the Lord hath given you the city.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-086",
+          "title": "The Seventh Time",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-086",
+          "title": "The Seventh Time (Version 2)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-087",
+          "title": "I Will Give You Rest",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-087",
+          "title": "I Will Give You Rest (Version 2)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-088",
+          "title": "Look Unto Me",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-088",
+          "title": "Look Unto Me (Version 2)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-089",
+          "title": "The Armor of God",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-089",
+          "title": "The Armor of God (Version 2)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
     }
   ]
 }
