@@ -713,6 +713,29 @@ const GENRES = [
   { n: 'GENRELESS', mini: 'NEXT / UNKNOWN', accent: '#cbb26a', description: 'Your sound does not need a category. Bring us something we have never heard before.', select: 'Other / Genre-blending' },
 ];
 
+/* ================= ROSTER GENRES (browse layer) =================
+   The discovery spine (founder direction 2026-12-08): genre card →
+   the artists in that genre → their card → their music plays. NOT
+   the GENRES wall above — those sixteen lanes are the Open Call's
+   submission door for outside artists and stay untouched. This set
+   is the SIGNED roster's own taxonomy: five shelves, hip-hop + R&B
+   family only (house taste law), small enough to read at a glance
+   on a phone. Every act holds exactly ONE primary shelf (acts, in
+   display order); a genuine straddler may also appear on one other
+   shelf's "Also in this sound" rail (cross). A deep-roster signing
+   joins by adding its slug to one shelf's acts — one data line,
+   the same population discipline as every other field here. An act
+   renders only once its label-artists page record exists (the same
+   data the artist pages read), so a shelf never promises a card
+   that is not there; counts are counted from what renders. */
+const ROSTER_GENRES = [
+  { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale'], cross: [] },
+  { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce'], cross: ['malachi-amara'] },
+  { slug: 'worship', n: 'Worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.', acts: ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family'], cross: [] },
+  { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord'], cross: [] },
+  { slug: 'roots-word', n: 'Roots & Word', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.', acts: ['elias-thorne', 'the-meridian-sound', 'ezra-the-scribe'], cross: ['sadie-lark'] },
+];
+
 /* ================= PRESENTATION (CSS) =================
    House register: gold #d4af37 on #050505, shell tokens throughout.
    The redesign keeps the loud display type for section heads and
@@ -834,6 +857,39 @@ const CSS = `
 .rec-genre-pitch span{color:var(--gold)}
 .rec-genre-pitch:hover{background:var(--gold);color:#0a0a0a}
 .rec-genre-pitch:hover span{color:#0a0a0a}
+/* ——— BY SOUND: the genre poster grid ———
+   Founder re-spec (2026-12-09): "a grid, with genre cards that
+   look awesome." Each card is a poster for its sound: the shelf's
+   real faces fill the whole card as a full-bleed fan, the genre
+   name lands over them in oversized loud type on a black shade,
+   and the roster is named along the bottom in gold. One column on
+   the phone — at 390px a poster needs the width; two-up would
+   shrink the faces to stamps and the type to a label. Desktop
+   opens to a true two-column grid, the fifth card spanning wide. */
+.rec-gcards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+.rec-gcard{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--coal);overflow:hidden;display:flex;min-height:330px;cursor:pointer;isolation:isolate;transition:border-color .25s ease,transform .25s ease}
+.rec-gcard:hover{border-color:var(--gold);transform:translateY(-3px)}
+.rec-gcard:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rec-gcard-faces{position:absolute;inset:0;z-index:0;display:flex;background:#0a0a0a}
+.rec-gcard-faces img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;object-position:50% 18%;display:block;filter:grayscale(.45) contrast(1.06) brightness(.8);transition:filter .3s ease}
+.rec-gcard:hover .rec-gcard-faces img{filter:grayscale(.08) contrast(1.05) brightness(.96)}
+.rec-gcard-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,5,5,.38) 0%,rgba(5,5,5,0) 30%,rgba(5,5,5,.08) 52%,rgba(5,5,5,.88) 76%,rgba(5,5,5,.97) 100%)}
+.rec-gcard-idx{position:absolute;top:15px;left:17px;z-index:2;font-family:var(--loud);font-size:15px;letter-spacing:.16em;color:var(--gold-hi);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.rec-gcard-count{position:absolute;top:14px;right:14px;z-index:2;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:7px 12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.rec-gcard-main{position:relative;z-index:2;margin-top:auto;width:100%;padding:64px 18px 18px}
+.rec-gcard-main h3{font-family:var(--loud);text-transform:uppercase;font-size:clamp(40px,11vw,54px);line-height:.92;color:var(--bone);margin:0;text-shadow:0 3px 20px rgba(0,0,0,.8)}
+.rec-gcard-tag{font-size:13.5px;color:var(--bone);opacity:.94;line-height:1.5;margin-top:8px;max-width:46ch;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.rec-gcard-names{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi);line-height:1.75;margin-top:13px;border-top:1px solid rgba(212,175,55,.4);padding-top:11px}
+.rec-gcard-go{display:inline-flex;align-items:center;gap:9px;margin-top:13px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--bone)}
+.rec-gcard-go span{color:var(--gold);font-size:16px;line-height:1}
+@media(min-width:820px){.rec-gcards{grid-template-columns:repeat(2,1fr);gap:18px}.rec-gcard{min-height:350px}.rec-gcard:last-child{grid-column:1/-1;min-height:310px}.rec-gcard:last-child .rec-gcard-main h3{font-size:clamp(46px,5.6vw,62px)}}
+@media(min-width:1200px){.rec-gcard{min-height:370px}}
+.rec-gview-head{padding:30px 0 4px;text-align:left}
+.rec-gview-head h1{font-family:var(--loud);text-transform:uppercase;font-size:clamp(40px,9vw,58px);line-height:.95;color:var(--bone);margin:10px 0 0}
+.rec-gview-tag{font-size:15px;color:var(--mute);line-height:1.6;margin-top:10px;max-width:56ch}
+.rec-gview-count{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:12px}
+.rec-gcard-play{margin-top:12px}
+.rec-grail-head{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:26px 0 10px}
 /* ——— break band ——— */
 .rec-break{margin-top:52px;background:var(--gold);color:#0a0a0a;border-radius:20px;padding:34px 24px;position:relative;overflow:hidden}
 @media(min-width:820px){.rec-break{padding:46px 40px}}
@@ -1237,7 +1293,24 @@ function renderArtistPage(root, { player } = {}, page) {
   root.classList.add('rec');
   root.innerHTML = artistPageHtml(page);
   const back = root.querySelector('[data-back]');
-  if (back) back.addEventListener('click', () => { location.hash = '#/records'; });
+  if (back) {
+    /* Arrived from a genre shelf: back returns to the shelf, not
+       the hub top. The marker is set by the genre view's card
+       wiring and spent on use, so a later direct visit to this
+       page gets the plain label back button. */
+    let fromGenre = null;
+    try { fromGenre = sessionStorage.getItem('rec-from-genre'); } catch { fromGenre = null; }
+    const gBack = fromGenre ? ROSTER_GENRES.find((g) => g.slug === fromGenre) : null;
+    if (gBack) {
+      back.textContent = '← ' + gBack.n;
+      back.addEventListener('click', () => {
+        try { sessionStorage.removeItem('rec-from-genre'); } catch { /* private mode */ }
+        location.hash = '#/records/genre/' + gBack.slug;
+      });
+    } else {
+      back.addEventListener('click', () => { location.hash = '#/records'; });
+    }
+  }
   wirePageNav(root);
   root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
     if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, video: btn.dataset.playVideo || null });
@@ -1419,6 +1492,145 @@ function wireAlbumNav(root) {
   });
 }
 
+/* ================= GENRE BROWSE =================
+   Hub genre card → #/records/genre/<slug> → that shelf's artist
+   cards → the act's own page (the existing destination), with the
+   play step on the card itself: where the act has a playable
+   flagship — the first playable release in its page record, the
+   same play truth the artist page reads — the card carries the
+   same ▶ Play control, wired to the same house-player call as
+   everywhere else in this module. Where no master is live, the
+   card says so plainly and still opens the page; no play control
+   is ever faked. The genre view is rendered from pagesDoc, so an
+   act appears the moment its page record exists. */
+function genreActs(genre) {
+  if (!pagesDoc) return [];
+  return genre.acts.map((s) => pagesDoc.artists.find((a) => a.slug === s)).filter(Boolean);
+}
+function genreCrossActs(genre) {
+  if (!pagesDoc) return [];
+  return (genre.cross || []).map((s) => pagesDoc.artists.find((a) => a.slug === s)).filter(Boolean);
+}
+function flagshipOf(page) {
+  const rel = (page.releases || []).find((r) => r.play && r.play.state === 'playable' && r.play.src);
+  return rel ? { src: rel.play.src, title: rel.title, sub: rel.billing || page.name } : null;
+}
+
+function genreCardHtml(genre, gi) {
+  const acts = genreActs(genre);
+  /* The poster fan: up to five of the shelf's real faces, full
+     bleed. Every member is named on the card whether or not their
+     face is in the fan, and the whole shelf is one tap away. */
+  const faces = acts.slice(0, 5);
+  return `
+  <article class="rec-gcard reveal" data-genre-page="${esc(genre.slug)}" role="link" tabindex="0" aria-label="Browse ${esc(genre.n)} — ${acts.length} artists">
+    <div class="rec-gcard-faces" aria-hidden="true">${faces.map((a) => `<img loading="lazy" src="${esc(a.portrait)}" alt="" onerror="this.remove()">`).join('')}</div>
+    <div class="rec-gcard-shade" aria-hidden="true"></div>
+    <span class="rec-gcard-idx" aria-hidden="true">${String(gi + 1).padStart(2, '0')} / Sound</span>
+    <span class="rec-gcard-count">${acts.length} artist${acts.length === 1 ? '' : 's'}</span>
+    <div class="rec-gcard-main">
+      <h3>${esc(genre.n)}</h3>
+      <p class="rec-gcard-tag">${esc(genre.tag)}</p>
+      <p class="rec-gcard-names">${acts.map((a) => esc(a.name)).join(' · ')}</p>
+      <span class="rec-gcard-go">Meet the artists <span>→</span></span>
+    </div>
+  </article>`;
+}
+
+function genreCardsHtml() {
+  return `<div class="rec-gcards">${ROSTER_GENRES.map(genreCardHtml).join('')}</div>`;
+}
+
+function genreArtistCardHtml(page) {
+  const flag = flagshipOf(page);
+  return `
+  <article class="rec-card reveal" data-artist-page="${esc(page.slug)}" role="link" aria-label="Open ${esc(page.name)} — their page">
+    <div class="rec-card-art">
+      <img loading="lazy" src="${esc(page.portrait)}" alt="" onerror="this.remove()">
+      <span class="cat">${esc(page.catalog)}</span>
+    </div>
+    <div class="rec-card-body">
+      <h3>${esc(page.name)}</h3>
+      <p class="lane">${esc(page.lane)}</p>
+      ${flag
+        ? `<div class="rec-gcard-play"><button type="button" class="rec-playbtn" data-play-src="${esc(flag.src)}" data-play-title="${esc(flag.title)}" data-play-sub="${esc(flag.sub)}">▶ Play — &ldquo;${esc(flag.title)}&rdquo;</button></div>`
+        : `<p class="rec-notplay"><span class="dot"></span>Not yet playable</p>`}
+      <p class="rec-card-page">Their page <span>↗</span></p>
+    </div>
+  </article>`;
+}
+
+function genrePageHtml(genre) {
+  const acts = genreActs(genre);
+  const cross = genreCrossActs(genre);
+  return `
+    <button type="button" class="rec-back" data-back>← The Label</button>
+    <section class="rec-gview-head reveal" aria-label="${esc(genre.n)}">
+      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
+      <h1>${esc(genre.n)}</h1>
+      <p class="rec-gview-tag">${esc(genre.tag)}</p>
+      <p class="rec-gview-count">${acts.length} artist${acts.length === 1 ? '' : 's'} on this shelf</p>
+    </section>
+    <div class="rec-acts">${acts.map(genreArtistCardHtml).join('')}</div>
+    ${cross.length ? `<p class="rec-grail-head">Also in this sound</p>
+    <div class="rec-rail">${cross.map((a) => `
+    <article class="rec-railcard" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
+      <img loading="lazy" src="${esc(a.portrait)}" alt="" onerror="this.remove()">
+      <div><b>${esc(a.name)}</b><span>${esc(a.catalog)}</span></div>
+    </article>`).join('')}</div>` : ''}
+    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
+}
+
+function wireGenreNav(root) {
+  root.querySelectorAll('[data-genre-page]').forEach((el) => {
+    el.addEventListener('click', () => { location.hash = '#/records/genre/' + el.dataset.genrePage; });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#/records/genre/' + el.dataset.genrePage; }
+    });
+  });
+}
+
+function renderGenrePage(root, { player } = {}, genre) {
+  document.title = genre.n + ' — The Label — 163 Faith';
+  root.classList.add('rec');
+  root.innerHTML = genrePageHtml(genre);
+  const back = root.querySelector('[data-back]');
+  if (back) back.addEventListener('click', () => {
+    try { sessionStorage.setItem('rec-scroll', 'rec-browse'); } catch { /* private mode */ }
+    location.hash = '#/records';
+  });
+  /* Artist cards: a tap opens the act's page (and remembers the
+     shelf, so the page's back button returns here — not to the
+     hub top); a tap on the card's ▶ Play control plays instead,
+     the album-card guard pattern. */
+  root.querySelectorAll('[data-artist-page]').forEach((el) => {
+    const go = () => {
+      try { sessionStorage.setItem('rec-from-genre', genre.slug); } catch { /* private mode */ }
+      location.hash = '#/records/' + el.dataset.artistPage;
+    };
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-play-src]')) return;
+      go();
+    });
+    if (el.getAttribute('role') === 'link') el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  });
+  root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
+    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
+  }));
+  if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  window.__records = {
+    ready: true,
+    view: 'genre:' + genre.slug,
+    pages: pagesDoc ? pagesDoc.artists.length : 0,
+    acts: ACTS.length,
+    releases: RELEASES.length,
+    genres: GENRES.length,
+    browse: ROSTER_GENRES.length,
+  };
+}
+
 /* ================= RENDER + WIRING ================= */
 
 export async function render(root, { player } = {}) {
@@ -1426,13 +1638,23 @@ export async function render(root, { player } = {}) {
   window.__records = { ready: false };
   /* Sub-route: the shell routes the first hash segment here; this
      module reads the rest — #/records/<slug> is the act's own page. */
-  const m = location.hash.match(/^#\/records(?:\/([a-z0-9-]+))?/);
+  const m = location.hash.match(/^#\/records(?:\/([a-z0-9-]+))?(?:\/([a-z0-9-]+))?/);
   const slug = m && m[1];
+  const sub = m && m[2];
   /* Reserved release slugs first — an album page wins over the
      artist lookup, so the route holds even if the roster grows. */
   const album = slug ? ALBUMS.find((a) => a.slug === slug) : null;
   if (album) { renderAlbumPage(root, { player }, album); return; }
   pagesDoc = await loadArtistPages();
+  /* Genre browse — #/records/genre/<genre-slug>. The literal
+     'genre' segment is a reserved namespace of its own: it is
+     checked before the artist lookup (the same reason albums win
+     above), so no artist slug can shadow a shelf and no shelf can
+     shadow an artist. An unknown shelf falls through to the hub. */
+  if (slug === 'genre' && sub) {
+    const genre = ROSTER_GENRES.find((g) => g.slug === sub);
+    if (genre) { renderGenrePage(root, { player }, genre); return; }
+  }
   const page = slug && pagesDoc ? pagesDoc.artists.find((a) => a.slug === slug) : null;
   if (page) { renderArtistPage(root, { player }, page); return; }
   await renderHub(root, { player });
@@ -1450,6 +1672,7 @@ async function renderHub(root, { player } = {}) {
     <p class="rec-kicker"><span>The Label</span><span class="hair"></span><span class="tag">163FR Catalog</span></p>
     <nav class="rec-subnav" aria-label="On this page">
       <button type="button" data-scrollto="rec-artists">The Artists</button>
+      <button type="button" data-scrollto="rec-browse">By Sound</button>
       <button type="button" data-scrollto="rec-releases">The Albums</button>
       <button type="button" data-scrollto="rec-sound">The Sounds</button>
       <button type="button" data-scrollto="rec-story">The Story</button>
@@ -1458,14 +1681,16 @@ async function renderHub(root, { player } = {}) {
     ${heroHtml()}
     <div class="rec-sechead reveal" id="rec-artists"><span class="no">01 / The Artists</span><h2>Signed to <em>the house.</em></h2><p>The founding duo first — then every act on the roster, in catalog order. Faces up front: this is who the label sounds like.</p></div>
     ${artistsHtml()}
-    <div class="rec-sechead reveal" id="rec-releases"><span class="no">02 / The Albums</span><h2>The <em>albums.</em></h2><p>Every song this house makes lives on an album — tap one to open it. The songs are on the album&rsquo;s page, in order, ready to play.</p></div>
+    <div class="rec-sechead reveal" id="rec-browse"><span class="no">02 / By Sound</span><h2>Find your <em>sound.</em></h2><p>The roster, shelved by sound — tap a shelf to meet its artists, tap an artist to hear them. This is how the house stays browsable as it grows.</p></div>
+    ${genreCardsHtml()}
+    <div class="rec-sechead reveal" id="rec-releases"><span class="no">03 / The Albums</span><h2>The <em>albums.</em></h2><p>Every song this house makes lives on an album — tap one to open it. The songs are on the album&rsquo;s page, in order, ready to play.</p></div>
     ${albumCardsHtml()}
-    <div class="rec-sechead reveal" id="rec-sound"><span class="no">03 / The Sounds</span><h2>We don&rsquo;t do <em>one</em> <span class="outl">sound.</span></h2><p>God never made everybody sound the same. Why should a label? These are the sounds this label is building toward — tap one to explore it, and if it&rsquo;s yours, the door below opens with your lane already chosen.</p></div>
+    <div class="rec-sechead reveal" id="rec-sound"><span class="no">04 / The Sounds</span><h2>We don&rsquo;t do <em>one</em> <span class="outl">sound.</span></h2><p>God never made everybody sound the same. Why should a label? These are the sounds this label is building toward — tap one to explore it, and if it&rsquo;s yours, the door below opens with your lane already chosen.</p></div>
     ${soundHtml()}
     ${breakHtml()}
-    <div class="rec-sechead reveal" id="rec-story"><span class="no">04 / The Story</span><h2>Why a <em>label?</em></h2></div>
+    <div class="rec-sechead reveal" id="rec-story"><span class="no">05 / The Story</span><h2>Why a <em>label?</em></h2></div>
     ${storyHtml()}
-    <div class="rec-sechead reveal" id="rec-submit"><span class="no">05 / The Open Call</span><h2>The <em>open call.</em></h2></div>
+    <div class="rec-sechead reveal" id="rec-submit"><span class="no">06 / The Open Call</span><h2>The <em>open call.</em></h2></div>
     ${submitHtml()}
     <div class="rec-chant" aria-hidden="true"><div class="rec-chant-track"><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span></div></div>
     <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')} — ${esc(anthem.title)} (${esc(anthem.catalog)})</span></footer>`;
@@ -1481,6 +1706,7 @@ async function renderHub(root, { player } = {}) {
      belongs to the router; this is navigation, not scrolling). */
   wirePageNav(root);
   wireAlbumNav(root);
+  wireGenreNav(root);
    /* R-2: wire the hub card's play control (same house-player call as the artist page). */
    root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
         if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, video: btn.dataset.playVideo || null });
@@ -1565,6 +1791,16 @@ async function renderHub(root, { player } = {}) {
     }
   });
 
+  /* Returning from a genre shelf: land back on the browse
+     section, not the hub top. The flag is set by the genre view's
+     back button and spent here. */
+  let scrollBack = null;
+  try { scrollBack = sessionStorage.getItem('rec-scroll'); if (scrollBack) sessionStorage.removeItem('rec-scroll'); } catch { scrollBack = null; }
+  if (scrollBack) {
+    const target = root.querySelector('#' + scrollBack);
+    if (target) target.scrollIntoView({ block: 'start' });
+  }
+
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   window.__records = {
     ready: true,
@@ -1573,5 +1809,6 @@ async function renderHub(root, { player } = {}) {
     acts: ACTS.length,
     releases: RELEASES.length,
     genres: GENRES.length,
+    browse: ROSTER_GENRES.length,
   };
 }
