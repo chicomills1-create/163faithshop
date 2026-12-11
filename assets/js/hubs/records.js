@@ -165,6 +165,8 @@ const ACTS = [
   { slug: 'barnabas-wells', billing: 'Barnabas Wells', catalog: '163FR-073', lane: 'Warm tenor R&B — sung to one person in the room', single: 'One Another', art: 'assets/img/label/barnabas-wells.webp' },
   { slug: 'chloe-bennett', billing: 'Chloe Bennett', catalog: '163FR-074', lane: 'Youth pop-R&B — the youngest voice, all morning light', single: 'Young and Believing', art: 'assets/img/label/chloe-bennett.webp' },
 { slug: 'gideon-vale', billing: 'Gideon Vale', catalog: '163FR-075', lane: 'Christian hip-hop — classical violin, bars like orders', single: 'Heartstrings', art: 'assets/img/label/gideon-vale.webp' },
+  { slug: 'levi-hart', billing: 'Levi Hart', catalog: '163FR-085', lane: 'Christian hip-hop — piano as a weapon, bars like orders', single: 'Teach My Hands to War', art: 'assets/img/label/levi-hart.webp' },
+  { slug: 'jubal-banks', billing: 'Jubal Banks', catalog: '163FR-086', lane: 'Christian hip-hop — tenor saxophone, bars like the shout', single: 'The Seventh Time', art: 'assets/img/label/jubal-banks.webp' },
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
@@ -748,7 +750,7 @@ const GENRES = [
    data the artist pages read), so a shelf never promises a card
    that is not there; counts are counted from what renders. */
 const ROSTER_GENRES = [
-  { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale'], cross: [] },
+  { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'levi-hart', 'jubal-banks'], cross: [] },
   { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'selah-brooks', 'tobias-kane', 'hadassah-wynn', 'ruth-selene', 'judah-cross', 'talitha-grey', 'asher-blake', 'ezekiel-ford', 'priscilla-aquila', 'mara-naomi', 'barnabas-wells', 'chloe-bennett'], cross: ['malachi-amara'] },
   { slug: 'worship', n: 'Worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.', acts: ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family'], cross: [] },
   { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights'], cross: [] },
