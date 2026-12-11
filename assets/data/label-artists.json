@@ -2230,6 +2230,263 @@
       }
     }
   ]
+
+},
+ {
+  "slug": "hollis-truett",
+  "name": "Hollis Truett",
+  "catalog": "163FR-116",
+  "lane": "Country / Folk — Deep baritone storyteller — dobro and harmonica answering",
+  "portrait": "assets/img/label/hollis-truett.webp",
+  "bio": "Hollis Truett is a country gospel artist signed to 16:3 Faith Records. He spent twenty-two years in the West Virginia coalfields, riding the cage down before daylight and coming up into the evening with the mountain on his clothes. When the seam ran out and the whistle went quiet, the little church on the hill above the hollow was still open — and Hollis picked up his grandmother's guitar and started singing what the pit taught him and what the Rock did after. His debut single, \"Out of the Pit,\" is Psalm 40 in a coal miner's voice: the cry from the bottom, and the feet set on the rock.",
+  "identity": "A country gospel storyteller from the West Virginia coalfields — a deep, gravel-warm baritone (grain of work, never distortion) singing out of the hollow: twenty-two years underground, one closed mine, and a God who heard his cry from the bottom of the pit and set his feet on the rock.",
+  "story": "The miner in the third pew. He went down in the cage at nineteen and came up at forty-one to a quiet whistle and a closed gate — and the little church his grandmother sang in was still open on the hill. He sings from inside that arithmetic: what the mountain took, what the Lord gave back. Quiet, dry humor, no polish and no pretense. Present-tense faith only; no fabricated personal testimony — his story on record is the Scripture he carries (Psalm 40 is his mirror) and the faith he sings in the present tense: the hollow, the church, the family table.",
+  "sound": "Storytelling verses — concrete, present-tense: the cage ride down, coal dust in the evening light, a dinner bucket, a church fan in a hot pew. Every verse is a scene. A deep baritone lead — warm and weathered, conversational in the verses, opening wide on the hooks. **Acoustic guitar leads** — flatpicked runs and fingerpicked beds, an old guitar with the finish worn where his forearm rests. **Dobro and harmonica as the answering voices** — where Amos's fiddle testifies, Hollis's dobro slides answer his lines like a neighbor across the hollow, and the harmonica carries the ache between verses (the coalfield counterparts — no instrument is borrowed from Amos's palette as the lead voice). Mandolin chop and brushed drums keeping a front-stoop pocket (~76–86 BPM); upright bass; soft piano and a breath of organ under final choruses. Family-harmony backing voices on the last hook — the church on the hill gathering in. Themes: the dignity of underground work, the town the seam left behind, being brought up out of the pit, the church that stayed.",
+  "scripture": {
+    "ref": "Psalm 40:2",
+    "text": "He brought me up also out of an horrible pit, out of the miry clay, and set my feet upon a rock, and established my goings.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Out of the Pit",
+  "releases": [
+    {
+      "catalog": "163FR-116",
+      "title": "Out of the Pit",
+      "billing": "Hollis Truett",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/hollis-truett.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "the-holloway-family",
+  "name": "The Holloway Family",
+  "catalog": "163FR-117",
+  "lane": "Choir & Harmony — Three generations around one upright piano — hard chant lead over blood harmony",
+  "portrait": "assets/img/label/the-holloway-family.webp",
+  "bio": "The Holloway Family is a choir & harmony act signed to 16:3 Faith Records. Three generations of one Chicago family sing around the same upright piano their grandmother Essie played in a storefront church before the grandchildren were born. The patriarch chants the lead with a quartet singer's command; the family answers in the close harmony only blood can blend. Their debut single, \"Joyful Noise,\" is Psalm 95 sung the way they have always sung it — everybody standing, everybody in, one joyful noise to the Rock of their salvation.",
+  "identity": "A three-generation family choir from a Chicago storefront church — grandmother's alto, the children's full voices, the grandchildren's bright sopranos — standing shoulder to shoulder around an old upright piano, making one joyful noise with the sound only a family can make.",
+  "story": "The family that never stopped singing together. Grandmother Essie founded the storefront choir before the grandchildren were born; the piano has outlived two buildings. They are not a performance troupe — they are a family at a piano, and the record sounds like being welcomed into the room. Present-tense faith only; no fabricated personal testimony — their story on record is the Scripture they carry (Psalm 95 is their home territory) and the faith they sing in the present tense.",
+  "sound": "**Blood harmony** — close family blend: the grandmother's alto at the root, her daughter's mezzo carrying the melody, the son's baritone underneath, two granddaughters' sopranos flying the top. **A hard spoken/chanted lead** — the family patriarch's voice out front (see §3 compliance note): rhythmic, commanding chant-lead in the gospel quartet tradition, calling the lines the family answers. An old upright piano as the only lead instrument — percussive, joyful, slightly out-of-the-studio honest; handclaps and a tambourine keeping the pocket; soft organ swell under final choruses. Call-and-response everywhere: the chant leads, the family answers, the hook is everybody at once. Themes: unity, the joyful noise itself, three generations one faith, the sound a family makes when it stands together.",
+  "scripture": {
+    "ref": "Psalm 95:1",
+    "text": "O come, let us sing unto the LORD: let us make a joyful noise to the rock of our salvation.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Joyful Noise",
+  "releases": [
+    {
+      "catalog": "163FR-117",
+      "title": "Joyful Noise",
+      "billing": "The Holloway Family",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/the-holloway-family.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "desta-rowe",
+  "name": "Desta Rowe",
+  "catalog": "163FR-118",
+  "lane": "Hip-Hop — Gritty hardcore bars, self-sung soulful hooks, militant piano",
+  "portrait": "assets/img/label/desta-rowe.webp",
+  "bio": "Desta Rowe is a hip-hop artist signed to 16:3 Faith Records. Raised in Atlanta between her father's barber shop — where she learned rhythm from the clippers — and her mother's choir stand, she raps with a verdict's weight and sings her own hooks with a soul singer's warmth. Her records run the label's full standard: hardcore bars, a militant piano line, and a hook that opens like a church door. Her debut single, \"Clothed by the King,\" is Proverbs 31 in an MC's voice — a woman clothed by her King, rejoicing in the days to come, afraid of nothing the future holds.",
+  "identity": "A hard-hitting female MC out of Atlanta — barber-shop cadence, choir-robe childhood, a mother's prayers for a backbone — who raps like she was clothed by the King Himself and sings her own hooks like the choir she grew up in never let her leave.",
+  "story": "The barber's daughter. She learned cadence from clippers and shop talk, harmony from the choir her mother directed, and posture from watching a praying woman refuse to bow to a hard life. She does not perform humility she doesn't feel or hardness she hasn't lived; the record's confidence is wardrobe-deep: clothed by the King, so fear can't brand her. Present-tense faith only; no fabricated personal testimony — her story on record is the Scripture she carries (Proverbs 31 is her home territory) and the faith she raps in the present tense.",
+  "sound": "**Gritty, hardcore rap verses** — commanding delivery, dense internal rhyme, bars that land like verdicts (the label standard: never soft, never pop-polished). **She sings her own hooks** — beautiful soulful R&B singing, warm and rich, no light pop sheen, no theatrical belting: the heart carried by the same voice that brought the weight. **Featured instrument as a weapon (label standard):** a hard piano line — militant, front-of-the-mix piano in the Levi Hart lineage — striking under the verses and answering the hook. Piano is her weapon; it is never decoration. ~92 BPM, heavy low end, hard drums, tight electronic pocket; intensity from density and register shifts (rap low and close → hook opened and sung). Themes: the Proverbs 31 woman read as a warrior's wardrobe — strength and honour as clothing; a mother's prayers; refusing to shrink; Jesus at the center of the grammar.",
+  "scripture": {
+    "ref": "Proverbs 31:25",
+    "text": "Strength and honour are her clothing; and she shall rejoice in time to come.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Clothed by the King",
+  "releases": [
+    {
+      "catalog": "163FR-118",
+      "title": "Clothed by the King",
+      "billing": "Desta Rowe",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/desta-rowe.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "dario-mendoza",
+  "name": "Dario Mendoza",
+  "catalog": "163FR-119",
+  "lane": "R&B / Soul — Light honeyed tenor crooner, synth-doubled phrases, a low spoken command passage",
+  "portrait": "assets/img/label/dario-mendoza.webp",
+  "bio": "Dario Mendoza is an R&B artist signed to 16:3 Faith Records. He spent a decade as a lounge pianist, playing the last set to emptying rooms — and it was in those small hours, he says, that the songs he now sings found him. His records are built in the label's tender register: a light honeyed tenor, doubled phrases answering themselves over piano and warm synth, hooks that stay with you. His debut single, \"My Lips Shall Praise Thee,\" is Psalm 63 sung from the night watches — the confession of a man who found a lovingkindness worth more than life itself, and whose lips have praised ever since.",
+  "identity": "A tender R&B crooner with a light honeyed tenor — a night-watches singer who sounds like a man praying at 3 a.m. and meaning every word: minimal accompaniment, doubled phrases that answer themselves, and a hook you catch in your feelings and cannot put down.",
+  "story": "The night-watch singer. A former hotel lounge pianist who played other people's love songs for a decade and started writing his own in the small hours, when the room emptied and the prayers started. Soft-spoken, unhurried, certain. Present-tense faith only; no fabricated personal testimony — his story on record is the Scripture he carries (Psalm 63 is his home territory) and the faith he sings in the present tense.",
+  "sound": "**The ZERO calibration, exactly:** light honeyed pop tenor; tender delivery; gentle vibrato; heavy vocal doubling; alternating synth-doubled vocal phrases; intensity from texture and arrangement density over a consistent, infectious pocket — never a massive loud chorus. Minimal accompaniment: soft piano figures, a warm synth bed, brushed electronic percussion with a heartbeat thump; the voice is the whole front of the record. **Hard presence in the intimate lane (label direction applied):** the record's hardness is conviction and pocket — a low, commanding spoken passage in the second verse (quiet command, rhythmic, close to the microphone) that makes the tenderness land like a verdict. The intimate lane stays intimate; the record still HITS. Unforgettable hooks — the debut's is built on the Psalm's own confession, paraphrased in the hook and quoted once only in the bridge (house Scripture law). Themes: lovingkindness better than life, the night watches, thirst and satisfaction, praise as a reflex of being loved first.",
+  "scripture": {
+    "ref": "Psalm 63:3",
+    "text": "Because thy lovingkindness is better than life, my lips shall praise thee.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "My Lips Shall Praise Thee",
+  "releases": [
+    {
+      "catalog": "163FR-119",
+      "title": "My Lips Shall Praise Thee",
+      "billing": "Dario Mendoza",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/dario-mendoza.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "noelle-sandoval",
+  "name": "Noelle Sandoval",
+  "catalog": "163FR-120",
+  "lane": "Pop — A bright honeyed soprano turning every morning into a holiday",
+  "portrait": "assets/img/label/noelle-sandoval.webp",
+  "bio": "Noelle Sandoval is a pop artist signed to 16:3 Faith Records. She is the label's morning voice: a bright honeyed soprano over glossy synth pads, sparkling piano and handclap-driven pop drums, with one commanding rap verse in every record to show the spine inside the sunshine. Sandoval sings joy as a discipline — not a mood that arrives, but a choice made at sunrise. Her debut single, \"This Is the Day,\" is Psalm 118:24 at 104 BPM.",
+  "identity": "A bright honeyed soprano turning every morning into a holiday — joy as a discipline, sung like sunshine with a spine.",
+  "story": "The friend who sends the sunrise photo — a morning person by conviction. Present-tense faith only; no fabricated personal testimony — her story on record is the day itself, made by the Lord, and the choice to meet it glad (Psalm 118:24 is her charter).",
+  "sound": "Glossy synth pads, sparkling piano hooks, tight electronic pop drums with real thump, handclap accents. One commanding female rap verse per record — hard rhythmic delivery, percussive and joyful, not gritty — plus a huge singable sung hook. Sunlit honeyed soprano: bright, warm, breathy at the edges, stacked-doubling pop sheen; hooks sung wide open, never shouting. Intensity from texture, arrangement density and register shifts — never a massive loud chorus for its own sake. Themes: new mercies, chosen joy, morning faith, the day as gift and assignment.",
+  "scripture": {
+    "ref": "Psalm 118:24",
+    "text": "This is the day which the Lord hath made; we will rejoice and be glad in it.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "This Is the Day",
+  "releases": [
+    {
+      "catalog": "163FR-120",
+      "title": "This Is the Day",
+      "billing": "Noelle Sandoval",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/noelle-sandoval.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "ethan-alden",
+  "name": "Ethan Alden",
+  "catalog": "163FR-121",
+  "lane": "Pop — A feather-light tenor with a song in his mouth he didn't write",
+  "portrait": "assets/img/label/ethan-alden.webp",
+  "bio": "Ethan Alden is a pop artist signed to 16:3 Faith Records. His voice is the ZERO register in a pop room: a feather-light tenor, close to the mic, soft falsetto flips over warm piano, clean guitar and tight pop drums. Alden sings rescue the way Psalm 40 tells it — the waiting, the pit, the rock under his feet, and then a song he did not write rising out of him. His debut single, \"The Song He Gave Me,\" is Psalm 40:3 at 96 BPM.",
+  "identity": "A feather-light tenor with a song in his mouth he didn't write — the rescued voice singing like the rescue just happened.",
+  "story": "The quiet kid from the back row whose voice carries the room — soft-spoken in life, certain in song. Present-tense faith only; no fabricated personal testimony — his story on record is Psalm 40's own arc carried in paraphrase (the waiting, the pit, the rock, the new song) and the gratitude he sings in the present tense.",
+  "sound": "Warm piano, clean guitar, synth low-end weight, tight pop drums with real thump. One firm spoken-sung rap verse per record — quiet conviction, hard consonants at low volume — plus an unforgettable sung hook. Feather-light tenor: close-mic intimate, soft falsetto flips, unison-sheen doubling; the ZERO register in a pop room. Intensity from closeness, texture and arrangement density — never a massive loud chorus. Themes: rescue retold in paraphrase (the pit, the rock, the waiting — Psalm 40's own arc), gratitude that witnesses.",
+  "scripture": {
+    "ref": "Psalm 40:3",
+    "text": "And he hath put a new song in my mouth, even praise unto our God: many shall see it, and fear, and shall trust in the Lord.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "The Song He Gave Me",
+  "releases": [
+    {
+      "catalog": "163FR-121",
+      "title": "The Song He Gave Me",
+      "billing": "Ethan Alden",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/ethan-alden.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "clara-jude",
+  "name": "Clara & Jude Winslow",
+  "catalog": "163FR-122",
+  "lane": "Pop — A sister and brother who learned harmony at the same kitchen table",
+  "portrait": "assets/img/label/clara-jude.webp",
+  "bio": "Clara & Jude Winslow are a sibling duo signed to 16:3 Faith Records. Clara's bell-clear alto leads every hook; Jude's warm low tenor anchors the harmony underneath and steps forward for one rhythmic rap verse on every record. They learned harmony at the same kitchen table, and their records carry that table with them — bright piano, clean guitars and stacked sibling harmonies built around a single invitation. Their debut single, \"Magnify With Me,\" is Psalm 34:3 as an open door: come and sing it bigger, together.",
+  "identity": "A sister and brother who learned harmony at the same kitchen table — her bell-clear alto out front, his warm tenor underneath, one invitation: magnify with me.",
+  "story": "The siblings who turn every family gathering into a choir — their story on record is the invitation itself. Present-tense faith only; no fabricated personal testimony — the invitation of Psalm 34 is what they carry, told in paraphrase, not claimed as biography.",
+  "sound": "Bright piano, clean guitars, synth pads, tight pop drums with real thump. Verse trade-offs: Clara leads, Jude answers and anchors the harmony underneath. One rhythmic rap verse per record (Jude) — rhythmic spoken-sung, clean and musical. Massive together-hook with stacked sibling harmonies and heavy vocal doubling. Intensity from harmony density, texture and register shifts — never shouting. Themes: invitation, togetherness, praise that recruits the listener.",
+  "scripture": {
+    "ref": "Psalm 34:3",
+    "text": "O magnify the Lord with me, and let us exalt his name together.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Magnify With Me",
+  "releases": [
+    {
+      "catalog": "163FR-122",
+      "title": "Magnify With Me",
+      "billing": "Clara & Jude Winslow",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/clara-jude.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "hannah-whitfield",
+  "name": "Hannah Whitfield",
+  "catalog": "163FR-123",
+  "lane": "Worship — A worship leader with one desire on the record",
+  "portrait": "assets/img/label/hannah-whitfield.webp",
+  "bio": "Hannah Whitfield is a worship leader signed to 16:3 Faith Records. Her voice is a full-throated mezzo — alto warmth rising to a ringing top — built to carry a whole room, not just a melody. Whitfield's records build the way her desire builds: live piano and strings rising over deep low end, one commanding rap verse spoken with conviction, and a final hook the congregation can take home. Her debut single, \"One Thing,\" is Psalm 27:4 — one desire, stated plainly: to dwell where He is, all the days of her life.",
+  "identity": "A worship leader with one desire on the record — to dwell where He is, and to take the whole room with her.",
+  "story": "The worship leader who stays after — first to arrive, last to leave the sanctuary; her story on record is the seeking. Present-tense faith only; no fabricated personal testimony — David's one desire in Psalm 27 is the desire she carries, told in paraphrase, not claimed as biography.",
+  "sound": "Live piano, ambient synth swells, strings, deep synth low end, live drums building. Full-throated mezzo lead: alto warmth rising to a ringing top. One commanding rap verse per record over the bridge build — conviction, clean hard delivery. Congregational final hook, built for a room to sing. Intensity from arrangement density and register shifts — the build carries the power. Themes: desire, dwelling, beholding, seeking.",
+  "scripture": {
+    "ref": "Psalm 27:4",
+    "text": "One thing have I desired of the Lord, that will I seek after; that I may dwell in the house of the Lord all the days of my life, to behold the beauty of the Lord, and to enquire in his temple.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "One Thing",
+  "releases": [
+    {
+      "catalog": "163FR-123",
+      "title": "One Thing",
+      "billing": "Hannah Whitfield",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/hannah-whitfield.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
 }
 ]
 }
