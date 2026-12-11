@@ -286,6 +286,17 @@ body.np-open{overflow:hidden}
 .np-queue .trows{margin-top:0}
 .np-queue .trow{background:rgba(22,18,10,.88)}
 #np-queue-rows{max-height:300px;overflow-y:auto}
+/* LYRICS panel (founder directive 2026-12-10): the toggle mirrors the
+   queue toggle's gold pill; the panel is a dark card under it and the
+   words scroll inside it — pre-wrap keeps the sheet's own line breaks
+   and section headings exactly as written. */
+.np-lyrics-toggle{margin-top:16px;background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);
+  border-radius:999px;padding:8px 18px;font-size:12.5px;cursor:pointer}
+.np-lyrics-toggle:hover{border-color:var(--gold)}
+.np-lyrics{margin-top:14px;text-align:left;border:1px solid var(--line);border-radius:14px;
+  background:rgba(22,18,10,.88)}
+.np-lyrics-body{max-height:320px;overflow-y:auto;padding:16px 18px;white-space:pre-wrap;
+  font-size:14.5px;line-height:1.7;color:var(--bone)}
 
 .stage-queue{margin-top:22px;text-align:left}
 .stage-queue h3{font-family:var(--serif);font-size:16.5px;color:var(--bone);margin-bottom:10px}
