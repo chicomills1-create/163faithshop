@@ -62,6 +62,24 @@ function injectCss() {
   .pp-filmslot{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold-dim);border-radius:999px;padding:9px 15px;background:rgba(5,5,5,.66);backdrop-filter:blur(3px);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
   .pp-filmslot .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 2px rgba(212,175,55,.6)}
   .pp-fruitcount{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);background:rgba(5,5,5,.66);border:1px solid var(--line);border-radius:999px;padding:9px 15px;backdrop-filter:blur(3px)}
+/* ——— GOD: the throne card at the head of the hall ———
+   The Father is never shown: no face, no figure, no form — light alone.
+   A monument, not a person card: no data-person, no film chip, no era
+   chips, no tap state. Static markup: reads nothing from people.json
+   and is never counted in the hall. */
+.pp-god{position:relative;border:1px solid var(--gold);border-radius:22px;overflow:hidden;margin-top:14px;background:#000;box-shadow:0 0 44px rgba(212,175,55,.20)}
+.pp-god img{width:100%;height:min(58vh,470px);object-fit:cover;object-position:50% 42%;display:block}
+@media(max-width:700px){.pp-god img{height:54vh}}
+.pp-god .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.34) 0%,rgba(5,5,5,0) 30%,rgba(5,5,5,0) 46%,rgba(5,5,5,.92) 100%);pointer-events:none}
+.pp-god .rays{position:absolute;inset:-45% -20%;background:repeating-conic-gradient(from 0deg at 50% 0%,transparent 0deg,rgba(243,210,122,.07) 7deg,transparent 15deg,rgba(243,210,122,.05) 22deg,transparent 31deg);mix-blend-mode:screen;pointer-events:none;animation:ppRays 52s ease-in-out infinite alternate}
+.pp-god .body{position:absolute;left:0;right:0;bottom:0;padding:20px 18px 24px;text-align:center}
+.pp-god h2{font-family:var(--serif);font-size:clamp(58px,14vw,124px);line-height:.94;letter-spacing:.05em;color:var(--bone);margin:0;text-shadow:0 0 38px rgba(243,210,122,.55),0 4px 34px rgba(0,0,0,.8)}
+.pp-god .line{font-family:var(--serif);font-style:italic;color:var(--gold-hi);font-size:clamp(17px,3.2vw,23px);margin-top:8px;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.pp-god blockquote{font-family:var(--serif);font-size:clamp(19px,3.6vw,27px);line-height:1.4;color:var(--bone);max-width:660px;margin:16px auto 0;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.pp-god .ref{font-size:10px;letter-spacing:.26em;color:var(--gold-hi);text-transform:uppercase;margin-top:9px}
+.pp-god .sub{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--bone);opacity:.85;margin-top:15px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.pp-god .sub .rf{font-family:var(--sans);font-style:normal;font-size:9.5px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase;margin-left:8px}
+@media (prefers-reduced-motion: reduce){.pp-god .rays{animation:none!important}}
   /* ——— Person of the Week ——— */
   .pp-potw{display:grid;grid-template-columns:150px 1fr;gap:18px;border:1px solid var(--gold-dim);border-radius:20px;background:linear-gradient(150deg,#171106,#070707 65%);padding:18px;margin-top:16px;cursor:pointer;text-align:left;width:100%;color:var(--bone)}
   @media(min-width:760px){.pp-potw{grid-template-columns:210px 1fr;padding:22px}}
@@ -336,7 +354,20 @@ function indexHTML(doc) {
   const threadNodes = doc.thread.map((s) => by[s]).filter(Boolean);
   return `
   <div class="pp-atmo" aria-hidden="true"></div>
-  <section class="pp-hero reveal">
+    <section class="pp-god reveal" aria-label="God — the One every witness believed">
+    <img class="pp-live slow" src="assets/img/people/god-light.webp" alt="Radiant gold-white light breaking through darkness — God, whom no man hath seen, present as light alone">
+    <div class="shade"></div>
+    <div class="rays" aria-hidden="true"></div>
+    <div class="body">
+      <h2>GOD</h2>
+      <p class="line">The One every witness believed</p>
+      <blockquote>“…he that cometh to God must believe that he is…”</blockquote>
+      <p class="ref">Hebrews 11:6 · KJV</p>
+      <p class="sub">“No man hath seen God at any time”<span class="rf">John 1:18 · KJV</span></p>
+    </div>
+  </section>
+
+<section class="pp-hero reveal">
     <video class="tree pp-live" data-living src="assets/video/people/tree-film.mp4" poster="assets/img/people/tree-of-life.webp" muted loop playsinline preload="none" aria-label="The Tree of Life Film — from the dawn of Eden to the healing of the nations"></video>
     <div class="shade"></div>
     <div class="rays" aria-hidden="true"></div>
