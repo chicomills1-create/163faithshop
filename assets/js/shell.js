@@ -55,7 +55,7 @@
    close() — the same lifecycle the old boolean repeat-one
    (G-03) had. Nothing is persisted to storage. */
 
-const HUB_ORDER = ['watch', 'listen', 'read', 'pray', 'community', 'give', 'shop'];
+const HUB_ORDER = ['watch', 'read', 'pray', 'community', 'give', 'shop'];
 const root = document.getElementById('hub-root');
 const loaded = new Map(); // hub name -> { module, loadedAt }
 
@@ -1093,6 +1093,11 @@ const PageTurn = {
    lays out exactly as if it were a direct child of #hub-root. */
 let navSeq = 0;
 async function navigate(name) {
+  /* LABEL-ONLY TRANSITION (founder ruling 2026-12-11): the Listen door
+     now lands on the Label — 16:3 Faith Records is the only music
+     surface of this house. Every #/listen route (hub, doors, artist
+     pages; routeFromHash keeps only the first segment) -> records. */
+  if (name === 'listen') name = 'records';
   if (![...HUB_ORDER, 'home', 'people', 'pastor', 'signin', 'join', 'records'].includes(name)) name = 'home';
   const from = currentHub;
   /* The account page is a desk, not a chapter: no page-turn plane. */
@@ -1524,11 +1529,11 @@ async function faLoad() {
   if (FA.data) return FA.data;
   if (!FA.loading) FA.loading = (async () => {
     const get = async (u) => { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch { return null; } };
-    const [listen, watch, devo, meta, groups] = await Promise.all([
-      get('assets/data/listen-index.json'), get('assets/data/watch.json'),
+    const [watch, devo, meta, groups] = await Promise.all([
+      get('assets/data/watch.json'),
       get('assets/data/read/devotionals.json'), get('assets/data/community/meta.json'),
       get('assets/data/community/groups.json')]);
-    FA.data = { listen, watch, devo, meta, groups };
+    FA.data = { watch, devo, meta, groups };
     return FA.data;
   })();
   return FA.loading;
@@ -1559,7 +1564,7 @@ async function faithAnswer(raw) {
      USAF veteran), and the index honesty list ("Membership is free.").
      Nothing aspirational, nothing invented. */
   if (/(what is|what's|who are you|who is|tell me about|about)\s+(16:3|163|this (church|house|site|ministry)|the house|your church)|^(16:3|163)( faith)?[?.!]?$|about 16:3/.test(low)) {
-    return show('<b>16:3 Faith is the futuristic hip-hop church</b> — “Commit thy works unto the LORD” (Proverbs 16:3). One faith. Many voices. A place to belong. The house has seven hubs: <b>Watch · Listen · Read · Pray · Community · Give · Shop</b>. It is pastored by its founder, <b>Pastor Jeremy “Chico” Mills</b>, a USAF veteran. Membership is free.', 'community');
+    return show('<b>16:3 Faith is the futuristic hip-hop church</b> — “Commit thy works unto the LORD” (Proverbs 16:3). One faith. Many voices. A place to belong. The house has six hubs: <b>Watch · Read · Pray · Community · Give · Shop</b> — and one label, <b>16:3 Faith Records</b>, whose own signed artists are the music of this house. It is pastored by its founder, <b>Pastor Jeremy “Chico” Mills</b>, a USAF veteran. Membership is free.', 'community');
   }
   const d = await faLoad();
   const counters = d.meta?.counters?.livePulse20261119 || d.meta?.counters || {};
@@ -1582,25 +1587,20 @@ async function faithAnswer(raw) {
   if (/prayer|pray/.test(low) && counters.prayerRequests) return show(`The wall carries <b>${counters.prayerRequests} prayer requests</b>, with <b>${counters.prayersLifted} prayers lifted</b> (production counters). Bring what you carry.`, 'pray');
   /* Groups — the real list. */
   if (/(groups| circles)/.test(low) && d.groups?.groups?.length) return show(`The house has <b>${d.groups.groups.length} groups</b>: ${d.groups.groups.map((g) => faEsc(g.name)).join(' · ')}.`, 'community');
-  /* Artists — name match against the Listen index. */
-  const artists = d.listen?.artists || [];
-  const ahit = artists.find((a) => low.includes(a.name.toLowerCase()))
-    || (low.length >= 4 ? artists.find((a) => a.name.toLowerCase().includes(low)) : null);
-  /* ONE-RULER CURE (2026-11-23): Faith Answers quotes the rows-that-
-     play ruler (playableRows + morePlayable), same as the artist card —
-     the pool field a.playable renders nowhere as a playable count. */
-  if (ahit) return show(`<b>${faEsc(ahit.name)}</b> is on the roster — <b>${ahit.releases} releases · ${ahit.songs} songs · ${(ahit.playableRows || 0) + (ahit.morePlayable || 0)} playable</b> in the Listen hub, albums grouped by album with their exact official covers.`, 'listen');
+  /* LABEL-ONLY TRANSITION: no outside-artist lookup — Faith Answers
+     speaks for the music of this house's own label only (door answer below). */
+
   /* Films — title match against the Watch catalog. */
   const titles = d.watch?.titles || [];
   const thit = titles.find((t) => low.includes(t.title.toLowerCase()))
     || (low.length >= 5 ? titles.find((t) => t.title.toLowerCase().includes(low)) : null);
   if (thit) return show(`<b>${faEsc(thit.title)}</b>${thit.year ? ` (${thit.year})` : ''} is in the Watch hub${thit.door ? ` — ${faEsc(thit.door)}` : ''}.${thit.description ? ' ' + faEsc(String(thit.description).slice(0, 160)) : ''}`, 'watch');
   /* Door-level answers. */
-  if (/artist|music|song|listen|album/.test(low)) return show(`The Listen hub carries <b>${artists.length} artists</b> — ask me about one by name and I'll pull their real numbers.`, 'listen');
+  if (/artist|music|song|listen|album/.test(low)) return show(`The music of this house is <b>16:3 Faith Records</b> — our own signed artists, and only them. Hear them on the Label page.`, 'records');
   if (/film|movie|watch/.test(low)) return show(`The Watch hub carries <b>${titles.length} titles</b> — ask me about one by name.`, 'watch');
   if (/give|donat|offering|tithe/.test(low)) return show('The Give hub carries the house\'s giving doors — every option, and the honesty line, stated there plainly.', 'give');
   if (/shop|store|buy|merch|shirt|hoodie/.test(low)) return show('The Shop hub carries the house\'s real products — every piece a real, fulfillable product.', 'shop');
-  return show('Faith Answers speaks only from this house\'s own shelves — the Listen catalog, the Watch catalog, the day\'s Word, and the family\'s counters — and that isn\'t on them. Try an artist or a film by name, "today\'s word", or the Community.');
+  return show('Faith Answers speaks only from this house\'s own shelves — the Watch catalog, the day\'s Word, and the family\'s counters — and that isn\'t on them. Try a film by name, "today\'s word", or the Community.');
 }
 $('fa-form')?.addEventListener('submit', (e) => { e.preventDefault(); faithAnswer($('fa-input')?.value); });
 
