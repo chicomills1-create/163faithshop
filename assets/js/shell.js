@@ -23,7 +23,20 @@
    (the 2026-12-06 cover ruling owns those faces); the video surface
    exists only on the dedicated Now Playing page. Tracks without a
    video behave exactly as before — the YouTube engine still shows no
-   video surface, ever. */
+   video surface, ever.
+
+   LYRICS ADDENDUM (founder directive 2026-12-10 — "we need to be
+   matching Kairo for this label, so a lyric adder if need be"): a
+   label track whose exact lyrics the house holds shows a Lyrics
+   toggle on the Now Playing page. The words live in ONE data file
+   (assets/data/label-lyrics.json), keyed by the player's own track
+   identity — the track's `src`, the value every label play path
+   already threads onto the face — fetched lazily, once, the first
+   time the page opens. A track with no entry shows no toggle (no
+   dead buttons, ever: Listen's YouTube tracks carry no src and can
+   never match). Toggling is pure DOM show/hide inside the page —
+   no engine, element, or clock is touched, so the song never
+   interrupts. */
 
 const HUB_ORDER = ['watch', 'listen', 'read', 'pray', 'community', 'give', 'shop'];
 const root = document.getElementById('hub-root');
@@ -87,6 +100,9 @@ const Player = {
   npQueueToggleEl: $('btn-np-queue'),
   npQueueEl: $('np-queue'),
   npQueueRowsEl: $('np-queue-rows'),
+  npLyricsToggleEl: $('btn-np-lyrics'),
+  npLyricsEl: $('np-lyrics'),
+  npLyricsBodyEl: $('np-lyrics-body'),
   npFilmEl: $('np-film'),
   npVideoSlotEl: $('np-video-slot'),
   videoEl: $('player-video'),
@@ -107,6 +123,9 @@ const Player = {
   npOpen: false,         // Now Playing page (founder directive 2026-11-19)
   npContext: '',         // the list context the song was picked from
   npQueueOpen: false,    // queue panel inside the Now Playing page
+  npLyricsOpen: false,   // lyrics panel inside the Now Playing page
+  lyricsData: null,      // label-lyrics.json (null = not fetched yet)
+  lyricsFetching: false,
   volume: 100,           // 0–100, applied to whichever engine is live
 
   /* ---------- face ---------- */
@@ -160,6 +179,7 @@ const Player = {
     this.renderQueue();
     this.renderNpQueue();
     this.syncVideoSurface();
+    this.syncLyrics();
     this.emit();
   },
   /* MUSIC VIDEO surface sync — the ONLY place the video slot and the
@@ -174,6 +194,38 @@ const Player = {
     if (this.npVideoSlotEl) this.npVideoSlotEl.hidden = !hasVideo;
     if (this.npCoverEl) this.npCoverEl.hidden = hasVideo;
     if (this.npEl) this.npEl.classList.toggle('has-video', hasVideo);
+  },
+  /* LYRICS sync — the toggle + panel inside the Now Playing page,
+     synced from setFace exactly like the video surface. The data file
+     is keyed by track src, the identity every label play path already
+     puts on the face, so no hub code changes and a lyric-less track
+     (every Listen/YouTube track included) can never show a dead
+     button. The panel is filled with textContent: the words render
+     as written, never as markup. Guarded throughout: an older
+     index.html without the elements leaves every path a no-op. */
+  lyricsEntry() {
+    if (!this.current || !this.current.src || !this.lyricsData) return null;
+    return this.lyricsData.tracks[this.current.src] || null;
+  },
+  ensureLyrics() {
+    if (this.lyricsData || this.lyricsFetching) return;
+    this.lyricsFetching = true;
+    fetch('assets/data/label-lyrics.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { this.lyricsData = (d && d.tracks) ? d : { tracks: {} }; this.syncLyrics(); })
+      .catch(() => { this.lyricsData = { tracks: {} }; });
+  },
+  syncLyrics() {
+    const entry = this.lyricsEntry();
+    const has = !!entry;
+    if (!has) this.npLyricsOpen = false;
+    if (this.npLyricsToggleEl) {
+      this.npLyricsToggleEl.hidden = !has;
+      this.npLyricsToggleEl.setAttribute('aria-expanded', String(this.npLyricsOpen && has));
+    }
+    const show = this.npOpen && this.npLyricsOpen && has;
+    if (this.npLyricsEl) this.npLyricsEl.hidden = !show;
+    if (this.npLyricsBodyEl) this.npLyricsBodyEl.textContent = show ? entry.text : '';
   },
   /* Stop + clear the video engine's element (engine switches and
      close). Guarded: an older index.html without the slot leaves
@@ -324,6 +376,8 @@ const Player = {
     document.body.classList.add('np-open');
     this.startFilm();
     this.renderNpQueue();
+    this.ensureLyrics();
+    this.syncLyrics();
     this.emit();
   },
   closeNowPlaying() {
@@ -615,6 +669,8 @@ const Player = {
     this.closeNowPlaying();
     this.syncVideoSurface();
     this.npQueueOpen = false;
+    this.npLyricsOpen = false;
+    this.syncLyrics();
     this.titleEl.textContent = 'Nothing playing';
     this.subEl.textContent = 'Pick a song in the Listen hub';
     this.coverEl.innerHTML = '<span>16:3</span>';
@@ -667,6 +723,7 @@ const Player = {
       repeatOne: this.repeatOne, ended: this.ended,
       buffering: this.buffering, stageOpen: this.stageOpen,
       npOpen: this.npOpen, npContext: this.npContext, volume: this.volume,
+      npLyricsOpen: this.npLyricsOpen, hasLyrics: !!this.lyricsEntry(),
     };
   },
 };
@@ -713,6 +770,12 @@ $('np-volume').addEventListener('input', (e) => Player.setVolume(+e.target.value
 $('btn-np-queue').addEventListener('click', () => {
   Player.npQueueOpen = !Player.npQueueOpen;
   Player.renderNpQueue();
+});
+/* Lyrics toggle: pure panel show/hide — playback is never touched. */
+const npLyricsBtn = $('btn-np-lyrics');
+if (npLyricsBtn) npLyricsBtn.addEventListener('click', () => {
+  Player.npLyricsOpen = !Player.npLyricsOpen;
+  Player.syncLyrics();
 });
 $('np-film').addEventListener('playing', () => $('nowplaying').classList.add('film-on'));
 document.addEventListener('keydown', (e) => {
