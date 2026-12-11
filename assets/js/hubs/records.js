@@ -165,6 +165,14 @@ const ACTS = [
   { slug: 'barnabas-wells', billing: 'Barnabas Wells', catalog: '163FR-073', lane: 'Warm tenor R&B — sung to one person in the room', single: 'One Another', art: 'assets/img/label/barnabas-wells.webp' },
   { slug: 'chloe-bennett', billing: 'Chloe Bennett', catalog: '163FR-074', lane: 'Youth pop-R&B — the youngest voice, all morning light', single: 'Young and Believing', art: 'assets/img/label/chloe-bennett.webp' },
 { slug: 'gideon-vale', billing: 'Gideon Vale', catalog: '163FR-075', lane: 'Christian hip-hop — classical violin, bars like orders', single: 'Heartstrings', art: 'assets/img/label/gideon-vale.webp' },
+{ slug: 'adaeze-okafor', billing: 'Adaeze Okafor', catalog: '163FR-100', lane: 'Afrobeats / Amapiano — Bright Nigerian female lead — quick melodic rap on the log drum, hooks for the whole room', single: 'Praise in the Dance', art: 'assets/img/label/adaeze-okafor.webp' },
+{ slug: 'kwame-asante', billing: 'Kwame Asante', catalog: '163FR-101', lane: 'Afrobeats / Amapiano — Warm Ghanaian baritone-tenor — laid-back commanding rap in the deep pocket, hooks sung full', single: 'With All My Might', art: 'assets/img/label/kwame-asante.webp' },
+{ slug: 'efua-mensah', billing: 'Efua Mensah', catalog: '163FR-102', lane: 'Afrobeats / Amapiano — Smooth Ghanaian alto — honest melodic rap through the heavy season, tender wide hooks', single: 'Garment of Praise', art: 'assets/img/label/efua-mensah.webp' },
+{ slug: 'mateo-delgado', billing: 'Mateo Delgado', catalog: '163FR-103', lane: 'Latin / Reggaetón — Spanish-accented male lead — hard rap on the dembow, English-led with Spanish praise woven in', single: 'Come With Singing', art: 'assets/img/label/mateo-delgado.webp' },
+{ slug: 'lucia-herrera', billing: 'Lucia Herrera', catalog: '163FR-104', lane: 'Latin / Reggaetón — Clear warm mezzo — close sung night verse, melodic rap rising, hooks like sunrise', single: 'Joy Comes in the Morning', art: 'assets/img/label/lucia-herrera.webp' },
+{ slug: 'ivy-callahan', billing: 'Ivy Callahan', catalog: '163FR-105', lane: 'Pop — Bright clear mezzo — piano-led pop, questioning rap verses, invitation hooks', single: 'Taste and See', art: 'assets/img/label/ivy-callahan.webp' },
+{ slug: 'owen-beckett', billing: 'Owen Beckett', catalog: '163FR-106', lane: 'Pop — Warm tenor — guitar-pop, grateful rap verses, benediction hooks', single: 'Overflow', art: 'assets/img/label/owen-beckett.webp' },
+{ slug: 'josiah-renn', billing: 'Josiah Renn', catalog: '163FR-107', lane: 'EDM / Electronic — A producer who builds festival-scale electronic tracks like temple instruments and then raps over his own builds', single: 'Skillful Noise', art: 'assets/img/label/josiah-renn.webp' },
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
@@ -857,7 +865,7 @@ const GENRES = [
    data the artist pages read), so a shelf never promises a card
    that is not there; counts are counted from what renders. */
 const ROSTER_GENRES = [
-  { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale'], cross: [] },
+  { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale'], cross: [] },
   { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce'], cross: ['malachi-amara'] },
   { slug: 'worship', n: 'Worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.', acts: ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family'], cross: [] },
   { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord'], cross: [] },
@@ -884,10 +892,15 @@ const SOUND_ACTS = {
   'rnb-neo-soul': ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'hadassah-wynn', 'selah-brooks', 'tobias-kane', 'asher-blake', 'judah-cross', 'ruth-selene', 'talitha-grey', 'barnabas-wells', 'chloe-bennett', 'ezekiel-ford', 'mara-naomi', 'priscilla-aquila'],
   'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family'],
   'jazz-blues': ['elias-thorne', 'the-meridian-sound'],
+'afrobeats-amapiano': ['adaeze-okafor', 'kwame-asante', 'efua-mensah'],
+'latin-reggaeton': ['mateo-delgado', 'lucia-herrera'],
+'pop': ['ivy-callahan', 'owen-beckett'],
+'edm-electronic': ['josiah-renn'],
 };
 const soundActs = (g) => (SOUND_ACTS[g.slug] || []).filter((s) => hasPage(s));
 
 /* FIND YOUR SOUND — the mood picker (founder order 2026-12-10).
+
    Self-contained and honest: FaithGuide (shell.js mountFaithGuide)
    is a static FAQ/door panel with no text input and no query API,
    so there is no clean hook to route a typed question into it.
