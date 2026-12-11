@@ -36,7 +36,24 @@
    dead buttons, ever: Listen's YouTube tracks carry no src and can
    never match). Toggling is pure DOM show/hide inside the page —
    no engine, element, or clock is touched, so the song never
-   interrupts. */
+   interrupts.
+
+   REPEAT ADDENDUM (founder directive 2026-12-10 — "the player
+   needs a repeat option", Kairo parity): the repeat control
+   cycles three modes — off → all → one — on every face that
+   carries it (the dock, the Stage, the Now Playing page), and
+   every face shows the live mode: dim when off, gold ↻ for
+   all, gold ↻¹ for one. Track-end routing lives in onEnded()
+   alone: one loops the track, all wraps the queue to its
+   first track, off plays through and lands in the ended
+   state. NEXT IS NEVER TRAPPED: next() ignores the mode
+   except that all wraps at the queue's end — under
+   repeat-one, Next still advances to the next track (the
+   trap that shipped on Kairo is designed out here). The mode
+   is session state on this object: it survives hub switches
+   and searches like every player state, and resets to off in
+   close() — the same lifecycle the old boolean repeat-one
+   (G-03) had. Nothing is persisted to storage. */
 
 const HUB_ORDER = ['watch', 'listen', 'read', 'pray', 'community', 'give', 'shop'];
 const root = document.getElementById('hub-root');
@@ -78,6 +95,7 @@ const Player = {
   prev2Btn: $('btn-prev2'),
   next2Btn: $('btn-next2'),
   repeatBtn: $('btn-repeat'),
+  barRepeatBtn: $('btn-bar-repeat'),
   stageQueueEl: $('stage-queue'),
   stageQueueLabelEl: $('stage-queue-label'),
   stageQueueRowsEl: $('stage-queue-rows'),
@@ -116,7 +134,7 @@ const Player = {
   ytReady: false,
   ytPending: null,       // videoId requested before the API was ready
   seeking: false,
-  repeatOne: false,      // G-03: repeat-one toggle (Kairo K9)
+  repeatMode: 'off',     // REPEAT ADDENDUM: 'off' | 'all' | 'one' (supersedes the G-03 boolean)
   ended: false,          // G-06: the ended state is a designed place
   buffering: false,      // G-05: loading shows on the play control only
   stageOpen: false,      // G-01: Stage (expanded now-playing) mode
@@ -180,6 +198,7 @@ const Player = {
     this.renderNpQueue();
     this.syncVideoSurface();
     this.syncLyrics();
+    this.syncRepeat();
     this.emit();
   },
   /* MUSIC VIDEO surface sync — the ONLY place the video slot and the
@@ -298,13 +317,34 @@ const Player = {
       b.hidden = !prevOk;
       b.setAttribute('aria-label', prevTitle !== null ? `Previous: ${prevTitle}` : `Restart ${title}`);
     }
+    /* Repeat-all wraps at the queue's end, so Next stays live
+       there too — and its name names the track it will play. */
+    const wrapT = !nextT && this.repeatMode === 'all' && this.queue.length > 0
+      ? this.queue[0] : null;
     for (const b of [this.nextBtn, this.next2Btn, this.npNextBtn]) {
-      b.hidden = !nextT;
-      b.setAttribute('aria-label', nextT ? `Next: ${nextT.title}` : 'Next track');
+      b.hidden = !(nextT || wrapT);
+      b.setAttribute('aria-label', nextT ? `Next: ${nextT.title}`
+        : wrapT ? `Next: ${wrapT.title}` : 'Next track');
     }
-    for (const b of [this.repeatBtn, this.npRepeatBtn]) {
-      b.setAttribute('aria-pressed', String(this.repeatOne));
-      b.classList.toggle('on', this.repeatOne);
+    this.syncRepeat();
+  },
+  /* REPEAT ADDENDUM: every repeat face shows the live mode the
+     same way — the mode rides the button as data-repeat, CSS
+     paints it (dim off / gold all / gold + ¹ badge one), and
+     the accessible name names the mode and the tap result.
+     Guarded like the lyrics sync: a face an older index.html
+     lacks is skipped, never fatal. */
+  syncRepeat() {
+    const mode = this.repeatMode;
+    const label = mode === 'all' ? 'Repeat all — on. Tap for repeat one'
+      : mode === 'one' ? 'Repeat one — on. Tap to turn repeat off'
+      : 'Repeat off. Tap for repeat all';
+    for (const b of [this.barRepeatBtn, this.repeatBtn, this.npRepeatBtn]) {
+      if (!b) continue;
+      b.dataset.repeat = mode;
+      b.classList.toggle('on', mode !== 'off');
+      b.setAttribute('aria-pressed', String(mode !== 'off'));
+      b.setAttribute('aria-label', label);
     }
   },
   /* G-02: the visible queue — current track first, then up next, labeled
@@ -597,7 +637,14 @@ const Player = {
       if (this.videoEl.paused) this.videoEl.play(); else this.videoEl.pause();
     }
   },
-  next() { if (this.qIndex + 1 < this.queue.length) this.playAt(this.qIndex + 1); },
+  /* NEXT IS NEVER TRAPPED (REPEAT ADDENDUM): Next advances to
+     the next track under EVERY mode — repeat-one loops only on
+     natural track end (onEnded), never on a Next tap. Under
+     repeat-all, Next at the queue's end wraps to track one. */
+  next() {
+    if (this.qIndex + 1 < this.queue.length) { this.playAt(this.qIndex + 1); return; }
+    if (this.repeatMode === 'all' && this.queue.length > 0) this.playAt(0);
+  },
   prev() {
     /* Founder ruling 2026-12-06: Previous goes to the previous song
        whenever one exists — no restart-first threshold. Restart only
@@ -612,18 +659,28 @@ const Player = {
     else if (this.engine === 'audio') this.audio.currentTime = sec;
     else if (this.engine === 'video' && this.videoEl) this.videoEl.currentTime = sec;
   },
-  /* G-03: repeat-one — on track end the same track restarts. */
-  toggleRepeat() {
-    this.repeatOne = !this.repeatOne;
-    this.syncTransport();
+  /* REPEAT ADDENDUM: one tap cycles off → all → one → off.
+     (Supersedes the G-03 boolean toggle.) */
+  cycleRepeat() {
+    this.repeatMode = this.repeatMode === 'off' ? 'all'
+      : this.repeatMode === 'all' ? 'one' : 'off';
+    this.syncRepeat();
     this.emit();
   },
-  /* Track-end routing, both engines: repeat-one restarts the same track;
-     a next track auto-advances (F8); otherwise the ended state (G-06). */
+  /* Track-end routing, all engines (REPEAT ADDENDUM): repeat-one
+     restarts the same track; a next track auto-advances (F8);
+     repeat-all at the queue's end wraps to the first track —
+     and a lone track with no queue loops itself ("all" of a
+     one-song queue is that song); otherwise the ended state
+     (G-06). */
   onEnded() {
     this.setBuffering(false);
-    if (this.repeatOne && this.current) { this.replay(); return; }
+    if (this.repeatMode === 'one' && this.current) { this.replay(); return; }
     if (this.qIndex + 1 < this.queue.length) { this.playAt(this.qIndex + 1); return; }
+    if (this.repeatMode === 'all' && this.current) {
+      if (this.queue.length > 0) { this.playAt(0); return; }
+      this.replay(); return;
+    }
     this.enterEnded();
   },
   /* G-06: the ended state is a place — cover held, replay offered, and
@@ -663,7 +720,7 @@ const Player = {
     this._stopVideo();
     this.engine = null; this.queue = []; this.qIndex = -1; this.queueLabel = '';
     this.current = null;
-    this.repeatOne = false; this.ended = false;
+    this.repeatMode = 'off'; this.ended = false;
     this.setBuffering(false);
     this.closeStage();
     this.closeNowPlaying();
@@ -720,7 +777,7 @@ const Player = {
         : this.engine === 'audio' ? this.audio.paused
         : this.engine === 'video' && this.videoEl ? this.videoEl.paused : null,
       ytState: this.engine === 'yt' && this.ytReady ? this.yt.getPlayerState() : null,
-      repeatOne: this.repeatOne, ended: this.ended,
+      repeatMode: this.repeatMode, repeatOne: this.repeatMode === 'one', ended: this.ended,
       buffering: this.buffering, stageOpen: this.stageOpen,
       npOpen: this.npOpen, npContext: this.npContext, volume: this.volume,
       npLyricsOpen: this.npLyricsOpen, hasLyrics: !!this.lyricsEntry(),
@@ -728,6 +785,7 @@ const Player = {
   },
 };
 Player.syncDock(); /* idle at first paint: no track, no dock */
+Player.syncRepeat(); /* repeat faces paint their mode from first load */
 Player.audio.addEventListener('play', () => Player.setPlayingUI(true));
 Player.audio.addEventListener('pause', () => Player.setPlayingUI(false));
 Player.audio.addEventListener('ended', () => Player.onEnded());
@@ -751,7 +809,11 @@ $('btn-close').addEventListener('click', () => Player.close());
 $('btn-play2').addEventListener('click', () => Player.toggle());
 $('btn-next2').addEventListener('click', () => Player.next());
 $('btn-prev2').addEventListener('click', () => Player.prev());
-$('btn-repeat').addEventListener('click', () => Player.toggleRepeat());
+$('btn-repeat').addEventListener('click', () => Player.cycleRepeat());
+/* Dock repeat: guarded like the lyrics wiring — an older
+   index.html without the button leaves the path a no-op. */
+const barRepeatBtn = $('btn-bar-repeat');
+if (barRepeatBtn) barRepeatBtn.addEventListener('click', () => Player.cycleRepeat());
 $('btn-replay').addEventListener('click', () => Player.replay());
 $('player-cover').addEventListener('click', () => Player.openStage());
 $('player-title').addEventListener('click', () => Player.openStage());
@@ -761,7 +823,7 @@ $('stage-backdrop').addEventListener('click', () => Player.closeStage());
 $('btn-np-play').addEventListener('click', () => Player.toggle());
 $('btn-np-next').addEventListener('click', () => Player.next());
 $('btn-np-prev').addEventListener('click', () => Player.prev());
-$('btn-np-repeat').addEventListener('click', () => Player.toggleRepeat());
+$('btn-np-repeat').addEventListener('click', () => Player.cycleRepeat());
 $('btn-np-replay').addEventListener('click', () => Player.replay());
 $('btn-np-back10').addEventListener('click', () => Player.skipBy(-10));
 $('btn-np-fwd10').addEventListener('click', () => Player.skipBy(10));
