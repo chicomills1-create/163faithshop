@@ -875,8 +875,8 @@
           "art": "assets/img/label/gideon-vale.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/heartstrings-163FR-075.mp3"
           }
         },
         {
@@ -923,8 +923,8 @@
           "art": "assets/img/label/gideon-vale.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/still-small-voice-163FR-079.mp3"
           }
         },
         {
@@ -935,8 +935,8 @@
           "art": "assets/img/label/gideon-vale.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/one-hand-on-the-wall-163FR-080.mp3"
           }
         },
         {
@@ -947,8 +947,8 @@
           "art": "assets/img/label/gideon-vale.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/change-of-raiment-163FR-081.mp3"
           }
         },
         {
@@ -971,8 +971,20 @@
           "art": "assets/img/label/gideon-vale.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/ransomed-163FR-083.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-084",
+          "title": "I'm Coming to War With These Strings",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/im-coming-to-war-with-these-strings-163FR-084.mp3"
           }
         }
       ]
@@ -1495,8 +1507,8 @@
           "art": "assets/img/label/levi-hart.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/teach-my-hands-to-war-163FR-085-v1.mp3"
           }
         },
         {
@@ -1507,8 +1519,8 @@
           "art": "assets/img/label/levi-hart.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/teach-my-hands-to-war-163FR-085-v2.mp3"
           }
         },
         {
@@ -1586,8 +1598,8 @@
           "art": "assets/img/label/jubal-banks.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/the-seventh-time-163FR-086-v1.mp3"
           }
         },
         {
@@ -1598,8 +1610,8 @@
           "art": "assets/img/label/jubal-banks.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/the-seventh-time-163FR-086-v2.mp3"
           }
         },
         {
@@ -1610,8 +1622,8 @@
           "art": "assets/img/label/jubal-banks.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/i-will-give-you-rest-163FR-087-v1.mp3"
           }
         },
         {
@@ -1622,8 +1634,8 @@
           "art": "assets/img/label/jubal-banks.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/i-will-give-you-rest-163FR-087-v2.mp3"
           }
         },
         {
@@ -1634,8 +1646,8 @@
           "art": "assets/img/label/jubal-banks.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/look-unto-me-163FR-088-v1.mp3"
           }
         },
         {
@@ -1646,8 +1658,8 @@
           "art": "assets/img/label/jubal-banks.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/look-unto-me-163FR-088-v2.mp3"
           }
         },
         {
