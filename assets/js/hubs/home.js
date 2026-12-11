@@ -12,8 +12,8 @@
    pics, AI pics"), EXCEPT Shop, which carries the REAL Printful product
    photo — real product only, per the shop law.
    SLIDER + SHOWCASE data law: every slide/card is built from real
-   carried data (devotionals.json, listen-index.json artist art,
-   community feed.json testimonies, watch.json's own featured picks).
+carried data (devotionals.json, community feed.json testimonials,
+   watch.json's own featured picks).
    A data leg that fails drops its slide/card — nothing is fabricated
    to fill the rotation. Slide 1 (the house hero) is painted statically
    so first paint never waits on data.
@@ -36,7 +36,6 @@ const TILES = [
   { hub: 'people',    num: '01', name: 'THE PEOPLE', blurb: 'The Hall of Faith — their stories, words & films', film: 'assets/video/tile-people-loop.mp4', img: 'assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
  { hub: 'records',   num: '02', name: 'THE LABEL', blurb: '16:3 Faith Records — our own artists & releases', img: 'assets/img/label/malachi-amara-duo-cover-163.webp', alt: 'Malachi and Amara — 16:3 Faith Records duo cover' },
   { hub: 'watch',     num: '03', name: 'WATCH',     blurb: 'Films, series & teachings',    film: 'assets/video/loop-watch.mp4', img: 'assets/img/home/tile-watch.webp',     alt: 'A singer performing into a microphone under a golden spotlight' },
-  { hub: 'listen',    num: '04', name: 'LISTEN',    blurb: 'The Sanctuary — full songs',   film: 'assets/video/tile-listen-loop.mp4', img: 'assets/img/home/tile-listen.webp',    alt: 'A woman in headphones at a studio mixing console, eyes closed, lost in the music' },
   { hub: 'read',      num: '05', name: 'READ',      blurb: 'Bible, devotionals & the book', film: 'assets/video/loop-read.mp4', img: 'assets/img/home/tile-read.webp',     alt: 'A young woman with long braids reading an open book in warm window light' },
   { hub: 'pray',      num: '06', name: 'PRAY',      blurb: 'The Prayer Room',              film: 'assets/video/tile-pray-loop.mp4', img: 'assets/img/home/tile-pray.webp',      alt: 'A young man in a black hoodie praying by a window, hands open in golden light' },
   { hub: 'community', num: '07', name: 'COMMUNITY', blurb: 'Feed, testimonies & members',  film: 'assets/video/loop-community.mp4', img: 'assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food' },
@@ -288,17 +287,6 @@ function pickWord(devo) {
   const entries = Array.isArray(devo?.entries) ? devo.entries : [];
   return entries.filter((x) => x.date <= todayISO()).sort((a, b) => (a.date < b.date ? 1 : -1))[0] || null;
 }
-/* ONE-RULER CURE (2026-11-23, PLAYABLE-COUNT-ADJUDICATION): the one
-   visitor ruler is ROWS THAT PLAY — playableRows + morePlayable.
-   The pool field a.playable (unique recordings) renders nowhere as
-   a playable count. Same helper as hubs/listen.js. */
-const rowsPlayable = (a) => (a.playableRows || 0) + (a.morePlayable || 0);
-function pickArtists(listen) {
-  const eligible = (listen?.artists || []).filter((a) => a.art && rowsPlayable(a) > 0);
-  if (!eligible.length) return [null, null];
-  const i = dayIndex() % eligible.length;
-  return [eligible[i], eligible[(i + 1) % eligible.length]];
-}
 function pickTestimonies(feed) {
   const ts = (feed?.posts || []).filter((p) => p.type === 'testimony')
     .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
@@ -395,19 +383,17 @@ function startSlider(box) {
   play();
 }
 
-/* Build slides 2–5 (consult order: word → artist → testimony → film)
+/* Build slides 2–4 (consult order: word → testimony → film)
    and the showcase row from the carried data. Runs after first paint;
    the hero slide is already on screen. */
 async function fillShowcase(sliderBox, showBox) {
-  const [devo, listen, feed, watch] = await Promise.all([
+  const [devo, feed, watch] = await Promise.all([
     fetchJSON('assets/data/read/devotionals.json').catch(() => null),
-    fetchJSON('assets/data/listen-index.json').catch(() => null),
     fetchJSON('assets/data/community/feed.json').catch(() => null),
     fetchJSON('assets/data/watch.json').catch(() => null),
   ]);
   if (!sliderBox.isConnected) return;
   const word = pickWord(devo);
-  const [artist, artist2] = pickArtists(listen);
   const [testimony, testimony2] = pickTestimonies(feed);
   const [film, film2] = pickFilms(watch);
 
@@ -416,12 +402,6 @@ async function fillShowcase(sliderBox, showBox) {
     img: 'assets/img/home/word-slide.webp', alt: 'An open Bible on a wooden table in golden sanctuary light',
     kicker: "Today's Word — Read", head: esc(word.title), line: `“${excerpt(word.verse, 150)}” — ${word.reference} (KJV)`,
     cta: 'Read the Word', hub: 'read',
-  }));
-  if (artist) slides.push(slideEl({
-    img: artist.art, alt: `${artist.name} — official album artwork`,
-    kicker: 'Featured Artist — Listen', head: esc(artist.name),
-    line: `${artist.releases} releases · ${artist.songs} songs · ${rowsPlayable(artist)} playable — full songs, grouped by album.`,
-    cta: 'Open Listen', hub: 'listen',
   }));
   if (testimony) slides.push(slideEl({
     img: testimony.authorAvatar || 'assets/img/home/testimony-slide.webp', alt: 'The congregation in worship — raised hands in golden sanctuary light',
@@ -457,7 +437,6 @@ async function fillShowcase(sliderBox, showBox) {
       </span>
     </button>`;
   if (film2) cards.push(card({ img: film2.poster, alt: `${film2.title} — poster`, chip: 'Watch', title: film2.title, sub: excerpt(film2.description, 90), hub: 'watch' }));
-  if (artist2) cards.push(card({ img: artist2.art, alt: `${artist2.name} — official album artwork`, chip: 'Listen', title: artist2.name, sub: `${artist2.releases} releases · ${rowsPlayable(artist2)} playable`, hub: 'listen' }));
   if (testimony2) cards.push(card({ img: 'assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food', chip: 'Community', title: testimony2.authorName || 'From the wall', sub: excerpt(testimony2.body, 90), hub: 'community' }));
   if (word) cards.push(card({ img: 'assets/img/home/tile-read.webp', alt: 'A young woman with long braids reading an open book in warm window light', chip: 'Read', title: word.title, sub: `${word.reference} (KJV)`, hub: 'read' }));
   if (cards.length >= 2 && showBox.isConnected) {
