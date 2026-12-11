@@ -133,6 +133,12 @@
     <button type="button" id="btn-prev" aria-label="Previous track" hidden>⏮</button>
     <button type="button" id="btn-play" aria-label="Play" hidden>▶</button>
     <button type="button" id="btn-next" aria-label="Next track" hidden>⏭</button>
+    <!-- REPEAT (founder directive 2026-12-10 — Kairo parity): the
+         dock carries the same cycling repeat control as the Stage
+         and Now Playing faces, so the live mode (off / all / one)
+         is visible on the mini player too. Player.syncRepeat()
+         paints the mode on all three faces. -->
+    <button type="button" id="btn-bar-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
     <button type="button" id="btn-close" aria-label="Stop and clear the player" hidden>✕</button>
   </div>
   <!-- YouTube engine (PLAYER LAW: source = YouTube, face = cover + our
@@ -168,7 +174,7 @@
       <button type="button" id="btn-prev2" aria-label="Previous track" hidden>⏮</button>
       <button type="button" id="btn-play2" aria-label="Play">▶</button>
       <button type="button" id="btn-next2" aria-label="Next track" hidden>⏭</button>
-      <button type="button" id="btn-repeat" aria-label="Repeat this song" aria-pressed="false">↻<sup class="rep-one">1</sup></button>
+      <button type="button" id="btn-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
     </div>
     <div class="stage-queue" id="stage-queue" hidden>
       <h3 id="stage-queue-label">Up next</h3>
@@ -231,7 +237,7 @@
         <button type="button" id="btn-np-prev" aria-label="Previous track" hidden>⏮</button>
         <button type="button" id="btn-np-next" aria-label="Next track" hidden>⏭</button>
         <button type="button" id="btn-np-fwd10" aria-label="Skip forward 10 seconds"><sup class="skip-n">10</sup>⟳</button>
-        <button type="button" id="btn-np-repeat" aria-label="Repeat this song" aria-pressed="false">↻<sup class="rep-one">1</sup></button>
+        <button type="button" id="btn-np-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
       </div>
       <div class="np-volume">
         <svg class="np-vol-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
