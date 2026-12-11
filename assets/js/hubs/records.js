@@ -165,6 +165,14 @@ const ACTS = [
   { slug: 'barnabas-wells', billing: 'Barnabas Wells', catalog: '163FR-073', lane: 'Warm tenor R&B — sung to one person in the room', single: 'One Another', art: 'assets/img/label/barnabas-wells.webp' },
   { slug: 'chloe-bennett', billing: 'Chloe Bennett', catalog: '163FR-074', lane: 'Youth pop-R&B — the youngest voice, all morning light', single: 'Young and Believing', art: 'assets/img/label/chloe-bennett.webp' },
 { slug: 'gideon-vale', billing: 'Gideon Vale', catalog: '163FR-075', lane: 'Christian hip-hop — classical violin, bars like orders', single: 'Heartstrings', art: 'assets/img/label/gideon-vale.webp' },
+{ slug: 'aria-monroe', billing: 'Aria Monroe', catalog: '163FR-108', lane: 'EDM / Electronic — A dance-floor worshipper in the line of David', single: 'Timbrel and Harp', art: 'assets/img/label/aria-monroe.webp'},
+{ slug: 'otis-beaumont', billing: 'Otis Beaumont', catalog: '163FR-109', lane: 'Jazz / Blues — Tenor saxophone lead — the horn carries the praise', single: 'Sound of the Cornet', art: 'assets/img/label/otis-beaumont.webp'},
+{ slug: 'dinah-reyes', billing: 'Dinah Reyes', catalog: '163FR-110', lane: 'Jazz / Blues — Grand piano lead — the keys that drove the shadow out', single: 'Until the Shadow Left', art: 'assets/img/label/dinah-reyes.webp'},
+{ slug: 'theo-marchetti', billing: 'Theo Marchetti', catalog: '163FR-111', lane: 'Lo-Fi / Ambient — A light honeyed tenor singing over dusty felt-piano loops and vinyl crackle', single: 'Be Still', art: 'assets/img/label/theo-marchetti.webp'},
+{ slug: 'wren-ellison', billing: 'Wren Ellison', catalog: '163FR-112', lane: 'Lo-Fi / Ambient — A light honeyed voice singing lullabies that refuse to be weak', single: 'As a Child', art: 'assets/img/label/wren-ellison.webp'},
+{ slug: 'darius-osei', billing: 'Darius Osei', catalog: '163FR-113', lane: 'Spoken Word — A spoken-word artist whose instrument is the unaccompanied force of his own voice', single: 'Fire in My Bones', art: 'assets/img/label/darius-osei.webp'},
+{ slug: 'ambrose-keller', billing: 'Ambrose Keller', catalog: '163FR-114', lane: 'Rock / Alternative — Low spoken-sung night voice over washed-guitar texture, hooks opening like morning', single: 'Fail Not', art: 'assets/img/label/ambrose-keller.webp'},
+{ slug: 'iona-marlowe', billing: 'Iona Marlowe', catalog: '163FR-115', lane: 'Rock / Alternative — Calm spoken-sung verses, blooming hooks, guitar swells like weather over water', single: 'Through the Waters', art: 'assets/img/label/iona-marlowe.webp'}, },
 { slug: 'adaeze-okafor', billing: 'Adaeze Okafor', catalog: '163FR-100', lane: 'Afrobeats / Amapiano — Bright Nigerian female lead — quick melodic rap on the log drum, hooks for the whole room', single: 'Praise in the Dance', art: 'assets/img/label/adaeze-okafor.webp' },
 { slug: 'kwame-asante', billing: 'Kwame Asante', catalog: '163FR-101', lane: 'Afrobeats / Amapiano — Warm Ghanaian baritone-tenor — laid-back commanding rap in the deep pocket, hooks sung full', single: 'With All My Might', art: 'assets/img/label/kwame-asante.webp' },
 { slug: 'efua-mensah', billing: 'Efua Mensah', catalog: '163FR-102', lane: 'Afrobeats / Amapiano — Smooth Ghanaian alto — honest melodic rap through the heavy season, tender wide hooks', single: 'Garment of Praise', art: 'assets/img/label/efua-mensah.webp' },
@@ -869,7 +877,7 @@ const ROSTER_GENRES = [
   { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce'], cross: ['malachi-amara'] },
   { slug: 'worship', n: 'Worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.', acts: ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family'], cross: [] },
   { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord'], cross: [] },
-  { slug: 'roots-word', n: 'Roots & Word', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.', acts: ['elias-thorne', 'the-meridian-sound', 'ezra-the-scribe'], cross: ['sadie-lark'] },
+  { slug: 'roots-word', n: 'Roots & Word', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.', acts: ['elias-thorne', 'the-meridian-sound', 'ezra-the-scribe', 'otis-beaumont', 'dinah-reyes', 'darius-osei'], cross: ['sadie-lark'] },
 ];
 
 /* THE GRID (founder order 2026-12-10 — "a cool grid like Kairo, with
@@ -891,11 +899,14 @@ const SOUND_ACTS = {
   'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights'],
   'rnb-neo-soul': ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'hadassah-wynn', 'selah-brooks', 'tobias-kane', 'asher-blake', 'judah-cross', 'ruth-selene', 'talitha-grey', 'barnabas-wells', 'chloe-bennett', 'ezekiel-ford', 'mara-naomi', 'priscilla-aquila'],
   'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family'],
-  'jazz-blues': ['elias-thorne', 'the-meridian-sound'],
+  'jazz-blues': ['elias-thorne', 'the-meridian-sound', 'otis-beaumont', 'dinah-reyes'],
 'afrobeats-amapiano': ['adaeze-okafor', 'kwame-asante', 'efua-mensah'],
 'latin-reggaeton': ['mateo-delgado', 'lucia-herrera'],
 'pop': ['ivy-callahan', 'owen-beckett'],
-'edm-electronic': ['josiah-renn'],
+'edm-electronic': ['josiah-renn', 'aria-monroe'],
+'lofi-ambient': ['theo-marchetti', 'wren-ellison'],
+'spoken-word': ['darius-osei'],
+'rock-alternative': ['ambrose-keller', 'iona-marlowe'],
 };
 const soundActs = (g) => (SOUND_ACTS[g.slug] || []).filter((s) => hasPage(s));
 
