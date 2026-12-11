@@ -109,7 +109,7 @@ const ACTS = [
     chip: 'Signed to 16:3 Faith Records',
     /* The act's approved one-line bio, verbatim from ARTIST.md. */
     actBio: 'Malachi & Amara Grace — his verses, her voice, one anthem: the 16:3 sound, on 16:3 Faith Records.',
-    artistHash: '#/listen/malachi-amara',
+    artistHash: '#/records/malachi-amara',
     members: [
       {
         name: 'Malachi',
@@ -1292,7 +1292,7 @@ function featuredHtml(act) {
         ${act.members.map((m) => `<div class="rec-voicebio"><b>${esc(m.name)}</b><p>${esc(m.bio)}</p></div>`).join('')}
       </div>
       <div class="rec-actlinks">
-        <a class="rec-goldbtn" href="${esc(act.artistHash)}">Hear the duo in Listen <span>↗</span></a>
+        <a class="rec-goldbtn" href="${esc(act.artistHash)}">Hear the duo <span>↗</span></a>
         ${hasPage(act.slug) ? `<a class="rec-card-page" href="#/records/${esc(act.slug)}" data-artist-page="${esc(act.slug)}">Their page <span>↗</span></a>` : ''}
       </div>
     </div>
