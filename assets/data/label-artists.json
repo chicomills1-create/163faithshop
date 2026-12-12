@@ -1526,6 +1526,7 @@
         {
           "catalog": null,
           "title": "Higher Than I",
+          "producer": "block-party",
           "billing": "Levi Hart",
           "kind": "Single · 1 track",
           "art": "assets/img/label/levi-hart.webp",
@@ -1538,6 +1539,7 @@
         {
           "catalog": null,
           "title": "Higher Than I (Remix)",
+          "producer": "block-party",
           "billing": "Levi Hart",
           "kind": "Single · 1 track",
           "art": "assets/img/label/levi-hart.webp",
@@ -2092,6 +2094,7 @@
     {
       "catalog": "163FR-111",
       "title": "Be Still",
+      "producer": "rosin-and-ivory",
       "billing": "Theo Marchetti",
       "kind": "Single · 1 track",
       "art": "assets/img/label/theo-marchetti.webp",
@@ -2349,6 +2352,7 @@
     {
       "catalog": "163FR-119",
       "title": "My Lips Shall Praise Thee",
+      "producer": "mother-hattie",
       "billing": "Dario Mendoza",
       "kind": "Single · 1 track",
       "art": "assets/img/label/dario-mendoza.webp",
@@ -3045,6 +3049,7 @@
    {
     "catalog": "163FR-360",
     "title": "Called His Own",
+     "producer": "mother-hattie",
     "billing": "Of The Heavens",
     "kind": "Single · 1 track",
     "art": "assets/img/label/of-the-heavens.webp",
@@ -3083,5 +3088,39 @@
    }
   ]
  }
+    ],
+  "producers": [
+    {
+      "slug": "block-party",
+      "name": "Block Party",
+      "lane": "Hip-Hop / Trap — the hard chair",
+      "catchphrase": "We going hard on this one.",
+      "portrait": "assets/img/label/producers/block-party.webp",
+      "bio": "Block Party is the flagship producer of 16:3 Faith Records — the hard chair. His records open at full voice: the beat first, the testimony loud, no shrinking. He produces the label's hip-hop and every hard-register record the house makes.",
+      "sound": "Hard drums, militant strings, piano played as a weapon — production that treats every record like a battle report and a praise break at the same time.",
+      "sounds": ["hip-hop-trap"]
+    },
+      {
+        "slug": "mother-hattie",
+        "name": "Mother Hattie",
+        "lane": "R&B / Neo-Soul — the feel chair",
+      "catchphrase": "We gon' feel this one.",
+      "portrait": "assets/img/label/producers/mother-hattie.webp",
+      "bio": "Mother Hattie is Hattie Mae Tolliver, the church mother of 16:3 Faith Records and the label's feel chair. Decades at the piano nobody thanked her for — now her name is on the door. Her records open warm and unhurried, in her own voice, and they are built to touch somebody.",
+      "sound": "Rhodes and Hammond warmth, soul and ballad production — melody first, feelings on the table, nothing rushed.",
+      "sounds": ["rnb-neo-soul"]
+    },
+      {
+        "slug": "rosin-and-ivory",
+        "name": "Rosin & Ivory",
+      "lane": "Worship · Choir · Jazz — the melodic chair",
+      "catchphrase": "We gon' lift Him up.",
+      "portrait": "assets/img/label/producers/rosin-and-ivory.webp",
+      "bio": "Rosin & Ivory is the studio name of Nathaniel Beale, the house arranger of 16:3 Faith Records. He came up the conservatory road and the church road at the same time, and became the arranger both rooms called. When his low voice opens a record, close and quiet, the listener already knows: this one is going up.",
+      "sound": "Strings and keys — arrangements that lift: worship, choir, jazz and the label's quietest records, with space treated as an instrument.",
+      "sounds": ["worship", "gospel-choir", "jazz-blues", "lofi-ambient"]
+    }
+    
+    
 ]
 }
