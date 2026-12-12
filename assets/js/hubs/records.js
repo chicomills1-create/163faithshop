@@ -205,6 +205,7 @@ const ACTS = [
 { slug: 'julian-ashe', billing: 'Julian Ashe', catalog: '163FR-137', lane: 'R&B / Neo-Soul — Silk tenor — legato croon, falsetto breaks', single: 'Better Than Life', art: 'assets/img/label/julian-ashe.webp'},
 { slug: 'cyrus-delacroix', billing: 'Cyrus Delacroix', catalog: '163FR-138', lane: 'Jazz / Blues — Weathered growl-baritone — trumpet played as a weapon', single: 'Rally to the Sound', art: 'assets/img/label/cyrus-delacroix.webp'},
 { slug: 'seth-rowan', billing: 'Seth Rowan', catalog: '163FR-139', lane: 'Lo-Fi / Ambient — ZERO register — whisper-close honeyed tenor', single: 'Stayed on Thee', art: 'assets/img/label/seth-rowan.webp'},
+{ slug: 'of-the-heavens', billing: 'Of The Heavens', catalog: '163FR-360', lane: 'Worship / R&B — Sister duo — one voice grounds, one soars, harmony is the signature', single: 'Called His Own', art: 'assets/img/label/of-the-heavens.webp'},
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
@@ -898,7 +899,7 @@ const GENRES = [
    that is not there; counts are counted from what renders. */
 const ROSTER_GENRES = [
   { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson'], cross: [] },
-  { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'dario-mendoza', 'althea-simmons', 'julian-ashe'], cross: ['malachi-amara'] },
+  { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'dario-mendoza', 'althea-simmons', 'julian-ashe'], cross: ['malachi-amara', 'of-the-heavens'] },
   { slug: 'worship', n: 'Worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.', acts: ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield', 'samuel-whitaker'], cross: [] },
   { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'], cross: [] },
   { slug: 'roots-word', n: 'Roots & Word', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.', acts: ['elias-thorne', 'the-meridian-sound', 'ezra-the-scribe', 'otis-beaumont', 'dinah-reyes', 'darius-osei', 'odessa-merritt', 'cyrus-delacroix'], cross: ['sadie-lark'] },
@@ -922,7 +923,7 @@ const SOUND_ACTS = {
   'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson'],
   'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'],
   'rnb-neo-soul': ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'hadassah-wynn', 'selah-brooks', 'tobias-kane', 'asher-blake', 'judah-cross', 'ruth-selene', 'talitha-grey', 'barnabas-wells', 'chloe-bennett', 'ezekiel-ford', 'mara-naomi', 'priscilla-aquila', 'dario-mendoza', 'althea-simmons', 'julian-ashe'],
-  'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield', 'samuel-whitaker'],
+  'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield', 'samuel-whitaker', 'of-the-heavens'],
   'jazz-blues': ['elias-thorne', 'the-meridian-sound', 'otis-beaumont', 'dinah-reyes', 'cyrus-delacroix'],
 'afrobeats-amapiano': ['adaeze-okafor', 'kwame-asante', 'efua-mensah', 'naledi-khumalo', 'tunde-adeyemi'],
 'latin-reggaeton': ['mateo-delgado', 'lucia-herrera', 'valentina-rojas', 'andres-paula-leon'],
