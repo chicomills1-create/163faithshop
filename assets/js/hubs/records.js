@@ -866,17 +866,17 @@ const VALUES = [
    the sounds this label is building toward. Presentation only: the
    wall of tiles is now one list + one detail panel. */
 const GENRES = [
-  { n: 'HIP-HOP / TRAP', mini: '808S / BARS', accent: '#d4af37', description: 'Raw honesty over hard drums. Your testimony does not need to whisper.', select: 'Hip-Hop / Rap / Trap', slug: 'hip-hop-trap', art: 'assets/img/label/sounds/sound-hip-hop-trap.webp', shelf: 'hip-hop' },
-  { n: 'GOSPEL / CHOIR', mini: 'SOUL / POWER', accent: '#e8c36d', description: 'Voices together. A full-room kind of joy, built from the traditions that move generations.', select: 'Gospel / Choir', slug: 'gospel-choir', art: 'assets/img/label/sounds/sound-gospel-choir.webp', shelf: 'choir-harmony' },
-  { n: 'R&B / NEO-SOUL', mini: 'GROOVE / FEELING', accent: '#c9a227', description: 'Real love, real questions and real hope, carried by melody, warmth and the pocket.', select: 'R&B / Neo-Soul', slug: 'rnb-neo-soul', art: 'assets/img/label/sounds/sound-rnb-neo-soul.webp', shelf: 'rnb-soul' },
-  { n: 'WORSHIP', mini: 'HEART / PRAISE', accent: '#f3d27a', description: 'Space for the quiet prayer and the loud declaration — and everything in between.', select: 'Worship', slug: 'worship', art: 'assets/img/label/sounds/sound-worship.webp', shelf: 'worship' },
+  { n: 'HIP-HOP / TRAP', mini: '808S / BARS', accent: '#d4af37', description: 'Raw honesty over hard drums. Your testimony does not need to whisper.', select: 'Hip-Hop / Rap / Trap', slug: 'hip-hop-trap', art: 'assets/img/label/sounds/sound-hip-hop-trap.webp', shelf: 'hip-hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.' },
+  { n: 'GOSPEL / CHOIR', mini: 'SOUL / POWER', accent: '#e8c36d', description: 'Voices together. A full-room kind of joy, built from the traditions that move generations.', select: 'Gospel / Choir', slug: 'gospel-choir', art: 'assets/img/label/sounds/sound-gospel-choir.webp', shelf: 'choir-harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.' },
+  { n: 'R&B / NEO-SOUL', mini: 'GROOVE / FEELING', accent: '#c9a227', description: 'Real love, real questions and real hope, carried by melody, warmth and the pocket.', select: 'R&B / Neo-Soul', slug: 'rnb-neo-soul', art: 'assets/img/label/sounds/sound-rnb-neo-soul.webp', shelf: 'rnb-soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.' },
+  { n: 'WORSHIP', mini: 'HEART / PRAISE', accent: '#f3d27a', description: 'Space for the quiet prayer and the loud declaration — and everything in between.', select: 'Worship', slug: 'worship', art: 'assets/img/label/sounds/sound-worship.webp', shelf: 'worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.' },
   { n: 'AFROBEATS / AMAPIANO', mini: 'RHYTHM / ROOTS', accent: '#b8912f', description: 'Global rhythm with joy, bounce and soul. Bring the sound of where you come from.', select: 'Afrobeats / Amapiano', slug: 'afrobeats-amapiano', art: 'assets/img/label/sounds/sound-afrobeats-amapiano.webp' },
   { n: 'LATIN / REGGAETÓN', mini: 'FUEGO / FE', accent: '#d9b45b', description: 'Heart, heritage and movement. Spanish, English, both — or your own language.', select: 'Latin / Reggaetón', slug: 'latin-reggaeton', art: 'assets/img/label/sounds/sound-latin-reggaeton.webp' },
   { n: 'ROCK / ALTERNATIVE', mini: 'GUITARS / GRIT', accent: '#a8873a', description: 'Turn up the distortion. Tell the truth. Sing through the struggle.', select: 'Rock / Alternative', slug: 'rock-alternative', art: 'assets/img/label/sounds/sound-rock-alternative.webp' },
   { n: 'COUNTRY / FOLK', mini: 'STORY / STRINGS', accent: '#e3c878', description: 'Every road has a story. Acoustic honesty and big-hearted songwriting belong here.', select: 'Country / Folk', slug: 'country-folk', art: 'assets/img/label/sounds/sound-country-folk.webp' },
   { n: 'POP', mini: 'HOOKS / HEART', accent: '#caa93f', description: 'Huge melodies, bright energy, unashamed meaning. Make something the whole world can sing.', select: 'Pop', slug: 'pop', art: 'assets/img/label/sounds/sound-pop.webp' },
   { n: 'EDM / ELECTRONIC', mini: 'FREQUENCY / LIGHT', accent: '#9a7f2c', description: 'Electronic pulse. Festival-sized moments. Sound design without limits.', select: 'EDM / Electronic', slug: 'edm-electronic', art: 'assets/img/label/sounds/sound-edm-electronic.webp' },
-  { n: 'JAZZ / BLUES', mini: 'BRASS / SOUL', accent: '#dfc06a', description: 'Improvisation, legacy, musicianship and feeling in every note.', select: 'Jazz / Blues', slug: 'jazz-blues', art: 'assets/img/label/sounds/sound-jazz-blues.webp', shelf: 'roots-word' },
+  { n: 'JAZZ / BLUES', mini: 'BRASS / SOUL', accent: '#dfc06a', description: 'Improvisation, legacy, musicianship and feeling in every note.', select: 'Jazz / Blues', slug: 'jazz-blues', art: 'assets/img/label/sounds/sound-jazz-blues.webp', shelf: 'roots-word', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.' },
   { n: 'LO-FI / AMBIENT', mini: 'STILL / DEEP', accent: '#bfa04a', description: 'For late nights, quiet minds and the spaces between words.', select: 'Lo-Fi / Ambient', slug: 'lofi-ambient', art: 'assets/img/label/sounds/sound-lofi-ambient.webp' },
   { n: 'SPOKEN WORD', mini: 'VOICE / TRUTH', accent: '#eed289', description: 'Poetry, testimony and the power of a voice that refuses to be invisible.', select: 'Spoken Word', slug: 'spoken-word' },
   { n: 'METAL / HARDCORE', mini: 'HEAVY / HOPE', accent: '#8f7124', description: 'Big sound, honest battles. Even the heaviest music can carry light.', select: 'Metal / Hardcore', slug: 'metal-hardcore' },
@@ -1274,6 +1274,8 @@ const CSS = `
 .rec-railcard div{padding:10px 12px}
 .rec-railcard b{display:block;font-size:13px;color:var(--bone);line-height:1.3}
 .rec-railcard span{display:block;margin-top:3px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.rec-scard-play{margin-top:8px}
+.rec-scard-artist .rec-notplay{display:block;margin-top:8px}
 @media(max-width:480px){.rec-rail{grid-template-columns:repeat(2,1fr)}.rec-railcard img{height:132px}.rec-ap-art{border-radius:14px}}
 /* ——— album pages (The One + 163 Faith Christmas, packet 2026-12-06) ——— */
 .rec-alb-card{display:grid;grid-template-columns:104px 1fr;gap:16px;border:1px solid var(--gold-dim);border-radius:18px;background:linear-gradient(150deg,#141003,#070707 70%);padding:16px;margin-top:14px;cursor:pointer}
@@ -1620,8 +1622,15 @@ function renderArtistPage(root, { player } = {}, page) {
        page gets the plain label back button. */
     let fromGenre = null;
     try { fromGenre = sessionStorage.getItem('rec-from-genre'); } catch { fromGenre = null; }
-    const gBack = fromGenre ? ROSTER_GENRES.find((g) => g.slug === fromGenre) : null;
-    if (gBack) {
+    const gSound = fromGenre ? GENRES.find((g) => g.slug === fromGenre) : null;
+    const gBack = !gSound && fromGenre ? ROSTER_GENRES.find((g) => g.slug === fromGenre) : null;
+    if (gSound) {
+      back.textContent = '← ' + gSound.n;
+      back.addEventListener('click', () => {
+        try { sessionStorage.removeItem('rec-from-genre'); } catch { /* private mode */ }
+        location.hash = '#/records/sound/' + gSound.slug;
+      });
+    } else if (gBack) {
       back.textContent = '← ' + gBack.n;
       back.addEventListener('click', () => {
         try { sessionStorage.removeItem('rec-from-genre'); } catch { /* private mode */ }
@@ -1836,6 +1845,83 @@ function flagshipOf(page) {
   return rel ? { src: rel.play.src, title: rel.title, sub: rel.billing || page.name } : null;
 }
 
+/* ================= SOUND VIEWS (genre-first) =================
+   One view for every populated sound, keyed on GENRES. Membership
+   is soundActs(g) — the exact list the grid chip counts — so chip
+   count, view header count and rendered cards agree by
+   construction. Cards are the railcard anatomy (the founder's
+   two-up pattern) extended with the flagship play chip where a
+   master is live; an act with no live master shows the honest
+   not-yet state and still opens its page. Secondary members
+   (SOUND_SECONDARY) render in the "Also in this sound" rail. */
+function soundArtistCardHtml(page) {
+  const flag = flagshipOf(page);
+  return `
+  <article class="rec-railcard rec-scard-artist" data-artist-page="${esc(page.slug)}" role="link" tabindex="0" aria-label="Open ${esc(page.name)} — their page">
+    <img loading="lazy" src="${esc(page.portrait)}" alt="" onerror="this.remove()">
+    <div><b>${esc(page.name)}</b><span>${esc(page.catalog)}</span>
+    ${flag
+      ? `<button type="button" class="rec-playbtn rec-scard-play" data-play-src="${esc(flag.src)}" data-play-title="${esc(flag.title)}" data-play-sub="${esc(flag.sub)}">▶ Play — &ldquo;${esc(flag.title)}&rdquo;</button>`
+      : `<span class="rec-notplay"><span class="dot"></span>Not yet playable</span>`}
+    </div>
+  </article>`;
+}
+
+function soundPageHtml(g) {
+  const all = soundActs(g).map((s) => pagesDoc.artists.find((a) => a.slug === s)).filter(Boolean);
+  const sec = new Set(secondaryOf(g));
+  const main = all.filter((a) => !sec.has(a.slug));
+  const cross = all.filter((a) => sec.has(a.slug));
+  return `
+    <button type="button" class="rec-back" data-back>← The Label</button>
+    <section class="rec-gview-head reveal" aria-label="${esc(g.n)}">
+      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
+      <h1>${esc(g.n)}</h1>
+      <p class="rec-gview-tag">${esc(g.tag || g.mini)}</p>
+      <p class="rec-gview-count">${all.length} artist${all.length === 1 ? '' : 's'} carry this sound</p>
+    </section>
+    <div class="rec-rail rec-sview-grid">${main.map(soundArtistCardHtml).join('')}</div>
+    ${cross.length ? `<p class="rec-grail-head">Also in this sound</p>
+    <div class="rec-rail">${cross.map(soundArtistCardHtml).join('')}</div>` : ''}
+    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
+}
+
+function renderSoundPage(root, { player } = {}, g) {
+  document.title = g.n + ' — The Label — 163 Faith';
+  root.classList.add('rec');
+  root.innerHTML = soundPageHtml(g);
+  const back = root.querySelector('[data-back]');
+  if (back) back.addEventListener('click', () => {
+    try { sessionStorage.setItem('rec-scroll', 'rec-sound'); } catch { /* private mode */ }
+    location.hash = '#/records';
+  });
+  root.querySelectorAll('[data-artist-page]').forEach((el) => {
+    const go = () => {
+      try { sessionStorage.setItem('rec-from-genre', g.slug); } catch { /* private mode */ }
+      location.hash = '#/records/' + el.dataset.artistPage;
+    };
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-play-src]')) return;
+      go();
+    });
+    if (el.getAttribute('role') === 'link') el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  });
+  root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
+    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
+  }));
+  if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  window.__records = {
+    ready: true,
+    view: 'sound:' + g.slug,
+    pages: pagesDoc ? pagesDoc.artists.length : 0,
+    acts: ACTS.length,
+    releases: RELEASES.length,
+    genres: GENRES.length,
+  };
+}
+
 function genreCardHtml(genre, gi) {
   const acts = genreActs(genre);
   /* The poster fan: up to five of the shelf's real faces, full
@@ -1966,6 +2052,15 @@ export async function render(root, { player } = {}) {
   const album = slug ? ALBUMS.find((a) => a.slug === slug) : null;
   if (album) { renderAlbumPage(root, { player }, album); return; }
   pagesDoc = await loadArtistPages();
+  /* Sound views — #/records/sound/<genre-slug>. The 'sound'
+     segment is a reserved namespace of its own, checked before the
+     artist lookup like the others; membership is soundActs(), so
+     an unpopulated sound never opens a view — it falls through to
+     the hub, where its card keeps the select + detail behavior. */
+  if (slug === 'sound' && sub) {
+    const g = GENRES.find((x) => x.slug === sub);
+    if (g && soundActs(g).length) { renderSoundPage(root, { player }, g); return; }
+  }
   /* Genre browse — #/records/genre/<genre-slug>. The literal
      'genre' segment is a reserved namespace of its own: it is
      checked before the artist lookup (the same reason albums win
