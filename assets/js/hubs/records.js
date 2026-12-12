@@ -72,7 +72,7 @@
    from The Label") as portrait cards. A release plays only when its
    data play field says playable and carries a src — through the
    house Player's direct-file call, player.play({title, sub, src}),
-   the mechanism Listen uses for file tracks. No second player, no
+   the mechanism the house Player uses for file tracks. No second player, no
    fake play buttons. If the data file cannot be loaded, the hub
    renders exactly as the redesign built it and an artist-page hash
    falls back to the hub — fail-soft, never a blank page. */
@@ -574,10 +574,10 @@ const RELEASES = [
     state: 'playable',
      src: 'assets/audio/16-3-god-so-loved-163FR-001.mp3',
     /* LANDING WIRING STEP (named, per packet): this card flips to
-       playable only when the Listen single landing's audio file is
+       playable only when the original single landing's audio file is
        live in the repo at assets/audio/16-3-god-so-loved-163FR-001.mp3 AND the
-       play control is wired exactly as that landing wired it in
-       Listen (the house player pattern). Until both are verified on
+       play control is wired exactly as that landing wired it
+       (the house player pattern). Until both are verified on
        served bytes, this card stays NOT YET PLAYABLE — see
        LANDING.md step R-2. No play control is rendered before then. */
     note: 'Malachi\u2019s single — his verses, Amara on the hook. The moment that audio is live on this site, this card plays it too.',
@@ -818,7 +818,7 @@ function albumRows(album) {
    { state: 'playable', src } renders a real play control wired to
    the house Player; anything else renders NOT YET PLAYABLE. The
    duo's single flips by a named landing step that sets its play
-   field once the Listen single wiring is verified live — never by
+   field once the single wiring is verified live — never by
    implication, never by editing this module. */
 const ARTIST_DATA_URL = 'assets/data/label-artists.json';
 let pagesDoc = null;
