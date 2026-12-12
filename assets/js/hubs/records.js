@@ -580,7 +580,7 @@ const RELEASES = [
        Listen (the house player pattern). Until both are verified on
        served bytes, this card stays NOT YET PLAYABLE — see
        LANDING.md step R-2. No play control is rendered before then. */
-    note: 'Malachi\u2019s single — his verses, Amara on the hook. Its Listen release lands first; the moment that audio is live on this site, this card plays it too.',
+    note: 'Malachi\u2019s single — his verses, Amara on the hook. The moment that audio is live on this site, this card plays it too.',
   },
   {
     catalog: '163FR-005',
