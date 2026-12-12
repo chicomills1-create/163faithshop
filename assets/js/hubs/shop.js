@@ -316,7 +316,7 @@ function injectCss() {
    in the markup, fixed + inset 0 inside an overflow-hidden shell, so
    it can never add a pixel of scroll. The drift is barely perceptible
    and dies under prefers-reduced-motion; phones get a fainter, still
-   layer (their dead space is minimal). Same system as the Listen
+   layer (their dead space is minimal). Same system as the house's first atmosphere
    pilot (.lsn-atmo), geared to this hub's own art. */
 .sh-atmo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#050505}
 .sh-atmo::before{content:"";position:absolute;inset:-48px;background:url('assets/video/film-shop-poster.webp') center 40%/cover no-repeat;opacity:.14;filter:blur(9px) brightness(.55) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);animation:shAtmoDrift 90s ease-in-out infinite alternate}
