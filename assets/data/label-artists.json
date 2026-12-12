@@ -3015,6 +3015,73 @@
     }
    }
   ]
+ 
+},
+ {
+  "slug": "of-the-heavens",
+  "name": "Of The Heavens",
+  "catalog": "163FR-360",
+  "lane": "Worship / R&B — Sister duo",
+  "portrait": "assets/img/label/of-the-heavens.webp",
+  "bio": "Of The Heavens — sisters Nalani and Nevaeh Mills, daughters of Pastor Chico Mills, singing one sound in two voices: one grounds, one soars. Signed to 16:3 Faith Records.",
+  "identity": "A sister duo on 16:3 Faith Records — two voices woven into one sound, carrying the house's heart.",
+  "story": "Nalani and Nevaeh Mills are sisters — and the daughters of Pastor Chico Mills, the house's pastor and the label's founder. Raised around this ministry's music, they sing the way sisters sing: one voice low and warm underneath, one voice bright and soaring above, meeting in a harmony neither could carry alone. Their sound is worship and R&B at the tender center of the house — heart-forward, unhurried, and unmistakably one sound in two voices.",
+  "sound": "Sister-harmony worship / R&B in the ZERO register: a warm honeyed alto grounding the verses and the low harmony, a clear bright soprano carrying the high harmony and the bridges, the lead swapping song to song so both sisters front the record. Piano and strings close, synth-doubled hooks, intensity from texture and register — never grit, never belting. One record on the debut goes hard the house way: a driving pocket and two voices standing unshaken.",
+  "scripture": {
+   "ref": "Psalm 68:25",
+   "text": "The singers went before, the players on instruments followed after; among them were the damsels playing with timbrels.",
+   "translation": "KJV"
+  },
+  "members": [
+   {
+    "name": "Nalani Mills"
+   },
+   {
+    "name": "Nevaeh Mills"
+   }
+  ],
+  "single": "Called His Own",
+  "releases": [
+   {
+    "catalog": "163FR-360",
+    "title": "Called His Own",
+    "billing": "Of The Heavens",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/of-the-heavens.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   },
+   {
+    "catalog": "163FR-360",
+    "title": "Sing, O Heavens",
+    "billing": "Of The Heavens",
+    "kind": "Album · \"Sing, O Heavens\"",
+    "art": "assets/img/label/of-the-heavens.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    },
+    "tracks": [
+     {"n": 0, "title": "Intro", "bookend": "spoken — voiced by Pastor Chico Mills (the founder, their father), in his own voice; not a song"},
+     {"n": 1, "title": "Sing, O Heavens", "anchor": "Isaiah 49:13", "producer": "Rosin & Ivory"},
+     {"n": 2, "title": "He Will Joy Over Thee", "anchor": "Zephaniah 3:17", "producer": "Mother Hattie"},
+     {"n": 3, "title": "Called His Own", "anchor": "1 John 3:1", "producer": "Mother Hattie", "note": "the lead single — also released as the single above"},
+     {"n": 4, "title": "Having Done All, Stand", "anchor": "Ephesians 6:13", "producer": "Block Party"},
+     {"n": 5, "title": "When We Began to Sing", "anchor": "2 Chronicles 20:22", "producer": "Block Party", "feature": "Gideon Vale"},
+     {"n": 6, "title": "Still Waters", "anchor": "Psalm 23:2", "producer": "Rosin & Ivory", "feature": "Silas Reed (soft register only)"},
+     {"n": 7, "title": "His Song in the Night", "anchor": "Psalm 42:8", "producer": "Mother Hattie", "feature": "Micah Sterling (piano)"},
+     {"n": 8, "title": "Great Is Thy Faithfulness", "anchor": "Lamentations 3:22–23", "producer": "Mother Hattie"},
+     {"n": 9, "title": "Miriam's Song", "anchor": "Exodus 15:21", "producer": "Rosin & Ivory"},
+     {"n": 10, "title": "The Heavens Declare", "anchor": "Psalm 19:1", "producer": "Rosin & Ivory"},
+     {"n": 11, "title": "My Father, Our Pastor", "anchor": "Joshua 24:15", "bonus": true, "note": "bonus track (founder-ordered 2026-12-11) — the sisters singing about their dad, Pastor Chico Mills"},
+     {"n": 12, "title": "Outro", "bookend": "spoken — voiced by the sisters' mom, in her own voice; a closing blessing; not a song"}
+    ]
+   }
+  ]
  }
 ]
 }
