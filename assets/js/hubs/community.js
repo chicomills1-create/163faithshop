@@ -990,7 +990,7 @@ function railHtml() {
       ${link('saved', '⚑', 'Saved Posts', signin)}
       ${hub('give', '✚', 'Give')}
       ${hub('watch', '▶', 'Watch')}
-      ${hub('listen', '♪', 'Listen')}
+      ${hub('records', '♪', 'Label')}
       ${hub('read', '✞', 'Read')}
       ${S.groups.slice(0, 3).map((g) => `<button type="button" class="bk-rlink" data-view="groups"><span class="bk-gcover">${esc(initials(g.name))}</span><span>${esc(g.name)}</span></button>`).join('')}
     </nav>
@@ -1103,7 +1103,7 @@ function rotationHtml() {
       <button type="button" class="bk-rot-door" data-hubgo="listen" aria-label="Explore the Listen hub — the sanctuary music page"></button>
       <button type="button" class="bk-rotrow" data-hubgo="pray"><span class="tt"><strong>THE PRAYER ROOM</strong><small>Bring what you carry.</small></span><span class="arr">↗</span></button>
       <button type="button" class="bk-rotrow" data-view="testimonies"><span class="tt"><strong>STILL STANDING</strong><small>Stories from the family.</small></span><span class="arr">↗</span></button>
-      <button type="button" class="bk-goldbtn" data-hubgo="listen">EXPLORE THE LISTEN HUB ↗</button></section>`;
+      <button type="button" class="bk-goldbtn" data-hubgo="records">EXPLORE THE LABEL ↗</button></section>`;
 
 }
 /* COMMUNITY PASS 2026-11-24 (Part B): factored out of sideHtml for the phone feed interleave. */
@@ -2255,8 +2255,8 @@ function presentsCardHtml(e) {
     <div class="bk-pv-stage" data-pvstage>${poster}
       <button type="button" class="bk-pv-tap" data-pvtap aria-label="Play ${esc(e.title)} with sound"><span class="bk-pv-glyph">▶</span></button>
       <button type="button" class="bk-pv-snd${pvSoundOn ? ' on' : ''}" data-pvsnd aria-pressed="${pvSoundOn ? 'true' : 'false'}" aria-label="${pvSoundOn ? 'Sound on — tap to mute the feed' : 'Sound off — tap to unmute the feed'}" title="Feed sound"><svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.7a4.6 4.6 0 010 6.6M19 6.2a8.2 8.2 0 010 11.6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
-      <div class="bk-pv-end"><div><span class="bk-badge bk-badge-presents">16:3 FAITH PRESENTS</span><h4>Keep watching the house</h4><p>That presentation has ended. The house has more — films and features in Watch, the full songbook in Listen.</p><div class="bk-pv-doors"><button type="button" class="bk-pv-door" data-hubgo="watch">OPEN WATCH ↗</button><button type="button" class="bk-pv-door" data-hubgo="listen">OPEN LISTEN ↗</button></div></div></div>
-      <div class="bk-pv-fail"><div><span class="bk-badge bk-badge-presents">16:3 FAITH PRESENTS</span><h4>This one won't play here just now</h4><p>The stream didn't answer inside the wall. It lives in the house libraries — open one and keep going.</p><div class="bk-pv-doors"><button type="button" class="bk-pv-door" data-hubgo="watch">OPEN WATCH ↗</button><button type="button" class="bk-pv-door" data-hubgo="listen">OPEN LISTEN ↗</button></div></div></div>
+      <div class="bk-pv-end"><div><span class="bk-badge bk-badge-presents">16:3 FAITH PRESENTS</span><h4>Keep watching the house</h4><p>That presentation has ended. The house has more — films and features in Watch, the full songbook on the Label.</p><div class="bk-pv-doors"><button type="button" class="bk-pv-door" data-hubgo="watch">OPEN WATCH ↗</button><button type="button" class="bk-pv-door" data-hubgo="records">OPEN THE LABEL ↗</button></div></div></div>
+      <div class="bk-pv-fail"><div><span class="bk-badge bk-badge-presents">16:3 FAITH PRESENTS</span><h4>This one won't play here just now</h4><p>The stream didn't answer inside the wall. It lives in the house libraries — open one and keep going.</p><div class="bk-pv-doors"><button type="button" class="bk-pv-door" data-hubgo="watch">OPEN WATCH ↗</button><button type="button" class="bk-pv-door" data-hubgo="records">OPEN THE LABEL ↗</button></div></div></div>
     </div>
   </article>`;
 }
