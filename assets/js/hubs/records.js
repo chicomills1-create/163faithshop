@@ -189,6 +189,14 @@ const ACTS = [
 { slug: 'ethan-alden', billing: 'Ethan Alden', catalog: '163FR-121', lane: 'Pop — A feather-light tenor with a song in his mouth he didn\'t write', single: 'The Song He Gave Me', art: 'assets/img/label/ethan-alden.webp'},
 { slug: 'clara-jude', billing: 'Clara & Jude Winslow', catalog: '163FR-122', lane: 'Pop — A sister and brother who learned harmony at the same kitchen table', single: 'Magnify With Me', art: 'assets/img/label/clara-jude.webp'},
 { slug: 'hannah-whitfield', billing: 'Hannah Whitfield', catalog: '163FR-123', lane: 'Worship — A worship leader with one desire on the record', single: 'One Thing', art: 'assets/img/label/hannah-whitfield.webp'},
+{ slug: 'samuel-whitaker', billing: 'Samuel Whitaker', catalog: '163FR-124', lane: 'Worship — A grey-headed worship pastor in his eighth decade, still planting, still singing', single: 'Still Fruitful', art: 'assets/img/label/samuel-whitaker.webp'},
+{ slug: 'the-upper-room-choir', billing: 'The Upper Room Choir', catalog: '163FR-125', lane: 'Choir & Harmony — A full church choir that sings like a procession', single: 'Bless Ye God', art: 'assets/img/label/the-upper-room-choir.webp'},
+{ slug: 'the-solano-family', billing: 'The Solano Family', catalog: '163FR-126', lane: 'Choir & Harmony — A mother, a father, and their two grown children singing around one piano the way they learned at one table', single: 'Singing With Grace', art: 'assets/img/label/the-solano-family.webp'},
+{ slug: 'naledi-khumalo', billing: 'Naledi Khumalo', catalog: '163FR-127', lane: 'Afrobeats / Amapiano — Hushed South African alto-soprano — breathy confessional spoken-rap deep in the log-drum pocket, hooks floating up like morning', single: 'Never Left Me', art: 'assets/img/label/naledi-khumalo.webp'},
+{ slug: 'tunde-adeyemi', billing: 'Tunde Adeyemi', catalog: '163FR-128', lane: 'Afrobeats / Amapiano — Urgent Nigerian tenor — double-time melodic rap testimony, Yoruba praise woven in, glad wide hooks', single: 'Great Things', art: 'assets/img/label/tunde-adeyemi.webp'},
+{ slug: 'valentina-rojas', billing: 'Valentina Rojas', catalog: '163FR-129', lane: 'Latin / Reggaetón — Dominican female MC — hard Spanish-led dembow rap lead, fierce and commanding, anthemic sung hooks', single: 'No Spirit of Fear', art: 'assets/img/label/valentina-rojas.webp'},
+{ slug: 'andres-paula-leon', billing: 'Andrés & Paula León', catalog: '163FR-130', lane: 'Latin / Reggaetón — Married duo — his warm melodic rap traded line-for-line with her bright sung leads, harmony hooks together', single: 'Joined Together', art: 'assets/img/label/andres-paula-leon.webp'},
+{ slug: 'lorene-calloway', billing: 'Lorene Calloway', catalog: '163FR-131', lane: 'Country / Folk — Elder Appalachian alto — smoky storyteller verses, dulcimer-led, family-harmony hooks', single: 'Still Telling', art: 'assets/img/label/lorene-calloway.webp'},},
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
@@ -883,8 +891,8 @@ const GENRES = [
 const ROSTER_GENRES = [
   { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe'], cross: [] },
   { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'dario-mendoza'], cross: ['malachi-amara'] },
-  { slug: 'worship', n: 'Worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.', acts: ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield'], cross: [] },
-  { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'the-holloway-family'], cross: [] },
+  { slug: 'worship', n: 'Worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.', acts: ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield', 'samuel-whitaker'], cross: [] },
+  { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'], cross: [] },
   { slug: 'roots-word', n: 'Roots & Word', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.', acts: ['elias-thorne', 'the-meridian-sound', 'ezra-the-scribe', 'otis-beaumont', 'dinah-reyes', 'darius-osei'], cross: ['sadie-lark'] },
 ];
 
@@ -904,18 +912,18 @@ const ROSTER_GENRES = [
 const SOUND_GRID_COUNT = 12;
 const SOUND_ACTS = {
   'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe'],
-  'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights', 'the-holloway-family'],
+  'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'],
   'rnb-neo-soul': ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'hadassah-wynn', 'selah-brooks', 'tobias-kane', 'asher-blake', 'judah-cross', 'ruth-selene', 'talitha-grey', 'barnabas-wells', 'chloe-bennett', 'ezekiel-ford', 'mara-naomi', 'priscilla-aquila', 'dario-mendoza'],
-  'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield'],
+  'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield', 'samuel-whitaker'],
   'jazz-blues': ['elias-thorne', 'the-meridian-sound', 'otis-beaumont', 'dinah-reyes'],
-'afrobeats-amapiano': ['adaeze-okafor', 'kwame-asante', 'efua-mensah'],
-'latin-reggaeton': ['mateo-delgado', 'lucia-herrera'],
+'afrobeats-amapiano': ['adaeze-okafor', 'kwame-asante', 'efua-mensah', 'naledi-khumalo', 'tunde-adeyemi'],
+'latin-reggaeton': ['mateo-delgado', 'lucia-herrera', 'valentina-rojas', 'andres-paula-leon'],
 'pop': ['ivy-callahan', 'owen-beckett', 'noelle-sandoval', 'ethan-alden', 'clara-jude'],
 'edm-electronic': ['josiah-renn', 'aria-monroe'],
 'lofi-ambient': ['theo-marchetti', 'wren-ellison'],
 'spoken-word': ['darius-osei'],
 'rock-alternative': ['ambrose-keller', 'iona-marlowe'],
-'country-folk': ['hollis-truett'],
+'country-folk': ['hollis-truett', 'lorene-calloway'],
 };
 const soundActs = (g) => (SOUND_ACTS[g.slug] || []).filter((s) => hasPage(s));
 
