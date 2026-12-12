@@ -3,10 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>16:3 Faith — Watch · Listen · Read · Pray</title>
-<meta name="description" content="16:3 Faith — the futuristic hip-hop church. Seven hubs: Watch, Listen, Read, Pray, Community, Give, Shop. Commit thy works unto the LORD. — Proverbs 16:3">
+<title>16:3 Faith — Watch · Read · Pray · The Label</title>
+<meta name="description" content="16:3 Faith — the futuristic hip-hop church. Six hubs: Watch, Read, Pray, Community, Give, Shop — and 16:3 Faith Records, the house label. Commit thy works unto the LORD. — Proverbs 16:3">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia'>16:3</text></svg>">
 <link rel="stylesheet" href="assets/css/shell.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://163faith.com/#founder",
+      "name": "Jeremy \"Chico\" Mills",
+      "alternateName": [
+        "Pastor Jeremy \"Chico\" Mills",
+        "Pastor Chico Mills"
+      ],
+      "jobTitle": "Pastor",
+      "founderOf": {
+        "@id": "https://163faith.com/#/records#label"
+      },
+      "memberOf": {
+        "@id": "https://163faith.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://163faith.com/#/records#label",
+      "name": "16:3 Faith Records",
+      "description": "16:3 Faith Records is the record label of 16:3 Faith, a roster of artists signed to 16:3 Faith Records who make Scripture-anchored music for the futuristic hip hop church. 16:3 Faith Records was founded and is owned by Pastor Jeremy \"Chico\" Mills.",
+      "url": "https://163faith.com/#/records",
+      "founder": {
+        "@id": "https://163faith.com/#founder"
+      },
+      "owner": {
+        "@id": "https://163faith.com/#founder"
+      },
+      "parentOrganization": {
+        "@id": "https://163faith.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://163faith.com/#organization",
+      "name": "16:3 Faith",
+      "legalName": "16:3 Faith LLC",
+      "url": "https://163faith.com/",
+      "founder": {
+        "@id": "https://163faith.com/#founder"
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61589140086303"
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -15,7 +67,7 @@
   <a class="wordmark" href="#/home" data-nav="home">16:3 <b>FAITH</b></a>
   <nav class="topnav" aria-label="Hubs">
     <a href="#/watch" data-nav="watch">Watch</a>
-    <a href="#/listen" data-nav="listen">Listen</a>
+    <a href="#/records" data-nav="records">Label</a>
     <a href="#/read" data-nav="read">Read</a>
     <a href="#/people" data-nav="people">People</a>
     <a href="#/records" data-nav="records">The Label</a>
@@ -42,7 +94,7 @@
 
 <!-- ===== FAITH ANSWERS — site-wide AI answer bar (amp-up P1-AI-2,
      2026-11-22). Labeled AI; answers only from this house's own
-     carried data (Listen catalog, Watch catalog, the day's
+     carried data (Watch catalog, the Label catalog, the day's
      devotional/KJV verse, community counters). Pastoral care, crisis,
      and doctrine disputes route to the pastoral team — never an AI
      answer. Shell-level: it sits above every hub. ===== -->
@@ -70,7 +122,7 @@
       <button type="button" class="player-title" id="player-title" disabled>Nothing playing</button>
       <span class="prov-chip" id="player-prov" hidden>Full song · YouTube</span>
     </div>
-    <div class="player-sub" id="player-sub">Pick a song in the Listen hub</div>
+    <div class="player-sub" id="player-sub">Pick a song on the Label</div>
     <div class="player-seekrow">
       <span id="player-elapsed">0:00</span>
       <input type="range" id="player-seek" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled>
@@ -81,6 +133,12 @@
     <button type="button" id="btn-prev" aria-label="Previous track" hidden>⏮</button>
     <button type="button" id="btn-play" aria-label="Play" hidden>▶</button>
     <button type="button" id="btn-next" aria-label="Next track" hidden>⏭</button>
+    <!-- REPEAT (founder directive 2026-12-10 — Kairo parity): the
+         dock carries the same cycling repeat control as the Stage
+         and Now Playing faces, so the live mode (off / all / one)
+         is visible on the mini player too. Player.syncRepeat()
+         paints the mode on all three faces. -->
+    <button type="button" id="btn-bar-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
     <button type="button" id="btn-close" aria-label="Stop and clear the player" hidden>✕</button>
   </div>
   <!-- YouTube engine (PLAYER LAW: source = YouTube, face = cover + our
@@ -116,7 +174,7 @@
       <button type="button" id="btn-prev2" aria-label="Previous track" hidden>⏮</button>
       <button type="button" id="btn-play2" aria-label="Play">▶</button>
       <button type="button" id="btn-next2" aria-label="Next track" hidden>⏭</button>
-      <button type="button" id="btn-repeat" aria-label="Repeat this song" aria-pressed="false">↻<sup class="rep-one">1</sup></button>
+      <button type="button" id="btn-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
     </div>
     <div class="stage-queue" id="stage-queue" hidden>
       <h3 id="stage-queue-label">Up next</h3>
@@ -127,10 +185,10 @@
 
 <!-- ===== NOW PLAYING — the dedicated player page (founder directive
      2026-11-19 18:35 MST, after Kairo's separate player page). Picking a
-     song in LISTEN opens this full-screen view of the SAME engine: the
+     song on the Label opens this full-screen view of the SAME engine: the
      song's face stays its exact album cover; behind it, ambience only —
      a cinematic film of a crowd at a 16:3 Faith concert, dimmed and
-     softened. The film lazy-loads on first open (never in the LISTEN
+     softened. The film lazy-loads on first open (never in the Label
      entry payload) and a poster frame stands in for reduced motion.
      Header wording is the founder's exactly: "16:3 Faith Presents". ===== -->
 <section id="nowplaying" aria-label="Now playing" hidden>
@@ -143,10 +201,21 @@
   </div>
   <div class="np-inner">
     <header class="np-head">
-      <button type="button" class="np-back" id="btn-np-back">← Back to <span id="np-back-label">Listen</span></button>
+      <button type="button" class="np-back" id="btn-np-back">← Back to <span id="np-back-label">Label</span></button>
       <div class="np-brand">16:3 Faith Presents</div>
       <div class="np-now">NOW PLAYING</div>
     </header>
+        <!-- MUSIC VIDEO (founder directive 2026-12-08 — "every artist can
+         have a music video; just upgrade the music video player"): the
+         house Player's video engine lives here. The slot stands hidden
+         for every audio-only track — the cover below is the face,
+         exactly as before — and when a track carries a video, this
+         <video> element IS the playback source (never a second stream
+         to sync) and the cover yields to it. preload="none": nothing
+         about a video loads until a song that has one is picked. -->
+    <div class="np-video" id="np-video-slot" hidden>
+      <video id="player-video" playsinline preload="none"></video>
+    </div>
     <div class="np-cover" id="np-cover"><span>16:3</span></div>
     <div class="np-card">
       <div class="np-prov" id="np-prov" hidden>Full song · YouTube</div>
@@ -168,11 +237,22 @@
         <button type="button" id="btn-np-prev" aria-label="Previous track" hidden>⏮</button>
         <button type="button" id="btn-np-next" aria-label="Next track" hidden>⏭</button>
         <button type="button" id="btn-np-fwd10" aria-label="Skip forward 10 seconds"><sup class="skip-n">10</sup>⟳</button>
-        <button type="button" id="btn-np-repeat" aria-label="Repeat this song" aria-pressed="false">↻<sup class="rep-one">1</sup></button>
+        <button type="button" id="btn-np-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
       </div>
       <div class="np-volume">
         <svg class="np-vol-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
         <input type="range" id="np-volume" min="0" max="100" value="100" step="1" aria-label="Volume">
+      </div>
+      <!-- LYRICS (founder directive 2026-12-10 — "match Kairo for this
+           label: a lyric adder"): the toggle + panel for the song's
+           words. Both stand hidden until the Player proves the current
+           track has lyrics in assets/data/label-lyrics.json — a track
+           without words never shows a dead button. The panel is filled
+           with textContent (the words as written, never markup) and
+           toggling it touches no engine: the song never interrupts. -->
+      <button type="button" class="np-lyrics-toggle" id="btn-np-lyrics" aria-expanded="false" hidden>Lyrics</button>
+      <div class="np-lyrics" id="np-lyrics" hidden>
+        <div class="np-lyrics-body" id="np-lyrics-body" tabindex="0" aria-label="Song lyrics"></div>
       </div>
       <button type="button" class="np-queue-toggle" id="btn-np-queue" aria-expanded="false" hidden>Up next</button>
       <div class="np-queue" id="np-queue" hidden>
@@ -185,7 +265,7 @@
 <!-- ===== BOTTOM BAR (mobile persistent hub nav) ===== -->
 <nav class="bottombar" aria-label="Hubs">
   <a href="#/watch" data-nav="watch"><span class="bn-ico">▶</span>Watch</a>
-  <a href="#/listen" data-nav="listen"><span class="bn-ico">♪</span>Listen</a>
+  <a href="#/records" data-nav="records"><span class="bn-ico">♪</span>Label</a>
   <a href="#/read" data-nav="read"><span class="bn-ico">✦</span>Read</a>
   <a href="#/pray" data-nav="pray"><span class="bn-ico">✚</span>Pray</a>
   <a href="#/community" data-nav="community"><span class="bn-ico">●</span>Community</a>

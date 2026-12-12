@@ -127,9 +127,9 @@ h2 .g{color:var(--gold)}
    Thin antique-gold hairline border; hub name in bold white over a dark
    bottom gradient; subtle gold glow on hover/active. SHOP runs full-width
    (16:9) as the commercial destination. ---------- */
-.hubgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
-@media(min-width:861px){.hubgrid{grid-template-columns:1fr;gap:16px;margin-top:20px}}
-.tile{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;overflow:hidden;text-align:left;color:var(--bone);
+.hubgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media(min-width:861px){.hubgrid{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}}
+.tile{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;overflow:hidden;text-align:left;color:var(--bone);
   background:#000;border:1px solid rgba(212,175,55,.35);border-radius:16px;
   transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .tile:hover,.tile:active{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 18px rgba(212,175,55,.22)}
@@ -221,9 +221,17 @@ body.stage-open{overflow:hidden}
 .stage-controls{justify-content:center;margin-top:12px;gap:10px}
 .stage-controls button{width:48px;height:48px;font-size:23px}
 #btn-play2{width:58px;height:58px;border:1px solid var(--gold-dim);font-size:24px}
+/* REPEAT (founder directive 2026-12-10): one rule set paints
+   the mode on all three repeat faces (dock / Stage / Now
+   Playing). Off = dim, no badge; all = gold ↻; one = gold ↻
+   with the ¹ badge shown. The mode rides the button as
+   data-repeat, set by Player.syncRepeat(). */
+#btn-bar-repeat{font-size:17px;opacity:.45}
 #btn-repeat{font-size:21px;opacity:.45}
-#btn-repeat .rep-one{font-size:11px;margin-left:1px}
-#btn-repeat.on,#btn-repeat[aria-pressed="true"]{opacity:1;background:rgba(212,175,55,.16);color:var(--gold-hi)}
+#btn-np-repeat{font-size:20px;opacity:.45}
+#btn-bar-repeat .rep-one,#btn-repeat .rep-one,#btn-np-repeat .rep-one{font-size:11px;margin-left:1px;display:none}
+#btn-bar-repeat[data-repeat="one"] .rep-one,#btn-repeat[data-repeat="one"] .rep-one,#btn-np-repeat[data-repeat="one"] .rep-one{display:inline}
+#btn-bar-repeat.on,#btn-repeat.on,#btn-np-repeat.on{opacity:1;background:rgba(212,175,55,.16);color:var(--gold-hi)}
 /* ---------- NOW PLAYING PAGE (founder directive 2026-11-19) ----------
    The dedicated player page, Kairo's separate-page effect in Faith's
    grammar: a cinematic concert-crowd film lives behind everything,
@@ -251,14 +259,15 @@ body.np-open{overflow:hidden}
   background:#000;border:1px solid var(--gold-dim);box-shadow:0 26px 64px rgba(0,0,0,.85);
   display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--gold);font-size:34px}
 .np-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.np-video{position:relative;width:min(560px,calc(100vw - 24px));aspect-ratio:16/9;flex:none;margin:26px auto 18px;border-radius:16px;overflow:hidden;background:#000}
+.np-video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+#nowplaying.has-video #np-film{display:none}
+#nowplaying.has-video .np-poster{opacity:.35}
 .np-card{width:min(560px,calc(100vw - 24px));flex:none;background:rgba(11,9,5,.74);border:1px solid var(--gold-dim);
   border-radius:20px;padding:20px 22px 18px;backdrop-filter:blur(12px);text-align:center;box-shadow:0 26px 64px rgba(0,0,0,.88)}
 .np-prov{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .np-title{font-family:var(--serif);font-size:23px;line-height:1.25;color:var(--bone);margin-top:7px}
 .np-sub{margin-top:4px;font-size:13.5px;color:var(--mute)}
-.np-imprint{display:inline-block;margin-top:9px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-.np-imprint:hover{color:var(--gold-hi)}
-.np-imprint[hidden]{display:none}
 .np-ended{margin-top:14px;border:1px dashed var(--gold-dim);border-radius:14px;padding:12px 14px;color:var(--bone);font-size:14px}
 .np-ended .btn-gold{margin-left:10px;padding:9px 18px;font-size:11.5px}
 .np-seekrow{margin-top:16px}
@@ -273,9 +282,6 @@ body.np-open{overflow:hidden}
 .np-transport button{width:46px;height:46px;border-radius:50%;background:none;border:none;color:var(--bone);font-size:20px;cursor:pointer}
 .np-transport button:hover{background:rgba(212,175,55,.12)}
 .np-transport .skip-n{font-size:10px;margin-left:1px}
-#btn-np-repeat{font-size:20px;opacity:.45}
-#btn-np-repeat .rep-one{font-size:11px;margin-left:1px}
-#btn-np-repeat.on,#btn-np-repeat[aria-pressed="true"]{opacity:1;background:rgba(212,175,55,.16);color:var(--gold-hi)}
 .np-volume{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:300px;color:var(--gold)}
 #np-volume{flex:1;accent-color:var(--gold);height:14px;cursor:pointer;background:transparent}
 .np-queue-toggle{margin-top:16px;background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);
@@ -285,6 +291,17 @@ body.np-open{overflow:hidden}
 .np-queue .trows{margin-top:0}
 .np-queue .trow{background:rgba(22,18,10,.88)}
 #np-queue-rows{max-height:300px;overflow-y:auto}
+/* LYRICS panel (founder directive 2026-12-10): the toggle mirrors the
+   queue toggle's gold pill; the panel is a dark card under it and the
+   words scroll inside it — pre-wrap keeps the sheet's own line breaks
+   and section headings exactly as written. */
+.np-lyrics-toggle{margin-top:16px;background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);
+  border-radius:999px;padding:8px 18px;font-size:12.5px;cursor:pointer}
+.np-lyrics-toggle:hover{border-color:var(--gold)}
+.np-lyrics{margin-top:14px;text-align:left;border:1px solid var(--line);border-radius:14px;
+  background:rgba(22,18,10,.88)}
+.np-lyrics-body{max-height:320px;overflow-y:auto;padding:16px 18px;white-space:pre-wrap;
+  font-size:14.5px;line-height:1.7;color:var(--bone)}
 
 .stage-queue{margin-top:22px;text-align:left}
 .stage-queue h3{font-family:var(--serif);font-size:16.5px;color:var(--bone);margin-bottom:10px}

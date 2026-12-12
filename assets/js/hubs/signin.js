@@ -126,6 +126,19 @@ export function render(root, ctx) {
   const node = view.querySelector('.si-mount');
   if (A && typeof A.mountIntoPage === 'function') A.mountIntoPage(node, mode);
   else node.innerHTML = '<p class="si-note"><b>Sign-in couldn\'t load just now.</b><br>The whole house stays open to read — nothing here is locked.</p>';
+  /* FAIL-SOFT CURE (2026-11-30): if the shell's auth surface itself
+     never arrived (FaithAuth missing), the note above gets a working
+     retry — a reload re-runs the shell — instead of a dead end.
+     When FaithAuth exists, mountIntoPage owns the note and its retry. */
+  if (!(A && typeof A.mountIntoPage === 'function')) {
+    const rb = document.createElement('button');
+    rb.type = 'button';
+    rb.className = 'si-retry';
+    rb.textContent = 'Try again';
+    rb.addEventListener('click', () => location.reload());
+    node.appendChild(rb);
+  }
+
 
   window.__signin = { ready: true, mode };
   if (window.FaithMotion) window.FaithMotion.armReveals(root);

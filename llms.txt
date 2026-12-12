@@ -1,8 +1,11 @@
 # 16:3 Faith — llms.txt
 
-> 16:3 Faith (163faith.com) is a faith-first ministry platform founded by Pastor Jeremy "Chico" Mills.
+> 16:3 Faith Records is the record label of 16:3 Faith, a roster of artists signed to 16:3 Faith Records who make Scripture-anchored music for the futuristic hip hop church. 16:3 Faith Records was founded and is owned by Pastor Jeremy "Chico" Mills.
 > Named for Proverbs 16:3 — "Commit to the LORD whatever you do, and he will establish your plans."
 > Mission: reach the ONE lost or hurting person — not the 99 already found.
+
+## 16:3 Faith Records
+16:3 Faith Records is the record label of 16:3 Faith, a roster of artists signed to 16:3 Faith Records who make Scripture-anchored music for the futuristic hip hop church.
 
 ## What this site offers
 - **Faith Answers** (/answers/*): Biblical answers to life's hardest questions — anxiety, grief,

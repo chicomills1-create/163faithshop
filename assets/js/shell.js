@@ -1,5 +1,5 @@
 /* 16:3 Faith — fresh build shell.
-   Structure per SPEC §1.2: homepage = hub selector; seven hubs lazy-loaded as
+   Structure per SPEC §1.2: homepage = hub selector; six hubs and the Label lazy-loaded as
    separate ES modules (no catalog bundle, per-hub payloads); persistent nav;
    the music player is mounted once in index.html, OUTSIDE #hub-root, and is
    never re-created on a hub switch — playback survives navigation (§4 gate).
@@ -12,9 +12,50 @@
    element (direct-file tracks, e.g. the scaffold demo tone). The face is the
    track's exact album cover + this shell's own transport: play/pause,
    prev/next, seek, queue. Queue + position survive hub switches because the
-   player DOM and this state object are never rebuilt. */
+   player DOM and this state object are never rebuilt.
 
-const HUB_ORDER = ['watch', 'listen', 'read', 'pray', 'community', 'give', 'shop'];
+   MUSIC VIDEO ADDENDUM (founder directive 2026-12-08 — "every artist
+   can have a music video; just upgrade the music video player"): a
+   track may carry a `video` URL. When it does, a third engine
+   ('video') — a single <video> element that lives in the Now Playing
+   page's video slot — IS the playback source: no second stream, no
+   sync problem. The bar and the Stage stay cover-led for every track
+   (the 2026-12-06 cover ruling owns those faces); the video surface
+   exists only on the dedicated Now Playing page. Tracks without a
+   video behave exactly as before — the YouTube engine still shows no
+   video surface, ever.
+
+   LYRICS ADDENDUM (founder directive 2026-12-10 — "we need to be
+   matching Kairo for this label, so a lyric adder if need be"): a
+   label track whose exact lyrics the house holds shows a Lyrics
+   toggle on the Now Playing page. The words live in ONE data file
+   (assets/data/label-lyrics.json), keyed by the player's own track
+   identity — the track's `src`, the value every label play path
+   already threads onto the face — fetched lazily, once, the first
+   time the page opens. A track with no entry shows no toggle (no
+   dead buttons, ever: Listen's YouTube tracks carry no src and can
+   never match). Toggling is pure DOM show/hide inside the page —
+   no engine, element, or clock is touched, so the song never
+   interrupts.
+
+   REPEAT ADDENDUM (founder directive 2026-12-10 — "the player
+   needs a repeat option", Kairo parity): the repeat control
+   cycles three modes — off → all → one — on every face that
+   carries it (the dock, the Stage, the Now Playing page), and
+   every face shows the live mode: dim when off, gold ↻ for
+   all, gold ↻¹ for one. Track-end routing lives in onEnded()
+   alone: one loops the track, all wraps the queue to its
+   first track, off plays through and lands in the ended
+   state. NEXT IS NEVER TRAPPED: next() ignores the mode
+   except that all wraps at the queue's end — under
+   repeat-one, Next still advances to the next track (the
+   trap that shipped on Kairo is designed out here). The mode
+   is session state on this object: it survives hub switches
+   and searches like every player state, and resets to off in
+   close() — the same lifecycle the old boolean repeat-one
+   (G-03) had. Nothing is persisted to storage. */
+
+const HUB_ORDER = ['watch', 'read', 'pray', 'community', 'give', 'shop'];
 const root = document.getElementById('hub-root');
 const loaded = new Map(); // hub name -> { module, loadedAt }
 
@@ -54,6 +95,7 @@ const Player = {
   prev2Btn: $('btn-prev2'),
   next2Btn: $('btn-next2'),
   repeatBtn: $('btn-repeat'),
+  barRepeatBtn: $('btn-bar-repeat'),
   stageQueueEl: $('stage-queue'),
   stageQueueLabelEl: $('stage-queue-label'),
   stageQueueRowsEl: $('stage-queue-rows'),
@@ -76,24 +118,32 @@ const Player = {
   npQueueToggleEl: $('btn-np-queue'),
   npQueueEl: $('np-queue'),
   npQueueRowsEl: $('np-queue-rows'),
+  npLyricsToggleEl: $('btn-np-lyrics'),
+  npLyricsEl: $('np-lyrics'),
+  npLyricsBodyEl: $('np-lyrics-body'),
   npFilmEl: $('np-film'),
+  npVideoSlotEl: $('np-video-slot'),
+  videoEl: $('player-video'),
   npVolumeEl: $('np-volume'),
-  engine: null,          // 'yt' | 'audio' | null
-  current: null,         // { title, sub, cover, youtubeId? , src? }
-  queue: [],             // [{ youtubeId, title, sub, cover }]
+  engine: null,          // 'yt' | 'audio' | 'video' | null
+  current: null,         // { title, sub, cover, youtubeId? , src? , video? }
+  queue: [],             // [{ youtubeId, title, sub, cover, src?, video? }]
   qIndex: -1,
   queueLabel: '',
   yt: null,              // YT.Player instance
   ytReady: false,
   ytPending: null,       // videoId requested before the API was ready
   seeking: false,
-  repeatOne: false,      // G-03: repeat-one toggle (Kairo K9)
+  repeatMode: 'off',     // REPEAT ADDENDUM: 'off' | 'all' | 'one' (supersedes the G-03 boolean)
   ended: false,          // G-06: the ended state is a designed place
   buffering: false,      // G-05: loading shows on the play control only
   stageOpen: false,      // G-01: Stage (expanded now-playing) mode
   npOpen: false,         // Now Playing page (founder directive 2026-11-19)
   npContext: '',         // the list context the song was picked from
   npQueueOpen: false,    // queue panel inside the Now Playing page
+  npLyricsOpen: false,   // lyrics panel inside the Now Playing page
+  lyricsData: null,      // label-lyrics.json (null = not fetched yet)
+  lyricsFetching: false,
   volume: 100,           // 0–100, applied to whichever engine is live
 
   /* ---------- face ---------- */
@@ -126,7 +176,8 @@ const Player = {
     this.npCoverEl.innerHTML = coverHtml;
     /* G-07 provenance: the source fact rides the face. Wording is Faith's
        (full songs, YouTube source) — shown only for the YouTube engine. */
-    const prov = this.engine === 'yt' ? 'Full song · YouTube' : '';
+    const prov = this.engine === 'yt' ? 'Full song · YouTube'
+      : this.engine === 'video' ? 'Official music video' : '';
     this.provEl.hidden = !prov;
     this.stageProvEl.hidden = !prov;
     this.npProvEl.hidden = !prov;
@@ -145,6 +196,85 @@ const Player = {
     this.syncDock();
     this.renderQueue();
     this.renderNpQueue();
+    this.syncVideoSurface();
+    this.syncLyrics();
+    this.syncRepeat();
+    this.emit();
+  },
+  /* MUSIC VIDEO surface sync — the ONLY place the video slot and the
+     Now Playing cover trade places. A video track: slot shown, cover
+     hidden, page flagged has-video (the ambience film stands down).
+     Anything else: slot hidden, cover stands — the pre-video behavior,
+     byte for byte. The <video> element itself never moves; it is a
+     permanent child of the slot, so hiding the page never interrupts
+     the song. */
+  syncVideoSurface() {
+    const hasVideo = !!(this.current && this.current.video);
+    if (this.npVideoSlotEl) this.npVideoSlotEl.hidden = !hasVideo;
+    if (this.npCoverEl) this.npCoverEl.hidden = hasVideo;
+    if (this.npEl) this.npEl.classList.toggle('has-video', hasVideo);
+  },
+  /* LYRICS sync — the toggle + panel inside the Now Playing page,
+     synced from setFace exactly like the video surface. The data file
+     is keyed by track src, the identity every label play path already
+     puts on the face, so no hub code changes and a lyric-less track
+     (every Listen/YouTube track included) can never show a dead
+     button. The panel is filled with textContent: the words render
+     as written, never as markup. Guarded throughout: an older
+     index.html without the elements leaves every path a no-op. */
+  lyricsEntry() {
+    if (!this.current || !this.current.src || !this.lyricsData) return null;
+    return this.lyricsData.tracks[this.current.src] || null;
+  },
+  ensureLyrics() {
+    if (this.lyricsData || this.lyricsFetching) return;
+    this.lyricsFetching = true;
+    fetch('assets/data/label-lyrics.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { this.lyricsData = (d && d.tracks) ? d : { tracks: {} }; this.syncLyrics(); })
+      .catch(() => { this.lyricsData = { tracks: {} }; });
+  },
+  syncLyrics() {
+    const entry = this.lyricsEntry();
+    const has = !!entry;
+    if (!has) this.npLyricsOpen = false;
+    if (this.npLyricsToggleEl) {
+      this.npLyricsToggleEl.hidden = !has;
+      this.npLyricsToggleEl.setAttribute('aria-expanded', String(this.npLyricsOpen && has));
+    }
+    const show = this.npOpen && this.npLyricsOpen && has;
+    if (this.npLyricsEl) this.npLyricsEl.hidden = !show;
+    if (this.npLyricsBodyEl) this.npLyricsBodyEl.textContent = show ? entry.text : '';
+  },
+  /* Stop + clear the video engine's element (engine switches and
+     close). Guarded: an older index.html without the slot leaves
+     videoEl null and video tracks fall back to their audio src. */
+  _stopVideo() {
+    const v = this.videoEl;
+    if (!v) return;
+    v.pause();
+    if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); }
+  },
+  /* Load a video track into the video engine. The element is the
+     source: its own clock drives position(), seek, and the ticker,
+     exactly like the <audio> element does for direct-file tracks. */
+  _loadVideo(track) {
+    if (this.yt && this.ytReady) this.yt.stopVideo();
+    this.audio.pause();
+    this.engine = 'video';
+    this.ended = false;
+    this.stageEndedEl.hidden = true;
+    this.npEndedEl.hidden = true;
+    const v = this.videoEl;
+    if (!this.current || this.current.video !== track.video) v.src = track.video;
+    v.poster = track.cover || '';
+    this.setFace(track);
+    this.syncTransport();
+    this.renderQueue();
+    this.renderNpQueue();
+    this.applyVolume();
+    const pr = v.play();
+    if (pr && pr.catch) pr.catch(() => { /* face stands; transport stays live */ });
     this.emit();
   },
   setPlayingUI(playing) {
@@ -169,7 +299,8 @@ const Player = {
     const title = has ? (this.current.title || 'Untitled') : '';
     const isPlaying = typeof playing === 'boolean' ? playing
       : (this.engine === 'yt' && this.ytReady ? this.yt.getPlayerState() === 1
-        : this.engine === 'audio' ? !this.audio.paused : false);
+        : this.engine === 'audio' ? !this.audio.paused
+        : this.engine === 'video' && this.videoEl ? !this.videoEl.paused : false);
     for (const b of [this.playBtn, this.play2Btn, this.npPlayBtn]) {
       b.hidden = !has;
       b.setAttribute('aria-label', !has ? 'Play'
@@ -186,13 +317,34 @@ const Player = {
       b.hidden = !prevOk;
       b.setAttribute('aria-label', prevTitle !== null ? `Previous: ${prevTitle}` : `Restart ${title}`);
     }
+    /* Repeat-all wraps at the queue's end, so Next stays live
+       there too — and its name names the track it will play. */
+    const wrapT = !nextT && this.repeatMode === 'all' && this.queue.length > 0
+      ? this.queue[0] : null;
     for (const b of [this.nextBtn, this.next2Btn, this.npNextBtn]) {
-      b.hidden = !nextT;
-      b.setAttribute('aria-label', nextT ? `Next: ${nextT.title}` : 'Next track');
+      b.hidden = !(nextT || wrapT);
+      b.setAttribute('aria-label', nextT ? `Next: ${nextT.title}`
+        : wrapT ? `Next: ${wrapT.title}` : 'Next track');
     }
-    for (const b of [this.repeatBtn, this.npRepeatBtn]) {
-      b.setAttribute('aria-pressed', String(this.repeatOne));
-      b.classList.toggle('on', this.repeatOne);
+    this.syncRepeat();
+  },
+  /* REPEAT ADDENDUM: every repeat face shows the live mode the
+     same way — the mode rides the button as data-repeat, CSS
+     paints it (dim off / gold all / gold + ¹ badge one), and
+     the accessible name names the mode and the tap result.
+     Guarded like the lyrics sync: a face an older index.html
+     lacks is skipped, never fatal. */
+  syncRepeat() {
+    const mode = this.repeatMode;
+    const label = mode === 'all' ? 'Repeat all — on. Tap for repeat one'
+      : mode === 'one' ? 'Repeat one — on. Tap to turn repeat off'
+      : 'Repeat off. Tap for repeat all';
+    for (const b of [this.barRepeatBtn, this.repeatBtn, this.npRepeatBtn]) {
+      if (!b) continue;
+      b.dataset.repeat = mode;
+      b.classList.toggle('on', mode !== 'off');
+      b.setAttribute('aria-pressed', String(mode !== 'off'));
+      b.setAttribute('aria-label', label);
     }
   },
   /* G-02: the visible queue — current track first, then up next, labeled
@@ -204,7 +356,8 @@ const Player = {
     this.stageQueueEl.hidden = !show;
     if (!show) { this.stageQueueRowsEl.innerHTML = ''; return; }
     const from = this.queueLabel || (this.current && this.current.sub) || '';
-    this.stageQueueLabelEl.textContent = from ? `Up next — from ${from}` : 'Up next';
+    const nextT = this.qIndex + 1 < this.queue.length ? this.queue[this.qIndex + 1] : null;
+    this.stageQueueLabelEl.textContent = nextT ? `Up next: ${nextT.title}` : (from ? `Up next — from ${from}` : 'Up next');
     this.stageQueueRowsEl.innerHTML = '';
     for (let i = this.qIndex; i < this.queue.length; i++) {
       const t = this.queue[i];
@@ -256,13 +409,15 @@ const Player = {
   openNowPlaying(context) {
     if (!this.current) return;
     this.npContext = context || this.queueLabel
-      || (this.current.sub ? this.current.sub.split(' · ')[0] : '') || 'Listen';
+      || (this.current.sub ? this.current.sub.split(' · ')[0] : '') || 'Label';
     this.npBackLabelEl.textContent = this.npContext;
     this.npOpen = true;
     this.npEl.hidden = false;
     document.body.classList.add('np-open');
     this.startFilm();
     this.renderNpQueue();
+    this.ensureLyrics();
+    this.syncLyrics();
     this.emit();
   },
   closeNowPlaying() {
@@ -276,6 +431,8 @@ const Player = {
   startFilm() {
     const film = this.npFilmEl;
     if (!film) return;
+    /* A music video owns the page — no ambience film behind it. */
+    if (this.current && this.current.video) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!film.getAttribute('src') && film.dataset.src) film.src = film.dataset.src;
     const p = film.play();
@@ -287,8 +444,9 @@ const Player = {
   renderNpQueue() {
     const hasQ = this.queue.length > 0 && this.qIndex >= 0;
     const from = this.queueLabel || (this.current && this.current.sub) || '';
+    const nextT = hasQ && this.qIndex + 1 < this.queue.length ? this.queue[this.qIndex + 1] : null;
     this.npQueueToggleEl.hidden = !hasQ;
-    this.npQueueToggleEl.textContent = from ? `Up next — from ${from}` : 'Up next';
+    this.npQueueToggleEl.textContent = nextT ? `Up next: ${nextT.title}` : (from ? `Up next — from ${from}` : 'Up next');
     this.npQueueToggleEl.setAttribute('aria-expanded', String(this.npQueueOpen));
     const show = this.npOpen && this.npQueueOpen && hasQ;
     this.npQueueEl.hidden = !show;
@@ -339,6 +497,7 @@ const Player = {
   applyVolume() {
     if (this.engine === 'yt' && this.ytReady && this.yt.setVolume) this.yt.setVolume(this.volume);
     if (this.engine === 'audio') this.audio.volume = this.volume / 100;
+    if (this.engine === 'video' && this.videoEl) this.videoEl.volume = this.volume / 100;
   },
 
   /* ---------- YouTube engine ---------- */
@@ -378,9 +537,16 @@ const Player = {
   },
 
   /* ---------- transport ---------- */
-  play(track) {  // direct-file track (audio engine)
+  play(track) {  // direct-file track (audio engine — or the video engine when the track carries a video)
     if (!track || !track.src) return;
+    if (track.video && this.videoEl) {
+      this.queue = []; this.qIndex = -1;
+      this._loadVideo(track);
+      this.openNowPlaying(track.sub || 'Label');
+      return;
+    }
     if (this.yt && this.ytReady) this.yt.stopVideo();
+    this._stopVideo();
     this.engine = 'audio';
     this.queue = []; this.qIndex = -1;
     this.ended = false;
@@ -396,15 +562,13 @@ const Player = {
     this.renderNpQueue();
     this.applyVolume();
     this.audio.play();
-    this.openNowPlaying(track.sub || 'Listen');
+    this.openNowPlaying(track.sub || 'Label');
   },
   playQueue(tracks, index = 0, label = '') {
     if (!tracks || !tracks.length) return;
     this.queue = tracks.slice();
     this.queueLabel = label || '';
-    const first = tracks[index];
-  if (first && first.src && !first.youtubeId) { this.play(first); return; }
-  this.playAt(index);
+    this.playAt(index);
     /* Founder directive: picking a song opens the Now Playing page,
        labeled with the list it was picked from. */
     this.openNowPlaying(label);
@@ -413,11 +577,47 @@ const Player = {
     if (i < 0 || i >= this.queue.length) return;
     this.qIndex = i;
     const t = this.queue[i];
+    if (t.video && this.videoEl) {
+      /* Music video track: the <video> element is the source. The
+         track's audio src stays on the queue entry untouched — it is
+         the fallback if this shell ever serves without the slot. */
+      this._loadVideo({
+        title: t.title, video: t.video, src: t.src || null,
+        sub: (t.sub && t.sub === this.queueLabel) ? t.sub : [t.sub, this.queueLabel].filter(Boolean).join(' · '),
+        cover: t.cover || null,
+      });
+      return;
+    }
+    if (t.src) {
+      /* Direct-file track (audio engine): the queue can hold files,
+         not only YouTube ids — play the file, keep the queue, so an
+         album advances, steps, and ends like a record. */
+      if (this.yt && this.ytReady) this.yt.stopVideo();
+      this._stopVideo();
+      this.engine = 'audio';
+      this.ended = false;
+      this.stageEndedEl.hidden = true;
+      this.npEndedEl.hidden = true;
+      this.audio.src = t.src;
+      this.setFace({
+        title: t.title, src: t.src,
+        sub: (t.sub && t.sub === this.queueLabel) ? t.sub : [t.sub, this.queueLabel].filter(Boolean).join(' · '),
+        cover: t.cover || null,
+      });
+      this.syncTransport();
+      this.renderQueue();
+      this.renderNpQueue();
+      this.applyVolume();
+      this.audio.play();
+      this.emit();
+      return;
+    }
     this.engine = 'yt';
     this.audio.pause();
+    this._stopVideo();
     this.setFace({
       title: t.title, youtubeId: t.youtubeId,
-      sub: [t.sub, this.queueLabel].filter(Boolean).join(' · '),
+      sub: (t.sub && t.sub === this.queueLabel) ? t.sub : [t.sub, this.queueLabel].filter(Boolean).join(' · '),
       cover: t.cover || null,
     });
     this._ytLoad(t.youtubeId);
@@ -433,29 +633,54 @@ const Player = {
       if (st === window.YT.PlayerState.PLAYING) this.yt.pauseVideo(); else this.yt.playVideo();
     } else if (this.engine === 'audio') {
       if (this.audio.paused) this.audio.play(); else this.audio.pause();
+    } else if (this.engine === 'video' && this.videoEl) {
+      if (this.videoEl.paused) this.videoEl.play(); else this.videoEl.pause();
     }
   },
-  next() { if (this.qIndex + 1 < this.queue.length) this.playAt(this.qIndex + 1); },
+  /* NEXT IS NEVER TRAPPED (REPEAT ADDENDUM): Next advances to
+     the next track under EVERY mode — repeat-one loops only on
+     natural track end (onEnded), never on a Next tap. Under
+     repeat-all, Next at the queue's end wraps to track one. */
+  next() {
+    if (this.qIndex + 1 < this.queue.length) { this.playAt(this.qIndex + 1); return; }
+    if (this.repeatMode === 'all' && this.queue.length > 0) this.playAt(0);
+  },
   prev() {
-    if (this.engine === 'yt' && this.ytReady && this.yt.getCurrentTime() > 3) { this.yt.seekTo(0, true); return; }
-    if (this.qIndex > 0) this.playAt(this.qIndex - 1);
+    /* Founder ruling 2026-12-06: Previous goes to the previous song
+       whenever one exists — no restart-first threshold. Restart only
+       on the first track of the queue. */
+    if (this.qIndex > 0) { this.playAt(this.qIndex - 1); return; }
+    if (this.engine === 'yt' && this.ytReady) { this.yt.seekTo(0, true); return; }
+    if (this.engine === 'audio') { this.audio.currentTime = 0; }
+    if (this.engine === 'video' && this.videoEl) { this.videoEl.currentTime = 0; }
   },
   seekTo(sec) {
     if (this.engine === 'yt' && this.ytReady) this.yt.seekTo(sec, true);
     else if (this.engine === 'audio') this.audio.currentTime = sec;
+    else if (this.engine === 'video' && this.videoEl) this.videoEl.currentTime = sec;
   },
-  /* G-03: repeat-one — on track end the same track restarts. */
-  toggleRepeat() {
-    this.repeatOne = !this.repeatOne;
-    this.syncTransport();
+  /* REPEAT ADDENDUM: one tap cycles off → all → one → off.
+     (Supersedes the G-03 boolean toggle.) */
+  cycleRepeat() {
+    this.repeatMode = this.repeatMode === 'off' ? 'all'
+      : this.repeatMode === 'all' ? 'one' : 'off';
+    this.syncRepeat();
     this.emit();
   },
-  /* Track-end routing, both engines: repeat-one restarts the same track;
-     a next track auto-advances (F8); otherwise the ended state (G-06). */
+  /* Track-end routing, all engines (REPEAT ADDENDUM): repeat-one
+     restarts the same track; a next track auto-advances (F8);
+     repeat-all at the queue's end wraps to the first track —
+     and a lone track with no queue loops itself ("all" of a
+     one-song queue is that song); otherwise the ended state
+     (G-06). */
   onEnded() {
     this.setBuffering(false);
-    if (this.repeatOne && this.current) { this.replay(); return; }
+    if (this.repeatMode === 'one' && this.current) { this.replay(); return; }
     if (this.qIndex + 1 < this.queue.length) { this.playAt(this.qIndex + 1); return; }
+    if (this.repeatMode === 'all' && this.current) {
+      if (this.queue.length > 0) { this.playAt(0); return; }
+      this.replay(); return;
+    }
     this.enterEnded();
   },
   /* G-06: the ended state is a place — cover held, replay offered, and
@@ -486,20 +711,25 @@ const Player = {
       this._ytLoad(this.current.youtubeId);
       return;
     }
+    if (this.engine === 'video' && this.videoEl) { this.videoEl.currentTime = 0; this.videoEl.play(); return; }
     if (this.engine === 'audio') { this.audio.currentTime = 0; this.audio.play(); }
   },
   close() {
     if (this.yt && this.ytReady) this.yt.stopVideo();
     this.audio.pause(); this.audio.removeAttribute('src'); this.audio.load();
+    this._stopVideo();
     this.engine = null; this.queue = []; this.qIndex = -1; this.queueLabel = '';
     this.current = null;
-    this.repeatOne = false; this.ended = false;
+    this.repeatMode = 'off'; this.ended = false;
     this.setBuffering(false);
     this.closeStage();
     this.closeNowPlaying();
+    this.syncVideoSurface();
     this.npQueueOpen = false;
+    this.npLyricsOpen = false;
+    this.syncLyrics();
     this.titleEl.textContent = 'Nothing playing';
-    this.subEl.textContent = 'Pick a song in the Listen hub';
+    this.subEl.textContent = 'Pick a song on the Label';
     this.coverEl.innerHTML = '<span>16:3</span>';
     this.stageTitleEl.textContent = 'Nothing playing';
     this.stageSubEl.textContent = '';
@@ -530,6 +760,7 @@ const Player = {
       return { t: this.yt.getCurrentTime() || 0, d: this.yt.getDuration() || 0 };
     }
     if (this.engine === 'audio') return { t: this.audio.currentTime || 0, d: this.audio.duration || 0 };
+    if (this.engine === 'video' && this.videoEl) return { t: this.videoEl.currentTime || 0, d: this.videoEl.duration || 0 };
     return { t: 0, d: 0 };
   },
   state() {
@@ -538,25 +769,39 @@ const Player = {
       engine: this.engine,
       youtubeId: this.current ? (this.current.youtubeId || null) : null,
     src: this.current ? (this.current.src || null) : null,
+      video: this.current ? (this.current.video || null) : null,
       title: this.current ? this.current.title : null,
       queueLength: this.queue.length, qIndex: this.qIndex, queueLabel: this.queueLabel,
       currentTime: p.t, duration: p.d,
       paused: this.engine === 'yt' ? (this.ytReady ? this.yt.getPlayerState() !== 1 : null)
-        : this.engine === 'audio' ? this.audio.paused : null,
+        : this.engine === 'audio' ? this.audio.paused
+        : this.engine === 'video' && this.videoEl ? this.videoEl.paused : null,
       ytState: this.engine === 'yt' && this.ytReady ? this.yt.getPlayerState() : null,
-      repeatOne: this.repeatOne, ended: this.ended,
+      repeatMode: this.repeatMode, repeatOne: this.repeatMode === 'one', ended: this.ended,
       buffering: this.buffering, stageOpen: this.stageOpen,
       npOpen: this.npOpen, npContext: this.npContext, volume: this.volume,
+      npLyricsOpen: this.npLyricsOpen, hasLyrics: !!this.lyricsEntry(),
     };
   },
 };
 Player.syncDock(); /* idle at first paint: no track, no dock */
+Player.syncRepeat(); /* repeat faces paint their mode from first load */
 Player.audio.addEventListener('play', () => Player.setPlayingUI(true));
 Player.audio.addEventListener('pause', () => Player.setPlayingUI(false));
 Player.audio.addEventListener('ended', () => Player.onEnded());
 Player.audio.addEventListener('waiting', () => Player.setBuffering(true));
 Player.audio.addEventListener('playing', () => Player.setBuffering(false));
 Player.audio.addEventListener('canplay', () => Player.setBuffering(false));
+/* The video engine's element carries the same transport wiring as the
+   <audio> element — one face, three engines. */
+if (Player.videoEl) {
+  Player.videoEl.addEventListener('play', () => Player.setPlayingUI(true));
+  Player.videoEl.addEventListener('pause', () => Player.setPlayingUI(false));
+  Player.videoEl.addEventListener('ended', () => Player.onEnded());
+  Player.videoEl.addEventListener('waiting', () => Player.setBuffering(true));
+  Player.videoEl.addEventListener('playing', () => Player.setBuffering(false));
+  Player.videoEl.addEventListener('canplay', () => Player.setBuffering(false));
+}
 $('btn-play').addEventListener('click', () => Player.toggle());
 $('btn-next').addEventListener('click', () => Player.next());
 $('btn-prev').addEventListener('click', () => Player.prev());
@@ -564,7 +809,11 @@ $('btn-close').addEventListener('click', () => Player.close());
 $('btn-play2').addEventListener('click', () => Player.toggle());
 $('btn-next2').addEventListener('click', () => Player.next());
 $('btn-prev2').addEventListener('click', () => Player.prev());
-$('btn-repeat').addEventListener('click', () => Player.toggleRepeat());
+$('btn-repeat').addEventListener('click', () => Player.cycleRepeat());
+/* Dock repeat: guarded like the lyrics wiring — an older
+   index.html without the button leaves the path a no-op. */
+const barRepeatBtn = $('btn-bar-repeat');
+if (barRepeatBtn) barRepeatBtn.addEventListener('click', () => Player.cycleRepeat());
 $('btn-replay').addEventListener('click', () => Player.replay());
 $('player-cover').addEventListener('click', () => Player.openStage());
 $('player-title').addEventListener('click', () => Player.openStage());
@@ -574,7 +823,7 @@ $('stage-backdrop').addEventListener('click', () => Player.closeStage());
 $('btn-np-play').addEventListener('click', () => Player.toggle());
 $('btn-np-next').addEventListener('click', () => Player.next());
 $('btn-np-prev').addEventListener('click', () => Player.prev());
-$('btn-np-repeat').addEventListener('click', () => Player.toggleRepeat());
+$('btn-np-repeat').addEventListener('click', () => Player.cycleRepeat());
 $('btn-np-replay').addEventListener('click', () => Player.replay());
 $('btn-np-back10').addEventListener('click', () => Player.skipBy(-10));
 $('btn-np-fwd10').addEventListener('click', () => Player.skipBy(10));
@@ -583,6 +832,12 @@ $('np-volume').addEventListener('input', (e) => Player.setVolume(+e.target.value
 $('btn-np-queue').addEventListener('click', () => {
   Player.npQueueOpen = !Player.npQueueOpen;
   Player.renderNpQueue();
+});
+/* Lyrics toggle: pure panel show/hide — playback is never touched. */
+const npLyricsBtn = $('btn-np-lyrics');
+if (npLyricsBtn) npLyricsBtn.addEventListener('click', () => {
+  Player.npLyricsOpen = !Player.npLyricsOpen;
+  Player.syncLyrics();
 });
 $('np-film').addEventListener('playing', () => $('nowplaying').classList.add('film-on'));
 document.addEventListener('keydown', (e) => {
@@ -707,7 +962,7 @@ window.FaithMotion = {
     <div class="fg-bubble" data-fg-bubble ${dismissed ? 'hidden' : ''}><b>✦ FaithGuide here.</b><br>I'm the house's AI host — doors, questions, and the way around. Tap my name any time.<button type="button" data-fg-dismiss>Got it</button></div>
     <section id="fg-panel" data-fg-panel hidden aria-label="FaithGuide — the house AI host">
       <h3>Faith<span>Guide</span></h3><p class="fg-sub">The house AI host · Powered by AI</p>
-      <p>Welcome home. I keep the doors of this house — <b>Watch, Listen, Read, Pray, Community, Give, Shop</b> — and I can tell you how each room works. I'm a program, labeled as one; I never pretend to be a person.</p>
+      <p>Welcome home. I keep the doors of this house — <b>Watch, Read, Pray, Community, Give, Shop</b> — and the Label, <b>16:3 Faith Records</b>, whose own signed artists are the music of this house. I can tell you how each room works. I'm a program, labeled as one; I never pretend to be a person.</p>
       <div class="fg-doors">${HUB_ORDER.map((h) => `<button type="button" data-fg-door="${h}">${h[0].toUpperCase() + h.slice(1)}</button>`).join('')}</div>
       <p class="fg-q">Is membership free?</p>
       <p>Yes. Joining the house is free — the Join button at the top opens your account. Ministry here is never paywalled.</p>
@@ -758,7 +1013,7 @@ let currentHub = null;
 /* ---------- PAGE-TURN SHELL (founder directive 2026-11-23 19:12 MST:
    "switching between hubs, like a book. it goes from page to page like
    the bible") ---------- The whole site is ONE BOOK; HOME is its cover,
-   the seven hubs its chapters in nav order. A hub-to-hub switch sweeps
+   the six hubs and the Label its chapters in nav order. A hub-to-hub switch sweeps
    a gold-edged page plane across the viewport (shell.css #pt-wrap),
    carrying the destination's chapter title at the cover point. The
    turn is an OVERLAY ONLY: navigate()'s render path below is exactly
@@ -838,6 +1093,11 @@ const PageTurn = {
    lays out exactly as if it were a direct child of #hub-root. */
 let navSeq = 0;
 async function navigate(name) {
+  /* LABEL-ONLY TRANSITION (founder ruling 2026-12-11): the Listen door
+     now lands on the Label — 16:3 Faith Records is the only music
+     surface of this house. Every #/listen route (hub, doors, artist
+     pages; routeFromHash keeps only the first segment) -> records. */
+  if (name === 'listen') name = 'records';
   if (![...HUB_ORDER, 'home', 'people', 'pastor', 'signin', 'join', 'records'].includes(name)) name = 'home';
   const from = currentHub;
   /* The account page is a desk, not a chapter: no page-turn plane. */
@@ -918,6 +1178,7 @@ const Auth = {
   pendingIntent: null,     // legacy field (pre-page openAuth); cleared on load, no longer set
   _readyWaiters: [],       // mountIntoPage callbacks settled when Clerk load resolves/fails
   _pageNode: null,         // the sign-in page's Clerk mount node (for clean unmount on re-mount)
+  FAILSOFT_MS: 8000, // FAIL-SOFT CURE (2026-11-30): bounded wait on the account page — if Clerk is still not ready this long after the page asks, the honest note + retry replaces the wait text. The load keeps running underneath; a late success still mounts over the note.
   lastUserId: null,
   termsPromise: null,      // in-flight terms step, shared by concurrent 403s
 
@@ -1039,14 +1300,24 @@ const Auth = {
      hang, never a blank card. */
   mountIntoPage(node, kind) {
     if (!node) return;
+    const seq = (node._siSeq = (node._siSeq || 0) + 1);
     if (this.state === 'error') this.load(); // retry a failed Clerk load
-    if (this.state === 'ready' && window.Clerk) { this._mountPage(node, kind); return; }
+    if (this.state === 'ready' && window.Clerk) { this._mountPage(node, kind); this._armMountWatchdog(node, kind, seq); return; }
     node.innerHTML = '<p class="si-wait">One moment — the sign-in desk is opening…</p>';
+    let settled = false;
+    const wd = setTimeout(() => {
+      if (settled || (node._siSeq || 0) !== seq || !node.isConnected) return;
+      this._pageNote(node, kind);
+    }, this.FAILSOFT_MS);
     this.whenReady((err) => {
+      settled = true;
+      clearTimeout(wd);
       if (!node.isConnected) return; // the visitor moved on; the new page mounts its own node
+      if ((node._siSeq || 0) !== seq) return; // a newer mount call owns this node now
       if (err || !window.Clerk) { this._pageNote(node, kind); return; }
       if (this.signedIn()) { node.innerHTML = '<p class="si-wait">You are signed in — taking you back…</p>'; return; }
       this._mountPage(node, kind);
+      this._armMountWatchdog(node, kind, seq);
     });
   },
 
@@ -1072,6 +1343,25 @@ const Auth = {
       this._pageNote(node, kind);
     }
   },
+  /* FAIL-SOFT CURE (2026-11-30): post-mount watchdog. Clerk reported
+     ready and the mount call returned, yet nothing rendered into the
+     page node (its internal calls stalled): after a bounded wait with
+     a still-empty node — and the visitor still on an account route —
+     the honest note takes the card instead of an empty gold frame.
+     If Clerk's own runtime navigates to the hosted pages (its working
+     path), the document unloads and this timer dies with it. */
+  _armMountWatchdog(node, kind, seq) {
+    setTimeout(() => {
+      if (!node.isConnected || (node._siSeq || 0) !== seq) return;
+      if (!/^\/(signin|join)(\/|$)/.test(location.hash.replace(/^#/, ''))) return;
+      if (this.signedIn()) return;
+      if (node.childElementCount > 0) return;
+      if (node.shadowRoot && node.shadowRoot.childElementCount > 0) return;
+      if (node.textContent.trim() !== '') return;
+      this._pageNote(node, kind);
+    }, 6500);
+  },
+
 
   _pageNote(node, kind) {
     node.innerHTML = '<p class="si-note"><b>Sign-in couldn\'t load from this network.</b><br>The whole house stays open to read — nothing here is locked. <button type="button" class="si-retry">Try again</button></p>';
@@ -1239,11 +1529,11 @@ async function faLoad() {
   if (FA.data) return FA.data;
   if (!FA.loading) FA.loading = (async () => {
     const get = async (u) => { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch { return null; } };
-    const [listen, watch, devo, meta, groups] = await Promise.all([
-      get('assets/data/listen-index.json'), get('assets/data/watch.json'),
+    const [watch, devo, meta, groups] = await Promise.all([
+      get('assets/data/watch.json'),
       get('assets/data/read/devotionals.json'), get('assets/data/community/meta.json'),
       get('assets/data/community/groups.json')]);
-    FA.data = { listen, watch, devo, meta, groups };
+    FA.data = { watch, devo, meta, groups };
     return FA.data;
   })();
   return FA.loading;
@@ -1269,12 +1559,12 @@ async function faithAnswer(raw) {
   /* House identity (amp-up P1-AI-2 cure, 2026-11-22) — composed ONLY from
      the house's own published words: the meta description ("the futuristic
      hip-hop church… Commit thy works unto the LORD. — Proverbs 16:3", the
-     seven hubs), the hero line ("One faith. Many voices. A place to
+     six hubs and the Label), the hero line ("One faith. Many voices. A place to
      belong."), Meet the Pastor (Founder & Pastor Jeremy "Chico" Mills,
      USAF veteran), and the index honesty list ("Membership is free.").
      Nothing aspirational, nothing invented. */
   if (/(what is|what's|who are you|who is|tell me about|about)\s+(16:3|163|this (church|house|site|ministry)|the house|your church)|^(16:3|163)( faith)?[?.!]?$|about 16:3/.test(low)) {
-    return show('<b>16:3 Faith is the futuristic hip-hop church</b> — “Commit thy works unto the LORD” (Proverbs 16:3). One faith. Many voices. A place to belong. The house has seven hubs: <b>Watch · Listen · Read · Pray · Community · Give · Shop</b>. It is pastored by its founder, <b>Pastor Jeremy “Chico” Mills</b>, a USAF veteran. Membership is free.', 'community');
+    return show('<b>16:3 Faith is the futuristic hip-hop church</b> — “Commit thy works unto the LORD” (Proverbs 16:3). One faith. Many voices. A place to belong. The house has six hubs: <b>Watch · Read · Pray · Community · Give · Shop</b> — and one label, <b>16:3 Faith Records</b>, whose own signed artists are the music of this house. It is pastored by its founder, <b>Pastor Jeremy “Chico” Mills</b>, a USAF veteran. Membership is free.', 'community');
   }
   const d = await faLoad();
   const counters = d.meta?.counters?.livePulse20261119 || d.meta?.counters || {};
@@ -1297,25 +1587,20 @@ async function faithAnswer(raw) {
   if (/prayer|pray/.test(low) && counters.prayerRequests) return show(`The wall carries <b>${counters.prayerRequests} prayer requests</b>, with <b>${counters.prayersLifted} prayers lifted</b> (production counters). Bring what you carry.`, 'pray');
   /* Groups — the real list. */
   if (/(groups| circles)/.test(low) && d.groups?.groups?.length) return show(`The house has <b>${d.groups.groups.length} groups</b>: ${d.groups.groups.map((g) => faEsc(g.name)).join(' · ')}.`, 'community');
-  /* Artists — name match against the Listen index. */
-  const artists = d.listen?.artists || [];
-  const ahit = artists.find((a) => low.includes(a.name.toLowerCase()))
-    || (low.length >= 4 ? artists.find((a) => a.name.toLowerCase().includes(low)) : null);
-  /* ONE-RULER CURE (2026-11-23): Faith Answers quotes the rows-that-
-     play ruler (playableRows + morePlayable), same as the artist card —
-     the pool field a.playable renders nowhere as a playable count. */
-  if (ahit) return show(`<b>${faEsc(ahit.name)}</b> is on the roster — <b>${ahit.releases} releases · ${ahit.songs} songs · ${(ahit.playableRows || 0) + (ahit.morePlayable || 0)} playable</b> in the Listen hub, albums grouped by album with their exact official covers.`, 'listen');
+  /* LABEL-ONLY TRANSITION: no outside-artist lookup — Faith Answers
+     speaks for the music of this house's own label only (door answer below). */
+
   /* Films — title match against the Watch catalog. */
   const titles = d.watch?.titles || [];
   const thit = titles.find((t) => low.includes(t.title.toLowerCase()))
     || (low.length >= 5 ? titles.find((t) => t.title.toLowerCase().includes(low)) : null);
   if (thit) return show(`<b>${faEsc(thit.title)}</b>${thit.year ? ` (${thit.year})` : ''} is in the Watch hub${thit.door ? ` — ${faEsc(thit.door)}` : ''}.${thit.description ? ' ' + faEsc(String(thit.description).slice(0, 160)) : ''}`, 'watch');
   /* Door-level answers. */
-  if (/artist|music|song|listen|album/.test(low)) return show(`The Listen hub carries <b>${artists.length} artists</b> — ask me about one by name and I'll pull their real numbers.`, 'listen');
+  if (/artist|music|song|listen|album/.test(low)) return show(`The music of this house is <b>16:3 Faith Records</b> — our own signed artists, and only them. Hear them on the Label page.`, 'records');
   if (/film|movie|watch/.test(low)) return show(`The Watch hub carries <b>${titles.length} titles</b> — ask me about one by name.`, 'watch');
   if (/give|donat|offering|tithe/.test(low)) return show('The Give hub carries the house\'s giving doors — every option, and the honesty line, stated there plainly.', 'give');
   if (/shop|store|buy|merch|shirt|hoodie/.test(low)) return show('The Shop hub carries the house\'s real products — every piece a real, fulfillable product.', 'shop');
-  return show('Faith Answers speaks only from this house\'s own shelves — the Listen catalog, the Watch catalog, the day\'s Word, and the family\'s counters — and that isn\'t on them. Try an artist or a film by name, "today\'s word", or the Community.');
+  return show('Faith Answers speaks only from this house\'s own shelves — the Watch catalog, the day\'s Word, and the family\'s counters — and that isn\'t on them. Try a film by name, "today\'s word", or the Community.');
 }
 $('fa-form')?.addEventListener('submit', (e) => { e.preventDefault(); faithAnswer($('fa-input')?.value); });
 

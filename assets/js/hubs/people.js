@@ -62,6 +62,24 @@ function injectCss() {
   .pp-filmslot{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold-dim);border-radius:999px;padding:9px 15px;background:rgba(5,5,5,.66);backdrop-filter:blur(3px);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
   .pp-filmslot .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 2px rgba(212,175,55,.6)}
   .pp-fruitcount{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);background:rgba(5,5,5,.66);border:1px solid var(--line);border-radius:999px;padding:9px 15px;backdrop-filter:blur(3px)}
+/* ——— GOD: the throne card at the head of the hall ———
+   The Father is never shown: no face, no figure, no form — light alone.
+   A monument, not a person card: no data-person, no film chip, no era
+   chips, no tap state. Static markup: reads nothing from people.json
+   and is never counted in the hall. */
+.pp-god{position:relative;border:1px solid var(--gold);border-radius:22px;overflow:hidden;margin-top:14px;background:#000;box-shadow:0 0 44px rgba(212,175,55,.20)}
+.pp-god img{width:100%;height:min(58vh,470px);object-fit:cover;object-position:50% 42%;display:block}
+@media(max-width:700px){.pp-god img{height:54vh}}
+.pp-god .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.34) 0%,rgba(5,5,5,0) 30%,rgba(5,5,5,0) 46%,rgba(5,5,5,.92) 100%);pointer-events:none}
+.pp-god .rays{position:absolute;inset:-45% -20%;background:repeating-conic-gradient(from 0deg at 50% 0%,transparent 0deg,rgba(243,210,122,.07) 7deg,transparent 15deg,rgba(243,210,122,.05) 22deg,transparent 31deg);mix-blend-mode:screen;pointer-events:none;animation:ppRays 52s ease-in-out infinite alternate}
+.pp-god .body{position:absolute;left:0;right:0;bottom:0;padding:20px 18px 24px;text-align:center}
+.pp-god h2{font-family:var(--serif);font-size:clamp(58px,14vw,124px);line-height:.94;letter-spacing:.05em;color:var(--bone);margin:0;text-shadow:0 0 38px rgba(243,210,122,.55),0 4px 34px rgba(0,0,0,.8)}
+.pp-god .line{font-family:var(--serif);font-style:italic;color:var(--gold-hi);font-size:clamp(17px,3.2vw,23px);margin-top:8px;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.pp-god blockquote{font-family:var(--serif);font-size:clamp(19px,3.6vw,27px);line-height:1.4;color:var(--bone);max-width:660px;margin:16px auto 0;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.pp-god .ref{font-size:10px;letter-spacing:.26em;color:var(--gold-hi);text-transform:uppercase;margin-top:9px}
+.pp-god .sub{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--bone);opacity:.85;margin-top:15px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.pp-god .sub .rf{font-family:var(--sans);font-style:normal;font-size:9.5px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase;margin-left:8px}
+@media (prefers-reduced-motion: reduce){.pp-god .rays{animation:none!important}}
   /* ——— Person of the Week ——— */
   .pp-potw{display:grid;grid-template-columns:150px 1fr;gap:18px;border:1px solid var(--gold-dim);border-radius:20px;background:linear-gradient(150deg,#171106,#070707 65%);padding:18px;margin-top:16px;cursor:pointer;text-align:left;width:100%;color:var(--bone)}
   @media(min-width:760px){.pp-potw{grid-template-columns:210px 1fr;padding:22px}}
@@ -112,7 +130,7 @@ function injectCss() {
   .pp-card .chip{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--bone);background:rgba(5,5,5,.55)}
   .pp-card .chip.thread{border-color:rgba(224,101,90,.6);color:#f0a49c}
   .pp-card.heart{grid-column:1/-1;border:2px solid var(--gold);box-shadow:0 0 34px rgba(212,175,55,.22)}
-  .pp-card.heart img{height:460px;object-fit:contain}
+  .pp-card.heart img{height:460px}
   @media(min-width:760px){.pp-card.heart img{height:540px}}
   /* ——— Church closing band ——— */
   .pp-church{position:relative;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;margin-top:44px}
@@ -193,6 +211,22 @@ function injectCss() {
   .pp-loopvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
   .pp-loopvid.on{opacity:1}
   .pp-feature video{width:100%;height:320px;object-fit:cover;display:block;background:#000}
+  .pp-feature.cinema video{height:auto;aspect-ratio:16/9;object-fit:contain}
+  .pp-feature.trailer{margin-top:26px}
+  /* ——— WATCH THE FILM (2026-12-02, founder order): the feature films and
+     the Tree film are real films, not wallpaper — a centered gold play
+     button rides each film frame; one tap hands the visitor the real
+     player (sound + native controls) in the same frame. ——— */
+  .pp-playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:0;font-family:inherit}
+  .pp-playbtn .tri{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:var(--gold);color:#0a0803;font-size:30px;padding-left:7px;box-shadow:0 0 0 6px rgba(212,175,55,.28),0 12px 34px rgba(0,0,0,.55)}
+  .pp-playbtn .lab{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-hi);background:rgba(5,5,5,.66);border:1px solid var(--gold-dim);border-radius:999px;padding:8px 15px;backdrop-filter:blur(3px)}
+  .pp-playbtn:hover .tri,.pp-playbtn:focus-visible .tri{background:var(--gold-hi)}
+  @media(max-width:700px){.pp-playbtn .tri{width:74px;height:74px;font-size:26px}}
+  .pp-feature.playing .pp-playbtn,.pp-hero.playing .pp-playbtn{display:none}
+  .pp-feature .plate,.pp-hero .bot,.pp-hero .shade{transition:opacity .5s ease}
+  .pp-feature.playing .plate{opacity:0;pointer-events:none}
+  .pp-hero.playing .bot,.pp-hero.playing .shade{opacity:0;pointer-events:none}
+  .pp-feature.playing video{height:auto;max-height:78vh;object-fit:contain}
   /* ——— Own words: the gold-ruled pull-quote ——— */
   .pp-words{border-top:none;border-bottom:none;position:relative;padding:40px 18px}
   .pp-words::before,.pp-words::after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:min(680px,86%);height:1px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent)}
@@ -262,7 +296,7 @@ async function loadPeople() {
 }
 
 const FRUITS = [[17,30],[25,19],[32,37],[40,15],[47,29],[54,13],[59,33],[65,21],[71,37],[77,17],[83,29],[49,43]];
-const ERA_ORDER = ['patriarchs', 'exodus', 'kingdom', 'exile', 'forerunner', 'witnesses', 'jesus', 'apostle', 'apostles'];
+const ERA_ORDER = ['patriarchs', 'exodus', 'wilderness', 'kingdom', 'exile', 'forerunner', 'witnesses', 'jesus', 'apostle', 'apostles', 'church'];
 
 function potwSlug(doc) {
   const epoch = Date.UTC(2026, 10, 23); // Monday of launch week — rotation starts with Jesus
@@ -275,7 +309,32 @@ function potwSlug(doc) {
    (jesus/moses/david/mary) — after the Wave 3 train landed, the other eight cards
    still read 'Film in production' while their pages played the films. FILMS is the
    landed set; new hall members honestly read 'in production' until theirs lands. */
-const FILMS = new Set(['jesus', 'moses', 'david', 'mary', 'abraham', 'peter', 'paul', 'john-the-baptist', 'esther', 'ruth', 'daniel', 'joseph']);
+const FILMS = new Set(['jesus', 'moses', 'david', 'mary', 'abraham', 'peter', 'paul', 'john-the-baptist', 'esther', 'ruth', 'daniel', 'joseph', 'adam', 'eve', 'noah', 'jacob', 'isaiah', 'mary-magdalene', 'samuel', 'elijah']);
+
+/* FULL-LENGTH FEATURES (film-landing-all packet): slug → the
+   person's feature in the faith-films bucket. A slug present here
+   turns that page's feature frame into the cinema player (CC track
+   included) and moves the 105-second film below as the trailer.
+   Removing an entry reverts the page completely — the scene-film
+   branches below stay as the fallback. */
+const FEATURES = {
+  // '<slug>': { src: 'https://storage.googleapis.com/faith-films/<film>.mp4', captions: 'https://storage.googleapis.com/faith-films/<film>.en.vtt', mins: <N>, plate: '<plate text>' },
+  'john-the-baptist': { src: 'https://storage.googleapis.com/faith-films/john-the-baptist-feature-v3.mp4', captions: 'https://storage.googleapis.com/faith-films/john-the-baptist-feature-v3.en.vtt', mins: 34, scored: true, plate: 'The full feature has premiered — his whole road at full length, with narration and score: the voice in the wilderness, the crowds descending into the Jordan, the baptism, the Lamb pointed out on the far shore, the warning in Herod\'s court, the question from the prison, and the voice at rest. 34 minutes — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
+  'samuel': { src: 'https://storage.googleapis.com/faith-films/samuel-the-prophet-who-anointed-kings.mp4', captions: 'https://storage.googleapis.com/faith-films/samuel-the-prophet-who-anointed-kings.en.vtt', mins: 35, plate: 'The full feature — the boy who heard God\'s voice in the night, the last judge of Israel, the prophet who anointed kings: the call at Shiloh, the ark and Ebenezer, the demand for a king, Saul anointed and rejected, and David called in from the fields. 35 minutes, narrated — press play.' },
+  'isaiah': { src: 'https://storage.googleapis.com/faith-films/isaiah-the-prophet-who-saw-the-king.mp4', captions: 'https://storage.googleapis.com/faith-films/isaiah-the-prophet-who-saw-the-king.en.vtt', mins: 36, plate: 'The full feature — the prophet who saw the King: the vision in the temple, the coal from the altar, the sign to Ahaz, the Suffering Servant, and the voice crying comfort to Jerusalem. 36 minutes, narrated — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
+  'joseph': { src: 'https://storage.googleapis.com/faith-films/joseph-the-dreamer-who-forgave.mp4', captions: 'https://storage.googleapis.com/faith-films/joseph-the-dreamer-who-forgave.en.vtt', mins: 35, plate: 'The full feature — the dreamer who forgave: the coat and the pit, Potiphar\'s house and the prison, Pharaoh\'s dreams, the silver cup, and the embrace that saved a family. 35 minutes, narrated — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
+  'david': { src: 'https://storage.googleapis.com/faith-films/david-the-shepherd-king.mp4', captions: 'https://storage.googleapis.com/faith-films/david-the-shepherd-king.en.vtt', mins: 34, scored: true, plate: 'The full feature — the shepherd king: the lyre in the fields, Goliath at dawn, the cave and the crown, the rooftops and the prophet\'s word, and the old king blessing Solomon. 34 minutes, narrated, with an original score — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
+  'moses': { src: 'https://storage.googleapis.com/faith-films/moses-the-deliverer.mp4', captions: 'https://storage.googleapis.com/faith-films/moses-the-deliverer.en.vtt', mins: 36, scored: true, plate: 'The full feature — the deliverer: the burning bush, the plagues and the Passover night, the sea divided, the mountain of fire, and the blessing of Joshua from Pisgah\'s top. 36 minutes, narrated, with an original score — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
+  'abraham': { src: 'https://storage.googleapis.com/faith-films/abraham-the-father-of-faith.mp4', captions: 'https://storage.googleapis.com/faith-films/abraham-the-father-of-faith.en.vtt', mins: 36, plate: 'The full feature — the father of faith: the call out of Ur, the stars and the covenant, Sodom\'s shadow, Isaac on the mountain, and the promise kept. 36 minutes, narrated — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
+  'daniel': { src: 'https://storage.googleapis.com/faith-films/daniel-unshaken-in-the-lions-den.mp4', captions: 'https://storage.googleapis.com/faith-films/daniel-unshaken-in-the-lions-den.en.vtt', mins: 36, plate: 'The full feature — the exile who would not bow: the king\'s table refused, the furnace and his friends, the writing on the wall, the night in the lions\' den, and the visions of the kingdoms still to come. 36 minutes, narrated — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
+  'mary': { src: 'https://storage.googleapis.com/faith-films/mary-the-mother-of-jesus.mp4', captions: 'https://storage.googleapis.com/faith-films/mary-the-mother-of-jesus.en.vtt', mins: 34, plate: 'The full feature — the mother of Jesus: the angel\'s greeting and her yes, the manger and the shepherds, the child found in the temple, the jars at Cana, the cross, and the room of prayer. 34 minutes, narrated — press play. Her first film, the whole road in 105 seconds, plays below as the short film.' },
+  'ruth': { src: 'https://storage.googleapis.com/faith-films/ruth-the-loyalty-that-entered-the-line.mp4', captions: 'https://storage.googleapis.com/faith-films/ruth-the-loyalty-that-entered-the-line.en.vtt', mins: 33, plate: 'The full feature — the loyalty that entered the line: the road out of Moab, the vow at the border, the gleaning fields of Boaz, the threshing floor at midnight, the gate at dawn, and the child laid in Naomi\'s arms. 33 minutes, narrated — press play. Her first film, the whole road in 105 seconds, plays below as the trailer.' },
+  'esther': { src: 'https://storage.googleapis.com/faith-films/esther-the-queen-who-stood-in-the-gap.mp4', captions: 'https://storage.googleapis.com/faith-films/esther-the-queen-who-stood-in-the-gap.en.vtt', mins: 30, plate: 'The full feature — the queen who stood in the gap: the orphan under Mordecai\'s watch, the crown of Persia, the three-day fast, the threshold of the inner court, the golden sceptre extended, and a people delivered. 30 minutes, narrated — press play. Her first film, the whole road in 105 seconds, plays below as the trailer.' },
+  'noah': { src: 'https://storage.googleapis.com/faith-films/noah-he-found-grace-and-built.mp4', captions: 'https://storage.googleapis.com/faith-films/noah-he-found-grace-and-built.en.vtt', mins: 36, plate: 'The full feature — he found grace, and built: the warning in a corrupt age, the ark rising plank by plank, the gathering of the animals, the shut door, the waters and the long waiting, the raven and the dove, and the bow set in the cloud. 36 minutes, narrated — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
+  'elijah': { src: 'https://storage.googleapis.com/faith-films/elijah-fire-on-the-mountain.mp4', captions: 'https://storage.googleapis.com/faith-films/elijah-fire-on-the-mountain.en.vtt', mins: 35, plate: 'The full feature — the prophet of fire: the ravens at the brook, the widow\'s jar that never failed, the showdown on Carmel, the still small voice at Horeb, the mantle passed to Elisha, and the whirlwind that took him home. 35 minutes, narrated — press play.' },
+  'peter': { src: 'https://storage.googleapis.com/faith-films/peter-the-fisherman-who-became-the-rock.mp4', captions: 'https://storage.googleapis.com/faith-films/peter-the-fisherman-who-became-the-rock.en.vtt', mins: 36, plate: 'The full feature — the fisherman who became the rock: the call from the nets, the walk on the water, the confession at Caesarea Philippi, the denial in the courtyard, the charcoal fire where he was restored, and the sermon at Pentecost. 36 minutes, narrated — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
+  'paul': { src: 'https://storage.googleapis.com/faith-films/paul-the-apostle-to-the-nations.mp4', captions: 'https://storage.googleapis.com/faith-films/paul-the-apostle-to-the-nations.en.vtt', mins: 34, plate: 'The full feature — the apostle to the nations: the light on the Damascus road, the journeys and the council at Jerusalem, the jail at Philippi singing at midnight, Athens and Ephesus, the arrest and the appeals, the shipwreck, and Rome. 34 minutes, narrated — press play. His first film, the whole road in 105 seconds, plays below as the short film.' },
+};
 
 function filmPlate(label) {
   return `<span class="pp-filmslot"><span class="dot"></span>${esc(label)} · Film in production</span>`;
@@ -295,7 +354,20 @@ function indexHTML(doc) {
   const threadNodes = doc.thread.map((s) => by[s]).filter(Boolean);
   return `
   <div class="pp-atmo" aria-hidden="true"></div>
-  <section class="pp-hero reveal">
+    <section class="pp-god reveal" aria-label="God — the One every witness believed">
+    <img class="pp-live slow" src="assets/img/people/god-light.webp" alt="Radiant gold-white light breaking through darkness — God, whom no man hath seen, present as light alone">
+    <div class="shade"></div>
+    <div class="rays" aria-hidden="true"></div>
+    <div class="body">
+      <h2>GOD</h2>
+      <p class="line">The One every witness believed</p>
+      <blockquote>“…he that cometh to God must believe that he is…”</blockquote>
+      <p class="ref">Hebrews 11:6 · KJV</p>
+      <p class="sub">“No man hath seen God at any time”<span class="rf">John 1:18 · KJV</span></p>
+    </div>
+  </section>
+
+<section class="pp-hero reveal">
     <video class="tree pp-live" data-living src="assets/video/people/tree-film.mp4" poster="assets/img/people/tree-of-life.webp" muted loop playsinline preload="none" aria-label="The Tree of Life Film — from the dawn of Eden to the healing of the nations"></video>
     <div class="shade"></div>
     <div class="rays" aria-hidden="true"></div>
@@ -391,7 +463,13 @@ function personHTML(doc, p) {
      and Esther's (ESTHER FILM STITCH 2026-11-25),
      and Ruth's (RUTH FILM STITCH 2026-11-25),
      and Daniel's (DANIEL FILM STITCH 2026-11-25),
-     and Joseph's (JOSEPH FILM STITCH 2026-11-25). */
+     and Joseph's (JOSEPH FILM STITCH 2026-11-25),
+     and Adam's (ADAM FILM STITCH 2026-11-27),
+     and Eve's (EVE FILM STITCH 2026-11-27),
+     and Noah's (NOAH FILM STITCH 2026-11-27),
+     and Jacob's (JACOB FILM STITCH 2026-11-27),
+     and Isaiah's (ISAIAH FILM STITCH 2026-11-27),
+     and Mary Magdalene's (MARY MAGDALENE FILM STITCH 2026-11-27). */
   const idx = doc.people.findIndex((x) => x.slug === p.slug);
   const prev = idx > 0 ? doc.people[idx - 1] : null;
   const next = idx >= 0 && idx < doc.people.length - 1 ? doc.people[idx + 1] : null;
@@ -407,6 +485,13 @@ function personHTML(doc, p) {
   const isRuth = p.slug === 'ruth';
   const isDaniel = p.slug === 'daniel';
   const isJoseph = p.slug === 'joseph';
+  const isAdam = p.slug === 'adam';
+  const isEve = p.slug === 'eve';
+  const isNoah = p.slug === 'noah';
+  const isJacob = p.slug === 'jacob';
+  const isIsaiah = p.slug === 'isaiah';
+  const isMagdalene = p.slug === 'mary-magdalene';
+  const feat = FEATURES[p.slug] || null;
   return `
   <div class="pp-atmo" aria-hidden="true"></div>
   <button type="button" class="pp-back" data-back>← Back to the Hall</button>
@@ -428,10 +513,13 @@ function personHTML(doc, p) {
     </div>
   </section>
   ${words ? `<section class="pp-words reveal"><span class="lab">${esc(words.lab)}</span><blockquote>“${esc(words.text)}”</blockquote><span class="ref">${esc(words.ref)} · KJV</span></section>` : ''}
-  <section class="pp-feature reveal">
-    ${isJesus ? `<video data-living src="assets/video/people/jesus-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Jesus: The Film — the full feature, from the baptism to the ascension"></video>` : isMoses ? `<video data-living src="assets/video/people/moses-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Moses: The Film — the full feature, from the burning bush to the blessing of Joshua"></video>` : isDavid ? `<video data-living src="assets/video/people/david-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="David: The Film — the full feature, from the shepherd's lyre to the blessing of Solomon"></video>` : isMary ? `<video data-living src="assets/video/people/mary-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Mary: The Film — the full feature, from the annunciation to the assumption"></video>` : isAbraham ? `<video data-living src="assets/video/people/abraham-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Abraham: The Film — the full feature, from the call out of Ur to the promise kept"></video>` : isPeter ? `<video data-living src="assets/video/people/peter-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Peter: The Film — the full feature, from the nets of Galilee to the rooftop at Joppa"></video>` : isPaul ? `<video data-living src="assets/video/people/paul-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Paul: The Film — the full feature, from the road to Damascus to the final charge"></video>` : isJohnBaptist ? `<video data-living src="assets/video/people/john-the-baptist-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="John the Baptist: The Film — the full feature, from the wilderness to the Jordan"></video>` : isEsther ? `<video data-living src="assets/video/people/esther-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Esther: The Film — the full feature, from the orphan of Susa to the deliverance"></video>` : isRuth ? `<video data-living src="assets/video/people/ruth-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Ruth: The Film — the full feature, from the road out of Moab to the child in Naomi's arms"></video>` : isDaniel ? `<video data-living src="assets/video/people/daniel-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Daniel: The Film — the full feature, from the exile to the lions' den at dawn"></video>` : isJoseph ? `<video data-living src="assets/video/people/joseph-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Joseph: The Film — the full feature, from the coat to the embrace"></video>` : `<img class="pp-live" style="object-position:${esc(p.framePos || '50% 35%')}" src="${esc(p.portrait)}" alt="${esc(p.name)} — portrait" loading="lazy">`}
+  <section class="pp-feature reveal${feat ? ' cinema' : ''}">
+    ${feat ? `<video src="${feat.src}" poster="${esc(p.scene)}" controls preload="none" playsinline crossorigin="anonymous" aria-label="${esc(p.name)} — the full feature film, ${feat.mins} minutes, with narration${feat.scored ? ' and score' : ''}"><track kind="captions" srclang="en" label="English CC" src="${feat.captions}" default></video>` : isJesus ? `<video data-living src="assets/video/people/jesus-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Jesus: The Film — the full feature, from the baptism to the ascension"></video>` : isMoses ? `<video data-living src="assets/video/people/moses-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Moses: The Film — the full feature, from the burning bush to the blessing of Joshua"></video>` : isDavid ? `<video data-living src="assets/video/people/david-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="David: The Film — the full feature, from the shepherd's lyre to the blessing of Solomon"></video>` : isMary ? `<video data-living src="assets/video/people/mary-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Mary: The Film — the full feature, from the annunciation to the assumption"></video>` : isAbraham ? `<video data-living src="assets/video/people/abraham-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Abraham: The Film — the full feature, from the call out of Ur to the promise kept"></video>` : isPeter ? `<video data-living src="assets/video/people/peter-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Peter: The Film — the full feature, from the nets of Galilee to the rooftop at Joppa"></video>` : isPaul ? `<video data-living src="assets/video/people/paul-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Paul: The Film — the full feature, from the road to Damascus to the final charge"></video>` : isJohnBaptist ? `<video data-living src="assets/video/people/john-the-baptist-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="John the Baptist: The Film — the full feature, from the wilderness to the Jordan"></video>` : isEsther ? `<video data-living src="assets/video/people/esther-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Esther: The Film — the full feature, from the orphan of Susa to the deliverance"></video>` : isRuth ? `<video data-living src="assets/video/people/ruth-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Ruth: The Film — the full feature, from the road out of Moab to the child in Naomi's arms"></video>` : isDaniel ? `<video data-living src="assets/video/people/daniel-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Daniel: The Film — the full feature, from the exile to the lions' den at dawn"></video>` : isJoseph ? `<video data-living src="assets/video/people/joseph-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Joseph: The Film — the full feature, from the coat to the embrace"></video>` : isAdam ? `<video data-living src="assets/video/people/adam-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Adam: The Film — the full feature, from the dust of the ground to the promise in the field"></video>` : isEve ? `<video data-living src="assets/video/people/eve-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Eve: The Film — the full feature, from his side to a man from the Lord"></video>` : isNoah ? `<video data-living src="assets/video/people/noah-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Noah: The Film — the full feature, from the warning to the bow in the cloud"></video>` : isJacob ? `<video data-living src="assets/video/people/jacob-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Jacob: The Film — the full feature, from the pottage to the staff of worship"></video>` : isIsaiah ? `<video data-living src="assets/video/people/isaiah-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Isaiah: The Film — the full feature, from the vision of the King to the scroll for the nations"></video>` : isMagdalene ? `<video data-living src="assets/video/people/mary-magdalene-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="Mary Magdalene: The Film — the full feature, from seven devils gone to go and tell"></video>` : `<img class="pp-live" style="object-position:${esc(p.framePos || '50% 35%')}" src="${esc(p.portrait)}" alt="${esc(p.name)} — portrait" loading="lazy">`}
     <div class="plate">
-      ${isJesus
+      ${feat
+        ? `<p class="t">✦ The Feature — 16:3 Faith Presents · ${esc(p.name)}: The Film</p>
+           <p class="s">${feat.plate}</p>`
+        : isJesus
         ? `<p class="t">✦ The Feature — 16:3 Faith Presents · Jesus: The Film</p>
            <p class="s">The feature has premiered — the whole story in one film, playing in this frame: the baptism in the Jordan, the sermon on the hillside, the feeding of the multitude, the walk on the water, the healings, the entry into Jerusalem, the Last Supper, the road of the cross, the empty tomb at dawn, and the ascension. 105 seconds, his whole road.</p>`
         : isMoses
@@ -467,10 +555,35 @@ function personHTML(doc, p) {
         : isJoseph
         ? `<p class="t">✦ The Feature — 16:3 Faith Presents · Joseph: The Film</p>
            <p class="s">The feature has premiered — the whole story in one film, playing in this frame: the coat on the hillside, the sheaves at dusk, the pit, the caravan to Egypt, Potiphar's house, dreams in the prison, Pharaoh's dreams of the thin cows, standing before Pharaoh, the chariot through Egypt, the silver cup, and the embrace — what was meant for evil, God meant for good. 105 seconds, his whole road.</p>`
+        : isAdam
+        ? `<p class="t">✦ The Feature — 16:3 Faith Presents · Adam: The Film</p>
+           <p class="s">The film has landed — eleven scenes: formed from dust, the garden waking, the naming of the creatures, the deep sleep, bone of my bones, not ashamed, the serpent at the tree, the taking, hiding among the trees, coats of skins, and the field and the promise. One story, start to finish — playing now in this frame.</p>`
+        : isEve
+        ? `<p class="t">✦ The Feature — 16:3 Faith Presents · Eve: The Film</p>
+           <p class="s">The film has landed — eleven scenes: taken from his side, brought to the man, the first joy, keeper of the garden, the question, she did eat, eyes opened, the serpent beguiled me, the promise over her, mother of all living, and a man from the Lord. One story, start to finish — playing now in this frame.</p>`
+        : isNoah
+        ? `<p class="t">✦ The Feature — 16:3 Faith Presents · Noah: The Film</p>
+           <p class="s">The film has landed — eleven scenes: he walked with God, the warning, the building, two of every sort, the Lord shut him in, the fountains of the great deep, forty days, the dove sent out, the olive leaf, the altar on the mountain, and the bow in the cloud. One story, start to finish — playing now in this frame.</p>`
+        : isJacob
+        ? `<p class="t">✦ The Feature — 16:3 Faith Presents · Jacob: The Film</p>
+           <p class="s">The film has landed — eleven scenes: the pottage, the blessing, the flight, the ladder at Bethel, the stone rolled away, twenty years, the droves going before, wrestling at Jabbok, Israel at sunrise, the brothers meet, and leaning on his staff. One story, start to finish — playing now in this frame.</p>`
+        : isIsaiah
+        ? `<p class="t">✦ The Feature — 16:3 Faith Presents · Isaiah: The Film</p>
+           <p class="s">The film has landed — eleven scenes: the year Uzziah died, the vision, holy holy holy, woe is me, the live coal, here am I send me, before kings, the sign of the child, Wonderful Counsellor, wounded for our transgressions, and the scroll to the nations. One story, start to finish — playing now in this frame.</p>`
+        : isMagdalene
+        ? `<p class="t">✦ The Feature — 16:3 Faith Presents · Mary Magdalene: The Film</p>
+           <p class="s">The film has landed — eleven scenes: seven devils gone, she followed from Galilee, never far from Him, she stood by the cross, she saw where He was laid, while it was yet dark, the stone taken away, weeping at the tomb, supposing Him to be the gardener, Rabboni, and go and tell. One story, start to finish — playing now in this frame.</p>`
         : `<p class="t">✦ The Feature — ${esc(p.name)}: The Film · 90–120 seconds · In Production</p>
            <p class="s">The films of the hall are being produced in waves — Jesus first. Until ${esc(p.name.split(' ')[0])}'s film lands, this frame holds their portrait. No borrowed footage, no fake player — when the film arrives, it premieres here.</p>`}
     </div>
   </section>
+  ${feat && FILMS.has(p.slug) && p.slug !== 'samuel' && p.slug !== 'elijah' ? `<section class="pp-feature trailer reveal">
+    <video data-living src="assets/video/people/${p.slug}-film.mp4" poster="${esc(p.portrait)}" muted loop playsinline preload="none" aria-label="${esc(p.name)} — the short film, the whole story in 105 seconds"></video>
+    <div class="plate">
+      <p class="t">✦ The Short Film — ${esc(p.name)}: The Film in 105 Seconds</p>
+      <p class="s">The first film of this page — the whole story in 105 seconds. It stays here as the short companion to the feature above.</p>
+    </div>
+  </section>` : ''}
   <section class="pp-story reveal">
     <h3>THE STORY.</h3>
     ${p.story.map((t) => `<p>${esc(t)}</p>`).join('')}
@@ -521,6 +634,49 @@ function armLiving(scope) {
   vids.forEach((v) => io.observe(v));
 }
 
+/* WATCH THE FILM (2026-12-02, founder order): every film frame that holds
+   a real film — the 18 person-page features (.pp-feature) and the Tree of
+   Life film over the hall (.pp-hero video.tree) — gets a centered gold
+   play button. The muted loop keeps living behind it; one tap upgrades
+   the same element in place: sound on, loop off, native controls on,
+   back to the start. When the film ends, the frame returns to its
+   living-portrait state and the button returns with it. Decorative
+   loops are never offered: the Moses Red Sea scene loop (.pp-loopvid,
+   aria-hidden, pointer-events:none) matches neither selector. Under
+   reduced motion nothing auto-plays, and this button is the deliberate
+   way in — it is armed independently of armLiving() for that reason. */
+function armPlayButtons(scope) {
+  scope.querySelectorAll('.pp-feature video[data-living], .pp-hero video.tree[data-living], .pp-feature.cinema video').forEach((v) => {
+    if (v.dataset.playbtn) return;
+    const frame = v.closest('.pp-feature, .pp-hero');
+    if (!frame) return;
+    v.dataset.playbtn = '1';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pp-playbtn';
+    b.setAttribute('aria-label', 'Play the film — ' + (v.getAttribute('aria-label') || 'watch the film, with sound'));
+    b.innerHTML = '<span class="tri" aria-hidden="true">▶</span><span class="lab">Watch the film</span>';
+    b.addEventListener('click', () => {
+      frame.classList.add('playing');
+      v.loop = false;
+      v.muted = false;
+      v.removeAttribute('muted');
+      v.controls = true;
+      try { v.currentTime = 0; } catch { /* metadata not loaded yet — play() loads from the start */ }
+      const pr = v.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    });
+    v.addEventListener('play', () => {
+      frame.classList.add('playing');
+    });
+    v.addEventListener('ended', () => {
+      frame.classList.remove('playing');
+      if (v.hasAttribute('data-living')) v.controls = false;
+    });
+    frame.appendChild(b);
+  });
+}
+
 /* Ask-from-the-record: FaithGuide's panel is the house machinery; the hub
    adds ONE grounded block to it — the person's own sourced record, cited —
    and opens it. Nothing is generated; the answer IS the record. */
@@ -556,4 +712,5 @@ export async function render(root) {
   window.__people = { ready: true, count: doc.people.length, view: person ? person.slug : 'index', potw: potwSlug(doc) };
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   armLiving(root);
+  armPlayButtons(root);
 }

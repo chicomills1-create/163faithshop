@@ -277,9 +277,10 @@ const STYLE = `<style>
 .artist-hero .ah-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.46) 0%,rgba(5,5,5,0) 30%,rgba(5,5,5,0) 44%,rgba(5,5,5,.88) 80%,#050505 100%);z-index:3;pointer-events:none}
 .artist-hero .ah-eyebrow{position:absolute;top:16px;left:20px;z-index:4;font-size:11px;font-weight:700;letter-spacing:.34em;color:var(--gold);text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .artist-hero .ah-body{position:relative;z-index:4;padding:20px;width:100%}
+.artist-hero.ah-tall .ah-body{padding-top:46px}
 .artist-hero .ah-name{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(40px,11.5vw,68px);line-height:.97;margin:0;color:#fff8ea;text-shadow:0 3px 28px rgba(0,0,0,.7);letter-spacing:.01em}
-.artist-hero .artist-counts{margin-top:9px;font-size:16px;color:#f0e6cd}
-.artist-hero .artist-sub{margin-top:3px;color:#cdb872}
+.artist-hero .artist-counts{margin-top:9px;font-size:16px;color:#f0e6cd;text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+.artist-hero .artist-sub{margin-top:3px;color:#cdb872;text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
 .artist-hero .ah-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:15px}
 .artist-hero .ah-play{padding:15px 28px;font-size:16.5px;border-radius:999px;box-shadow:0 8px 30px rgba(212,175,55,.35)}
 .ah-filterrow{margin-top:14px}
@@ -1148,6 +1149,22 @@ export function render(root, { player }) {
             <span class="tplay">▶</span>
           </button>`;
         }
+        /* STEP-5 FACTS CURE (2026-11-29): a row bound to a direct-file
+           (src) track — the Label's file singles — is playable: without
+           this branch it fell to the static marker below even after its
+           audio landed (the duo's row, after the Step-2 wiring). The
+           button carries the bound rows' own data shape; the click routes
+           [data-albrow] -> playAlbum(oi, pos), whose queue is built from
+           g.play, and the shell routes a src-first track to the player. */
+        const spi = g.play.findIndex((ti) => tracks[ti] && tracks[ti].src && tracks[ti].t === row.t);
+        if (spi >= 0) {
+          const st = tracks[g.play[spi]];
+          return `<button type="button" class="trow" data-track="${esc(st.src)}" data-albrow="${oi}" data-pos="${spi}">
+            <span class="tnum">${li + 1}</span><span class="ttitle">${esc(row.t)}</span>
+            ${st.d ? `<span class="tdur">${fmtDur(st.d)}</span>` : ''}
+            <span class="tplay">▶</span>
+          </button>`;
+        }
         return `<div class="trow static"><span class="tnum">${li + 1}</span><span class="ttitle">${esc(row.t)}</span><span class="tnotplay">Not yet playable</span></div>`;
       }).join('');
     }
@@ -1318,13 +1335,12 @@ export function render(root, { player }) {
       : `${a.songs} song${a.songs === 1 ? '' : 's'} in the catalog`;
     viewEl.innerHTML = `
       <button type="button" class="btn-ghost back-btn" data-back>← Back</button>
-      <div class="artist-hero">
+      <div class="artist-hero${slug === 'malachi-amara' ? ' ah-tall' : ''}">
         <span class="ah-mono" aria-hidden="true">${esc(monogram(a.name))}</span>
         ${a.art ? `<img class="ah-art" src="${esc(a.art)}" alt="" onerror="this.remove()">` : ''}
         <span class="ah-tint"></span><span class="ah-shade"></span>
         <span class="ah-eyebrow">✦ 16:3 Faith Presents</span>
         <div class="ah-body">
-          ${slug === 'malachi-amara'? `<a class="artist-imprint" href="#/records">16:3 Faith Records presents…</a>`: ''}
           <h2 class="ah-name">${esc(a.name)}</h2>
           <p class="artist-counts">${countsLine}</p>
           <p class="artist-sub">${headerPlayable ? `${headerPlayable} playable` : 'songs listed · playable songs coming'}${a.door ? ` · ${esc(doorLabel(a.door))}` : ''}${yearsLine ? ` · ${yearsLine}` : ''}</p>
@@ -1367,7 +1383,27 @@ export function render(root, { player }) {
     else renderDig();
   });
 
-  Promise.all([loadIndex(), loadLanes()]).then(doorsView).catch((e) => {
+    Promise.all([loadIndex(), loadLanes()]).then(() => {
+    /* LABEL DEEP LINK (v2, doors-first): #/listen/<slug> opens that
+       artist's page directly — the label page's roster card and the
+       duo card link to #/listen/malachi-amara. The doors paint FIRST,
+       unconditionally — the exact pre-deep-link behavior — so the hub
+       floor can never regress: the artist view then replaces it when
+       its own data arrives, and if that load stalls or fails the
+       visitor is simply on the hub, never on a blank. (v1 called
+       artistView INSTEAD of doorsView and dropped its promise: any
+       stall or rejection in artistView's two extra fetches left the
+       “Opening the Sanctuary…” placeholder up forever, and the
+       chain's .catch — attached to the Promise.all, not to
+       artistView — could never fire for it. Grade FAIL 2026-12-03;
+       see listen-slug-route-packet-v2/DIAGNOSIS.md.) Unknown slugs
+       stay on the doors, exactly like a bad tap. Slug charset
+       includes digits (generacion12, project86, redimi2 are real
+       index slugs). */
+    doorsView();
+    const dm = location.hash.match(/^#\/listen\/([a-z0-9-]+)/);
+    if (dm && artistBySlug(dm[1])) artistView(dm[1]).catch(() => {});
+  }).catch((e) => {
     viewEl.innerHTML = `<p class="lede">The Sanctuary index didn't load (${esc(String(e).slice(0, 80))}). The doors will open on a fresh visit once it does.</p>`;
   });
 }

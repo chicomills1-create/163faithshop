@@ -12,8 +12,8 @@
    pics, AI pics"), EXCEPT Shop, which carries the REAL Printful product
    photo — real product only, per the shop law.
    SLIDER + SHOWCASE data law: every slide/card is built from real
-   carried data (devotionals.json, listen-index.json artist art,
-   community feed.json testimonies, watch.json's own featured picks).
+carried data (devotionals.json, community feed.json testimonials,
+   watch.json's own featured picks).
    A data leg that fails drops its slide/card — nothing is fabricated
    to fill the rotation. Slide 1 (the house hero) is painted statically
    so first paint never waits on data.
@@ -33,15 +33,14 @@
    tile — the real 16:3 mark on the real garment is the point. */
 const SHOP_TILE_IMG = 'https://files.cdn.printful.com/files/165/16596b1e990f2038c70450d8a836d73b_preview.png';
 const TILES = [
-  { hub: 'watch',     num: '01', name: 'WATCH',     blurb: 'Films, series & teachings',    film: 'assets/video/loop-watch.mp4', img: 'assets/img/home/tile-watch.webp',     alt: 'A singer performing into a microphone under a golden spotlight' },
-  { hub: 'listen',    num: '02', name: 'LISTEN',    blurb: 'The Sanctuary — full songs',   film: 'assets/video/tile-listen-loop.mp4', img: 'assets/img/home/tile-listen.webp',    alt: 'A woman in headphones at a studio mixing console, eyes closed, lost in the music' },
-  { hub: 'read',      num: '03', name: 'READ',      blurb: 'Bible, devotionals & the book', film: 'assets/video/loop-read.mp4', img: 'assets/img/home/tile-read.webp',     alt: 'A young woman with long braids reading an open book in warm window light' },
-  { hub: 'pray',      num: '04', name: 'PRAY',      blurb: 'The Prayer Room',              film: 'assets/video/tile-pray-loop.mp4', img: 'assets/img/home/tile-pray.webp',      alt: 'A young man in a black hoodie praying by a window, hands open in golden light' },
-  { hub: 'community', num: '05', name: 'COMMUNITY', blurb: 'Feed, testimonies & members',  film: 'assets/video/loop-community.mp4', img: 'assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food' },
-  { hub: 'give',      num: '06', name: 'GIVE',      blurb: 'Offerings & partnership',      film: 'assets/video/tile-give-loop.mp4', img: 'assets/img/home/tile-give.webp',     alt: 'A young man handing a bag of groceries to a young woman at a produce table' },
-  { hub: 'shop',      num: '07', name: 'SHOP',      blurb: 'Wear the work — gold on black', film: 'assets/video/tile-shop-loop.mp4', img: SHOP_TILE_IMG, wide: true,            alt: 'The Crowned Heavy Hoodie — a real 16:3 Faith product photo from the shop' },
-  { hub: 'people',    num: '08', name: 'THE PEOPLE', blurb: 'The Hall of Faith — their stories, words & films', film: 'assets/video/tile-people-loop.mp4', img: 'assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
- { hub: 'records',   num: '09', name: 'THE LABEL', blurb: '16:3 Faith Records — our own artists & releases', img: 'assets/img/label/malachi-amara-duo-cover-163.webp', alt: 'Malachi and Amara — 16:3 Faith Records duo cover' },
+  { hub: 'people',    num: '01', name: 'THE PEOPLE', blurb: 'The Hall of Faith — their stories, words & films', film: 'assets/video/tile-people-loop.mp4', img: 'assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
+ { hub: 'records',   num: '02', name: 'THE LABEL', blurb: '16:3 Faith Records — our own artists & releases', img: 'assets/img/label/malachi-amara-duo-cover-163.webp', alt: 'Malachi and Amara — 16:3 Faith Records duo cover' },
+  { hub: 'watch',     num: '03', name: 'WATCH',     blurb: 'Films, series & teachings',    film: 'assets/video/loop-watch.mp4', img: 'assets/img/home/tile-watch.webp',     alt: 'A singer performing into a microphone under a golden spotlight' },
+  { hub: 'read',      num: '05', name: 'READ',      blurb: 'Bible, devotionals & the book', film: 'assets/video/loop-read.mp4', img: 'assets/img/home/tile-read.webp',     alt: 'A young woman with long braids reading an open book in warm window light' },
+  { hub: 'pray',      num: '06', name: 'PRAY',      blurb: 'The Prayer Room',              film: 'assets/video/tile-pray-loop.mp4', img: 'assets/img/home/tile-pray.webp',      alt: 'A young man in a black hoodie praying by a window, hands open in golden light' },
+  { hub: 'community', num: '07', name: 'COMMUNITY', blurb: 'Feed, testimonies & members',  film: 'assets/video/loop-community.mp4', img: 'assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food' },
+  { hub: 'give',      num: '08', name: 'GIVE',      blurb: 'Offerings & partnership',      film: 'assets/video/tile-give-loop.mp4', img: 'assets/img/home/tile-give.webp',     alt: 'A young man handing a bag of groceries to a young woman at a produce table' },
+  { hub: 'shop',      num: '09', name: 'SHOP',      blurb: 'Wear the work — gold on black', film: 'assets/video/tile-shop-loop.mp4', img: SHOP_TILE_IMG, wide: true,            alt: 'The Crowned Heavy Hoodie — a real 16:3 Faith product photo from the shop' },
 ];
 /* Counters — ONE SOURCE for every surface in the house (SPEC §2 D4): the
    live pulse, GET /api/community/pulse on the production API (members /
@@ -212,6 +211,8 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
 .showcard-chip{align-self:flex-start;font-size:10px;letter-spacing:.26em;color:#050505;background:var(--gold);border-radius:999px;padding:4px 9px;text-transform:uppercase;font-weight:700}
 .showcard-title{font-family:var(--serif);font-size:21px;line-height:1.2;margin-top:10px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .showcard-sub{font-size:13px;color:var(--bone);line-height:1.45;margin-top:5px;opacity:.92}
+/* 390 CURE (2026-11-30, ticket-4 Leg G): at phone width two WHOLE showcase cards stand in the row — no card is cut at the frame's edge — and the row's own scrollbar never shows. Cards 3-4 stay one swipe away (snap unchanged). */
+@media(max-width:560px){.showcard{flex:0 0 calc(50% - 6px)}.showcase-row{scrollbar-width:none}.showcase-row::-webkit-scrollbar{display:none}}
 .motion .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .motion .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
@@ -224,8 +225,8 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
    The Home face sat on flat black — on a wide screen the flanks were
    dead space ("the dead space is just so blah"). A fixed haze of
    the house's own crowd art — the sanctuary crowd under gold
-   stage light (concert-crowd-poster, the same art the Listen
-   pilot breathes). Home is the front door, so it carries the
+   stage light (concert-crowd-poster, the same art the house's first atmosphere
+   pilot breathed). Home is the front door, so it carries the
    master treatment at the top of the system's weight band
    now breathes behind the Home face (the hub's single view): painted as the first node of the
    view, so it leaves with the view and never reaches the hub's other
@@ -235,7 +236,7 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
    in the markup, fixed + inset 0 inside an overflow-hidden shell, so
    it can never add a pixel of scroll. The drift is barely perceptible
    and dies under prefers-reduced-motion; phones get a fainter, still
-   layer (their dead space is minimal). Same system as the Listen
+   layer (their dead space is minimal). Same system as the house's first atmosphere
    pilot (.lsn-atmo), geared to this hub's own art. */
 .hm-atmo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#050505}
 .hm-atmo::before{content:"";position:absolute;inset:-48px;background:url('assets/video/concert-crowd-poster.webp') center 38%/cover no-repeat;opacity:.18;filter:blur(9px) brightness(.5) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 78% 68% at 50% 42%,transparent 34%,rgba(0,0,0,.85) 56%,rgba(0,0,0,.45) 80%,transparent 97%);mask-image:radial-gradient(ellipse 78% 68% at 50% 42%,transparent 34%,rgba(0,0,0,.85) 56%,rgba(0,0,0,.45) 80%,transparent 97%);animation:hmAtmoDrift 90s ease-in-out infinite alternate}
@@ -285,17 +286,6 @@ const dayIndex = () => Math.floor(Date.now() / 86400000);
 function pickWord(devo) {
   const entries = Array.isArray(devo?.entries) ? devo.entries : [];
   return entries.filter((x) => x.date <= todayISO()).sort((a, b) => (a.date < b.date ? 1 : -1))[0] || null;
-}
-/* ONE-RULER CURE (2026-11-23, PLAYABLE-COUNT-ADJUDICATION): the one
-   visitor ruler is ROWS THAT PLAY — playableRows + morePlayable.
-   The pool field a.playable (unique recordings) renders nowhere as
-   a playable count. Same helper as hubs/listen.js. */
-const rowsPlayable = (a) => (a.playableRows || 0) + (a.morePlayable || 0);
-function pickArtists(listen) {
-  const eligible = (listen?.artists || []).filter((a) => a.art && rowsPlayable(a) > 0);
-  if (!eligible.length) return [null, null];
-  const i = dayIndex() % eligible.length;
-  return [eligible[i], eligible[(i + 1) % eligible.length]];
 }
 function pickTestimonies(feed) {
   const ts = (feed?.posts || []).filter((p) => p.type === 'testimony')
@@ -393,19 +383,17 @@ function startSlider(box) {
   play();
 }
 
-/* Build slides 2–5 (consult order: word → artist → testimony → film)
+/* Build slides 2–4 (consult order: word → testimony → film)
    and the showcase row from the carried data. Runs after first paint;
    the hero slide is already on screen. */
 async function fillShowcase(sliderBox, showBox) {
-  const [devo, listen, feed, watch] = await Promise.all([
+  const [devo, feed, watch] = await Promise.all([
     fetchJSON('assets/data/read/devotionals.json').catch(() => null),
-    fetchJSON('assets/data/listen-index.json').catch(() => null),
     fetchJSON('assets/data/community/feed.json').catch(() => null),
     fetchJSON('assets/data/watch.json').catch(() => null),
   ]);
   if (!sliderBox.isConnected) return;
   const word = pickWord(devo);
-  const [artist, artist2] = pickArtists(listen);
   const [testimony, testimony2] = pickTestimonies(feed);
   const [film, film2] = pickFilms(watch);
 
@@ -414,12 +402,6 @@ async function fillShowcase(sliderBox, showBox) {
     img: 'assets/img/home/word-slide.webp', alt: 'An open Bible on a wooden table in golden sanctuary light',
     kicker: "Today's Word — Read", head: esc(word.title), line: `“${excerpt(word.verse, 150)}” — ${word.reference} (KJV)`,
     cta: 'Read the Word', hub: 'read',
-  }));
-  if (artist) slides.push(slideEl({
-    img: artist.art, alt: `${artist.name} — official album artwork`,
-    kicker: 'Featured Artist — Listen', head: esc(artist.name),
-    line: `${artist.releases} releases · ${artist.songs} songs · ${rowsPlayable(artist)} playable — full songs, grouped by album.`,
-    cta: 'Open Listen', hub: 'listen',
   }));
   if (testimony) slides.push(slideEl({
     img: testimony.authorAvatar || 'assets/img/home/testimony-slide.webp', alt: 'The congregation in worship — raised hands in golden sanctuary light',
@@ -455,7 +437,6 @@ async function fillShowcase(sliderBox, showBox) {
       </span>
     </button>`;
   if (film2) cards.push(card({ img: film2.poster, alt: `${film2.title} — poster`, chip: 'Watch', title: film2.title, sub: excerpt(film2.description, 90), hub: 'watch' }));
-  if (artist2) cards.push(card({ img: artist2.art, alt: `${artist2.name} — official album artwork`, chip: 'Listen', title: artist2.name, sub: `${artist2.releases} releases · ${rowsPlayable(artist2)} playable`, hub: 'listen' }));
   if (testimony2) cards.push(card({ img: 'assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food', chip: 'Community', title: testimony2.authorName || 'From the wall', sub: excerpt(testimony2.body, 90), hub: 'community' }));
   if (word) cards.push(card({ img: 'assets/img/home/tile-read.webp', alt: 'A young woman with long braids reading an open book in warm window light', chip: 'Read', title: word.title, sub: `${word.reference} (KJV)`, hub: 'read' }));
   if (cards.length >= 2 && showBox.isConnected) {

@@ -793,6 +793,321 @@
     "type": "jfp",
     "jfpId": "14_TPP"
    }
+  },
+  {
+   "id": "john-the-baptist-feature",
+   "title": "John the Baptist",
+   "description": "16:3 Faith's first full-length feature — the voice in the wilderness, the crowds at the Jordan, the Lamb of God, and the cost of telling the truth. Narrated, with an original score.",
+   "poster": "assets/img/people/scene-john-jordan.webp",
+   "year": 2026,
+   "badge": "34 min",
+   "durationMs": 2045625,
+   "durationLabel": "34 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/john-the-baptist-feature-v3.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/john-the-baptist-feature-v3.en.vtt"
+   },
+   "scriptureReferences": ["Matthew 3", "Matthew 11", "Matthew 14", "John 1", "John 3:30"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "samuel-feature",
+   "title": "Samuel",
+   "description": "The boy who heard God's voice in the night and became the prophet who anointed kings — the call at Shiloh, Ebenezer, and David called in from the fields. Narrated.",
+   "poster": "assets/img/people/scene-samuel-call.webp",
+   "year": 2026,
+   "badge": "35 min",
+   "durationMs": 2089205,
+   "durationLabel": "35 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/samuel-the-prophet-who-anointed-kings.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/samuel-the-prophet-who-anointed-kings.en.vtt"
+   },
+   "scriptureReferences": ["1 Samuel 3:10", "1 Samuel 7:12", "1 Samuel 15:22", "1 Samuel 16:7"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "isaiah-feature",
+   "title": "Isaiah",
+   "description": "The prophet who saw the King in the temple — the coal from the altar, the sign to Ahaz, and the Suffering Servant. Narrated.",
+   "poster": "assets/img/people/scene-isaiah-throne.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2142208,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/isaiah-the-prophet-who-saw-the-king.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/isaiah-the-prophet-who-saw-the-king.en.vtt"
+   },
+   "scriptureReferences": ["Isaiah 6:5", "Isaiah 6:8", "Isaiah 9:6", "Isaiah 53:5"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "joseph-feature",
+   "title": "Joseph",
+   "description": "The dreamer who forgave — the coat and the pit, the prison, Pharaoh's dreams, and the embrace that saved a family. Narrated.",
+   "poster": "assets/img/people/scene-joseph-brothers.webp",
+   "year": 2026,
+   "badge": "35 min",
+   "durationMs": 2077707,
+   "durationLabel": "35 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/joseph-the-dreamer-who-forgave.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/joseph-the-dreamer-who-forgave.en.vtt"
+   },
+   "scriptureReferences": ["Genesis 37", "Genesis 50", "Hebrews 11:22"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "david-feature",
+   "title": "David",
+   "description": "The shepherd king — the lyre in the fields, Goliath at dawn, the cave and the crown, and the old king blessing Solomon. Narrated, with an original score.",
+   "poster": "assets/img/people/scene-david-goliath.webp",
+   "year": 2026,
+   "badge": "34 min",
+   "durationMs": 2043610,
+   "durationLabel": "34 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/david-the-shepherd-king.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/david-the-shepherd-king.en.vtt"
+   },
+   "scriptureReferences": ["Psalm 23", "1 Samuel 17", "2 Samuel 7"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "moses-feature",
+   "title": "Moses",
+   "description": "The deliverer — the burning bush, the plagues and the Passover night, the sea divided, and the blessing of Joshua from Pisgah's top. Narrated, with an original score.",
+   "poster": "assets/img/people/scene-moses-red-sea.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2153002,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/moses-the-deliverer.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/moses-the-deliverer.en.vtt"
+   },
+   "scriptureReferences": ["Exodus 3:14", "Exodus 14", "Hebrews 11:27", "Hebrews 11:29"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "abraham-feature",
+   "title": "Abraham",
+   "description": "The father of faith — the call out of Ur, the stars and the covenant, Sodom's shadow, and Isaac on the mountain. Narrated.",
+   "poster": "assets/img/people/scene-abraham-stars.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2143701,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/abraham-the-father-of-faith.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/abraham-the-father-of-faith.en.vtt"
+   },
+   "scriptureReferences": ["Genesis 12", "Genesis 22", "Hebrews 11:8", "Hebrews 11:17"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "daniel-feature",
+   "title": "Daniel",
+   "description": "The exile who would not bow — the furnace, the writing on the wall, and the night in the lions' den. Narrated.",
+   "poster": "assets/img/people/scene-daniel-lions.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2132203,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/daniel-unshaken-in-the-lions-den.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/daniel-unshaken-in-the-lions-den.en.vtt"
+   },
+   "scriptureReferences": ["Hebrews 11:33"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "mary-feature",
+   "title": "Mary",
+   "description": "The mother of Jesus — the angel's greeting in Nazareth, the manger, the jars at Cana, the cross, and the room of prayer. Narrated.",
+   "poster": "assets/img/people/scene-mary-annunciation.webp",
+   "year": 2026,
+   "badge": "34 min",
+   "durationMs": 2064203,
+   "durationLabel": "34 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/mary-the-mother-of-jesus.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/mary-the-mother-of-jesus.en.vtt"
+   },
+   "scriptureReferences": ["Luke 1:38", "Luke 2:19", "John 2:5"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "ruth-feature",
+   "title": "Ruth",
+   "description": "The widow whose loyalty entered the line of David — the vow at the border, the gleaning fields of Boaz, and the child laid in Naomi's arms. Narrated.",
+   "poster": "assets/img/people/scene-ruth-fields.webp",
+   "year": 2026,
+   "badge": "33 min",
+   "durationMs": 1984203,
+   "durationLabel": "33 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/ruth-the-loyalty-that-entered-the-line.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/ruth-the-loyalty-that-entered-the-line.en.vtt"
+   },
+   "scriptureReferences": ["Ruth 1:16", "Ruth 1:17"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "esther-feature",
+   "title": "Esther",
+   "description": "The orphan who became queen and stood in the gap for her people — the fast, the sceptre, and the deliverance. Narrated.",
+   "poster": "assets/img/people/scene-esther-king.webp",
+   "year": 2026,
+   "badge": "30 min",
+   "durationMs": 1829205,
+   "durationLabel": "30 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/esther-the-queen-who-stood-in-the-gap.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/esther-the-queen-who-stood-in-the-gap.en.vtt"
+   },
+   "scriptureReferences": ["Esther 4:14", "Esther 4:15", "Esther 4:16", "Esther 7:3"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "noah-feature",
+   "title": "Noah",
+   "description": "The patriarch who found grace in a corrupt age — the warning, the ark, the flood, and the bow set in the cloud. Narrated.",
+   "poster": "assets/img/people/scene-noah-bow.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2168807,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/noah-he-found-grace-and-built.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/noah-he-found-grace-and-built.en.vtt"
+   },
+   "scriptureReferences": ["Genesis 1:1", "Genesis 6:8", "Genesis 6:9", "Genesis 6:22", "Genesis 1:9", "Hebrews 11:7"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "elijah-feature",
+   "title": "Elijah",
+   "description": "The prophet who called down fire on Carmel — the ravens, the widow's jar, the still small voice, and the whirlwind. Narrated.",
+   "poster": "assets/img/people/scene-elijah-carmel.webp",
+   "year": 2026,
+   "badge": "35 min",
+   "durationMs": 2113707,
+   "durationLabel": "35 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/elijah-fire-on-the-mountain.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/elijah-fire-on-the-mountain.en.vtt"
+   },
+   "scriptureReferences": ["1 Kings 18:21", "1 Kings 18:37", "1 Kings 18:39"],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "peter-feature",
+   "title": "Peter",
+   "description": "The fisherman who became the rock — the call from the nets, the confession, the denial, and Pentecost. Narrated.",
+   "poster": "assets/img/people/scene-peter-water.webp",
+   "year": 2026,
+   "badge": "36 min",
+   "durationMs": 2160102,
+   "durationLabel": "36 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/peter-the-fisherman-who-became-the-rock.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/peter-the-fisherman-who-became-the-rock.en.vtt"
+   },
+   "scriptureReferences": [],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
+  },
+  {
+   "id": "paul-feature",
+   "title": "Paul",
+   "description": "The apostle to the nations — the Damascus road, the journeys, the shipwreck, and Rome. Narrated.",
+   "poster": "assets/img/people/scene-paul-damascus.webp",
+   "year": 2026,
+   "badge": "34 min",
+   "durationMs": 2061103,
+   "durationLabel": "34 min",
+   "source": "16:3 Faith",
+   "rights": "16:3 Faith original production",
+   "play": {
+    "type": "mp4",
+    "src": "https://storage.googleapis.com/faith-films/paul-the-apostle-to-the-nations.mp4",
+    "captions": "https://storage.googleapis.com/faith-films/paul-the-apostle-to-the-nations.en.vtt"
+   },
+   "scriptureReferences": [],
+   "door": "faith",
+   "kind": "film",
+   "presents": true
   }
  ]
 }

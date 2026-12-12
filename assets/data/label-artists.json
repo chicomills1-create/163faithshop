@@ -44,6 +44,18 @@
             "state": "playable",
             "src": "assets/audio/16-3-god-so-loved-163FR-001.mp3"
           }
+        },
+        {
+          "catalog": null,
+          "title": "16:3 (God So Loved)",
+          "billing": "Malachi Reed & Amara Grace",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/malachi-amara-duo-cover-163.webp",
+          "note": "The founding song, sung together — from the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/god-so-loved-the-one-duet.mp3"
+          }
         }
       ]
     },
@@ -71,8 +83,32 @@
           "art": "assets/img/label/miriam-shiloh.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/more-of-you-163FR-002.mp3"
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Always You",
+          "billing": "Miriam Shiloh",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/miriam-shiloh.webp",
+          "note": "Miriam alone — a love song to the Lord, and only to Him. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/always-you-miriam-solo.mp3"
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Where Two Agree",
+          "billing": "Miriam Shiloh & Amara Grace",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/miriam-shiloh.webp",
+          "note": "Matthew 18:20 — where two agree, He is in the midst. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/where-two-agree-miriam-amara.mp3"
           }
         }
       ]
@@ -101,20 +137,44 @@
           "art": "assets/img/label/silas-reed.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/born-again-163FR-003.mp3"
           }
         },
         {
           "catalog": "163FR-001",
           "title": "We Are Coming",
-          "billing": "Silas Reed feat. Amara Grace",
+          "billing": "Silas Reed",
           "kind": "Single · 1 track · the house anthem",
           "art": "assets/img/label/label-compact.webp",
-          "note": "The house anthem — Silas leads it hard, Amara sings behind it. The founder hears every master first; when this one passes his ear, it plays here through the house player.",
+          "note": "The house anthem — Silas leads it hard. The founder hears every master first; when this one passes his ear, it plays here through the house player.",
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "assets/audio/we-are-coming-163FR-001-v9.mp3"
+          }
+        },
+        {
+          "catalog": null,
+          "title": "We Are Coming",
+          "billing": "Silas Reed feat. Amara Grace",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/label-compact.webp",
+          "note": "The anthem with Amara singing the hook — from the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/we-are-coming-v2-silas-amara.mp3"
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Always You",
+          "billing": "Silas Reed",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/silas-reed.webp",
+          "note": "Silas alone — every \"You\" in this song is the Lord. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/always-you-silas-solo.mp3"
           }
         }
       ]
@@ -145,6 +205,18 @@
           "play": {
             "state": "notyet",
             "src": null
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Every Tribe, Every Tongue",
+          "billing": "The Multitude",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/multitude.webp",
+          "note": "Revelation 7:9 — every tribe, every tongue, one voice. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/every-tribe-every-tongue-multitude.mp3"
           }
         }
       ]
@@ -506,6 +578,18 @@
             "state": "notyet",
             "src": null
           }
+        },
+        {
+          "catalog": null,
+          "title": "Bars & Benediction",
+          "billing": "Bars & Benediction",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/bars-and-benediction.webp",
+          "note": "Bars first — then the benediction sung over everybody. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/bars-and-benediction-track.mp3"
+          }
         }
       ]
     },
@@ -653,11 +737,2390 @@
           "art": "assets/img/label/jonah-pierce.webp",
           "note": null,
           "play": {
+            "state": "playable",
+            "src": "assets/audio/lifted-up-163FR-022-jonah-pierce.mp3"
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Lifted Up",
+          "billing": "Jonah Pierce",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/jonah-pierce.webp",
+          "note": "The new take — grown and soulful. From the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/lifted-up-v2-jonah.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "zaire-cole",
+      "name": "Zaire Cole",
+      "catalog": "163FR-023",
+      "lane": "Melodic R&B / pop-soul — pain-to-praise, hook first",
+      "portrait": "assets/img/label/zaire-cole.webp",
+      "bio": "Zaire Cole is an artist signed to 16:3 Faith Records — a melodic R&B singer with a warm, gospel-trained tenor, singing pain-to-praise songs built hook-first for the futuristic hip hop church.",
+      "identity": "A melodic R&B / pop-soul singer with a warm, church-rooted tenor — pain-to-praise songs, hook first, every time.",
+      "story": "Zaire Cole — Zaire, from the river name, the river that swallows all rivers: a voice that carries everything poured into it and keeps moving; Cole, the plain surname of an ordinary man whose gift is anything but (the name's story is inspiration only). He holds the label's melodic R&B seat. The wound is real in his verses; the healing is God's in the hook. His first person is present-tense faith only — what he brings, what he believes, what God gives — and his records are built to the standard the founder set for the lane: a melody living in the background, real vibrato on the held notes, a grown, unhurried groove. The arena slow-song moment: lighters in the air, everybody swaying.",
+      "sound": "Melodic R&B / pop-soul: warm keys and piano, deep round low end, soft-snap drums, Hammond and gospel warmth under the choruses — the voice close and front, stacked wide on the hook. 96 BPM, key of E-flat major; target length ~4:00.",
+      "scripture": {
+        "ref": "Isaiah 61:3",
+        "text": "You took the ashes, You gave me beauty",
+        "translation": "Paraphrase — the song's own words, after Isaiah 61:3"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-023",
+          "title": "Beauty for Ashes",
+          "billing": "ZAIRE",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/zaire-cole.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/beauty-for-ashes-163FR-023-zaire-cole.mp3"
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Lighters in the Air",
+          "billing": "Zaire Cole",
+          "kind": "Album · \"The One\"",
+          "art": "assets/img/label/zaire-cole.webp",
+          "note": "Let your light so shine — from the album \"The One\".",
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/lighters-in-the-air-zaire.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "micah-sterling",
+      "name": "Micah Sterling",
+      "catalog": "163FR-035",
+      "lane": "Slow acoustic R&B — a light honeyed tenor",
+      "portrait": "assets/img/label/micah-sterling.webp",
+      "bio": "Micah Sterling is an artist signed to 16:3 Faith Records — a light, honeyed tenor carrying the label's 'Caught in Your Feelings' register: slow acoustic R&B, tender first, with the feeling burning through on the peaks.",
+      "identity": "The light tenor — a soft, tender voice that carries you with him, singing like he means every word: beautiful first, soul kept light, vibrato hitting hard, conviction on the peaks.",
+      "story": "Micah Sterling sings the nearness of a God who does not let go. His debut, 'You Stayed,' opens on the hook — no intro, no distance: when the whole world walked away, through the fire and the rain, God stayed. 'You Never Let Me Go' carries the same promise from the other side — an unconditional love that never releases its hold. And 'Closer Still,' his 'The One' Volume 2 lead, brings the register to a whisper: God closer than breath, closer in the night than the doubt is loud, walking through every wall we build. His is the label's 'Caught in Your Feelings' register — the voice cracking with feeling on the biggest lines, the melody carrying the listener with him — songs about being kept, written to get a listener caught in their feelings about the God who keeps them.",
+      "sound": "Slow acoustic R&B, ~85 BPM, warm major-key intimacy: a sensitive light tenor with subtly synthesized doubled phrases alternating line to line, fingerpicked guitar and warm piano, deep rounded bass and restrained percussion, soft falsetto transitions; target length ~2:50–3:30.",
+      "scripture": {
+        "ref": "John 6:37",
+        "text": "All that the Father giveth me shall come to me; and him that cometh to me I will in no wise cast out.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-035",
+          "title": "You Stayed",
+          "billing": "Micah Sterling",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/micah-sterling.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-036",
+          "title": "You Never Let Me Go",
+          "billing": "Micah Sterling",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/micah-sterling.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-037",
+          "title": "Closer Still",
+          "billing": "Micah Sterling",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/micah-sterling.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/closer-still-163FR-037.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gideon-vale",
+      "name": "Gideon Vale",
+      "catalog": "163FR-075",
+      "lane": "Christian hip-hop — classical violin, bars like orders",
+      "portrait": "assets/img/label/gideon-vale.webp",
+      "bio": "Gideon Vale is an artist signed to 16:3 Faith Records — a classically trained violinist who raps: tender sung hooks, bars delivered like orders, and a violin that plays through all of it like a second singer.",
+      "identity": "The watchman-violinist — two voices, one man: the winepress voice, a sensitive light tenor that sings the promise, and the called voice, a commanding baritone rap with a trumpet-and-pitcher cadence; his classical violin answers both.",
+      "story": "The watchman-violinist, built on Judges 6. Gideon threshed wheat in hiding, the least in his father's house, and Heaven addressed him by a name his circumstances contradicted: thou mighty man of valour. Gideon Vale writes from that book the way other men write from a diary — the winepress, the fleece, the three hundred, the altar called Jehovah-shalom. His records run on the two voices of the same man: a tender light tenor that sings the promise, and a commanding baritone rap that gives the orders he has already obeyed. The violin is his second singer — stating the hooks, answering the verses, carrying the moments words can't. Faith, redemption, spiritual warfare and perseverance: sung tender, rapped like orders, played like prayer.",
+      "sound": "Christian hip-hop / melodic R&B-pop at an ~85 BPM pocket: classical violin as a featured lead voice, beautiful piano, atmospheric synthesizers and deep rounded low end; full-bar doubling on the hooks, triple-layered synth vocals on the final choruses. Target length ~3:30–4:45.",
+      "scripture": {
+        "ref": "Judges 6:12",
+        "text": "The Lord is with thee, thou mighty man of valour.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-075",
+          "title": "Heartstrings",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/heartstrings-163FR-075.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-076",
+          "title": "Mighty Man of Valour",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-077",
+          "title": "Return Unto Me",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": "163FR-078",
+          "title": "Hands Strengthened",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/hands-strengthened-163FR-078.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-079",
+          "title": "Still Small Voice",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/still-small-voice-163FR-079.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-080",
+          "title": "One Hand on the Wall",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/one-hand-on-the-wall-163FR-080.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-081",
+          "title": "Change of Raiment",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/change-of-raiment-163FR-081.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-082",
+          "title": "More Are With Us",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/more-are-with-us-163FR-082.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-083",
+          "title": "Ransomed",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/ransomed-163FR-083.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-084",
+          "title": "I'm Coming to War With These Strings",
+          "billing": "Gideon Vale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/im-coming-to-war-with-these-strings-163FR-084.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "caleb-hale",
+      "name": "Caleb Hale",
+      "catalog": "163FR-060",
+      "lane": "Melodic hip-hop — rap cadence carried entirely on pitch",
+      "single": "You Go Before Me",
+      "portrait": "assets/img/label/caleb-hale.webp",
+      "bio": "Caleb Hale is an artist signed to 16:3 Faith Records — a former college walk-on athlete from Atlanta, Georgia, who sings for the people walking into rooms they didn’t choose: the first day, the hard appointment, the new city — with the settled conviction that God is already inside the room ahead of them.",
+      "identity": "The first one through the door — a baritone-tenor whose verses ride the pocket in one continuous sung melodic flow, hooks opening into full doubled tenor; warm, unhesitating, allergic to self-pity.",
+      "story": "A walk-on who spent his playing years as the man who showed up first and left last without ever being the star. That is his whole perspective: his songs are pre-game music for ordinary courage. His confidence is never about himself — every record points forward, at the One who went first, and his word to anyone standing at a threshold is simple: we’re already covered.",
+      "sound": "Melodic hip-hop / R&B at an ~85 BPM pocket: rap rhythm carried entirely on pitch — never an unsung bar — with a dry, close verse vocal forward on top of the beat and hooks that leap up a fourth into wide doubled tenor stacks. Handclaps, muted kick, soft synth bass, and a single piano figure under the hooks.",
+      "scripture": {
+        "ref": "Deuteronomy 31:8",
+        "text": "And the LORD, he it is that doth go before thee; he will be with thee, he will not fail thee, neither forsake thee: fear not, neither be dismayed.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-060",
+          "title": "You Go Before Me",
+          "billing": "Caleb Hale",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/caleb-hale.webp",
+          "note": null,
+          "play": {
             "state": "notyet",
             "src": null
           }
         }
       ]
+    },
+    {
+      "slug": "selah-brooks",
+      "name": "Selah Brooks",
+      "catalog": "163FR-061",
+      "lane": "Slow R&B — a velvet contralto, stillness as strength",
+      "single": "They That Wait",
+      "portrait": "assets/img/label/selah-brooks.webp",
+      "bio": "Selah Brooks is an artist signed to 16:3 Faith Records — a night-shift nurse from New Orleans, Louisiana, who learned her theology in hospital corridors at 3 a.m.; her records sit beside the people in the long middle of an unanswered prayer.",
+      "identity": "The calm center — the lowest female voice on the label: low, warm and unhurried, doubled close to the ear, phrases landing late and soft. Her intensity comes from stillness and density, never volume.",
+      "story": "Where she works, waiting is not passive — it is the work. Selah Brooks sings that truth: stillness as a form of strength, patience as worship, records sung low enough to sit beside the listener. Nothing she sings is in a hurry, ever; people lower their voices around her without knowing why, and her songs keep that same unhurried company.",
+      "sound": "Slow R&B / soul at the pocket’s floor — ~85 BPM felt at half-weight: descending melodic lines with small intervals that settle rather than climb, long sustained tones over stacked low harmonies, breath audible at phrase starts. Rhodes-style warm keys, a low strings pad, brushed percussion color and soft upright-feel bass; space between phrases treated as an instrument.",
+      "scripture": {
+        "ref": "Isaiah 40:31",
+        "text": "But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-061",
+          "title": "They That Wait",
+          "billing": "Selah Brooks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/selah-brooks.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tobias-kane",
+      "name": "Tobias Kane",
+      "catalog": "163FR-062",
+      "lane": "Pop-soul R&B — a falsetto-led tenor, airborne",
+      "single": "Clean Heart",
+      "portrait": "assets/img/label/tobias-kane.webp",
+      "bio": "Tobias Kane is an artist signed to 16:3 Faith Records — a choir kid from Chicago, Illinois, who grew up singing the top line in his church’s youth choir because his voice simply lived up there; he is the label’s only falsetto-led male lead.",
+      "identity": "Weightless and earnest — the lead lives in a light, airy head voice with emotional vibrato at phrase ends; verses drop to a soft chest register and choruses bloom into stacked falsetto doubles.",
+      "story": "He spent years apologizing for a high voice in rooms that wanted him lower. His perspective is release: the clean heart his debut asks for is sung from the top of his range on purpose — the sound of a man who stopped shrinking. He laughs easily, cries easier, and sings completely without guile.",
+      "sound": "Pop-soul R&B at an ~85 BPM pocket with the lightest low end on the roster: hooks written high and held in stacked falsetto doubles over conversational low-register verses. High piano figures and piano sparkle, airy synth pads, and finger-snap percussion kept small under the voice.",
+      "scripture": {
+        "ref": "Psalm 51:10",
+        "text": "Create in me a clean heart, O God; and renew a right spirit within me.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-062",
+          "title": "Clean Heart",
+          "billing": "Tobias Kane",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/tobias-kane.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hadassah-wynn",
+      "name": "Hadassah Wynn",
+      "catalog": "163FR-063",
+      "lane": "Poised R&B — a warm mezzo, phrases placed like decisions",
+      "single": "For Such a Time",
+      "portrait": "assets/img/label/hadassah-wynn.webp",
+      "bio": "Hadassah Wynn is an artist signed to 16:3 Faith Records — a corporate paralegal from Charlotte, North Carolina, who spent a decade preparing other people’s decisive moments before concluding her own voice belonged in the room where decisions land.",
+      "identity": "Composed to the bone — a poised, deliberate R&B lead, doubled, with light melismatic turns at line ends only and a low, steady vibrato; she speaks in complete sentences, decides once, and carries a room’s tension without absorbing it.",
+      "story": "Her perspective is placement: her records are for the person who has just realized that where they’re standing is exactly where they were put. Her drama is quiet — every song is a held breath before a brave sentence, sung in present-tense faith for the moment a person steps into the room they were made for.",
+      "sound": "Poised R&B at exact pocket center (~85 BPM, neither laid back nor pushed): tailored, uncluttered arrangements kept around the voice — piano, muted strings, soft electronic percussion. Stepwise melodic lines with one considered leap per chorus; hooks land on held tones.",
+      "scripture": {
+        "ref": "Esther 4:14",
+        "text": "and who knoweth whether thou art come to the kingdom for such a time as this?",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-063",
+          "title": "For Such a Time",
+          "billing": "Hadassah Wynn",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/hadassah-wynn.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kingdom-sound",
+      "name": "Kingdom Sound",
+      "catalog": "163FR-064",
+      "lane": "R&B vocal trio — three voices in close harmony, one blend",
+      "single": "Dwell Together",
+      "portrait": "assets/img/label/kingdom-sound.webp",
+      "bio": "Kingdom Sound is an act signed to 16:3 Faith Records — three friends from Detroit, Michigan, who met singing in a high-school hallway because the acoustics were good, and never really stopped arranging themselves around one note; the label’s only produced R&B vocal group.",
+      "identity": "Brothers in one blend — three men in close R&B harmony: a lead tenor rotating among the three, the other two carrying doubled harmony stacks and answered phrases. No soloist leaves the blend for long.",
+      "story": "Their perspective is the sound itself: three voices that refuse to separate are their whole argument that brethren dwelling together is not a metaphor. Fraternal and playful in person, surgical in the studio, they finish each other’s arrangements the way they finish each other’s sentences — hooks written for three voices at once, melody and harmony composed together.",
+      "sound": "Produced R&B vocal-group pocket at ~85 BPM, tight to the grid: harmony stacks high in the mix, unison hits on the hook titles, answered phrases between the members. Synth bass, warm keys, finger-snaps and a soft kit under the voices — the most produced sound of the New Voices wave.",
+      "scripture": {
+        "ref": "Psalm 133:1",
+        "text": "Behold, how good and how pleasant it is for brethren to dwell together in unity!",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-064",
+          "title": "Dwell Together",
+          "billing": "Kingdom Sound",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/kingdom-sound.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ruth-selene",
+      "name": "Ruth Selene",
+      "catalog": "163FR-065",
+      "lane": "Intimate acoustic R&B — fingerpicked guitar, whisper-distance alto",
+      "single": "Where You Go",
+      "portrait": "assets/img/label/ruth-selene.webp",
+      "bio": "Ruth Selene is an artist signed to 16:3 Faith Records — a soft alto who sings devotion at whisper distance: fingerpicked guitar up front, a voice kept close and nearly dry, and a vow that stays.",
+      "identity": "The one who stays — a night-watch voice: close, quiet, unstartled by silence, singing devotion to the Lord alone as a vow, not a romance.",
+      "story": "Ruth Selene sings devotion the way she works, close and quiet and staying. A hospice companion-sitter from Knoxville, Tennessee — the person families call to sit through the night watch — her whole musical perspective is nearness: records addressed to the Lord alone, wherever You go, sung as a vow. Her intimacy is guitar-led and nearly dry, her dynamic barely rises, and the staying is the point.",
+      "sound": "Intimate acoustic R&B at an ~85 BPM pocket, felt gentle: fingerpicked acoustic guitar as the lead instrument, a close alto lightly doubled and kept natural — no synthesized sheen on her lead — narrow lullaby-adjacent lines, small harmony shadows on the hooks, soft piano and audible room tone. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Ruth 1:16",
+        "text": "And Ruth said, Intreat me not to leave thee, or to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people shall be my people, and thy God my God:",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-065",
+          "title": "Where You Go",
+          "billing": "Ruth Selene",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/ruth-selene.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "judah-cross",
+      "name": "Judah Cross",
+      "catalog": "163FR-066",
+      "lane": "Chant-led R&B — baritone praise-chant, praise out front",
+      "single": "Singers Out Front",
+      "portrait": "assets/img/label/judah-cross.webp",
+      "bio": "Judah Cross is an artist signed to 16:3 Faith Records — the label's praise-chant soloist: a baritone front line proclaiming on pitch over a marched pocket, one man answering himself.",
+      "identity": "The front of the march — certain and loud-hearted: praise as the formation that goes before the battle, not the celebration after it.",
+      "story": "A high-school marching-band drum major from Jackson, Mississippi, Judah Cross learned that the band moves when the voice out front is certain — and carried that into worship. His records are sung at march tempo in the heart: declarative, rhythmic, answered by his own doubled voice in call-and-response with himself. Praise is not the celebration after the battle; it is the line that goes first — and the Lord fights what the song cannot.",
+      "sound": "Chant-led R&B at an ~85 BPM marched pocket: baritone praise-chant kept high and dry, chant lines riding one or two pitches, short sung bridges opening into full melody before the march returns, marching-inflected percussion like a drumline softened into R&B, deep kick and a low synth floor. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "2 Chronicles 20:22",
+        "text": "And when they began to sing and to praise, the Lord set ambushments against the children of Ammon, Moab, and mount Seir, which were come against Judah; and they were smitten.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-066",
+          "title": "Singers Out Front",
+          "billing": "Judah Cross",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/judah-cross.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "talitha-grey",
+      "name": "Talitha Grey",
+      "catalog": "163FR-067",
+      "lane": "Pop-R&B — breathy alto, whisper to bloom",
+      "single": "Talitha, Arise",
+      "portrait": "assets/img/label/talitha-grey.webp",
+      "bio": "Talitha Grey is an artist signed to 16:3 Faith Records — a breathy alto whose every record travels from her smallest voice to her fullest stack: the counted-out, called up.",
+      "identity": "The moment of waking — verses at a near-whisper, hooks blooming open into wide doubled choruses; the arc from smallest to fullest is the act.",
+      "story": "A pediatric nurse from Columbus, Ohio, Talitha Grey works the ward where children wake up from hard procedures — and built her whole perspective around the moment of waking: groggy, surprised, alive. Her records are for anyone who has been counted out or laid down by life; the word spoken over them is arise. Tender and quietly funny, she sits on the floor beside you until you're ready to stand — then stands with you.",
+      "sound": "Pop-R&B at a constant ~85 BPM pocket: breathy alto verses at near-whisper with the breath kept in the vocal, verse melodies low and narrow, hooks opening upward as the arrangement densifies, piano up front, layered synth pads entering in waves, soft kit — intensity by density, never by volume or tempo. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Mark 5:41",
+        "text": "And he took the damsel by the hand, and said unto her, Talitha cumi; which is, being interpreted, Damsel, I say unto thee, arise.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-067",
+          "title": "Talitha, Arise",
+          "billing": "Talitha Grey",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/talitha-grey.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "asher-blake",
+      "name": "Asher Blake",
+      "catalog": "163FR-068",
+      "lane": "Pop-R&B gratitude groove — sunlit tenor, handclap-and-strum",
+      "single": "Joy Is My Strength",
+      "portrait": "assets/img/label/asher-blake.webp",
+      "bio": "Asher Blake is an artist signed to 16:3 Faith Records — the label's pure-gratitude soloist: a sunlit tenor singing straight to God, joy practiced on purpose, in advance.",
+      "identity": "Morning light in human form — one man singing to God with no congregation in the arrangement and no sing-back anywhere: thankfulness as strength training.",
+      "story": "A wedding photographer from Austin, Texas, Asher Blake has spent a decade watching people on the best day of their lives — and concluded that joy is a discipline before it is a feeling. His records practice gratitude on purpose, in advance, as equipment for the fight rather than the reward after it: hooks leaping and landing smiling, laughed-in ad-libs at the tails, a solo adult voice addressed to God from the first line to the last.",
+      "sound": "Gratitude-groove pop-R&B at an ~85 BPM pocket: bright, smiling tenor doubled wide and high, strummed acoustic guitar and handclaps forward as the pocket's spine, bright piano, synth kept as sheen only — and no congregational sing-back or call-and-response anywhere, by lane lock. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Nehemiah 8:10",
+        "text": "neither be ye sorry; for the joy of the Lord is your strength.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-068",
+          "title": "Joy Is My Strength",
+          "billing": "Asher Blake",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/asher-blake.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "harbor-lights",
+      "name": "Harbor Lights",
+      "catalog": "163FR-069",
+      "lane": "Female-group R&B — three voices, stacks like a skyline",
+      "single": "City on a Hill",
+      "portrait": "assets/img/label/harbor-lights.webp",
+      "bio": "Harbor Lights are an artist signed to 16:3 Faith Records — the label's only female vocal group: three women in bright R&B harmony, a blend built to sound like a skyline holding together.",
+      "identity": "The block's big sisters — a mezzo lead with two harmony voices weaving around her; light is not a metaphor to them but a job, carried into the actual city.",
+      "story": "Three friends from Baltimore, Maryland — a schoolteacher, a transit worker, and a church administrator — sang together in a stairwell choir and kept the harmony when the choir ended. Their perspective is witness: their records are sung to the neighborhood, to actual streets. Unison hooks open into three-part stacks — civic, warm, and organized, sung by women who intend to go live out every song.",
+      "sound": "Female-group R&B at an ~85 BPM produced pocket: a mezzo lead with two harmony voices weaving doubled lines around her, lead melodies composed to be harmonized, unison hook entries opening into three-part stack releases on the hook titles, warm keys and synth pads under a harmony-forward mix, percussion kept civic and clean. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Matthew 5:14",
+        "text": "Ye are the light of the world. A city that is set on an hill cannot be hid.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-069",
+          "title": "City on a Hill",
+          "billing": "Harbor Lights",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/harbor-lights.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ezekiel-ford",
+      "name": "Ezekiel Ford",
+      "catalog": "163FR-070",
+      "lane": "Deep bass-baritone R&B — a young croon from the cellar",
+      "single": "You Shall Live",
+      "portrait": "assets/img/label/ezekiel-ford.webp",
+      "bio": "Ezekiel Ford is an artist signed to 16:3 Faith Records — the label's lowest male voice in one of its youngest faces: a deep bass-baritone croon that sings life back into dry places, from the bottom of the register up.",
+      "identity": "The young bass-baritone — an old-soul register in a young man: verses carried in a low doubled croon that makes the room feel the floor.",
+      "story": "A funeral-home apprentice from Memphis, Tennessee — a young man who works in the rooms where families say the hardest goodbyes, and who has made his perspective out of what he hears there: that breath returning to what looked finished is the oldest story there is. His records sing life back into dry places, from the bottom of the register up. Grounded beyond his years — unhurried, dry-humored, comfortable around grief without being defined by it — he carries the label's lowest male voice in one of its youngest faces.",
+      "sound": "Deep bass-baritone R&B at an ~85 BPM pocket: melodies written in the cellar — small intervals, weight carried by placement — over sub-weighted bass featured as a voice of its own, piano lows, sparse keys and a soft synth floor; low harmony self-stacks and spoken-low verse tags. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Ezekiel 37:14",
+        "text": "And shall put my spirit in you, and ye shall live, and I shall place you in your own land: then shall ye know that I the Lord have spoken it, and performed it, saith the Lord.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-070",
+          "title": "You Shall Live",
+          "billing": "Ezekiel Ford",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/ezekiel-ford.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "priscilla-aquila",
+      "name": "Priscilla & Aquila",
+      "catalog": "163FR-071",
+      "lane": "Duet R&B — line for line, every hook in unison",
+      "single": "Peace That Guards",
+      "portrait": "assets/img/label/priscilla-aquila.webp",
+      "bio": "Priscilla & Aquila are artists signed to 16:3 Faith Records — the label's settled-couple duet: her warm mezzo and his warm baritone trading verses line for line as equals, meeting on every hook in unison.",
+      "identity": "The kitchen-table teachers — a married couple who sing the way they teach: line traded for line, nothing hurried, every hook met together. Maturity as a sound.",
+      "story": "A married couple from San Antonio, Texas — she a Bible-study teacher, he a high-school history teacher — who have explained the way to people at their kitchen table for twenty years. Their perspective is settled peace: not the peace of people who avoided the storm, but of people who learned Who stands watch. Patient explainers, gentle correctors, completely at peace with each other on and off the record.",
+      "sound": "Duet R&B at a measured ~85 BPM pocket: line-traded mezzo and baritone verses with the space between them kept audible, hooks written for two voices in unison — singable by a kitchen table — over piano, warm keys, a warm synth pad, soft bass and soft percussion; harmonized final lines only. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Philippians 4:7",
+        "text": "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.",
+        "translation": "KJV"
+      },
+      "members": [
+        {
+          "name": "Priscilla",
+          "role": "Her mezzo",
+          "portrait": "assets/img/label/priscilla-aquila.webp",
+          "bio": "Priscilla is an artist signed to 16:3 Faith Records — a Bible-study teacher whose warm mezzo trades verses line for line with her husband, the way she has explained the way at her kitchen table for twenty years."
+        },
+        {
+          "name": "Aquila",
+          "role": "His baritone",
+          "portrait": "assets/img/label/priscilla-aquila.webp",
+          "bio": "Aquila is an artist signed to 16:3 Faith Records — a high-school history teacher whose warm baritone meets his wife's mezzo on every hook in unison, steady as a man standing watch."
+        }
+      ],
+      "releases": [
+        {
+          "catalog": "163FR-071",
+          "title": "Peace That Guards",
+          "billing": "Priscilla & Aquila",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/priscilla-aquila.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "mara-naomi",
+      "name": "Mara & Naomi",
+      "catalog": "163FR-072",
+      "lane": "Generations-duet R&B — an elder's alto, a granddaughter's answer",
+      "single": "Two Are Better",
+      "portrait": "assets/img/label/mara-naomi.webp",
+      "bio": "Mara & Naomi are artists signed to 16:3 Faith Records — the label's generations duet: a grandmother's low, sure alto carrying the verses and a granddaughter's tender soprano-mezzo answering and rising, lifting each other in both directions.",
+      "identity": "Two women, one family sound — the elder carries, the younger answers, and the hooks are sung together in a blend inherited rather than arranged.",
+      "story": "A grandmother and granddaughter from Savannah, Georgia — Naomi, who has sung in church choirs for forty years, and Mara, who grew up harmonizing against her grandmother's alto from the back seat of a car. Their perspective is the lift in both directions: the elder carries the younger through the low place, and is carried in return. Present-tense loyalty across a lifetime — sixty years between the same note.",
+      "sound": "Generations-duet R&B at a gentle ~85 BPM pocket: verses written low for the elder, answers written to rise, hooks in the shared middle, unison passages where the generations meet on one line — over piano, warm string pads and soft percussion, voices forward, the elder setting the tempo of every record. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Ecclesiastes 4:9",
+        "text": "Two are better than one; because they have a good reward for their labour.",
+        "translation": "KJV"
+      },
+      "members": [
+        {
+          "name": "Naomi",
+          "role": "The elder's alto",
+          "portrait": "assets/img/label/mara-naomi.webp",
+          "bio": "Naomi is an artist signed to 16:3 Faith Records — forty years of church choirs in a low, sure alto; dry wit, deep calm, and the tempo every record in this family follows."
+        },
+        {
+          "name": "Mara",
+          "role": "The granddaughter's answer",
+          "portrait": "assets/img/label/mara-naomi.webp",
+          "bio": "Mara is an artist signed to 16:3 Faith Records — a soprano-mezzo who grew up harmonizing against her grandmother's alto and now answers her, verse for verse, rising."
+        }
+      ],
+      "releases": [
+        {
+          "catalog": "163FR-072",
+          "title": "Two Are Better",
+          "billing": "Mara & Naomi",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/mara-naomi.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "barnabas-wells",
+      "name": "Barnabas Wells",
+      "catalog": "163FR-073",
+      "lane": "Warm tenor R&B — sung to one person in the room",
+      "single": "One Another",
+      "portrait": "assets/img/label/barnabas-wells.webp",
+      "bio": "Barnabas Wells is an artist signed to 16:3 Faith Records — a warm tenor who sings the way a good chaplain talks: close, unhurried, one person at a time, his hooks built like a hand on a shoulder.",
+      "identity": "The encourager — every record sung TO one specific person in the room: the believer in the back row who almost didn't come.",
+      "story": "A hospital chaplain from Kansas City, Missouri, whose whole ministry is the visit — one room, one person, one conversation at a time. His perspective is aim: he remembers everyone's name, speaks last in meetings and is believed first, and he makes records the way he makes visits — conversational, close, and aimed at a single listener. The opposite of the arena record.",
+      "sound": "Warm tenor R&B at a relaxed ~85 BPM pocket: speech-range melodies, half-spoken verse openings that resolve into sung lines, hooks that rise just enough to be remembered and repeated back — over piano, soft synth warmth, brushed percussion and soft bass, the vocal forward and dry-ish, no grit anywhere. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "Hebrews 10:24",
+        "text": "And let us consider one another to provoke unto love and to good works:",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-073",
+          "title": "One Another",
+          "billing": "Barnabas Wells",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/barnabas-wells.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "chloe-bennett",
+      "name": "Chloe Bennett",
+      "catalog": "163FR-074",
+      "lane": "Youth pop-R&B — the youngest voice, all morning light",
+      "single": "Young and Believing",
+      "portrait": "assets/img/label/chloe-bennett.webp",
+      "bio": "Chloe Bennett is an artist signed to 16:3 Faith Records — the label's youngest solo voice: a bright soprano pop-R&B singer who leads her youth group's worship team and refuses to be the quietest believer in the building.",
+      "identity": "The young-and-believing voice — her anchor said out loud: let no one despise your youth, sung as example, not apology. One girl, all morning light.",
+      "story": "A 19-year-old from Phoenix, Arizona — the label's hometown — who leads her youth group's worship team and got tired of being told to wait until she's older to be taken seriously. Eager and unguarded, she asks the question everyone else is embarrassed to ask and believes at full volume; her records are the sound of the youngest believer in the building refusing to be the quietest.",
+      "sound": "Youth pop-R&B at the brightest ~85 BPM pocket: a young, clear, quick soprano — verses bouncing lightly over the pocket, hooks high, short, and doubled bright and immediate — over bright synths, piano sparkle and a pop kit; everything lighter than worship weight, never worship-ballad slow. Target length ~2:50–3:20.",
+      "scripture": {
+        "ref": "1 Timothy 4:12",
+        "text": "Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-074",
+          "title": "Young and Believing",
+          "billing": "Chloe Bennett",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/chloe-bennett.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "levi-hart",
+      "name": "Levi Hart",
+      "catalog": "163FR-085",
+      "lane": "Christian hip-hop — piano as a weapon, bars like orders",
+      "single": "Teach My Hands to War",
+      "portrait": "assets/img/label/levi-hart.webp",
+      "bio": "Levi Hart is an artist signed to 16:3 Faith Records — a pianist who raps: gritty hardcore bars, beautiful soulful R&B singing, and a piano played like a weapon that plays through all of it like a second singer.",
+      "identity": "The king at the keys — two voices, one man: the shepherd voice, beautiful soulful R&B singing that carries the promise, and the king voice, a gritty hardcore baritone rap with the five-stones cadence — bars gathered measured and deliberate, then released in a double-time run; his piano answers both.",
+      "story": "A pianist who writes from the Psalms and the life of David the way other men write from a diary — the shepherd's harp, the warrior's sling, the king's prayer at midnight. His hands were trained in secret, in the field and the practice room, for a fight nobody saw coming: the instrument the world called soft, Heaven taught to war. His records run on the two Davids of the same man — the rap builds the battle, the singing carries the promise, and the piano is the sound of the altar and the battlefield at once. Faith, redemption, spiritual warfare and perseverance — sung beautiful, rapped like orders, played like prayer.",
+      "sound": "Christian hip-hop / soulful R&B at an ~85–90 BPM pocket: piano as a featured lead weapon — thundering low-end ostinatos and fierce runs dueling the rap in the war songs, tender felt-piano carrying the prayer in the heart songs, opening broken and sparse into full warm chords in the redemption songs — over atmospheric synthesizers and deep rounded low end; full-bar doubling on the hooks, triple-layered synth vocals on the final choruses. Target length ~3:10–3:40.",
+      "scripture": {
+        "ref": "Psalm 144:1",
+        "text": "Blessed be the LORD my strength, which teacheth my hands to war, and my fingers to fight",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-085",
+          "title": "Teach My Hands to War",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/teach-my-hands-to-war-163FR-085-v1.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-085",
+          "title": "Teach My Hands to War (Remix)",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/teach-my-hands-to-war-163FR-085-v2.mp3"
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Higher Than I",
+          "producer": "block-party",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Higher Than I (Remix)",
+          "producer": "block-party",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Robed in Mercy",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        },
+        {
+          "catalog": null,
+          "title": "Robed in Mercy (Remix)",
+          "billing": "Levi Hart",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/levi-hart.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+    {
+      "slug": "jubal-banks",
+      "name": "Jubal Banks",
+      "catalog": "163FR-086",
+      "lane": "Christian hip-hop — tenor saxophone, bars like the shout",
+      "single": "The Seventh Time",
+      "portrait": "assets/img/label/jubal-banks.webp",
+      "bio": "Jubal Banks is an artist signed to 16:3 Faith Records — a tenor saxophonist who raps: gritty hardcore bars, beautiful soulful R&B singing, and a saxophone that plays through all of it like a second singer — wailing over the battle songs, crying through the heart songs.",
+      "identity": "The watchman-hornist — two voices, one man: the circling voice, beautiful soulful R&B singing, patient as six silent days around a wall, and the blast voice, a gritty hardcore baritone rap with the seventh-circuit cadence — bars circling measured and patient, then flipping into a double-time blast; his tenor saxophone answers both.",
+      "story": "A saxophonist who writes from the book of Joshua the way other men write from a diary — the silent circuits, the seventh day, the blast, the wall flat on the ground. He does not perform bravado; his confidence is patience — six days of silence around a wall other men would have charged on day one, and a horn already at his lips when the order finally comes. His records run on the two sounds of the same man — the rap builds the siege, the singing carries the promise, and the sax is the sound of the order he waited for. Faith, redemption, spiritual warfare, perseverance and rest — sung tender, rapped like the shout, played like the blast.",
+      "sound": "Christian hip-hop / soulful R&B at an ~85 BPM pocket: tenor saxophone as a featured lead weapon — wailing full-blast lines in the war songs, breathy crying lines in the heart songs, the melody sung plain in the redemption songs, soulful always, never smooth — over piano, atmospheric synthesizers and deep modern low end; full-bar doubling on the hooks, triple-layered synth vocals on the final choruses.",
+      "scripture": {
+        "ref": "Joshua 6:16",
+        "text": "Shout; for the Lord hath given you the city.",
+        "translation": "KJV"
+      },
+      "releases": [
+        {
+          "catalog": "163FR-086",
+          "title": "The Seventh Time",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/the-seventh-time-163FR-086-v1.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-086",
+          "title": "The Seventh Time (Remix)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/the-seventh-time-163FR-086-v2.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-087",
+          "title": "I Will Give You Rest",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/i-will-give-you-rest-163FR-087-v1.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-087",
+          "title": "I Will Give You Rest (Remix)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/i-will-give-you-rest-163FR-087-v2.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-087",
+          "title": "I Will Give You Rest (Hard Cut)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/i-will-give-you-rest-hardcut-163FR-087-v1.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-087",
+          "title": "I Will Give You Rest (Hard Cut) (Remix)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/i-will-give-you-rest-hardcut-163FR-087-v2.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-088",
+          "title": "Look Unto Me",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/look-unto-me-163FR-088-v1.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-088",
+          "title": "Look Unto Me (Remix)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/look-unto-me-163FR-088-v2.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-089",
+          "title": "The Armor of God",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/the-armor-of-god-163FR-089-v1.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-089",
+          "title": "The Armor of God (Remix)",
+          "billing": "Jubal Banks",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/jubal-banks.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "assets/audio/the-armor-of-god-163FR-089-v2.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "adaeze-okafor",
+      "name": "Adaeze Okafor",
+      "catalog": "163FR-100",
+      "lane": "Afrobeats / Amapiano — Bright Nigerian female lead — quick melodic rap on the log drum, hooks for the whole room",
+      "portrait": "assets/img/label/adaeze-okafor.webp",
+      "bio": "Adaeze Okafor is an Afrobeats artist signed to 16:3 Faith Records. Her records turn the dance floor into an altar — log drums and talking drums under melodic rap verses, and hooks built so the whole room can praise in the dance. Her debut single, \"Praise in the Dance,\" takes its orders straight from Psalm 149: let them praise His name in the dance.",
+      "identity": "A Nigerian Afrobeats praise carrier — a bright, quick-tongued female lead whose whole record is a dance floor turned into an altar: melodic rap verses riding the log drum, and a hook the whole room can shout back.",
+      "story": "The praise leader who starts the dancing. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Psalm 149's dancing saints) and the joy she sings in the present tense.",
+      "sound": "Afrobeats/amapiano pocket ~112 BPM: log drum heartbeat, shakers, talking drum answers, warm synth pads under everything. Verses in melodic rap — quick, rhythmic, smiling delivery; the cadence dances even before the hook opens. Hooks sung wide and simple — built for a crowd to catch in one listen and carry out the door. Call-and-response with her own doubled voice and a small choir stack on final choruses. Themes: praise as movement, joy as warfare, the congregation dancing like David's procession come through the door.",
+      "scripture": {
+        "ref": "Psalm 149:3",
+        "text": "Let them praise his name in the dance: let them sing praises unto him with the timbrel and harp.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Praise in the Dance",
+      "releases": [
+        {
+          "catalog": "163FR-100",
+          "title": "Praise in the Dance",
+          "billing": "Adaeze Okafor",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/adaeze-okafor.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    }    ,
+    {
+      "slug": "kwame-asante",
+      "name": "Kwame Asante",
+      "catalog": "163FR-101",
+      "lane": "Afrobeats / Amapiano — Warm Ghanaian baritone-tenor — laid-back commanding rap in the deep pocket, hooks sung full",
+      "portrait": "assets/img/label/kwame-asante.webp",
+      "bio": "Kwame Asante is an amapiano artist signed to 16:3 Faith Records. His records walk like a procession — deep log drum, soft piano, rap verses swaying in the pocket, and hooks sung with everything he has. His debut single, \"With All My Might,\" is David's dance before the ark set to an amapiano groove: no half-measures, all his might.",
+      "identity": "A Ghanaian amapiano praise carrier — a warm baritone-tenor whose laid-back, commanding rap verses ride the log drum's deep pocket, and whose hooks open into full-voice singing: David's procession, danced with all his might.",
+      "story": "The man who brings the King in dancing. Present-tense faith only; no fabricated personal testimony — his story on record is the Scripture he carries (David before the ark, 2 Samuel 6) and the praise he sings in the present tense.",
+      "sound": "Amapiano pocket ~113 BPM: deep log drum bass, shakers, soft piano chords, airy pads — a groove that walks like a procession. Verses in melodic rap — unhurried, commanding, smiling behind the words; the cadence sways in the pocket. Hooks sung full and round — simple lines a congregation can carry. Piano answers between lines like a second witness; choir warmth gathers on the final chorus. Themes: whole-hearted praise, no half-measures, the joy of bringing the King in.",
+      "scripture": {
+        "ref": "2 Samuel 6:14",
+        "text": "And David danced before the Lord with all his might; and David was girded with a linen ephod.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "With All My Might",
+      "releases": [
+        {
+          "catalog": "163FR-101",
+          "title": "With All My Might",
+          "billing": "Kwame Asante",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/kwame-asante.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+  
+    },
+    {
+      "slug": "efua-mensah",
+      "name": "Efua Mensah",
+      "catalog": "163FR-102",
+      "lane": "Afrobeats / Amapiano — Smooth Ghanaian alto — honest melodic rap through the heavy season, tender wide hooks",
+      "portrait": "assets/img/label/efua-mensah.webp",
+      "bio": "Efua Mensah is an Afrobeats/amapiano artist signed to 16:3 Faith Records. Her records carry the exchange at the center of Isaiah 61 — beauty for ashes, the oil of joy for mourning, the garment of praise for the spirit of heaviness — sung over a smooth, deep groove, with melodic rap verses that tell the truth about the heavy season first. Her debut single is \"Garment of Praise.\"",
+      "identity": "A Ghanaian amapiano soul voice — a smooth, warm alto whose melodic rap verses walk through the heavy seasons honestly, and whose sung hooks are the moment the garment changes: praise put on like clothing over a smooth, deep groove.",
+      "story": "The woman who changed her garment. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Isaiah 61's exchange) and the praise she sings in the present tense.",
+      "sound": "Smooth amapiano pocket ~110 BPM: log drum warm and round, soft keys, gentle shakers, deep sub warmth. Verses in melodic rap cadence — unhurried, conversational, honest about the weight before it lifts. Hooks sung tender and wide — the exchange sung like a testimony: beauty for ashes, joy for mourning. Soft choir shadows gather under the final chorus; piano carries the bridge into the Word. Themes: the divine exchange, mourning turned, praise as the garment God hands His people.",
+      "scripture": {
+        "ref": "Isaiah 61:3",
+        "text": "To appoint unto them that mourn in Zion, to give unto them beauty for ashes, the oil of joy for mourning, the garment of praise for the spirit of heaviness; that they might be called trees of righteousness, the planting of the Lord, that he might be glorified.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Garment of Praise",
+      "releases": [
+        {
+          "catalog": "163FR-102",
+          "title": "Garment of Praise",
+          "billing": "Efua Mensah",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/efua-mensah.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    
+    },
+    
+    {
+      "slug": "mateo-delgado",
+      "name": "Mateo Delgado",
+      "catalog": "163FR-103",
+      "lane": "Latin / Reggaetón — Spanish-accented male lead — hard rap on the dembow, English-led with Spanish praise woven in",
+      "portrait": "assets/img/label/mateo-delgado.webp",
+      "bio": "Mateo Delgado is a Latin reggaetón artist signed to 16:3 Faith Records. His records bring the block into the presence — dembow underneath, hard rap verses in English with Spanish praise woven through, and hooks sung like an open door. His debut single, \"Come With Singing,\" takes Psalm 100 at its word: serve the Lord with gladness, come before His presence with singing.",
+      "identity": "A Latin reggaetón praise carrier — a Spanish-accented male lead whose hard rap verses ride the dembow, whose hooks open in English with Spanish praise phrases woven through, bringing the whole block into His presence with singing.",
+      "story": "The corner turned into a choir. Present-tense faith only; no fabricated personal testimony, no invented life story — his story on record is the Scripture he carries (Psalm 100's joyful noise) and the praise he sings in the present tense.",
+      "sound": "Reggaetón pocket ~88 BPM: dembow 3+3+2 heartbeat, deep sub, bright piano montuno touches, synth brass stabs kept warm. Verses in hard melodic rap — English-led with a Spanish lilt, occasional Spanish praise phrases (\"gloria a Dios\") woven as seasoning, never a language barrier. Hooks sung wide and simple — the invitation itself: come before Him singing; a short Spanish answer line (\"venimos cantando\") answers his own call. Themes: joyful noise in the streets, gladness as service, praise that gathers a neighborhood.",
+      "scripture": {
+        "ref": "Psalm 100:2",
+        "text": "Serve the Lord with gladness: come before his presence with singing.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Come With Singing",
+      "releases": [
+        {
+          "catalog": "163FR-103",
+          "title": "Come With Singing",
+          "billing": "Mateo Delgado",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/mateo-delgado.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    
+    },
+    {
+      "slug": "lucia-herrera",
+      "name": "Lucia Herrera",
+      "catalog": "163FR-104",
+      "lane": "Latin / Reggaetón — Clear warm mezzo — close sung night verse, melodic rap rising, hooks like sunrise",
+      "portrait": "assets/img/label/lucia-herrera.webp",
+      "bio": "Lucia Herrera is a Latin pop artist signed to 16:3 Faith Records. Her records walk the night through to morning — melodic reggaetón under piano and warm synths, one verse in honest melodic rap, and hooks that rise like sunrise. Her debut single, \"Joy Comes in the Morning,\" holds Psalm 30's promise the way she sings it: weeping may endure for a night, but joy cometh in the morning.",
+      "identity": "A Latin pop-reggaetón singer — a clear, warm mezzo whose verses carry the long night honestly (one in melodic rap), and whose hooks are the sunrise: joy cometh in the morning, sung like she waited for it and watched it arrive.",
+      "story": "The woman who waited out the night singing. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Psalm 30's promise) and the joy she sings in the present tense.",
+      "sound": "Melodic reggaetón/pop pocket ~92 BPM: softened dembow under piano and warm synths, the groove breathing like a night turning. Verse 1 sung close and honest; verse 2 in melodic rap — rhythmic, confessional, rising with the light. Hooks sung bright and wide — the morning itself, a melody built to be sung back through tears. Spanish warmth in the vowels and an occasional praise phrase (\"gloria\") kept as seasoning; English-led so the whole house can sing it. Themes: the night that ends, weeping that does not get the last word, joy arriving on schedule.",
+      "scripture": {
+        "ref": "Psalm 30:5",
+        "text": "For his anger endureth but a moment; in his favour is life: weeping may endure for a night, but joy cometh in the morning.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Joy Comes in the Morning",
+      "releases": [
+        {
+          "catalog": "163FR-104",
+          "title": "Joy Comes in the Morning",
+          "billing": "Lucia Herrera",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/lucia-herrera.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    
+    },
+    {
+      "slug": "ivy-callahan",
+      "name": "Ivy Callahan",
+      "catalog": "163FR-105",
+      "lane": "Pop — Bright clear mezzo — piano-led pop, questioning rap verses, invitation hooks",
+      "portrait": "assets/img/label/ivy-callahan.webp",
+      "bio": "Ivy Callahan is a pop artist signed to 16:3 Faith Records. Her records are an open door — piano-led pop, verses that ask the honest questions in melodic rap, and hooks that simply invite: taste and see. Her debut single, \"Taste and See,\" carries Psalm 34's invitation the way she sings everything: not argued, experienced.",
+      "identity": "A pop invitation singer — a bright, clear mezzo whose melodic rap verses ask the honest questions, and whose piano-led pop hooks are the open door: come and taste, come and see that He is good.",
+      "story": "The friend who says \"just come and see.\" Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Psalm 34's invitation) and the goodness she sings in the present tense.",
+      "sound": "Piano-led pop ~100 BPM: bright piano up front, warm synth pads, clean pop drums with real thump, sub kept round. Verses in melodic rap — conversational, questioning, the seeker's own voice. Hooks sung big and simple — an invitation melody built to be sung by someone hearing it for the first time. Her own doubled voice answers the hook lines; choir light gathers on the final chorus. Themes: the goodness of God experienced, not argued — trust built by tasting.",
+      "scripture": {
+        "ref": "Psalm 34:8",
+        "text": "O taste and see that the Lord is good: blessed is the man that trusteth in him.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Taste and See",
+      "releases": [
+        {
+          "catalog": "163FR-105",
+          "title": "Taste and See",
+          "billing": "Ivy Callahan",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/ivy-callahan.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    
+    },
+    {
+      "slug": "owen-beckett",
+      "name": "Owen Beckett",
+      "catalog": "163FR-106",
+      "lane": "Pop — Warm tenor — guitar-pop, grateful rap verses, benediction hooks",
+      "portrait": "assets/img/label/owen-beckett.webp",
+      "bio": "Owen Beckett is a pop artist signed to 16:3 Faith Records. His records carry a benediction — guitar-pop under warm pads, melodic rap verses counting the reasons, and hooks that overflow with joy and peace in believing. His debut single, \"Overflow,\" sings Paul's prayer in Romans 15 the way a chorus should be sung: until hope abounds.",
+      "identity": "A pop benediction singer — a warm tenor whose guitar-pop records carry Paul's prayer as a chorus: melodic rap verses counting the reasons, and hooks that overflow — joy and peace in believing, hope abounding.",
+      "story": "The man praying the benediction over the room. Present-tense faith only; no fabricated personal testimony, no invented life story — his story on record is the Scripture he carries (Paul's prayer in Romans 15) and the hope he sings in the present tense.",
+      "sound": "Guitar-pop ~102 BPM: bright acoustic guitar strum up front, warm synth pads, clean pop drums, piano answering the hooks. Verses in melodic rap — rhythmic gratitude, reasons counted on the beat. Hooks sung anthemic and simple — a benediction built to be sung back by a crowd. His doubled voice and light choir stacks widen the final chorus like a room filling. Themes: hope as overflow, joy and peace as the fruit of believing, the God of hope filling His people.",
+      "scripture": {
+        "ref": "Romans 15:13",
+        "text": "Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Overflow",
+      "releases": [
+        {
+          "catalog": "163FR-106",
+          "title": "Overflow",
+          "billing": "Owen Beckett",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/owen-beckett.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    
+    },
+    {
+      "slug": "josiah-renn",
+      "name": "Josiah Renn",
+      "catalog": "163FR-107",
+      "lane": "EDM / Electronic — A producer who builds festival-scale electronic tracks like temple instruments and then raps over his own builds",
+      "portrait": "assets/img/label/josiah-renn.webp",
+      "bio": "Josiah Renn is an electronic music producer and artist signed to 16:3 Faith Records. He builds tracks the way the psalm commands them: new, skillful, and loud. A producer first, Renn writes the drop before the verse, stacks synthesizers like a horn section, and then steps to the front of his own build — rapping the verses with command and singing the hooks wide over the release. His debut single, \"Skillful Noise,\" takes its orders straight from Psalm 33:3: a new song, played skillfully, with a loud noise.",
+      "identity": "A producer who builds festival-scale electronic tracks like temple instruments and then raps over his own builds — skill and volume as obedience: a new song, played skillfully, with a loud noise.",
+      "story": "The sound engineer of the sanctuary, promoted to the stage. A craftsman who talks about frequencies the way David talked about strings — as things God can be praised with, skillfully. Present-tense faith only; no fabricated personal testimony — his story on record is the craft and the Scripture he carries (Psalm 33 is his charter).",
+      "sound": "Producer-first construction: he writes the drop before he writes the verse; the track is the testimony's architecture. Hard male rap verses over the builds — gritty, commanding, the war-strings rap standard at dance tempo. Soulful male sung hooks over the drops — the heart carried wide, stacked voices, no pop sheen. The synthesizer stack as the featured instrument played as a weapon: supersaw leads like trumpet lines, chopped vocal chops as percussion. Four-on-the-floor drive, risers and snare builds; intensity from arrangement density and register shifts. Themes: craft as worship, volume as obedience, the new song, joy as warfare.",
+      "scripture": {
+        "ref": "Psalm 33:3",
+        "text": "Sing unto him a new song; play skilfully with a loud noise.",
+        "translation": "KJV"
+      },
+      "members": [],
+      "single": "Skillful Noise",
+      "releases": [
+        {
+          "catalog": "163FR-107",
+          "title": "Skillful Noise",
+          "billing": "Josiah Renn",
+          "kind": "Single · 1 track",
+          "art": "assets/img/label/josiah-renn.webp",
+          "note": null,
+          "play": {
+            "state": "notyet",
+            "src": null
+          }
+        }
+      ]
+    },
+{
+  "slug": "aria-monroe",
+  "name": "Aria Monroe",
+  "catalog": "163FR-108",
+  "lane": "EDM / Electronic — A dance-floor worshipper in the line of David",
+  "portrait": "assets/img/label/aria-monroe.webp",
+  "bio": "Aria Monroe is an electronic dance artist signed to 16:3 Faith Records. She leads worship the way David danced — with everything, in front of everybody, holding nothing back. Monroe raps the verses with precision and command, sings the hooks luminous over euphoric drops, and keeps a timbrel's brightness running through her electronic kit, because her charter verse put it there: \"Let them praise his name in the dance.\" Her debut single, \"Timbrel and Harp,\" is Psalm 149:3 set to a four-on-the-floor heartbeat.",
+  "identity": "A dance-floor worshipper in the line of David — she raps the verses with command and sings the hooks luminous over the drop, and the whole room moves: praise in the dance, timbrel in hand.",
+  "story": "The worship leader who leads with her feet. Joyful without apology, undignified on purpose — her posture is David before the ark: if the King is in the room, the body moves. Present-tense faith only; no fabricated personal testimony — her story on record is the dance and the Scripture she carries (Psalm 149 is her charter).",
+  "sound": "Movement-first writing: the beat is choreography; every section is built to be danced, not just heard. Precise female rap verses over the builds — commanding delivery, rhythmically exact, never soft. Luminous soulful female sung hooks over euphoric melodic drops. Timbrel-bright percussion woven through the electronic kit — the anchor verse audible in the arrangement. Sparkling arpeggios and deep sidechained bass; intensity from density, builds and register shifts. Themes: joy as warfare, undignified praise, David's dance, freedom in the body.",
+  "scripture": {
+    "ref": "Psalm 149:3",
+    "text": "Let them praise his name in the dance: let them sing praises unto him with the timbrel and harp.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Timbrel and Harp",
+  "releases": [
+    {
+      "catalog": "163FR-108",
+      "title": "Timbrel and Harp",
+      "billing": "Aria Monroe",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/aria-monroe.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
     }
   ]
+},
+{
+  "slug": "otis-beaumont",
+  "name": "Otis Beaumont",
+  "catalog": "163FR-109",
+  "lane": "Jazz / Blues — Tenor saxophone lead — the horn carries the praise",
+  "portrait": "assets/img/label/otis-beaumont.webp",
+  "bio": "Otis Beaumont is a saxophonist and vocalist signed to 16:3 Faith Records. For Beaumont, the horn is not decoration — it is the commanded sound: \"With trumpets and sound of cornet make a joyful noise before the Lord, the King.\" He plays the tenor saxophone the way this label plays every featured instrument, as a weapon — militant lines in the war songs, crying bends in the heart songs — over a weathered baritone that blues-raps the verses and sings the hooks wide. His debut single, \"Sound of the Cornet,\" is Psalm 98:6 with a walking bassline.",
+  "identity": "A tenor saxophonist who treats the horn like ordained artillery — militant lead lines when the song goes to war, crying bends when it carries the heart — over a weathered baritone that blues-raps the verses and sings the hooks wide.",
+  "story": "The bandstand elder who still plays like he's proving something — because he is: that the horn belongs at the front of the King's procession. Quiet offstage, absolute onstage. Present-tense faith only; no fabricated personal testimony — his story on record is the horn and the Scripture he carries (Psalm 98 is his charter).",
+  "sound": "Tenor saxophone as the featured instrument played as a weapon — theme statements, hook answers, a full war solo on the debut. Weathered baritone lead: blues-rap verses (gritty, commanding), soulful sung hooks. Walking upright bass, brushed-and-stick drums, Hammond organ swells, piano comping — a working jazz-blues band, never a backing track feel. Intensity from texture, density and register shifts — the horn climbing, the band leaning in. Themes: the commanded sound, horns before the King, testimony from the bandstand, joy as noise.",
+  "scripture": {
+    "ref": "Psalm 98:6",
+    "text": "With trumpets and sound of cornet make a joyful noise before the Lord, the King.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Sound of the Cornet",
+  "releases": [
+    {
+      "catalog": "163FR-109",
+      "title": "Sound of the Cornet",
+      "billing": "Otis Beaumont",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/otis-beaumont.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "dinah-reyes",
+  "name": "Dinah Reyes",
+  "catalog": "163FR-110",
+  "lane": "Jazz / Blues — Grand piano lead — the keys that drove the shadow out",
+  "portrait": "assets/img/label/dinah-reyes.webp",
+  "bio": "Dinah Reyes is a pianist and vocalist signed to 16:3 Faith Records. She plays the grand piano the way David played the harp — as an assignment, not an accompaniment: when the music started, the heaviness had to leave. Reyes carries the label's war-strings standard at the keyboard, rolling militant arpeggios under a warm soulful alto, singing the verses close and the hooks wide, with one hard rap verse standing guard in every record. Her debut single, \"Until the Shadow Left,\" is 1 Samuel 16:23 told from the player's side of the keys.",
+  "identity": "A pianist who plays the grand like David played the harp — to make the darkness leave the room: rolling militant arpeggios for the war, tender crying chords for the heart, a warm alto that sings close and one hard rap verse that stands its ground.",
+  "story": "The church musician who learned that playing is a form of intercession — she has played rooms back to peace. Calm hands, absolute conviction: the music is not atmosphere, it is assignment. Present-tense faith only; no fabricated personal testimony — the Saul-and-David narrative is Scripture she carries, not a biography she claims.",
+  "sound": "Grand piano as the featured instrument played as a weapon — arpeggio figures, hook statements, bridge carries; the piano owns her records. Warm soulful alto lead: verses sung low and close, hooks opened wide. One hard rap verse per record, commanding grit (the Jubal calibration: hard rap presence + singing hook, every record, ballads included). Upright bass, brushed drums, soft sax answers as the room's second witness — support, never the lead. Intensity from arrangement density and register shifts: single notes → full-band swell. Themes: music as deliverance, the healed room, David at the harp, peace that fights.",
+  "scripture": {
+    "ref": "1 Samuel 16:23",
+    "text": "And it came to pass, when the evil spirit from God was upon Saul, that David took an harp, and played with his hand: so Saul was refreshed, and was well, and the evil spirit departed from him.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Until the Shadow Left",
+  "releases": [
+    {
+      "catalog": "163FR-110",
+      "title": "Until the Shadow Left",
+      "billing": "Dinah Reyes",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/dinah-reyes.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "theo-marchetti",
+  "name": "Theo Marchetti",
+  "catalog": "163FR-111",
+  "lane": "Lo-Fi / Ambient — A light honeyed tenor singing over dusty felt-piano loops and vinyl crackle",
+  "portrait": "assets/img/label/theo-marchetti.webp",
+  "bio": "Theo Marchetti is a lo-fi worship artist signed to 16:3 Faith Records. His voice is the label's quietest weapon: a light honeyed tenor, tender and doubled, floating over felt-piano loops, vinyl crackle and soft sub bass. Marchetti makes records for the middle of the night — for the listener whose head won't stop — and his whole catalog stands on one command spoken in the middle of a shaking world: \"Be still, and know that I am God.\" His debut single, \"Be Still,\" is Psalm 46:10 at 72 BPM.",
+  "identity": "A light honeyed tenor singing over dusty felt-piano loops and vinyl crackle — the ZERO register as a whole artist: stillness that is not surrender but a stand, peace with a spine.",
+  "story": "The night-shift friend. Theo's songs are made for 2 a.m. — for the listener whose head won't stop. His posture is Psalm 46 itself: the world shakes, the voice in the middle of it says be still. Present-tense faith only; no fabricated personal testimony — his story on record is the stillness and the Scripture he carries (Psalm 46 is his charter).",
+  "sound": "The ZERO calibration as an identity: light honeyed tenor, tender texture, gentle vibrato, heavy vocal doubling, infectious pocket over minimal accompaniment. Felt piano loops, vinyl crackle, soft sub bass, muted tape-saturated drums, ambient synth wash. One soft spoken verse per record — close to the mic, firm with conviction: the warrior stance at whisper volume. Intensity from texture, arrangement density and register shifts — never a massive loud chorus, ever. Themes: stillness, anxiety laid down, the quiet voice of God, rest as warfare.",
+  "scripture": {
+    "ref": "Psalm 46:10",
+    "text": "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Be Still",
+  "releases": [
+    {
+      "catalog": "163FR-111",
+      "title": "Be Still",
+      "producer": "rosin-and-ivory",
+      "billing": "Theo Marchetti",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/theo-marchetti.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "wren-ellison",
+  "name": "Wren Ellison",
+  "catalog": "163FR-112",
+  "lane": "Lo-Fi / Ambient — A light honeyed voice singing lullabies that refuse to be weak",
+  "portrait": "assets/img/label/wren-ellison.webp",
+  "bio": "Wren Ellison is a lo-fi worship artist signed to 16:3 Faith Records. She sings lullabies with a spine: a light honeyed voice, tender and doubled, over felt piano, warm tape hiss and soft brushed loops. Ellison's records are built for the listener who is tired of striving — her whole catalog leans on David's shortest psalm, the soul quieted like a weaned child, learning that rest is not weakness but trust. Her debut single, \"As a Child,\" is Psalm 131:2 sung at the speed of a held breath.",
+  "identity": "A light honeyed voice singing lullabies that refuse to be weak — felt piano, tape hiss and a quieted soul: rest as trust, the heart of the label at its softest and surest.",
+  "story": "The voice at the bedside and the kitchen table at midnight. Wren sings to the part of the listener that is tired of performing faith — her posture is David's in Psalm 131: a soul that has stopped climbing and learned to rest. Present-tense faith only; no fabricated personal testimony — her story on record is the rest and the Scripture she carries (Psalm 131 is her charter).",
+  "sound": "The ZERO calibration in a woman's voice: light, honeyed, tender, gentle vibrato, heavy vocal doubling. Felt piano, warm tape hiss, soft brushed loops, gentle sub bass, ambient guitar swells. Lullaby-true hooks — melodies a tired listener can hold after one hearing. One soft spoken verse per record — close, unhurried, the laying-down moment of each song. Intensity from texture, density and register shifts — never a massive loud chorus, ever. Themes: the quieted soul, rest as trust, home, being held, the end of striving.",
+  "scripture": {
+    "ref": "Psalm 131:2",
+    "text": "Surely I have behaved and quieted myself, as a child that is weaned of his mother: my soul is even as a weaned child.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "As a Child",
+  "releases": [
+    {
+      "catalog": "163FR-112",
+      "title": "As a Child",
+      "billing": "Wren Ellison",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/wren-ellison.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "darius-osei",
+  "name": "Darius Osei",
+  "catalog": "163FR-113",
+  "lane": "Spoken Word — A spoken-word artist whose instrument is the unaccompanied force of his own voice",
+  "portrait": "assets/img/label/darius-osei.webp",
+  "bio": "Darius Osei is a spoken-word artist signed to 16:3 Faith Records. His instrument is his own voice, unaccompanied and unrelenting — spoken the way a drummer plays, breath as rhythm, silence as a hit, over a minimal bed of piano strikes, low strings and a heartbeat kick. Osei works in Jeremiah's register: the prophet who resolved to stop speaking and found the word burning in his bones until silence was the one thing he could not do. His debut single, \"Fire in My Bones,\" is Jeremiah 20:9 spoken at full force, with a plain sung hook for the heart to land on.",
+  "identity": "A spoken-word artist whose instrument is the unaccompanied force of his own voice — percussive, rhythmic, impossible to hold in: Jeremiah's fire, spoken like a drum, with a plain sung hook for the heart to land on.",
+  "story": "The man who tried to quit and couldn't. Darius's posture is Jeremiah 20 itself: silence attempted, fire undefeated. He speaks like someone the word costs something — because in his charter text, it does. Present-tense faith only; no fabricated personal testimony — Jeremiah's confession is Scripture he carries, not a biography he claims.",
+  "sound": "The voice IS the lead instrument: hard spoken delivery, breath as rhythm, silence as a hit — verses fully spoken, never melodic rap-sung. A minimal cinematic bed: deep piano strikes, low strings, a heartbeat kick — built to serve the voice, never compete with it. A plain soulful baritone sung hook — the contrast is the design: the fire speaks, the heart sings. Intensity from delivery, density and register shifts — a whisper after full force lands like a blow. Themes: compulsion to speak, the cost of silence, prophetic fire, standing when it costs.",
+  "scripture": {
+    "ref": "Jeremiah 20:9",
+    "text": "Then I said, I will not make mention of him, nor speak any more in his name. But his word was in mine heart as a burning fire shut up in my bones, and I was weary with forbearing, and I could not stay.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Fire in My Bones",
+  "releases": [
+    {
+      "catalog": "163FR-113",
+      "title": "Fire in My Bones",
+      "billing": "Darius Osei",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/darius-osei.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "ambrose-keller",
+  "name": "Ambrose Keller",
+  "catalog": "163FR-114",
+  "lane": "Rock / Alternative — Low spoken-sung night voice over washed-guitar texture, hooks opening like morning",
+  "portrait": "assets/img/label/ambrose-keller.webp",
+  "bio": "Ambrose Keller is an alternative artist signed to 16:3 Faith Records. He spent ten years in the dark behind other people's stages, running lights on the road, hearing a thousand songs from behind the curtain — until the mercy he kept hearing about from the shadows started singing back. His records are built for the small hours: washed guitars, piano anchors, and a low voice that tells the truth plainly before it opens into melody. His debut single, \"Fail Not,\" is a night-drive testimony from Lamentations 3 — the confession of a man who should have been consumed, and wasn't.",
+  "identity": "An atmospheric alternative singer whose guitars wash like weather instead of striking — a low, commanding spoken-sung storyteller who sounds like a man driving through the night toward morning, singing about the mercy that never once let go.",
+  "story": "The man who drove all night and arrived different. A former touring lighting tech who spent a decade behind other people's stages and heard the songs from the dark — now he stands in the light he used to aim. Quiet, dry, unadorned. Present-tense faith only; no fabricated personal testimony — his story on record is the Scripture he carries (Lamentations 3 is his home territory) and the faith he sings in the present tense.",
+  "sound": "**Guitar as texture, never aggression** — reverb-washed arpeggios, delay trails, open tunings; the guitar is fog and headlights, never a wall, never a weapon. Piano as the anchor instrument — low chords, sparse right-hand figures. A driving, infectious pocket underneath the atmosphere (label \"hard\" mechanism: low-end weight, tight electronic-acoustic drums with real thump, arrangement density) — the record moves even when it floats. Verses in a low spoken-sung cadence — rhythmic, commanding, close to the microphone; hooks open into full sung melody a register up. Ambient pads and distant harmony stacks on final choruses — the sky widening. Themes: mercy that outlasts failure, the night drive, starting over, faithfulness in the small hours.",
+  "scripture": {
+    "ref": "Lamentations 3:22",
+    "text": "It is of the LORD's mercies that we are not consumed, because his compassions fail not.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Fail Not",
+  "releases": [
+    {
+      "catalog": "163FR-114",
+      "title": "Fail Not",
+      "billing": "Ambrose Keller",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/ambrose-keller.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+{
+  "slug": "iona-marlowe",
+  "name": "Iona Marlowe",
+  "catalog": "163FR-115",
+  "lane": "Rock / Alternative — Calm spoken-sung verses, blooming hooks, guitar swells like weather over water",
+  "portrait": "assets/img/label/iona-marlowe.webp",
+  "bio": "Iona Marlowe is an alternative artist signed to 16:3 Faith Records. She comes from the cold coast, where the ferries run through fog and the water teaches everybody the same lesson: hold on, and don't panic. Her records carry that weather — fingerpicked guitar figures, swelling chords, and a voice that stays calm in the middle of the flood. Her debut single, \"Through the Waters,\" is built on Isaiah 43 — the promise that the river will not overflow the one God walks with, and the flame will not kindle on her.",
+  "identity": "An atmospheric alternative singer from the cold coast — a voice like dusk settling over water, soft and unshaken, singing about the God who walks through the flood and the fire beside His people and never once lets the river take them.",
+  "story": "The keeper's daughter. Raised where the ferries run and the fog comes in like a second tide, she sings the way her people endure: quietly, without panic, certain of the shore. Present-tense faith only; no fabricated personal testimony — her story on record is the Scripture she carries (Isaiah 43 is her home territory) and the faith she sings in the present tense: the water, the fire, and the God who is with her in both.",
+  "sound": "**Guitar as texture, never aggression** — clean fingerpicked electric figures, swelling volume-pedal chords, echoing single notes like light on water; no distortion walls, no striking. Piano and soft synth pads as the water underneath; brushed, heartbeat drums; a low, steady pulse that keeps the record moving (the house \"hard\" mechanism in soft dress: pocket, low-end weight, density). Verses in a rhythmic spoken-sung cadence — quiet command, close and intimate; hooks bloom into full, warm singing with harmony layers gathering like a tide. Space is an instrument: verses sparse and close, choruses wide and luminous. Themes: God's presence in the flood and the fire, coastal faith, endurance, being carried through what should have taken you under.",
+  "scripture": {
+    "ref": "Isaiah 43:2",
+    "text": "When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Through the Waters",
+  "releases": [
+    {
+      "catalog": "163FR-115",
+      "title": "Through the Waters",
+      "billing": "Iona Marlowe",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/iona-marlowe.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+
+},
+ {
+  "slug": "hollis-truett",
+  "name": "Hollis Truett",
+  "catalog": "163FR-116",
+  "lane": "Country / Folk — Deep baritone storyteller — dobro and harmonica answering",
+  "portrait": "assets/img/label/hollis-truett.webp",
+  "bio": "Hollis Truett is a country gospel artist signed to 16:3 Faith Records. He spent twenty-two years in the West Virginia coalfields, riding the cage down before daylight and coming up into the evening with the mountain on his clothes. When the seam ran out and the whistle went quiet, the little church on the hill above the hollow was still open — and Hollis picked up his grandmother's guitar and started singing what the pit taught him and what the Rock did after. His debut single, \"Out of the Pit,\" is Psalm 40 in a coal miner's voice: the cry from the bottom, and the feet set on the rock.",
+  "identity": "A country gospel storyteller from the West Virginia coalfields — a deep, gravel-warm baritone (grain of work, never distortion) singing out of the hollow: twenty-two years underground, one closed mine, and a God who heard his cry from the bottom of the pit and set his feet on the rock.",
+  "story": "The miner in the third pew. He went down in the cage at nineteen and came up at forty-one to a quiet whistle and a closed gate — and the little church his grandmother sang in was still open on the hill. He sings from inside that arithmetic: what the mountain took, what the Lord gave back. Quiet, dry humor, no polish and no pretense. Present-tense faith only; no fabricated personal testimony — his story on record is the Scripture he carries (Psalm 40 is his mirror) and the faith he sings in the present tense: the hollow, the church, the family table.",
+  "sound": "Storytelling verses — concrete, present-tense: the cage ride down, coal dust in the evening light, a dinner bucket, a church fan in a hot pew. Every verse is a scene. A deep baritone lead — warm and weathered, conversational in the verses, opening wide on the hooks. **Acoustic guitar leads** — flatpicked runs and fingerpicked beds, an old guitar with the finish worn where his forearm rests. **Dobro and harmonica as the answering voices** — where Amos's fiddle testifies, Hollis's dobro slides answer his lines like a neighbor across the hollow, and the harmonica carries the ache between verses (the coalfield counterparts — no instrument is borrowed from Amos's palette as the lead voice). Mandolin chop and brushed drums keeping a front-stoop pocket (~76–86 BPM); upright bass; soft piano and a breath of organ under final choruses. Family-harmony backing voices on the last hook — the church on the hill gathering in. Themes: the dignity of underground work, the town the seam left behind, being brought up out of the pit, the church that stayed.",
+  "scripture": {
+    "ref": "Psalm 40:2",
+    "text": "He brought me up also out of an horrible pit, out of the miry clay, and set my feet upon a rock, and established my goings.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Out of the Pit",
+  "releases": [
+    {
+      "catalog": "163FR-116",
+      "title": "Out of the Pit",
+      "billing": "Hollis Truett",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/hollis-truett.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "the-holloway-family",
+  "name": "The Holloway Family",
+  "catalog": "163FR-117",
+  "lane": "Choir & Harmony — Three generations around one upright piano — hard chant lead over blood harmony",
+  "portrait": "assets/img/label/the-holloway-family.webp",
+  "bio": "The Holloway Family is a choir & harmony act signed to 16:3 Faith Records. Three generations of one Chicago family sing around the same upright piano their grandmother Essie played in a storefront church before the grandchildren were born. The patriarch chants the lead with a quartet singer's command; the family answers in the close harmony only blood can blend. Their debut single, \"Joyful Noise,\" is Psalm 95 sung the way they have always sung it — everybody standing, everybody in, one joyful noise to the Rock of their salvation.",
+  "identity": "A three-generation family choir from a Chicago storefront church — grandmother's alto, the children's full voices, the grandchildren's bright sopranos — standing shoulder to shoulder around an old upright piano, making one joyful noise with the sound only a family can make.",
+  "story": "The family that never stopped singing together. Grandmother Essie founded the storefront choir before the grandchildren were born; the piano has outlived two buildings. They are not a performance troupe — they are a family at a piano, and the record sounds like being welcomed into the room. Present-tense faith only; no fabricated personal testimony — their story on record is the Scripture they carry (Psalm 95 is their home territory) and the faith they sing in the present tense.",
+  "sound": "**Blood harmony** — close family blend: the grandmother's alto at the root, her daughter's mezzo carrying the melody, the son's baritone underneath, two granddaughters' sopranos flying the top. **A hard spoken/chanted lead** — the family patriarch's voice out front (see §3 compliance note): rhythmic, commanding chant-lead in the gospel quartet tradition, calling the lines the family answers. An old upright piano as the only lead instrument — percussive, joyful, slightly out-of-the-studio honest; handclaps and a tambourine keeping the pocket; soft organ swell under final choruses. Call-and-response everywhere: the chant leads, the family answers, the hook is everybody at once. Themes: unity, the joyful noise itself, three generations one faith, the sound a family makes when it stands together.",
+  "scripture": {
+    "ref": "Psalm 95:1",
+    "text": "O come, let us sing unto the LORD: let us make a joyful noise to the rock of our salvation.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Joyful Noise",
+  "releases": [
+    {
+      "catalog": "163FR-117",
+      "title": "Joyful Noise",
+      "billing": "The Holloway Family",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/the-holloway-family.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "desta-rowe",
+  "name": "Desta Rowe",
+  "catalog": "163FR-118",
+  "lane": "Hip-Hop — Gritty hardcore bars, self-sung soulful hooks, militant piano",
+  "portrait": "assets/img/label/desta-rowe.webp",
+  "bio": "Desta Rowe is a hip-hop artist signed to 16:3 Faith Records. Raised in Atlanta between her father's barber shop — where she learned rhythm from the clippers — and her mother's choir stand, she raps with a verdict's weight and sings her own hooks with a soul singer's warmth. Her records run the label's full standard: hardcore bars, a militant piano line, and a hook that opens like a church door. Her debut single, \"Clothed by the King,\" is Proverbs 31 in an MC's voice — a woman clothed by her King, rejoicing in the days to come, afraid of nothing the future holds.",
+  "identity": "A hard-hitting female MC out of Atlanta — barber-shop cadence, choir-robe childhood, a mother's prayers for a backbone — who raps like she was clothed by the King Himself and sings her own hooks like the choir she grew up in never let her leave.",
+  "story": "The barber's daughter. She learned cadence from clippers and shop talk, harmony from the choir her mother directed, and posture from watching a praying woman refuse to bow to a hard life. She does not perform humility she doesn't feel or hardness she hasn't lived; the record's confidence is wardrobe-deep: clothed by the King, so fear can't brand her. Present-tense faith only; no fabricated personal testimony — her story on record is the Scripture she carries (Proverbs 31 is her home territory) and the faith she raps in the present tense.",
+  "sound": "**Gritty, hardcore rap verses** — commanding delivery, dense internal rhyme, bars that land like verdicts (the label standard: never soft, never pop-polished). **She sings her own hooks** — beautiful soulful R&B singing, warm and rich, no light pop sheen, no theatrical belting: the heart carried by the same voice that brought the weight. **Featured instrument as a weapon (label standard):** a hard piano line — militant, front-of-the-mix piano in the Levi Hart lineage — striking under the verses and answering the hook. Piano is her weapon; it is never decoration. ~92 BPM, heavy low end, hard drums, tight electronic pocket; intensity from density and register shifts (rap low and close → hook opened and sung). Themes: the Proverbs 31 woman read as a warrior's wardrobe — strength and honour as clothing; a mother's prayers; refusing to shrink; Jesus at the center of the grammar.",
+  "scripture": {
+    "ref": "Proverbs 31:25",
+    "text": "Strength and honour are her clothing; and she shall rejoice in time to come.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Clothed by the King",
+  "releases": [
+    {
+      "catalog": "163FR-118",
+      "title": "Clothed by the King",
+      "billing": "Desta Rowe",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/desta-rowe.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "dario-mendoza",
+  "name": "Dario Mendoza",
+  "catalog": "163FR-119",
+  "lane": "R&B / Soul — Light honeyed tenor crooner, synth-doubled phrases, a low spoken command passage",
+  "portrait": "assets/img/label/dario-mendoza.webp",
+  "bio": "Dario Mendoza is an R&B artist signed to 16:3 Faith Records. He spent a decade as a lounge pianist, playing the last set to emptying rooms — and it was in those small hours, he says, that the songs he now sings found him. His records are built in the label's tender register: a light honeyed tenor, doubled phrases answering themselves over piano and warm synth, hooks that stay with you. His debut single, \"My Lips Shall Praise Thee,\" is Psalm 63 sung from the night watches — the confession of a man who found a lovingkindness worth more than life itself, and whose lips have praised ever since.",
+  "identity": "A tender R&B crooner with a light honeyed tenor — a night-watches singer who sounds like a man praying at 3 a.m. and meaning every word: minimal accompaniment, doubled phrases that answer themselves, and a hook you catch in your feelings and cannot put down.",
+  "story": "The night-watch singer. A former hotel lounge pianist who played other people's love songs for a decade and started writing his own in the small hours, when the room emptied and the prayers started. Soft-spoken, unhurried, certain. Present-tense faith only; no fabricated personal testimony — his story on record is the Scripture he carries (Psalm 63 is his home territory) and the faith he sings in the present tense.",
+  "sound": "**The ZERO calibration, exactly:** light honeyed pop tenor; tender delivery; gentle vibrato; heavy vocal doubling; alternating synth-doubled vocal phrases; intensity from texture and arrangement density over a consistent, infectious pocket — never a massive loud chorus. Minimal accompaniment: soft piano figures, a warm synth bed, brushed electronic percussion with a heartbeat thump; the voice is the whole front of the record. **Hard presence in the intimate lane (label direction applied):** the record's hardness is conviction and pocket — a low, commanding spoken passage in the second verse (quiet command, rhythmic, close to the microphone) that makes the tenderness land like a verdict. The intimate lane stays intimate; the record still HITS. Unforgettable hooks — the debut's is built on the Psalm's own confession, paraphrased in the hook and quoted once only in the bridge (house Scripture law). Themes: lovingkindness better than life, the night watches, thirst and satisfaction, praise as a reflex of being loved first.",
+  "scripture": {
+    "ref": "Psalm 63:3",
+    "text": "Because thy lovingkindness is better than life, my lips shall praise thee.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "My Lips Shall Praise Thee",
+  "releases": [
+    {
+      "catalog": "163FR-119",
+      "title": "My Lips Shall Praise Thee",
+      "producer": "mother-hattie",
+      "billing": "Dario Mendoza",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/dario-mendoza.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "noelle-sandoval",
+  "name": "Noelle Sandoval",
+  "catalog": "163FR-120",
+  "lane": "Pop — A bright honeyed soprano turning every morning into a holiday",
+  "portrait": "assets/img/label/noelle-sandoval.webp",
+  "bio": "Noelle Sandoval is a pop artist signed to 16:3 Faith Records. She is the label's morning voice: a bright honeyed soprano over glossy synth pads, sparkling piano and handclap-driven pop drums, with one commanding rap verse in every record to show the spine inside the sunshine. Sandoval sings joy as a discipline — not a mood that arrives, but a choice made at sunrise. Her debut single, \"This Is the Day,\" is Psalm 118:24 at 104 BPM.",
+  "identity": "A bright honeyed soprano turning every morning into a holiday — joy as a discipline, sung like sunshine with a spine.",
+  "story": "The friend who sends the sunrise photo — a morning person by conviction. Present-tense faith only; no fabricated personal testimony — her story on record is the day itself, made by the Lord, and the choice to meet it glad (Psalm 118:24 is her charter).",
+  "sound": "Glossy synth pads, sparkling piano hooks, tight electronic pop drums with real thump, handclap accents. One commanding female rap verse per record — hard rhythmic delivery, percussive and joyful, not gritty — plus a huge singable sung hook. Sunlit honeyed soprano: bright, warm, breathy at the edges, stacked-doubling pop sheen; hooks sung wide open, never shouting. Intensity from texture, arrangement density and register shifts — never a massive loud chorus for its own sake. Themes: new mercies, chosen joy, morning faith, the day as gift and assignment.",
+  "scripture": {
+    "ref": "Psalm 118:24",
+    "text": "This is the day which the Lord hath made; we will rejoice and be glad in it.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "This Is the Day",
+  "releases": [
+    {
+      "catalog": "163FR-120",
+      "title": "This Is the Day",
+      "billing": "Noelle Sandoval",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/noelle-sandoval.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "ethan-alden",
+  "name": "Ethan Alden",
+  "catalog": "163FR-121",
+  "lane": "Pop — A feather-light tenor with a song in his mouth he didn't write",
+  "portrait": "assets/img/label/ethan-alden.webp",
+  "bio": "Ethan Alden is a pop artist signed to 16:3 Faith Records. His voice is the ZERO register in a pop room: a feather-light tenor, close to the mic, soft falsetto flips over warm piano, clean guitar and tight pop drums. Alden sings rescue the way Psalm 40 tells it — the waiting, the pit, the rock under his feet, and then a song he did not write rising out of him. His debut single, \"The Song He Gave Me,\" is Psalm 40:3 at 96 BPM.",
+  "identity": "A feather-light tenor with a song in his mouth he didn't write — the rescued voice singing like the rescue just happened.",
+  "story": "The quiet kid from the back row whose voice carries the room — soft-spoken in life, certain in song. Present-tense faith only; no fabricated personal testimony — his story on record is Psalm 40's own arc carried in paraphrase (the waiting, the pit, the rock, the new song) and the gratitude he sings in the present tense.",
+  "sound": "Warm piano, clean guitar, synth low-end weight, tight pop drums with real thump. One firm spoken-sung rap verse per record — quiet conviction, hard consonants at low volume — plus an unforgettable sung hook. Feather-light tenor: close-mic intimate, soft falsetto flips, unison-sheen doubling; the ZERO register in a pop room. Intensity from closeness, texture and arrangement density — never a massive loud chorus. Themes: rescue retold in paraphrase (the pit, the rock, the waiting — Psalm 40's own arc), gratitude that witnesses.",
+  "scripture": {
+    "ref": "Psalm 40:3",
+    "text": "And he hath put a new song in my mouth, even praise unto our God: many shall see it, and fear, and shall trust in the Lord.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "The Song He Gave Me",
+  "releases": [
+    {
+      "catalog": "163FR-121",
+      "title": "The Song He Gave Me",
+      "billing": "Ethan Alden",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/ethan-alden.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "clara-jude",
+  "name": "Clara & Jude Winslow",
+  "catalog": "163FR-122",
+  "lane": "Pop — A sister and brother who learned harmony at the same kitchen table",
+  "portrait": "assets/img/label/clara-jude.webp",
+  "bio": "Clara & Jude Winslow are a sibling duo signed to 16:3 Faith Records. Clara's bell-clear alto leads every hook; Jude's warm low tenor anchors the harmony underneath and steps forward for one rhythmic rap verse on every record. They learned harmony at the same kitchen table, and their records carry that table with them — bright piano, clean guitars and stacked sibling harmonies built around a single invitation. Their debut single, \"Magnify With Me,\" is Psalm 34:3 as an open door: come and sing it bigger, together.",
+  "identity": "A sister and brother who learned harmony at the same kitchen table — her bell-clear alto out front, his warm tenor underneath, one invitation: magnify with me.",
+  "story": "The siblings who turn every family gathering into a choir — their story on record is the invitation itself. Present-tense faith only; no fabricated personal testimony — the invitation of Psalm 34 is what they carry, told in paraphrase, not claimed as biography.",
+  "sound": "Bright piano, clean guitars, synth pads, tight pop drums with real thump. Verse trade-offs: Clara leads, Jude answers and anchors the harmony underneath. One rhythmic rap verse per record (Jude) — rhythmic spoken-sung, clean and musical. Massive together-hook with stacked sibling harmonies and heavy vocal doubling. Intensity from harmony density, texture and register shifts — never shouting. Themes: invitation, togetherness, praise that recruits the listener.",
+  "scripture": {
+    "ref": "Psalm 34:3",
+    "text": "O magnify the Lord with me, and let us exalt his name together.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "Magnify With Me",
+  "releases": [
+    {
+      "catalog": "163FR-122",
+      "title": "Magnify With Me",
+      "billing": "Clara & Jude Winslow",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/clara-jude.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+},
+ {
+  "slug": "hannah-whitfield",
+  "name": "Hannah Whitfield",
+  "catalog": "163FR-123",
+  "lane": "Worship — A worship leader with one desire on the record",
+  "portrait": "assets/img/label/hannah-whitfield.webp",
+  "bio": "Hannah Whitfield is a worship leader signed to 16:3 Faith Records. Her voice is a full-throated mezzo — alto warmth rising to a ringing top — built to carry a whole room, not just a melody. Whitfield's records build the way her desire builds: live piano and strings rising over deep low end, one commanding rap verse spoken with conviction, and a final hook the congregation can take home. Her debut single, \"One Thing,\" is Psalm 27:4 — one desire, stated plainly: to dwell where He is, all the days of her life.",
+  "identity": "A worship leader with one desire on the record — to dwell where He is, and to take the whole room with her.",
+  "story": "The worship leader who stays after — first to arrive, last to leave the sanctuary; her story on record is the seeking. Present-tense faith only; no fabricated personal testimony — David's one desire in Psalm 27 is the desire she carries, told in paraphrase, not claimed as biography.",
+  "sound": "Live piano, ambient synth swells, strings, deep synth low end, live drums building. Full-throated mezzo lead: alto warmth rising to a ringing top. One commanding rap verse per record over the bridge build — conviction, clean hard delivery. Congregational final hook, built for a room to sing. Intensity from arrangement density and register shifts — the build carries the power. Themes: desire, dwelling, beholding, seeking.",
+  "scripture": {
+    "ref": "Psalm 27:4",
+    "text": "One thing have I desired of the Lord, that will I seek after; that I may dwell in the house of the Lord all the days of my life, to behold the beauty of the Lord, and to enquire in his temple.",
+    "translation": "KJV"
+  },
+  "members": [],
+  "single": "One Thing",
+  "releases": [
+    {
+      "catalog": "163FR-123",
+      "title": "One Thing",
+      "billing": "Hannah Whitfield",
+      "kind": "Single · 1 track",
+      "art": "assets/img/label/hannah-whitfield.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      }
+    }
+  ]
+
+},
+ {
+  "slug": "samuel-whitaker",
+  "name": "Samuel Whitaker",
+  "catalog": "163FR-124",
+  "lane": "Worship — A grey-headed worship pastor in his eighth decade, still planting, still singing",
+  "portrait": "assets/img/label/samuel-whitaker.webp",
+  "bio": "Samuel Whitaker is a worship pastor and vocalist signed to 16:3 Faith Records. In his eighth decade, his weathered baritone carries the weight younger voices borrow: gravel-soft, slow, every line meant. Whitaker's records are congregational — sparse piano and warm Hammond organ under a beautiful soulful hook, one hard spoken testimony verse delivered slow and immovable, and the congregation joining the final hook. His debut single, \"Still Fruitful,\" is Psalm 92:14 — an old man still planting in the house, still bringing forth fruit, on purpose.",
+  "identity": "A grey-headed worship pastor in his eighth decade, still planting, still singing — fruit in old age, on purpose.",
+  "story": "The elder every young singer sits under — decades at the same organ bench; his story on record is the planting, not invented milestones. Present-tense faith only; no fabricated personal testimony — the planting and flourishing of Psalm 92 is what he carries, told in paraphrase, not claimed as a list of achievements.",
+  "sound": "Sparse piano, warm Hammond organ, soft brushed drums, low synth foundation. Weathered elder baritone lead: gravel-soft, slow testimony cadence, weight in every line. One hard spoken testimony verse per record — slow, immovable, over the organ. Beautiful soulful sung hook; congregation voices join the final hook. Intensity from weight and stillness, texture and register shifts — never volume. Themes: legacy, planting, flourishing in the house, strength handed down.",
+  "scripture": {
+   "ref": "Psalm 92:14",
+   "text": "They shall still bring forth fruit in old age; they shall be fat and flourishing;",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Still Fruitful",
+  "releases": [
+   {
+    "catalog": "163FR-124",
+    "title": "Still Fruitful",
+    "billing": "Samuel Whitaker",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/samuel-whitaker.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "the-upper-room-choir",
+  "name": "The Upper Room Choir",
+  "catalog": "163FR-125",
+  "lane": "Choir & Harmony — A full church choir that sings like a procession",
+  "portrait": "assets/img/label/the-upper-room-choir.webp",
+  "bio": "The Upper Room Choir is a gospel choir signed to 16:3 Faith Records. About twenty-four voices strong, they sing as one sound — a massed SATB wall led by a featured soprano, driven by Hammond organ, piano, handclaps, and live drums and bass with real thump. Their records are built like a procession and built for participation: a lead calls, the choir answers, and the whole room sings back. Their debut single, \"Bless Ye God,\" is Psalm 68:26 sung the way they live it — together, joyful, and unshaken.",
+  "identity": "A full church choir that sings like a procession — singers in front, players behind, one sound blessing God in the congregation.",
+  "story": "The choir every visitor hears before they see — the sound of the house itself. Their posture is procession: singers in front, players behind, everybody moving in the same direction at the same time. Present-tense faith only; no fabricated personal testimony — their story on record is the blessing and the Scripture they carry (Psalm 68 is their charter).",
+  "sound": "Hammond organ, piano, handclaps, live drums and bass with real thump. A massed SATB choir wall with a featured female soprano lead; singers and players as one sound, with procession energy. Call-and-response hook — the lead calls, the wall answers, the room sings back. ONE hard rap solo verse — a young soloist steps out of the rows over choir pads, then the wall returns. Intensity from harmony density and arrangement — never vocal grit, shouting, or theatrical belting. Themes: congregational blessing, unity of sound, the fountain that keeps flowing.",
+  "scripture": {
+   "ref": "Psalm 68:26",
+   "text": "Bless ye God in the congregations, even the Lord, from the fountain of Israel.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Bless Ye God",
+  "releases": [
+   {
+    "catalog": "163FR-125",
+    "title": "Bless Ye God",
+    "billing": "The Upper Room Choir",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/the-upper-room-choir.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "the-solano-family",
+  "name": "The Solano Family",
+  "catalog": "163FR-126",
+  "lane": "Choir & Harmony — A mother, a father, and their two grown children singing around one piano the way they learned at one table",
+  "portrait": "assets/img/label/the-solano-family.webp",
+  "bio": "The Solano Family is a family harmony group signed to 16:3 Faith Records. Four voices — a mother on alto in front, a father anchoring the bass, a son on tenor and a daughter on soprano — blend in the close intervals only a lifetime at one table teaches. Gathered around an upright piano, with soft organ, brushed drums and gentle warmth underneath, they sing the way they were raised: the word first, taught to each other in song. Their debut single, \"Singing With Grace,\" is Colossians 3:16 at the family table.",
+  "identity": "A mother, a father, and their two grown children singing around one piano the way they learned at one table — grace in the heart, harmony in the blood.",
+  "story": "The family whose house you can hear from the sidewalk — singing is how they talk to each other about God. Their posture is the table: meals, correction, laughter and Scripture all passing across the same wood, in harmony. Present-tense faith only; no fabricated personal testimony — their story on record is the singing household and the Scripture they carry (Colossians 3 is their charter).",
+  "sound": "Acoustic piano, soft organ, brushed drums, gentle synth warmth. Four-part close harmony — the blend is the instrument; verses traded among the four voices. The father's ONE firm spoken verse — plain, grounded, no performance in it. A family hook sung in close four-part harmony, mother leading. Intensity from the closeness of the blend and arrangement density — never vocal grit, shouting, or theatrical belting. Themes: the word dwelling at home, generations teaching each other in song, grace at the table.",
+  "scripture": {
+   "ref": "Colossians 3:16",
+   "text": "Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Singing With Grace",
+  "releases": [
+   {
+    "catalog": "163FR-126",
+    "title": "Singing With Grace",
+    "billing": "The Solano Family",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/the-solano-family.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "naledi-khumalo",
+  "name": "Naledi Khumalo",
+  "catalog": "163FR-127",
+  "lane": "Afrobeats / Amapiano — Hushed South African alto-soprano — breathy confessional spoken-rap deep in the log-drum pocket, hooks floating up like morning",
+  "portrait": "assets/img/label/naledi-khumalo.webp",
+  "bio": "Naledi Khumalo is an amapiano artist signed to 16:3 Faith Records. Her records turn the late-night pocket into a prayer room — log drums rolling low under whispered spoken-rap verses, deep piano chords, and hooks that rise like morning. Her debut single, \"Never Left Me,\" stands on the promise of Hebrews 13:5: He said He would never leave, and He never has.",
+  "identity": "A South African amapiano confessor — a hushed, breathy-warm alto-soprano who whispers her testimony into the deep pocket of the log drum, low spoken-rap verses like prayers said at 2 a.m., and hooks that float up like morning.",
+  "story": "The friend who stays on the phone through the whole night. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Hebrews 13:5 — He said He would never leave) and the faithfulness she sings in the present tense.",
+  "sound": "Amapiano pocket ~112 BPM: log drum rolling low and patient, deep piano chords (the amapiano signature), shakers ticking like rain on a roof, a soft round bassline underneath everything. Verses in low confessional spoken-rap — close to the ear, unhurried, sitting deep in the pocket; the cadence confides rather than performs. Hooks sung floating and open — the voice rises out of the whisper into warm sung melody, vibrato soft at line ends. Call-and-response between her whispered verse voice and her own sung hook voice; a small choir breathes in on the final chorus. Themes: the God who stays, faithfulness in the quiet seasons, the promise that survives the night.",
+  "scripture": {
+   "ref": "Hebrews 13:5",
+   "text": "I will never leave thee, nor forsake thee",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Never Left Me",
+  "releases": [
+   {
+    "catalog": "163FR-127",
+    "title": "Never Left Me",
+    "billing": "Naledi Khumalo",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/naledi-khumalo.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "tunde-adeyemi",
+  "name": "Tunde Adeyemi",
+  "catalog": "163FR-128",
+  "lane": "Afrobeats / Amapiano — Urgent Nigerian tenor — double-time melodic rap testimony, Yoruba praise woven in, glad wide hooks",
+  "portrait": "assets/img/label/tunde-adeyemi.webp",
+  "bio": "Tunde Adeyemi is an Afrobeats artist signed to 16:3 Faith Records. His records run the testimony at full speed — talking drums and bright guitar under double-time melodic rap, Yoruba praise breaking through, and hooks that land where Psalm 126 lands: mouths filled with laughter. His debut single, \"Great Things,\" is the turnaround told by a man who cannot get the news out fast enough.",
+  "identity": "A Nigerian Afrobeats testimony carrier — an urgent tenor whose double-time melodic rap runs the story of the hard season at full speed, Yoruba praise breaking through like sunlight, and hooks that land in pure, glad shouting distance of joy.",
+  "story": "The witness who runs back to tell it. Present-tense faith only; no fabricated personal testimony, no invented life story — his story on record is the Scripture he carries (Psalm 126 — the captivity turned, the mouth filled with laughter) and the gladness he sings in the present tense.",
+  "sound": "Afrobeats pocket ~105 BPM: talking drum leading, bright guitar licks answering, log drum underneath, shakers driving, warm synth pads under everything. Verses in urgent double-time melodic rap — the testimony told fast, like a man who cannot get the news out quickly enough. Yoruba praise phrases woven through the English — short, sung bursts of thanksgiving in the language of his grandmother's church. Hooks sung wide and glad — built for a room that has also come through something and knows it. Call-and-response with his own doubled voice and a small choir stack on final choruses. Themes: the turnaround, sowing in tears and reaping in joy, testimony as celebration.",
+  "scripture": {
+   "ref": "Psalm 126:3",
+   "text": "The Lord hath done great things for us; whereof we are glad",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Great Things",
+  "releases": [
+   {
+    "catalog": "163FR-128",
+    "title": "Great Things",
+    "billing": "Tunde Adeyemi",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/tunde-adeyemi.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "valentina-rojas",
+  "name": "Valentina Rojas",
+  "catalog": "163FR-129",
+  "lane": "Latin / Reggaetón — Dominican female MC — hard Spanish-led dembow rap lead, fierce and commanding, anthemic sung hooks",
+  "portrait": "assets/img/label/valentina-rojas.webp",
+  "bio": "Valentina Rojas is a reggaetón artist signed to 16:3 Faith Records. She is a rapper first — hard Spanish-led verses riding the dembow, then hooks that open like a banner: power, love, and a sound mind. Her debut single, \"No Spirit of Fear,\" takes its orders from 2 Timothy 1:7 and refuses to whisper them.",
+  "identity": "A Dominican female MC — a hard dembow rapper first, fierce and commanding in Spanish-led verses over the 3+3+2, who then opens into sung hooks like a banner coming down: power, love, and a sound mind, carried loud.",
+  "story": "The one who walks in first. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (2 Timothy 1:7 — not fear, but power, and love, and a sound mind) and the boldness she sings in the present tense.",
+  "sound": "Reggaetón pocket ~94 BPM: the dembow 3+3+2 heartbeat up front and unrelenting, deep sub-bass, minor-key piano stabs, bright synth answers. Verses in hard rap — Spanish-led, fierce, commanding, consonants like drum hits; English woven in at the turns so the whole house follows. Hooks sung open and anthemic — Spanish-led melody the room can carry after one listen. Call-and-response with her own doubled voice; a small choir stack answers the final chorus like a congregation that agrees. Themes: fear refused, the gift stirred up, boldness as obedience, the sound mind as a weapon.",
+  "scripture": {
+   "ref": "2 Timothy 1:7",
+   "text": "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "No Spirit of Fear",
+  "releases": [
+   {
+    "catalog": "163FR-129",
+    "title": "No Spirit of Fear",
+    "billing": "Valentina Rojas",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/valentina-rojas.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "andres-paula-leon",
+  "name": "Andrés & Paula León",
+  "catalog": "163FR-130",
+  "lane": "Latin / Reggaetón — Married duo — his warm melodic rap traded line-for-line with her bright sung leads, harmony hooks together",
+  "portrait": "assets/img/label/andres-paula-leon.webp",
+  "bio": "Andrés & Paula León are a Latin duo signed to 16:3 Faith Records. A husband and wife, they trade lines the way they live — his warm melodic rap answering her bright sung lead over a softened dembow, two voices carrying one melody. Their debut single, \"Joined Together,\" stands on Matthew 19:6: what God joined together, no one puts asunder.",
+  "identity": "A married Latin duo — his warm melodic rap and her bright sung leads trading lines and finishing each other's sentences over a reggaetón suave pocket: one flesh, one faith, two voices, one song.",
+  "story": "A husband and wife who sing the way they live — together, in the present tense. Present-tense faith only; no fabricated personal testimony, no invented life story — their story on record is the Scripture they carry (Matthew 19:6 — what God joined together) and the covenant they sing in the present tense.",
+  "sound": "Reggaetón suave pocket ~92 BPM: the dembow softened — present but warm — under nylon guitar figures, soft piano, and a round bassline. Verses traded line for line: his melodic rap answers her sung phrases; the two voices finish each other's lines as the song's central device. Hooks sung together in harmony — her lead on top, his voice under hers, one melody carried by two people. Spanish and English woven evenly through both voices — neither language is the garnish. Themes: covenant, one flesh, the marriage God joined as a picture of His faithfulness, two becoming one without either disappearing.",
+  "scripture": {
+   "ref": "Matthew 19:6",
+   "text": "What therefore God hath joined together, let not man put asunder",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Joined Together",
+  "releases": [
+   {
+    "catalog": "163FR-130",
+    "title": "Joined Together",
+    "billing": "Andrés & Paula León",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/andres-paula-leon.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "lorene-calloway",
+  "name": "Lorene Calloway",
+  "catalog": "163FR-131",
+  "lane": "Country / Folk — Elder Appalachian alto — smoky storyteller verses, dulcimer-led, family-harmony hooks",
+  "portrait": "assets/img/label/lorene-calloway.webp",
+  "bio": "Lorene Calloway is a country gospel artist signed to 16:3 Faith Records. She sings mountain gospel the way it has always been sung — a smoky low alto over a walnut dulcimer, storyteller verses told plain, and hooks where the whole family piles into the harmony. Her debut single, \"Still Telling,\" carries the elder's charge from Psalm 71: greyheaded, and still shewing His strength unto this generation.",
+  "identity": "An Appalachian mountain-gospel elder — a smoky low alto in her late 60s with a dulcimer across her lap, telling the old stories plain in storyteller verses and opening into family-harmony hooks: a grandmother still shewing His strength unto this generation.",
+  "story": "The grandmother everybody's church has — the one still singing at the funerals and the baptisms alike. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Psalm 71:18 — forsake me not when I am old and greyheaded, until I have shewed Thy strength unto this generation) and the faithfulness she sings in the present tense.",
+  "sound": "Mountain gospel pocket ~80 BPM: mountain dulcimer leading — its soft drone and bright melody strings — over fingerpicked acoustic guitar, upright bass, and brushed drums keeping a rocking-chair pocket. Verses in storyteller speech-song — plain, unhurried, half-spoken inside the melody, the mountain way: the scene first, the lesson carried inside it. Hooks sung open with family harmony stacked around her — the sound of a porch full of generations singing the same line. A fiddle answers softly in the spaces (a neighbor's amen, never a lead — the fiddle-as-lead belongs to Amos; hers is the dulcimer's record). Themes: faithfulness across a lifetime, the elder's charge to tell the next generation, grey hair as a crown of testimony, the long obedience.",
+  "scripture": {
+   "ref": "Psalm 71:18",
+   "text": "Now also when I am old and greyheaded, O God, forsake me not; until I have shewed thy strength unto this generation",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Still Telling",
+  "releases": [
+   {
+    "catalog": "163FR-131",
+    "title": "Still Telling",
+    "billing": "Lorene Calloway",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/lorene-calloway.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+ 
+},
+ {
+  "slug": "wyatt-pruitt",
+  "name": "Wyatt Pruitt",
+  "catalog": "163FR-132",
+  "lane": "Country / Folk — Young Kentucky high lonesome tenor — banjo-led bluegrass, fast recitation verses, close-harmony hooks",
+  "portrait": "assets/img/label/wyatt-pruitt.webp",
+  "bio": "Wyatt Pruitt is a bluegrass gospel artist signed to 16:3 Faith Records. He sings at working speed — a high lonesome tenor over rolling banjo, verses in fast recitation like a testimony that cannot wait for the tune, and hooks that lift their eyes to the hills. His debut single, \"My Help Cometh,\" stands on Psalm 121: his help comes from the Lord who made heaven and earth.",
+  "identity": "A Kentucky bluegrass gospel singer — a high lonesome tenor in his mid-20s with a banjo rolling under him, verses delivered in fast recitation like a testimony that cannot wait for the tune, and hooks that lift their eyes to the hills.",
+  "story": "The young man from the holler who found his help and cannot stop running to tell it. Present-tense faith only; no fabricated personal testimony, no invented life story — his story on record is the Scripture he carries (Psalm 121:2 — my help cometh from the Lord) and the faith he sings in the present tense.",
+  "sound": "Bluegrass pocket ~120 BPM: banjo rolls leading — fast, bright, relentless picking — over flatpicked guitar runs, mandolin chops, fiddle fills, and upright bass walking. Verses in fast recitation — the bluegrass talking tradition pushed to a sprint: rhythmic, cadence-locked story delivery riding the rolls (the country form's own answer to a rap verse; see §3). Hooks sung in high lonesome tenor harmony — his lead doubled by close harmony voices, the sound echoing off the ridge. Breaks between verses where the banjo and fiddle trade the melody like two witnesses agreeing. Themes: help from the hills, the young believer running the race, home-ground faith at working speed.",
+  "scripture": {
+   "ref": "Psalm 121:2",
+   "text": "My help cometh from the Lord, which made heaven and earth",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "My Help Cometh",
+  "releases": [
+   {
+    "catalog": "163FR-132",
+    "title": "My Help Cometh",
+    "billing": "Wyatt Pruitt",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/wyatt-pruitt.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "odessa-merritt",
+  "name": "Odessa Merritt",
+  "catalog": "163FR-133",
+  "lane": "Roots & Word — Cavern-deep contralto hymn-keeper — harmonium and handclaps, hymn-shaped originals, spoken testimony breaks",
+  "portrait": "assets/img/label/odessa-merritt.webp",
+  "bio": "Odessa Merritt is a Roots & Word artist signed to 16:3 Faith Records. She keeps the old sound — a cavern-deep contralto over breathing harmonium, handclaps, and foot-stomps, singing hymn-shaped originals with spoken testimony breaks between the verses. Her debut single, \"Sing of His Mercies,\" takes its charge from Psalm 89: the mercies of the Lord, sung for ever, His faithfulness made known to all generations.",
+  "identity": "A hymn-keeper with a cavern-deep contralto — harmonium breathing under her, handclaps and foot-stomps keeping time, singing hymn-shaped originals with short spoken testimony breaks between the verses: the mercies of the Lord, made known to all generations.",
+  "story": "The keeper of the songbook — the woman who knows which hymn the moment needs and has sung them all at the altars and the gravesides. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Psalm 89:1 — I will sing of the mercies of the Lord for ever) and the faithfulness she sings in the present tense.",
+  "sound": "Roots gospel pocket ~76 BPM: harmonium leading — its reeds breathing like a church that has stood a hundred years — over handclaps, foot-stomps, a soft upright bass, and brushed drums. Songs built hymn-shaped: verse, verse, refrain — originals written to feel carried down from the old songbooks without quoting them. Short spoken testimony breaks between verses — her own words, plainly said, the keeper pausing the song to bear witness (never a Scripture quote outside the bridge; the verbatim Word lives in the bridge alone). Hooks are refrains — wide, slow, singable by a congregation that has never heard the song before. Themes: the mercies sung for ever, faithfulness handed generation to generation, the old paths kept open.",
+  "scripture": {
+   "ref": "Psalm 89:1",
+   "text": "I will sing of the mercies of the Lord for ever: with my mouth will I make known thy faithfulness to all generations",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Sing of His Mercies",
+  "releases": [
+   {
+    "catalog": "163FR-133",
+    "title": "Sing of His Mercies",
+    "billing": "Odessa Merritt",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/odessa-merritt.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "cornelius-boone",
+  "name": "Cornelius Boone",
+  "catalog": "163FR-134",
+  "lane": "Hip-Hop / Trap — HARD register — gravel-road baritone MC",
+  "portrait": "assets/img/label/cornelius-boone.webp",
+  "bio": "Cornelius Boone is a rapper signed to 16:3 Faith Records. Named for the centurion of Acts 10, he makes soldier's music: hard rap verses about discipline and endurance over war drums and stabbing strings, and hooks sung like a man reporting for duty. His debut single, \"Good Soldier,\" is 2 Timothy 2:3 with its boots on.",
+  "identity": "A centurion-hearted MC who raps like a man under orders — drill-field discipline, hardness endured without complaint — over war drums and stabbing strings, then sings his hooks like a soldier who knows exactly Who he serves.",
+  "story": "The enlisted man of the label: boots on, chin up, no whining on record. His name carries Acts 10 on purpose — the centurion whose faith opened a door — but he performs no fabricated testimony; his story on record is discipline and the Scripture he carries (2 Timothy 2 is his charter).",
+  "sound": "Hard hip-hop production: war drums, minor-key string stabs played aggressive as a weapon, deep sub bass. Baritone rap verses with command presence — the Levi/Gideon construction: gritty, percussive, present-tense. Soulful sung hooks, stacked harmonies — the heart carried in the singing, never by softening the verses (sax-artist §12 calibration, applied label-wide). Themes: soldier discipline, endurance, no entanglement with civilian distractions, orders from the Captain.",
+  "scripture": {
+   "ref": "2 Timothy 2:3",
+   "text": "Thou therefore endure hardness, as a good soldier of Jesus Christ.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Good Soldier",
+  "releases": [
+   {
+    "catalog": "163FR-134",
+    "title": "Good Soldier",
+    "billing": "Cornelius Boone",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/cornelius-boone.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "keziah-lawson",
+  "name": "Keziah Lawson",
+  "catalog": "163FR-135",
+  "lane": "Hip-Hop / Trap — HARD register — bright contralto MC, fastest flow in the house",
+  "portrait": "assets/img/label/keziah-lawson.webp",
+  "bio": "Keziah Lawson is a rapper signed to 16:3 Faith Records. Named for Job's daughter, born on the far side of the storm, she raps Proverbs 31 the way this label reads it — as war dress: strength and honour as the clothing of a woman already rejoicing in time to come. Her debut single, \"Strength and Honour,\" is that verse at full speed.",
+  "identity": "A daughter-of-Job MC with a preacher's cadence and a sprinter's breath control — fast, percussive, commanding verses — who opens into a full church alto on the hooks and sings like the rejoicing is already scheduled.",
+  "story": "The woman who got dressed for the battle before the battle announced itself — strength and honour are what she wears, not what she performs. Present-tense faith only; no fabricated personal testimony — her story on record is the charter she carries (Proverbs 31:25).",
+  "sound": "Hard hip-hop production: hammering drums, dark piano strikes and string stabs played as weapons, deep bass. Contralto rap verses: fast, percussive flow, preacher's cadence — call-and-response instincts in a solo voice. Sung hooks in a full church alto — the heart carried in the singing, never by softening the verses (§12 calibration, applied label-wide). Themes: strength as clothing, honour as armour, the Proverbs 31 woman read as a warrior's charter, rejoicing ahead of the outcome.",
+  "scripture": {
+   "ref": "Proverbs 31:25",
+   "text": "Strength and honour are her clothing; and she shall rejoice in time to come.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Strength and Honour",
+  "releases": [
+   {
+    "catalog": "163FR-135",
+    "title": "Strength and Honour",
+    "billing": "Keziah Lawson",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/keziah-lawson.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "althea-simmons",
+  "name": "Althea Simmons",
+  "catalog": "163FR-136",
+  "lane": "R&B / Neo-Soul — Deep honeyed alto — testimony register",
+  "portrait": "assets/img/label/althea-simmons.webp",
+  "bio": "Althea Simmons is a singer signed to 16:3 Faith Records. Her alto carries the late-night side of the faith — grief that has been met, mercy that arrived in person. Her debut single, \"He Sings Over Me,\" is Zephaniah 3:17: the Lord in the midst of His people, mighty to save, rejoicing over them with singing.",
+  "identity": "A midnight-testimony soul singer with a deep honeyed alto — the voice of a woman who has been grieved and carried — singing about the strangest comfort in Scripture: that God does not only save her, He sings over her.",
+  "story": "The auntie-witness of the label: unhurried, unembarrassed about tears, absolutely certain about the ending. Present-tense faith only; no fabricated personal testimony — her story on record is the verse she carries (Zephaniah 3:17).",
+  "sound": "Gospel R&B/soul: warm Rhodes piano, live bass, brushed drums, soft string pads. Deep honeyed alto lead: smoky low register, long melismatic runs, testimony weight in every phrase. One hard rap verse per record (house standard — the rap carries the grief's weight, the hook carries its comfort). Lush stacked harmonies; intensity from texture and closeness, never volume. Themes: being rejoiced over, mercy after loss, the God who sings, rest in His love.",
+  "scripture": {
+   "ref": "Zephaniah 3:17",
+   "text": "The Lord thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "He Sings Over Me",
+  "releases": [
+   {
+    "catalog": "163FR-136",
+    "title": "He Sings Over Me",
+    "billing": "Althea Simmons",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/althea-simmons.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "julian-ashe",
+  "name": "Julian Ashe",
+  "catalog": "163FR-137",
+  "lane": "R&B / Neo-Soul — Silk tenor — legato croon, falsetto breaks",
+  "portrait": "assets/img/label/julian-ashe.webp",
+  "bio": "Julian Ashe is a singer signed to 16:3 Faith Records. His silk tenor treats Psalm 63 as arithmetic: lovingkindness on one side, life itself on the other — and the praise is what a man does with the answer. His debut single, \"Better Than Life,\" is that verse sung the way it deserves: close, certain, and out loud.",
+  "identity": "A silk-tenor crooner who sings worship the way lovers talk — close, legato, unhurried — until the rap verse arrives and the same voice stands up straight: desire for God, stated as fact, not mood.",
+  "story": "The gentleman of the label: soft-spoken in speech, absolute in devotion. Present-tense faith only; no fabricated personal testimony — his story on record is the psalm he carries (Psalm 63).",
+  "sound": "Gospel R&B/soul: warm electric piano, live bass, soft drums, gentle guitar licks. Silk tenor lead: smooth legato croon, falsetto breaks at the hook peaks. One hard rap verse per record (house standard — silk on the surface, spine underneath). Stacked harmony hooks; intensity from texture, density and register shifts — the falsetto break is his register shift. Themes: lovingkindness priced above life itself, lips that praise on purpose, thirst answered.",
+  "scripture": {
+   "ref": "Psalm 63:3",
+   "text": "Because thy lovingkindness is better than life, my lips shall praise thee.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Better Than Life",
+  "releases": [
+   {
+    "catalog": "163FR-137",
+    "title": "Better Than Life",
+    "billing": "Julian Ashe",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/julian-ashe.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "cyrus-delacroix",
+  "name": "Cyrus Delacroix",
+  "catalog": "163FR-138",
+  "lane": "Jazz / Blues — Weathered growl-baritone — trumpet played as a weapon",
+  "portrait": "assets/img/label/cyrus-delacroix.webp",
+  "bio": "Cyrus Delacroix is a trumpeter and vocalist signed to 16:3 Faith Records. In Nehemiah's Jerusalem the trumpet was not music for its own sake — it was the rally: where you hear the sound, you gather, because our God shall fight for us. Delacroix plays it that way, as a weapon and a signal, over a weathered growl-baritone that sings in horn phrases. His debut single, \"Rally to the Sound,\" is Nehemiah 4:20 with a walking bassline.",
+  "identity": "A New Orleans-bred trumpeter who plays the horn like a rallying signal — bright militant calls when the people need gathering, crying falls when they need carrying — and sings in short, horn-like phrases with a weathered growl-baritone, as if the voice were just the trumpet's second bell.",
+  "story": "The watchman on the wall with a trumpet in his hand — the man whose job is to make the sound at the right moment and trust the people to gather. Present-tense faith only; no fabricated personal testimony — his story on record is the trumpet and the Scripture he carries (Nehemiah 4 is his charter).",
+  "sound": "Trumpet as the featured instrument played as a weapon — rally calls, theme statements, a full war solo on the debut. Weathered growl-baritone lead: sung verses in short, horn-like phrases (he phrases like he plays); one hard spoken-rap passage per record where the rally turns to orders. Walking upright bass, brushed-and-stick drums, Hammond organ swells, piano comping — a working jazz-blues band, never a backing-track feel. Intensity from texture, density and register shifts — the trumpet climbing from growl to scream-register calls. Themes: the rally, the wall rebuilt under threat, God fighting for His people, the sound that gathers.",
+  "scripture": {
+   "ref": "Nehemiah 4:20",
+   "text": "In what place therefore ye hear the sound of the trumpet, resort ye thither unto us: our God shall fight for us.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Rally to the Sound",
+  "releases": [
+   {
+    "catalog": "163FR-138",
+    "title": "Rally to the Sound",
+    "billing": "Cyrus Delacroix",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/cyrus-delacroix.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "seth-rowan",
+  "name": "Seth Rowan",
+  "catalog": "163FR-139",
+  "lane": "Lo-Fi / Ambient — ZERO register — whisper-close honeyed tenor",
+  "portrait": "assets/img/label/seth-rowan.webp",
+  "bio": "Seth Rowan is a singer signed to 16:3 Faith Records. He makes lo-fi gospel for the hours when the mind won't stop — dusty piano, tape warmth, and a honeyed tenor doubled soft. His debut single, \"Stayed on Thee,\" is Isaiah 26:3: perfect peace, kept, for the mind that stays.",
+  "identity": "A whisper-close lo-fi confessional singer who makes records that sound like a mind deciding to stay — dusty piano loops, tape hiss, and a honeyed tenor doubled soft, singing Isaiah's peace at the volume of a held breath.",
+  "story": "The night-shift believer of the label: the voice for 3 a.m., for the mind that won't stop running — his whole ministry is the decision to stay. Present-tense faith only; no fabricated personal testimony — his story on record is the verse he carries (Isaiah 26:3).",
+  "sound": "Lo-fi gospel ambient: dusty vinyl piano loops, soft tape hiss, warm sub bass, brushed room noise — a bedroom-studio warmth, never a backing-track feel. ZERO-register tenor lead: breath-forward, whisper-close, gentle vibrato, doubles stacked soft. One soft spoken verse per record — conviction carried at whisper volume (the Wave B Lo-Fi precedent): firm, never loud. Intensity from texture, density and closeness — the arrangement leans in so the voice never has to. Themes: the stayed mind, perfect peace as a kept thing, trust at night, stillness with a spine.",
+  "scripture": {
+   "ref": "Isaiah 26:3",
+   "text": "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Stayed on Thee",
+  "releases": [
+   {
+    "catalog": "163FR-139",
+    "title": "Stayed on Thee",
+    "billing": "Seth Rowan",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/seth-rowan.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+ 
+},
+ {
+  "slug": "of-the-heavens",
+  "name": "Of The Heavens",
+  "catalog": "163FR-360",
+  "lane": "Worship / R&B — Sister duo",
+  "portrait": "assets/img/label/of-the-heavens.webp",
+  "bio": "Of The Heavens — sisters Nalani and Nevaeh Mills, daughters of Pastor Chico Mills, singing one sound in two voices: one grounds, one soars. Signed to 16:3 Faith Records.",
+  "identity": "A sister duo on 16:3 Faith Records — two voices woven into one sound, carrying the house's heart.",
+  "story": "Nalani and Nevaeh Mills are sisters — and the daughters of Pastor Chico Mills, the house's pastor and the label's founder. Raised around this ministry's music, they sing the way sisters sing: one voice low and warm underneath, one voice bright and soaring above, meeting in a harmony neither could carry alone. Their sound is worship and R&B at the tender center of the house — heart-forward, unhurried, and unmistakably one sound in two voices.",
+  "sound": "Sister-harmony worship / R&B in the ZERO register: a warm honeyed alto grounding the verses and the low harmony, a clear bright soprano carrying the high harmony and the bridges, the lead swapping song to song so both sisters front the record. Piano and strings close, synth-doubled hooks, intensity from texture and register — never grit, never belting. One record on the debut goes hard the house way: a driving pocket and two voices standing unshaken.",
+  "scripture": {
+   "ref": "Psalm 68:25",
+   "text": "The singers went before, the players on instruments followed after; among them were the damsels playing with timbrels.",
+   "translation": "KJV"
+  },
+  "members": [
+   {
+    "name": "Nalani Mills"
+   },
+   {
+    "name": "Nevaeh Mills"
+   }
+  ],
+  "single": "Called His Own",
+  "releases": [
+   {
+    "catalog": "163FR-360",
+    "title": "Called His Own",
+     "producer": "mother-hattie",
+    "billing": "Of The Heavens",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/of-the-heavens.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   },
+   {
+    "catalog": "163FR-360",
+    "title": "Sing, O Heavens",
+    "billing": "Of The Heavens",
+    "kind": "Album · \"Sing, O Heavens\"",
+    "art": "assets/img/label/of-the-heavens.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    },
+    "tracks": [
+     {"n": 0, "title": "Intro", "bookend": "spoken — voiced by Pastor Chico Mills (the founder, their father), in his own voice; not a song"},
+     {"n": 1, "title": "Sing, O Heavens", "anchor": "Isaiah 49:13", "producer": "Rosin & Ivory"},
+     {"n": 2, "title": "He Will Joy Over Thee", "anchor": "Zephaniah 3:17", "producer": "Mother Hattie"},
+     {"n": 3, "title": "Called His Own", "anchor": "1 John 3:1", "producer": "Mother Hattie", "note": "the lead single — also released as the single above"},
+     {"n": 4, "title": "Having Done All, Stand", "anchor": "Ephesians 6:13", "producer": "Block Party"},
+     {"n": 5, "title": "When We Began to Sing", "anchor": "2 Chronicles 20:22", "producer": "Block Party", "feature": "Gideon Vale"},
+     {"n": 6, "title": "Still Waters", "anchor": "Psalm 23:2", "producer": "Rosin & Ivory", "feature": "Silas Reed (soft register only)"},
+     {"n": 7, "title": "His Song in the Night", "anchor": "Psalm 42:8", "producer": "Mother Hattie", "feature": "Micah Sterling (piano)"},
+     {"n": 8, "title": "Great Is Thy Faithfulness", "anchor": "Lamentations 3:22–23", "producer": "Mother Hattie"},
+     {"n": 9, "title": "Miriam's Song", "anchor": "Exodus 15:21", "producer": "Rosin & Ivory"},
+     {"n": 10, "title": "The Heavens Declare", "anchor": "Psalm 19:1", "producer": "Rosin & Ivory"},
+     {"n": 11, "title": "My Father, Our Pastor", "anchor": "Joshua 24:15", "bonus": true, "note": "bonus track (founder-ordered 2026-12-11) — the sisters singing about their dad, Pastor Chico Mills"},
+     {"n": 12, "title": "Outro", "bookend": "spoken — voiced by the sisters' mom, in her own voice; a closing blessing; not a song"}
+    ]
+   }
+  ]
+ }
+    ],
+  "producers": [
+    {
+      "slug": "block-party",
+      "name": "Block Party",
+      "lane": "Hip-Hop / Trap — the hard chair",
+      "catchphrase": "We going hard on this one.",
+      "portrait": "assets/img/label/producers/block-party.webp",
+      "bio": "Block Party is the flagship producer of 16:3 Faith Records — the hard chair. His records open at full voice: the beat first, the testimony loud, no shrinking. He produces the label's hip-hop and every hard-register record the house makes.",
+      "sound": "Hard drums, militant strings, piano played as a weapon — production that treats every record like a battle report and a praise break at the same time.",
+      "sounds": ["hip-hop-trap"]
+    },
+      {
+        "slug": "mother-hattie",
+        "name": "Mother Hattie",
+        "lane": "R&B / Neo-Soul — the feel chair",
+      "catchphrase": "We gon' feel this one.",
+      "portrait": "assets/img/label/producers/mother-hattie.webp",
+      "bio": "Mother Hattie is Hattie Mae Tolliver, the church mother of 16:3 Faith Records and the label's feel chair. Decades at the piano nobody thanked her for — now her name is on the door. Her records open warm and unhurried, in her own voice, and they are built to touch somebody.",
+      "sound": "Rhodes and Hammond warmth, soul and ballad production — melody first, feelings on the table, nothing rushed.",
+      "sounds": ["rnb-neo-soul"]
+    },
+      {
+        "slug": "rosin-and-ivory",
+        "name": "Rosin & Ivory",
+      "lane": "Worship · Choir · Jazz — the melodic chair",
+      "catchphrase": "We gon' lift Him up.",
+      "portrait": "assets/img/label/producers/rosin-and-ivory.webp",
+      "bio": "Rosin & Ivory is the studio name of Nathaniel Beale, the house arranger of 16:3 Faith Records. He came up the conservatory road and the church road at the same time, and became the arranger both rooms called. When his low voice opens a record, close and quiet, the listener already knows: this one is going up.",
+      "sound": "Strings and keys — arrangements that lift: worship, choir, jazz and the label's quietest records, with space treated as an instrument.",
+      "sounds": ["worship", "gospel-choir", "jazz-blues", "lofi-ambient"]
+    }
+    
+    
+]
 }

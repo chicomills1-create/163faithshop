@@ -167,9 +167,10 @@ const CSS2 = `
 .bk-postmeta{padding:11px 18px;color:#938b7e;display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:10px;flex-wrap:wrap}
 .bk-postmeta .amen{color:#d7b66d}
 .bk-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 10px 9px;border-top:1px solid #302c26;gap:3px}
-.bk-act{padding:10px 0;background:transparent;color:#b7b0a4;font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;cursor:pointer;letter-spacing:.4px}
+.bk-act{padding:10px 0;background:transparent;border:0;color:#b7b0a4;font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;cursor:pointer;letter-spacing:.4px;min-width:0;overflow:hidden;white-space:nowrap}
 .bk-act:hover{background:#221f18;color:#e8c675}
-.bk-act .ic{font-size:15px;line-height:1}
+.bk-act .ic{font-size:15px;line-height:1;flex:none}
+.bk-act .bk-act-tx{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bk-comments{display:none;padding:10px 17px 15px;border-top:1px solid #2b2822}
 .bk-comments.open{display:block}
 .bk-cline{display:flex;gap:8px;margin:7px 0 10px}
@@ -302,7 +303,7 @@ const CSS3 = `
  .bk-stories{gap:7px}.bk .bk-story{height:138px;padding:10px}.bk-story-label{font-size:16px}.bk-story-start strong{font-size:18px}
  .bk-story-plus{width:33px;height:33px;font-size:19px}.bk-story-mono{font-size:25px}.bk-story-foot{font-size:7px}
  .bk-comp-tools>span{display:none}.bk-comp-tools>div{justify-content:space-between;width:100%}
- .bk-feedtruth{display:none}.bk-actions{padding:5px 5px 8px}.bk-act{font-size:9px;gap:4px}
+ .bk-feedtruth{display:none}.bk-actions{padding:5px 2px 8px;gap:2px}.bk-act{flex-direction:column;font-size:7.5px;gap:2px;letter-spacing:.08px;padding:7px 0 8px}.bk-act .ic{font-size:13px}
  .bk-doors{grid-template-columns:1fr}.bk-doorhero{flex-direction:column;align-items:flex-start}
  .bk-mgrid{grid-template-columns:1fr}
 }
@@ -329,6 +330,13 @@ const CSS4 = `
  .bk-stripchip{border:1px solid #584c30;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:900;color:#e8dcbc;background:#1a1813;cursor:pointer;flex:none}
  .bk-stripchip.on{border-color:var(--gold);color:var(--gold);background:#2a2110}
  .bk-stripchip.grp{color:#bdb096;font-weight:700}
+ /* 390 CURES (2026-11-30, ticket-4 Leg G): the shortcut strip keeps its swipe but never shows a scrollbar; the section head stacks so its button leaves the FaithGuide cluster's right-side band; the hub gains bottom clearance so its tail can scroll fully above that fixed cluster. */
+ .bk-shortstrip{scrollbar-width:none;-ms-overflow-style:none}
+ .bk-shortstrip::-webkit-scrollbar{display:none}
+ .bk-sechead{flex-direction:column;align-items:flex-start;gap:2px}
+ .bk-sechead .bk-alltest{margin:0 0 12px}
+ .bk{padding-bottom:calc(var(--bottombar-h) + 96px)}
+ body.player-on .bk{padding-bottom:calc(var(--bottombar-h) + var(--player-h) + 82px)}
 }
 .bk-aicard{padding:16px 17px;border:1px solid #6c5021;border-radius:12px;background:linear-gradient(160deg,#221c10,#141310 60%);margin-bottom:14px}
 .bk-ailabel{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:900;display:flex;align-items:center;gap:7px}
@@ -789,6 +797,7 @@ async function loadLive() {
       because of that swap. */
     S.posts = b.filter((p) => p.type !== 'testimony');
     S.testimonies = b.filter((p) => p.type === 'testimony');
+    S.snapshotTestimonies = S.testimonies.length; // PULSE ELLIPSIS CURE (2026-11-30): the snapshot is a settled served set — its testimonies count stands on the count surfaces until the live chain settles (M4 rule kept: never the pulse total, never a climbing partial).
     S.bakedMembers = bakedMembers.members || [];
     S.groups = bakedGroups?.groups || [];
     S.counters = bakedMeta.counters?.livePulse20261119 || bakedMeta.counters;
@@ -917,7 +926,7 @@ function countersLine() {
      itself is an API-side fix, flagged as a named step in the cure
      record. Members and prayer cells stay pulse: no served-set
      equivalent exists for them. */
-  const t = countsSettled() ? S.testimonies.length : '…';
+  const t = countsSettled() ? S.testimonies.length : (typeof S.snapshotTestimonies === 'number' ? S.snapshotTestimonies : '…');
   return `<b>${c.members}</b> members · <b>${t}</b> testimonies<br><b>${c.prayerRequests}</b> prayer requests · <b>${c.prayersLifted}</b> prayers lifted`;
 }
 /* ---------- RESTORE R-6 — the profile card's stat trio ----------
@@ -981,7 +990,7 @@ function railHtml() {
       ${link('saved', '⚑', 'Saved Posts', signin)}
       ${hub('give', '✚', 'Give')}
       ${hub('watch', '▶', 'Watch')}
-      ${hub('listen', '♪', 'Listen')}
+      ${hub('records', '♪', 'Label')}
       ${hub('read', '✞', 'Read')}
       ${S.groups.slice(0, 3).map((g) => `<button type="button" class="bk-rlink" data-view="groups"><span class="bk-gcover">${esc(initials(g.name))}</span><span>${esc(g.name)}</span></button>`).join('')}
     </nav>
@@ -1094,7 +1103,7 @@ function rotationHtml() {
       <button type="button" class="bk-rot-door" data-hubgo="listen" aria-label="Explore the Listen hub — the sanctuary music page"></button>
       <button type="button" class="bk-rotrow" data-hubgo="pray"><span class="tt"><strong>THE PRAYER ROOM</strong><small>Bring what you carry.</small></span><span class="arr">↗</span></button>
       <button type="button" class="bk-rotrow" data-view="testimonies"><span class="tt"><strong>STILL STANDING</strong><small>Stories from the family.</small></span><span class="arr">↗</span></button>
-      <button type="button" class="bk-goldbtn" data-hubgo="listen">EXPLORE THE LISTEN HUB ↗</button></section>`;
+      <button type="button" class="bk-goldbtn" data-hubgo="records">EXPLORE THE LABEL ↗</button></section>`;
 
 }
 /* COMMUNITY PASS 2026-11-24 (Part B): factored out of sideHtml for the phone feed interleave. */
@@ -1321,11 +1330,12 @@ const CSS12 = `
    by reference — the blink cure's film pattern); only classes move.
    The sheet is a class on the existing #bk-composer: the node, its
    type map, its send wiring and the guest gate are untouched. */
-.bk-fab{position:fixed;left:16px;bottom:calc(var(--bottombar-h) + 16px);z-index:64;width:56px;height:56px;border-radius:50%;border:1px solid #ffe083;background:linear-gradient(145deg,#ffe083,#f5b52c 55%,#d79219);color:#241a05;font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 18px rgba(212,175,55,.35);animation:bk-fab-in .45s cubic-bezier(.34,1.56,.64,1) both;transition:opacity .18s ease,transform .18s ease}
+.bk-fab{position:fixed;left:16px;bottom:calc(var(--bottombar-h) + 16px);z-index:64;width:56px;height:56px;border-radius:50%;border:1px solid #ffe083;background:linear-gradient(145deg,#ffe083,#f5b52c 55%,#d79219);color:#241a05;font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 18px rgba(212,175,55,.35);animation:bk-fab-in .45s cubic-bezier(.34,1.56,.64,1) backwards;transition:opacity .18s ease,transform .18s ease}
 .bk-fab:hover{box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 28px rgba(212,175,55,.55)}
 .bk-fab.off{opacity:0;pointer-events:none;transform:scale(.55)}
 body.player-on .bk-fab{bottom:calc(var(--bottombar-h) + var(--player-h) + 20px)}
 @media(min-width:861px){.bk-fab{left:24px;bottom:24px}body.player-on .bk-fab{bottom:calc(var(--player-h) + 28px)}}
+@media(max-width:860px){.bk-fab{left:12px;width:46px;height:46px;font-size:20px}}
 @keyframes bk-fab-in{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}
 .bk-scrim{position:fixed;inset:0;z-index:79;background:rgba(3,2,1,.68);opacity:1;transition:opacity .2s ease}
 .bk-scrim.off{opacity:0;pointer-events:none}
@@ -1542,7 +1552,32 @@ const CSS18 = `
 .cm-atmo::before{content:"";position:absolute;inset:-48px;background:url('assets/img/community/scene-pentecost.webp') center 40%/cover no-repeat;opacity:.16;filter:blur(9px) brightness(.55) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);animation:cmAtmoDrift 90s ease-in-out infinite alternate}
 @keyframes cmAtmoDrift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,1%,0)}}
 @media(max-width:768px){.cm-atmo::before{opacity:.07;animation:none}}
-@media(prefers-reduced-motion:reduce){.cm-atmo::before{animation:none}}`;
+@media(prefers-reduced-motion:reduce){.cm-atmo::before{animation:none}}
+/* ---------- R3 — CLUTTER CURE ROUND 3 (2026-12-07) ----------
+   Appended last in the hub <style>, so at equal-or-higher
+   specificity these rules win over the base action-row rules and
+   over the 730px block's action-row rules wherever they
+   conflict (the R3 phone rules are keyed to 768px, the breakpoint
+   whose rules are proven to render on phone: the phone tab bar and
+   .bk-main padding-inline both key off it).
+   (a) ACTION ROW: column layout (icon over label) with columns
+   WEIGHTED to each label's measured width, so the widest case,
+   "COMMENT - 99", fits its column whole at 390px and 360px
+   with margin - see round3/BUILD-NOTES.md for the arithmetic
+   (real font metrics, worst-case font included). The round-2
+   ellipsis hardening on .bk-act-tx stays as the backstop.
+   (c) FAB SCROLLAWAY BACKSTOP: the hide also lands as a direct
+   body-class rule on the pencil itself, not only through
+   syncFab's .off toggle - and the .bk-fab entrance animation
+   no longer fills forwards (see the CSS12 .bk-fab rule), which
+   is what had been silently overriding .off all along. */
+body.bk-scrollaway .bk-fab{opacity:0;pointer-events:none;transform:scale(.55)}
+@media(max-width:768px){
+ .bk .bk-actions{grid-template-columns:minmax(0,1.06fr) minmax(0,1.28fr) minmax(0,1fr) minmax(0,1.12fr) minmax(0,.8fr);padding:5px 0 8px;gap:2px}
+ .bk .bk-act{flex-direction:column;font-size:7.5px;letter-spacing:0;gap:1px;padding:7px 0 8px}
+ .bk .bk-act .ic{font-size:12px}
+}
+`;
 function frame(mainHtml) {
   return `<style>${CSS}${CSS2}${CSS3}${CSS4}${CSS5}${CSS6}${CSS7}${CSS8}${CSS9}${CSS10}${CSS11}${CSS12}${CSS13}${CSS14}${CSS15}${CSS16}${CSS17}${CSS18}</style><div class="cm-atmo" aria-hidden="true"></div><div class="bk"><div class="bk-shell">${railHtml()}<div class="bk-main">${mainHtml}</div>${sideHtml()}</div></div>`;
 }
@@ -1677,7 +1712,7 @@ function viewDoors() {
      while the live chain runs they read the loading glyph, never a
      climbing partial. */
   const postsCnt = countsSettled() ? `${S.posts.length} POSTS CARRIED` : '… POSTS CARRIED';
-  const testCnt = countsSettled() ? `${S.testimonies.length} TESTIMONIES` : '… TESTIMONIES';
+  const testCnt = countsSettled() ? `${S.testimonies.length} TESTIMONIES` : (typeof S.snapshotTestimonies === 'number' ? `${S.snapshotTestimonies} TESTIMONIES` : '… TESTIMONIES');
   const membCnt = c.members != null ? `${c.members} MEMBERS` : '… MEMBERS';
   const grpCnt = S.loaded ? `${S.groups.length} GROUPS LIVE` : '… GROUPS LIVE';
   const door = (view, art, no, title, text, cnt) => `
@@ -1791,7 +1826,7 @@ function pulseVals() {
   return {
     members: typeof c.members === 'number' ? c.members : null,
     lifted: typeof c.prayersLifted === 'number' ? c.prayersLifted : null,
-    stories: countsSettled() ? S.testimonies.length : null,
+    stories: countsSettled() ? S.testimonies.length : (typeof S.snapshotTestimonies === 'number' ? S.snapshotTestimonies : null),
     requests: typeof c.prayerRequests === 'number' ? c.prayerRequests : null,
   };
 }
@@ -2022,11 +2057,11 @@ function postCard(p, inProfile = false) {
     </div>${media}${prayStrip}
     <div class="bk-postmeta"><span class="amen">${total ? `<span class="bk-rxchips">${rxChips}</span>${metaBits.length ? ' · ' + metaBits.join(' · ') : ''}` : (metaBits.length ? metaBits.join(' · ') : (isSignedIn() ? 'Be the first to say Amen' : 'Be the first to say Amen — reactions open with sign-in'))}</span><span>${p.commentCount} comment${p.commentCount === 1 ? '' : 's'} · ${p.shareCount} share${p.shareCount === 1 ? '' : 's'}</span></div>
     <div class="bk-actions">
-      <button type="button" class="bk-act${p.myReactionType === 'amen' ? ' mine-amen' : ''}" data-act="amen"><span class="ic">♥</span>AMEN${rx.amen ? ` · ${rx.amen}` : ''}</button>
-      <button type="button" class="bk-act" data-comments><span class="ic">❝</span>COMMENT${p.commentCount ? ` · ${p.commentCount}` : ''}</button>
-      <button type="button" class="bk-act${p.myReactionType === 'pray' ? ' mine-pray' : ''}" data-act="pray"><span class="ic">✛</span>PRAY${praying ? ` · ${praying}` : ''}</button>
-      <button type="button" class="bk-act" data-act="share"><span class="ic">↗</span>SHARE${p.shareCount ? ` · ${p.shareCount}` : ''}</button>
-      <button type="button" class="bk-act" data-act="save"><span class="ic">⚑</span>SAVE</button>
+      <button type="button" class="bk-act${p.myReactionType === 'amen' ? ' mine-amen' : ''}" data-act="amen"><span class="ic">♥</span><span class="bk-act-tx">AMEN${rx.amen ? ` · ${rx.amen}` : ''}</span></button>
+      <button type="button" class="bk-act" data-comments><span class="ic">❝</span><span class="bk-act-tx">COMMENT${p.commentCount ? ` · ${p.commentCount}` : ''}</span></button>
+      <button type="button" class="bk-act${p.myReactionType === 'pray' ? ' mine-pray' : ''}" data-act="pray"><span class="ic">✛</span><span class="bk-act-tx">PRAY${praying ? ` · ${praying}` : ''}</span></button>
+      <button type="button" class="bk-act" data-act="share"><span class="ic">↗</span><span class="bk-act-tx">SHARE${p.shareCount ? ` · ${p.shareCount}` : ''}</span></button>
+      <button type="button" class="bk-act" data-act="save"><span class="ic">⚑</span><span class="bk-act-tx">SAVE</span></button>
     </div>
     <div class="bk-gate" data-actgate></div>
     <div class="bk-comments" data-commentsbox></div>
@@ -2220,8 +2255,8 @@ function presentsCardHtml(e) {
     <div class="bk-pv-stage" data-pvstage>${poster}
       <button type="button" class="bk-pv-tap" data-pvtap aria-label="Play ${esc(e.title)} with sound"><span class="bk-pv-glyph">▶</span></button>
       <button type="button" class="bk-pv-snd${pvSoundOn ? ' on' : ''}" data-pvsnd aria-pressed="${pvSoundOn ? 'true' : 'false'}" aria-label="${pvSoundOn ? 'Sound on — tap to mute the feed' : 'Sound off — tap to unmute the feed'}" title="Feed sound"><svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.7a4.6 4.6 0 010 6.6M19 6.2a8.2 8.2 0 010 11.6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
-      <div class="bk-pv-end"><div><span class="bk-badge bk-badge-presents">16:3 FAITH PRESENTS</span><h4>Keep watching the house</h4><p>That presentation has ended. The house has more — films and features in Watch, the full songbook in Listen.</p><div class="bk-pv-doors"><button type="button" class="bk-pv-door" data-hubgo="watch">OPEN WATCH ↗</button><button type="button" class="bk-pv-door" data-hubgo="listen">OPEN LISTEN ↗</button></div></div></div>
-      <div class="bk-pv-fail"><div><span class="bk-badge bk-badge-presents">16:3 FAITH PRESENTS</span><h4>This one won't play here just now</h4><p>The stream didn't answer inside the wall. It lives in the house libraries — open one and keep going.</p><div class="bk-pv-doors"><button type="button" class="bk-pv-door" data-hubgo="watch">OPEN WATCH ↗</button><button type="button" class="bk-pv-door" data-hubgo="listen">OPEN LISTEN ↗</button></div></div></div>
+      <div class="bk-pv-end"><div><span class="bk-badge bk-badge-presents">16:3 FAITH PRESENTS</span><h4>Keep watching the house</h4><p>That presentation has ended. The house has more — films and features in Watch, the full songbook on the Label.</p><div class="bk-pv-doors"><button type="button" class="bk-pv-door" data-hubgo="watch">OPEN WATCH ↗</button><button type="button" class="bk-pv-door" data-hubgo="records">OPEN THE LABEL ↗</button></div></div></div>
+      <div class="bk-pv-fail"><div><span class="bk-badge bk-badge-presents">16:3 FAITH PRESENTS</span><h4>This one won't play here just now</h4><p>The stream didn't answer inside the wall. It lives in the house libraries — open one and keep going.</p><div class="bk-pv-doors"><button type="button" class="bk-pv-door" data-hubgo="watch">OPEN WATCH ↗</button><button type="button" class="bk-pv-door" data-hubgo="records">OPEN THE LABEL ↗</button></div></div></div>
     </div>
   </article>`;
 }
@@ -3204,17 +3239,78 @@ function syncFab() {
   const scrim = scrimEl();
   if (scrim.parentNode !== S.root) S.root.appendChild(scrim);
   syncSheet();
-  const show = (S.view === 'feed' || S.view === 'doors') && !S.sheetOpen && !S.compFocused;
+  const show = (S.view === 'feed' || S.view === 'doors') && !S.sheetOpen && !S.compFocused && !chromeHidden();
   fab.classList.toggle('off', !show);
 }
 function closeSheetSilent() { S.sheetOpen = false; S._flashAtOpen = null; }
 function mountFab() { syncFab(); }
+
+/* ---------- R2 — HIDE-ON-SCROLL CHROME (clutter cure round 2, 2026-12-07) ----------
+   Round 1 shrank the two fixed floaters (the compose FAB, the
+   FaithGuide pill) and cleared the feed's tail, but at phone width
+   they still ride over post text mid-scroll. Round 2 steps them
+   aside WHILE the member scrolls down the feed: they fade out on a
+   downward scroll and return on scroll-up, near the top, or after
+   ~1.2s of scroll rest. The rest timer is also the safety net: the
+   hidden state self-clears shortly after the last scroll event, so
+   it can never strand (hub switch included — a detached root makes
+   the handler bail, and the timer still fires the restore).
+   The feed's scroller is the document on phone (≤880px plain flow)
+   and .bk-main on desktop (≥881px, height:100% internal scroller),
+   so ONE capture-phase window listener hears both: scroll does not
+   bubble, but it travels the capture path from window down to the
+   scrolling element, and e.target names the scroller. paint()
+   replaces .bk-main wholesale, so no listener is ever attached to
+   the scroller node itself; the rail/side columns and the
+   FaithGuide panel are scrollers too but are not the feed, and
+   their scrolls are ignored. Guards: chromeHidden() refuses to
+   hide anything while the composer sheet is open or the
+   FaithGuide panel is open (the panel lives inside #faithguide
+   beside its button — shell.css fades the BUTTON only, the panel
+   is never touched). Neither open state can be entered while the
+   chrome is away: the sheet opens only through the FAB and the
+   panel only through its button, and the away state disables
+   both — and chromeHidden() re-checks both states on every flip
+   regardless. The FAB side needs no new CSS: it rides the
+   standing .off state through syncFab. */
+let chromeAway = false, chromeAwayTimer = null, chromeLastYDoc = 0, chromeLastYMain = 0, chromeScrollWired = false;
+function fgPanelOpen() {
+  const p = document.getElementById('fg-panel');
+  return !!p && !p.hidden;
+}
+function chromeHidden() { return chromeAway && !S.sheetOpen && !fgPanelOpen(); }
+function applyChromeAway() {
+  document.body.classList.toggle('bk-scrollaway', chromeHidden() && !!S.root);
+  syncFab();
+}
+function onChromeScroll(e) {
+  if (!S.root || !S.root.isConnected) return;
+  const t = e.target;
+  const isDoc = t === document;
+  if (!isDoc && !(t instanceof Element && t.classList.contains('bk-main'))) return;
+  const y = isDoc ? ((document.scrollingElement || document.documentElement).scrollTop || 0) : (t.scrollTop || 0);
+  if (chromeAwayTimer) clearTimeout(chromeAwayTimer);
+  chromeAwayTimer = setTimeout(() => { chromeAwayTimer = null; if (chromeAway) { chromeAway = false; applyChromeAway(); } }, 1200);
+  const lastY = isDoc ? chromeLastYDoc : chromeLastYMain;
+  let next = chromeAway;
+  if (y <= 60 || S.sheetOpen || fgPanelOpen()) next = false;
+  else if (y > lastY + 6) next = true;
+  else if (y < lastY - 6) next = false;
+  if (isDoc) chromeLastYDoc = y; else chromeLastYMain = y;
+  if (next !== chromeAway) { chromeAway = next; applyChromeAway(); }
+}
+function wireChromeScroll() {
+  if (chromeScrollWired) return;
+  chromeScrollWired = true;
+  window.addEventListener('scroll', onChromeScroll, { capture: true, passive: true });
+}
 /* Focus + Esc tracking, wired once per hub root: the FAB hides
    while the member is typing in the in-wall composer (it must never
    sit over the keyboard end of the box), and Esc closes the sheet. */
 function wireFabRoot(root) {
   if (!root || root.__fabWired) return;
   root.__fabWired = true;
+  wireChromeScroll();
   root.addEventListener('focusin', (e) => {
     if (e.target?.matches?.('[data-composer-input]')) { S.compFocused = true; syncFab(); }
   });
