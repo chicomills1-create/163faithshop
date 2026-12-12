@@ -866,17 +866,17 @@ const VALUES = [
    the sounds this label is building toward. Presentation only: the
    wall of tiles is now one list + one detail panel. */
 const GENRES = [
-  { n: 'HIP-HOP / TRAP', mini: '808S / BARS', accent: '#d4af37', description: 'Raw honesty over hard drums. Your testimony does not need to whisper.', select: 'Hip-Hop / Rap / Trap', slug: 'hip-hop-trap', art: 'assets/img/label/sounds/sound-hip-hop-trap.webp', shelf: 'hip-hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.' },
-  { n: 'GOSPEL / CHOIR', mini: 'SOUL / POWER', accent: '#e8c36d', description: 'Voices together. A full-room kind of joy, built from the traditions that move generations.', select: 'Gospel / Choir', slug: 'gospel-choir', art: 'assets/img/label/sounds/sound-gospel-choir.webp', shelf: 'choir-harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.' },
-  { n: 'R&B / NEO-SOUL', mini: 'GROOVE / FEELING', accent: '#c9a227', description: 'Real love, real questions and real hope, carried by melody, warmth and the pocket.', select: 'R&B / Neo-Soul', slug: 'rnb-neo-soul', art: 'assets/img/label/sounds/sound-rnb-neo-soul.webp', shelf: 'rnb-soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.' },
-  { n: 'WORSHIP', mini: 'HEART / PRAISE', accent: '#f3d27a', description: 'Space for the quiet prayer and the loud declaration — and everything in between.', select: 'Worship', slug: 'worship', art: 'assets/img/label/sounds/sound-worship.webp', shelf: 'worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.' },
+  { n: 'HIP-HOP / TRAP', mini: '808S / BARS', accent: '#d4af37', description: 'Raw honesty over hard drums. Your testimony does not need to whisper.', select: 'Hip-Hop / Rap / Trap', slug: 'hip-hop-trap', art: 'assets/img/label/sounds/sound-hip-hop-trap.webp', tag: 'Bars and testimony — verses carried hard, hooks sung plain.' },
+  { n: 'GOSPEL / CHOIR', mini: 'SOUL / POWER', accent: '#e8c36d', description: 'Voices together. A full-room kind of joy, built from the traditions that move generations.', select: 'Gospel / Choir', slug: 'gospel-choir', art: 'assets/img/label/sounds/sound-gospel-choir.webp', tag: 'Many voices, one sound — choirs, quartets and voices only.' },
+  { n: 'R&B / NEO-SOUL', mini: 'GROOVE / FEELING', accent: '#c9a227', description: 'Real love, real questions and real hope, carried by melody, warmth and the pocket.', select: 'R&B / Neo-Soul', slug: 'rnb-neo-soul', art: 'assets/img/label/sounds/sound-rnb-neo-soul.webp', tag: 'Melody first — warm voices, deep pocket, feelings on the table.' },
+  { n: 'WORSHIP', mini: 'HEART / PRAISE', accent: '#f3d27a', description: 'Space for the quiet prayer and the loud declaration — and everything in between.', select: 'Worship', slug: 'worship', art: 'assets/img/label/sounds/sound-worship.webp', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.' },
   { n: 'AFROBEATS / AMAPIANO', mini: 'RHYTHM / ROOTS', accent: '#b8912f', description: 'Global rhythm with joy, bounce and soul. Bring the sound of where you come from.', select: 'Afrobeats / Amapiano', slug: 'afrobeats-amapiano', art: 'assets/img/label/sounds/sound-afrobeats-amapiano.webp' },
   { n: 'LATIN / REGGAETÓN', mini: 'FUEGO / FE', accent: '#d9b45b', description: 'Heart, heritage and movement. Spanish, English, both — or your own language.', select: 'Latin / Reggaetón', slug: 'latin-reggaeton', art: 'assets/img/label/sounds/sound-latin-reggaeton.webp' },
   { n: 'ROCK / ALTERNATIVE', mini: 'GUITARS / GRIT', accent: '#a8873a', description: 'Turn up the distortion. Tell the truth. Sing through the struggle.', select: 'Rock / Alternative', slug: 'rock-alternative', art: 'assets/img/label/sounds/sound-rock-alternative.webp' },
   { n: 'COUNTRY / FOLK', mini: 'STORY / STRINGS', accent: '#e3c878', description: 'Every road has a story. Acoustic honesty and big-hearted songwriting belong here.', select: 'Country / Folk', slug: 'country-folk', art: 'assets/img/label/sounds/sound-country-folk.webp' },
   { n: 'POP', mini: 'HOOKS / HEART', accent: '#caa93f', description: 'Huge melodies, bright energy, unashamed meaning. Make something the whole world can sing.', select: 'Pop', slug: 'pop', art: 'assets/img/label/sounds/sound-pop.webp' },
   { n: 'EDM / ELECTRONIC', mini: 'FREQUENCY / LIGHT', accent: '#9a7f2c', description: 'Electronic pulse. Festival-sized moments. Sound design without limits.', select: 'EDM / Electronic', slug: 'edm-electronic', art: 'assets/img/label/sounds/sound-edm-electronic.webp' },
-  { n: 'JAZZ / BLUES', mini: 'BRASS / SOUL', accent: '#dfc06a', description: 'Improvisation, legacy, musicianship and feeling in every note.', select: 'Jazz / Blues', slug: 'jazz-blues', art: 'assets/img/label/sounds/sound-jazz-blues.webp', shelf: 'roots-word', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.' },
+  { n: 'JAZZ / BLUES', mini: 'BRASS / SOUL', accent: '#dfc06a', description: 'Improvisation, legacy, musicianship and feeling in every note.', select: 'Jazz / Blues', slug: 'jazz-blues', art: 'assets/img/label/sounds/sound-jazz-blues.webp', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.' },
   { n: 'LO-FI / AMBIENT', mini: 'STILL / DEEP', accent: '#bfa04a', description: 'For late nights, quiet minds and the spaces between words.', select: 'Lo-Fi / Ambient', slug: 'lofi-ambient', art: 'assets/img/label/sounds/sound-lofi-ambient.webp' },
   { n: 'SPOKEN WORD', mini: 'VOICE / TRUTH', accent: '#eed289', description: 'Poetry, testimony and the power of a voice that refuses to be invisible.', select: 'Spoken Word', slug: 'spoken-word' },
   { n: 'METAL / HARDCORE', mini: 'HEAVY / HOPE', accent: '#8f7124', description: 'Big sound, honest battles. Even the heaviest music can carry light.', select: 'Metal / Hardcore', slug: 'metal-hardcore' },
@@ -1003,18 +1003,20 @@ const CSS = `
 .rec-kicker .hair{flex:1;height:1px;background:var(--line)}
 .rec-kicker .tag{color:var(--mute);letter-spacing:.18em}
 .rec-subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.rec-subnav button{background:none;border:1px solid var(--line);color:var(--bone);border-radius:999px;padding:8px 15px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-.rec-subnav button:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rec-subnav button,.rec-subnav a{background:none;border:1px solid var(--line);text-decoration:none;color:var(--bone);border-radius:999px;padding:8px 15px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.rec-subnav button:hover,.rec-subnav a:hover{border-color:var(--gold);color:var(--gold-hi)}
 .rec-subnav button:focus-visible,.rec-sound-row:focus-visible,.rec-genre-pitch:focus-visible,.rec-formwrap input:focus-visible,.rec-formwrap select:focus-visible,.rec-formwrap textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* ——— HERO: the Seal, centered ——— */
 .rec-hero{position:relative;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;margin-top:16px;background:radial-gradient(ellipse at 50% -10%,rgba(212,175,55,.14),rgba(5,5,5,0) 55%),linear-gradient(170deg,#171106,#070707 70%);padding:44px 22px 38px;text-align:center}
-@media(min-width:820px){.rec-hero{padding:58px 40px 48px}}
-.rec-seal{width:min(300px,64vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 18px 44px rgba(0,0,0,.65))}
-.rec-imprint{margin-top:26px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi)}
+@media(min-width:820px){.rec-hero{padding:34px 40px 32px}}
+.rec-card-art--wide,.rec-voice--wide{aspect-ratio:16/9}
+.rec-duo--wide .rec-voice{aspect-ratio:16/10}
+.rec-seal{width:min(168px,44vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 18px 44px rgba(0,0,0,.65))}
+.rec-imprint{margin-top:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi)}
 .rec-loud{font-family:var(--loud);text-transform:uppercase;line-height:.82;letter-spacing:-.01em;margin-top:14px}
-.rec-loud .l1{display:block;font-size:clamp(56px,13vw,100px);color:var(--bone)}
-.rec-loud .l2{display:block;font-size:clamp(56px,13vw,100px);color:var(--gold)}
-.rec-loud .l3{display:block;font-size:clamp(56px,13vw,100px);color:transparent;-webkit-text-stroke:2px var(--gold-hi)}
+.rec-loud .l1{display:block;font-size:clamp(44px,10vw,76px);color:var(--bone)}
+.rec-loud .l2{display:block;font-size:clamp(44px,10vw,76px);color:var(--gold)}
+.rec-loud .l3{display:block;font-size:clamp(44px,10vw,76px);color:transparent;-webkit-text-stroke:2px var(--gold-hi)}
 @supports not (-webkit-text-stroke:1px black){.rec-loud .l3{color:var(--gold-dim)}}
 .rec-tagline{font-family:var(--serif);font-size:clamp(19px,3.4vw,25px);line-height:1.45;color:var(--bone);max-width:34ch;margin:18px auto 0}
 .rec-whatitis{color:var(--mute);font-size:14.5px;line-height:1.65;max-width:56ch;margin:12px auto 0}
@@ -1334,20 +1336,38 @@ function heroHtml() {
     <p class="rec-whatitis">${esc(LABEL.whatItIs)}</p>
     <p class="rec-ownerline">${esc(LABEL.ownerLine)}</p>
     <div class="rec-hero-actions">
-      <button type="button" class="rec-btn gold" data-scrollto="rec-artists">Meet the artists <span>↗</span></button>
+      <button type="button" class="rec-btn gold" data-scrollto="rec-sound">Find your sound <span>↗</span></button>
       <button type="button" class="rec-btn ghost" data-scrollto="rec-releases">The albums</button>
     </div>
     <p class="rec-hero-note">The sound is real. The roster is signed. <b>✦</b> Proverbs 16:3</p>
   </section>`;
 }
 
+/* Framing interface (interface only — no calibrated values yet): an act,
+   member, artist page, or release may carry focus (vertical object-position,
+   e.g. '30%', or a full '35% 30%' pair), focusX (horizontal override, e.g.
+   '35%'), and artClass (extra frame class: 'rec-card-art--wide' on cards,
+   'rec-voice--wide' on a duo member, 'rec-duo--wide' on the duo band).
+   Absent fields render exactly as before. */
+function frameClass(x) { return x && x.artClass ? ` ${esc(x.artClass)}` : ''; }
+function frameStyle(x) {
+  if (!x || (!x.focus && !x.focusX)) return '';
+  let px = x.focusX || '50%';
+  let py = '50%';
+  if (x.focus) {
+    const parts = String(x.focus).trim().split(/\s+/);
+    if (parts.length > 1) { px = x.focusX || parts[0]; py = parts[1]; } else { py = parts[0]; }
+  }
+  return ` style="object-position:${esc(px)} ${esc(py)}"`;
+}
+
 function featuredHtml(act) {
   return `
   <article class="rec-act reveal">
-    <div class="rec-duo">
+    <div class="rec-duo${frameClass(act)}">
       ${act.members.map((m) => `
-      <figure class="rec-voice">
-        <img loading="lazy" src="${esc(m.portrait)}" alt="" onerror="this.remove()">
+      <figure class="rec-voice${frameClass(m)}">
+        <img loading="lazy" src="${esc(m.portrait)}" alt=""${frameStyle(m)} onerror="this.remove()">
         <figcaption class="cap"><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption>
       </figure>`).join('')}
     </div>
@@ -1366,29 +1386,7 @@ function featuredHtml(act) {
   </article>`;
 }
 
-function cardHtml(act) {
-  return `
-  <article class="rec-card reveal${hasPage(act.slug) ? ' linked' : ''}"${hasPage(act.slug) ? ` data-artist-page="${esc(act.slug)}" role="link" aria-label="Open ${esc(act.billing)} — their page"` : ''}>
-    <div class="rec-card-art">
-      <img loading="lazy" src="${esc(act.art)}" alt="" onerror="this.remove()">
-      <span class="cat">${esc(act.catalog)}</span>
-    </div>
-    <div class="rec-card-body">
-      <h3>${esc(act.billing)}</h3>
-      <p class="lane">${esc(act.lane)}</p>
-      <p class="single">Debut single — <b>&ldquo;${esc(act.single)}&rdquo;</b></p>
-      <span class="rec-chip">Signed to 16:3 Faith Records</span>
-      ${hasPage(act.slug) ? '<p class="rec-card-page">Their page <span>↗</span></p>' : ''}
-    </div>
-  </article>`;
-}
 
-function artistsHtml() {
-  const feat = ACTS.find((a) => a.featured);
-  const rest = ACTS.filter((a) => !a.featured);
-  return `${featuredHtml(feat)}
-  <div class="rec-acts">${rest.map(cardHtml).join('')}</div>`;
-}
    
 function stateHtml(rel) {
      if (rel.state === 'playable' && rel.src) {
@@ -1402,7 +1400,7 @@ function stateHtml(rel) {
 function releasesHtml() {
   return RELEASES.map((rel) => `
   <article class="rec-rel reveal">
-    <img loading="lazy" src="${esc(rel.art)}" alt="" onerror="this.remove()">
+    <img loading="lazy" src="${esc(rel.art)}" alt=""${frameStyle(rel)} onerror="this.remove()">
     <div>
       <div class="t">${esc(rel.title)}${rel.catalog ? `<span class="rec-cat">${esc(rel.catalog)}</span>` : ''}</div>
       <div class="a">${esc(rel.artistName)}</div>
@@ -1417,7 +1415,7 @@ function soundCardHtml(g, i) {
   const acts = soundActs(g);
   const count = acts.length;
   const chip = count ? `<span class="chip">${count} ARTIST${count === 1 ? '' : 'S'}</span>` : '<span class="chip open">OPEN LANE</span>';
-  const go = g.shelf && count
+  const go = count
     ? 'Meet the artists <b>\u2192</b>'
     : (count ? 'Explore the sound <b>\u2197</b>' : 'Bring us this sound <b>\u2197</b>');
   return `
@@ -1540,7 +1538,7 @@ function apReleaseHtml(rel) {
     <p class="rec-notplay-note">${esc(rel.note || 'On paper in the 163FR catalog. A record plays here the moment its master is live on this site — the founder hears every master first.')}</p>`;
   return `
   <article class="rec-rel reveal">
-    <img loading="lazy" src="${esc(rel.art)}" alt="" onerror="this.remove()">
+    <img loading="lazy" src="${esc(rel.art)}" alt=""${frameStyle(rel)} onerror="this.remove()">
     <div>
       <div class="t">${esc(rel.title)}${rel.catalog ? `<span class="rec-cat">${esc(rel.catalog)}</span>` : ''}</div>
       <div class="a">${esc(rel.billing)}</div>
@@ -1555,7 +1553,7 @@ function apRailHtml(page) {
   const rest = pagesDoc.artists.filter((a) => a.slug !== page.slug);
   return `<div class="rec-rail">${rest.map((a) => `
     <article class="rec-railcard" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
-      <img loading="lazy" src="${esc(a.portrait)}" alt="" onerror="this.remove()">
+      <img loading="lazy" src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()">
       <div><b>${esc(a.name)}</b><span>${esc(a.catalog)}</span></div>
     </article>`).join('')}</div>`;
 }
@@ -1564,8 +1562,8 @@ function artistPageHtml(page) {
   const members = page.members && page.members.length ? `
     <div class="rec-duo rec-ap-members">
       ${page.members.map((m) => `
-      <figure class="rec-voice">
-        <img loading="lazy" src="${esc(m.portrait)}" alt="" onerror="this.remove()">
+      <figure class="rec-voice${frameClass(m)}">
+        <img loading="lazy" src="${esc(m.portrait)}" alt=""${frameStyle(m)} onerror="this.remove()">
         <figcaption class="cap"><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption>
       </figure>`).join('')}
     </div>
@@ -1857,8 +1855,8 @@ function flagshipOf(page) {
 function soundArtistCardHtml(page) {
   const flag = flagshipOf(page);
   return `
-  <article class="rec-railcard rec-scard-artist" data-artist-page="${esc(page.slug)}" role="link" tabindex="0" aria-label="Open ${esc(page.name)} — their page">
-    <img loading="lazy" src="${esc(page.portrait)}" alt="" onerror="this.remove()">
+  <article class="rec-railcard rec-scard-artist${frameClass(page)}" data-artist-page="${esc(page.slug)}" role="link" tabindex="0" aria-label="Open ${esc(page.name)} — their page">
+    <img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)} onerror="this.remove()">
     <div><b>${esc(page.name)}</b><span>${esc(page.catalog)}</span>
     ${flag
       ? `<button type="button" class="rec-playbtn rec-scard-play" data-play-src="${esc(flag.src)}" data-play-title="${esc(flag.title)}" data-play-sub="${esc(flag.sub)}">▶ Play — &ldquo;${esc(flag.title)}&rdquo;</button>`
@@ -1922,37 +1920,14 @@ function renderSoundPage(root, { player } = {}, g) {
   };
 }
 
-function genreCardHtml(genre, gi) {
-  const acts = genreActs(genre);
-  /* The poster fan: up to five of the shelf's real faces, full
-     bleed. Every member is named on the card whether or not their
-     face is in the fan, and the whole shelf is one tap away. */
-  const faces = acts.slice(0, 5);
-  return `
-  <article class="rec-gcard reveal" data-genre-page="${esc(genre.slug)}" role="link" tabindex="0" aria-label="Browse ${esc(genre.n)} — ${acts.length} artists">
-    <div class="rec-gcard-faces" aria-hidden="true">${faces.map((a) => `<img loading="lazy" src="${esc(a.portrait)}" alt="" onerror="this.remove()">`).join('')}</div>
-    <div class="rec-gcard-shade" aria-hidden="true"></div>
-    <span class="rec-gcard-idx" aria-hidden="true">${String(gi + 1).padStart(2, '0')} / Sound</span>
-    <span class="rec-gcard-count">${acts.length} artist${acts.length === 1 ? '' : 's'}</span>
-    <div class="rec-gcard-main">
-      <h3>${esc(genre.n)}</h3>
-      <p class="rec-gcard-tag">${esc(genre.tag)}</p>
-      <p class="rec-gcard-names">${acts.map((a) => esc(a.name)).join(' · ')}</p>
-      <span class="rec-gcard-go">Meet the artists <span>→</span></span>
-    </div>
-  </article>`;
-}
 
-function genreCardsHtml() {
-  return `<div class="rec-gcards">${ROSTER_GENRES.map(genreCardHtml).join('')}</div>`;
-}
 
 function genreArtistCardHtml(page) {
   const flag = flagshipOf(page);
   return `
   <article class="rec-card reveal" data-artist-page="${esc(page.slug)}" role="link" aria-label="Open ${esc(page.name)} — their page">
-    <div class="rec-card-art">
-      <img loading="lazy" src="${esc(page.portrait)}" alt="" onerror="this.remove()">
+    <div class="rec-card-art${frameClass(page)}">
+      <img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)} onerror="this.remove()">
       <span class="cat">${esc(page.catalog)}</span>
     </div>
     <div class="rec-card-body">
@@ -1981,7 +1956,7 @@ function genrePageHtml(genre) {
     ${cross.length ? `<p class="rec-grail-head">Also in this sound</p>
     <div class="rec-rail">${cross.map((a) => `
     <article class="rec-railcard" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
-      <img loading="lazy" src="${esc(a.portrait)}" alt="" onerror="this.remove()">
+      <img loading="lazy" src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()">
       <div><b>${esc(a.name)}</b><span>${esc(a.catalog)}</span></div>
     </article>`).join('')}</div>` : ''}
     <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
@@ -2086,26 +2061,22 @@ async function renderHub(root, { player } = {}) {
   root.innerHTML = `
     <p class="rec-kicker"><span>The Label</span><span class="hair"></span><span class="tag">163FR Catalog</span></p>
     <nav class="rec-subnav" aria-label="On this page">
-      <button type="button" data-scrollto="rec-artists">The Artists</button>
-      <button type="button" data-scrollto="rec-browse">By Sound</button>
+      <button type="button" data-scrollto="rec-sound">Find Your Sound</button>
       <button type="button" data-scrollto="rec-releases">The Albums</button>
-      <button type="button" data-scrollto="rec-sound">The Sounds</button>
       <button type="button" data-scrollto="rec-story">The Story</button>
       <button type="button" data-scrollto="rec-submit">Introduce Yourself</button>
+      <a href="#/records/artists">A–Z Index ↗</a>
     </nav>
     ${heroHtml()}
-    <div class="rec-sechead reveal" id="rec-artists"><span class="no">01 / The Artists</span><h2>Signed to <em>the house.</em></h2><p>The founding duo first — then every act on the roster, in catalog order. Faces up front: this is who the label sounds like.</p></div>
-    ${artistsHtml()}
-    <div class="rec-sechead reveal" id="rec-browse"><span class="no">02 / By Sound</span><h2>Find your <em>sound.</em></h2><p>The roster, shelved by sound — tap a shelf to meet its artists, tap an artist to hear them. This is how the house stays browsable as it grows.</p></div>
-    ${genreCardsHtml()}
-    <div class="rec-sechead reveal" id="rec-releases"><span class="no">03 / The Albums</span><h2>The <em>albums.</em></h2><p>Every song this house makes lives on an album — tap one to open it. The songs are on the album&rsquo;s page, in order, ready to play.</p></div>
-    ${albumCardsHtml()}
-    <div class="rec-sechead reveal" id="rec-sound"><span class="no">04 / The Sounds</span><h2>We don&rsquo;t do <em>one</em> <span class="outl">sound.</span></h2><p>God never made everybody sound the same. Why should a label? These are the sounds this label is building toward — tap one to explore it, and if it&rsquo;s yours, the door below opens with your lane already chosen.</p></div>
+    ${featuredHtml(ACTS.find(a => a.featured))}
+      <div class="rec-sechead reveal" id="rec-sound"><h2>Find your <em>sound.</em></h2></div>
     ${soundHtml()}
-    ${breakHtml()}
-    <div class="rec-sechead reveal" id="rec-story"><span class="no">05 / The Story</span><h2>Why a <em>label?</em></h2></div>
+    <div class="rec-sechead reveal" id="rec-releases"><span class="no">01 / The Albums</span><h2>The <em>albums.</em></h2><p>Every song this house makes lives on an album — tap one to open it. The songs are on the album&rsquo;s page, in order, ready to play.</p></div>
+    ${albumCardsHtml()}
+      ${breakHtml()}
+    <div class="rec-sechead reveal" id="rec-story"><span class="no">02 / The Story</span><h2>Why a <em>label?</em></h2></div>
     ${storyHtml()}
-    <div class="rec-sechead reveal" id="rec-submit"><span class="no">06 / The Open Call</span><h2>The <em>open call.</em></h2></div>
+    <div class="rec-sechead reveal" id="rec-submit"><span class="no">03 / The Open Call</span><h2>The <em>open call.</em></h2></div>
     ${submitHtml()}
     <div class="rec-chant" aria-hidden="true"><div class="rec-chant-track"><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span></div></div>
     <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')} — ${esc(anthem.title)} (${esc(anthem.catalog)})</span></footer>`;
@@ -2159,15 +2130,25 @@ async function renderHub(root, { player } = {}) {
       const i = +b.dataset.genreCard;
       const g = GENRES[i];
       selectGenre(i);
-      if (g.shelf && soundActs(g).length) {
+      if (soundActs(g).length) {
         try { sessionStorage.setItem('rec-sound-return', String(i)); } catch { /* private mode: return lands at hub top */ }
-        location.hash = '#/records/genre/' + g.shelf;
+        location.hash = '#/records/sound/' + g.slug;
       } else if (detail) {
         detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
       }
     }));
   if (moreList) moreList.querySelectorAll('.rec-sound-row').forEach((b) =>
-    b.addEventListener('click', () => selectGenre(+b.dataset.genre)));
+    b.addEventListener('click', () => {
+      const i = +b.dataset.genre;
+      const g = GENRES[i];
+      selectGenre(i);
+      if (soundActs(g).length) {
+        try { sessionStorage.setItem('rec-sound-return', String(i)); } catch { /* private mode: return lands at hub top */ }
+        location.hash = '#/records/sound/' + g.slug;
+      } else if (detail) {
+        detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    }));
 
   /* Find your sound — the mood picker (see MOOD_MAP note at the
      data). Local matcher; pulses + selects + reveals the card.
