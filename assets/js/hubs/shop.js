@@ -400,7 +400,7 @@ export function render(root) {
           <p>The gear is one part of 16:3 Faith. The heart of it is a real community — prayer, Scripture, music, and finding God in everyday life.</p>
           <div class="sr-links">
             <a class="btn-ghost" href="#/watch" style="padding:11px 18px;text-decoration:none">Watch ↗</a>
-            <a class="btn-ghost" href="#/listen" style="padding:11px 18px;text-decoration:none">Listen ↗</a>
+            <a class="btn-ghost" href="#/records" style="padding:11px 18px;text-decoration:none">The Label ↗</a>
             <a class="btn-ghost" href="#/community" style="padding:11px 18px;text-decoration:none">The Community ↗</a>
           </div>
         </div>
