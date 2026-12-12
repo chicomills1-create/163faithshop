@@ -2751,6 +2751,270 @@
     }
    }
   ]
+ 
+},
+ {
+  "slug": "wyatt-pruitt",
+  "name": "Wyatt Pruitt",
+  "catalog": "163FR-132",
+  "lane": "Country / Folk — Young Kentucky high lonesome tenor — banjo-led bluegrass, fast recitation verses, close-harmony hooks",
+  "portrait": "assets/img/label/wyatt-pruitt.webp",
+  "bio": "Wyatt Pruitt is a bluegrass gospel artist signed to 16:3 Faith Records. He sings at working speed — a high lonesome tenor over rolling banjo, verses in fast recitation like a testimony that cannot wait for the tune, and hooks that lift their eyes to the hills. His debut single, \"My Help Cometh,\" stands on Psalm 121: his help comes from the Lord who made heaven and earth.",
+  "identity": "A Kentucky bluegrass gospel singer — a high lonesome tenor in his mid-20s with a banjo rolling under him, verses delivered in fast recitation like a testimony that cannot wait for the tune, and hooks that lift their eyes to the hills.",
+  "story": "The young man from the holler who found his help and cannot stop running to tell it. Present-tense faith only; no fabricated personal testimony, no invented life story — his story on record is the Scripture he carries (Psalm 121:2 — my help cometh from the Lord) and the faith he sings in the present tense.",
+  "sound": "Bluegrass pocket ~120 BPM: banjo rolls leading — fast, bright, relentless picking — over flatpicked guitar runs, mandolin chops, fiddle fills, and upright bass walking. Verses in fast recitation — the bluegrass talking tradition pushed to a sprint: rhythmic, cadence-locked story delivery riding the rolls (the country form's own answer to a rap verse; see §3). Hooks sung in high lonesome tenor harmony — his lead doubled by close harmony voices, the sound echoing off the ridge. Breaks between verses where the banjo and fiddle trade the melody like two witnesses agreeing. Themes: help from the hills, the young believer running the race, home-ground faith at working speed.",
+  "scripture": {
+   "ref": "Psalm 121:2",
+   "text": "My help cometh from the Lord, which made heaven and earth",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "My Help Cometh",
+  "releases": [
+   {
+    "catalog": "163FR-132",
+    "title": "My Help Cometh",
+    "billing": "Wyatt Pruitt",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/wyatt-pruitt.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "odessa-merritt",
+  "name": "Odessa Merritt",
+  "catalog": "163FR-133",
+  "lane": "Roots & Word — Cavern-deep contralto hymn-keeper — harmonium and handclaps, hymn-shaped originals, spoken testimony breaks",
+  "portrait": "assets/img/label/odessa-merritt.webp",
+  "bio": "Odessa Merritt is a Roots & Word artist signed to 16:3 Faith Records. She keeps the old sound — a cavern-deep contralto over breathing harmonium, handclaps, and foot-stomps, singing hymn-shaped originals with spoken testimony breaks between the verses. Her debut single, \"Sing of His Mercies,\" takes its charge from Psalm 89: the mercies of the Lord, sung for ever, His faithfulness made known to all generations.",
+  "identity": "A hymn-keeper with a cavern-deep contralto — harmonium breathing under her, handclaps and foot-stomps keeping time, singing hymn-shaped originals with short spoken testimony breaks between the verses: the mercies of the Lord, made known to all generations.",
+  "story": "The keeper of the songbook — the woman who knows which hymn the moment needs and has sung them all at the altars and the gravesides. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Psalm 89:1 — I will sing of the mercies of the Lord for ever) and the faithfulness she sings in the present tense.",
+  "sound": "Roots gospel pocket ~76 BPM: harmonium leading — its reeds breathing like a church that has stood a hundred years — over handclaps, foot-stomps, a soft upright bass, and brushed drums. Songs built hymn-shaped: verse, verse, refrain — originals written to feel carried down from the old songbooks without quoting them. Short spoken testimony breaks between verses — her own words, plainly said, the keeper pausing the song to bear witness (never a Scripture quote outside the bridge; the verbatim Word lives in the bridge alone). Hooks are refrains — wide, slow, singable by a congregation that has never heard the song before. Themes: the mercies sung for ever, faithfulness handed generation to generation, the old paths kept open.",
+  "scripture": {
+   "ref": "Psalm 89:1",
+   "text": "I will sing of the mercies of the Lord for ever: with my mouth will I make known thy faithfulness to all generations",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Sing of His Mercies",
+  "releases": [
+   {
+    "catalog": "163FR-133",
+    "title": "Sing of His Mercies",
+    "billing": "Odessa Merritt",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/odessa-merritt.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "cornelius-boone",
+  "name": "Cornelius Boone",
+  "catalog": "163FR-134",
+  "lane": "Hip-Hop / Trap — HARD register — gravel-road baritone MC",
+  "portrait": "assets/img/label/cornelius-boone.webp",
+  "bio": "Cornelius Boone is a rapper signed to 16:3 Faith Records. Named for the centurion of Acts 10, he makes soldier's music: hard rap verses about discipline and endurance over war drums and stabbing strings, and hooks sung like a man reporting for duty. His debut single, \"Good Soldier,\" is 2 Timothy 2:3 with its boots on.",
+  "identity": "A centurion-hearted MC who raps like a man under orders — drill-field discipline, hardness endured without complaint — over war drums and stabbing strings, then sings his hooks like a soldier who knows exactly Who he serves.",
+  "story": "The enlisted man of the label: boots on, chin up, no whining on record. His name carries Acts 10 on purpose — the centurion whose faith opened a door — but he performs no fabricated testimony; his story on record is discipline and the Scripture he carries (2 Timothy 2 is his charter).",
+  "sound": "Hard hip-hop production: war drums, minor-key string stabs played aggressive as a weapon, deep sub bass. Baritone rap verses with command presence — the Levi/Gideon construction: gritty, percussive, present-tense. Soulful sung hooks, stacked harmonies — the heart carried in the singing, never by softening the verses (sax-artist §12 calibration, applied label-wide). Themes: soldier discipline, endurance, no entanglement with civilian distractions, orders from the Captain.",
+  "scripture": {
+   "ref": "2 Timothy 2:3",
+   "text": "Thou therefore endure hardness, as a good soldier of Jesus Christ.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Good Soldier",
+  "releases": [
+   {
+    "catalog": "163FR-134",
+    "title": "Good Soldier",
+    "billing": "Cornelius Boone",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/cornelius-boone.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "keziah-lawson",
+  "name": "Keziah Lawson",
+  "catalog": "163FR-135",
+  "lane": "Hip-Hop / Trap — HARD register — bright contralto MC, fastest flow in the house",
+  "portrait": "assets/img/label/keziah-lawson.webp",
+  "bio": "Keziah Lawson is a rapper signed to 16:3 Faith Records. Named for Job's daughter, born on the far side of the storm, she raps Proverbs 31 the way this label reads it — as war dress: strength and honour as the clothing of a woman already rejoicing in time to come. Her debut single, \"Strength and Honour,\" is that verse at full speed.",
+  "identity": "A daughter-of-Job MC with a preacher's cadence and a sprinter's breath control — fast, percussive, commanding verses — who opens into a full church alto on the hooks and sings like the rejoicing is already scheduled.",
+  "story": "The woman who got dressed for the battle before the battle announced itself — strength and honour are what she wears, not what she performs. Present-tense faith only; no fabricated personal testimony — her story on record is the charter she carries (Proverbs 31:25).",
+  "sound": "Hard hip-hop production: hammering drums, dark piano strikes and string stabs played as weapons, deep bass. Contralto rap verses: fast, percussive flow, preacher's cadence — call-and-response instincts in a solo voice. Sung hooks in a full church alto — the heart carried in the singing, never by softening the verses (§12 calibration, applied label-wide). Themes: strength as clothing, honour as armour, the Proverbs 31 woman read as a warrior's charter, rejoicing ahead of the outcome.",
+  "scripture": {
+   "ref": "Proverbs 31:25",
+   "text": "Strength and honour are her clothing; and she shall rejoice in time to come.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Strength and Honour",
+  "releases": [
+   {
+    "catalog": "163FR-135",
+    "title": "Strength and Honour",
+    "billing": "Keziah Lawson",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/keziah-lawson.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "althea-simmons",
+  "name": "Althea Simmons",
+  "catalog": "163FR-136",
+  "lane": "R&B / Neo-Soul — Deep honeyed alto — testimony register",
+  "portrait": "assets/img/label/althea-simmons.webp",
+  "bio": "Althea Simmons is a singer signed to 16:3 Faith Records. Her alto carries the late-night side of the faith — grief that has been met, mercy that arrived in person. Her debut single, \"He Sings Over Me,\" is Zephaniah 3:17: the Lord in the midst of His people, mighty to save, rejoicing over them with singing.",
+  "identity": "A midnight-testimony soul singer with a deep honeyed alto — the voice of a woman who has been grieved and carried — singing about the strangest comfort in Scripture: that God does not only save her, He sings over her.",
+  "story": "The auntie-witness of the label: unhurried, unembarrassed about tears, absolutely certain about the ending. Present-tense faith only; no fabricated personal testimony — her story on record is the verse she carries (Zephaniah 3:17).",
+  "sound": "Gospel R&B/soul: warm Rhodes piano, live bass, brushed drums, soft string pads. Deep honeyed alto lead: smoky low register, long melismatic runs, testimony weight in every phrase. One hard rap verse per record (house standard — the rap carries the grief's weight, the hook carries its comfort). Lush stacked harmonies; intensity from texture and closeness, never volume. Themes: being rejoiced over, mercy after loss, the God who sings, rest in His love.",
+  "scripture": {
+   "ref": "Zephaniah 3:17",
+   "text": "The Lord thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "He Sings Over Me",
+  "releases": [
+   {
+    "catalog": "163FR-136",
+    "title": "He Sings Over Me",
+    "billing": "Althea Simmons",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/althea-simmons.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "julian-ashe",
+  "name": "Julian Ashe",
+  "catalog": "163FR-137",
+  "lane": "R&B / Neo-Soul — Silk tenor — legato croon, falsetto breaks",
+  "portrait": "assets/img/label/julian-ashe.webp",
+  "bio": "Julian Ashe is a singer signed to 16:3 Faith Records. His silk tenor treats Psalm 63 as arithmetic: lovingkindness on one side, life itself on the other — and the praise is what a man does with the answer. His debut single, \"Better Than Life,\" is that verse sung the way it deserves: close, certain, and out loud.",
+  "identity": "A silk-tenor crooner who sings worship the way lovers talk — close, legato, unhurried — until the rap verse arrives and the same voice stands up straight: desire for God, stated as fact, not mood.",
+  "story": "The gentleman of the label: soft-spoken in speech, absolute in devotion. Present-tense faith only; no fabricated personal testimony — his story on record is the psalm he carries (Psalm 63).",
+  "sound": "Gospel R&B/soul: warm electric piano, live bass, soft drums, gentle guitar licks. Silk tenor lead: smooth legato croon, falsetto breaks at the hook peaks. One hard rap verse per record (house standard — silk on the surface, spine underneath). Stacked harmony hooks; intensity from texture, density and register shifts — the falsetto break is his register shift. Themes: lovingkindness priced above life itself, lips that praise on purpose, thirst answered.",
+  "scripture": {
+   "ref": "Psalm 63:3",
+   "text": "Because thy lovingkindness is better than life, my lips shall praise thee.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Better Than Life",
+  "releases": [
+   {
+    "catalog": "163FR-137",
+    "title": "Better Than Life",
+    "billing": "Julian Ashe",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/julian-ashe.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "cyrus-delacroix",
+  "name": "Cyrus Delacroix",
+  "catalog": "163FR-138",
+  "lane": "Jazz / Blues — Weathered growl-baritone — trumpet played as a weapon",
+  "portrait": "assets/img/label/cyrus-delacroix.webp",
+  "bio": "Cyrus Delacroix is a trumpeter and vocalist signed to 16:3 Faith Records. In Nehemiah's Jerusalem the trumpet was not music for its own sake — it was the rally: where you hear the sound, you gather, because our God shall fight for us. Delacroix plays it that way, as a weapon and a signal, over a weathered growl-baritone that sings in horn phrases. His debut single, \"Rally to the Sound,\" is Nehemiah 4:20 with a walking bassline.",
+  "identity": "A New Orleans-bred trumpeter who plays the horn like a rallying signal — bright militant calls when the people need gathering, crying falls when they need carrying — and sings in short, horn-like phrases with a weathered growl-baritone, as if the voice were just the trumpet's second bell.",
+  "story": "The watchman on the wall with a trumpet in his hand — the man whose job is to make the sound at the right moment and trust the people to gather. Present-tense faith only; no fabricated personal testimony — his story on record is the trumpet and the Scripture he carries (Nehemiah 4 is his charter).",
+  "sound": "Trumpet as the featured instrument played as a weapon — rally calls, theme statements, a full war solo on the debut. Weathered growl-baritone lead: sung verses in short, horn-like phrases (he phrases like he plays); one hard spoken-rap passage per record where the rally turns to orders. Walking upright bass, brushed-and-stick drums, Hammond organ swells, piano comping — a working jazz-blues band, never a backing-track feel. Intensity from texture, density and register shifts — the trumpet climbing from growl to scream-register calls. Themes: the rally, the wall rebuilt under threat, God fighting for His people, the sound that gathers.",
+  "scripture": {
+   "ref": "Nehemiah 4:20",
+   "text": "In what place therefore ye hear the sound of the trumpet, resort ye thither unto us: our God shall fight for us.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Rally to the Sound",
+  "releases": [
+   {
+    "catalog": "163FR-138",
+    "title": "Rally to the Sound",
+    "billing": "Cyrus Delacroix",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/cyrus-delacroix.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "seth-rowan",
+  "name": "Seth Rowan",
+  "catalog": "163FR-139",
+  "lane": "Lo-Fi / Ambient — ZERO register — whisper-close honeyed tenor",
+  "portrait": "assets/img/label/seth-rowan.webp",
+  "bio": "Seth Rowan is a singer signed to 16:3 Faith Records. He makes lo-fi gospel for the hours when the mind won't stop — dusty piano, tape warmth, and a honeyed tenor doubled soft. His debut single, \"Stayed on Thee,\" is Isaiah 26:3: perfect peace, kept, for the mind that stays.",
+  "identity": "A whisper-close lo-fi confessional singer who makes records that sound like a mind deciding to stay — dusty piano loops, tape hiss, and a honeyed tenor doubled soft, singing Isaiah's peace at the volume of a held breath.",
+  "story": "The night-shift believer of the label: the voice for 3 a.m., for the mind that won't stop running — his whole ministry is the decision to stay. Present-tense faith only; no fabricated personal testimony — his story on record is the verse he carries (Isaiah 26:3).",
+  "sound": "Lo-fi gospel ambient: dusty vinyl piano loops, soft tape hiss, warm sub bass, brushed room noise — a bedroom-studio warmth, never a backing-track feel. ZERO-register tenor lead: breath-forward, whisper-close, gentle vibrato, doubles stacked soft. One soft spoken verse per record — conviction carried at whisper volume (the Wave B Lo-Fi precedent): firm, never loud. Intensity from texture, density and closeness — the arrangement leans in so the voice never has to. Themes: the stayed mind, perfect peace as a kept thing, trust at night, stillness with a spine.",
+  "scripture": {
+   "ref": "Isaiah 26:3",
+   "text": "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Stayed on Thee",
+  "releases": [
+   {
+    "catalog": "163FR-139",
+    "title": "Stayed on Thee",
+    "billing": "Seth Rowan",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/seth-rowan.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
  }
 ]
 }
