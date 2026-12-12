@@ -206,6 +206,8 @@ const ACTS = [
 { slug: 'cyrus-delacroix', billing: 'Cyrus Delacroix', catalog: '163FR-138', lane: 'Jazz / Blues — Weathered growl-baritone — trumpet played as a weapon', single: 'Rally to the Sound', art: 'assets/img/label/cyrus-delacroix.webp'},
 { slug: 'seth-rowan', billing: 'Seth Rowan', catalog: '163FR-139', lane: 'Lo-Fi / Ambient — ZERO register — whisper-close honeyed tenor', single: 'Stayed on Thee', art: 'assets/img/label/seth-rowan.webp'},
 { slug: 'of-the-heavens', billing: 'Of The Heavens', catalog: '163FR-360', lane: 'Worship / R&B — Sister duo — one voice grounds, one soars, harmony is the signature', single: 'Called His Own', art: 'assets/img/label/of-the-heavens.webp'},
+   { slug: 'levi-hart', billing: 'Levi Hart', catalog: '163FR-085', lane: 'Christian hip-hop — piano as a weapon, bars like orders', single: 'Teach My Hands to War', art: 'assets/img/label/levi-hart.webp' },
+   { slug: 'jubal-banks', billing: 'Jubal Banks', catalog: '163FR-086', lane: 'Christian hip-hop — tenor saxophone, bars like the shout', single: 'The Seventh Time', art: 'assets/img/label/jubal-banks.webp' },
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
@@ -920,21 +922,34 @@ const ROSTER_GENRES = [
    OPEN LANES and say so. */
 const SOUND_GRID_COUNT = 12;
 const SOUND_ACTS = {
-  'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson'],
+  'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson', 'levi-hart'],
   'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'],
-  'rnb-neo-soul': ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'hadassah-wynn', 'selah-brooks', 'tobias-kane', 'asher-blake', 'judah-cross', 'ruth-selene', 'talitha-grey', 'barnabas-wells', 'chloe-bennett', 'ezekiel-ford', 'mara-naomi', 'priscilla-aquila', 'dario-mendoza', 'althea-simmons', 'julian-ashe'],
+  'rnb-neo-soul': ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'hadassah-wynn', 'selah-brooks', 'tobias-kane', 'asher-blake', 'judah-cross', 'ruth-selene', 'talitha-grey', 'barnabas-wells', 'chloe-bennett', 'ezekiel-ford', 'mara-naomi', 'priscilla-aquila', 'dario-mendoza', 'althea-simmons', 'julian-ashe', 'malachi-amara', 'of-the-heavens'],
   'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield', 'samuel-whitaker', 'of-the-heavens'],
-  'jazz-blues': ['elias-thorne', 'the-meridian-sound', 'otis-beaumont', 'dinah-reyes', 'cyrus-delacroix'],
+  'jazz-blues': ['elias-thorne', 'the-meridian-sound', 'otis-beaumont', 'dinah-reyes', 'cyrus-delacroix', 'jubal-banks', 'sadie-lark'],
 'afrobeats-amapiano': ['adaeze-okafor', 'kwame-asante', 'efua-mensah', 'naledi-khumalo', 'tunde-adeyemi'],
 'latin-reggaeton': ['mateo-delgado', 'lucia-herrera', 'valentina-rojas', 'andres-paula-leon'],
 'pop': ['ivy-callahan', 'owen-beckett', 'noelle-sandoval', 'ethan-alden', 'clara-jude'],
 'edm-electronic': ['josiah-renn', 'aria-monroe'],
 'lofi-ambient': ['theo-marchetti', 'wren-ellison', 'seth-rowan'],
-'spoken-word': ['darius-osei'],
+'spoken-word': ['darius-osei', 'ezra-the-scribe', 'odessa-merritt'],
 'rock-alternative': ['ambrose-keller', 'iona-marlowe'],
 'country-folk': ['hollis-truett', 'lorene-calloway', 'wyatt-pruitt'],
 };
 const soundActs = (g) => (SOUND_ACTS[g.slug] || []).filter((s) => hasPage(s));
+/* SECONDARY MEMBERSHIPS (genre-first reconciliation, PACKET §6.2.2):
+   a secondary is a real SOUND_ACTS entry — counted by soundActs()
+   and rendered by that sound's view — whose primary home is another
+   sound. This table names the ROLE only; it is not a second
+   membership list. The sound view renders these acts in its
+   "Also in this sound" rail, and the Step-0 pin accounts them by
+   name so the primary sum stays exactly the page-record count.
+   A third membership for any act is never permitted. */
+const SOUND_SECONDARY = {
+  'rnb-neo-soul': ['malachi-amara', 'of-the-heavens'],
+  'jazz-blues': ['sadie-lark'],
+};
+const secondaryOf = (g) => (SOUND_SECONDARY[g.slug] || []).filter((s) => hasPage(s));
 
 /* FIND YOUR SOUND — the mood picker (founder order 2026-12-10).
 
