@@ -1,5 +1,5 @@
 /* 16:3 Faith — fresh build shell.
-   Structure per SPEC §1.2: homepage = hub selector; seven hubs lazy-loaded as
+   Structure per SPEC §1.2: homepage = hub selector; six hubs and the Label lazy-loaded as
    separate ES modules (no catalog bundle, per-hub payloads); persistent nav;
    the music player is mounted once in index.html, OUTSIDE #hub-root, and is
    never re-created on a hub switch — playback survives navigation (§4 gate).
@@ -1013,7 +1013,7 @@ let currentHub = null;
 /* ---------- PAGE-TURN SHELL (founder directive 2026-11-23 19:12 MST:
    "switching between hubs, like a book. it goes from page to page like
    the bible") ---------- The whole site is ONE BOOK; HOME is its cover,
-   the seven hubs its chapters in nav order. A hub-to-hub switch sweeps
+   the six hubs and the Label its chapters in nav order. A hub-to-hub switch sweeps
    a gold-edged page plane across the viewport (shell.css #pt-wrap),
    carrying the destination's chapter title at the cover point. The
    turn is an OVERLAY ONLY: navigate()'s render path below is exactly
@@ -1559,7 +1559,7 @@ async function faithAnswer(raw) {
   /* House identity (amp-up P1-AI-2 cure, 2026-11-22) — composed ONLY from
      the house's own published words: the meta description ("the futuristic
      hip-hop church… Commit thy works unto the LORD. — Proverbs 16:3", the
-     seven hubs), the hero line ("One faith. Many voices. A place to
+     six hubs and the Label), the hero line ("One faith. Many voices. A place to
      belong."), Meet the Pastor (Founder & Pastor Jeremy "Chico" Mills,
      USAF veteran), and the index honesty list ("Membership is free.").
      Nothing aspirational, nothing invented. */
