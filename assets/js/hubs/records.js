@@ -196,7 +196,7 @@ const ACTS = [
 { slug: 'tunde-adeyemi', billing: 'Tunde Adeyemi', catalog: '163FR-128', lane: 'Afrobeats / Amapiano — Urgent Nigerian tenor — double-time melodic rap testimony, Yoruba praise woven in, glad wide hooks', single: 'Great Things', art: 'assets/img/label/tunde-adeyemi.webp'},
 { slug: 'valentina-rojas', billing: 'Valentina Rojas', catalog: '163FR-129', lane: 'Latin / Reggaetón — Dominican female MC — hard Spanish-led dembow rap lead, fierce and commanding, anthemic sung hooks', single: 'No Spirit of Fear', art: 'assets/img/label/valentina-rojas.webp'},
 { slug: 'andres-paula-leon', billing: 'Andrés & Paula León', catalog: '163FR-130', lane: 'Latin / Reggaetón — Married duo — his warm melodic rap traded line-for-line with her bright sung leads, harmony hooks together', single: 'Joined Together', art: 'assets/img/label/andres-paula-leon.webp'},
-{ slug: 'lorene-calloway', billing: 'Lorene Calloway', catalog: '163FR-131', lane: 'Country / Folk — Elder Appalachian alto — smoky storyteller verses, dulcimer-led, family-harmony hooks', single: 'Still Telling', art: 'assets/img/label/lorene-calloway.webp'},},
+{ slug: 'lorene-calloway', billing: 'Lorene Calloway', catalog: '163FR-131', lane: 'Country / Folk — Elder Appalachian alto — smoky storyteller verses, dulcimer-led, family-harmony hooks', single: 'Still Telling', art: 'assets/img/label/lorene-calloway.webp'},
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
