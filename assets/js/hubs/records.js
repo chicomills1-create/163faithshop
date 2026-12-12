@@ -186,7 +186,7 @@ const ACTS = [
 { slug: 'desta-rowe', billing: 'Desta Rowe', catalog: '163FR-118', lane: 'Hip-Hop — Gritty hardcore bars, self-sung soulful hooks, militant piano', single: 'Clothed by the King', art: 'assets/img/label/desta-rowe.webp'},
 { slug: 'dario-mendoza', billing: 'Dario Mendoza', catalog: '163FR-119', lane: 'R&B / Soul — Light honeyed tenor crooner, synth-doubled phrases, a low spoken command passage', single: 'My Lips Shall Praise Thee', art: 'assets/img/label/dario-mendoza.webp'},
 { slug: 'noelle-sandoval', billing: 'Noelle Sandoval', catalog: '163FR-120', lane: 'Pop — A bright honeyed soprano turning every morning into a holiday', single: 'This Is the Day', art: 'assets/img/label/noelle-sandoval.webp'},
-{ slug: 'ethan-alden', billing: 'Ethan Alden', catalog: '163FR-121', lane: 'Pop — A feather-light tenor with a song in his mouth he didn't write', single: 'The Song He Gave Me', art: 'assets/img/label/ethan-alden.webp'},
+{ slug: 'ethan-alden', billing: 'Ethan Alden', catalog: '163FR-121', lane: 'Pop — A feather-light tenor with a song in his mouth he didn\'t write', single: 'The Song He Gave Me', art: 'assets/img/label/ethan-alden.webp'},
 { slug: 'clara-jude', billing: 'Clara & Jude Winslow', catalog: '163FR-122', lane: 'Pop — A sister and brother who learned harmony at the same kitchen table', single: 'Magnify With Me', art: 'assets/img/label/clara-jude.webp'},
 { slug: 'hannah-whitfield', billing: 'Hannah Whitfield', catalog: '163FR-123', lane: 'Worship — A worship leader with one desire on the record', single: 'One Thing', art: 'assets/img/label/hannah-whitfield.webp'},
 ];
