@@ -409,7 +409,7 @@ const Player = {
   openNowPlaying(context) {
     if (!this.current) return;
     this.npContext = context || this.queueLabel
-      || (this.current.sub ? this.current.sub.split(' · ')[0] : '') || 'Listen';
+      || (this.current.sub ? this.current.sub.split(' · ')[0] : '') || 'Label';
     this.npBackLabelEl.textContent = this.npContext;
     this.npOpen = true;
     this.npEl.hidden = false;
@@ -542,7 +542,7 @@ const Player = {
     if (track.video && this.videoEl) {
       this.queue = []; this.qIndex = -1;
       this._loadVideo(track);
-      this.openNowPlaying(track.sub || 'Listen');
+      this.openNowPlaying(track.sub || 'Label');
       return;
     }
     if (this.yt && this.ytReady) this.yt.stopVideo();
@@ -562,7 +562,7 @@ const Player = {
     this.renderNpQueue();
     this.applyVolume();
     this.audio.play();
-    this.openNowPlaying(track.sub || 'Listen');
+    this.openNowPlaying(track.sub || 'Label');
   },
   playQueue(tracks, index = 0, label = '') {
     if (!tracks || !tracks.length) return;
@@ -729,7 +729,7 @@ const Player = {
     this.npLyricsOpen = false;
     this.syncLyrics();
     this.titleEl.textContent = 'Nothing playing';
-    this.subEl.textContent = 'Pick a song in the Listen hub';
+    this.subEl.textContent = 'Pick a song on the Label';
     this.coverEl.innerHTML = '<span>16:3</span>';
     this.stageTitleEl.textContent = 'Nothing playing';
     this.stageSubEl.textContent = '';
@@ -962,7 +962,7 @@ window.FaithMotion = {
     <div class="fg-bubble" data-fg-bubble ${dismissed ? 'hidden' : ''}><b>✦ FaithGuide here.</b><br>I'm the house's AI host — doors, questions, and the way around. Tap my name any time.<button type="button" data-fg-dismiss>Got it</button></div>
     <section id="fg-panel" data-fg-panel hidden aria-label="FaithGuide — the house AI host">
       <h3>Faith<span>Guide</span></h3><p class="fg-sub">The house AI host · Powered by AI</p>
-      <p>Welcome home. I keep the doors of this house — <b>Watch, Listen, Read, Pray, Community, Give, Shop</b> — and I can tell you how each room works. I'm a program, labeled as one; I never pretend to be a person.</p>
+      <p>Welcome home. I keep the doors of this house — <b>Watch, Read, Pray, Community, Give, Shop</b> — and the Label, <b>16:3 Faith Records</b>, whose own signed artists are the music of this house. I can tell you how each room works. I'm a program, labeled as one; I never pretend to be a person.</p>
       <div class="fg-doors">${HUB_ORDER.map((h) => `<button type="button" data-fg-door="${h}">${h[0].toUpperCase() + h.slice(1)}</button>`).join('')}</div>
       <p class="fg-q">Is membership free?</p>
       <p>Yes. Joining the house is free — the Join button at the top opens your account. Ministry here is never paywalled.</p>
