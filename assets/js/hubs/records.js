@@ -899,13 +899,6 @@ const GENRES = [
    renders only once its label-artists page record exists (the same
    data the artist pages read), so a shelf never promises a card
    that is not there; counts are counted from what renders. */
-const ROSTER_GENRES = [
-  { slug: 'hip-hop', n: 'Hip-Hop', tag: 'Bars and testimony — verses carried hard, hooks sung plain.', acts: ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson'], cross: [] },
-  { slug: 'rnb-soul', n: 'R&B / Soul', tag: 'Melody first — warm voices, deep pocket, feelings on the table.', acts: ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'dario-mendoza', 'althea-simmons', 'julian-ashe'], cross: ['malachi-amara', 'of-the-heavens'] },
-  { slug: 'worship', n: 'Worship', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.', acts: ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield', 'samuel-whitaker'], cross: [] },
-  { slug: 'choir-harmony', n: 'Choir & Harmony', tag: 'Many voices, one sound — choirs, quartets and voices only.', acts: ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'], cross: [] },
-  { slug: 'roots-word', n: 'Roots & Word', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.', acts: ['elias-thorne', 'the-meridian-sound', 'ezra-the-scribe', 'otis-beaumont', 'dinah-reyes', 'darius-osei', 'odessa-merritt', 'cyrus-delacroix'], cross: ['sadie-lark'] },
-];
 
 /* THE GRID (founder order 2026-12-10 — "a cool grid like Kairo, with
    pics to match... more interactive. AI intense."): the first
@@ -920,7 +913,7 @@ const ROSTER_GENRES = [
    no code change: a signing joins a sound with one line here plus
    its page record. Sounds with no assigned page-backed act are
    OPEN LANES and say so. */
-const SOUND_GRID_COUNT = 12;
+/* Sound families: the five retired shelf names live on as filter chips   above the sound grid. Each is a family mapping over GENRES sounds —   never a membership list; counts always come from soundActs. */const SOUND_FAMILIES = [  { slug: 'hip-hop', name: 'Hip-Hop', sounds: ['hip-hop-trap'] },  { slug: 'rnb-soul', name: 'R&B-Soul', sounds: ['rnb-neo-soul'] },  { slug: 'worship', name: 'Worship', sounds: ['worship'] },  { slug: 'choir-harmony', name: 'Choir & Harmony', sounds: ['gospel-choir'] },  { slug: 'roots-word', name: 'Roots & Word', sounds: ['spoken-word', 'jazz-blues', 'country-folk'] },];let soundFamilyFilter = null;let soundSectionPending = false;const SOUND_GRID_COUNT = 12;
 const SOUND_ACTS = {
   'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson', 'levi-hart'],
   'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'],
@@ -1011,6 +1004,10 @@ const CSS = `
 @media(min-width:820px){.rec-hero{padding:34px 40px 32px}}
 .rec-card-art--wide,.rec-voice--wide{aspect-ratio:16/9}
 .rec-duo--wide .rec-voice{aspect-ratio:16/10}
+.rec-family-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.rec-family-chip{background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rec-cream);cursor:pointer}
+.rec-family-chip:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rec-family-chip.is-active{border-color:var(--gold);color:var(--gold-hi);background:rgba(216,178,90,.12)}
 .rec-seal{width:min(168px,44vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 18px 44px rgba(0,0,0,.65))}
 .rec-imprint{margin-top:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi)}
 .rec-loud{font-family:var(--loud);text-transform:uppercase;line-height:.82;letter-spacing:-.01em;margin-top:14px}
@@ -1432,10 +1429,18 @@ function soundCardHtml(g, i) {
     </button>`;
 }
 
+function familyChipsHtml() {
+  const chip = (slug, name) => {
+    const active = (slug || null) === soundFamilyFilter;
+    return '<button type="button" class="rec-family-chip' + (active ? ' is-active' : '') + '" data-family="' + esc(slug) + '" aria-pressed="' + active + '">' + esc(name) + '</button>';
+  };
+  return '<div class="rec-family-chips" role="group" aria-label="Filter sounds by family">' + chip('', 'All Sounds') + SOUND_FAMILIES.map((f) => chip(f.slug, f.name)).join('') + '</div>';
+}
+
 function soundHtml() {
   const g0 = GENRES[0];
-  const gridGenres = GENRES.slice(0, SOUND_GRID_COUNT);
-  const moreGenres = GENRES.slice(SOUND_GRID_COUNT);
+  const family = SOUND_FAMILIES.find((f) => f.slug === soundFamilyFilter);  const visibleGenres = family ? GENRES.filter((g) => family.sounds.includes(g.slug)) : GENRES;  const gridGenres = visibleGenres.filter((g) => GENRES.indexOf(g) < SOUND_GRID_COUNT);
+  const moreGenres = visibleGenres.filter((g) => GENRES.indexOf(g) >= SOUND_GRID_COUNT);
   return `
   <div class="rec-mood reveal" id="rec-mood">
     <span class="k">\u2726 Find your sound</span>
@@ -1448,12 +1453,13 @@ function soundHtml() {
     <p class="ans" id="rec-mood-answer" aria-live="polite">The page\u2019s own picker \u2014 it reads your words and lights up your sound. For doors and questions, FaithGuide is one tap away.</p>
   </div>
   <div class="rec-sgrid" id="rec-genre-grid" role="group" aria-label="The sounds of the label \u2014 choose one">
-    ${gridGenres.map((g, i) => soundCardHtml(g, i)).join('')}
+    ${familyChipsHtml()}
+      ${gridGenres.map((g) => soundCardHtml(g, GENRES.indexOf(g))).join('')}
   </div>
   <div class="rec-soundlist more" id="rec-genre-more" role="group" aria-label="More sounds">
     ${moreGenres.map((g, j) => `
-    <button type="button" class="rec-sound-row" data-genre="${SOUND_GRID_COUNT + j}" aria-pressed="false" aria-label="Explore ${esc(g.n)}">
-      <span class="rec-sound-num">SOUND ${String(SOUND_GRID_COUNT + j + 1).padStart(2, '0')}</span>
+    <button type="button" class="rec-sound-row" data-genre="${GENRES.indexOf(g)}" aria-pressed="false" aria-label="Explore ${esc(g.n)}">
+      <span class="rec-sound-num">SOUND ${String(GENRES.indexOf(g) + 1).padStart(2, '0')}</span>
       <span class="rec-sound-name">${esc(g.n)}</span>
       <span class="rec-sound-mini">${esc(g.mini)}</span>
       <span class="arr">\u2197</span>
@@ -1621,7 +1627,7 @@ function renderArtistPage(root, { player } = {}, page) {
     let fromGenre = null;
     try { fromGenre = sessionStorage.getItem('rec-from-genre'); } catch { fromGenre = null; }
     const gSound = fromGenre ? GENRES.find((g) => g.slug === fromGenre) : null;
-    const gBack = !gSound && fromGenre ? ROSTER_GENRES.find((g) => g.slug === fromGenre) : null;
+    const gBack = !gSound && fromGenre ? SOUND_FAMILIES.find((f) => f.slug === fromGenre) : null;
     if (gSound) {
       back.textContent = '← ' + gSound.n;
       back.addEventListener('click', () => {
@@ -1632,7 +1638,7 @@ function renderArtistPage(root, { player } = {}, page) {
       back.textContent = '← ' + gBack.n;
       back.addEventListener('click', () => {
         try { sessionStorage.removeItem('rec-from-genre'); } catch { /* private mode */ }
-        location.hash = '#/records/genre/' + gBack.slug;
+        soundFamilyFilter = gBack.slug; soundSectionPending = true; location.hash = '#/records';
       });
     } else {
       back.addEventListener('click', () => { location.hash = '#/records'; });
@@ -1830,14 +1836,6 @@ function wireAlbumNav(root) {
    card says so plainly and still opens the page; no play control
    is ever faked. The genre view is rendered from pagesDoc, so an
    act appears the moment its page record exists. */
-function genreActs(genre) {
-  if (!pagesDoc) return [];
-  return genre.acts.map((s) => pagesDoc.artists.find((a) => a.slug === s)).filter(Boolean);
-}
-function genreCrossActs(genre) {
-  if (!pagesDoc) return [];
-  return (genre.cross || []).map((s) => pagesDoc.artists.find((a) => a.slug === s)).filter(Boolean);
-}
 function flagshipOf(page) {
   const rel = (page.releases || []).find((r) => r.play && r.play.state === 'playable' && r.play.src);
   return rel ? { src: rel.play.src, title: rel.title, sub: rel.billing || page.name } : null;
@@ -1922,45 +1920,7 @@ function renderSoundPage(root, { player } = {}, g) {
 
 
 
-function genreArtistCardHtml(page) {
-  const flag = flagshipOf(page);
-  return `
-  <article class="rec-card reveal" data-artist-page="${esc(page.slug)}" role="link" aria-label="Open ${esc(page.name)} — their page">
-    <div class="rec-card-art${frameClass(page)}">
-      <img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)} onerror="this.remove()">
-      <span class="cat">${esc(page.catalog)}</span>
-    </div>
-    <div class="rec-card-body">
-      <h3>${esc(page.name)}</h3>
-      <p class="lane">${esc(page.lane)}</p>
-      ${flag
-        ? `<div class="rec-gcard-play"><button type="button" class="rec-playbtn" data-play-src="${esc(flag.src)}" data-play-title="${esc(flag.title)}" data-play-sub="${esc(flag.sub)}">▶ Play — &ldquo;${esc(flag.title)}&rdquo;</button></div>`
-        : `<p class="rec-notplay"><span class="dot"></span>Not yet playable</p>`}
-      <p class="rec-card-page">Their page <span>↗</span></p>
-    </div>
-  </article>`;
-}
 
-function genrePageHtml(genre) {
-  const acts = genreActs(genre);
-  const cross = genreCrossActs(genre);
-  return `
-    <button type="button" class="rec-back" data-back>← The Label</button>
-    <section class="rec-gview-head reveal" aria-label="${esc(genre.n)}">
-      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
-      <h1>${esc(genre.n)}</h1>
-      <p class="rec-gview-tag">${esc(genre.tag)}</p>
-      <p class="rec-gview-count">${acts.length} artist${acts.length === 1 ? '' : 's'} on this shelf</p>
-    </section>
-    <div class="rec-acts">${acts.map(genreArtistCardHtml).join('')}</div>
-    ${cross.length ? `<p class="rec-grail-head">Also in this sound</p>
-    <div class="rec-rail">${cross.map((a) => `
-    <article class="rec-railcard" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
-      <img loading="lazy" src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()">
-      <div><b>${esc(a.name)}</b><span>${esc(a.catalog)}</span></div>
-    </article>`).join('')}</div>` : ''}
-    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
-}
 
 function wireGenreNav(root) {
   root.querySelectorAll('[data-genre-page]').forEach((el) => {
@@ -1971,46 +1931,6 @@ function wireGenreNav(root) {
   });
 }
 
-function renderGenrePage(root, { player } = {}, genre) {
-  document.title = genre.n + ' — The Label — 163 Faith';
-  root.classList.add('rec');
-  root.innerHTML = genrePageHtml(genre);
-  const back = root.querySelector('[data-back]');
-  if (back) back.addEventListener('click', () => {
-    try { sessionStorage.setItem('rec-scroll', 'rec-browse'); } catch { /* private mode */ }
-    location.hash = '#/records';
-  });
-  /* Artist cards: a tap opens the act's page (and remembers the
-     shelf, so the page's back button returns here — not to the
-     hub top); a tap on the card's ▶ Play control plays instead,
-     the album-card guard pattern. */
-  root.querySelectorAll('[data-artist-page]').forEach((el) => {
-    const go = () => {
-      try { sessionStorage.setItem('rec-from-genre', genre.slug); } catch { /* private mode */ }
-      location.hash = '#/records/' + el.dataset.artistPage;
-    };
-    el.addEventListener('click', (e) => {
-      if (e.target.closest('[data-play-src]')) return;
-      go();
-    });
-    if (el.getAttribute('role') === 'link') el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
-    });
-  });
-  root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
-    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
-  }));
-  if (window.FaithMotion) window.FaithMotion.armReveals(root);
-  window.__records = {
-    ready: true,
-    view: 'genre:' + genre.slug,
-    pages: pagesDoc ? pagesDoc.artists.length : 0,
-    acts: ACTS.length,
-    releases: RELEASES.length,
-    genres: GENRES.length,
-    browse: ROSTER_GENRES.length,
-  };
-}
 
 /* ================= RENDER + WIRING ================= */
 
@@ -2042,8 +1962,15 @@ export async function render(root, { player } = {}) {
      above), so no artist slug can shadow a shelf and no shelf can
      shadow an artist. An unknown shelf falls through to the hub. */
   if (slug === 'genre' && sub) {
-    const genre = ROSTER_GENRES.find((g) => g.slug === sub);
-    if (genre) { renderGenrePage(root, { player }, genre); return; }
+    const family = SOUND_FAMILIES.find((f) => f.slug === sub);
+    if (family) {
+      soundFamilyFilter = family.slug;
+      soundSectionPending = true;
+      try { sessionStorage.setItem('rec-sound-return', String(GENRES.findIndex((g) => g.slug === family.sounds[0]))); } catch { /* private mode */ }
+      history.replaceState(null, '', '#/records');
+      await renderHub(root, { player });
+      return;
+    }
   }
   const page = slug && pagesDoc ? pagesDoc.artists.find((a) => a.slug === slug) : null;
   if (page) { renderArtistPage(root, { player }, page); return; }
@@ -2186,7 +2113,22 @@ async function renderHub(root, { player } = {}) {
   /* Return from a shelf view: re-select the sound the visitor left
      from and bring the section back into view (spent-on-use). */
   try {
-    const back = sessionStorage.getItem('rec-sound-return');
+    root.querySelectorAll('.rec-family-chip').forEach((b) =>
+    b.addEventListener('click', () => {
+      const slug = b.dataset.family || null;
+      soundFamilyFilter = soundFamilyFilter === slug ? null : slug;
+      const family = SOUND_FAMILIES.find((f) => f.slug === soundFamilyFilter);
+      const first = family ? GENRES.findIndex((g) => g.slug === family.sounds[0]) : 0;
+      try { sessionStorage.setItem('rec-sound-return', String(first)); } catch { /* private mode */ }
+      soundSectionPending = true;
+      renderHub(root, { player });
+    }));
+  if (soundSectionPending) {
+    soundSectionPending = false;
+    const section = root.querySelector('#rec-sound');
+    if (section) section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  const back = sessionStorage.getItem('rec-sound-return');
     if (back !== null) {
       sessionStorage.removeItem('rec-sound-return');
       const i = +back;
@@ -2274,7 +2216,7 @@ async function renderHub(root, { player } = {}) {
     acts: ACTS.length,
     releases: RELEASES.length,
     genres: GENRES.length,
-    browse: ROSTER_GENRES.length,
+    browse: SOUND_FAMILIES.length,
     soundGrid: { cards: SOUND_GRID_COUNT, counts: GENRES.slice(0, SOUND_GRID_COUNT).map((g) => soundActs(g).length) },
   };
 }
