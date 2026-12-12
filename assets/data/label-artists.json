@@ -2487,6 +2487,270 @@
       }
     }
   ]
-}
+
+},
+ {
+  "slug": "samuel-whitaker",
+  "name": "Samuel Whitaker",
+  "catalog": "163FR-124",
+  "lane": "Worship — A grey-headed worship pastor in his eighth decade, still planting, still singing",
+  "portrait": "assets/img/label/samuel-whitaker.webp",
+  "bio": "Samuel Whitaker is a worship pastor and vocalist signed to 16:3 Faith Records. In his eighth decade, his weathered baritone carries the weight younger voices borrow: gravel-soft, slow, every line meant. Whitaker's records are congregational — sparse piano and warm Hammond organ under a beautiful soulful hook, one hard spoken testimony verse delivered slow and immovable, and the congregation joining the final hook. His debut single, \"Still Fruitful,\" is Psalm 92:14 — an old man still planting in the house, still bringing forth fruit, on purpose.",
+  "identity": "A grey-headed worship pastor in his eighth decade, still planting, still singing — fruit in old age, on purpose.",
+  "story": "The elder every young singer sits under — decades at the same organ bench; his story on record is the planting, not invented milestones. Present-tense faith only; no fabricated personal testimony — the planting and flourishing of Psalm 92 is what he carries, told in paraphrase, not claimed as a list of achievements.",
+  "sound": "Sparse piano, warm Hammond organ, soft brushed drums, low synth foundation. Weathered elder baritone lead: gravel-soft, slow testimony cadence, weight in every line. One hard spoken testimony verse per record — slow, immovable, over the organ. Beautiful soulful sung hook; congregation voices join the final hook. Intensity from weight and stillness, texture and register shifts — never volume. Themes: legacy, planting, flourishing in the house, strength handed down.",
+  "scripture": {
+   "ref": "Psalm 92:14",
+   "text": "They shall still bring forth fruit in old age; they shall be fat and flourishing;",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Still Fruitful",
+  "releases": [
+   {
+    "catalog": "163FR-124",
+    "title": "Still Fruitful",
+    "billing": "Samuel Whitaker",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/samuel-whitaker.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "the-upper-room-choir",
+  "name": "The Upper Room Choir",
+  "catalog": "163FR-125",
+  "lane": "Choir & Harmony — A full church choir that sings like a procession",
+  "portrait": "assets/img/label/the-upper-room-choir.webp",
+  "bio": "The Upper Room Choir is a gospel choir signed to 16:3 Faith Records. About twenty-four voices strong, they sing as one sound — a massed SATB wall led by a featured soprano, driven by Hammond organ, piano, handclaps, and live drums and bass with real thump. Their records are built like a procession and built for participation: a lead calls, the choir answers, and the whole room sings back. Their debut single, \"Bless Ye God,\" is Psalm 68:26 sung the way they live it — together, joyful, and unshaken.",
+  "identity": "A full church choir that sings like a procession — singers in front, players behind, one sound blessing God in the congregation.",
+  "story": "The choir every visitor hears before they see — the sound of the house itself. Their posture is procession: singers in front, players behind, everybody moving in the same direction at the same time. Present-tense faith only; no fabricated personal testimony — their story on record is the blessing and the Scripture they carry (Psalm 68 is their charter).",
+  "sound": "Hammond organ, piano, handclaps, live drums and bass with real thump. A massed SATB choir wall with a featured female soprano lead; singers and players as one sound, with procession energy. Call-and-response hook — the lead calls, the wall answers, the room sings back. ONE hard rap solo verse — a young soloist steps out of the rows over choir pads, then the wall returns. Intensity from harmony density and arrangement — never vocal grit, shouting, or theatrical belting. Themes: congregational blessing, unity of sound, the fountain that keeps flowing.",
+  "scripture": {
+   "ref": "Psalm 68:26",
+   "text": "Bless ye God in the congregations, even the Lord, from the fountain of Israel.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Bless Ye God",
+  "releases": [
+   {
+    "catalog": "163FR-125",
+    "title": "Bless Ye God",
+    "billing": "The Upper Room Choir",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/the-upper-room-choir.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "the-solano-family",
+  "name": "The Solano Family",
+  "catalog": "163FR-126",
+  "lane": "Choir & Harmony — A mother, a father, and their two grown children singing around one piano the way they learned at one table",
+  "portrait": "assets/img/label/the-solano-family.webp",
+  "bio": "The Solano Family is a family harmony group signed to 16:3 Faith Records. Four voices — a mother on alto in front, a father anchoring the bass, a son on tenor and a daughter on soprano — blend in the close intervals only a lifetime at one table teaches. Gathered around an upright piano, with soft organ, brushed drums and gentle warmth underneath, they sing the way they were raised: the word first, taught to each other in song. Their debut single, \"Singing With Grace,\" is Colossians 3:16 at the family table.",
+  "identity": "A mother, a father, and their two grown children singing around one piano the way they learned at one table — grace in the heart, harmony in the blood.",
+  "story": "The family whose house you can hear from the sidewalk — singing is how they talk to each other about God. Their posture is the table: meals, correction, laughter and Scripture all passing across the same wood, in harmony. Present-tense faith only; no fabricated personal testimony — their story on record is the singing household and the Scripture they carry (Colossians 3 is their charter).",
+  "sound": "Acoustic piano, soft organ, brushed drums, gentle synth warmth. Four-part close harmony — the blend is the instrument; verses traded among the four voices. The father's ONE firm spoken verse — plain, grounded, no performance in it. A family hook sung in close four-part harmony, mother leading. Intensity from the closeness of the blend and arrangement density — never vocal grit, shouting, or theatrical belting. Themes: the word dwelling at home, generations teaching each other in song, grace at the table.",
+  "scripture": {
+   "ref": "Colossians 3:16",
+   "text": "Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord.",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Singing With Grace",
+  "releases": [
+   {
+    "catalog": "163FR-126",
+    "title": "Singing With Grace",
+    "billing": "The Solano Family",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/the-solano-family.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "naledi-khumalo",
+  "name": "Naledi Khumalo",
+  "catalog": "163FR-127",
+  "lane": "Afrobeats / Amapiano — Hushed South African alto-soprano — breathy confessional spoken-rap deep in the log-drum pocket, hooks floating up like morning",
+  "portrait": "assets/img/label/naledi-khumalo.webp",
+  "bio": "Naledi Khumalo is an amapiano artist signed to 16:3 Faith Records. Her records turn the late-night pocket into a prayer room — log drums rolling low under whispered spoken-rap verses, deep piano chords, and hooks that rise like morning. Her debut single, \"Never Left Me,\" stands on the promise of Hebrews 13:5: He said He would never leave, and He never has.",
+  "identity": "A South African amapiano confessor — a hushed, breathy-warm alto-soprano who whispers her testimony into the deep pocket of the log drum, low spoken-rap verses like prayers said at 2 a.m., and hooks that float up like morning.",
+  "story": "The friend who stays on the phone through the whole night. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Hebrews 13:5 — He said He would never leave) and the faithfulness she sings in the present tense.",
+  "sound": "Amapiano pocket ~112 BPM: log drum rolling low and patient, deep piano chords (the amapiano signature), shakers ticking like rain on a roof, a soft round bassline underneath everything. Verses in low confessional spoken-rap — close to the ear, unhurried, sitting deep in the pocket; the cadence confides rather than performs. Hooks sung floating and open — the voice rises out of the whisper into warm sung melody, vibrato soft at line ends. Call-and-response between her whispered verse voice and her own sung hook voice; a small choir breathes in on the final chorus. Themes: the God who stays, faithfulness in the quiet seasons, the promise that survives the night.",
+  "scripture": {
+   "ref": "Hebrews 13:5",
+   "text": "I will never leave thee, nor forsake thee",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Never Left Me",
+  "releases": [
+   {
+    "catalog": "163FR-127",
+    "title": "Never Left Me",
+    "billing": "Naledi Khumalo",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/naledi-khumalo.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "tunde-adeyemi",
+  "name": "Tunde Adeyemi",
+  "catalog": "163FR-128",
+  "lane": "Afrobeats / Amapiano — Urgent Nigerian tenor — double-time melodic rap testimony, Yoruba praise woven in, glad wide hooks",
+  "portrait": "assets/img/label/tunde-adeyemi.webp",
+  "bio": "Tunde Adeyemi is an Afrobeats artist signed to 16:3 Faith Records. His records run the testimony at full speed — talking drums and bright guitar under double-time melodic rap, Yoruba praise breaking through, and hooks that land where Psalm 126 lands: mouths filled with laughter. His debut single, \"Great Things,\" is the turnaround told by a man who cannot get the news out fast enough.",
+  "identity": "A Nigerian Afrobeats testimony carrier — an urgent tenor whose double-time melodic rap runs the story of the hard season at full speed, Yoruba praise breaking through like sunlight, and hooks that land in pure, glad shouting distance of joy.",
+  "story": "The witness who runs back to tell it. Present-tense faith only; no fabricated personal testimony, no invented life story — his story on record is the Scripture he carries (Psalm 126 — the captivity turned, the mouth filled with laughter) and the gladness he sings in the present tense.",
+  "sound": "Afrobeats pocket ~105 BPM: talking drum leading, bright guitar licks answering, log drum underneath, shakers driving, warm synth pads under everything. Verses in urgent double-time melodic rap — the testimony told fast, like a man who cannot get the news out quickly enough. Yoruba praise phrases woven through the English — short, sung bursts of thanksgiving in the language of his grandmother's church. Hooks sung wide and glad — built for a room that has also come through something and knows it. Call-and-response with his own doubled voice and a small choir stack on final choruses. Themes: the turnaround, sowing in tears and reaping in joy, testimony as celebration.",
+  "scripture": {
+   "ref": "Psalm 126:3",
+   "text": "The Lord hath done great things for us; whereof we are glad",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Great Things",
+  "releases": [
+   {
+    "catalog": "163FR-128",
+    "title": "Great Things",
+    "billing": "Tunde Adeyemi",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/tunde-adeyemi.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "valentina-rojas",
+  "name": "Valentina Rojas",
+  "catalog": "163FR-129",
+  "lane": "Latin / Reggaetón — Dominican female MC — hard Spanish-led dembow rap lead, fierce and commanding, anthemic sung hooks",
+  "portrait": "assets/img/label/valentina-rojas.webp",
+  "bio": "Valentina Rojas is a reggaetón artist signed to 16:3 Faith Records. She is a rapper first — hard Spanish-led verses riding the dembow, then hooks that open like a banner: power, love, and a sound mind. Her debut single, \"No Spirit of Fear,\" takes its orders from 2 Timothy 1:7 and refuses to whisper them.",
+  "identity": "A Dominican female MC — a hard dembow rapper first, fierce and commanding in Spanish-led verses over the 3+3+2, who then opens into sung hooks like a banner coming down: power, love, and a sound mind, carried loud.",
+  "story": "The one who walks in first. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (2 Timothy 1:7 — not fear, but power, and love, and a sound mind) and the boldness she sings in the present tense.",
+  "sound": "Reggaetón pocket ~94 BPM: the dembow 3+3+2 heartbeat up front and unrelenting, deep sub-bass, minor-key piano stabs, bright synth answers. Verses in hard rap — Spanish-led, fierce, commanding, consonants like drum hits; English woven in at the turns so the whole house follows. Hooks sung open and anthemic — Spanish-led melody the room can carry after one listen. Call-and-response with her own doubled voice; a small choir stack answers the final chorus like a congregation that agrees. Themes: fear refused, the gift stirred up, boldness as obedience, the sound mind as a weapon.",
+  "scripture": {
+   "ref": "2 Timothy 1:7",
+   "text": "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "No Spirit of Fear",
+  "releases": [
+   {
+    "catalog": "163FR-129",
+    "title": "No Spirit of Fear",
+    "billing": "Valentina Rojas",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/valentina-rojas.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "andres-paula-leon",
+  "name": "Andrés & Paula León",
+  "catalog": "163FR-130",
+  "lane": "Latin / Reggaetón — Married duo — his warm melodic rap traded line-for-line with her bright sung leads, harmony hooks together",
+  "portrait": "assets/img/label/andres-paula-leon.webp",
+  "bio": "Andrés & Paula León are a Latin duo signed to 16:3 Faith Records. A husband and wife, they trade lines the way they live — his warm melodic rap answering her bright sung lead over a softened dembow, two voices carrying one melody. Their debut single, \"Joined Together,\" stands on Matthew 19:6: what God joined together, no one puts asunder.",
+  "identity": "A married Latin duo — his warm melodic rap and her bright sung leads trading lines and finishing each other's sentences over a reggaetón suave pocket: one flesh, one faith, two voices, one song.",
+  "story": "A husband and wife who sing the way they live — together, in the present tense. Present-tense faith only; no fabricated personal testimony, no invented life story — their story on record is the Scripture they carry (Matthew 19:6 — what God joined together) and the covenant they sing in the present tense.",
+  "sound": "Reggaetón suave pocket ~92 BPM: the dembow softened — present but warm — under nylon guitar figures, soft piano, and a round bassline. Verses traded line for line: his melodic rap answers her sung phrases; the two voices finish each other's lines as the song's central device. Hooks sung together in harmony — her lead on top, his voice under hers, one melody carried by two people. Spanish and English woven evenly through both voices — neither language is the garnish. Themes: covenant, one flesh, the marriage God joined as a picture of His faithfulness, two becoming one without either disappearing.",
+  "scripture": {
+   "ref": "Matthew 19:6",
+   "text": "What therefore God hath joined together, let not man put asunder",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Joined Together",
+  "releases": [
+   {
+    "catalog": "163FR-130",
+    "title": "Joined Together",
+    "billing": "Andrés & Paula León",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/andres-paula-leon.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+
+},
+ {
+  "slug": "lorene-calloway",
+  "name": "Lorene Calloway",
+  "catalog": "163FR-131",
+  "lane": "Country / Folk — Elder Appalachian alto — smoky storyteller verses, dulcimer-led, family-harmony hooks",
+  "portrait": "assets/img/label/lorene-calloway.webp",
+  "bio": "Lorene Calloway is a country gospel artist signed to 16:3 Faith Records. She sings mountain gospel the way it has always been sung — a smoky low alto over a walnut dulcimer, storyteller verses told plain, and hooks where the whole family piles into the harmony. Her debut single, \"Still Telling,\" carries the elder's charge from Psalm 71: greyheaded, and still shewing His strength unto this generation.",
+  "identity": "An Appalachian mountain-gospel elder — a smoky low alto in her late 60s with a dulcimer across her lap, telling the old stories plain in storyteller verses and opening into family-harmony hooks: a grandmother still shewing His strength unto this generation.",
+  "story": "The grandmother everybody's church has — the one still singing at the funerals and the baptisms alike. Present-tense faith only; no fabricated personal testimony, no invented life story — her story on record is the Scripture she carries (Psalm 71:18 — forsake me not when I am old and greyheaded, until I have shewed Thy strength unto this generation) and the faithfulness she sings in the present tense.",
+  "sound": "Mountain gospel pocket ~80 BPM: mountain dulcimer leading — its soft drone and bright melody strings — over fingerpicked acoustic guitar, upright bass, and brushed drums keeping a rocking-chair pocket. Verses in storyteller speech-song — plain, unhurried, half-spoken inside the melody, the mountain way: the scene first, the lesson carried inside it. Hooks sung open with family harmony stacked around her — the sound of a porch full of generations singing the same line. A fiddle answers softly in the spaces (a neighbor's amen, never a lead — the fiddle-as-lead belongs to Amos; hers is the dulcimer's record). Themes: faithfulness across a lifetime, the elder's charge to tell the next generation, grey hair as a crown of testimony, the long obedience.",
+  "scripture": {
+   "ref": "Psalm 71:18",
+   "text": "Now also when I am old and greyheaded, O God, forsake me not; until I have shewed thy strength unto this generation",
+   "translation": "KJV"
+  },
+  "members": [],
+  "single": "Still Telling",
+  "releases": [
+   {
+    "catalog": "163FR-131",
+    "title": "Still Telling",
+    "billing": "Lorene Calloway",
+    "kind": "Single · 1 track",
+    "art": "assets/img/label/lorene-calloway.webp",
+    "note": null,
+    "play": {
+     "state": "notyet",
+     "src": null
+    }
+   }
+  ]
+ }
 ]
 }
