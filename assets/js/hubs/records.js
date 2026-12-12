@@ -204,7 +204,7 @@ const ACTS = [
 { slug: 'althea-simmons', billing: 'Althea Simmons', catalog: '163FR-136', lane: 'R&B / Neo-Soul — Deep honeyed alto — testimony register', single: 'He Sings Over Me', art: 'assets/img/label/althea-simmons.webp'},
 { slug: 'julian-ashe', billing: 'Julian Ashe', catalog: '163FR-137', lane: 'R&B / Neo-Soul — Silk tenor — legato croon, falsetto breaks', single: 'Better Than Life', art: 'assets/img/label/julian-ashe.webp'},
 { slug: 'cyrus-delacroix', billing: 'Cyrus Delacroix', catalog: '163FR-138', lane: 'Jazz / Blues — Weathered growl-baritone — trumpet played as a weapon', single: 'Rally to the Sound', art: 'assets/img/label/cyrus-delacroix.webp'},
-{ slug: 'seth-rowan', billing: 'Seth Rowan', catalog: '163FR-139', lane: 'Lo-Fi / Ambient — ZERO register — whisper-close honeyed tenor', single: 'Stayed on Thee', art: 'assets/img/label/seth-rowan.webp'}},
+{ slug: 'seth-rowan', billing: 'Seth Rowan', catalog: '163FR-139', lane: 'Lo-Fi / Ambient — ZERO register — whisper-close honeyed tenor', single: 'Stayed on Thee', art: 'assets/img/label/seth-rowan.webp'},
 ];
 
 /* THE RELEASES — states are honest at build time and flip only by a
