@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>16:3 Faith — Watch · Read · Pray · The Label</title>
+<meta name="description" content="16:3 Faith — the futuristic hip-hop church. Six hubs: Watch, Read, Pray, Community, Give, Shop — and 16:3 Faith Records, the house label. Commit thy works unto the LORD. — Proverbs 16:3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia'>16:3</text></svg>">
+<link rel="stylesheet" href="assets/css/shell.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#050505">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+// APP LAUNCH SCOPE (consult ruling, 2026-11-29) — inside the app shell
+// (standalone display / TWA), the launch set is: Home, Search, Listen,
+// Watch, Bible/Read, Community, The Label. Shop and Give are OUT of the
+// app launch scope (fast follow). People is CONDITIONAL — held until
+// moderation/privacy readiness proves out; the filing lane removes
+// 'people' from HELD_HUBS when it does, and 'shop'/'give' when the fast
+// follow ships. Held hubs are UNREACHABLE in-shell: their nav entries are
+// hidden, and deep links, shared links and search-result links to them
+// redirect home. The open web site is completely unaffected.
+(function () {
+  var HELD_HUBS = ['shop', 'give', 'people'];
+  var inApp = window.matchMedia('(display-mode: standalone)').matches ||
+              window.matchMedia('(display-mode: fullscreen)').matches ||
+              document.referrer.indexOf('android-app://') === 0;
+  if (!inApp) return;
+  document.documentElement.classList.add('app-shell');
+  function heldFromHash(h) {
+    var m = /^#\/([a-z-]+)/.exec(h || '');
+    return (m && HELD_HUBS.indexOf(m[1]) !== -1) ? m[1] : null;
+  }
+  function guard() {
+    if (heldFromHash(location.hash)) location.replace('#/home');
+  }
+  window.addEventListener('hashchange', guard);
+  guard();
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var a = (t && t.closest) ? t.closest('a[href^="#/"]') : null;
+    if (a && heldFromHash(a.getAttribute('href'))) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      location.replace('#/home');
+    }
+  }, true);
+  var style = document.createElement('style');
+  style.textContent = HELD_HUBS.map(function (h) {
+    return '.app-shell a[href="#/' + h + '"]{display:none!important}';
+  }).join('');
+  document.head.appendChild(style);
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://163faith.com/#founder",
+      "name": "Jeremy \"Chico\" Mills",
+      "alternateName": [
+        "Pastor Jeremy \"Chico\" Mills",
+        "Pastor Chico Mills"
+      ],
+      "jobTitle": "Pastor",
+      "founderOf": {
+        "@id": "https://163faith.com/#/records#label"
+      },
+      "memberOf": {
+        "@id": "https://163faith.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://163faith.com/#/records#label",
+      "name": "16:3 Faith Records",
+      "description": "16:3 Faith Records is the record label of 16:3 Faith, a roster of artists signed to 16:3 Faith Records who make Scripture-anchored music for the futuristic hip hop church. 16:3 Faith Records was founded and is owned by Pastor Jeremy \"Chico\" Mills.",
+      "url": "https://163faith.com/#/records",
+      "founder": {
+        "@id": "https://163faith.com/#founder"
+      },
+      "owner": {
+        "@id": "https://163faith.com/#founder"
+      },
+      "parentOrganization": {
+        "@id": "https://163faith.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://163faith.com/#organization",
+      "name": "16:3 Faith",
+      "legalName": "16:3 Faith LLC",
+      "url": "https://163faith.com/",
+      "founder": {
+        "@id": "https://163faith.com/#founder"
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61589140086303"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ===== TOP BAR (desktop nav / brand + account controls) ===== -->
+<header class="topbar">
+  <a class="wordmark" href="#/home" data-nav="home">16:3 <b>FAITH</b></a>
+  <nav class="topnav" aria-label="Hubs">
+    <a href="#/watch" data-nav="watch">Watch</a>
+    <a href="#/records" data-nav="records">Label</a>
+    <a href="#/read" data-nav="read">Read</a>
+    <a href="#/people" data-nav="people">People</a>
+    <a href="#/records" data-nav="records">The Label</a>
+    <a href="#/pastor" data-nav="pastor">Pastor</a>
+    <a href="#/pray" data-nav="pray">Pray</a>
+    <a href="#/community" data-nav="community">Community</a>
+    <a href="#/give" data-nav="give">Give</a>
+    <a href="#/shop" data-nav="shop">Shop</a>
+  </nav>
+  <div class="account">
+    <!-- §3.8: JOIN lives here, in global account controls — never a hub.
+         F-CLERK (2026-11-22): the buttons drive the real Clerk mounts in
+         shell.js; when a session exists the member chrome replaces them. -->
+    <button class="acct-btn" id="btn-signin" type="button">Sign in</button>
+    <button class="acct-btn gold" id="btn-join" type="button">Join</button>
+    <div class="acct-member" id="acct-member" hidden>
+      <!-- AUDIT CURE D-PAINT-1 (2026-11-24): no static avatar <img> — shell.js creates it only when a real image URL exists (a src-less img was the one broken image on every hub). -->
+      <span class="acct-initials" id="acct-initials" hidden></span>
+      <span class="acct-name" id="acct-name"></span>
+      <button class="acct-btn" id="btn-signout" type="button">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== FAITH ANSWERS — site-wide AI answer bar (amp-up P1-AI-2,
+     2026-11-22). Labeled AI; answers only from this house's own
+     carried data (Watch catalog, the Label catalog, the day's
+     devotional/KJV verse, community counters). Pastoral care, crisis,
+     and doctrine disputes route to the pastoral team — never an AI
+     answer. Shell-level: it sits above every hub. ===== -->
+<section id="faith-answers" aria-label="Faith Answers">
+  <form id="fa-form">
+    <span class="fa-label">✦ FAITH ANSWERS<em>POWERED BY AI</em></span>
+    <input id="fa-input" type="search" placeholder="Ask about the music, the films, today's word, the family…" aria-label="Ask Faith Answers">
+    <button type="submit" class="fa-btn">ASK</button>
+  </form>
+  <div id="fa-panel" hidden></div>
+</section>
+
+<!-- ===== HUB ROOT — only this region is replaced on a hub switch ===== -->
+<main id="hub-root" tabindex="-1" aria-live="polite"></main>
+
+<!-- ===== PERSISTENT PLAYER — mounted once, OUTSIDE the hub root.
+     Hub switches never touch this node, so playback never interrupts (§4 gate).
+     HIDE-WHEN-IDLE (founder order 2026-11-22): the dock carries `hidden`
+     until a track is loaded — it never sits on screen reading "Nothing
+     playing". Player.syncDock() owns the attribute from first load on. ===== -->
+<section id="player" aria-label="Music player" hidden>
+  <button type="button" class="player-cover" id="player-cover" aria-label="Open now playing" disabled><span>16:3</span></button>
+  <div class="player-meta">
+    <div class="player-title-row">
+      <button type="button" class="player-title" id="player-title" disabled>Nothing playing</button>
+      <span class="prov-chip" id="player-prov" hidden>Full song · YouTube</span>
+    </div>
+    <div class="player-sub" id="player-sub">Pick a song on the Label</div>
+    <div class="player-seekrow">
+      <span id="player-elapsed">0:00</span>
+      <input type="range" id="player-seek" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled>
+      <span id="player-total"></span>
+    </div>
+  </div>
+  <div class="player-controls">
+    <button type="button" id="btn-prev" aria-label="Previous track" hidden>⏮</button>
+    <button type="button" id="btn-play" aria-label="Play" hidden>▶</button>
+    <button type="button" id="btn-next" aria-label="Next track" hidden>⏭</button>
+    <!-- REPEAT (founder directive 2026-12-10 — Kairo parity): the
+         dock carries the same cycling repeat control as the Stage
+         and Now Playing faces, so the live mode (off / all / one)
+         is visible on the mini player too. Player.syncRepeat()
+         paints the mode on all three faces. -->
+    <button type="button" id="btn-bar-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
+    <button type="button" id="btn-close" aria-label="Stop and clear the player" hidden>✕</button>
+  </div>
+  <!-- YouTube engine (PLAYER LAW: source = YouTube, face = cover + our
+       transport, NO video surface). The iframe is a 1px offscreen holder —
+       never a visible video element. -->
+  <div id="yt-holder" aria-hidden="true"><div id="yt-player"></div></div>
+  <audio id="player-audio" preload="none"></audio>
+</section>
+
+<!-- ===== STAGE — expanded now-playing (Kairo parity G-01/G-02/G-03).
+     Mounted once, OUTSIDE the hub root like the bar; opening it never
+     touches the engines, so playback never interrupts. The face is the
+     track's exact album cover at hero scale + Faith's own transport —
+     NO video surface ever (PLAYER LAW). ===== -->
+<section id="stage" aria-label="Now playing" hidden>
+  <div class="stage-backdrop" id="stage-backdrop"></div>
+  <div class="stage-plate">
+    <button type="button" class="stage-collapse" id="btn-stage-collapse" aria-label="Collapse now playing">⌄</button>
+    <div class="stage-cover" id="stage-cover"><span>16:3</span></div>
+    <div class="stage-title" id="stage-title">Nothing playing</div>
+    <div class="stage-sub" id="stage-sub"></div>
+    <div class="stage-prov" id="stage-prov" hidden>Full song · YouTube</div>
+    <div class="stage-ended" id="stage-ended" hidden>
+      <span id="stage-ended-line">Song ended</span>
+      <button type="button" class="btn-gold" id="btn-replay">↻ Replay</button>
+    </div>
+    <div class="player-seekrow stage-seekrow">
+      <span id="stage-elapsed">0:00</span>
+      <input type="range" id="stage-seek" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled>
+      <span id="stage-total"></span>
+    </div>
+    <div class="player-controls stage-controls">
+      <button type="button" id="btn-prev2" aria-label="Previous track" hidden>⏮</button>
+      <button type="button" id="btn-play2" aria-label="Play">▶</button>
+      <button type="button" id="btn-next2" aria-label="Next track" hidden>⏭</button>
+      <button type="button" id="btn-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
+    </div>
+    <div class="stage-queue" id="stage-queue" hidden>
+      <h3 id="stage-queue-label">Up next</h3>
+      <div class="trows stage-queue-rows" id="stage-queue-rows"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOW PLAYING — the dedicated player page (founder directive
+     2026-11-19 18:35 MST, after Kairo's separate player page). Picking a
+     song on the Label opens this full-screen view of the SAME engine: the
+     song's face stays its exact album cover; behind it, ambience only —
+     a cinematic film of a crowd at a 16:3 Faith concert, dimmed and
+     softened. The film lazy-loads on first open (never in the Label
+     entry payload) and a poster frame stands in for reduced motion.
+     Header wording is the founder's exactly: "16:3 Faith Presents". ===== -->
+<section id="nowplaying" aria-label="Now playing" hidden>
+  <div class="np-scene" aria-hidden="true">
+    <div class="np-poster"></div>
+    <video id="np-film" muted loop playsinline preload="none"
+           poster="assets/video/concert-crowd-poster.webp"
+           data-src="assets/video/concert-crowd.mp4"></video>
+    <div class="np-dim"></div>
+  </div>
+  <div class="np-inner">
+    <header class="np-head">
+      <button type="button" class="np-back" id="btn-np-back">← Back to <span id="np-back-label">Label</span></button>
+      <div class="np-brand">16:3 Faith Presents</div>
+      <div class="np-now">NOW PLAYING</div>
+    </header>
+        <!-- MUSIC VIDEO (founder directive 2026-12-08 — "every artist can
+         have a music video; just upgrade the music video player"): the
+         house Player's video engine lives here. The slot stands hidden
+         for every audio-only track — the cover below is the face,
+         exactly as before — and when a track carries a video, this
+         <video> element IS the playback source (never a second stream
+         to sync) and the cover yields to it. preload="none": nothing
+         about a video loads until a song that has one is picked. -->
+    <div class="np-video" id="np-video-slot" hidden>
+      <video id="player-video" playsinline preload="none"></video>
+    </div>
+    <div class="np-cover" id="np-cover"><span>16:3</span></div>
+    <div class="np-card">
+      <div class="np-prov" id="np-prov" hidden>Full song · YouTube</div>
+      <div class="np-title" id="np-title">Nothing playing</div>
+      <div class="np-sub" id="np-sub"></div>
+      <a class="np-imprint" id="np-imprint" href="#/records" hidden>16:3 Faith Records presents…</a>
+      <div class="np-ended" id="np-ended" hidden>
+        <span id="np-ended-line">Song ended</span>
+        <button type="button" class="btn-gold" id="btn-np-replay">↻ Replay</button>
+      </div>
+      <div class="player-seekrow np-seekrow">
+        <button type="button" id="btn-np-play" aria-label="Play">▶</button>
+        <span id="np-elapsed">0:00</span>
+        <input type="range" id="np-seek" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled>
+        <span id="np-total"></span>
+      </div>
+      <div class="np-transport">
+        <button type="button" id="btn-np-back10" aria-label="Skip back 10 seconds">⟲<sup class="skip-n">10</sup></button>
+        <button type="button" id="btn-np-prev" aria-label="Previous track" hidden>⏮</button>
+        <button type="button" id="btn-np-next" aria-label="Next track" hidden>⏭</button>
+        <button type="button" id="btn-np-fwd10" aria-label="Skip forward 10 seconds"><sup class="skip-n">10</sup>⟳</button>
+        <button type="button" id="btn-np-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
+      </div>
+      <div class="np-volume">
+        <svg class="np-vol-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+        <input type="range" id="np-volume" min="0" max="100" value="100" step="1" aria-label="Volume">
+      </div>
+      <!-- LYRICS (founder directive 2026-12-10 — "match Kairo for this
+           label: a lyric adder"): the toggle + panel for the song's
+           words. Both stand hidden until the Player proves the current
+           track has lyrics in assets/data/label-lyrics.json — a track
+           without words never shows a dead button. The panel is filled
+           with textContent (the words as written, never markup) and
+           toggling it touches no engine: the song never interrupts. -->
+      <button type="button" class="np-lyrics-toggle" id="btn-np-lyrics" aria-expanded="false" hidden>Lyrics</button>
+      <div class="np-lyrics" id="np-lyrics" hidden>
+        <div class="np-lyrics-body" id="np-lyrics-body" tabindex="0" aria-label="Song lyrics"></div>
+      </div>
+      <button type="button" class="np-queue-toggle" id="btn-np-queue" aria-expanded="false" hidden>Up next</button>
+      <div class="np-queue" id="np-queue" hidden>
+        <div class="trows stage-queue-rows" id="np-queue-rows"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOTTOM BAR (mobile persistent hub nav) ===== -->
+<nav class="bottombar" aria-label="Hubs">
+  <a href="#/watch" data-nav="watch"><span class="bn-ico">▶</span>Watch</a>
+  <a href="#/records" data-nav="records"><span class="bn-ico">♪</span>Label</a>
+  <a href="#/read" data-nav="read"><span class="bn-ico">✦</span>Read</a>
+  <a href="#/pray" data-nav="pray"><span class="bn-ico">✚</span>Pray</a>
+  <a href="#/community" data-nav="community"><span class="bn-ico">●</span>Community</a>
+  <a href="#/give" data-nav="give"><span class="bn-ico">♥</span>Give</a>
+  <a href="#/shop" data-nav="shop"><span class="bn-ico">◆</span>Shop</a>
+</nav>
+
+<!-- ===== AUTH OVERLAY (F-CLERK, 2026-11-22) — Clerk's own sign-in /
+     sign-up components mount into #auth-mount (Clerk supplies the form,
+     the email-code step, and the smart CAPTCHA — never a hand-rolled
+     form). The overlay is shell furniture: it opens over any hub and
+     closing it returns the visitor exactly where they were. ===== -->
+<div id="auth-overlay" hidden>
+  <div class="auth-scrim" data-auth-close></div>
+  <div class="auth-card" role="dialog" aria-modal="true" aria-label="16:3 Faith account">
+    <button type="button" class="auth-x" id="btn-auth-close" aria-label="Close">✕</button>
+    <div class="auth-brand">16:3 <b>FAITH</b></div>
+    <div id="auth-mount"></div>
+    <p class="auth-note" id="auth-status" hidden></p>
+  </div>
+</div>
+
+<!-- ===== TERMS OVERLAY (F-CLERK / JOIN gate) — the membership-terms
+     step. Shown right after a join, and whenever the API answers a
+     member write with 403 TERMS_ACCEPTANCE_REQUIRED. Accepting POSTs
+     /api/terms/acceptance with the session token; the server records
+     its own current terms version. ===== -->
+<div id="terms-overlay" hidden>
+  <div class="auth-scrim"></div>
+  <div class="auth-card terms-card" role="dialog" aria-modal="true" aria-label="Membership terms">
+    <div class="auth-brand">16:3 <b>FAITH</b></div>
+    <h2 class="terms-h">One house, <span>one standard.</span></h2>
+    <p class="terms-p">Your account is live — one step makes it a membership. The house
+      terms are short, and they protect the family:</p>
+    <ul class="terms-list">
+      <li>Speak life. No harassment, no spam, no scams — ever.</li>
+      <li>What's shared in prayer is treated with care, never mocked or carried outside.</li>
+      <li>Your posts and testimonies are yours; posting shares them with the family wall.</li>
+      <li>Membership is free. 16:3 Faith is a for-profit LLC, not a 501(c)(3) — giving is voluntary and never a condition of belonging.</li>
+    </ul>
+    <p class="terms-status" id="terms-status" hidden></p>
+    <div class="terms-bar">
+      <button type="button" class="acct-btn gold" id="btn-terms-accept">I agree — count me in</button>
+      <button type="button" class="acct-btn" id="btn-terms-later">Not yet</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="assets/js/shell.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
