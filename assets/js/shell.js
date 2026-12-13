@@ -561,7 +561,8 @@ const Player = {
     this.renderQueue();
     this.renderNpQueue();
     this.applyVolume();
-    this.audio.play();
+    const pp = this.audio.play();
+     if (pp && pp.catch) pp.catch(() => this.onTrackError());
     this.openNowPlaying(track.sub || 'Label');
   },
   playQueue(tracks, index = 0, label = '') {
@@ -608,7 +609,8 @@ const Player = {
       this.renderQueue();
       this.renderNpQueue();
       this.applyVolume();
-      this.audio.play();
+      const ap = this.audio.play();
+       if (ap && ap.catch) ap.catch(() => this.onTrackError());
       this.emit();
       return;
     }
@@ -683,7 +685,37 @@ const Player = {
     }
     this.enterEnded();
   },
-  /* G-06: the ended state is a place — cover held, replay offered, and
+  /* ADVANCE CURE 2026-12-12: a track whose file fails to load or
+     decode fires 'error', never 'ended' — and until this method
+        existed nothing listened, so one bad file killed the whole
+           queue in silence (founder report 2026-12-12: an album stopped
+              dead at 0:00 with the spinner lit). One silent reload, then
+                 skip to the next track and say so on the face; at the queue's
+                    end, fall into the normal ended state. Repeat-one never loops
+                       a broken file. The retry marker rides the queue entry, so a
+                          track gets at most one reload per queue session — no error
+                             loops. A stray error with nothing loaded (e.g. close()
+                                clearing the src) is ignored. */
+   onTrackError() {
+      if (!this.current) return;
+      this.setBuffering(false);
+      const t = this.qIndex >= 0 ? this.queue[this.qIndex] : null;
+      if (t && !t._retried && this.engine === 'audio') {
+           t._retried = true;
+           this.audio.load();
+           const rp = this.audio.play();
+           if (rp && rp.catch) rp.catch(() => this.onTrackError());
+           return;
+      }
+      if (this.qIndex + 1 < this.queue.length) {
+           const bad = this.current.title || 'That track';
+           this.playAt(this.qIndex + 1);
+           this.subEl.textContent = `${bad} couldn’t load — skipped`;
+           return;
+      }
+      this.enterEnded();
+   },
+                 /* G-06: the ended state is a place — cover held, replay offered, and                    
      the next title named whenever one exists. Never a cold stop. */
   enterEnded() {
     this.ended = true;
@@ -789,15 +821,18 @@ Player.syncRepeat(); /* repeat faces paint their mode from first load */
 Player.audio.addEventListener('play', () => Player.setPlayingUI(true));
 Player.audio.addEventListener('pause', () => Player.setPlayingUI(false));
 Player.audio.addEventListener('ended', () => Player.onEnded());
+Player.audio.addEventListener('error', () => Player.onTrackError());
 Player.audio.addEventListener('waiting', () => Player.setBuffering(true));
 Player.audio.addEventListener('playing', () => Player.setBuffering(false));
 Player.audio.addEventListener('canplay', () => Player.setBuffering(false));
 /* The video engine's element carries the same transport wiring as the
+
    <audio> element — one face, three engines. */
 if (Player.videoEl) {
   Player.videoEl.addEventListener('play', () => Player.setPlayingUI(true));
   Player.videoEl.addEventListener('pause', () => Player.setPlayingUI(false));
   Player.videoEl.addEventListener('ended', () => Player.onEnded());
+   Player.videoEl.addEventListener('error', () => Player.onTrackError());
   Player.videoEl.addEventListener('waiting', () => Player.setBuffering(true));
   Player.videoEl.addEventListener('playing', () => Player.setBuffering(false));
   Player.videoEl.addEventListener('canplay', () => Player.setBuffering(false));
