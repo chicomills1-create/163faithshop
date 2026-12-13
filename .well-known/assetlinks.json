@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sixteen3.sanctuary",
+      "sha256_cert_fingerprints": [
+        "E0:10:CE:37:F6:7D:E9:1E:FC:D2:B0:2F:51:41:85:54:67:92:AE:76:49:3D:6D:D6:90:41:58:D0:C8:55:50:94",
+        "5C:10:40:E4:A4:E4:36:68:94:B8:D7:26:C2:D5:24:34:5B:31:91:BF:97:AF:5E:5C:85:CF:9D:01:CD:D5:9E:22"
+      ]
+    }
+  }
+]
