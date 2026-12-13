@@ -1194,7 +1194,7 @@ const GENRES = [
    no code change: a signing joins a sound with one line here plus
    its page record. Sounds with no assigned page-backed act are
    OPEN LANES and say so. */
-/* Sound families: the five retired shelf names live on as filter chips   above the sound grid. Each is a family mapping over GENRES sounds —   never a membership list; counts always come from soundActs. */const SOUND_FAMILIES = [  { slug: 'hip-hop', name: 'Hip-Hop', sounds: ['hip-hop-trap'] },  { slug: 'rnb-soul', name: 'R&B-Soul', sounds: ['rnb-neo-soul'] },  { slug: 'worship', name: 'Worship', sounds: ['worship'] },  { slug: 'choir-harmony', name: 'Choir & Harmony', sounds: ['gospel-choir'] },  { slug: 'roots-word', name: 'Roots & Word', sounds: ['spoken-word', 'jazz-blues', 'country-folk'] },];let soundFamilyFilter = null;let soundSectionPending = false;const SOUND_GRID_COUNT = 12;
+/* Sound families: the five retired shelf names live on as filter chips   above the sound grid. Each is a family mapping over GENRES sounds —   never a membership list; counts always come from soundActs. */const SOUND_FAMILIES = [  { slug: 'hip-hop', name: 'Hip-Hop', sounds: ['hip-hop-trap'] },  { slug: 'rnb-soul', name: 'R&B-Soul', sounds: ['rnb-neo-soul'] },  { slug: 'worship', name: 'Worship', sounds: ['worship'] },  { slug: 'choir-harmony', name: 'Choir & Harmony', sounds: ['gospel-choir'] },  { slug: 'roots-word', name: 'Roots & Word', sounds: ['spoken-word', 'jazz-blues', 'country-folk'] },];let soundFamilyFilter = null;let soundSectionPending = false;const SOUND_GRID_COUNT = 13;
 const SOUND_ACTS = {
   'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson', 'levi-hart'],
   'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'],
@@ -1557,6 +1557,22 @@ const CSS = `
 .rec-scard-play{margin-top:8px}
 .rec-scard-artist .rec-notplay{display:block;margin-top:8px}
 @media(max-width:480px){.rec-rail{grid-template-columns:repeat(2,1fr)}.rec-railcard img{height:132px}.rec-ap-art{border-radius:14px}}
+.rec-azfilter{margin-top:14px}
+.rec-azfilter input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--bone);padding:12px 14px;font-size:15px}
+.rec-azlist{margin-top:12px;border-top:1px solid var(--line)}
+.rec-azrow{display:flex;gap:12px;align-items:baseline;padding:11px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.rec-azrow b{color:var(--bone);font-size:15px}
+.rec-az-cat{color:var(--gold);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.rec-az-sound{margin-left:auto;color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:right}
+.rec-az-none{color:var(--mute);padding:16px 6px}
+.rec-railcard-index div{padding-top:22px}
+.rec-search{margin-top:18px}
+.rec-search-label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.rec-search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--bone);padding:13px 14px;font-size:15px}
+.rec-search-results{margin-top:8px}
+.rec-search-hit{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:6px;cursor:pointer;color:var(--bone)}
+.rec-search-hit span{color:var(--gold);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.rec-search-none{color:var(--mute);padding:8px 2px}
 /* ——— album pages (The One + 163 Faith Christmas, packet 2026-12-06) ——— */
 .rec-alb-card{display:grid;grid-template-columns:104px 1fr;gap:16px;border:1px solid var(--gold-dim);border-radius:18px;background:linear-gradient(150deg,#141003,#070707 70%);padding:16px;margin-top:14px;cursor:pointer}
 @media(min-width:760px){.rec-alb-card{grid-template-columns:150px 1fr;padding:20px}}
@@ -1698,7 +1714,7 @@ function soundCardHtml(g, i) {
     : (count ? 'Explore the sound <b>\u2197</b>' : 'Bring us this sound <b>\u2197</b>');
   return `
     <button type="button" class="rec-scard" data-genre-card="${i}" aria-pressed="${i === 0}" aria-label="Explore ${esc(g.n)}${count ? ` \u2014 ${count} artists on the roster` : ' \u2014 an open lane'}">
-      <img loading="lazy" src="${esc(g.art)}" alt="" onerror="this.remove()">
+      <img loading="lazy" src="${esc(g.art || '')}" alt="" onerror="this.remove()">
       <span class="shade"></span>
       <span class="num">SOUND ${String(i + 1).padStart(2, '0')}</span>
       ${chip}
@@ -1836,13 +1852,42 @@ function apReleaseHtml(rel) {
   </article>`;
 }
 
-function apRailHtml(page) {
-  const rest = pagesDoc.artists.filter((a) => a.slug !== page.slug);
-  return `<div class="rec-rail">${rest.map((a) => `
-    <article class="rec-railcard" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
+/* The act's primary sound: its SOUND_ACTS home that is not a
+   secondary membership (SOUND_SECONDARY names the exceptions). */
+function primarySoundOf(slug) {
+  for (const g of GENRES) {
+    const list = SOUND_ACTS[g.slug] || [];
+    if (list.includes(slug) && !(SOUND_SECONDARY[g.slug] || []).includes(slug)) return g;
+  }
+  return null;
+}
+
+function railCardHtml(a) {
+  return `
+    <article class="rec-railcard${frameClass(a)}" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
       <img loading="lazy" src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()">
       <div><b>${esc(a.name)}</b><span>${esc(a.catalog)}</span></div>
-    </article>`).join('')}</div>`;
+    </article>`;
+}
+
+/* The More-from-the-Label rail, capped (PACKET §2.3e): same-sound
+   siblings first (SOUND_ACTS list order), then playable-flagship
+   acts, then the rest in roster order — 24 cards, then the index
+   card. Per-page rail cost is constant at any roster size. */
+function apRailHtml(page) {
+  const g = primarySoundOf(page.slug);
+  const sibs = g ? soundActs(g).filter((s) => s !== page.slug) : [];
+  const sibSet = new Set(sibs);
+  const rest = pagesDoc.artists.filter((a) => a.slug !== page.slug && !sibSet.has(a.slug));
+  const playableFirst = (arr) => [...arr].sort((x, y) => (flagshipOf(y) ? 1 : 0) - (flagshipOf(x) ? 1 : 0));
+  const ordered = [
+    ...sibs.map((s) => pagesDoc.artists.find((a) => a.slug === s)).filter(Boolean),
+    ...playableFirst(rest),
+  ].slice(0, 24);
+  return `<div class="rec-rail">${ordered.map(railCardHtml).join('')}
+    <article class="rec-railcard rec-railcard-index" data-artists-index role="link" tabindex="0" aria-label="See everyone — the A–Z index">
+      <div><b>See everyone</b><span>The A–Z index →</span></div>
+    </article></div>`;
 }
 
 function artistPageHtml(page) {
@@ -1891,6 +1936,13 @@ function wirePageNav(root) {
     el.addEventListener('click', () => { location.hash = '#/records/' + el.dataset.artistPage; });
     if (el.getAttribute('role') === 'link') el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#/records/' + el.dataset.artistPage; }
+    });
+  });
+
+  root.querySelectorAll('[data-artists-index]').forEach((el) => {
+    el.addEventListener('click', () => { location.hash = '#/records/artists'; });
+    if (el.getAttribute('role') === 'link') el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#/records/artists'; }
     });
   });
 }
@@ -2203,6 +2255,91 @@ function renderSoundPage(root, { player } = {}, g) {
 
 
 
+
+/* ================= A–Z INDEX (the secondary find path) =================
+   Every act, one tap away, at text weight: name + catalog +
+   primary sound — no portraits, no cards, so the page costs the
+   same at 82 acts and at 301. Rendered from pagesDoc (already
+   loaded); the filter is a local substring match over the same
+   data — no search infrastructure. */
+function artistsIndexRowsHtml(filter) {
+  const q = String(filter || '').trim().toLowerCase();
+  const rows = [...pagesDoc.artists]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .filter((a) => !q || a.name.toLowerCase().includes(q));
+  if (!rows.length) return '<p class="rec-az-none">No artist by that name yet — the roster grows every wave.</p>';
+  return rows.map((a) => {
+    const g = primarySoundOf(a.slug);
+    return `
+      <article class="rec-azrow" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
+        <b>${esc(a.name)}</b><span class="rec-az-cat">${esc(a.catalog)}</span><span class="rec-az-sound">${esc(g ? g.n : '')}</span>
+      </article>`;
+  }).join('');
+}
+
+function artistsIndexHtml() {
+  return `
+    <button type="button" class="rec-back" data-back>← The Label</button>
+    <section class="rec-gview-head reveal" aria-label="Every artist, A to Z">
+      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
+      <h1>Every artist, A–Z</h1>
+      <p class="rec-gview-count">${pagesDoc.artists.length} artists on the roster</p>
+    </section>
+    <div class="rec-azfilter"><input id="rec-az-input" type="text" maxlength="60" placeholder="Filter by name…" aria-label="Filter artists by name"></div>
+    <div class="rec-azlist" id="rec-az-list">${artistsIndexRowsHtml('')}</div>
+    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
+}
+
+function renderArtistsIndex(root, { player } = {}) {
+  document.title = 'Every Artist A–Z — The Label — 163 Faith';
+  root.classList.add('rec');
+  root.innerHTML = artistsIndexHtml();
+  const back = root.querySelector('[data-back]');
+  if (back) back.addEventListener('click', () => { location.hash = '#/records'; });
+  const input = root.querySelector('#rec-az-input');
+  if (input) input.addEventListener('input', () => {
+    const list = root.querySelector('#rec-az-list');
+    if (list) { list.innerHTML = artistsIndexRowsHtml(input.value); wirePageNav(root); }
+  });
+  wirePageNav(root);
+  if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  window.__records = { ready: true, view: 'artists', pages: pagesDoc ? pagesDoc.artists.length : 0, acts: ACTS.length, releases: RELEASES.length, genres: GENRES.length };
+}
+
+
+/* ================= ARTIST SEARCH (the primary find path) =================
+   Live suggestions over pagesDoc.artists — every signed act,
+   playable or not-yet: presence-first means a name is findable
+   before its music lands. One tap on a suggestion goes straight
+   to the artist page. Same data the index reads; no search
+   infrastructure, no new store. */
+function artistSearchHtml() {
+  return `
+  <div class="rec-search reveal" id="rec-search">
+    <label class="rec-search-label" for="rec-search-input">Find an artist</label>
+    <input id="rec-search-input" type="text" maxlength="60" placeholder="Type a name — Miriam, Gideon, Of The Heavens…" aria-label="Find an artist by name" autocomplete="off">
+    <div class="rec-search-results" id="rec-search-results" aria-live="polite"></div>
+  </div>`;
+}
+
+function wireArtistSearch(root) {
+  const input = root.querySelector('#rec-search-input');
+  const box = root.querySelector('#rec-search-results');
+  if (!input || !box || !pagesDoc) return;
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { box.innerHTML = ''; return; }
+    const hits = pagesDoc.artists.filter((a) => a.name.toLowerCase().includes(q)).slice(0, 8);
+    box.innerHTML = hits.length
+      ? hits.map((a) => `
+      <button type="button" class="rec-search-hit" data-artist-page="${esc(a.slug)}">
+        <b>${esc(a.name)}</b><span>${esc(a.catalog)}</span>
+      </button>`).join('')
+      : '<p class="rec-search-none">No artist by that name yet — the roster grows every wave.</p>';
+    wirePageNav(root);
+  });
+}
+
 function wireGenreNav(root) {
   root.querySelectorAll('[data-genre-page]').forEach((el) => {
     el.addEventListener('click', () => { location.hash = '#/records/genre/' + el.dataset.genrePage; });
@@ -2253,6 +2390,9 @@ export async function render(root, { player } = {}) {
       return;
     }
   }
+  /* The A–Z index — #/records/artists. A reserved segment like
+     the others; no artist carries the slug. */
+  if (slug === 'artists' && !sub) { renderArtistsIndex(root, { player }); return; }
   const page = slug && pagesDoc ? pagesDoc.artists.find((a) => a.slug === slug) : null;
   if (page) { renderArtistPage(root, { player }, page); return; }
   await renderHub(root, { player });
@@ -2273,11 +2413,13 @@ async function renderHub(root, { player } = {}) {
       <button type="button" data-scrollto="rec-releases">The Albums</button>
       <button type="button" data-scrollto="rec-story">The Story</button>
       <button type="button" data-scrollto="rec-submit">Introduce Yourself</button>
+      <button type="button" data-artists-index>A–Z Index ↗</button>
       <a href="#/records/artists">A–Z Index ↗</a>
     </nav>
     ${heroHtml()}
     ${featuredHtml(ACTS.find(a => a.featured))}
-      <div class="rec-sechead reveal" id="rec-sound"><h2>Find your <em>sound.</em></h2></div>
+      ${artistSearchHtml()}
+    <div class="rec-sechead reveal" id="rec-sound"><h2>Find your <em>sound.</em></h2></div>
     ${soundHtml()}
     <div class="rec-sechead reveal" id="rec-releases"><span class="no">01 / The Albums</span><h2>The <em>albums.</em></h2><p>Every song this house makes lives on an album — tap one to open it. The songs are on the album&rsquo;s page, in order, ready to play.</p></div>
     ${albumCardsHtml()}
@@ -2295,10 +2437,13 @@ async function renderHub(root, { player } = {}) {
     const el = root.querySelector('#' + btn.dataset.scrollto);
     if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }));
+  root.querySelectorAll('[data-artists-index]').forEach((btn) => btn.addEventListener('click', () => { location.hash = '#/records/artists'; }));
+  }));
 
   /* Artist pages — a card tap opens the act's own page (the hash
      belongs to the router; this is navigation, not scrolling). */
   wirePageNav(root);
+  wireArtistSearch(root);
   wireAlbumNav(root);
   wireGenreNav(root);
    /* R-2: wire the hub card's play control (same house-player call as the artist page). */
