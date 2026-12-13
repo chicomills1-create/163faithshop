@@ -2438,8 +2438,7 @@ async function renderHub(root, { player } = {}) {
     if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }));
   root.querySelectorAll('[data-artists-index]').forEach((btn) => btn.addEventListener('click', () => { location.hash = '#/records/artists'; }));
-  }));
-
+  
   /* Artist pages — a card tap opens the act's own page (the hash
      belongs to the router; this is navigation, not scrolling). */
   wirePageNav(root);
