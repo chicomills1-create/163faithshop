@@ -826,7 +826,6 @@ Player.audio.addEventListener('waiting', () => Player.setBuffering(true));
 Player.audio.addEventListener('playing', () => Player.setBuffering(false));
 Player.audio.addEventListener('canplay', () => Player.setBuffering(false));
 /* The video engine's element carries the same transport wiring as the
-
    <audio> element — one face, three engines. */
 if (Player.videoEl) {
   Player.videoEl.addEventListener('play', () => Player.setPlayingUI(true));
