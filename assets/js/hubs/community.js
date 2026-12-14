@@ -2491,7 +2491,7 @@ function closeHtml() {
     <div class="bk-closeeb">16:3 FAITH PRESENTS</div>
     <p class="bk-closemani">Faith, Music, Stories, Scripture, Film, and Community — Gathered With Purpose.</p>
     <div class="bk-closecol"><div class="bk-closehead">16:3 FAITH</div>
-      <div class="bk-closelinks">${hub('home', 'Home')}${hub('home', 'Pastor Jeremy Mills')}${hub('read', 'Devotionals')}${hub('read', 'Bible')}${hub('watch', 'Movies')}${hub('listen', 'Sanctuary')}${hub('community', 'Community')}${view('groups', 'Groups')}${view('messages', 'Messages')}${hub('give', 'Give')}</div>
+      <div class="bk-closelinks">${hub('home', 'Home')}${hub('home', 'Pastor Jeremy Mills')}${hub('read', 'Devotionals')}${hub('read', 'Bible')}${hub('films', 'Films')}${hub('listen', 'Sanctuary')}${hub('community', 'Community')}${view('groups', 'Groups')}${view('messages', 'Messages')}${hub('give', 'Give')}</div>
     </div>
     <p class="bk-closeverse">“Commit thy works unto the LORD, and thy thoughts shall be established.”<span class="bk-closeattr">PROVERBS 16:3</span></p>
     <div class="bk-closelegal">16:3 FAITH © 2026</div>
