@@ -1190,14 +1190,14 @@ const ALBUMS = [
     title: 'Sing, O Heavens \u2014 Of The Heavens',
     docTitle: 'Sing, O Heavens \u2014 Of The Heavens \u2014 The Label \u2014 163 Faith',
     cover: 'assets/img/label/sing-o-heavens-cover.webp',
-    meta: '11 songs \u00b7 10 playable \u00b7 \u2117 2026 16:3 Faith Records',
-    hubLine: 'Of The Heavens\u2019 debut album \u2014 11 songs \u00b7 10 playable',
+    meta: '11 songs \u00b7 11 playable \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Of The Heavens\u2019 debut album \u2014 11 songs \u00b7 11 playable',
     hubAction: 'Open the album \u2197',
     aboutNo: 'The Album',
     playLabel: 'Play the album',
-    tracksBlurb: 'All eleven songs, in album order \u2014 one tap on a playable row and the album plays through from that song. The song still awaiting its final take stays listed, honestly, until it is chosen.',
-    /* Durations measured at landing from the banked masters (ffprobe, 2026-12-13, house rounding). Track 5 stays '' until its activation. */
-    durations: ['4:10', '3:33', '3:32', '2:56', '', '3:45', '3:38', '3:23', '2:52', '3:30', '3:50'],
+    tracksBlurb: 'All eleven songs, in album order \u2014 one tap on a row and the album plays through from that song.',
+    /* Durations measured at landing from the banked masters (ffprobe, 2026-12-13, house rounding). */
+    durations: ['4:10', '3:33', '3:32', '2:56', '3:24', '3:45', '3:38', '3:23', '2:52', '3:30', '3:50'],
     altDurations: [],
     pendingBookends: [
       { position: 'intro', title: 'Intro', artistName: 'Pastor Chico Mills \u2014 in his own voice', note: 'Spoken opening \u2014 the recording is still to come. This slot stays silent until the real recording is placed here; it is never filled with a generated voice.' },
