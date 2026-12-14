@@ -1712,7 +1712,7 @@ const CSS = `
 .rec-railcard span{display:block;margin-top:3px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .rec-scard-play{margin-top:8px}
 .rec-scard-artist .rec-notplay{display:block;margin-top:8px}
-@media(max-width:480px){.rec-rail{grid-template-columns:repeat(2,1fr)}.rec-railcard img{height:132px}.rec-ap-art{border-radius:14px}}
+@media(max-width:480px){.rec-rail{grid-template-columns:repeat(2,1fr)}.rec-railcard img{height:132px}.rec-railcard.tall img{height:244px}.rec-railcard.xtall img{height:304px}.rec-railcard.wide img{height:112px}.rec-railcard.tall .rec-frame{height:244px}.rec-railcard.xtall .rec-frame{height:304px}.rec-railcard.wide .rec-frame{height:112px}.rec-ap-art{border-radius:14px}}
 .rec-azfilter{margin-top:14px}
 .rec-azfilter input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--bone);padding:12px 14px;font-size:15px}
 .rec-azlist{margin-top:12px;border-top:1px solid var(--line)}
