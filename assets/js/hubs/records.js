@@ -119,9 +119,8 @@ const ACTS = [
         /* Approved one-line bio, verbatim from ARTIST.md. */
         bio: 'Malachi is an artist signed to 16:3 Faith Records — a herald\u2019s voice for the futuristic hip hop church, carrying the word in rap beside Amara Grace.',
       },
-      {
-      
-        name: 'Amara Grace',
+      {      
+      name: 'Amara Grace',
         role: 'Her voice',
         portrait: 'assets/img/label/amara-grace-portrait.webp',
          focus: '50% 25%',
