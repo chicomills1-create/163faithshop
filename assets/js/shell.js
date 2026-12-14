@@ -1882,11 +1882,11 @@ async function faLoad() {
   if (FA.data) return FA.data;
   if (!FA.loading) FA.loading = (async () => {
     const get = async (u) => { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch { return null; } };
-    const [watch, devo, meta, groups] = await Promise.all([
-      get('assets/data/watch.json'),
+    const [films, devo, meta, groups] = await Promise.all([
+      get('assets/data/films.json'),
       get('assets/data/read/devotionals.json'), get('assets/data/community/meta.json'),
       get('assets/data/community/groups.json')]);
-    FA.data = { watch, devo, meta, groups };
+    FA.data = { films, devo, meta, groups };
     return FA.data;
   })();
   return FA.loading;
@@ -1943,17 +1943,17 @@ async function faithAnswer(raw) {
   /* LABEL-ONLY TRANSITION: no outside-artist lookup — Faith Answers
      speaks for the music of this house's own label only (door answer below). */
 
-  /* Films — title match against the Watch catalog. */
-  const titles = d.watch?.titles || [];
+  /* Films — title match against the house Films catalog (every film ours). */
+  const titles = d.films?.films || [];
   const thit = titles.find((t) => low.includes(t.title.toLowerCase()))
     || (low.length >= 5 ? titles.find((t) => t.title.toLowerCase().includes(low)) : null);
-  if (thit) return show(`<b>${faEsc(thit.title)}</b>${thit.year ? ` (${thit.year})` : ''} is in the Watch hub${thit.door ? ` — ${faEsc(thit.door)}` : ''}.${thit.description ? ' ' + faEsc(String(thit.description).slice(0, 160)) : ''}`, 'watch');
+  if (thit) return show(`<b>${faEsc(thit.title)}</b> is a 16:3 Faith film${thit.state === 'playable' ? ' — playing now in the Films hub' : ` — ${faEsc(thit.progress || 'in production')}`}. ${faEsc(String(thit.logline || '').slice(0, 160))}`, 'films');
   /* Door-level answers. */
   if (/artist|music|song|listen|album/.test(low)) return show(`The music of this house is <b>16:3 Faith Records</b> — our own signed artists, and only them. Hear them on the Label page.`, 'records');
-  if (/film|movie|watch/.test(low)) return show(`The Watch hub carries <b>${titles.length} titles</b> — ask me about one by name.`, 'watch');
+  if (/film|movie|watch/.test(low)) return show(`The Films hub carries <b>${titles.length} films — every one made by this house</b>. Ask me about one by name.`, 'films');
   if (/give|donat|offering|tithe/.test(low)) return show('The Give hub carries the house\'s giving doors — every option, and the honesty line, stated there plainly.', 'give');
   if (/shop|store|buy|merch|shirt|hoodie/.test(low)) return show('The Shop hub carries the house\'s real products — every piece a real, fulfillable product.', 'shop');
-  return show('Faith Answers speaks only from this house\'s own shelves — the Watch catalog, the day\'s Word, and the family\'s counters — and that isn\'t on them. Try a film by name, "today\'s word", or the Community.');
+  return show('Faith Answers speaks only from this house\'s own shelves — the Films catalog, the day\'s Word, and the family\'s counters — and that isn\'t on them. Try a film by name, "today\'s word", or the Community.');
 }
 $('fa-form')?.addEventListener('submit', (e) => { e.preventDefault(); faithAnswer($('fa-input')?.value); });
 
