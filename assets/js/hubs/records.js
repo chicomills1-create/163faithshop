@@ -907,7 +907,7 @@ const RELEASES = [
  src: 'assets/audio/with-one-mouth-163FR-056.mp3',
  note: 'The close, a cappella — five voices, no instruments, one mouth glorifying God: the whole roster\'s unity, stated by the act whose form is unity itself.',
 },
-/* SING, O HEAVENS — the debut album (Of The Heavens, 163FR-360), inserted as one block at the TRUE END of RELEASES, in album order. One version per song — the locked album takes only. Track 5 is deliberately not playable: its take pick is still at the founder's ear. All album tracks ride the act/album catalog 163FR-360 per ai-artist-work/of-the-heavens/ALBUM.md. */
+/* SING, O HEAVENS — the debut album (Of The Heavens, 163FR-360), inserted as one block at the TRUE END of RELEASES, in album order. One version per song — the locked album takes only. All eleven tracks are playable: Track 5's main take (T2) was designated under the no-approval flow; its file landed in commit 3813844. All album tracks ride the act/album catalog 163FR-360 per ai-artist-work/of-the-heavens/ALBUM.md. */
 {
  catalog: '163FR-360',
  title: 'Sing, O Heavens',
@@ -954,9 +954,9 @@ const RELEASES = [
  artistName: 'Of The Heavens feat. Gideon Vale',
  kind: 'Album · "Sing, O Heavens" · Track 5',
  art: 'assets/img/label/of-the-heavens.webp',
- /* PENDING — FOUNDER TAKE PICK STILL OPEN. Activation is the one-line state/src replacement named in PACKET.md §7. Do not add a src before the chosen take is picked, banked, uploaded, and probed. */
- state: 'notyet', src: null,
- note: 'Still awaiting the final take pick — listed honestly, with no play control, until the chosen master is banked. 2 Chronicles 20:22: when they began to sing, the battle turned.',
+ state: 'playable',
+   src: 'assets/audio/when-we-began-to-sing-163FR-360.mp3',
+  note: 'The battle song — Gideon Vale's strings behind the duo. 2 Chronicles 20:22: when they began to sing, the battle turned.',
 },
 {
  catalog: '163FR-360',
