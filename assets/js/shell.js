@@ -55,7 +55,7 @@
    close() — the same lifecycle the old boolean repeat-one
    (G-03) had. Nothing is persisted to storage. */
 
-const HUB_ORDER = ['watch', 'read', 'pray', 'community', 'give', 'shop'];
+const HUB_ORDER = ['films', 'read', 'pray', 'community', 'give', 'shop'];
 const root = document.getElementById('hub-root');
 const loaded = new Map(); // hub name -> { module, loadedAt }
 
@@ -1451,7 +1451,7 @@ async function navigate(name) {
      surface of this house. Every #/listen route (hub, doors, artist
      pages; routeFromHash keeps only the first segment) -> records. */
   if (name === 'listen') name = 'records';
-  if (![...HUB_ORDER, 'home', 'people', 'pastor', 'signin', 'join', 'records'].includes(name)) name = 'home';
+  if (name === 'watch') { /* retired door — every old link lands on the house Films section */ const rest = window.location.hash.slice('#/watch'.length); history.replaceState(null, '', '#/films' + (rest && rest.startsWith('/') ? rest : '')); name = 'films'; } if (![...HUB_ORDER, 'home', 'people', 'pastor', 'signin', 'join', 'records'].includes(name)) name = 'home';
   const from = currentHub;
   /* The account page is a desk, not a chapter: no page-turn plane. */
   if (name === 'signin' || name === 'join') PageTurn.cancel();
