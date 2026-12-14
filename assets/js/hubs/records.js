@@ -1991,12 +1991,12 @@ function submitHtml() {
 
 function apReleaseHtml(rel) {
   const playable = !!(rel.play && rel.play.state === 'playable' && rel.play.src);
-  const state = playable
+  const state = rel.album ? `<span class="rec-alb-open">Open the album ↗</span>` : playable
     ? `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.play.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.billing)}"${rel.play.video ? ` data-play-video="${esc(rel.play.video)}"` : ''}>▶ Play</button>`
     : `<span class="rec-notplay"><span class="dot"></span>Not yet playable</span>
-    <p class="rec-notplay-note">${esc(rel.note || 'On paper in the 163FR catalog. A record plays here the moment its master is live on this site — the founder hears every master first.')}</p>`;
+    <p class="rec-notplay-note">${esc(rel.note || 'On paper in the 163FR catalog. Not yet playable — this release is still being finished.')}</p>`;
   return `
-  <article class="rec-rel reveal">
+  <article class="rec-rel reveal"${rel.album ? ` data-album-page="${esc(rel.album)}" role="link" tabindex="0" aria-label="Open ${esc(rel.title)} — its page"` : ''}>
     <img loading="lazy" src="${esc(rel.art)}" alt=""${frameStyle(rel)} onerror="this.remove()">
     <div>
       <div class="t">${esc(rel.title)}${rel.catalog ? `<span class="rec-cat">${esc(rel.catalog)}</span>` : ''}</div>
@@ -2134,6 +2134,7 @@ function renderArtistPage(root, { player } = {}, page) {
     }
   }
   wirePageNav(root);
+   wireAlbumNav(root);
   root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
     if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, video: btn.dataset.playVideo || null });
   }));
