@@ -377,7 +377,7 @@ const Player = {
     if (!show) { this.stageQueueRowsEl.innerHTML = ''; return; }
     const from = this.queueLabel || (this.current && this.current.sub) || '';
     const nextT = this.qIndex + 1 < this.queue.length ? this.queue[this.qIndex + 1] : null;
-    this.stageQueueLabelEl.textContent = nextT ? `Up next: ${nextT.title}` : (from ? `Up next — from ${from}` : 'Up next');
+    this.stageQueueLabelEl.hidden = !nextT; this.stageQueueLabelEl.textContent = nextT ? `Up next: ${nextT.title}` : (from ? `Up next — from ${from}` : 'Up next');
     this.stageQueueRowsEl.innerHTML = '';
     for (let i = this.qIndex; i < this.queue.length; i++) {
       const t = this.queue[i];
@@ -460,12 +460,12 @@ const Player = {
   },
   /* The queue inside the page: same rows, same label duty as the Stage
      panel (G-02) — "Up next — from <source>"; tapping a row jumps and
-     stays in the page. The toggle names the source even while closed. */
+     stays in the page. The toggle is hidden when the queue has no next track. */
   renderNpQueue() {
     const hasQ = this.queue.length > 0 && this.qIndex >= 0;
     const from = this.queueLabel || (this.current && this.current.sub) || '';
     const nextT = hasQ && this.qIndex + 1 < this.queue.length ? this.queue[this.qIndex + 1] : null;
-    this.npQueueToggleEl.hidden = !hasQ;
+    this.npQueueToggleEl.hidden = !hasQ || !nextT;
     this.npQueueToggleEl.textContent = nextT ? `Up next: ${nextT.title}` : (from ? `Up next — from ${from}` : 'Up next');
     this.npQueueToggleEl.setAttribute('aria-expanded', String(this.npQueueOpen));
     const show = this.npOpen && this.npQueueOpen && hasQ;
