@@ -35,7 +35,7 @@ const SHOP_TILE_IMG = 'https://files.cdn.printful.com/files/165/16596b1e990f2038
 const TILES = [
   { hub: 'people',    num: '01', name: 'THE PEOPLE', blurb: 'The Hall of Faith — their stories, words & films', film: 'assets/video/tile-people-loop.mp4', img: 'assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
  { hub: 'records',   num: '02', name: 'THE LABEL', blurb: '16:3 Faith Records — our own artists & releases', img: 'assets/img/label/malachi-amara-duo-cover-163.webp', alt: 'Malachi and Amara — 16:3 Faith Records duo cover' },
-  { hub: 'watch',     num: '03', name: 'WATCH',     blurb: 'Films, series & teachings',    film: 'assets/video/loop-watch.mp4', img: 'assets/img/home/tile-watch.webp',     alt: 'A singer performing into a microphone under a golden spotlight' },
+  { hub: 'films',     num: '03', name: 'FILMS',     blurb: '16:3 Faith Films — every film made by this house',    film: 'assets/video/loop-watch.mp4', img: 'assets/img/home/tile-watch.webp',     alt: 'A singer performing into a microphone under a golden spotlight' },
   { hub: 'read',      num: '05', name: 'READ',      blurb: 'Bible, devotionals & the book', film: 'assets/video/loop-read.mp4', img: 'assets/img/home/tile-read.webp',     alt: 'A young woman with long braids reading an open book in warm window light' },
   { hub: 'pray',      num: '06', name: 'PRAY',      blurb: 'The Prayer Room',              film: 'assets/video/tile-pray-loop.mp4', img: 'assets/img/home/tile-pray.webp',      alt: 'A young man in a black hoodie praying by a window, hands open in golden light' },
   { hub: 'community', num: '07', name: 'COMMUNITY', blurb: 'Feed, testimonies & members',  film: 'assets/video/loop-community.mp4', img: 'assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food' },
@@ -293,11 +293,11 @@ function pickTestimonies(feed) {
   const member = ts.filter((p) => !/^(official_|system_)/.test(p.authorId || ''));
   return [member[0] || ts[0] || null, member[1] || null];
 }
-function pickFilms(watch) {
-  const titles = watch?.titles || [];
-  const hero = titles.find((t) => t.id === watch?.heroId && t.poster) || null;
-  const ids = Array.isArray(watch?.featuredIds) ? watch.featuredIds : [];
-  const second = ids.map((id) => titles.find((t) => t.id === id)).find((t) => t && t.poster && t.id !== watch?.heroId) || null;
+function pickFilms(filmsData) {
+  const titles = (filmsData?.films || []).filter((t) => t.poster);
+  const hero = titles.find((t) => t.slug === 'jesus') || titles[0] || null;
+  
+  const second = titles.find((t) => t.state === 'playable' && t !== hero) || null;
   return [hero, second];
 }
 
@@ -387,15 +387,15 @@ function startSlider(box) {
    and the showcase row from the carried data. Runs after first paint;
    the hero slide is already on screen. */
 async function fillShowcase(sliderBox, showBox) {
-  const [devo, feed, watch] = await Promise.all([
+  const [devo, feed, films] = await Promise.all([
     fetchJSON('assets/data/read/devotionals.json').catch(() => null),
     fetchJSON('assets/data/community/feed.json').catch(() => null),
-    fetchJSON('assets/data/watch.json').catch(() => null),
+    fetchJSON('assets/data/films.json').catch(() => null),
   ]);
   if (!sliderBox.isConnected) return;
   const word = pickWord(devo);
   const [testimony, testimony2] = pickTestimonies(feed);
-  const [film, film2] = pickFilms(watch);
+  const [film, film2] = pickFilms(films);
 
   const slides = [];
   if (word) slides.push(slideEl({
@@ -410,8 +410,8 @@ async function fillShowcase(sliderBox, showBox) {
   }));
   if (film) slides.push(slideEl({
     img: film.poster, alt: `${film.title} — poster`,
-    kicker: 'Featured Film — Watch', head: esc(film.title),
-    line: excerpt(film.description, 150), cta: 'Open Watch', hub: 'watch',
+    kicker: 'Featured Film — 16:3 Faith Films', head: esc(film.title),
+    line: excerpt(film.logline, 150), cta: 'Open Films', hub: 'films',
   }));
   slides.forEach((s) => sliderBox.insertBefore(s, sliderBox.querySelector('.hslider-ui')));
   startSlider(sliderBox);
@@ -436,7 +436,7 @@ async function fillShowcase(sliderBox, showBox) {
         ${sub ? `<span class="showcard-sub">${esc(sub)}</span>` : ''}
       </span>
     </button>`;
-  if (film2) cards.push(card({ img: film2.poster, alt: `${film2.title} — poster`, chip: 'Watch', title: film2.title, sub: excerpt(film2.description, 90), hub: 'watch' }));
+  if (film2) cards.push(card({ img: film2.poster, alt: `${film2.title} — poster`, chip: 'Films', title: film2.title, sub: excerpt(film2.logline, 90), hub: 'films' }));
   if (testimony2) cards.push(card({ img: 'assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food', chip: 'Community', title: testimony2.authorName || 'From the wall', sub: excerpt(testimony2.body, 90), hub: 'community' }));
   if (word) cards.push(card({ img: 'assets/img/home/tile-read.webp', alt: 'A young woman with long braids reading an open book in warm window light', chip: 'Read', title: word.title, sub: `${word.reference} (KJV)`, hub: 'read' }));
   if (cards.length >= 2 && showBox.isConnected) {
