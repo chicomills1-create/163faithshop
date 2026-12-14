@@ -1698,6 +1698,13 @@ const CSS = `
 .rec-railcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);cursor:pointer;text-align:left}
 .rec-railcard:hover{border-color:var(--gold)}
 .rec-railcard img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}
+.rec-railcard.tall img{height:260px}
+.rec-railcard.xtall img{height:304px}
+.rec-railcard.wide img{height:128px}
+.rec-railcard.tall .rec-frame{height:260px}
+.rec-railcard.xtall .rec-frame{height:304px}
+.rec-railcard.wide .rec-frame{height:128px}
+.rec-railcard.tall .rec-frame img,.rec-railcard.xtall .rec-frame img,.rec-railcard.wide .rec-frame img{height:100%}
 .rec-railcard div{padding:10px 12px}
 .rec-railcard b{display:block;font-size:13px;color:var(--bone);line-height:1.3}
 .rec-railcard span{display:block;margin-top:3px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
