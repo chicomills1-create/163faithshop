@@ -3176,7 +3176,8 @@
      "src": "assets/audio/called-his-own-163FR-360.mp3"
     }
    },
-   {    "catalog": "163FR-360",
+   {
+      "catalog": "163FR-360",
     "title": "Sing, O Heavens",
           "album": "sing-o-heavens",
     "billing": "Of The Heavens",
