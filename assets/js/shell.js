@@ -1452,6 +1452,7 @@ async function navigate(name) {
      pages; routeFromHash keeps only the first segment) -> records. */
   if (name === 'listen') name = 'records';
   if (name === 'watch') { /* retired door — every old link lands on the house Films section */ const rest = window.location.hash.slice('#/watch'.length); history.replaceState(null, '', '#/films' + (rest && rest.startsWith('/') ? rest : '')); name = 'films'; } if (![...HUB_ORDER, 'home', 'people', 'pastor', 'signin', 'join', 'records'].includes(name)) name = 'home';
+  root.classList.remove('hub-wide');
   const from = currentHub;
   /* The account page is a desk, not a chapter: no page-turn plane. */
   if (name === 'signin' || name === 'join') PageTurn.cancel();
