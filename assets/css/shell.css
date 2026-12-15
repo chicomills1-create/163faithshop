@@ -436,6 +436,10 @@ a.gold-frame:hover,button.gold-frame:hover{transform:translateY(-3px)}
   box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 18px rgba(212,175,55,.22);cursor:pointer}
 #fg-btn:hover{box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 28px rgba(212,175,55,.4)}
 #fg-btn .fg-spark{color:var(--gold);font-size:14px}
+@media(max-width:860px){
+  #fg-btn{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;font-size:0}
+  #fg-btn .fg-spark{font-size:17px}
+}
 .fg-bubble{max-width:250px;background:var(--coal);border:1px solid var(--gold-dim);border-radius:14px;padding:12px 14px;
   font-size:13px;line-height:1.5;color:var(--bone);box-shadow:0 14px 34px rgba(0,0,0,.6)}
 .fg-bubble b{color:var(--gold-hi)}
