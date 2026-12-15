@@ -956,7 +956,7 @@ function railHtml() {
       ${hub('pray', '✛', 'Prayer Wall')}
       ${hub('give', '✚', 'Give')}
       ${hub('watch', '▶', 'Watch')}
-      ${hub('listen', '♪', 'The Label')}
+      ${hub('records', '♪', 'The Label')}
       ${hub('read', '✞', 'Read')}
     </nav>
     <div class="bk-quote"><div class="sc">“</div><p>Church is not just a building. It's who shows up for you when life gets loud.</p><span>THE 16:3 WAY.</span></div>
@@ -1060,7 +1060,7 @@ function sideHtml() {
       <div class="bk-disc"><div class="bk-dring">16:3</div></div>
       <button type="button" class="bk-track" data-hubgo="pray"><span class="no">01</span><span class="tt"><strong>THE PRAYER ROOM</strong><small>Bring what you carry.</small></span><span class="wv">▂▅▃▇▅▂</span></button>
       <button type="button" class="bk-track" data-view="room" data-room="testimonies"><span class="no">02</span><span class="tt"><strong>STILL STANDING</strong><small>Stories from the family.</small></span><span class="wv">▇▂▄▅▃▆</span></button>
-      <button type="button" class="bk-goldbtn" data-hubgo="listen">EXPLORE THE LABEL ↗</button></section>
+      <button type="button" class="bk-goldbtn" data-hubgo="records">EXPLORE THE LABEL ↗</button></section>
     <section class="panel bk-sidecard bk-praypanel"><div class="phead"><span class="eyebrow">YOUR PEOPLE NEED YOU</span><span class="x">✛</span></div><h3>PRAY WITH<br>SOMEBODY.</h3><p>You don't need the right words. Just show up with an open heart.</p><button type="button" class="bk-goldbtn" data-hubgo="pray">OPEN THE PRAYER WALL ↗</button></section>
     ${latestTestCardHtml()}
     ${suggestedGroupsCardHtml()}
@@ -2168,7 +2168,7 @@ function closeHtml() {
     <div class="bk-closeeb">16:3 FAITH PRESENTS</div>
     <p class="bk-closemani">Faith, Music, Stories, Scripture, Film, and Community — Gathered With Purpose.</p>
     <div class="bk-closecol"><div class="bk-closehead">16:3 FAITH</div>
-      <div class="bk-closelinks">${hub('home', 'Home')}${hub('home', 'Pastor Jeremy Mills')}${hub('read', 'Devotionals')}${hub('read', 'Bible')}${hub('watch', 'Movies')}${hub('listen', 'The Label')}${hub('community', 'Community')}${view('members', 'Directory')}<button type="button" class="bk-closelink" data-view="room" data-room="prayer">Prayer Room</button>${hub('give', 'Give')}</div>
+      <div class="bk-closelinks">${hub('home', 'Home')}${hub('home', 'Pastor Jeremy Mills')}${hub('read', 'Devotionals')}${hub('read', 'Bible')}${hub('watch', 'Movies')}${hub('records', 'The Label')}${hub('community', 'Community')}${view('members', 'Directory')}<button type="button" class="bk-closelink" data-view="room" data-room="prayer">Prayer Room</button>${hub('give', 'Give')}</div>
     </div>
     <p class="bk-closeverse">“Commit thy works unto the LORD, and thy thoughts shall be established.”<span class="bk-closeattr">PROVERBS 16:3</span></p>
     <div class="bk-closelegal">16:3 FAITH © 2026</div>
@@ -2936,7 +2936,7 @@ function tabBarEl() {
   d.className = 'bk-tabbar'; d.dataset.tabbar = '1';
   d.setAttribute('aria-label', 'Community phone tabs');
   const tab = (id, ico, label, on) => `<button type="button" class="bk-tab${on ? ' on' : ''}" data-tab="${id}"${on ? ' aria-current="page"' : ''}><span class="bk-tab-ico">${ico}</span>${label}</button>`;
-  d.innerHTML = tab('community', '⌂', 'Community', true) + tab('listen', '♪', 'Sanctuary') + tab('bible', '✞', 'Bible') + tab('devotional', '✧', 'Devotional') + tab('ask', '✦', 'Ask Faith');
+  d.innerHTML = tab('community', '⌂', 'Community', true) + tab('records', '♪', 'Sanctuary') + tab('bible', '✞', 'Bible') + tab('devotional', '✧', 'Devotional') + tab('ask', '✦', 'Ask Faith');
   d.addEventListener('click', (e) => {
     const b = e.target?.closest?.('[data-tab]'); if (!b) return;
     onTabTap(b.dataset.tab);
@@ -2944,7 +2944,7 @@ function tabBarEl() {
   tabBarNode = d; return d;
 }
 function onTabTap(id) {
-  if (id === 'listen') { goHub('listen'); return; }
+  if (id === 'records') { goHub('records'); return; }
   if (id === 'bible' || id === 'devotional') { goHub('read'); return; }
   if (id === 'ask') {
     const fa = document.getElementById('fa-input');
