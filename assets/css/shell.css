@@ -495,3 +495,8 @@ body.player-on #faithguide{bottom:calc(var(--bottombar-h) + var(--player-h) + 20
 .pt-rule{width:64px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 @keyframes pt-title{0%{opacity:0;transform:translateY(10px)}30%{opacity:0}45%{opacity:1;transform:none}62%{opacity:1}84%{opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.pt-plane,.pt-chapter{animation:none}}
+/* ===== READ POLISH P-S1 — the AI shelf, re-skinned (POLISH-PACKET 1.6) ===== */
+#faith-read-app .ai-shelf{border:1px solid var(--gold-dim);border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(212,175,55,.13),transparent 55%),var(--coal);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 46px rgba(212,175,55,.10);animation:fr-shelf-glow 5s ease-in-out infinite alternate}
+#faith-read-app .ai-shelf .ai-tag{background:linear-gradient(120deg,var(--gold-dim),var(--gold) 45%,var(--gold-hi));color:#141005;font-weight:700}
+@keyframes fr-shelf-glow{from{box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 34px rgba(212,175,55,.07)}to{box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 52px rgba(212,175,55,.14)}}
+@media(prefers-reduced-motion:reduce){#faith-read-app .ai-shelf{animation:none}}
