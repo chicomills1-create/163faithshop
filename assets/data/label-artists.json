@@ -3176,8 +3176,7 @@
      "src": "assets/audio/called-his-own-163FR-360.mp3"
     }
    },
-   {
-    "catalog": "163FR-360",
+   {    "catalog": "163FR-360",
     "title": "Sing, O Heavens",
           "album": "sing-o-heavens",
     "billing": "Of The Heavens",
@@ -3190,8 +3189,7 @@
     },
     "tracks": [
      {"n": 0, "title": "Intro", "bookend": "spoken — voiced by Pastor Chico Mills (the founder, their father), in his own voice; not a song"},
-     {"n": 1, "title": "Sing, O Heavens",
-          "album": "sing-o-heavens", "anchor": "Isaiah 49:13", "producer": "Rosin & Ivory"},
+     {"n": 1, "title": "Sing, O Heavens", "album": "sing-o-heavens", "anchor": "Isaiah 49:13", "producer": "Rosin & Ivory"},
      {"n": 2, "title": "He Will Joy Over Thee", "anchor": "Zephaniah 3:17", "producer": "Mother Hattie"},
      {"n": 3, "title": "Called His Own", "anchor": "1 John 3:1", "producer": "Mother Hattie", "note": "the lead single — also released as the single above"},
      {"n": 4, "title": "Having Done All, Stand", "anchor": "Ephesians 6:13", "producer": "Block Party"},
