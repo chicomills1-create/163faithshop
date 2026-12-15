@@ -4,62 +4,90 @@
   "source": "Built by build_data.mjs from ROSTER.md + DEBUT-SINGLE-*.md + ARTIST.md; Scripture injected from web/assets/data/read/chapters/kjv-1-1.json + kjv-43-3.json (byte-exact by construction). Play states are honest at build time: every release is notyet until a landing step flips its play field on verified served audio.",
   "artists": [
     {
-      "slug": "malachi-amara",
-      "name": "Malachi & Amara Grace",
-      "catalog": "The founding act",
-      "lane": "His verses · her voice",
-      "portrait": "assets/img/label/malachi-amara-duo-cover-163.webp",
-      "bio": "Malachi & Amara Grace — his verses, her voice, one anthem: the 16:3 sound, on 16:3 Faith Records.",
-      "identity": "The founding act of 16:3 Faith Records — his verses, her voice, one anthem.",
-      "story": "The founding act of 16:3 Faith Records. His verses, her voice — one anthem: the 16:3 sound, made in this house. Malachi carries the word in rap; Amara Grace carries the hooks and the choruses; together they carry the sound this label was built on. Their story is this house’s story — told that way, and no other way.",
-      "sound": "His verses in rap, her warm alto on the hooks and choruses — the 16:3 anthem sound, congregational clarity first, every word intelligible on a phone speaker.",
-      "scripture": {
-        "ref": "John 3:16",
-        "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
-        "translation": "KJV"
+      "slug": "malachi",
+    "name": "Malachi",
+    "catalog": "163FR-001",
+    "lane": "His verses — a herald’s voice, carrying the word in rap",
+    "portrait": "assets/img/label/malachi-portrait.webp",
+    "focus": "20%",
+    "bio": "Malachi is an artist signed to 16:3 Faith Records — a herald’s voice for the futuristic hip hop church, carrying the word in rap.",
+    "identity": "An artist signed to 16:3 Faith Records — a herald’s voice for the futuristic hip hop church.",
+    "story": "Malachi carries the word in rap — his verses are half of the sound this label was built on. His story is this house’s story — told that way, and no other way.",
+    "sound": "His verses in rap — the 16:3 anthem sound, congregational clarity first, every word intelligible on a phone speaker.",
+    "scripture": {
+      "ref": "John 3:16",
+      "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+      "translation": "KJV"
+    },
+    "releases": [
+      {
+        "catalog": null,
+        "title": "16:3 (God So Loved)",
+        "billing": "Malachi feat. Amara Grace",
+        "kind": "Single · 1 track",
+        "art": "assets/img/label/malachi-amara-duo-cover-163.webp",
+        "note": "Malachi’s single — his verses, Amara on the hook. Its Listen release lands first; the moment that audio is live on this site, this page plays it too.",
+        "play": {
+          "state": "playable",
+          "src": "assets/audio/16-3-god-so-loved-163FR-001.mp3"
+        }
       },
-      "members": [
-        {
-          "name": "Malachi",
-          "role": "His verses",
-          "portrait": "assets/img/label/malachi-portrait.webp",
-          "focus": "20%",
-          "bio": "Malachi is an artist signed to 16:3 Faith Records — a herald’s voice for the futuristic hip hop church, carrying the word in rap beside Amara Grace."
-        },
-        {
-          "name": "Amara Grace",
-          "role": "Her voice",
-          "portrait": "assets/img/label/amara-grace-portrait.webp",
-          "focus": "25%",
-          "bio": "Amara Grace is an artist signed to 16:3 Faith Records — a voice for the futuristic hip hop church, carrying the 16:3 sound."
+      {
+        "catalog": null,
+        "title": "16:3 (God So Loved) — Malachi Solo",
+        "billing": "Malachi Reed",
+        "kind": "Single · 1 track",
+        "art": "assets/img/label/malachi-portrait.webp",
+        "note": "Malachi carries the house song alone.",
+        "play": {
+          "state": "playable",
+          "src": "assets/audio/god-so-loved-malachi-solo.mp3"
         }
-      ],
-      "releases": [
-        {
-          "catalog": null,
-          "title": "16:3 (God So Loved)",
-          "billing": "Malachi feat. Amara Grace",
-          "kind": "Single · 1 track",
-          "art": "assets/img/label/malachi-amara-duo-cover-163.webp",
-          "note": "Malachi’s single — his verses, Amara on the hook. Its Listen release lands first; the moment that audio is live on this site, this page plays it too.",
-          "play": {
-            "state": "playable",
-            "src": "assets/audio/16-3-god-so-loved-163FR-001.mp3"
-          }
-        },
-        {
-          "catalog": null,
-          "title": "16:3 (God So Loved)",
-          "billing": "Malachi Reed & Amara Grace",
-          "kind": "Album · \"The One\"",
-          "art": "assets/img/label/malachi-amara-duo-cover-163.webp",
-          "note": "The founding song, sung together — from the album \"The One\".",
-          "play": {
-            "state": "playable",
-            "src": "assets/audio/god-so-loved-the-one-duet.mp3"
-          }
+      }
+    ]
+  },
+  {
+    "slug": "amara-grace",
+    "name": "Amara Grace",
+    "catalog": "163FR-026",
+    "lane": "Her voice — a warm alto on the hooks and the choruses",
+    "portrait": "assets/img/label/amara-grace-portrait.webp",
+    "focus": "25%",
+    "bio": "Amara Grace is an artist signed to 16:3 Faith Records — a voice for the futuristic hip hop church, carrying the 16:3 sound.",
+    "identity": "An artist signed to 16:3 Faith Records — a warm alto on the hooks and the choruses, carrying the 16:3 sound.",
+    "story": "Amara Grace carries the hooks and the choruses — her voice is half of the sound this label was built on. Her story is this house’s story — told that way, and no other way.",
+    "sound": "Her warm alto on the hooks and the choruses — the 16:3 anthem sound, congregational clarity first, every word intelligible on a phone speaker.",
+    "scripture": {
+      "ref": "John 3:16",
+      "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+      "translation": "KJV"
+    },
+    "releases": [
+      {
+        "catalog": "163FR-026",
+        "title": "16:3 (God So Loved)",
+        "billing": "Amara Grace",
+        "kind": "Single · 1 track",
+        "art": "assets/img/label/amara-grace-portrait.webp",
+        "note": "Her solo record of the song that named the house.",
+        "play": {
+          "state": "playable",
+          "src": "assets/audio/god-so-loved-amara-163FR-026.mp3"
         }
-      ]
+      },
+      {
+        "catalog": null,
+        "title": "16:3 (God So Loved) — Amara Solo",
+        "billing": "Amara Grace",
+        "kind": "Single · 1 track",
+        "art": "assets/img/label/amara-grace-portrait.webp",
+        "note": "Amara carries the house song alone.",
+        "play": {
+          "state": "playable",
+          "src": "assets/audio/god-so-loved-amara-solo.mp3"
+        }
+      }
+    ]
     },
     {
       "slug": "miriam-shiloh",
