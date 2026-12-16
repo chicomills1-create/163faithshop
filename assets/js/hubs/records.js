@@ -26,11 +26,12 @@
      film). The old card that billed the duo song as 163FR-001 is
      corrected per the FOUNDER RULINGS 2026-11-28 in ROSTER.md.
    - THE SOUNDS: the 16 genre tiles are DEMOTED from a wall of boxes
-     to one refined list — tap a row, read its vision in the detail
-     panel, pitch it into the introduction form with the lane chosen.
-     The door's behavior is the landed door's behavior, unchanged:
-     select → detail → pitch prefills the form's genre select and
-     scrolls to it; the form prepares a mailto to hello@163faith.com
+     to one refined list — tap a card for a sound with a roster shelf
+     and the shelf's genre view opens. (The detail panel that sat
+     under the grid was removed 2026-12-15, founder order: it
+     re-listed the first sound a second time.) The introduction
+     form carries its own sound select; the form prepares a mailto
+     to hello@163faith.com
      in the visitor's own email app. Nothing is uploaded, stored, or
      sent by this page, and the copy promises no A&R review, signing,
      or response.
@@ -1443,7 +1444,7 @@ const CSS = `
 .rec-subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .rec-subnav button,.rec-subnav a{background:none;border:1px solid var(--line);text-decoration:none;color:var(--bone);border-radius:999px;padding:8px 15px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .rec-subnav button:hover,.rec-subnav a:hover{border-color:var(--gold);color:var(--gold-hi)}
-.rec-subnav button:focus-visible,.rec-sound-row:focus-visible,.rec-genre-pitch:focus-visible,.rec-formwrap input:focus-visible,.rec-formwrap select:focus-visible,.rec-formwrap textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rec-subnav button:focus-visible,.rec-sound-row:focus-visible,.rec-formwrap input:focus-visible,.rec-formwrap select:focus-visible,.rec-formwrap textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* ——— HERO: the Seal, centered ——— */
 .rec-hero{position:relative;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;margin-top:16px;background:radial-gradient(ellipse at 50% -10%,rgba(212,175,55,.14),rgba(5,5,5,0) 55%),linear-gradient(170deg,#171106,#070707 70%);padding:0;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 46px rgba(212,175,55,.10)}
 .rec-hero-stage{position:relative;overflow:hidden;background:#070707;aspect-ratio:16/9;text-align:left}
@@ -1553,7 +1554,7 @@ const CSS = `
 .rec-rel .credits{color:var(--mute);font-size:12.5px;margin-top:10px;letter-spacing:.04em}
 .rec-rel .state{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .rec-cat{display:inline-block;font-size:10px;letter-spacing:.22em;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:3px 9px;font-weight:700;vertical-align:2px;margin-left:8px}
-/* ——— THE SOUNDS: one refined list, one detail panel ——— */
+/* ——— THE SOUNDS: one refined list ——— */
 /* ——— THE SOUNDS GRID (2026-12-10): cinematic image cards ——— */
 .rec-sgrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
 @media(min-width:820px){.rec-sgrid{grid-template-columns:repeat(2,1fr);gap:18px}}
@@ -1601,15 +1602,6 @@ const CSS = `
 .rec-sound-mini{font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--mute);flex:none}
 @media(max-width:560px){.rec-sound-mini{display:none}.rec-sound-num{width:52px}}
 .rec-sound-row .arr{color:var(--gold);font-size:17px;flex:none}
-.rec-genre-detail{margin-top:12px;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;background:var(--coal);display:grid;grid-template-columns:1fr;gap:12px;padding:20px}
-@media(min-width:820px){.rec-genre-detail{grid-template-columns:120px 1fr auto;align-items:center;gap:24px}}
-.rec-genre-detail-index{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}
-.rec-genre-detail h4{font-family:var(--loud);text-transform:uppercase;font-size:clamp(28px,5.4vw,38px);line-height:1;color:var(--bone);margin:0}
-.rec-genre-detail p{font-size:14px;color:var(--mute);line-height:1.6;margin-top:7px;max-width:56ch}
-.rec-genre-pitch{background:none;border:1px solid var(--gold-dim);color:var(--bone);border-radius:999px;padding:13px 18px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
-.rec-genre-pitch span{color:var(--gold)}
-.rec-genre-pitch:hover{background:var(--gold);color:#0a0a0a}
-.rec-genre-pitch:hover span{color:#0a0a0a}
 /* ——— BY SOUND: the genre poster grid ———
    Founder re-spec (2026-12-09): "a grid, with genre cards that
    look awesome." Each card is a poster for its sound: the shelf's
@@ -1875,7 +1867,7 @@ function frameStyle(x) {
    
 function stateHtml(rel) {
      if (rel.state === 'playable' && rel.src) {
-          return `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.artistName)}"${rel.video ? ` data-play-video="${esc(rel.video)}"` : ''}>▶ Play</button>`;
+          return `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.artistName)}" data-play-cover="${esc(rel.art)}"${rel.video ? ` data-play-video="${esc(rel.video)}"` : ''}>▶ Play</button>`;
      }
   const label = rel.state === 'coming' ? 'Arrives with the film' : 'Not yet playable';
   return `<span class="rec-notplay"><span class="dot"></span>${label}</span>
@@ -1931,7 +1923,6 @@ function familyChipsHtml() {
 }
 
 function soundHtml() {
-  const g0 = GENRES[0];
   const family = SOUND_FAMILIES.find((f) => f.slug === soundFamilyFilter);  const visibleGenres = family ? GENRES.filter((g) => family.sounds.includes(g.slug)) : GENRES;  const gridGenres = visibleGenres.filter((g) => GENRES.indexOf(g) < SOUND_GRID_COUNT);
   const moreGenres = visibleGenres.filter((g) => GENRES.indexOf(g) >= SOUND_GRID_COUNT);
   return `
@@ -1958,11 +1949,7 @@ function soundHtml() {
       <span class="arr">\u2197</span>
     </button>`).join('')}
   </div>
-  <div class="rec-genre-detail" id="rec-genre-detail" aria-live="polite">
-    <div class="rec-genre-detail-index" id="rec-genre-detail-index">SOUND 01 / ${GENRES.length}</div>
-    <div><h4 id="rec-genre-detail-title">${esc(g0.n)}</h4><p id="rec-genre-detail-copy">${esc(g0.description)}</p></div>
-    <button type="button" class="rec-genre-pitch" id="rec-genre-pitch">Bring us this sound <span>\u2197</span></button>
-  </div>`;
+  `;
 }
 
 function breakHtml() {
@@ -2029,10 +2016,10 @@ function submitHtml() {
    imprint), the portrait hero, the releases sequenced as the core,
    the story below, and a closing rail of fellow acts. */
 
-function apReleaseHtml(rel) {
+function apReleaseHtml(rel, artistArt) {
   const playable = !!(rel.play && rel.play.state === 'playable' && rel.play.src);
   const state = rel.album ? `<span class="rec-alb-open">Open the album ↗</span>` : playable
-    ? `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.play.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.billing)}"${rel.play.video ? ` data-play-video="${esc(rel.play.video)}"` : ''}>▶ Play</button>`
+    ? `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.play.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.billing)}" data-play-cover="${esc(rel.art)}"${artistArt ? ` data-play-artist-art="${esc(artistArt)}"` : ''}${rel.play.video ? ` data-play-video="${esc(rel.play.video)}"` : ''}>▶ Play</button>`
     : `<span class="rec-notplay"><span class="dot"></span>Not yet playable</span>
     <p class="rec-notplay-note">${esc(rel.note || 'On paper in the 163FR catalog. A record plays here the moment its master is live on this site.')}</p>`;
   return `
@@ -2112,7 +2099,7 @@ function artistPageHtml(page) {
       <p class="rec-ap-bio">${esc(page.bio)}</p>
     </section>
     <div class="rec-sechead reveal"><span class="no">The Records</span><h2>The <em>records.</em></h2><p>Filed in order, states stated plainly — a record plays here when its master is live, and not a moment before.</p></div>
-    <div>${page.releases.map(apReleaseHtml).join('')}</div>
+    <div>${page.releases.map((rel) => apReleaseHtml(rel, page.portrait)).join('')}</div>
     <div class="rec-sechead reveal"><span class="no">The Story</span><h2>Who <em>they are.</em></h2></div>
     <div class="rec-ap-story reveal">
       <p class="lead">${esc(page.identity)}</p>
@@ -2176,7 +2163,7 @@ function renderArtistPage(root, { player } = {}, page) {
   wirePageNav(root);
   wireAlbumNav(root);
   root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
-    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, video: btn.dataset.playVideo || null });
+    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: btn.dataset.playCover || null, artistArt: btn.dataset.playArtistArt || null, video: btn.dataset.playVideo || null });
   }));
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   window.__records = {
@@ -2276,7 +2263,7 @@ function legacyDuoPageHtml() {
       <p class="rec-ap-bio">Their joint records stand below, exactly as filed — and each of them stands on the roster in their own right: <a href="#/records/malachi" data-artist-page="malachi">Malachi ↗</a> · <a href="#/records/amara-grace" data-artist-page="amara-grace">Amara Grace ↗</a></p>
     </section>
     <div class="rec-sechead reveal"><span class="no">The Records</span><h2>The <em>records.</em></h2><p>Their records together, billed exactly as filed — a record plays here when its master is live, and not a moment before.</p></div>
-    <div>${legacyDuoReleases().map(apReleaseHtml).join('')}</div>
+    <div>${legacyDuoReleases().map((rel) => apReleaseHtml(rel, page.portrait)).join('')}</div>
     <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
 }
 
@@ -2289,7 +2276,7 @@ function renderLegacyDuoPage(root, { player } = {}) {
   wirePageNav(root);
   wireAlbumNav(root);
   root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
-    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, video: btn.dataset.playVideo || null });
+    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: btn.dataset.playCover || null, artistArt: btn.dataset.playArtistArt || null, video: btn.dataset.playVideo || null });
   }));
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   window.__records = {
@@ -2325,7 +2312,7 @@ function albumTrackHtml(album, row, i) {
   const dur = album.durations && album.durations[i] ? album.durations[i] : '';
   const altDur = row.alt && album.altDurations && album.altDurations[i] ? ` \u00b7 ${album.altDurations[i]}` : '';
   const altBtn = row.alt && row.alt.state === 'playable' && row.alt.src
-    ? `<button type="button" class="rec-alb-altbtn rec-pl-v2" data-play-src="${esc(row.alt.src)}" data-play-title="${esc(row.alt.title)}" data-play-sub="${esc(row.alt.artistName)}"${row.alt.video ? ` data-play-video="${esc(row.alt.video)}"` : ''}>\u25b6 V2${altDur}</button>`
+    ? `<button type="button" class="rec-alb-altbtn rec-pl-v2" data-play-src="${esc(row.alt.src)}" data-play-title="${esc(row.alt.title)}" data-play-sub="${esc(row.alt.artistName)}" data-play-cover="${esc(album.cover)}"${row.alt.video ? ` data-play-video="${esc(row.alt.video)}"` : ''}>\u25b6 V2${altDur}</button>`
     : '';
   /* MUSIC VIDEO marker (2026-12-08): a small gold chip, shown only
      when this song carries a video on either take — no marker, no
@@ -2376,7 +2363,7 @@ function albumPageHtml(album) {
       <p class="rec-alb-eyebrow">${esc(album.eyebrow)}</p>
       <h1 class="rec-ap-name">${esc(album.name)}</h1>
       <p class="rec-ap-lane">${esc(album.meta)}</p>
-      ${first && first.state === 'playable' && first.src ? `<div class="rec-alb-playwrap"><button type="button" class="rec-playbtn rec-alb-playall" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}"${first.video ? ` data-play-video="${esc(first.video)}"` : ''}>\u25b6 ${esc(album.playLabel)}</button></div>` : ''}
+      ${first && first.state === 'playable' && first.src ? `<div class="rec-alb-playwrap"><button type="button" class="rec-playbtn rec-alb-playall" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}" data-play-cover="${esc(album.cover)}"${first.video ? ` data-play-video="${esc(first.video)}"` : ''}>\u25b6 ${esc(album.playLabel)}</button></div>` : ''}
     </section>
     <div class="rec-pl-list">${albumBookendsHtml(album, 'intro')}${rows.map((row, i) => albumTrackHtml(album, row, i)).join('')}${albumBookendsHtml(album, 'outro')}</div>
     <div class="rec-ap-story reveal"><p>${esc(album.credits)}</p></div>
@@ -2462,7 +2449,7 @@ function albumCardHtml(album) {
       <div class="t">${esc(album.title)}</div>
       <div class="a">${esc(album.hubLine)}</div>
       <div class="alb-actions">
-        ${first && first.state === 'playable' && first.src ? `<button type="button" class="rec-playbtn" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}"${first.video ? ` data-play-video="${esc(first.video)}"` : ''}>\u25b6 Play</button>` : ''}
+        ${first && first.state === 'playable' && first.src ? `<button type="button" class="rec-playbtn" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}" data-play-cover="${esc(album.cover)}"${first.video ? ` data-play-video="${esc(first.video)}"` : ''}>\u25b6 Play</button>` : ''}
         <span class="rec-alb-open">${esc(album.hubAction)}</span>
       </div>
     </div>
@@ -2498,7 +2485,7 @@ function wireAlbumNav(root) {
    act appears the moment its page record exists. */
 function flagshipOf(page) {
   const rel = (page.releases || []).find((r) => r.play && r.play.state === 'playable' && r.play.src);
-  return rel ? { src: rel.play.src, title: rel.title, sub: rel.billing || page.name } : null;
+  return rel ? { src: rel.play.src, title: rel.title, sub: rel.billing || page.name, art: rel.art } : null;
 }
 
 /* ================= SOUND VIEWS (genre-first) =================
@@ -2517,7 +2504,7 @@ function soundArtistCardHtml(page) {
     <img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)} onerror="this.remove()">
     <div><b>${esc(page.name)}</b><span>${esc(page.catalog)}</span>
     ${flag
-      ? `<button type="button" class="rec-playbtn rec-scard-play" data-play-src="${esc(flag.src)}" data-play-title="${esc(flag.title)}" data-play-sub="${esc(flag.sub)}">▶ Play — &ldquo;${esc(flag.title)}&rdquo;</button>`
+      ? `<button type="button" class="rec-playbtn rec-scard-play" data-play-src="${esc(flag.src)}" data-play-title="${esc(flag.title)}" data-play-sub="${esc(flag.sub)}" data-play-cover="${esc(flag.art)}" data-play-artist-art="${esc(page.portrait)}">▶ Play — &ldquo;${esc(flag.title)}&rdquo;</button>`
       : `<span class="rec-notplay"><span class="dot"></span>Not yet playable</span>`}
     </div>
   </article>`;
@@ -2565,7 +2552,7 @@ function renderSoundPage(root, { player } = {}, g) {
     });
   });
   root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
-    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
+    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: btn.dataset.playCover || null, artistArt: btn.dataset.playArtistArt || null });
   }));
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   window.__records = {
@@ -2696,7 +2683,7 @@ export async function render(root, { player } = {}) {
      segment is a reserved namespace of its own, checked before the
      artist lookup like the others; membership is soundActs(), so
      an unpopulated sound never opens a view — it falls through to
-     the hub, where its card keeps the select + detail behavior. */
+     the hub, where its card keeps the select behavior. */
   if (slug === 'sound' && sub) {
     const g = GENRES.find((x) => x.slug === sub);
     if (g && soundActs(g).length) { renderSoundPage(root, { player }, g); return; }
@@ -2746,7 +2733,6 @@ async function renderHub(root, { player } = {}) {
       <button type="button" data-scrollto="rec-story">The Story</button>
       <button type="button" data-scrollto="rec-submit">Introduce Yourself</button>
       <button type="button" data-artists-index>A–Z Index ↗</button>
-      <a href="#/records/artists">A–Z Index ↗</a>
     </nav>
     ${heroHtml()}
     <div class="rec-sechead rec-sechead--split reveal" id="rec-roster"><span class="no">02 / The Roster</span><h2>The <em>roster.</em></h2><p>Every artist signed to 16:3 Faith Records, in one place — search a name below, or take the A–Z index for the whole house.</p></div>
@@ -2779,35 +2765,27 @@ async function renderHub(root, { player } = {}) {
   wireGenreNav(root);
    /* R-2: wire the hub card's play control (same house-player call as the artist page). */
    root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
-        if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, video: btn.dataset.playVideo || null });
+        if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: btn.dataset.playCover || null, artistArt: btn.dataset.playArtistArt || null, video: btn.dataset.playVideo || null });
    }));
 
-  /* The sounds door — upgraded 2026-12-10 to the image grid. The
-     landed door's core behavior is unchanged: select a sound, read
-     its vision in the detail panel, pitch it straight into the
-     introduction form with the lane already chosen. The grid adds:
-     a card for a sound with a roster shelf deep-links to that
-     shelf's genre view (the genre-cards route — until that packet
-     lands, the router's unknown-slug fall-through returns the hub,
-     no dead end); an open-lane card selects + scrolls to the
-     detail panel where the pitch lives. Returning from a shelf
-     view re-selects the sound via a spent-on-use marker. */
+  /* The sounds door — upgraded 2026-12-10 to the image grid. A card
+     for a sound with a roster shelf deep-links to that shelf's genre
+     view (the genre-cards route — until that packet lands, the
+     router's unknown-slug fall-through returns the hub, no dead
+     end); an open-lane card simply selects — that lane is pitched
+     from the introduction form's own sound select. (The detail
+     panel that sat under the grid was removed 2026-12-15, founder
+     order — it re-listed the first sound a second time.) Returning
+     from a shelf view re-selects the sound via a spent-on-use
+     marker. */
   let selectedGenre = 0;
   const grid = root.querySelector('#rec-genre-grid');
   const moreList = root.querySelector('#rec-genre-more');
-  const detail = root.querySelector('#rec-genre-detail');
-  const dTitle = root.querySelector('#rec-genre-detail-title');
-  const dCopy = root.querySelector('#rec-genre-detail-copy');
-  const dIndex = root.querySelector('#rec-genre-detail-index');
   function selectGenre(i) {
     selectedGenre = i;
     const g = GENRES[i];
     if (grid) grid.querySelectorAll('[data-genre-card]').forEach((b) => b.setAttribute('aria-pressed', String(i === +b.dataset.genreCard)));
     if (moreList) moreList.querySelectorAll('.rec-sound-row').forEach((b) => b.setAttribute('aria-pressed', String(i === +b.dataset.genre)));
-    if (dTitle) dTitle.textContent = g.n;
-    if (dCopy) dCopy.textContent = g.description;
-    if (dIndex) dIndex.textContent = 'SOUND ' + String(i + 1).padStart(2, '0') + ' / ' + GENRES.length;
-    if (detail) detail.style.borderLeftColor = g.accent;
   }
   if (grid) grid.querySelectorAll('[data-genre-card]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -2817,8 +2795,6 @@ async function renderHub(root, { player } = {}) {
       if (soundActs(g).length) {
         try { sessionStorage.setItem('rec-sound-return', String(i)); } catch { /* private mode: return lands at hub top */ }
         location.hash = '#/records/sound/' + g.slug;
-      } else if (detail) {
-        detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
       }
     }));
   if (moreList) moreList.querySelectorAll('.rec-sound-row').forEach((b) =>
@@ -2829,8 +2805,6 @@ async function renderHub(root, { player } = {}) {
       if (soundActs(g).length) {
         try { sessionStorage.setItem('rec-sound-return', String(i)); } catch { /* private mode: return lands at hub top */ }
         location.hash = '#/records/sound/' + g.slug;
-      } else if (detail) {
-        detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
       }
     }));
 
@@ -2854,8 +2828,6 @@ async function renderHub(root, { player } = {}) {
     if (card) {
       card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
       if (!reduced) { card.classList.remove('pulse'); void card.offsetWidth; card.classList.add('pulse'); }
-    } else if (detail) {
-      detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
     }
   }
   const moodFind = root.querySelector('#rec-mood-find');
@@ -2896,15 +2868,6 @@ async function renderHub(root, { player } = {}) {
       }
     }
   } catch { /* private mode: no restore, hub renders as usual */ }
-  const genreSel = root.querySelector('#recf-genre');
-  const pitch = root.querySelector('#rec-genre-pitch');
-  if (pitch) pitch.addEventListener('click', () => {
-    if (genreSel) genreSel.value = GENRES[selectedGenre].select;
-    const target = root.querySelector('#rec-submit');
-    if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    const status = root.querySelector('#rec-form-status');
-    if (status) status.textContent = 'Your sound is set to ' + GENRES[selectedGenre].select + ' — now tell us who you are.';
-  });
 
   /* Submissions — the landed mechanism, honestly labeled: the form
      prepares a mailto to hello@163faith.com in the visitor's own
