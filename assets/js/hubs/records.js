@@ -1271,12 +1271,12 @@ const ARTIST_DATA_URL = 'assets/data/label-artists.json';
 let pagesDoc = null;
 let pagesTried = false;
 async function loadArtistPages() {
-  if (pagesTried) return pagesDoc;
+  if (pagesDoc) return pagesDoc;
   pagesTried = true;
   try {
-    const r = await fetch(ARTIST_DATA_URL);
+    const r = await fetch(ARTIST_DATA_URL).catch(() => fetch('/assets/data/label-artists.json?retry=' + Date.now(), { cache: 'no-store' }));
     if (!r.ok) throw new Error('label artists ' + r.status);
-    pagesDoc = await r.json();
+    pagesDoc = await r.json().catch(async () => { const r2 = await fetch('/assets/data/label-artists.json?retry=' + Date.now(), { cache: 'no-store' }); if (!r2.ok) throw new Error('label artists ' + r2.status); return r2.json(); });
   } catch { pagesDoc = null; }
   return pagesDoc;
 }
