@@ -152,7 +152,7 @@
         "seconds": 2089,
         "label": "34:49"
       },
-      "poster": null,
+      "poster": "assets/img/people/scene-samuel-night-call.webp",
       "stream": "https://storage.googleapis.com/faith-films/samuel-the-prophet-who-anointed-kings.mp4",
       "captions": "https://storage.googleapis.com/faith-films/samuel-the-prophet-who-anointed-kings.en.vtt",
       "preview": "https://storage.googleapis.com/faith-films/samuel-the-prophet-who-anointed-kings-preview-90s.mp4",
@@ -352,7 +352,7 @@
       "logline": "The ministry to the resurrection, through Peter's eyes.",
       "scripture": "Matthew 16",
       "runtime": null,
-      "poster": null,
+      "poster": "assets/img/people/scene-rock-confession.webp",
       "stream": null,
       "captions": null,
       "preview": null,
