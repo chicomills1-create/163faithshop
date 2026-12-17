@@ -1937,7 +1937,7 @@ async function faithAnswer(raw) {
   if (refHit) return show(`<b>${faEsc(refHit.reference)}</b> (KJV), carried in the devotional “${faEsc(refHit.title)}”:<br>“${faEsc(refHit.verse)}”`, 'read');
   /* Counts — the production counters, named as such. */
   if (/how many members|member count/.test(low) && counters.members) return show(`The family stands at <b>${counters.members} members</b> (production counters).`, 'community');
-  if (/testimon/.test(low) && counters.testimoniesCounter) return show(`The house counters carry <b>${counters.testimoniesCounter} testimonies</b>; the Sanctuary's tape lists the testimonies the wall itself serves.`, 'community');
+  if (/testimon/.test(low) && counters.testimoniesCounter) return show(`The house counters carry <b>${counters.testimoniesCounter} testimonies</b>; the Label's tape lists the testimonies the wall itself serves.`, 'community');
   if (/prayer|pray/.test(low) && counters.prayerRequests) return show(`The wall carries <b>${counters.prayerRequests} prayer requests</b>, with <b>${counters.prayersLifted} prayers lifted</b> (production counters). Bring what you carry.`, 'pray');
   /* Groups — the real list. */
   if (/(groups| circles)/.test(low) && d.groups?.groups?.length) return show(`The house has <b>${d.groups.groups.length} groups</b>: ${d.groups.groups.map((g) => faEsc(g.name)).join(' · ')}.`, 'community');
