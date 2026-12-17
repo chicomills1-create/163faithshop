@@ -5,15 +5,15 @@
   --black:#050505; --coal:#0d0d0d; --panel:#121212; --line:#26221a;
   --gold:#d4af37; --gold-hi:#f3d27a; --gold-dim:#9a7f2c; --bone:#efe9dc; --mute:#a89f8d;
   --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
-  --topbar-h:58px; --bottombar-h:62px; --player-h:96px;
+  --topbar-h:58px; --bottombar-h:62px; --player-h:96px; --guide-gap:16px; --guide-btn-h:56px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--black);color:var(--bone);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  padding-top:var(--topbar-h);padding-bottom:calc(var(--bottombar-h) + 14px)}
+  padding-top:var(--topbar-h);padding-bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + var(--guide-gap) + var(--guide-btn-h) + 12px)}
 /* the dock's height is reserved only while a track is loaded (player-on),
    so the hidden idle bar leaves no empty gap at the foot of the page */
-body.player-on{padding-bottom:calc(var(--bottombar-h) + var(--player-h) + 14px)}
+body.player-on{padding-bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + 8px + var(--player-h) + var(--guide-gap) + var(--guide-btn-h) + 12px)}
 a{color:var(--gold);text-decoration:none}
 img{max-width:100%;display:block}
 button{font-family:var(--sans);cursor:pointer}
@@ -75,7 +75,7 @@ button{font-family:var(--sans);cursor:pointer}
   display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:16px;
   background:linear-gradient(160deg,#171204,#0a0a0a 60%);border:1px solid var(--gold-dim);box-shadow:0 10px 34px rgba(0,0,0,.65)}
 #player[hidden]{display:none!important}
-@media(min-width:861px){#player{bottom:14px;left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100vw - 40px))}body{padding-bottom:30px}body.player-on{padding-bottom:calc(var(--player-h) + 30px)}}
+@media(min-width:861px){#player{bottom:14px;left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100vw - 40px))}body{padding-bottom:calc(20px + var(--guide-gap) + var(--guide-btn-h) + 12px)}body.player-on{padding-bottom:calc(14px + var(--player-h) + var(--guide-gap) + var(--guide-btn-h) + 12px)}}
 .player-cover{position:relative;width:46px;height:46px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;
   background:#000;border:1px solid var(--line);font-family:var(--serif);color:var(--gold);font-size:14px}
 .player-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -429,7 +429,7 @@ a.gold-frame:hover,button.gold-frame:hover{transform:translateY(-3px)}
    shortcuts, feature notes and the pastoral routing line. It is NOT
    a route into Faith Answers. Dismissal of the greeting bubble is
    remembered (localStorage) — the button itself always stays. */
-#faithguide{position:fixed;right:16px;bottom:calc(var(--bottombar-h) + 16px);z-index:65;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#faithguide{position:fixed;right:16px;bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + var(--guide-gap));z-index:65;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 @media(min-width:861px){#faithguide{bottom:20px}}
 #fg-btn{display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#241a05,#171204);border:1px solid var(--gold);
   color:var(--gold-hi);border-radius:999px;padding:11px 18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
@@ -460,8 +460,8 @@ a.gold-frame:hover,button.gold-frame:hover{transform:translateY(-3px)}
 #fg-panel .fg-doors button:hover{border-color:var(--gold)}
 #fg-panel .fg-close{margin-top:16px;width:100%;background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);
   border-radius:999px;padding:10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-body.player-on #faithguide{bottom:calc(var(--bottombar-h) + var(--player-h) + 20px)}
-@media(min-width:861px){body.player-on #faithguide{bottom:calc(var(--player-h) + 28px)}}
+body.player-on #faithguide{bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + 8px + var(--player-h) + var(--guide-gap))}
+@media(min-width:861px){body.player-on #faithguide{bottom:calc(var(--player-h) + 14px + var(--guide-gap))}}
 
 /* ---------- PAGE-TURN SHELL (founder directive 2026-11-23 19:12 MST:
    "switching between hubs, like a book. it goes from page to page like
