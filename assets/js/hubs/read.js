@@ -45,6 +45,18 @@ const LS_MODE = '163faith-livingword-mode-v1';
 const TYPO_VERSION = 1;
 const LEAF_SAFETY_PX = 2;
 const PAGINATE_GUARD_VERSES = 256;
+/* BIBLE REPAIR (2026-12-17, ChatGPT consult GO WITH REQUIRED CHANGES):
+   narration is rebuilt as an explicit state machine (see the narration
+   block below) — an utterance error NEVER advances the chain, a
+   3-second no-start watchdog and a two-fast-completion pace guard stop
+   the chain with a plain fallback instead of racing the leaves, and
+   every callback is session-stamped so a stale callback can never
+   restart playback. Chapter 1 no longer opens on a dedicated title
+   plate: the opening head rides the measured flow of leaf 1 and verse
+   1 stands immediately beneath it. */
+const NARR_WATCHDOG_MS = 3000; /* an utterance with no onstart inside 3s = a voice that never began */
+const NARR_FAST_MS = 300; /* a completion quicker than this is not a human-paced reading */
+const NARR_EXEMPT_CHARS = 40; /* verses shorter than this are pace-exempt (e.g. "Jesus wept.") */
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -67,6 +79,7 @@ function freshState() {
     chapterSource: '',
     dev: null, devPage: 0, devEntry: null,
     speechOn: false, utter: null,
+    narr: { state: 'idle', session: 0, idx: -1, fast: 0, watchdog: null },
     mountSeq: 0,
     desk: { book: 'Psalms', chapter: 23, filter: 'all', bookSearch: '', font: 17.5, warm: true, highlights: [], saved: [], notes: {}, verses: [], loadSeq: 0, focusVerse: null, mode: 'book', leaf: 0, leaves: null, pageKey: '', leafVerse: null, scrollAnchor: null, landLast: false, narrVerse: null, userHoldUntil: 0 },
   };
@@ -100,13 +113,55 @@ function savePosition(bookNr, bookName, chapter, verse) {
 }
 
 /* Read Aloud is the device voice; leaving the hub silences it. */
+/* Voice priming (repair): getVoices() is called early and on every
+   voiceschanged — on several platforms the list is EMPTY until the
+   event fires, and an empty list at toggle time must mean "voices
+   still loading", never "no voice, chain anyway". */
+let frVoices = [];
+function refreshVoices() {
+  try { frVoices = ('speechSynthesis' in window && window.speechSynthesis) ? (window.speechSynthesis.getVoices() || []) : []; }
+  catch { frVoices = []; }
+  return frVoices;
+}
+function pickVoice() {
+  if (!frVoices.length) refreshVoices();
+  return frVoices.find((v) => v && v.default && /^en/i.test(v.lang || ''))
+    || frVoices.find((v) => v && /^en[-_]/i.test(v.lang || ''))
+    || frVoices.find((v) => v && /^en/i.test(v.lang || ''))
+    || null;
+}
+/* stopSpeech is the narration kill switch. The session is invalidated
+   BEFORE synthesis is cancelled, so the 'canceled'/'interrupted'
+   error events our own cancel provokes arrive already-stale and can
+   never restart or advance the chain. State settles at 'stopped';
+   the button re-derives from the state machine in syncSpeechBtn. */
 function stopSpeech() {
-  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch { /* noop */ }
+  if (S && S.narr) {
+    S.narr.session += 1;
+    if (S.narr.watchdog) { clearTimeout(S.narr.watchdog); S.narr.watchdog = null; }
+    S.narr.state = 'stopped';
+    S.narr.fast = 0;
+    S.narr.idx = -1;
+  }
   if (S) { S.speechOn = false; S.utter = null; }
+  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch { /* noop */ }
 }
 if (!window.__frSpeechGuard) {
   window.__frSpeechGuard = true;
   window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/read')) stopSpeech(); });
+  if ('speechSynthesis' in window && window.speechSynthesis) {
+    refreshVoices();
+    const ss = window.speechSynthesis;
+    if (ss.addEventListener) {
+      ss.addEventListener('voiceschanged', refreshVoices);
+      /* The platform can pause the voice itself (tab switch, OS
+         interruption). The state machine hears it: the button and
+         the chain follow OUR state, never speechSynthesis.speaking,
+         which can sit true through a whole pause. */
+      ss.addEventListener('pause', () => { if (S && S.narr && S.narr.state === 'speaking') S.narr.state = 'paused'; });
+      ss.addEventListener('resume', () => { if (S && S.narr && S.narr.state === 'paused') S.narr.state = 'speaking'; });
+    }
+  }
 }
 
 /* ---------------- data loaders (the v1 hub's proven routes) --------------- */
@@ -294,7 +349,7 @@ const STYLE = `<style>
 .rd-sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;margin:6px 0 20px;flex-wrap:wrap}.rd-sech2{font-family:Impact,'Arial Narrow',var(--sans);font-size:clamp(36px,4.8vw,58px);line-height:.98;letter-spacing:-1.6px;font-weight:1000;text-transform:uppercase;margin:14px 0 10px;color:var(--bone)}.rd-sech2 em{color:var(--gold);font-style:normal}.rd-secsub{color:#b7b1a4;font-size:14px;line-height:1.65;max-width:560px}.rd-headart{font-size:10px;font-weight:900;letter-spacing:2px;color:#bdaa80;padding:11px 14px;border:1px solid #403621;border-radius:50px;white-space:nowrap}.rd-headart span{color:#d03935}package palette */
 .rd-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}.rd-btn{background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);border-radius:999px;padding:9px 16px;font-size:12.5px;letter-spacing:.08em;cursor:pointer}.rd-btn[disabled]{opacity:.38;cursor:not-allowed}.rd-btn.goldb{background:linear-gradient(120deg,var(--gold-dim),var(--gold) 45%,var(--gold-hi));color:#141005;font-weight:700;border:none}.rd-books button .rd-meta{flex:none}.rd-card{border:1px solid var(--line);border-radius:14px;background:var(--coal);padding:18px;margin-top:14px}.rd-card h3{font-family:var(--serif);font-size:20px;margin-bottom:6px}.rd-meta{font-size:12px;color:var(--mute);letter-spacing:.06em}.rd-body p{line-height:1.7;color:var(--bone);margin-top:12px;font-size:15.5px}.rd-quote{border-left:3px solid #d03935;padding:6px 0 6px 16px;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.6;margin-top:14px;color:#f6d58c}.rd-note{font-size:12.5px;color:var(--mute);margin-top:14px;line-height:1.55}.rd-err{border:1px dashed #a33;border-radius:14px;padding:16px;color:#e8a0a0;margin-top:14px;line-height:1.55;font-size:14px}.rd-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}.rd-item{border:1px solid #403320;border-radius:8px;background:#1a1711;padding:13px 15px;text-align:left;color:var(--bone);width:100%;cursor:pointer;display:flex;gap:13px;align-items:baseline}.rd-item:hover{border-color:#b18b36;background:#221c11}.rd-item .rd-itemnum{font-family:var(--serif);color:var(--gold);font-size:21px;min-width:34px;flex:none}.rd-item .rd-itemmain{flex:1;min-width:0}.rd-item b{font-family:var(--serif);font-size:16.5px;display:block}.rd-item span{font-size:12.5px;color:var(--mute)}.rd-status{font-size:12.5px;color:var(--gold-hi);letter-spacing:.05em;min-height:18px}/* books door */
 .rd-bookcard{border:1px solid #393024;border-radius:12px;background:#0d0d0b;padding:20px;margin-top:14px}.rd-bookcard h3{font-family:var(--serif);font-size:21px;margin-bottom:6px}.rd-bookmeta{font-size:9.5px;color:var(--gold);letter-spacing:1.8px;font-weight:900;text-transform:uppercase}/* today's word */
-.rd-today{display:grid;grid-template-columns:1.24fr .76fr;gap:48px;align-items:center;margin-top:8px}.rd-today-label{font-size:10px;color:#b49c6a;letter-spacing:2px;font-weight:900;margin:30px 0 12px}.rd-today h2{font-size:clamp(34px,5vw,54px);margin-top:6px}.rd-today-ref{color:var(--gold);font-weight:950;letter-spacing:2.2px;font-size:11.5px;margin-top:10px;text-transform:uppercase}.rd-today-art{position:relative;display:grid;place-items:center;min-height:300px}.rd-disc{width:300px;height:300px;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#24201a 0px,#090909 2px,#181715 4px,#080808 6px);box-shadow:0 30px 40px rgba(0,0,0,.38),0 0 0 1px #4b3d29;display:grid;place-items:center;transform:rotate(-15deg);animation:rd-spin 50s linear infinite}.rd-disc-center{width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#f8d36a,#8b611c);color:#171109;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px solid #111;text-align:center}.rd-disc-center span{font-family:var(--serif);font-weight:900;font-size:35px;letter-spacing:-2px;line-height:1}.rd-disc-center b{font-weight:950;font-size:11.5px;letter-spacing:2px;margin-top:3px}.rd-disc-center small{font-size:7.5px;letter-spacing:1px;margin-top:5px}.rd-sticker{position:absolute;right:2px;bottom:26px;transform:rotate(10deg);background:#d03935;color:#fff;padding:13px 14px;font-size:16px;font-weight:950;line-height:1.1;letter-spacing:1px}@keyframes rd-spin{to{transform:rotate(345deg)}}@media (prefers-reduced-motion:reduce){.rd-disc{animation:none}}@media (max-width:760px){.rd-today{grid-template-columns:1fr;gap:22px}.rd-disc{width:230px;height:230px}.rd-disc-center{width:104px;height:104px}.rd-disc-center span{font-size:28px}}
+.rd-today{display:grid;grid-template-columns:1.24fr .76fr;gap:48px;align-items:center;margin-top:8px}.rd-today-label{font-size:10px;color:#b49c6a;letter-spacing:2px;font-weight:900;margin:30px 0 12px}.rd-today h2{font-size:clamp(34px,5vw,54px);margin-top:6px}.rd-today-ref{color:var(--gold);font-weight:950;letter-spacing:2.2px;font-size:11.5px;margin-top:10px;text-transform:uppercase}.rd-today-art{position:relative;display:grid;place-items:center;min-height:300px}.rd-seal{width:300px;height:300px;background:repeating-conic-gradient(from -12deg,#2a2113 0deg 6deg,#0b0b09 6deg 12deg);box-shadow:0 30px 40px rgba(0,0,0,.38),0 0 0 1px #4b3d29;display:grid;place-items:center;position:relative}.rd-seal::before{content:'';position:absolute;inset:26px;border:1px solid rgba(212,167,44,.45)}.rd-seal-center{position:relative;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#f8d36a,#8b611c);color:#171109;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px solid #111;text-align:center}.rd-seal-center span{font-family:var(--serif);font-weight:900;font-size:44px;letter-spacing:-2px;line-height:1}.rd-seal-center b{font-weight:950;font-size:12.5px;letter-spacing:2px;margin-top:3px}.rd-seal-center small{font-size:7.5px;letter-spacing:1px;margin-top:5px}.rd-sticker{position:absolute;right:2px;bottom:26px;transform:rotate(10deg);background:#d03935;color:#fff;padding:13px 14px;font-size:16px;font-weight:950;line-height:1.1;letter-spacing:1px}@media (max-width:760px){.rd-today{grid-template-columns:1fr;gap:22px}.rd-seal{width:230px;height:230px}.rd-seal-center{width:128px;height:128px}.rd-seal-center span{font-size:34px}}
 /* ================= READ POLISH (2026-12-15) — the AI-graphic pass =======
    POLISH-PACKET section 4, P-CSS: ONE appended block. Every rule is a NEW
    selector or a later-cascade override — no revamp rule is edited in
@@ -357,6 +412,31 @@ const STYLE = `<style>
 .fread-scroll::before,.fread-scroll::after{box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,240,200,.35),inset 0 0 0 1px rgba(237,198,93,.4)}
 /* P-C11 — polish reduced motion: glows static, film stands down */
 @media(prefers-reduced-motion:reduce){.fread-hero-copy::before,.fread-chapter-card{animation:none}.fread-hero .hubfilm video{display:none}}
+/* ================= BIBLE REPAIR (2026-12-17) ==========================
+   Appended overrides only — no revamp or polish rule is edited in
+   place; the repair wins by cascade order where it must. */
+/* The chapter-1 opening head: small gold book name, a prominent
+   chapter heading, the restrained gold rule — then verse 1 directly
+   beneath it, in the measured flow of leaf 1 (the dedicated title
+   plate is gone; a chapter opens on the Word itself). */
+.fread-open-head{text-align:center;padding:4px 0 2px}
+.fread-open-book-name{margin:0;font:900 10px var(--fr-sans);letter-spacing:3px;color:var(--fr-gold-deep)}
+.fread-open-chapter{margin:7px 0 4px;font:900 clamp(30px,3vw,42px)/1.05 var(--fr-serif);color:var(--fr-ink);letter-spacing:.5px}
+.fread-open-chapter span{color:var(--fr-gold-deep)}
+.fread-open-head .fread-rule{margin:8px 0 4px}
+/* Hero containment: "OPEN THE WORD." stays inside its frame at every
+   width — the old phone clamps floored at 78px, wider than a 360px
+   frame could hold, and the type spilled. The size now tracks the
+   viewport all the way down and the copy column can never be pushed
+   past the frame. */
+.fread-hero-copy{min-width:0}
+.fread-hero-grid>*{min-width:0}
+.fread-hero h1{max-width:100%}
+@media(max-width:720px){.fread-hero h1{font-size:clamp(54px,15.5vw,104px)}}
+@media(max-width:460px){.fread-hero h1{font-size:clamp(48px,16.5vw,80px);letter-spacing:-2px}}
+/* The data-state label's failure face: an explicit retry, never a
+   CONNECTING… that lingers after the load has already failed. */
+#fread-data-state.is-retry{cursor:pointer;color:#e5b974;text-decoration:underline;text-underline-offset:3px}
 </style>`;
 
 
@@ -374,7 +454,7 @@ function faceHTML() {
   return `
   <div class="fr-atmo" aria-hidden="true"></div>
   <div id="faith-read-app">
-  <section class="fread-hero" aria-labelledby="fread-hero-title">${window.FaithFilm ? window.FaithFilm.slotHtml({ src: 'assets/video/read-loop.mp4', poster: 'assets/img/home/word-slide.webp', title: 'The Word, alive.', note: 'Read · a living loop' }) : ''}<div class="fread-hero-shade" aria-hidden="true"></div><span class="fread-hero-side" aria-hidden="true">01 / THE READING ROOM</span><div class="fread-hero-grit" aria-hidden="true"></div><div class="fread-container fread-hero-grid">
+  <section class="fread-hero" aria-labelledby="fread-hero-title">${window.FaithFilm ? window.FaithFilm.slotHtml({ src: 'assets/video/read-loop.mp4', poster: 'assets/img/home/word-slide.webp', title: 'The Word, alive.', note: 'Read · a living loop' }) : ''}<div class="fread-hero-shade" aria-hidden="true"></div><span class="fread-hero-side" aria-hidden="true">THE READING ROOM</span><div class="fread-hero-grit" aria-hidden="true"></div><div class="fread-container fread-hero-grid">
   <div class="fread-hero-copy"><div class="fread-smalltag"><span class="fread-red-dot"></span> THE 16:3 FAITH READING ROOM <span class="fread-line"></span> VOL. 001</div>
   <p class="fread-hero-kicker">THE STREETS ARE LOUD. <em>THE WORD IS LOUDER.</em></p>
   <h1 id="fread-hero-title">OPEN<br>THE <span>WORD.</span></h1>
@@ -389,7 +469,7 @@ function faceHTML() {
   <section class="fread-marquee" aria-label="Faith message"><div>GENESIS ✦ PSALMS ✦ PROVERBS ✦ MATTHEW ✦ MARK ✦ LUKE ✦ JOHN ✦ REVELATION ✦ <span>THE WORD STILL SPEAKS</span> ✦</div></section>
   <section class="fread-reading-section" id="fread-reader" aria-label="Interactive Bible reading desk">
   <div class="fread-container">
-  <div class="fread-section-head"><div><div class="fread-eyebrow">01 / THE READING DESK</div><h2>TURN THE <em>PAGE.</em></h2><p>Every book. Every chapter. A reading experience that feels like opening something sacred.</p></div><div class="fread-version" title="Translation supplied by the verified 16:3 Faith Bible service"><b>✦ KING JAMES VERSION</b><span id="fread-data-state">KJV · CONNECTING…</span></div></div>
+  <div class="fread-section-head"><div><div class="fread-eyebrow">THE READING DESK</div><h2>TURN THE <em>PAGE.</em></h2><p>Every book. Every chapter. A reading experience that feels like opening something sacred.</p></div><div class="fread-version" title="Translation supplied by the verified 16:3 Faith Bible service"><b>✦ KING JAMES VERSION</b><span id="fread-data-state">KJV · CONNECTING…</span></div></div>
   <div class="fread-desk-toolbar"><div class="fread-desk-search"><label for="fread-search" class="fread-sr">Search Bible book, passage, or phrase</label><span class="fread-search-icon">⌕</span><input id="fread-search" autocomplete="off" placeholder="Find a verse, chapter, or word…  e.g. John 3:16"><button type="button" id="fread-search-btn">SEARCH ↗</button></div><button type="button" class="fread-rail-btn" id="fread-toggle-books" aria-controls="fread-library" aria-expanded="false">☷ &nbsp; BROWSE 66 BOOKS</button></div>
   <div class="fread-search-results" id="fread-search-results" hidden role="status" aria-live="polite"></div>
   <div class="fread-drawer-backdrop" id="fread-drawer-backdrop" hidden></div>
@@ -408,10 +488,10 @@ function faceHTML() {
   <section class="fr-doors" aria-label="More from the reading desk"><div class="fread-container">
   <div class="fread-eyebrow">KEEP READING</div><h2 class="fr-doors-h">MORE FROM <em>THE DESK.</em></h2>
   <div class="fr-doorgrid">
-  <button type="button" class="fr-door" data-door="books"><span>02 / OFF THE SHELF</span><strong>THE BOOKS.</strong><small>God Over Everything — the one book, both volumes, and a free 5-day sample</small><b>↗</b></button>
-  <button type="button" class="fr-door" data-door="devotionals"><span>03 / DAILY FUEL</span><strong>DEVOTIONALS.</strong><small>The daily archive — every entry with reflection &amp; prayer</small><b>↗</b></button>
-  <button type="button" class="fr-door" data-door="word"><span>04 / RIGHT NOW</span><strong>TODAY'S WORD.</strong><small>One verse, one thought, one way to carry it forward</small><b>↗</b></button>
-  <button type="button" class="fr-door" data-door="people"><span>05 / THE HALL OF FAITH</span><strong>THE PEOPLE.</strong><small>Every famous Bible person — their story, their own words, their verses, their film. Under the Tree of Life</small><b>↗</b></button>
+  <button type="button" class="fr-door" data-door="books"><span>01 / OFF THE SHELF</span><strong>THE BOOKS.</strong><small>God Over Everything — the one book, both volumes, and a free 5-day sample</small><b>↗</b></button>
+  <button type="button" class="fr-door" data-door="devotionals"><span>02 / DAILY FUEL</span><strong>DEVOTIONALS.</strong><small>The daily archive — every entry with reflection &amp; prayer</small><b>↗</b></button>
+  <button type="button" class="fr-door" data-door="word"><span>03 / RIGHT NOW</span><strong>TODAY'S WORD.</strong><small>One verse, one thought, one way to carry it forward</small><b>↗</b></button>
+  <button type="button" class="fr-door" data-door="people"><span>04 / THE HALL OF FAITH</span><strong>THE PEOPLE.</strong><small>Every famous Bible person — their story, their own words, their verses, their film. Under the Tree of Life</small><b>↗</b></button>
   </div>
   <div data-rd-ai></div><div data-role="continue-slot"></div>
   </div></section>
@@ -576,6 +656,26 @@ function buildLeafHead() {
   return head;
 }
 
+/* The chapter-1 opening head (repair): small gold book name, a
+   prominent chapter heading, the restrained gold divider — and then
+   verse 1 immediately beneath it, all inside leaf 1's measured flow.
+   This replaces the retired dedicated title plate: a chapter opens
+   on Scripture, never on a near-empty plate eating the left page.
+   On later leaves the paper's running header (the .fread-paper-top
+   strip) carries book and chapter, as it always has. */
+function buildChapterOpeningHead() {
+  const head = document.createElement('div');
+  head.className = 'fread-open-head';
+  const name = document.createElement('p'); name.className = 'fread-open-book-name';
+  name.textContent = 'THE BOOK OF ' + S.desk.book.toUpperCase();
+  const ch = document.createElement('div'); ch.className = 'fread-open-chapter';
+  ch.append(document.createTextNode('CHAPTER '));
+  const sp = document.createElement('span'); sp.textContent = roman(S.desk.chapter); ch.append(sp);
+  const rule = document.createElement('div'); rule.className = 'fread-rule'; rule.textContent = '✝';
+  head.append(name, ch, rule);
+  return head;
+}
+
 /* Leaf geometry from the LIVE leaf box: the paginator measures against
    exactly what the reader will render into. effFont carries the type
    law — 17.5px base on desktop, 17px on the phone single leaf — as a
@@ -630,7 +730,9 @@ async function paginateChapter(root) {
 
   const els = buildChapterVerseEls(root);
   const frag = document.createDocumentFragment();
-  if (d.chapter > 1) frag.append(buildLeafHead());
+  /* Repair: chapter 1 carries the full opening head in this same
+     measured flow — there is no separate title leaf any more. */
+  frag.append(d.chapter === 1 ? buildChapterOpeningHead() : buildLeafHead());
   if (els.length > PAGINATE_GUARD_VERSES) {
     /* Delta 5 fallback, cooperative-EXACT: past the guard the BUILD is
        batched with yields — the append and the read pass stay single
@@ -645,7 +747,17 @@ async function paginateChapter(root) {
   col.append(frag); /* the ONE append (delta 1) */
 
   const cs = getComputedStyle(clone);
-  const availH = clone.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - LEAF_SAFETY_PX;
+  /* Repair: the safety margin is at least half a line box, not 2px.
+     Rects are fractional and the live leaf clips at overflow:hidden —
+     a verse whose bottom lands within a hair of the edge could render
+     with its last line shaved at the page edge. Half a line of slack
+     means the last line on every leaf always sits fully inside the
+     paper; a leaf may end one verse earlier in an edge case, and no
+     line is ever cut and no word is ever lost (every measured item is
+     packed into exactly one leaf, by construction). */
+  const colLh = parseFloat(getComputedStyle(col).lineHeight);
+  const safetyPx = Math.max(LEAF_SAFETY_PX, Math.ceil((Number.isFinite(colLh) ? colLh : m.effFont * 1.78) / 2));
+  const availH = clone.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - safetyPx;
   const colTop = col.getBoundingClientRect().top;
   const items = [...col.children].map((el) => {
     const r = el.getBoundingClientRect();
@@ -667,16 +779,12 @@ async function paginateChapter(root) {
   clone.remove();
 
   const out = leaves.map((l) => ({ nums: l.nums, nodes: l.nodes, grow: !!l.grow }));
-  if (d.chapter === 1) out.unshift({ title: true, nums: [], nodes: [] }); /* delta 9: dedicated title leaf */
+  /* Repair: delta 9's dedicated title leaf is RETIRED — chapter 1
+     opens on leaf 1 itself, its opening head in the measured flow
+     above, verse 1 immediately beneath it. */
   d.leaves = out;
   d.pageKey = key;
   return out;
-}
-
-function titleLeafHTML() {
-  const d = S.desk;
-  const meta = deskBook();
-  return `<div class="fread-title-leaf"><div class="fread-chapter-ornament">✦</div><p class="fread-book-label">THE BOOK OF</p><h3>${esc(d.book.toUpperCase())}</h3><div class="fread-rule">✝</div><p class="fread-book-chapter">CHAPTER <span>${roman(d.chapter)}</span></p><p class="fread-title-leaf-note">${meta ? (meta.testament === 'new' ? 'NEW TESTAMENT' : 'OLD TESTAMENT') : ''} · KING JAMES VERSION</p></div>`;
 }
 
 function fillLeafSlot(root, side, leaf, idx, total) {
@@ -692,7 +800,6 @@ function fillLeafSlot(root, side, leaf, idx, total) {
     return;
   }
   if (numEl) numEl.textContent = `LEAF ${idx + 1} OF ${total}`;
-  if (leaf.title) { versesEl.innerHTML = titleLeafHTML(); return; }
   if (leaf.grow && paper) paper.classList.add('fread-paper-grown');
   leaf.nodes.forEach((node) => {
     if (node.classList && node.classList.contains('fread-verse')) {
@@ -761,7 +868,7 @@ function renderScrollVerses(root) {
     fillerPage(col, '✝', 'Bible service unavailable', 'The live chapter could not be loaded. Nothing was substituted — this reader only ever shows the verified King James text.');
     return;
   }
-  col.append(buildLeafHead());
+  col.append(d.chapter === 1 ? buildChapterOpeningHead() : buildLeafHead());
   buildChapterVerseEls(root).forEach((el) => col.append(el));
   if (d.scrollAnchor) {
     const el = [...col.querySelectorAll('.fread-verse')].find((v) => v.dataset.num === String(d.scrollAnchor));
@@ -770,6 +877,10 @@ function renderScrollVerses(root) {
   } else {
     window.scrollBy(0, scroller.getBoundingClientRect().top - prevTop);
   }
+  /* Repair: a re-render rebuilds every verse element, which would
+     silently drop the spoken verse's highlight mid-narration.
+     Re-apply it (no follow — the reader's scroll is never fought). */
+  if (d.narrVerse) markNarrationVerse(root, d.narrVerse, false);
 }
 
 function scrollAnchorVerse(root) {
@@ -934,26 +1045,110 @@ function clearNarrationMarks(root) {
   root.querySelectorAll('.fread-paper.is-narrating-leaf').forEach((p) => p.classList.remove('is-narrating-leaf'));
 }
 
-/* Read Aloud, verse by verse: the same device voice and the same
-   byte-exact button label (syncSpeechBtn is untouched) — but each verse
-   is its own utterance, so the highlight and the leaf can follow the
-   voice across the whole chapter. */
+/* ================= NARRATION — the state machine (repair) ============
+   Read Aloud, verse by verse, rebuilt around an explicit state
+   machine on S.narr: idle / starting / speaking / paused / stopped.
+   The button label and the S.speechOn mirror DERIVE from the machine
+   (syncSpeechBtn) — speechSynthesis.speaking is never trusted, since
+   it can sit true through a whole pause.
+
+   The defect this replaces: the old chain advanced on BOTH onend and
+   onerror, so a voice that errored instantly "completed" every verse
+   and the reader raced leaf to leaf in seconds, silently. The new
+   laws, without exception:
+   - An utterance ERROR stops narration and surfaces the fallback.
+     Nothing ever advances on an error.
+   - An utterance that never BEGINS (no onstart within
+     NARR_WATCHDOG_MS) is a failure: stop + fallback.
+   - Two consecutive completions under NARR_FAST_MS on verses long
+     enough to take longer (see the exemption) are a race signature:
+     stop + fallback.
+   - Advancement happens ONLY after a successful completion, and the
+     leaf turns only inside markNarrationVerse for a verse that is
+     actually being spoken — never while narration is suspect.
+   - Every callback carries the session it was born in. stopSpeech,
+     chapter change, hub exit and failure all invalidate the session
+     FIRST, so a stale callback can never restart or advance playback.
+   - The fallback leaves the reader exactly where they were: no leaf
+     turn, no chapter change, highlight cleared, plain toast. */
+
+/* Narration failure: stop everything, tell the reader plainly, and
+   leave them on the verse they were reading. */
+function narrFail(root, session) {
+  if (!S || !S.narr || session !== S.narr.session) return;
+  stopSpeech(); /* invalidates the session; state settles at 'stopped' */
+  clearNarrationMarks(root);
+  syncSpeechBtn(root);
+  toast(root, "Read Aloud couldn't start. Please check your device's speech settings and try again.");
+}
+/* Natural end of the chapter: the chain simply runs out of verses. */
+function narrFinish(root, session) {
+  if (!S || !S.narr || session !== S.narr.session) return;
+  S.narr.session += 1;
+  if (S.narr.watchdog) { clearTimeout(S.narr.watchdog); S.narr.watchdog = null; }
+  S.narr.state = 'idle';
+  S.narr.fast = 0;
+  S.narr.idx = -1;
+  S.speechOn = false; S.utter = null;
+  clearNarrationMarks(root);
+  syncSpeechBtn(root);
+}
+/* One utterance under the machine. opts.exempt marks speech the pace
+   guard must not judge (the chapter intro; verses shorter than
+   NARR_EXEMPT_CHARS). opts.next runs ONLY on a successful,
+   pace-clean completion. */
+function narrUtterance(root, session, text, opts) {
+  const n = S.narr;
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 0.86; u.pitch = 0.95;
+  const v = pickVoice();
+  if (v) u.voice = v;
+  let began = false;
+  let beganAt = 0;
+  const spokeAt = performance.now();
+  u.onstart = () => {
+    if (session !== S.narr.session) return;
+    began = true; beganAt = performance.now();
+    if (n.watchdog) { clearTimeout(n.watchdog); n.watchdog = null; }
+    if (S.narr.state === 'starting') S.narr.state = 'speaking';
+  };
+  u.onend = () => {
+    if (session !== S.narr.session) return;
+    if (n.watchdog) { clearTimeout(n.watchdog); n.watchdog = null; }
+    if (!opts.exempt) {
+      const elapsed = performance.now() - (began ? beganAt : spokeAt);
+      if (elapsed < NARR_FAST_MS) {
+        n.fast += 1;
+        if (n.fast >= 2) { narrFail(root, session); return; }
+      } else n.fast = 0;
+    }
+    opts.next();
+  };
+  /* THE root fix: an error NEVER advances the chain. (The 'canceled'
+     errors from our own stopSpeech arrive stale — the session was
+     invalidated before cancel() — and die on the check above.) */
+  u.onerror = () => { if (session !== S.narr.session) return; narrFail(root, session); };
+  S.utter = u;
+  if (n.watchdog) clearTimeout(n.watchdog);
+  n.watchdog = setTimeout(() => { if (session === S.narr.session && !began) narrFail(root, session); }, NARR_WATCHDOG_MS);
+  try { window.speechSynthesis.speak(u); } catch { narrFail(root, session); }
+}
 function speakVerseAt(root, idx) {
   const d = S.desk;
-  if (!S.speechOn) return;
-  if (idx >= d.verses.length) {
-    S.speechOn = false; S.utter = null;
-    clearNarrationMarks(root); syncSpeechBtn(root);
-    return;
-  }
+  const n = S.narr;
+  if (!n || (n.state !== 'starting' && n.state !== 'speaking' && n.state !== 'paused')) return;
+  const session = n.session;
+  if (idx >= d.verses.length) { narrFinish(root, session); return; }
+  n.idx = idx;
   const [num, text] = d.verses[idx];
   markNarrationVerse(root, num);
-  const u = new SpeechSynthesisUtterance(`Verse ${num}. ${text}`);
-  u.rate = 0.86; u.pitch = 0.95;
-  u.onend = () => { if (S.speechOn) speakVerseAt(root, idx + 1); };
-  u.onerror = () => { if (S.speechOn) speakVerseAt(root, idx + 1); };
-  S.utter = u;
-  window.speechSynthesis.speak(u);
+  /* Pace exemption: a verse whose own text is shorter than
+     NARR_EXEMPT_CHARS (40) can honestly finish fast — John 11:35
+     "Jesus wept." is 11 characters. Long verses have no such excuse:
+     two of them "completing" in under 300ms each is a broken voice,
+     not a fast reader. */
+  const exempt = String(text).length < NARR_EXEMPT_CHARS;
+  narrUtterance(root, session, `Verse ${num}. ${text}`, { exempt, next: () => speakVerseAt(root, idx + 1) });
 }
 
 async function renderSpread(root) {
@@ -991,7 +1186,18 @@ async function renderSpread(root) {
   const scroller = root.querySelector('#fread-scroll');
   if (scroller) scroller.hidden = true;
   book.hidden = false;
-  if (book.classList.contains('is-expanded')) { renderExpanded(root); return; }
+  if (book.classList.contains('is-expanded')) {
+    renderExpanded(root);
+    /* Repair: the expanded column is rebuilt whole, so a font resize
+       would lose the reader's place. Put the anchor verse back in
+       view — the same retention the leaf path gets from the anchor
+       logic below and SCROLL gets from scrollAnchor. */
+    if (anchor) {
+      const el = [...root.querySelectorAll('#fread-left-verses .fread-verse')].find((v) => v.dataset.num === String(anchor));
+      if (el) el.scrollIntoView({ block: 'center' });
+    }
+    return;
+  }
   /* Delta 4: the book shell is already on stage; NO scripture leaf
      renders until this chapter's full leaf map is valid. */
   const anchor = d.leafVerse;
@@ -1036,6 +1242,7 @@ async function loadDesk(root) {
     const verses = (Array.isArray(res.verses) ? res.verses : []).map((v) => [v.number, String(v.text || '')]).filter(([n, t]) => Number.isInteger(n) && n > 0 && t.trim()).sort((a, b) => a[0] - b[0]);
     if (!verses.length) throw new Error('The chapter is unavailable');
     d.verses = verses; d.loadError = false;
+    syncDataState(root, false); /* repair: a retry state never survives a load that worked */
     const meta = deskBook();
     if (meta) savePosition(meta.nr, book, chapter, null);
     await renderSpread(root);
@@ -1117,15 +1324,30 @@ async function deskSearch(root) {
     panel.append(p);
   }
 }
+/* The button is a pure readout of the narration state machine —
+   starting, speaking and paused all wear STOP AUDIO; idle and
+   stopped wear READ ALOUD. Both label strings are byte-exact as
+   they have always been. */
 function syncSpeechBtn(root) {
   const b = root.querySelector('#fread-speech');
-  if (b) b.innerHTML = S.speechOn ? '■ &nbsp; STOP AUDIO' : '◉ &nbsp; READ ALOUD — DEVICE VOICE';
+  if (!b) return;
+  const st = S && S.narr ? S.narr.state : 'idle';
+  const active = st === 'starting' || st === 'speaking' || st === 'paused';
+  if (S) S.speechOn = active;
+  b.innerHTML = active ? '■ &nbsp; STOP AUDIO' : '◉ &nbsp; READ ALOUD — DEVICE VOICE';
 }
 function toggleSpeech(root) {
   const d = S.desk;
   if (!d.verses.length) { toast(root, 'Load a passage before using Read Aloud.'); return; }
   if (!('speechSynthesis' in window)) { toast(root, 'Read Aloud is not supported in this browser.'); return; }
-  if (S.speechOn) { stopSpeech(); clearNarrationMarks(root); syncSpeechBtn(root); return; }
+  const n = S.narr;
+  if (n.state === 'starting' || n.state === 'speaking' || n.state === 'paused') { stopSpeech(); clearNarrationMarks(root); syncSpeechBtn(root); return; }
+  refreshVoices(); /* prime the list at the gesture; voiceschanged keeps it fresh */
+  n.session += 1;
+  const session = n.session;
+  n.state = 'starting';
+  n.fast = 0;
+  n.idx = -1;
   S.speechOn = true;
   syncSpeechBtn(root);
   /* Start at the verse the reader is looking at: the current leaf's
@@ -1136,12 +1358,11 @@ function toggleSpeech(root) {
     const i0 = d.verses.findIndex(([n]) => n === n0);
     if (i0 >= 0) startIdx = i0;
   }
-  const intro = new SpeechSynthesisUtterance(`${d.book} chapter ${d.chapter}.`);
-  intro.rate = 0.86; intro.pitch = 0.95;
-  intro.onend = () => { if (S.speechOn) speakVerseAt(root, startIdx); };
-  intro.onerror = () => { if (S.speechOn) speakVerseAt(root, startIdx); };
-  S.utter = intro;
-  window.speechSynthesis.speak(intro);
+  /* The chapter intro rides the same machine as every verse: an
+     error or a silent no-start here fails the whole attempt with
+     the fallback, exactly as a verse would. It is pace-exempt (it
+     is not a verse) but never error-exempt. */
+  narrUtterance(root, session, `${d.book} chapter ${d.chapter}.`, { exempt: true, next: () => speakVerseAt(root, startIdx) });
 }
 function chapterText() { const d = S.desk; return `King James Version | ${d.book} ${d.chapter}\n` + d.verses.map(([n, t]) => `${n}. ${t}`).join('\n'); }
 async function copyChapter(root) {
@@ -1178,8 +1399,18 @@ function wireDesk(root) {
   const tb = $('#fread-toggle-books');
   if (tb) tb.addEventListener('click', () => { const panel = $('#fread-library'); const open = !(panel && panel.classList.contains('is-open')); if (open) openDrawer(root, 'library'); else closeDrawers(root); tb.setAttribute('aria-expanded', String(open)); tb.innerHTML = open ? '✕ &nbsp; CLOSE LIBRARY' : '☷ &nbsp; BROWSE 66 BOOKS'; });
   const fd = $('#fread-font-down'), fu = $('#fread-font-up');
-  if (fd) fd.addEventListener('click', () => { S.desk.font = Math.max(12, S.desk.font - 1); storeReaderPrefs(); renderSpread(root); toast(root, 'Smaller text.'); });
-  if (fu) fu.addEventListener('click', () => { S.desk.font = Math.min(23, S.desk.font + 1); storeReaderPrefs(); renderSpread(root); toast(root, 'Larger text.'); });
+  /* Repair: a font resize repaginates — pin the reader's verse first
+     so the new pagination lands them on the same verse. BOOK consumes
+     leafVerse in renderSpread; SCROLL consumes scrollAnchor in
+     renderScrollVerses; an active narration verse outranks both. */
+  const keepAnchor = () => {
+    const dd = S.desk;
+    if (dd.narrVerse) { dd.leafVerse = dd.narrVerse; return; }
+    if (dd.mode === 'scroll') { const a = scrollAnchorVerse(root); if (a) dd.scrollAnchor = a; }
+    else if (Array.isArray(dd.leaves) && dd.leaves[dd.leaf] && dd.leaves[dd.leaf].nums && dd.leaves[dd.leaf].nums.length) dd.leafVerse = dd.leaves[dd.leaf].nums[0];
+  };
+  if (fd) fd.addEventListener('click', () => { S.desk.font = Math.max(12, S.desk.font - 1); storeReaderPrefs(); keepAnchor(); renderSpread(root); toast(root, 'Smaller text.'); });
+  if (fu) fu.addEventListener('click', () => { S.desk.font = Math.min(23, S.desk.font + 1); storeReaderPrefs(); keepAnchor(); renderSpread(root); toast(root, 'Larger text.'); });
   const pm = $('#fread-paper-mode');
   if (pm) pm.addEventListener('click', () => { S.desk.warm = !S.desk.warm; storeReaderPrefs(); renderSpread(root); toast(root, S.desk.warm ? 'Warm paper mode.' : 'Cool paper mode.'); });
   const fc = $('#fread-focus');
@@ -1272,12 +1503,48 @@ function wireDesk(root) {
     });
   }
 }
+/* The version box's data-state line (repair): it must tell the truth
+   in every outcome. On success it names the source; on failure it
+   becomes an explicit RETRY — the old code left "KJV · CONNECTING…"
+   on screen forever when both routes were down, a state that had
+   already ended still wearing the clothes of one in progress. */
+function syncDataState(root, failed) {
+  const label = root.querySelector('#fread-data-state');
+  if (!label) return;
+  if (failed) {
+    label.textContent = "KJV · COULDN'T CONNECT — TAP TO RETRY";
+    label.classList.add('is-retry');
+    label.title = 'Tap to retry the Bible service';
+    return;
+  }
+  label.textContent = S.booksSource === 'live production API' ? 'KJV · LIVE BIBLE SERVICE' : 'KJV · OFFLINE CAPTURE';
+  label.classList.remove('is-retry');
+  label.removeAttribute('title');
+}
 async function initDesk(root) {
   loadReaderMode();
   wireDesk(root);
-  try { await loadBooks(); } catch { /* both routes down — loadDesk surfaces the truthful error */ }
-  const label = root.querySelector('#fread-data-state');
-  if (label) label.textContent = S.booksSource === 'live production API' ? 'KJV · LIVE BIBLE SERVICE' : 'KJV · OFFLINE CAPTURE';
+  refreshVoices(); /* prime the voice list early (repair) */
+  let booksFailed = false;
+  try { await loadBooks(); } catch { booksFailed = true; /* both routes down — loadDesk surfaces the truthful error */ }
+  syncDataState(root, booksFailed);
+  if (booksFailed) {
+    const label = root.querySelector('#fread-data-state');
+    if (label && !label.__frRetryWired) {
+      label.__frRetryWired = true;
+      label.addEventListener('click', async () => {
+        if (!label.classList.contains('is-retry')) return;
+        label.textContent = 'KJV · CONNECTING…';
+        label.classList.remove('is-retry');
+        try {
+          await loadBooks();
+          syncDataState(root, false);
+          renderBookList(root); renderChapterSelect(root); renderChapterGrid(root);
+          loadDesk(root);
+        } catch { syncDataState(root, true); }
+      });
+    }
+  }
   renderBookList(root); renderChapterSelect(root); renderChapterGrid(root);
   syncModeButtons(root);
   loadDesk(root);
@@ -1339,7 +1606,7 @@ async function showBooks(root) {
   const day1 = dev.find((e) => e.id === 'god-over-everything');
   mount(root, shellHTML(`
     <div class="rd-bar"><button class="rd-btn" data-act="doors">← Back to the desk</button></div>
-    <div class="rd-sechead"><div><p class="rd-pretag">02 / OFF THE SHELF</p><h2 class="rd-sech2">BOOKS WITH<br><em>SCARS &amp; SOUL.</em></h2><p class="rd-secsub">Not everybody finds God in a perfect paragraph. Sometimes the crumpled pages have the realest stories.</p></div><div class="rd-headart">THE SHELF <span>✦</span> ONE REAL BOOK</div></div>
+    <div class="rd-sechead"><div><p class="rd-pretag">01 / OFF THE SHELF</p><h2 class="rd-sech2">BOOKS WITH<br><em>SCARS &amp; SOUL.</em></h2><p class="rd-secsub">Not everybody finds God in a perfect paragraph. Sometimes the crumpled pages have the realest stories.</p></div><div class="rd-headart">THE SHELF <span>✦</span> ONE REAL BOOK</div></div>
     <p class="rd-meta">16:3 FAITH PRESENTS · THE ONE BOOK</p>
     <h2 style="margin-top:8px">God Over <span class="g">Everything</span></h2>
     <p class="lede">A 365-Day Devotional by Pastor Jeremy “Chico” Mills — one verse, one honest reflection, one prayer, every day for a year. Both paperback volumes now on Amazon. Read the first 5 days free.</p>
@@ -1380,7 +1647,7 @@ async function showDevotionals(root, page = 0) {
   const slice = list.slice(page * per, page * per + per);
   mount(root, shellHTML(`
     <div class="rd-bar"><button class="rd-btn" data-act="doors">← Back to the desk</button></div>
-    <div class="rd-sechead"><div><p class="rd-pretag">03 / DAILY FUEL</p><h2 class="rd-sech2">FOR THE DAYS<br><em>YOU FEEL EVERYTHING.</em></h2><p class="rd-secsub">Some days you need a sermon. Other days you need three sentences and somebody to understand.</p></div><div class="rd-headart">THE DAILY TAPES <span>✦</span> SERIES 001</div></div>
+    <div class="rd-sechead"><div><p class="rd-pretag">02 / DAILY FUEL</p><h2 class="rd-sech2">FOR THE DAYS<br><em>YOU FEEL EVERYTHING.</em></h2><p class="rd-secsub">Some days you need a sermon. Other days you need three sentences and somebody to understand.</p></div><div class="rd-headart">THE DAILY TAPES <span>✦</span> SERIES 001</div></div>
     <p class="rd-note" data-testid="dev-count">${list.length} published entries · daily from April 20, 2026 · newest first · page ${page + 1} of ${pages}</p>
     <div class="rd-list">${slice.map((e, i) => `<button class="rd-item" data-entry="${esc(e.id)}"><span class="rd-itemnum">${String(page * per + i + 1).padStart(2, '0')}</span><span class="rd-itemmain"><b>${esc(e.title)}</b><span>${esc(e.date)} · ${esc(e.reference)} · ${esc(e.readTime || '2 min read')}</span></span></button>`).join('')}</div>
     <div class="rd-bar">
@@ -1453,7 +1720,7 @@ async function showWord(root) {
     <div class="rd-bar"><button class="rd-btn" data-act="doors">← Back to the desk</button></div>
     <div class="rd-today">
       <div>
-        <p class="rd-pretag">04 / TODAY'S WORD <span class="rd-red">/ SIDE B</span></p>
+        <p class="rd-pretag">03 / TODAY'S WORD <span class="rd-red">/ EVERY DAY</span></p>
         <p class="rd-today-label">A VERSE FOR THE RIGHT NOW · ${esc(dstr.toUpperCase())}</p>
         <h2 data-testid="word-title">${esc(e.title.toUpperCase())}</h2>
         <p class="rd-today-ref">${esc(e.reference)} / KJV</p>
@@ -1462,7 +1729,7 @@ async function showWord(root) {
         <div class="rd-bar"><button class="rd-btn goldb" data-act="full">Read the full devotional</button><button class="rd-btn" data-act="open-ref">Open ${esc(e.reference)} in the Bible</button></div>
         <p class="rd-note">From the day's devotional — the same word the homepage carries.</p>
       </div>
-      <div class="rd-today-art"><div class="rd-disc"><div class="rd-disc-center"><span>16:3</span><b>THE WORD</b><small>RIGHT NOW / SIDE B</small></div></div><div class="rd-sticker">FAITH<br>ON REPEAT.</div></div>
+      <div class="rd-today-art"><div class="rd-seal"><div class="rd-seal-center"><span>16:3</span><b>THE WORD</b><small>PROVERBS 16:3 · KJV</small></div></div><div class="rd-sticker">THE WORD<br>STANDS.</div></div>
     </div>`));
   root.querySelector('[data-act="doors"]').addEventListener('click', () => showFace(root));
   root.querySelector('[data-act="full"]').addEventListener('click', () => showDevotional(root, e.id));
