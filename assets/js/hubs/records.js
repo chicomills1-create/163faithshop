@@ -1030,6 +1030,111 @@ const RELEASES = [
  src: 'assets/audio/my-father-our-pastor-163FR-360.mp3',
  note: 'The bonus track — Joshua 24:15 sung back: as for me and my house, we will serve the LORD.',
 },
+/* THE SOUND OF THE SEVENTH — the ORIGINAL album (Jubal Banks), inserted as one block at the TRUE END of RELEASES, in album order. TWO-ALBUM MODEL (founder ruling 2026-12-13 16:29 MST, the Kairo pattern): this album carries the designated MAIN takes only — the V2 file of each song (version law: V2 = album/main). The V1 alternates ride the companion album "The Sound of the Seventh — The Remix" (releases-block-remix.js) under their own kind prefix, so the two tracklists derive separately and never mix. The album is STILL BEING MADE (founder cover-first doctrine, 2026-12-13): 4 of 10 songs are banked; the six un-fired tracks are single honest rows — state 'notyet', no src, catalog null (no catalog number exists for them yet). Each flips in place when Faith Music banks the song: the row takes the designated main take's file (V2 by default — designation is ops' call under the founder's no-approval album flow, 2026-12-13 16:34 MST; a founder pick, when he makes one, overrides and is applied as a row correction at landing — standing instruction, PACKET.md §2). Sheet: albums/jubal-banks/FIRING-PACKET-THE-SOUND-OF-THE-SEVENTH.md — the banked four sit at tracks 3, 4, 6, 7. */
+/* — Track 1 · PENDING (sheet: albums/jubal-banks/FIRING-PACKET-THE-SOUND-OF-THE-SEVENTH.md) — */
+{
+ catalog: null,
+ title: 'The Long Blast',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 1',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'The opener — the horn announces the album (Joshua 6:5). Written and being made now; it joins this page the moment it is finished.',
+},
+/* — Track 2 · PENDING — */
+{
+ catalog: null,
+ title: 'Man of War',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 2',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'Early warrior identity — whose army this is (Exodus 15:3). Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 3 · BANKED 163FR-086, main take (V2) — */
+{
+ catalog: '163FR-086',
+ title: 'The Seventh Time',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 3',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/the-seventh-time-163FR-086-v2.mp3',
+ note: 'The persistence anthem — seven laps around the wall, and the shout on the seventh (Joshua 6:16). The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 4 · BANKED 163FR-089, main take (V2) — */
+{
+ catalog: '163FR-089',
+ title: 'The Armor of God',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 4',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/the-armor-of-god-163FR-089-v2.mp3',
+ note: 'Dressed for the battle — having done all, to stand (Ephesians 6:13). The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 5 · PENDING — */
+{
+ catalog: null,
+ title: 'We Will Not Bow',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 5',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'Standing when the battle returns — the fire cut that leads down toward the valley (Daniel 3:18). Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 6 · BANKED 163FR-087 (tender original), main take (V2) — */
+{
+ catalog: '163FR-087',
+ title: 'I Will Give You Rest',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 6',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/i-will-give-you-rest-163FR-087-v2.mp3',
+ note: 'The valley at the album\u2019s center — the tender original (Matthew 11:28). The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 7 · BANKED 163FR-088, main take (V2) — */
+{
+ catalog: '163FR-088',
+ title: 'Look Unto Me',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 7',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/look-unto-me-163FR-088-v2.mp3',
+ note: 'Eyes up out of the valley — direction (Isaiah 45:22). The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 8 · PENDING — */
+{
+ catalog: null,
+ title: 'They Shall Not Prevail',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 8',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'Second wind — the promise that the fight cannot finish him (Jeremiah 1:19). Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 9 · PENDING — */
+{
+ catalog: null,
+ title: 'The Battle Is the Lord\u2019s',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 9',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'The late war cut — the strongest hard-and-heart record on the album (1 Samuel 17:47). Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 10 · PENDING — */
+{
+ catalog: null,
+ title: 'Finished My Course',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 10',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'The closer — victory through perseverance (2 Timothy 4:7). Being made now; it joins this page the moment it is finished.',
+},
 ];
 
 /* ================= ALBUM PAGES =================
@@ -1230,6 +1335,34 @@ const ALBUMS = [
       { name: 'Micah Sterling', tracks: 'Tracks 1 \u00b7 7 \u00b7 9 \u00b7 10 \u2014 featured', page: 'micah-sterling', art: 'assets/img/label/micah-sterling.webp' },
       { name: 'Gideon Vale', tracks: 'Track 5 \u2014 featured', page: 'gideon-vale', art: 'assets/img/label/gideon-vale.webp' },
       { name: 'Silas Reed', tracks: 'Track 6 \u2014 featured', page: 'silas-reed', art: 'assets/img/label/silas-reed.webp' },
+    ],
+  },
+  {
+    slug: 'the-sound-of-the-seventh',
+    kindPrefix: 'Album \u00b7 "The Sound of the Seventh" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'The Sound of the Seventh',
+    title: 'The Sound of the Seventh \u2014 Jubal Banks',
+    docTitle: 'The Sound of the Seventh \u2014 Jubal Banks \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/the-sound-of-the-seventh-cover.webp',
+    meta: '10 tracks \u00b7 four songs here, six on the way \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Jubal Banks\u2019 first album \u2014 being made now; songs land as they finish',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'Four songs are here \u2014 the album takes, one version of each song. Their other takes ride the companion album, The Sound of the Seventh \u2014 The Remix, in the same order. The other six join one by one as they are finished.',
+    durations: ['', '', '3:47', '4:03', '', '4:44', '4:30', '', '', ''],
+    altDurations: [],
+    about: [
+      'The Sound of the Seventh is Jubal Banks\u2019 first album \u2014 ten tracks of hard rap and a tenor saxophone played like a weapon, with a sung hook on every song. Its subject is persistence: standing when the battle returns, and marching until the wall comes down.',
+      'It opens with the horn\u2019s declaration and the warrior\u2019s identity, then the songs already here arrive \u2014 \u201cThe Seventh Time\u201d and \u201cThe Armor of God,\u201d each in its album take. At the center sits the valley: \u201cI Will Give You Rest,\u201d the tender original, before \u201cLook Unto Me\u201d lifts the eyes again. The back of the album is second wind and the last war cut, and it closes the way it was built to close \u2014 \u201cFinished My Course,\u201d victory through perseverance.',
+      'This album is still being made, and this page grows with it: songs land here one by one as they are finished \u2014 no finished song waits for the rest of the record. Four are here today; six are on the way.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Jubal Banks, 16:3 Faith Records \u00b7 Produced by Block Party. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Jubal Banks', tracks: 'All 10 tracks', page: 'jubal-banks', art: 'assets/img/label/jubal-banks.webp' },
     ],
   },
 ];
