@@ -1425,7 +1425,7 @@ const ALBUMS = [
     durations: ['4:10', '3:33', '3:32', '2:56', '3:24', '3:45', '3:38', '3:23', '2:52', '3:30', '3:50'],
     altDurations: [],
     pendingBookends: [
-      { position: 'intro', title: 'Intro', artistName: 'Pastor Chico Mills \u2014 in his own voice', note: 'Spoken opening \u2014 the recording is still to come. This slot stays silent until the real recording is placed here; it is never filled with a generated voice.' },
+      { position: 'intro', title: 'Intro', artistName: 'Pastor Chico Mills \u2014 in his own voice', src: 'assets/audio/intro-163FR-360.mp3', duration: '1:13', note: 'Pastor Chico Mills opens his daughters\u2019 album in his own voice \u2014 the lean years, and how proud he is of the godly young ladies they have become \u2014 over piano and violin. He closes it himself: \u201cThanks, Jesus. 163 Faith.\u201d' },
       { position: 'outro', title: 'Outro', artistName: 'Their mom \u2014 in her own voice', note: 'Spoken closing blessing \u2014 the recording is still to come. This slot stays silent until the real recording is placed here; it is never filled with a generated voice.' },
     ],
     about: [
@@ -1434,7 +1434,7 @@ const ALBUMS = [
       'It closes the way it was built to close \u2014 the heavens declaring, and then the bonus: a song for the father of this house, sung back to him by his own. One version of every song, front to back, like a story.',
       '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
     ],
-    credits: 'All songs \u2014 Of The Heavens, 16:3 Faith Records. Featured artists: Micah Sterling (Tracks 1, 7, 9, 10) \u00b7 Gideon Vale (Track 5) \u00b7 Silas Reed (Track 6). The spoken Intro and Outro are still to be recorded by the family themselves. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    credits: 'All songs \u2014 Of The Heavens, 16:3 Faith Records. Featured artists: Micah Sterling (Tracks 1, 7, 9, 10) \u00b7 Gideon Vale (Track 5) \u00b7 Silas Reed (Track 6). The spoken Intro is Pastor Chico Mills\u2019 own voice, recorded by him; the spoken Outro is still to be recorded by their mom, in hers. Scripture quotations are from the King James Version (public domain). No third-party samples.',
     artists: [
       { name: 'Of The Heavens', tracks: 'All 11 songs', page: 'of-the-heavens', art: 'assets/img/label/of-the-heavens.webp' },
       { name: 'Micah Sterling', tracks: 'Tracks 1 \u00b7 7 \u00b7 9 \u00b7 10 \u2014 featured', page: 'micah-sterling', art: 'assets/img/label/micah-sterling.webp' },
@@ -2608,12 +2608,22 @@ function albumTrackHtml(album, row, i) {
 function albumBookendHtml(slot) {
   if (!slot) return '';
   const marker = slot.position === 'intro' ? 'IN' : 'OUT';
+  if (slot.src) {
+    const label = `${slot.title} \u2014 ${slot.artistName}`;
+    return `
+  <div class="rec-pl-row rec-pl-bookend reveal" role="button" tabindex="0" data-row-src="${esc(slot.src)}" data-row-title="${esc(slot.title)}" data-row-sub="${esc(slot.artistName)}" aria-label="Play ${esc(label)}">
+      <span class="rec-pl-no">${marker}</span>
+          <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
+              ${slot.duration? `<span class="rec-pl-dur">${esc(slot.duration)}</span>`: ''}
+            </div>`;
+  }
   return `
   <div class="rec-pl-row rec-pl-off rec-pl-bookend reveal" aria-label="${esc(slot.title)} \u2014 not yet recorded">
     <span class="rec-pl-no">${marker}</span>
-    <div class="rec-pl-main"><div class="rec-pl-t">${esc(slot.title)} \u2014 ${esc(slot.artistName)}</div><span class="rec-notplay"><span class="dot"></span>Not yet recorded</span><p class="rec-notplay-note">${esc(slot.note)}</p></div>
-  </div>`;
+    <div class="rec-pl-main"><div class="rec-pl-t">${esc(slot.title)} \u2014 ${esc(slot.artistName)}</div><span class="rec-notplay"><span class="dot"></span>Not yet recorded</span><p class="rec-notplay-note">${esc(slot.note)}</p></div>    
+ </div>`;
 }
+
 
 function albumBookendsHtml(album, position) {
   return (album.pendingBookends || []).filter((slot) => slot.position === position).map(albumBookendHtml).join('');
@@ -2654,6 +2664,10 @@ function renderAlbumPage(root, { player } = {}, album) {
   const albumTitle = album.title;
   const albumTracks = [];
   const queueIndexBySrc = {};
+     (album.pendingBookends || []).filter((slot) => slot.position === 'intro' && slot.src).forEach((slot) => {
+            queueIndexBySrc[slot.src] = albumTracks.length;
+            albumTracks.push({ title: `${slot.title} \u2014 ${slot.artistName}`, sub: albumTitle, src: slot.src, cover: album.cover, video: null });
+     });
   albumRows(album).forEach(({ rel }) => {
     if (rel.state === 'playable' && rel.src) {
       queueIndexBySrc[rel.src] = albumTracks.length;
