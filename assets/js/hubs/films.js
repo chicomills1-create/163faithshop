@@ -63,7 +63,7 @@ function ensureStyle() {
   .fl-card{display:block;background:#0d0b06;border:1px solid rgba(212,167,44,.45);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
   a.fl-card:hover,a.fl-card:focus-visible{transform:translateY(-4px);border-color:rgba(212,167,44,.9);box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 1px rgba(212,167,44,.35)}
   .fl-card.flagship{border-width:2px;box-shadow:0 0 0 1px rgba(212,167,44,.25),0 18px 44px rgba(0,0,0,.55)}
-  .fl-poster{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .fl-poster{position:relative;aspect-ratio:2/3;background:#000;overflow:hidden}
   .fl-poster img{width:100%;height:100%;object-fit:cover;display:block}
   .fl-poster .fl-markframe{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif,Georgia,serif);letter-spacing:.4em;color:var(--gold,#d4a72c);font-size:20px}
   .fl-poster-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.88) 100%)}
@@ -99,7 +99,7 @@ function heroHtml(f) {
   const name = f.title.split(' — ')[0];
   const rest = f.title.includes(' — ') ? f.title.split(' — ').slice(1).join(' — ') : '';
   return `<section class="fl-hero" aria-label="The featured screening — ${esc(f.title)}">
-    <div class="fl-hero-art">${posterHtml(f)}</div>
+    <div class="fl-hero-art">${posterHtml({...f, poster: (f.hero || f.poster)})}</div>
     <div class="fl-hero-scrim" aria-hidden="true"></div>
     <div class="fl-hero-body">
       <div class="fl-eyebrow">16:3 Faith Presents · <b>The Featured Screening</b></div>
@@ -127,9 +127,9 @@ function stateBadge(f) {
 }
 function cardHtml(f) {
   const inner = `
-    <div class="fl-poster">${posterHtml(f)}<span class="fl-poster-scrim" aria-hidden="true"></span>${f.state === 'playable' ? '<span class="fl-discbadge" aria-hidden="true">▶</span>' : ''}${stateBadge(f)}<span class="fl-cardtitle">${esc(f.title)}</span></div>
+    <div class="fl-poster">${posterHtml(f)}<span class="fl-poster-scrim" aria-hidden="true"></span>${f.state === 'playable' ? '<span class="fl-discbadge" aria-hidden="true">▶</span>' : ''}${stateBadge(f)} </div>
     <div class="fl-body">
-      <p>${esc(f.logline)}</p>
+      <p class="fl-card-caption">${esc(f.title)}</p><p>${esc(f.logline)}</p>
       <div class="fl-meta"><span>${esc(f.scripture)}</span>${f.runtime ? `<span>${esc(f.runtime.label)}</span>` : ''}</div>
       ${f.state !== 'playable' && f.progress ? `<p class="fl-progress">${esc(f.progress)}</p>` : ''}
     </div>`;
@@ -195,7 +195,7 @@ function renderFilm(f) {
       </video>
       <button class="fl-disc" type="button" data-play aria-label="Watch the film">WATCH<br>THE FILM</button>
     </div>` : `
-    <div class="fl-frame"><div class="fl-poster" style="aspect-ratio:16/9">${posterHtml(f)}${stateBadge(f)}</div></div>
+    <div class="fl-frame"><div class="fl-poster" style="aspect-ratio:2/3;max-width:430px;margin:0 auto">${posterHtml(f)}${stateBadge(f)}</div></div>
     ${f.progress ? `<p class="fl-progress">${esc(f.progress)}</p>` : ''}`}
     <p>${esc(f.logline)}</p>
     ${f.peopleSlug ? `<p><a class="fl-back" href="#/people/${esc(f.peopleSlug)}">Meet ${esc(f.title.split(' — ')[0])} in the People hall →</a></p>` : ''}
