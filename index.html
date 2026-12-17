@@ -7,6 +7,54 @@
 <meta name="description" content="16:3 Faith — the futuristic hip-hop church. Six hubs: Films, Read, Pray, Community, Give, Shop — and 16:3 Faith Records, the house label. Commit thy works unto the LORD. — Proverbs 16:3">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia'>16:3</text></svg>">
 <link rel="stylesheet" href="assets/css/shell.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#050505">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+// APP LAUNCH SCOPE (consult ruling, 2026-11-29) — inside the app shell
+// (standalone display / TWA), the launch set is: Home, Search, Listen,
+// Watch, Bible/Read, Community, The Label. Shop and Give are OUT of the
+// app launch scope (fast follow). People is CONDITIONAL — held until
+// moderation/privacy readiness proves out; the filing lane removes
+// 'people' from HELD_HUBS when it does, and 'shop'/'give' when the fast
+// follow ships. Held hubs are UNREACHABLE in-shell: their nav entries are
+// hidden, and deep links, shared links and search-result links to them
+// redirect home. The open web site is completely unaffected.
+(function () {
+  var HELD_HUBS = ['shop', 'give', 'people'];
+  var inApp = window.matchMedia('(display-mode: standalone)').matches ||
+              window.matchMedia('(display-mode: fullscreen)').matches ||
+              document.referrer.indexOf('android-app://') === 0;
+  if (!inApp) return;
+  document.documentElement.classList.add('app-shell');
+  function heldFromHash(h) {
+    var m = /^#\/([a-z-]+)/.exec(h || '');
+    return (m && HELD_HUBS.indexOf(m[1]) !== -1) ? m[1] : null;
+  }
+  function guard() {
+    if (heldFromHash(location.hash)) location.replace('#/home');
+  }
+  window.addEventListener('hashchange', guard);
+  guard();
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var a = (t && t.closest) ? t.closest('a[href^="#/"]') : null;
+    if (a && heldFromHash(a.getAttribute('href'))) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      location.replace('#/home');
+    }
+  }, true);
+  var style = document.createElement('style');
+  style.textContent = HELD_HUBS.map(function (h) {
+    return '.app-shell a[href="#/' + h + '"]{display:none!important}';
+  }).join('');
+  document.head.appendChild(style);
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -315,5 +363,12 @@
 </div>
 
 <script type="module" src="assets/js/shell.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
