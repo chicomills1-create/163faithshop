@@ -1457,7 +1457,7 @@ const ALBUMS = [
     aboutNo: 'The Album',
     playLabel: 'Play the album',
     tracksBlurb: 'Four songs are here \u2014 the album takes, one version of each song. Their other takes ride the companion album, The Sound of the Seventh \u2014 The Remix, in the same order. The other six join one by one as they are finished.',
-    durations: ['', '', '3:47', '4:03', '', '4:44', '4:30', '', '', ''],
+    durations: ['', '', '3:27', '4:16', '', '4:42', '4:01', '', '', ''],
     altDurations: [],
     about: [
       'The Sound of the Seventh is Jubal Banks\u2019 first album \u2014 ten tracks of hard rap and a tenor saxophone played like a weapon, with a sung hook on every song. Its subject is persistence: standing when the battle returns, and marching until the wall comes down.',
@@ -1485,7 +1485,7 @@ const ALBUMS = [
     aboutNo: 'The Album',
     playLabel: 'Play the album',
     tracksBlurb: 'The other takes of the same ten songs, in the same order as the album \u2014 one version of each song, the alternate takes. Four are here; the other six join one by one as they are finished.',
-    durations: ['', '', '3:32', '4:30', '', '4:47', '3:52', '', '', ''],
+    durations: ['', '', '3:38', '3:55', '', '4:39', '4:03', '', '', ''],
     altDurations: [],
     about: [
       'The Sound of the Seventh \u2014 The Remix is the companion to Jubal Banks\u2019 first album: the same ten songs, in the same order, in their other takes. Every song was recorded more than once; the album carries the main takes, and this record keeps the alternates whole.',
