@@ -1,0 +1,3639 @@
+/* 16:3 FAITH RECORDS — the label hub (route #/records). REDESIGN 2026-11-28.
+   Founder verdict on the landed page (2026-11-28, his own screenshot):
+   "This is ugly though. I think we need to do a better job with the
+   label page itself." This module replaces the landed design while
+   keeping its data discipline and its submission door intact.
+
+   WHAT CHANGED vs the landed page (base: label-page-final/landing-files
+   records.js, md5 862d102553a03453be91d4187853e2f0):
+   - HERO: the founder-approved SEAL (assets/img/label/label-seal.webp)
+     large and centered, the imprint line, the loud headline, one line
+     on what the label is. No banner split, no genre wall above the
+     fold, no headline clipped under the fixed topbar (top spacing +
+     scroll-margin now clear --topbar-h with room to spare).
+   - THE ARTISTS: the full roster as artwork-led cards — real
+     generated portraits from each act's GENERATION-PREP locked
+     descriptors (founder amendment 2026-11-28: "make real pics go
+     there, with each created artist as the face for each box"). The
+     duo leads, featured, with its real cover + member portraits.
+     Every other act carries its own portrait — never a stock face,
+     never a fabricated wrong face, never an initials placeholder.
+   - THE RELEASES: three honest cards — 163FR-001 "We Are Coming"
+     (Silas Reed feat. Amara Grace, NOT YET PLAYABLE), Malachi's
+     single "16:3 (God So Loved)" (Malachi feat. Amara Grace, NOT YET
+     PLAYABLE on this page — its play wiring is a named landing step,
+     see LANDING.md), 163FR-005 the John film score (arrives with the
+     film). The old card that billed the duo song as 163FR-001 is
+     corrected per the FOUNDER RULINGS 2026-11-28 in ROSTER.md.
+   - THE SOUNDS: the 16 genre tiles are DEMOTED from a wall of boxes
+     to one refined list — tap a row, read its vision in the detail
+     panel, pitch it into the introduction form with the lane chosen.
+     The door's behavior is the landed door's behavior, unchanged:
+     select → detail → pitch prefills the form's genre select and
+     scrolls to it; the form prepares a mailto to hello@163faith.com
+     in the visitor's own email app. Nothing is uploaded, stored, or
+     sent by this page, and the copy promises no A&R review, signing,
+     or response.
+   - This redesign ABSORBS the queued records.js presentation copy-fix:
+     every instance of the retired AI-artist framing is gone; artists
+     are presented as "Signed to 16:3 Faith Records" throughout.
+
+   STRUCTURE (kept from the landed module): DATA layer (LABEL, ACTS,
+   RELEASES, STORY, VALUES, GENRES — every word of copy and every
+   catalog fact lives here and only here) / PRESENTATION (the CSS
+   string; the standalone extract ships beside the module as
+   assets/css/records.css, byte-identical) / STRUCTURE + RENDER.
+   Every class is rec- prefixed and scoped to this hub.
+
+   HONESTY LAW (binding):
+   - Play states are stated, never implied: a release with no live,
+     wired master on this page reads NOT YET PLAYABLE. Never a fake
+     play button, never an invented count, never a second player.
+   - Portraits are the acts' own generated faces, built from their
+     locked descriptors and graded against them (packet checker leg).
+   - The submissions form is an INTRODUCTION door only (see above).
+
+   PLACEMENT: route #/records (door name "The Label" in shell nav),
+   unchanged.
+
+   ARTIST PAGES (this packet, 2026-11-28 — founder direction: "like
+   kairo.. each artist will have their own personal page on 163 faith
+   label page" + "id use kairo as the template for all music"): every
+   act card now opens the act's own page at #/records/<slug>, using
+   the shell's sub-route pattern exactly as people.js does — the
+   shell routes the first hash segment, this module parses the rest.
+   Page content lives in assets/data/label-artists.json (fetched and
+   cached, the people.js data pattern), so copy and play states are
+   data, not code. Page anatomy follows the Kairo music artist-page
+   template: the host presents the artist (the Seal + the imprint
+   line), the big portrait hero, the act's releases sequenced as the
+   page's core with honest play states, then the story / the sound /
+   the Scripture anchor, and a closing rail of fellow acts ("More
+   from The Label") as portrait cards. A release plays only when its
+   data play field says playable and carries a src — through the
+   house Player's direct-file call, player.play({title, sub, src}),
+   the mechanism the house Player uses for file tracks. No second player, no
+   fake play buttons. If the data file cannot be loaded, the hub
+   renders exactly as the redesign built it and an artist-page hash
+   falls back to the hub — fail-soft, never a blank page. */
+
+/* ================= DATA LAYER ================= */
+
+const LABEL = {
+  name: '16:3 Faith Records',
+  imprint: '16:3 Faith Records presents…',
+  seal: 'assets/img/label/label-seal.webp',
+  compact: 'assets/img/label/label-compact.webp',
+  /* Spec: "the label in a sentence" — the meaning may not drift. */
+  tagline: 'The record label of 16:3 Faith — the futuristic hip hop church sound, made in this house.',
+  whatItIs: '16:3 Faith Records is 16:3 Faith\u2019s own imprint — the standing home for every Faith-owned recording, filed in order under the 163FR catalog.',
+  /* Entity association (founder order 2026-12-06; ChatGPT gate cleared 2026-12-10): the owner text — verbatim everywhere it appears: this hero, llms.txt, llms-full.txt, and the JSON-LD label description. */
+  ownerLine: '16:3 Faith Records is the record label of 16:3 Faith, a roster of artists signed to 16:3 Faith Records who make Scripture-anchored music for the futuristic hip hop church. 16:3 Faith Records was founded and is owned by Pastor Jeremy "Chico" Mills.',
+  footerLine: '16:3 Faith Records · A 16:3 Faith label',
+  credits: ['\u2117 2026 16:3 Faith Records', '\u00a9 2026 16:3 Faith Records'],
+};
+
+/* THE ARTISTS — catalog order (ROSTER.md): the founding duo first and
+   featured, then every signed act by catalog debut. Portraits live at
+   assets/img/label/<slug>.webp, generated from each act's
+   GENERATION-PREP locked descriptors and graded in the packet. */
+const ACTS = [
+  {
+    slug: 'malachi-amara',
+    billing: 'Malachi & Amara Grace',
+    catalog: 'The founding act',
+    lane: 'His verses · her voice',
+    single: null,
+    art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
+    featured: true,
+    chip: 'Signed to 16:3 Faith Records',
+    /* The act's approved one-line bio, verbatim from ARTIST.md. */
+    actBio: 'Malachi & Amara Grace — his verses, her voice, one anthem: the 16:3 sound, on 16:3 Faith Records.',
+    artistHash: '#/records/malachi-amara',
+    members: [
+      {
+        name: 'Malachi',
+        role: 'His verses',
+        portrait: 'assets/img/label/malachi-portrait.webp',
+        /* Approved one-line bio, verbatim from ARTIST.md. */
+        bio: 'Malachi is an artist signed to 16:3 Faith Records — a herald\u2019s voice for the futuristic hip hop church, carrying the word in rap beside Amara Grace.',
+      },
+      {
+        name: 'Amara Grace',
+        role: 'Her voice',
+        portrait: 'assets/img/label/amara-grace-portrait.webp',
+        /* Approved one-line bio, verbatim from ARTIST.md. */
+        bio: 'Amara Grace is an artist signed to 16:3 Faith Records — a voice for the futuristic hip hop church, carrying the 16:3 sound.',
+      },
+    ],
+  },
+  { slug: 'miriam-shiloh', billing: 'Miriam Shiloh', catalog: '163FR-002', lane: 'Worship ballads — a soaring mezzo, unhurried', single: 'More of You (He Must Increase)', art: 'assets/img/label/miriam-shiloh.webp' },
+  { slug: 'silas-reed', billing: 'Silas Reed', catalog: '163FR-003', lane: 'Gospel hip-hop — gritty rap, sung hooks', single: 'Born Again (Ye Must Be)', art: 'assets/img/label/silas-reed.webp' },
+  { slug: 'multitude', billing: 'Multitude', catalog: '163FR-004', lane: 'The house choir — thirty voices, one sound', single: 'Let There Be Light', art: 'assets/img/label/multitude.webp' },
+  { slug: 'cornerstone-collective', billing: 'Cornerstone Collective', catalog: '163FR-006', lane: 'Worship band — five voices, two leads', single: 'In the Beginning', art: 'assets/img/label/cornerstone-collective.webp' },
+  { slug: 'imani-rose', billing: 'Imani Rose', catalog: '163FR-007', lane: 'Gospel R&B — a smooth, warm alto', single: 'Not to Condemn', art: 'assets/img/label/imani-rose.webp' },
+  { slug: 'malik-turner', billing: 'Malik Turner', catalog: '163FR-008', lane: 'Gospel R&B — silk-and-grit tenor', single: 'Come to the Light', art: 'assets/img/label/malik-turner.webp' },
+  { slug: 'nova-reign', billing: 'Nova Reign', catalog: '163FR-009', lane: 'Christian hip-hop — fast, precise flow', single: 'Where the Wind Blows', art: 'assets/img/label/nova-reign.webp' },
+  { slug: 'the-ebenezer-four', billing: 'The Ebenezer Four', catalog: '163FR-010', lane: 'Gospel quartet — four-part close harmony', single: 'In His Image', art: 'assets/img/label/the-ebenezer-four.webp' },
+  { slug: 'ember-choir', billing: 'Ember Choir', catalog: '163FR-011', lane: 'Youth choir — bright, high, in motion', single: 'Lights in the Heaven', art: 'assets/img/label/ember-choir.webp' },
+  { slug: 'obadiah-grant', billing: 'Obadiah Grant', catalog: '163FR-012', lane: 'Soul gospel — a weathered baritone', single: 'Whosoever Believeth', art: 'assets/img/label/obadiah-grant.webp' },
+  { slug: 'ezra-the-scribe', billing: 'Ezra the Scribe', catalog: '163FR-013', lane: 'Spoken word — a reader\u2019s voice', single: 'The Words of God', art: 'assets/img/label/ezra-the-scribe.webp' },
+  { slug: 'sadie-lark', billing: 'Sadie Lark', catalog: '163FR-014', lane: 'Folk worship — guitar and story', single: 'It Was Very Good', art: 'assets/img/label/sadie-lark.webp' },
+  { slug: 'elias-thorne', billing: 'Elias Thorne', catalog: '163FR-015', lane: 'Gospel blues — resonator and grain', single: 'Everlasting Life', art: 'assets/img/label/elias-thorne.webp' },
+  { slug: 'the-brightwell-family', billing: 'The Brightwell Family', catalog: '163FR-016', lane: 'Family worship — four voices at one table', single: 'All the Animals God Made', art: 'assets/img/label/the-brightwell-family.webp' },
+  { slug: 'bars-and-benediction', billing: 'Bars & Benediction', catalog: '163FR-017', lane: 'CHH duo — verses traded bar for bar', single: 'Given From Heaven', art: 'assets/img/label/bars-and-benediction.webp' },
+  { slug: 'celestine-ward', billing: 'Celestine Ward', catalog: '163FR-018', lane: 'Soprano worship — lifted and soaring', single: 'Joy at His Voice', art: 'assets/img/label/celestine-ward.webp' },
+  { slug: 'the-meridian-sound', billing: 'The Meridian Sound', catalog: '163FR-019', lane: 'Gospel jazz — a singer and her band', single: 'Sealed True', art: 'assets/img/label/the-meridian-sound.webp' },
+  { slug: 'one-accord', billing: 'One Accord', catalog: '163FR-020', lane: 'A cappella — five voices, no instruments', single: 'We Speak, We Testify', art: 'assets/img/label/one-accord.webp' },
+  { slug: 'marisol-vega', billing: 'Marisol Vega', catalog: '163FR-021', lane: 'Bilingual worship — English y español', single: 'Loved by the Father', art: 'assets/img/label/marisol-vega.webp' },
+  { slug: 'jonah-pierce', billing: 'Jonah Pierce', catalog: '163FR-022', lane: 'Melodic pop-gospel — hooks that stick', single: 'Lifted Up', art: 'assets/img/label/jonah-pierce.webp' },
+  { slug: 'zaire-cole', billing: 'Zaire Cole', catalog: '163FR-023', lane: 'Melodic R&B / pop-soul — pain-to-praise, hook first', single: 'Beauty for Ashes', art: 'assets/img/label/zaire-cole.webp' },
+  { slug: 'micah-sterling', billing: 'Micah Sterling', catalog: '163FR-035', lane: 'Slow acoustic R&B — a light honeyed tenor', single: 'You Stayed', art: 'assets/img/label/micah-sterling.webp' },
+    { slug: 'caleb-hale', billing: 'Caleb Hale', catalog: '163FR-060', lane: 'Melodic hip-hop — rap cadence carried entirely on pitch', single: 'You Go Before Me', art: 'assets/img/label/caleb-hale.webp' },
+  { slug: 'selah-brooks', billing: 'Selah Brooks', catalog: '163FR-061', lane: 'Slow R&B — a velvet contralto, stillness as strength', single: 'They That Wait', art: 'assets/img/label/selah-brooks.webp' },
+  { slug: 'tobias-kane', billing: 'Tobias Kane', catalog: '163FR-062', lane: 'Pop-soul R&B — a falsetto-led tenor, airborne', single: 'Clean Heart', art: 'assets/img/label/tobias-kane.webp' },
+  { slug: 'hadassah-wynn', billing: 'Hadassah Wynn', catalog: '163FR-063', lane: 'Poised R&B — a warm mezzo, phrases placed like decisions', single: 'For Such a Time', art: 'assets/img/label/hadassah-wynn.webp' },
+  { slug: 'kingdom-sound', billing: 'Kingdom Sound', catalog: '163FR-064', lane: 'R&B vocal trio — three voices in close harmony, one blend', single: 'Dwell Together', art: 'assets/img/label/kingdom-sound.webp' },
+  { slug: 'ruth-selene', billing: 'Ruth Selene', catalog: '163FR-065', lane: 'Intimate acoustic R&B — fingerpicked guitar, whisper-distance alto', single: 'Where You Go', art: 'assets/img/label/ruth-selene.webp' },
+  { slug: 'judah-cross', billing: 'Judah Cross', catalog: '163FR-066', lane: 'Chant-led R&B — baritone praise-chant, praise out front', single: 'Singers Out Front', art: 'assets/img/label/judah-cross.webp' },
+  { slug: 'talitha-grey', billing: 'Talitha Grey', catalog: '163FR-067', lane: 'Pop-R&B — breathy alto, whisper to bloom', single: 'Talitha, Arise', art: 'assets/img/label/talitha-grey.webp' },
+  { slug: 'asher-blake', billing: 'Asher Blake', catalog: '163FR-068', lane: 'Pop-R&B gratitude groove — sunlit tenor, handclap-and-strum', single: 'Joy Is My Strength', art: 'assets/img/label/asher-blake.webp' },
+  { slug: 'harbor-lights', billing: 'Harbor Lights', catalog: '163FR-069', lane: 'Female-group R&B — three voices, stacks like a skyline', single: 'City on a Hill', art: 'assets/img/label/harbor-lights.webp' },
+  { slug: 'ezekiel-ford', billing: 'Ezekiel Ford', catalog: '163FR-070', lane: 'Deep bass-baritone R&B — a young croon from the cellar', single: 'You Shall Live', art: 'assets/img/label/ezekiel-ford.webp' },
+  { slug: 'priscilla-aquila', billing: 'Priscilla & Aquila', catalog: '163FR-071', lane: 'Duet R&B — line for line, every hook in unison', single: 'Peace That Guards', art: 'assets/img/label/priscilla-aquila.webp' },
+  { slug: 'mara-naomi', billing: 'Mara & Naomi', catalog: '163FR-072', lane: 'Generations-duet R&B — an elder\'s alto, a granddaughter\'s answer', single: 'Two Are Better', art: 'assets/img/label/mara-naomi.webp' },
+  { slug: 'barnabas-wells', billing: 'Barnabas Wells', catalog: '163FR-073', lane: 'Warm tenor R&B — sung to one person in the room', single: 'One Another', art: 'assets/img/label/barnabas-wells.webp' },
+  { slug: 'chloe-bennett', billing: 'Chloe Bennett', catalog: '163FR-074', lane: 'Youth pop-R&B — the youngest voice, all morning light', single: 'Young and Believing', art: 'assets/img/label/chloe-bennett.webp' },
+{ slug: 'gideon-vale', billing: 'Gideon Vale', catalog: '163FR-075', lane: 'Christian hip-hop — classical violin, bars like orders', single: 'Heartstrings', art: 'assets/img/label/gideon-vale.webp' },
+{ slug: 'adaeze-okafor', billing: 'Adaeze Okafor', catalog: '163FR-100', lane: 'Afrobeats / Amapiano — Bright Nigerian female lead — quick melodic rap on the log drum, hooks for the whole room', single: 'Praise in the Dance', art: 'assets/img/label/adaeze-okafor.webp' },
+{ slug: 'kwame-asante', billing: 'Kwame Asante', catalog: '163FR-101', lane: 'Afrobeats / Amapiano — Warm Ghanaian baritone-tenor — laid-back commanding rap in the deep pocket, hooks sung full', single: 'With All My Might', art: 'assets/img/label/kwame-asante.webp' },
+{ slug: 'efua-mensah', billing: 'Efua Mensah', catalog: '163FR-102', lane: 'Afrobeats / Amapiano — Smooth Ghanaian alto — honest melodic rap through the heavy season, tender wide hooks', single: 'Garment of Praise', art: 'assets/img/label/efua-mensah.webp' },
+{ slug: 'mateo-delgado', billing: 'Mateo Delgado', catalog: '163FR-103', lane: 'Latin / Reggaetón — Spanish-accented male lead — hard rap on the dembow, English-led with Spanish praise woven in', single: 'Come With Singing', art: 'assets/img/label/mateo-delgado.webp' },
+{ slug: 'lucia-herrera', billing: 'Lucia Herrera', catalog: '163FR-104', lane: 'Latin / Reggaetón — Clear warm mezzo — close sung night verse, melodic rap rising, hooks like sunrise', single: 'Joy Comes in the Morning', art: 'assets/img/label/lucia-herrera.webp' },
+{ slug: 'ivy-callahan', billing: 'Ivy Callahan', catalog: '163FR-105', lane: 'Pop — Bright clear mezzo — piano-led pop, questioning rap verses, invitation hooks', single: 'Taste and See', art: 'assets/img/label/ivy-callahan.webp' },
+{ slug: 'owen-beckett', billing: 'Owen Beckett', catalog: '163FR-106', lane: 'Pop — Warm tenor — guitar-pop, grateful rap verses, benediction hooks', single: 'Overflow', art: 'assets/img/label/owen-beckett.webp' },
+{ slug: 'josiah-renn', billing: 'Josiah Renn', catalog: '163FR-107', lane: 'EDM / Electronic — A producer who builds festival-scale electronic tracks like temple instruments and then raps over his own builds', single: 'Skillful Noise', art: 'assets/img/label/josiah-renn.webp' },
+{ slug: 'aria-monroe', billing: 'Aria Monroe', catalog: '163FR-108', lane: 'EDM / Electronic — A dance-floor worshipper in the line of David', single: 'Timbrel and Harp', art: 'assets/img/label/aria-monroe.webp'},
+{ slug: 'otis-beaumont', billing: 'Otis Beaumont', catalog: '163FR-109', lane: 'Jazz / Blues — Tenor saxophone lead — the horn carries the praise', single: 'Sound of the Cornet', art: 'assets/img/label/otis-beaumont.webp'},
+{ slug: 'dinah-reyes', billing: 'Dinah Reyes', catalog: '163FR-110', lane: 'Jazz / Blues — Grand piano lead — the keys that drove the shadow out', single: 'Until the Shadow Left', art: 'assets/img/label/dinah-reyes.webp'},
+{ slug: 'theo-marchetti', billing: 'Theo Marchetti', catalog: '163FR-111', lane: 'Lo-Fi / Ambient — A light honeyed tenor singing over dusty felt-piano loops and vinyl crackle', single: 'Be Still', art: 'assets/img/label/theo-marchetti.webp'},
+{ slug: 'wren-ellison', billing: 'Wren Ellison', catalog: '163FR-112', lane: 'Lo-Fi / Ambient — A light honeyed voice singing lullabies that refuse to be weak', single: 'As a Child', art: 'assets/img/label/wren-ellison.webp'},
+{ slug: 'darius-osei', billing: 'Darius Osei', catalog: '163FR-113', lane: 'Spoken Word — A spoken-word artist whose instrument is the unaccompanied force of his own voice', single: 'Fire in My Bones', art: 'assets/img/label/darius-osei.webp'},
+{ slug: 'ambrose-keller', billing: 'Ambrose Keller', catalog: '163FR-114', lane: 'Rock / Alternative — Low spoken-sung night voice over washed-guitar texture, hooks opening like morning', single: 'Fail Not', art: 'assets/img/label/ambrose-keller.webp'},
+{ slug: 'iona-marlowe', billing: 'Iona Marlowe', catalog: '163FR-115', lane: 'Rock / Alternative — Calm spoken-sung verses, blooming hooks, guitar swells like weather over water', single: 'Through the Waters', art: 'assets/img/label/iona-marlowe.webp'},
+{ slug: 'hollis-truett', billing: 'Hollis Truett', catalog: '163FR-116', lane: 'Country / Folk — Deep baritone storyteller — dobro and harmonica answering', single: 'Out of the Pit', art: 'assets/img/label/hollis-truett.webp'},
+{ slug: 'the-holloway-family', billing: 'The Holloway Family', catalog: '163FR-117', lane: 'Choir & Harmony — Three generations around one upright piano — hard chant lead over blood harmony', single: 'Joyful Noise', art: 'assets/img/label/the-holloway-family.webp'},
+{ slug: 'desta-rowe', billing: 'Desta Rowe', catalog: '163FR-118', lane: 'Hip-Hop — Gritty hardcore bars, self-sung soulful hooks, militant piano', single: 'Clothed by the King', art: 'assets/img/label/desta-rowe.webp'},
+{ slug: 'dario-mendoza', billing: 'Dario Mendoza', catalog: '163FR-119', lane: 'R&B / Soul — Light honeyed tenor crooner, synth-doubled phrases, a low spoken command passage', single: 'My Lips Shall Praise Thee', art: 'assets/img/label/dario-mendoza.webp'},
+{ slug: 'noelle-sandoval', billing: 'Noelle Sandoval', catalog: '163FR-120', lane: 'Pop — A bright honeyed soprano turning every morning into a holiday', single: 'This Is the Day', art: 'assets/img/label/noelle-sandoval.webp'},
+{ slug: 'ethan-alden', billing: 'Ethan Alden', catalog: '163FR-121', lane: 'Pop — A feather-light tenor with a song in his mouth he didn\'t write', single: 'The Song He Gave Me', art: 'assets/img/label/ethan-alden.webp'},
+{ slug: 'clara-jude', billing: 'Clara & Jude Winslow', catalog: '163FR-122', lane: 'Pop — A sister and brother who learned harmony at the same kitchen table', single: 'Magnify With Me', art: 'assets/img/label/clara-jude.webp'},
+{ slug: 'hannah-whitfield', billing: 'Hannah Whitfield', catalog: '163FR-123', lane: 'Worship — A worship leader with one desire on the record', single: 'One Thing', art: 'assets/img/label/hannah-whitfield.webp'},
+{ slug: 'samuel-whitaker', billing: 'Samuel Whitaker', catalog: '163FR-124', lane: 'Worship — A grey-headed worship pastor in his eighth decade, still planting, still singing', single: 'Still Fruitful', art: 'assets/img/label/samuel-whitaker.webp'},
+{ slug: 'the-upper-room-choir', billing: 'The Upper Room Choir', catalog: '163FR-125', lane: 'Choir & Harmony — A full church choir that sings like a procession', single: 'Bless Ye God', art: 'assets/img/label/the-upper-room-choir.webp'},
+{ slug: 'the-solano-family', billing: 'The Solano Family', catalog: '163FR-126', lane: 'Choir & Harmony — A mother, a father, and their two grown children singing around one piano the way they learned at one table', single: 'Singing With Grace', art: 'assets/img/label/the-solano-family.webp'},
+{ slug: 'naledi-khumalo', billing: 'Naledi Khumalo', catalog: '163FR-127', lane: 'Afrobeats / Amapiano — Hushed South African alto-soprano — breathy confessional spoken-rap deep in the log-drum pocket, hooks floating up like morning', single: 'Never Left Me', art: 'assets/img/label/naledi-khumalo.webp'},
+{ slug: 'tunde-adeyemi', billing: 'Tunde Adeyemi', catalog: '163FR-128', lane: 'Afrobeats / Amapiano — Urgent Nigerian tenor — double-time melodic rap testimony, Yoruba praise woven in, glad wide hooks', single: 'Great Things', art: 'assets/img/label/tunde-adeyemi.webp'},
+{ slug: 'valentina-rojas', billing: 'Valentina Rojas', catalog: '163FR-129', lane: 'Latin / Reggaetón — Dominican female MC — hard Spanish-led dembow rap lead, fierce and commanding, anthemic sung hooks', single: 'No Spirit of Fear', art: 'assets/img/label/valentina-rojas.webp'},
+{ slug: 'andres-paula-leon', billing: 'Andrés & Paula León', catalog: '163FR-130', lane: 'Latin / Reggaetón — Married duo — his warm melodic rap traded line-for-line with her bright sung leads, harmony hooks together', single: 'Joined Together', art: 'assets/img/label/andres-paula-leon.webp'},
+{ slug: 'lorene-calloway', billing: 'Lorene Calloway', catalog: '163FR-131', lane: 'Country / Folk — Elder Appalachian alto — smoky storyteller verses, dulcimer-led, family-harmony hooks', single: 'Still Telling', art: 'assets/img/label/lorene-calloway.webp'},
+{ slug: 'wyatt-pruitt', billing: 'Wyatt Pruitt', catalog: '163FR-132', lane: 'Country / Folk — Young Kentucky high lonesome tenor — banjo-led bluegrass, fast recitation verses, close-harmony hooks', single: 'My Help Cometh', art: 'assets/img/label/wyatt-pruitt.webp'},
+{ slug: 'odessa-merritt', billing: 'Odessa Merritt', catalog: '163FR-133', lane: 'Roots & Word — Cavern-deep contralto hymn-keeper — harmonium and handclaps, hymn-shaped originals, spoken testimony breaks', single: 'Sing of His Mercies', art: 'assets/img/label/odessa-merritt.webp'},
+{ slug: 'cornelius-boone', billing: 'Cornelius Boone', catalog: '163FR-134', lane: 'Hip-Hop / Trap — HARD register — gravel-road baritone MC', single: 'Good Soldier', art: 'assets/img/label/cornelius-boone.webp'},
+{ slug: 'keziah-lawson', billing: 'Keziah Lawson', catalog: '163FR-135', lane: 'Hip-Hop / Trap — HARD register — bright contralto MC, fastest flow in the house', single: 'Strength and Honour', art: 'assets/img/label/keziah-lawson.webp'},
+{ slug: 'althea-simmons', billing: 'Althea Simmons', catalog: '163FR-136', lane: 'R&B / Neo-Soul — Deep honeyed alto — testimony register', single: 'He Sings Over Me', art: 'assets/img/label/althea-simmons.webp'},
+{ slug: 'julian-ashe', billing: 'Julian Ashe', catalog: '163FR-137', lane: 'R&B / Neo-Soul — Silk tenor — legato croon, falsetto breaks', single: 'Better Than Life', art: 'assets/img/label/julian-ashe.webp'},
+{ slug: 'cyrus-delacroix', billing: 'Cyrus Delacroix', catalog: '163FR-138', lane: 'Jazz / Blues — Weathered growl-baritone — trumpet played as a weapon', single: 'Rally to the Sound', art: 'assets/img/label/cyrus-delacroix.webp'},
+{ slug: 'seth-rowan', billing: 'Seth Rowan', catalog: '163FR-139', lane: 'Lo-Fi / Ambient — ZERO register — whisper-close honeyed tenor', single: 'Stayed on Thee', art: 'assets/img/label/seth-rowan.webp'},
+{ slug: 'of-the-heavens', billing: 'Of The Heavens', catalog: '163FR-360', lane: 'Worship / R&B — Sister duo — one voice grounds, one soars, harmony is the signature', single: 'Called His Own', art: 'assets/img/label/of-the-heavens.webp'},
+   { slug: 'levi-hart', billing: 'Levi Hart', catalog: '163FR-085', lane: 'Christian hip-hop — piano as a weapon, bars like orders', single: 'Teach My Hands to War', art: 'assets/img/label/levi-hart.webp' },
+   { slug: 'jubal-banks', billing: 'Jubal Banks', catalog: '163FR-086', lane: 'Christian hip-hop — tenor saxophone, bars like the shout', single: 'The Seventh Time', art: 'assets/img/label/jubal-banks.webp' },
+];
+
+/* THE RELEASES — states are honest at build time and flip only by a
+   landing step, never by implication. */
+const RELEASES = [
+
+/* 163 FAITH CHRISTMAS — the EP (16:3 Faith Records), landed as one block in EP order, featured above the album. Both takes of every song are carried, mirroring the album's both-options structure. Catalog 163FR-029 (Go Tell It on the Mountain) is not in this block — the song is not yet created; its two cards slot between O Holy Night and Hark! when it exists. */
+{
+ catalog: '163FR-027',
+ title: 'Joy to the World',
+ artistName: 'The Multitude',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 1',
+ art: 'assets/img/label/multitude.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-joy-to-the-world-multitude-v1.mp3',
+ note: 'The house choir opens the doors \u2014 the Watts carol at full celebration, piano-led, violin over gospel drums.',
+},
+{
+ catalog: '163FR-027',
+ title: 'Joy to the World (Remix)',
+ artistName: 'The Multitude',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 2',
+ art: 'assets/img/label/multitude.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-joy-to-the-world-multitude-v2.mp3',
+ note: 'The second take \u2014 the choir opens the doors again, another way through the same joy.',
+},
+{
+ catalog: '163FR-028',
+ title: 'O Holy Night',
+ artistName: 'Miriam Shiloh',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 3',
+ art: 'assets/img/label/miriam-shiloh.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-o-holy-night-miriam-v1.mp3',
+ note: 'Miriam carries the carol to its summit \u2014 fall on your knees.',
+},
+{
+ catalog: '163FR-028',
+ title: 'O Holy Night (Remix)',
+ artistName: 'Miriam Shiloh',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 4',
+ art: 'assets/img/label/miriam-shiloh.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-o-holy-night-miriam-v2.mp3',
+ note: 'The second take \u2014 Miriam climbs to the same summit by another road.',
+},
+{
+ catalog: '163FR-030',
+ title: 'Hark! The Herald Angels Sing',
+ artistName: 'Malachi Reed & Amara Grace',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 5',
+ art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-hark-malachi-amara-v1.mp3',
+ note: 'Amara sings the carol; Malachi\'s verses weave between hers \u2014 herald verses, herald bars.',
+},
+{
+ catalog: '163FR-030',
+ title: 'Hark! The Herald Angels Sing (Remix)',
+ artistName: 'Malachi Reed & Amara Grace',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 6',
+ art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-hark-malachi-amara-v2.mp3',
+ note: 'The second take \u2014 the herald song, sung and rapped again.',
+},
+{
+ catalog: '163FR-031',
+ title: 'Silent Night',
+ artistName: 'Amara Grace',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 7',
+ art: 'assets/img/label/amara-grace-portrait.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-silent-night-amara-v1.mp3',
+ note: 'The tender one \u2014 Amara, piano and violin, and the soft 163 Faith tag whispered on the outro.',
+},
+{
+ catalog: '163FR-031',
+ title: 'Silent Night (Remix)',
+ artistName: 'Amara Grace',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 8',
+ art: 'assets/img/label/amara-grace-portrait.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-silent-night-amara-v2.mp3',
+ note: 'The second take \u2014 the same hush, breathed differently.',
+},
+{
+ catalog: '163FR-032',
+ title: 'Angels We Have Heard on High',
+ artistName: 'Zaire Cole',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 9',
+ art: 'assets/img/label/zaire-cole.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-angels-zaire-v1.mp3',
+ note: 'Zaire\'s showcase \u2014 the Gloria carried on melisma and falsetto.',
+},
+{
+ catalog: '163FR-032',
+ title: 'Angels We Have Heard on High (Remix)',
+ artistName: 'Zaire Cole',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 10',
+ art: 'assets/img/label/zaire-cole.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-angels-zaire-v2.mp3',
+ note: 'The second take \u2014 the Gloria again, another flight.',
+},
+{
+ catalog: '163FR-033',
+ title: 'What Child Is This',
+ artistName: 'Jonah Pierce & Bars & Benediction',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 11',
+ art: 'assets/img/label/jonah-pierce.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-what-child-jonah-bars-v1.mp3',
+ note: 'Jonah sings the question in a grown soul register; Bars & Benediction answer between the verses.',
+},
+{
+ catalog: '163FR-033',
+ title: 'What Child Is This (Remix)',
+ artistName: 'Jonah Pierce & Bars & Benediction',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 12',
+ art: 'assets/img/label/jonah-pierce.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-what-child-jonah-bars-v2.mp3',
+ note: 'The second take \u2014 the question asked again, the answer standing.',
+},
+{
+ catalog: '163FR-034',
+ title: 'Christmas at the House',
+ artistName: '16:3 Faith Records Family',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 13',
+ art: 'assets/img/label/label-compact.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-at-the-house-family-v1.mp3',
+ note: 'The original finale \u2014 the whole family in one song: nobody God loves sits outside in the cold.',
+},
+{
+ catalog: '163FR-034',
+ title: 'Christmas at the House (Remix)',
+ artistName: '16:3 Faith Records Family',
+ kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 14',
+ art: 'assets/img/label/label-compact.webp',
+ state: 'playable',
+ src: 'assets/audio/christmas-at-the-house-family-v2.mp3',
+ note: 'The second take \u2014 the family finale again, the door still open.',
+},
+
+/* THE ONE — the album (16:3 Faith Presents 'The One'), landed as one block in album order. */
+{
+ catalog: null,
+ title: 'For the One (Intro)',
+ artistName: 'Pastor Chico Mills',
+ kind: 'Album · "The One" · Track 1',
+ art: 'assets/img/label/label-seal.webp',
+ state: 'playable',
+ src: 'assets/audio/for-the-one-intro-163FR-ALB.mp3',
+ note: 'The shepherd opens the album in his own voice — Luke 15, the one sheep, and why this house goes after the one.',
+},
+{
+ catalog: null,
+ title: '16:3 (God So Loved)',
+ artistName: 'Malachi Reed & Amara Grace',
+ kind: 'Album · "The One" · Track 2',
+ art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
+ state: 'playable',
+ src: 'assets/audio/god-so-loved-the-one-duet.mp3',
+ note: 'The founding song, sung together — his verses, her voice, one song.',
+},
+{
+ catalog: null,
+ title: '16:3 (God So Loved) — Malachi Solo',
+ artistName: 'Malachi Reed',
+ kind: 'Album · "The One" · Track 3',
+ art: 'assets/img/label/malachi-portrait.webp',
+ state: 'playable',
+ src: 'assets/audio/god-so-loved-malachi-solo.mp3',
+ note: 'Malachi carries the house song alone.',
+},
+{
+ catalog: null,
+ title: '16:3 (God So Loved) — Amara Solo',
+ artistName: 'Amara Grace',
+ kind: 'Album · "The One" · Track 4',
+ art: 'assets/img/label/amara-grace-portrait.webp',
+ state: 'playable',
+ src: 'assets/audio/god-so-loved-amara-solo.mp3',
+ note: 'Amara carries the house song alone.',
+},
+{
+ catalog: '163FR-026',
+ title: '16:3 (God So Loved)',
+ artistName: 'Amara Grace',
+ kind: 'Album · "The One" · Track 5',
+ art: 'assets/img/label/amara-grace-portrait.webp',
+ state: 'playable',
+ src: 'assets/audio/god-so-loved-amara-163FR-026.mp3',
+ note: 'Her solo record of the song that named the house.',
+},
+{
+ catalog: '163FR-002',
+ title: 'More of You (He Must Increase)',
+ artistName: 'Miriam Shiloh',
+ kind: 'Album · "The One" · Track 6',
+ art: 'assets/img/label/miriam-shiloh.webp',
+ state: 'playable',
+ src: 'assets/audio/more-of-you-163FR-002.mp3',
+ note: 'He must increase — Miriam leads the house into worship.',
+},
+{
+ catalog: '163FR-003',
+ title: 'Born Again (Ye Must Be)',
+ artistName: 'Silas Reed',
+ kind: 'Album · "The One" · Track 7',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/born-again-163FR-003.mp3',
+ note: 'Ye must be born again — the new-birth record.',
+},
+{
+ catalog: '163FR-001',
+ title: 'We Are Coming',
+ artistName: 'Silas Reed',
+ kind: 'Album · "The One" · Track 8',
+ art: 'assets/img/label/label-compact.webp',
+ state: 'playable',
+ src: 'assets/audio/we-are-coming-163FR-001-v9.mp3',
+ note: 'Silas leads the house anthem.',
+},
+{
+ catalog: null,
+ title: 'We Are Coming',
+ artistName: 'Silas Reed feat. Amara Grace',
+ kind: 'Album · "The One" · Track 9',
+ art: 'assets/img/label/label-compact.webp',
+ state: 'playable',
+ src: 'assets/audio/we-are-coming-v2-silas-amara.mp3',
+ note: 'The anthem with Amara singing the hook — the R&B heart of it.',
+},
+{
+ catalog: null,
+ title: 'Lifted Up',
+ artistName: 'Jonah Pierce',
+ kind: 'Album · "The One" · Track 10',
+ art: 'assets/img/label/jonah-pierce.webp',
+ state: 'playable',
+ src: 'assets/audio/lifted-up-v2-jonah.mp3',
+ note: 'Grown and soulful — Jonah lifts Him up.',
+},
+{
+ catalog: '163FR-023',
+ title: 'Beauty for Ashes',
+ artistName: 'Zaire Cole',
+ kind: 'Album · "The One" · Track 11',
+ art: 'assets/img/label/zaire-cole.webp',
+ state: 'playable',
+ src: 'assets/audio/beauty-for-ashes-163FR-023-zaire-cole.mp3',
+ note: 'Isaiah 61:3 — beauty for ashes, the oil of joy for mourning.',
+},
+{
+ catalog: null,
+ title: 'Always You',
+ artistName: 'Silas Reed',
+ kind: 'Album · "The One" · Track 12',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/always-you-silas-solo.mp3',
+ note: 'Silas alone — every "You" in this song is the Lord.',
+},
+{
+ catalog: null,
+ title: 'Always You',
+ artistName: 'Miriam Shiloh',
+ kind: 'Album · "The One" · Track 13',
+ art: 'assets/img/label/miriam-shiloh.webp',
+ state: 'playable',
+ src: 'assets/audio/always-you-miriam-solo.mp3',
+ note: 'Miriam alone — a love song to the Lord, and only to Him.',
+},
+{
+ catalog: null,
+ title: 'Bars & Benediction',
+ artistName: 'Bars & Benediction',
+ kind: 'Album · "The One" · Track 14',
+ art: 'assets/img/label/bars-and-benediction.webp',
+ state: 'playable',
+ src: 'assets/audio/bars-and-benediction-track.mp3',
+ note: 'Bars first — then the benediction sung over everybody.',
+},
+{
+ catalog: null,
+ title: 'Every Tribe, Every Tongue',
+ artistName: 'The Multitude',
+ kind: 'Album · "The One" · Track 15',
+ art: 'assets/img/label/multitude.webp',
+ state: 'playable',
+ src: 'assets/audio/every-tribe-every-tongue-multitude.mp3',
+ note: 'Revelation 7:9 — every tribe, every tongue, one voice.',
+},
+{
+ catalog: null,
+ title: 'Lighters in the Air',
+ artistName: 'Zaire Cole',
+ kind: 'Album · "The One" · Track 16',
+ art: 'assets/img/label/zaire-cole.webp',
+ state: 'playable',
+ src: 'assets/audio/lighters-in-the-air-zaire.mp3',
+ note: 'Let your light so shine — for the ones still finding their way home.',
+},
+{
+ catalog: null,
+ title: 'Where Two Agree',
+ artistName: 'Miriam Shiloh & Amara Grace',
+ kind: 'Album · "The One" · Track 17',
+ art: 'assets/img/label/miriam-shiloh.webp',
+ state: 'playable',
+ src: 'assets/audio/where-two-agree-miriam-amara.mp3',
+ note: 'Matthew 18:20 — where two agree, He is in the midst.',
+},
+{
+ catalog: null,
+ title: 'For the Shepherd',
+ artistName: 'Miriam Shiloh, Amara Grace, Silas Reed & The Multitude',
+ kind: 'Album · "The One" · Track 18',
+ art: 'assets/img/label/label-seal.webp',
+ state: 'playable',
+ src: 'assets/audio/for-the-shepherd-dedication.mp3',
+ note: 'The flock thanks God for their shepherd — Jesus first, and the man He gave this house.',
+},
+{
+ catalog: null,
+ title: 'We Are Coming (Anthem)',
+ artistName: '16:3 Faith Records Family',
+ kind: 'Album · "The One" · Track 19',
+ art: 'assets/img/label/label-compact.webp',
+ state: 'playable',
+ src: 'assets/audio/we-are-coming-anthem-finale.mp3',
+ note: 'The whole family on one song — the album finale.',
+},
+{
+ catalog: null,
+ title: 'We Are Coming (Anthem) — Reprise',
+ artistName: '16:3 Faith Records Family',
+ kind: 'Album · "The One" · Track 20',
+ art: 'assets/img/label/label-compact.webp',
+ state: 'playable',
+ src: 'assets/audio/we-are-coming-anthem-reprise.mp3',
+ note: 'The reprise — we are coming, again. Commit it all to Him.',
+},
+  {
+    catalog: '163FR-001',
+    title: 'We Are Coming',
+    artistName: 'Silas Reed',
+    kind: 'Single · 1 track',
+    art: 'assets/img/label/label-compact.webp',
+    state: 'playable',
+     src: 'assets/audio/we-are-coming-163FR-001.mp3',
+    note: 'The house anthem — Silas leads it hard, Amara sings behind it. The founder hears every master first; when this one passes his ear, it plays here through the house player.',
+  },
+  {
+    catalog: null,
+    title: '16:3 (God So Loved)',
+    artistName: 'Malachi feat. Amara Grace',
+    kind: 'Single · 1 track',
+    art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
+    state: 'playable',
+     src: 'assets/audio/16-3-god-so-loved-163FR-001.mp3',
+    /* LANDING WIRING STEP (named, per packet): this card flips to
+       playable only when the original single landing's audio file is
+       live in the repo at assets/audio/16-3-god-so-loved-163FR-001.mp3 AND the
+       play control is wired exactly as that landing wired it
+       (the house player pattern). Until both are verified on
+       served bytes, this card stays NOT YET PLAYABLE — see
+       LANDING.md step R-2. No play control is rendered before then. */
+    note: 'Malachi\u2019s single — his verses, Amara on the hook. The moment that audio is live on this site, this card plays it too.',
+  },
+  {
+    catalog: '163FR-005',
+    title: 'Music from 163 Faith Presents: John the Baptist',
+    artistName: '16:3 Faith Records',
+    kind: 'Film score',
+    art: 'assets/img/label/label-compact.webp',
+    state: 'coming',
+    note: 'The score of the John the Baptist feature — it arrives with the film, when the film lands in Watch.',
+  },
+/* WAR WITH THESE STRINGS — the album (Gideon Vale), landed as one block in album order. One version per song — the album versions only; the counterpart takes ride the singles on his artist page. */
+{
+ catalog: '163FR-075',
+ title: 'Heartstrings',
+ artistName: 'Gideon Vale',
+ kind: 'Album · "War With These Strings" · Track 1',
+ art: 'assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'assets/audio/heartstrings-163FR-075.mp3',
+ note: 'The signature debut — the song this whole identity was built on. The violin cries first, before a single bar of war.',
+},
+{
+ catalog: '163FR-078',
+ title: 'Hands Strengthened',
+ artistName: 'Gideon Vale',
+ kind: 'Album · "War With These Strings" · Track 2',
+ art: 'assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'assets/audio/hands-strengthened-163FR-078.mp3',
+ note: 'The work of rebuilding under threat — hands strengthened, and the work goes on.',
+},
+{
+ catalog: '163FR-080',
+ title: 'One Hand on the Wall',
+ artistName: 'Gideon Vale',
+ kind: 'Album · "War With These Strings" · Track 3',
+ art: 'assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'assets/audio/one-hand-on-the-wall-163FR-080.mp3',
+ note: 'One hand on the work, one hand on the weapon — and the wall still rises.',
+},
+{
+ catalog: '163FR-084',
+ title: 'I\'m Coming to War With These Strings',
+ artistName: 'Gideon Vale',
+ kind: 'Album · "War With These Strings" · Track 4',
+ art: 'assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'assets/audio/im-coming-to-war-with-these-strings-163FR-084.mp3',
+ note: 'The title track, and the standard this label is now held to — hardcore rap, beautiful soulful singing, and the violin played as a weapon.',
+},
+{
+ catalog: '163FR-079',
+ title: 'Still Small Voice',
+ artistName: 'Gideon Vale',
+ kind: 'Album · "War With These Strings" · Track 5',
+ art: 'assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'assets/audio/still-small-voice-163FR-079.mp3',
+ note: 'The hush after the war peak — the sound after the trumpet.',
+},
+{
+ catalog: '163FR-081',
+ title: 'Change of Raiment',
+ artistName: 'Gideon Vale',
+ kind: 'Album · "War With These Strings" · Track 6',
+ art: 'assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'assets/audio/change-of-raiment-163FR-081.mp3',
+ note: 'The old garments off — clothed in change of raiment.',
+},
+{
+ catalog: '163FR-082',
+ title: 'More Are With Us',
+ artistName: 'Gideon Vale',
+ kind: 'Album · "War With These Strings" · Track 7',
+ art: 'assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'assets/audio/more-are-with-us-163FR-082.mp3',
+ note: 'The eyes opened — they that be with us are more than they that be with them.',
+},
+{
+ catalog: '163FR-083',
+ title: 'Ransomed',
+ artistName: 'Gideon Vale',
+ kind: 'Album · "War With These Strings" · Track 8',
+ art: 'assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'assets/audio/ransomed-163FR-083.mp3',
+ note: 'Redemption is the last word on this album — ransomed, and brought home.',
+},
+/* THE ONE — VOLUME 2 — the album (16:3 Faith Records), landed as one block in filed album order. One version per song — the album versions only. Order is the DistroKid-filed order (UPC 722000610330), never a reconstruction. */
+{
+ catalog: '163FR-037',
+ title: 'Closer Still',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "The One" Volume 2 · Track 1',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/closer-still-163FR-037.mp3',
+ note: 'The album opens in the signature register — the thesis of the whole record is nearness, and Micah is the mold.',
+},
+{
+ catalog: '163FR-038',
+ title: 'Love Came Down Looking for Me',
+ artistName: 'Malachi & Amara Grace',
+ kind: 'Album · "The One" Volume 2 · Track 2',
+ art: 'assets/img/label/malachi-amara-duo-cover-163.webp',
+ state: 'playable',
+ src: 'assets/audio/love-came-down-looking-for-me-163FR-038.mp3',
+ note: 'The founding duo comes early — the Shepherd who leaves the ninety-nine and comes looking sets the album\'s story in motion.',
+},
+{
+ catalog: '163FR-041',
+ title: 'Ten Thousand Voices',
+ artistName: 'The Multitude',
+ kind: 'Album · "The One" Volume 2 · Track 3',
+ art: 'assets/img/label/multitude.webp',
+ state: 'playable',
+ src: 'assets/audio/ten-thousand-voices-163FR-041.mp3',
+ note: 'The first full-ensemble lift — the room widens from one voice to the throne-room choir.',
+},
+{
+ catalog: '163FR-040',
+ title: 'New Name',
+ artistName: 'Silas Reed',
+ kind: 'Album · "The One" Volume 2 · Track 4',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/new-name-163FR-040.mp3',
+ note: 'The energy stays up — Silas carries the renamed-identity proclamation in the light melodic register.',
+},
+{
+ catalog: '163FR-043',
+ title: 'Mercy in the Morning',
+ artistName: 'Imani Rose',
+ kind: 'Album · "The One" Volume 2 · Track 5',
+ art: 'assets/img/label/imani-rose.webp',
+ state: 'playable',
+ src: 'assets/audio/mercy-in-the-morning-163FR-043.mp3',
+ note: 'The first exhale — Imani\'s warm alto brings the tempo of the heart down without dropping the pocket.',
+},
+{
+ catalog: '163FR-042',
+ title: 'Built on the Rock',
+ artistName: 'Cornerstone Collective',
+ kind: 'Album · "The One" Volume 2 · Track 6',
+ art: 'assets/img/label/cornerstone-collective.webp',
+ state: 'playable',
+ src: 'assets/audio/built-on-the-rock-163FR-042.mp3',
+ note: 'The band record — congregational footing: the house built on the Rock stands.',
+},
+{
+ catalog: '163FR-045',
+ title: 'Unshaken',
+ artistName: 'Nova Reign',
+ kind: 'Album · "The One" Volume 2 · Track 7',
+ art: 'assets/img/label/nova-reign.webp',
+ state: 'playable',
+ src: 'assets/audio/unshaken-163FR-045.mp3',
+ note: 'Nova\'s motion record — pressure answered, feet planted: I shall not be moved.',
+},
+{
+ catalog: '163FR-039',
+ title: 'Quiet Waters',
+ artistName: 'Miriam Shiloh',
+ kind: 'Album · "The One" Volume 2 · Track 8',
+ art: 'assets/img/label/miriam-shiloh.webp',
+ state: 'playable',
+ src: 'assets/audio/quiet-waters-163FR-039.mp3',
+ note: 'The altar-call center of the front half — Miriam\'s stillness resets the ear before the turn.',
+},
+{
+ catalog: '163FR-059',
+ title: 'Mourning Into Dancing',
+ artistName: 'Zaire Cole',
+ kind: 'Album · "The One" Volume 2 · Track 9',
+ art: 'assets/img/label/zaire-cole.webp',
+ state: 'playable',
+ src: 'assets/audio/mourning-into-dancing-163FR-059.mp3',
+ note: 'The album\'s emotional turn, placed at the hinge — sorrow in the verses, dancing in the hook.',
+},
+{
+ catalog: '163FR-046',
+ title: 'Stone of Help',
+ artistName: 'The Ebenezer Four',
+ kind: 'Album · "The One" Volume 2 · Track 10',
+ art: 'assets/img/label/the-ebenezer-four.webp',
+ state: 'playable',
+ src: 'assets/audio/stone-of-help-163FR-046.mp3',
+ note: 'Looking back with gratitude right after the turn — the quartet raises its marker stone: hitherto hath the LORD helped us.',
+},
+{
+ catalog: '163FR-058',
+ title: 'A New Song',
+ artistName: 'Jonah Pierce',
+ kind: 'Album · "The One" Volume 2 · Track 11',
+ art: 'assets/img/label/jonah-pierce.webp',
+ state: 'playable',
+ src: 'assets/audio/a-new-song-163FR-058.mp3',
+ note: 'The brightest pure-hook record, dead center — the earworm the album is remembered by.',
+},
+{
+ catalog: '163FR-044',
+ title: 'Walking in the Light',
+ artistName: 'Malik Turner',
+ kind: 'Album · "The One" Volume 2 · Track 12',
+ art: 'assets/img/label/malik-turner.webp',
+ state: 'playable',
+ src: 'assets/audio/walking-in-the-light-163FR-044.mp3',
+ note: 'The walk out of the center — unhidden, step by step, together.',
+},
+{
+ catalog: '163FR-047',
+ title: 'Shine Like the Stars',
+ artistName: 'Ember Choir',
+ kind: 'Album · "The One" Volume 2 · Track 13',
+ art: 'assets/img/label/ember-choir.webp',
+ state: 'playable',
+ src: 'assets/audio/shine-like-the-stars-163FR-047.mp3',
+ note: 'The youth choir lifts the back half open — young fire after the walk.',
+},
+{
+ catalog: '163FR-053',
+ title: 'Not of Works',
+ artistName: 'Bars & Benediction',
+ kind: 'Album · "The One" Volume 2 · Track 14',
+ art: 'assets/img/label/bars-and-benediction.webp',
+ state: 'playable',
+ src: 'assets/audio/not-of-works-163FR-053.mp3',
+ note: 'The duo\'s traded bars keep the back half moving — grace stated as doctrine, joyfully: not of works, lest any man should boast.',
+},
+{
+ catalog: '163FR-057',
+ title: 'Safe in His Hand',
+ artistName: 'Marisol Vega',
+ kind: 'Album · "The One" Volume 2 · Track 15',
+ art: 'assets/img/label/marisol-vega.webp',
+ state: 'playable',
+ src: 'assets/audio/safe-in-his-hand-163FR-057.mp3',
+ note: 'Tenderness after doctrine — held, and no man able to pluck them out of His hand.',
+},
+{
+ catalog: '163FR-048',
+ title: 'Whom Shall I Fear',
+ artistName: 'Obadiah Grant',
+ kind: 'Album · "The One" Volume 2 · Track 16',
+ art: 'assets/img/label/obadiah-grant.webp',
+ state: 'playable',
+ src: 'assets/audio/whom-shall-i-fear-163FR-048.mp3',
+ note: 'The elder\'s stillness — the back half\'s deep breath: the LORD is the strength of my life.',
+},
+{
+ catalog: '163FR-052',
+ title: 'As for Me and My House',
+ artistName: 'The Brightwell Family',
+ kind: 'Album · "The One" Volume 2 · Track 17',
+ art: 'assets/img/label/the-brightwell-family.webp',
+ state: 'playable',
+ src: 'assets/audio/as-for-me-and-my-house-163FR-052.mp3',
+ note: 'Warmth and handclaps — the household answers the elder\'s verdict together: we will serve the LORD.',
+},
+{
+ catalog: '163FR-054',
+ title: 'Above the Heavens',
+ artistName: 'Celestine Ward',
+ kind: 'Album · "The One" Volume 2 · Track 18',
+ art: 'assets/img/label/celestine-ward.webp',
+ state: 'playable',
+ src: 'assets/audio/above-the-heavens-163FR-054.mp3',
+ note: 'The soprano\'s register lift — the album\'s highest voice, placed where the arc turns upward.',
+},
+{
+ catalog: '163FR-049',
+ title: 'Written on My Heart',
+ artistName: 'Ezra the Scribe',
+ kind: 'Album · "The One" Volume 2 · Track 19',
+ art: 'assets/img/label/ezra-the-scribe.webp',
+ state: 'playable',
+ src: 'assets/audio/written-on-my-heart-163FR-049.mp3',
+ note: 'Spoken word as a palate cleanser — the poem slows the room to listening.',
+},
+{
+ catalog: '163FR-055',
+ title: 'There Is a River',
+ artistName: 'The Meridian Sound',
+ kind: 'Album · "The One" Volume 2 · Track 20',
+ art: 'assets/img/label/the-meridian-sound.webp',
+ state: 'playable',
+ src: 'assets/audio/there-is-a-river-163FR-055.mp3',
+ note: 'Gladness flowing back in, jazz-colored, after the quiet — the streams whereof make glad the city of God.',
+},
+{
+ catalog: '163FR-050',
+ title: 'Consider the Lilies',
+ artistName: 'Sadie Lark',
+ kind: 'Album · "The One" Volume 2 · Track 21',
+ art: 'assets/img/label/sadie-lark.webp',
+ state: 'playable',
+ src: 'assets/audio/consider-the-lilies-163FR-050.mp3',
+ note: 'The unworried life, fingerpicked and plainspoken — the landing begins.',
+},
+{
+ catalog: '163FR-051',
+ title: 'Lead Me to the Rock',
+ artistName: 'Elias Thorne',
+ kind: 'Album · "The One" Volume 2 · Track 22',
+ art: 'assets/img/label/elias-thorne.webp',
+ state: 'playable',
+ src: 'assets/audio/lead-me-to-the-rock-163FR-051.mp3',
+ note: 'The overwhelmed heart\'s prayer, second to last — the oldest voice carries the last solo.',
+},
+{
+ catalog: '163FR-056',
+ title: 'With One Mouth',
+ artistName: 'One Accord',
+ kind: 'Album · "The One" Volume 2 · Track 23',
+ art: 'assets/img/label/one-accord.webp',
+ state: 'playable',
+ src: 'assets/audio/with-one-mouth-163FR-056.mp3',
+ note: 'The close, a cappella — five voices, no instruments, one mouth glorifying God: the whole roster\'s unity, stated by the act whose form is unity itself.',
+},
+/* SING, O HEAVENS — the debut album (Of The Heavens, 163FR-360), inserted as one block at the TRUE END of RELEASES, in album order. One version per song — the locked album takes only. Track 5 is deliberately not playable: its take pick is still at the founder's ear. All album tracks ride the act/album catalog 163FR-360 per ai-artist-work/of-the-heavens/ALBUM.md. */
+{
+ catalog: '163FR-360',
+ title: 'Sing, O Heavens',
+ artistName: 'Of The Heavens feat. Micah Sterling',
+ kind: 'Album · "Sing, O Heavens" · Track 1',
+ art: 'assets/img/label/of-the-heavens.webp',
+ state: 'playable',
+ src: 'assets/audio/sing-o-heavens-163FR-360.mp3',
+ note: 'The title track opens the record — Isaiah 49:13, the heavens themselves told to sing.',
+},
+{
+ catalog: '163FR-360',
+ title: 'He Will Joy Over Thee',
+ artistName: 'Of The Heavens',
+ kind: 'Album · "Sing, O Heavens" · Track 2',
+ art: 'assets/img/label/of-the-heavens.webp',
+ state: 'playable',
+ src: 'assets/audio/he-will-joy-over-thee-163FR-360.mp3',
+ note: 'The soul ballad — Zephaniah 3:17: the Father joying over His own with singing, answered back.',
+},
+{
+ catalog: '163FR-360',
+ title: 'Called His Own',
+ artistName: 'Of The Heavens',
+ kind: 'Album · "Sing, O Heavens" · Track 3',
+ art: 'assets/img/label/of-the-heavens.webp',
+ state: 'playable',
+ src: 'assets/audio/called-his-own-163FR-360.mp3',
+ note: 'The lead single in its album home — 1 John 3:1: called the sons of God.',
+},
+{
+ catalog: '163FR-360',
+ title: 'Having Done All, Stand',
+ artistName: 'Of The Heavens',
+ kind: 'Album · "Sing, O Heavens" · Track 4',
+ art: 'assets/img/label/of-the-heavens.webp',
+ state: 'playable',
+ src: 'assets/audio/having-done-all-stand-163FR-360.mp3',
+ note: 'The album\'s hard praise record — Ephesians 6:13: having done all, to stand.',
+},
+{
+ catalog: '163FR-360',
+ title: 'When We Began to Sing',
+ artistName: 'Of The Heavens feat. Gideon Vale',
+ kind: 'Album · "Sing, O Heavens" · Track 5',
+ art: 'assets/img/label/of-the-heavens.webp',
+ /* PENDING — FOUNDER TAKE PICK STILL OPEN. Activation is the one-line state/src replacement named in PACKET.md §7. Do not add a src before the chosen take is picked, banked, uploaded, and probed. */
+ state: 'notyet', src: null,
+ note: 'Still awaiting the final take pick — listed honestly, with no play control, until the chosen master is banked. 2 Chronicles 20:22: when they began to sing, the battle turned.',
+},
+{
+ catalog: '163FR-360',
+ title: 'Still Waters',
+ artistName: 'Of The Heavens feat. Silas Reed',
+ kind: 'Album · "Sing, O Heavens" · Track 6',
+ art: 'assets/img/label/of-the-heavens.webp',
+ state: 'playable',
+ src: 'assets/audio/still-waters-163FR-360.mp3',
+ note: 'The quietest record on the album — Psalm 23:2, with Silas Reed in his soft register only.',
+},
+{
+ catalog: '163FR-360',
+ title: 'His Song in the Night',
+ artistName: 'Of The Heavens feat. Micah Sterling',
+ kind: 'Album · "Sing, O Heavens" · Track 7',
+ art: 'assets/img/label/of-the-heavens.webp',
+ state: 'playable',
+ src: 'assets/audio/his-song-in-the-night-163FR-360.mp3',
+ note: 'The piano ballad — Psalm 42:8, Micah Sterling at the piano: in the night, His song.',
+},
+{
+ catalog: '163FR-360',
+ title: 'Great Is Thy Faithfulness',
+ artistName: 'Of The Heavens',
+ kind: 'Album · "Sing, O Heavens" · Track 8',
+ art: 'assets/img/label/of-the-heavens.webp',
+ state: 'playable',
+ src: 'assets/audio/great-is-thy-faithfulness-163FR-360.mp3',
+ note: 'The morning song answering the night song — Lamentations 3:22–23: new every morning.',
+},
+{
+ catalog: '163FR-360',
+ title: 'Miriam\'s Song',
+ artistName: 'Of The Heavens feat. Micah Sterling',
+ kind: 'Album · "Sing, O Heavens" · Track 9',
+ art: 'assets/img/label/of-the-heavens.webp',
+ state: 'playable',
+ src: 'assets/audio/miriams-song-163FR-360.mp3',
+ note: 'The celebration — Exodus 15:21: sing ye to the LORD, for He hath triumphed gloriously.',
+},
+{
+ catalog: '163FR-360',
+ title: 'The Heavens Declare',
+ artistName: 'Of The Heavens feat. Micah Sterling',
+ kind: 'Album · "Sing, O Heavens" · Track 10',
+ art: 'assets/img/label/of-the-heavens.webp',
+ state: 'playable',
+ src: 'assets/audio/the-heavens-declare-163FR-360.mp3',
+ note: 'The benediction — Psalm 19:1: the heavens declare the glory of God.',
+},
+{
+ catalog: '163FR-360',
+ title: 'My Father, Our Pastor',
+ artistName: 'Of The Heavens',
+ kind: 'Album · "Sing, O Heavens" · Track 11',
+ art: 'assets/img/label/of-the-heavens.webp',
+ state: 'playable',
+ src: 'assets/audio/my-father-our-pastor-163FR-360.mp3',
+ note: 'The bonus track — Joshua 24:15 sung back: as for me and my house, we will serve the LORD.',
+},
+/* THE SOUND OF THE SEVENTH — the ORIGINAL album (Jubal Banks), inserted as one block at the TRUE END of RELEASES, in album order. TWO-ALBUM MODEL (founder ruling 2026-12-13 16:29 MST, the Kairo pattern): this album carries the designated MAIN takes only — the V2 file of each song (version law: V2 = album/main). The V1 alternates ride the companion album "The Sound of the Seventh — The Remix" (releases-block-remix.js) under their own kind prefix, so the two tracklists derive separately and never mix. The album is STILL BEING MADE (founder cover-first doctrine, 2026-12-13): 4 of 10 songs are banked; the six un-fired tracks are single honest rows — state 'notyet', no src, catalog null (no catalog number exists for them yet). Each flips in place when Faith Music banks the song: the row takes the designated main take's file (V2 by default — designation is ops' call under the founder's no-approval album flow, 2026-12-13 16:34 MST; a founder pick, when he makes one, overrides and is applied as a row correction at landing — standing instruction, PACKET.md §2). Sheet: albums/jubal-banks/FIRING-PACKET-THE-SOUND-OF-THE-SEVENTH.md — the banked four sit at tracks 3, 4, 6, 7. */
+/* — Track 1 · PENDING (sheet: albums/jubal-banks/FIRING-PACKET-THE-SOUND-OF-THE-SEVENTH.md) — */
+{
+ catalog: null,
+ title: 'The Long Blast',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 1',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'The opener — the horn announces the album (Joshua 6:5). Written and being made now; it joins this page the moment it is finished.',
+},
+/* — Track 2 · PENDING — */
+{
+ catalog: null,
+ title: 'Man of War',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 2',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'Early warrior identity — whose army this is (Exodus 15:3). Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 3 · BANKED 163FR-086, main take (V2) — */
+{
+ catalog: '163FR-086',
+ title: 'The Seventh Time',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 3',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/the-seventh-time-163FR-086-v2.mp3',
+ note: 'The persistence anthem — seven laps around the wall, and the shout on the seventh (Joshua 6:16). The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 4 · BANKED 163FR-089, main take (V2) — */
+{
+ catalog: '163FR-089',
+ title: 'The Armor of God',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 4',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/the-armor-of-god-163FR-089-v2.mp3',
+ note: 'Dressed for the battle — having done all, to stand (Ephesians 6:13). The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 5 · PENDING — */
+{
+ catalog: null,
+ title: 'We Will Not Bow',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 5',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'Standing when the battle returns — the fire cut that leads down toward the valley (Daniel 3:18). Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 6 · BANKED 163FR-087 (tender original), main take (V2) — */
+{
+ catalog: '163FR-087',
+ title: 'I Will Give You Rest',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 6',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/i-will-give-you-rest-163FR-087-v2.mp3',
+ note: 'The valley at the album\u2019s center — the tender original (Matthew 11:28). The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 7 · BANKED 163FR-088, main take (V2) — */
+{
+ catalog: '163FR-088',
+ title: 'Look Unto Me',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 7',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/look-unto-me-163FR-088-v2.mp3',
+ note: 'Eyes up out of the valley — direction (Isaiah 45:22). The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 8 · PENDING — */
+{
+ catalog: null,
+ title: 'They Shall Not Prevail',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 8',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'Second wind — the promise that the fight cannot finish him (Jeremiah 1:19). Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 9 · PENDING — */
+{
+ catalog: null,
+ title: 'The Battle Is the Lord\u2019s',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 9',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'The late war cut — the strongest hard-and-heart record on the album (1 Samuel 17:47). Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 10 · PENDING — */
+{
+ catalog: null,
+ title: 'Finished My Course',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh" · Track 10',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'The closer — victory through perseverance (2 Timothy 4:7). Being made now; it joins this page the moment it is finished.',
+},
+/* THE SOUND OF THE SEVENTH — THE REMIX — the companion album (Jubal Banks), inserted as one block at the TRUE END of RELEASES, directly after the Original's block, in the same album order. TWO-ALBUM MODEL (founder ruling 2026-12-13 16:29 MST, the Kairo pattern): this album carries the ALTERNATE takes only — the V1 file of each song (version law: V1 = remix). Its kind prefix is its own — 'Album · "The Sound of the Seventh — The Remix" · Track ' — which neither starts with nor is started by the Original's prefix ('Album · "The Sound of the Seventh" · Track '), so albumRows() derives the two tracklists separately and they never mix (harness-proven, PACKET.md §5). Rows carry the songs' plain titles — the album itself is the remix; no "(Remix)" row suffixes. The album is STILL BEING MADE: the same 4 of 10 songs are banked (tracks 3, 4, 6, 7); the six un-fired tracks mirror the Original's owed slots as honest rows — state 'notyet', no src, catalog null. Each flips in place when Faith Music banks the song: the row takes the alternate take's file (the V1 by default — designation is ops' call under the founder's no-approval album flow, 2026-12-13 16:34 MST; a designation change or founder pick that flips a track swaps which take is "main" — the correction is applied to BOTH albums' rows at landing so the pair never carries the same take twice — standing instruction, PACKET.md §2). */
+/* — Track 1 · PENDING (mirrors the Original's owed slot) — */
+{
+ catalog: null,
+ title: 'The Long Blast',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh — The Remix" · Track 1',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'The opener in its other take — the horn announces the album (Joshua 6:5). Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 2 · PENDING — */
+{
+ catalog: null,
+ title: 'Man of War',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh — The Remix" · Track 2',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'Early warrior identity — whose army this is (Exodus 15:3), in the other take. Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 3 · BANKED 163FR-086, alternate take (V1) — */
+{
+ catalog: '163FR-086',
+ title: 'The Seventh Time',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh — The Remix" · Track 3',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/the-seventh-time-163FR-086-v1.mp3',
+ note: 'The persistence anthem, the other take — seven laps around the wall, and the shout on the seventh (Joshua 6:16). This album carries the alternate take of every song, in the album\u2019s order.',
+},
+/* — Track 4 · BANKED 163FR-089, alternate take (V1) — */
+{
+ catalog: '163FR-089',
+ title: 'The Armor of God',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh — The Remix" · Track 4',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/the-armor-of-god-163FR-089-v1.mp3',
+ note: 'Dressed for the battle — having done all, to stand (Ephesians 6:13), in the other take.',
+},
+/* — Track 5 · PENDING — */
+{
+ catalog: null,
+ title: 'We Will Not Bow',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh — The Remix" · Track 5',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'Standing when the battle returns — the fire cut that leads down toward the valley (Daniel 3:18), in the other take. Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 6 · BANKED 163FR-087 (tender original), alternate take (V1) — */
+{
+ catalog: '163FR-087',
+ title: 'I Will Give You Rest',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh — The Remix" · Track 6',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/i-will-give-you-rest-163FR-087-v1.mp3',
+ note: 'The valley at the album\u2019s center — the tender original (Matthew 11:28), in its other take.',
+},
+/* — Track 7 · BANKED 163FR-088, alternate take (V1) — */
+{
+ catalog: '163FR-088',
+ title: 'Look Unto Me',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh — The Remix" · Track 7',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'playable',
+ src: 'assets/audio/look-unto-me-163FR-088-v1.mp3',
+ note: 'Eyes up out of the valley — direction (Isaiah 45:22), in the other take.',
+},
+/* — Track 8 · PENDING — */
+{
+ catalog: null,
+ title: 'They Shall Not Prevail',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh — The Remix" · Track 8',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'Second wind — the promise that the fight cannot finish him (Jeremiah 1:19), in the other take. Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 9 · PENDING — */
+{
+ catalog: null,
+ title: 'The Battle Is the Lord\u2019s',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh — The Remix" · Track 9',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'The late war cut — the strongest hard-and-heart record on the album (1 Samuel 17:47), in its other take. Being made now; it joins this page the moment it is finished.',
+},
+/* — Track 10 · PENDING — */
+{
+ catalog: null,
+ title: 'Finished My Course',
+ artistName: 'Jubal Banks',
+ kind: 'Album · "The Sound of the Seventh — The Remix" · Track 10',
+ art: 'assets/img/label/jubal-banks.webp',
+ state: 'notyet',
+ note: 'The closer — victory through perseverance (2 Timothy 4:7), in its other take. Being made now; it joins this page the moment it is finished.',
+},
+/* HANDS THAT HOLD THE LINE — the ORIGINAL album (Levi Hart), inserted as one block at the TRUE END of RELEASES, in album order. TWO-ALBUM MODEL (founder ruling 2026-12-13 16:29 MST, the Kairo pattern): this album carries the designated MAIN takes only — the V2 file of each song (version law: V2 = album/main). The V1 alternates ride the companion album "Hands That Hold the Line — The Remix" (releases-block-remix.js) under their own kind prefix, so the two tracklists derive separately and never mix. The album is NEARLY COMPLETE (founder cover-first doctrine, 2026-12-13): 9 of 10 songs are banked; Track 5 ("Higher Than I", 163FR-385) exists as fired takes in the creation library but is NOT banked as masters — it is a single honest row: state 'notyet', no src, catalog carried (the number is assigned; the audio is not here). It flips in place when Faith Music banks the song: the row takes the designated main take's file (V2 by default — designation is ops' call under the founder's no-approval album flow, 2026-12-13 16:34 MST; a founder pick, when he makes one, overrides and is applied as a row correction at landing — standing instruction, PACKET.md §2). GUEST FEATURES (founder law 2026-12-16 — exactly 5 per album, credited IN THE TITLE): Track 1 ft. Gideon Vale · Track 3 ft. Titus Oyelaran · Track 7 ft. Micah Sterling · Track 9 ft. Jubal Banks · Track 10 ft. Miriam Shiloh — per FEATURE-PASS-HANDS-THAT-HOLD-THE-LINE.md, folded into FIRING-PACKET-HANDS-THAT-HOLD-THE-LINE-WITH-FEATURES.md. Sheet: albums/levi-hart/FIRING-PACKET-HANDS-THAT-HOLD-THE-LINE-WITH-FEATURES.md. */
+/* — Track 1 · BANKED 163FR-377, main take (V2) · ft. Gideon Vale — */
+{
+ catalog: '163FR-377',
+ title: 'A Bow of Steel ft. Gideon Vale',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line" · Track 1',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/a-bow-of-steel-163FR-377-v2.mp3',
+ note: 'The opener — the piano attacks from the first bar, no warning: hands trained until the arms bend a bow of steel (Psalm 18:34). Gideon Vale answers the keys with the violin, two weapons in one warfare. The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 2 · BANKED 163FR-085, main take (V2) — */
+{
+ catalog: '163FR-085',
+ title: 'Teach My Hands to War',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line" · Track 2',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/teach-my-hands-to-war-163FR-085-v2.mp3',
+ note: 'The identity record — ten fingers taught to fight on eighty-eight keys (Psalm 144:1). The song this album was built around. The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 3 · BANKED 163FR-378, main take (V2) · ft. Titus Oyelaran — */
+{
+ catalog: '163FR-378',
+ title: 'Five Smooth Stones ft. Titus Oyelaran',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line" · Track 3',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/five-smooth-stones-163FR-378-v2.mp3',
+ note: 'The most aggressive record on the album — the five-stones cadence made literal, bars gathered slow then released double-time (1 Samuel 17:40). Titus Oyelaran counts the stones in his own hard cadence. The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 4 · BANKED 163FR-379, main take (V2) — */
+{
+ catalog: '163FR-379',
+ title: 'Run Through a Troop',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line" · Track 4',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/run-through-a-troop-163FR-379-v2.mp3',
+ note: 'First-half war momentum — by my God have I run through a troop, and leaped over a wall (Psalm 18:29). The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 5 · NOT BANKED 163FR-385 — takes exist in the creation library; masters not yet banked — */
+{
+ catalog: '163FR-385',
+ title: 'Higher Than I',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line" · Track 5',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'notyet',
+ note: 'Elevation — the overwhelmed heart\u2019s one prayer: lead me to the rock that is higher than I (Psalm 61:2). The song is made; its masters are being banked, and it joins this page the moment they land.',
+},
+/* — Track 6 · BANKED 163FR-380, main take (V2) — */
+{
+ catalog: '163FR-380',
+ title: 'Robed in Mercy',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line" · Track 6',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/robed-in-mercy-163FR-380-v2.mp3',
+ note: 'The turn at the album\u2019s center — filthy garments taken off, change of raiment put on (Zechariah 3:4); the piano itself gets reclothed, sparse and broken opening into full warm chords. The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 7 · BANKED 163FR-381, main take (V2) · ft. Micah Sterling — */
+{
+ catalog: '163FR-381',
+ title: 'A Broken Spirit ft. Micah Sterling',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line" · Track 7',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/a-broken-spirit-163FR-381-v2.mp3',
+ note: 'Humility — the heart mercy makes: a broken spirit, a broken and a contrite heart He will not despise (Psalm 51:17). Micah Sterling carries the confession one step further over the felt piano. The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 8 · BANKED 163FR-382, main take (V2) — */
+{
+ catalog: '163FR-382',
+ title: 'My Strength and Song',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line" · Track 8',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/my-strength-and-song-163FR-382-v2.mp3',
+ note: 'Strength redefined by mercy — the LORD is my strength and song, and is become my salvation (Psalm 118:14). The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 9 · BANKED 163FR-383, main take (V2) · ft. Jubal Banks — */
+{
+ catalog: '163FR-383',
+ title: 'Stand Fast in the Faith ft. Jubal Banks',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line" · Track 9',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/stand-fast-in-the-faith-163FR-383-v2.mp3',
+ note: 'Holding the line — the album title\u2019s own record: stand fast in the faith, quit you like men, be strong (1 Corinthians 16:13). Jubal Banks stands as the second sentry, his saxophone answering the militant keys. The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 10 · BANKED 163FR-384, main take (V2) · ft. Miriam Shiloh — */
+{
+ catalog: '163FR-384',
+ title: 'I Shall Not Die ft. Miriam Shiloh',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line" · Track 10',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/i-shall-not-die-163FR-384-v2.mp3',
+ note: 'The closer — not another battle declaration but a declaration of life: I shall not die, but live, and declare the works of the LORD (Psalm 118:17). Miriam Shiloh answers line for line through the final chorus. The album version — the main take; its other take carries the companion remix album.',
+},
+/* HANDS THAT HOLD THE LINE — THE REMIX — the companion album (Levi Hart), inserted as one block at the TRUE END of RELEASES, directly after the Original's block, in the same album order. TWO-ALBUM MODEL (founder ruling 2026-12-13 16:29 MST, the Kairo pattern): this album carries the ALTERNATE takes only — the V1 file of each song (version law: V1 = remix). Its kind prefix is its own — 'Album · "Hands That Hold the Line — The Remix" · Track ' — which neither starts with nor is started by the Original's prefix ('Album · "Hands That Hold the Line" · Track '), so albumRows() derives the two tracklists separately and they never mix (harness-proven, PACKET.md §5). Rows carry the songs' plain titles — including their ft. credits, which are part of the songs' titles under the founder's feature law (2026-12-16) — the album itself is the remix; no "(Remix)" row suffixes. The album is NEARLY COMPLETE: the same 9 of 10 songs are banked (tracks 1, 2, 3, 4, 6, 7, 8, 9, 10); Track 5 mirrors the Original's open slot as an honest row — state 'notyet', no src, catalog carried (163FR-385 assigned; masters not yet banked). It flips in place when Faith Music banks the song: the row takes the alternate take's file (the V1 by default — designation is ops' call under the founder's no-approval album flow, 2026-12-13 16:34 MST; a designation change or founder pick that flips a track swaps which take is "main" — the correction is applied to BOTH albums' rows at landing so the pair never carries the same take twice — standing instruction, PACKET.md §2). */
+/* — Track 1 · BANKED 163FR-377, alternate take (V1) · ft. Gideon Vale — */
+{
+ catalog: '163FR-377',
+ title: 'A Bow of Steel ft. Gideon Vale',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line — The Remix" · Track 1',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/a-bow-of-steel-163FR-377-v1.mp3',
+ note: 'The opener in its other take — the piano attacks from the first bar: hands trained until the arms bend a bow of steel (Psalm 18:34). Gideon Vale answers the keys with the violin. This album carries the alternate take of every song, in the album\u2019s order.',
+},
+/* — Track 2 · BANKED 163FR-085, alternate take (V1) — */
+{
+ catalog: '163FR-085',
+ title: 'Teach My Hands to War',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line — The Remix" · Track 2',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/teach-my-hands-to-war-163FR-085-v1.mp3',
+ note: 'The identity record, the other take — ten fingers taught to fight on eighty-eight keys (Psalm 144:1).',
+},
+/* — Track 3 · BANKED 163FR-378, alternate take (V1) · ft. Titus Oyelaran — */
+{
+ catalog: '163FR-378',
+ title: 'Five Smooth Stones ft. Titus Oyelaran',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line — The Remix" · Track 3',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/five-smooth-stones-163FR-378-v1.mp3',
+ note: 'The most aggressive record on the album, the other take — the five-stones cadence made literal (1 Samuel 17:40). Titus Oyelaran counts the stones in his own hard cadence.',
+},
+/* — Track 4 · BANKED 163FR-379, alternate take (V1) — */
+{
+ catalog: '163FR-379',
+ title: 'Run Through a Troop',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line — The Remix" · Track 4',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/run-through-a-troop-163FR-379-v1.mp3',
+ note: 'First-half war momentum, in the other take — by my God have I run through a troop, and leaped over a wall (Psalm 18:29).',
+},
+/* — Track 5 · NOT BANKED 163FR-385 — mirrors the Original's open slot — */
+{
+ catalog: '163FR-385',
+ title: 'Higher Than I',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line — The Remix" · Track 5',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'notyet',
+ note: 'Elevation, in its other take — lead me to the rock that is higher than I (Psalm 61:2). The song is made; its masters are being banked, and it joins this page the moment they land.',
+},
+/* — Track 6 · BANKED 163FR-380, alternate take (V1) — */
+{
+ catalog: '163FR-380',
+ title: 'Robed in Mercy',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line — The Remix" · Track 6',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/robed-in-mercy-163FR-380-v1.mp3',
+ note: 'The turn at the album\u2019s center, the other take — filthy garments taken off, change of raiment put on (Zechariah 3:4); the piano itself gets reclothed.',
+},
+/* — Track 7 · BANKED 163FR-381, alternate take (V1) · ft. Micah Sterling — */
+{
+ catalog: '163FR-381',
+ title: 'A Broken Spirit ft. Micah Sterling',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line — The Remix" · Track 7',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/a-broken-spirit-163FR-381-v1.mp3',
+ note: 'Humility, in the other take — a broken spirit, a broken and a contrite heart He will not despise (Psalm 51:17). Micah Sterling carries the confession one step further over the felt piano.',
+},
+/* — Track 8 · BANKED 163FR-382, alternate take (V1) — */
+{
+ catalog: '163FR-382',
+ title: 'My Strength and Song',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line — The Remix" · Track 8',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/my-strength-and-song-163FR-382-v1.mp3',
+ note: 'Strength redefined by mercy, the other take — the LORD is my strength and song, and is become my salvation (Psalm 118:14).',
+},
+/* — Track 9 · BANKED 163FR-383, alternate take (V1) · ft. Jubal Banks — */
+{
+ catalog: '163FR-383',
+ title: 'Stand Fast in the Faith ft. Jubal Banks',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line — The Remix" · Track 9',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/stand-fast-in-the-faith-163FR-383-v1.mp3',
+ note: 'Holding the line, in the other take — stand fast in the faith, quit you like men, be strong (1 Corinthians 16:13). Jubal Banks stands as the second sentry, his saxophone answering the militant keys.',
+},
+/* — Track 10 · BANKED 163FR-384, alternate take (V1) · ft. Miriam Shiloh — */
+{
+ catalog: '163FR-384',
+ title: 'I Shall Not Die ft. Miriam Shiloh',
+ artistName: 'Levi Hart',
+ kind: 'Album · "Hands That Hold the Line — The Remix" · Track 10',
+ art: 'assets/img/label/levi-hart.webp',
+ state: 'playable',
+ src: 'assets/audio/i-shall-not-die-163FR-384-v1.mp3',
+ note: 'The closer, the other take — I shall not die, but live, and declare the works of the LORD (Psalm 118:17). Miriam Shiloh answers line for line through the final chorus.',
+},
+/* CLOSER THAN THE SILENCE — the ORIGINAL album (Micah Sterling), inserted as one block at the TRUE END of RELEASES, in album order. TWO-ALBUM MODEL (founder ruling 2026-12-13 16:29 MST, the Kairo pattern): this album carries the designated MAIN takes only — the V2 file of each song (version law: V2 = album/main). The V1 alternates ride the companion album "Closer Than the Silence — The Remix" (releases-block-remix.js) under their own kind prefix, so the two tracklists derive separately and never mix. The album is NEARLY COMPLETE (founder cover-first doctrine, 2026-12-13): 9 of 10 songs are banked; Track 6 ("You Never Let Me Go", 163FR-036) is a placed song whose takes exist but whose masters are NOT banked — it is a single honest row: state 'notyet', no src, catalog carried (the number is assigned; the audio is not here). It flips in place when Faith Music banks the song: the row takes the designated main take's file (V2 by default — designation is ops' call under the founder's no-approval album flow, 2026-12-13 16:34 MST; a founder pick, when he makes one, overrides and is applied as a row correction at landing — standing instruction, PACKET.md §2). TWO PLACED SONGS ride this album from the bank: Track 2 ("Closer Still", 163FR-037) is a single-master song — its one banked master already serves in this repo (The One, Volume 2, Track 1; Micah's artist page) and the row reuses that src; no alternate take exists, so the same master carries the companion album's Track 2 row as well. Track 3 ("You Stayed", 163FR-035) is carried in its designated takes per Faith Music's designation audit (BANKED-AUDIO-FREIGHT-2026-12-16): the V2 file is the main take here, the V1 file is the remix-side take there; the V3/V4 re-roll takes stay in the bank undesignated — a founder grade, when he makes one, lands as a row correction (§2). GUEST FEATURES (founder law 2026-12-16 — exactly 5 per album, credited IN THE TITLE): Track 1 ft. Dario Mendoza · Track 4 ft. Imani Rose · Track 5 ft. Miriam Shiloh · Track 8 ft. Silas Reed · Track 10 ft. Althea Simmons — per FIRING-PACKET-CLOSER-THAN-THE-SILENCE-WITH-FEATURES.md. Sheet: albums/micah-sterling/FIRING-PACKET-CLOSER-THAN-THE-SILENCE-WITH-FEATURES.md. Producer chair for the whole album: Mother Hattie (locked). */
+/* — Track 1 · BANKED 163FR-386, main take (V2) · ft. Dario Mendoza — */
+{
+ catalog: '163FR-386',
+ title: 'Thou Art There ft. Dario Mendoza',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence" · Track 1',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/thou-art-there-163FR-386-v2.mp3',
+ note: 'The opener — if I take the wings of the morning, and dwell in the uttermost parts of the sea, even there shall thy hand lead me (Psalm 139:9–10). Dario Mendoza flies to the edge of the evening in the guest verse and finds the darkness shining like daylight. The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 2 · PLACED + BANKED 163FR-037, single master (already in the repo — The One, Volume 2) — */
+{
+ catalog: '163FR-037',
+ title: 'Closer Still',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence" · Track 2',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/closer-still-163FR-037.mp3',
+ note: 'The thesis, placed early — God\u2019s nearness stated plain: closer than breath, closer than the doubt is loud. The song this album is named for, in its one banked master — a single-take song, carried whole on both albums.',
+},
+/* — Track 3 · PLACED + BANKED 163FR-035, main take (V2, designated) — */
+{
+ catalog: '163FR-035',
+ title: 'You Stayed',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence" · Track 3',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/micah-sterling-you-stayed-v2.mp3',
+ note: 'Presence deepens — him that cometh to me I will in no wise cast out (John 6:37): He stayed. Micah\u2019s debut song, carried here in its designated main take. The album version — the main take; its V1 take carries the companion remix album.',
+},
+/* — Track 4 · BANKED 163FR-387, main take (V2) · ft. Imani Rose — */
+{
+ catalog: '163FR-387',
+ title: 'Hold My Right Hand ft. Imani Rose',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence" · Track 4',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/hold-my-right-hand-163FR-387-v2.mp3',
+ note: 'For I the LORD thy God will hold thy right hand, saying unto thee, Fear not; I will help thee (Isaiah 41:13). Imani Rose answers the final chorus in warm alto harmony — You hold me, steady, steady. The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 5 · BANKED 163FR-388, main take (V2) · ft. Miriam Shiloh — */
+{
+ catalog: '163FR-388',
+ title: 'Followeth Hard After Thee ft. Miriam Shiloh',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence" · Track 5',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/followeth-hard-after-thee-163FR-388-v2.mp3',
+ note: 'The strongest ballad, at the album\u2019s midpoint — my soul followeth hard after thee: thy right hand upholdeth me (Psalm 63:8). Miriam Shiloh sings her passage plain over the piano after the bridge. The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 6 · PLACED, NOT BANKED 163FR-036 — takes exist; masters not yet banked — */
+{
+ catalog: '163FR-036',
+ title: 'You Never Let Me Go',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence" · Track 6',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'notyet',
+ note: 'The held life, answered — the song of a love that never lets go. The song is written and its takes exist; its masters are not yet banked, and it joins this page the moment they land.',
+},
+/* — Track 7 · BANKED 163FR-389, main take (V2) — */
+{
+ catalog: '163FR-389',
+ title: 'Held in Thy Hand',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence" · Track 7',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/held-in-thy-hand-163FR-389-v2.mp3',
+ note: 'Security — they shall never perish, neither shall any man pluck them out of my hand (John 10:28). The final third opens on the safest hiding place there is. The album version — the main take; its other take is still being banked and joins the companion remix album when it lands.',
+},
+/* — Track 8 · BANKED 163FR-390, main take (V2) · ft. Silas Reed — */
+{
+ catalog: '163FR-390',
+ title: 'Thou Art Mine ft. Silas Reed',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence" · Track 8',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/thou-art-mine-163FR-390-v2.mp3',
+ note: 'The deepest performance on the album — fear not: for I have redeemed thee, I have called thee by thy name; thou art mine (Isaiah 43:1). Silas Reed answers the final chorus, call and response. The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 9 · BANKED 163FR-391, main take (V2) — */
+{
+ catalog: '163FR-391',
+ title: 'Still With Thee',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence" · Track 9',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/still-with-thee-163FR-391-v2.mp3',
+ note: 'The Psalm 139 bookend — when I awake, I am still with thee (Psalm 139:18). The morning after the long night, and He is still there. The album version — the main take; its other take carries the companion remix album.',
+},
+/* — Track 10 · BANKED 163FR-392, main take (V2) · ft. Althea Simmons — */
+{
+ catalog: '163FR-392',
+ title: 'Rest in His Love ft. Althea Simmons',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence" · Track 10',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/rest-in-his-love-163FR-392-v2.mp3',
+ note: 'The quiet close — the LORD thy God in the midst of thee is mighty; he will rest in his love, he will joy over thee with singing (Zephaniah 3:17). Althea Simmons sings the third verse hushed and close. The album version — the main take; its other take carries the companion remix album.',
+},
+/* CLOSER THAN THE SILENCE — THE REMIX — the companion album (Micah Sterling), inserted as one block at the TRUE END of RELEASES, directly after the Original's block, in the same album order. TWO-ALBUM MODEL (founder ruling 2026-12-13 16:29 MST, the Kairo pattern): this album carries the ALTERNATE takes only — the V1 file of each song (version law: V1 = remix). Its kind prefix is its own — 'Album · "Closer Than the Silence — The Remix" · Track ' — which neither starts with nor is started by the Original's prefix ('Album · "Closer Than the Silence" · Track '), so albumRows() derives the two tracklists separately and they never mix (harness-proven, PACKET.md §5). Rows carry the songs' plain titles — including their ft. credits, which are part of the songs' titles under the founder's feature law (2026-12-16) — the album itself is the remix; no "(Remix)" row suffixes. The album is NEARLY COMPLETE: 8 of 10 songs are banked here (tracks 1, 2, 3, 4, 5, 8, 9, 10). Track 6 mirrors the Original's open slot (163FR-036 placed, masters not banked). Track 7's alternate take (163FR-389 V1) is not yet banked — freight pending from Faith Music — so its row is honest: state 'notyet', no src, catalog carried, no duration claimed; it flips in place the hour the file banks. Track 2 is the pair's one single-master song (163FR-037): the same banked master carries both albums' rows — no alternate take exists and none is invented. Track 3 carries the V1 take designated remix-side in Faith Music's designation audit (BANKED-AUDIO-FREIGHT-2026-12-16); the V3/V4 re-roll takes stay in the bank undesignated. Designation is ops' call under the founder's no-approval album flow (2026-12-13 16:34 MST); a designation change or founder pick that flips a track swaps which take is "main" — the correction is applied to BOTH albums' rows at landing so the pair never carries the same take twice — standing instruction, PACKET.md §2. */
+/* — Track 1 · BANKED 163FR-386, alternate take (V1) · ft. Dario Mendoza — */
+{
+ catalog: '163FR-386',
+ title: 'Thou Art There ft. Dario Mendoza',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence — The Remix" · Track 1',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/thou-art-there-163FR-386-v1.mp3',
+ note: 'The opener in its other take — even there shall thy hand lead me, and thy right hand shall hold me (Psalm 139:9–10). Dario Mendoza answers in the guest verse. This album carries the alternate take of every song, in the album\u2019s order.',
+},
+/* — Track 2 · PLACED + BANKED 163FR-037, single master (the pair's one shared master — no alternate take exists) — */
+{
+ catalog: '163FR-037',
+ title: 'Closer Still',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence — The Remix" · Track 2',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/closer-still-163FR-037.mp3',
+ note: 'The thesis, in the same single master — the song exists in one take, and it rides both albums whole: nearness, closer than breath, closer than the doubt is loud.',
+},
+/* — Track 3 · PLACED + BANKED 163FR-035, alternate take (V1, designated remix-side) — */
+{
+ catalog: '163FR-035',
+ title: 'You Stayed',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence — The Remix" · Track 3',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/micah-sterling-you-stayed-v1.mp3',
+ note: 'Presence deepens, the other take — him that cometh to me I will in no wise cast out (John 6:37). The V1 take of the debut song; the V2 main take carries the album.',
+},
+/* — Track 4 · BANKED 163FR-387, alternate take (V1) · ft. Imani Rose — */
+{
+ catalog: '163FR-387',
+ title: 'Hold My Right Hand ft. Imani Rose',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence — The Remix" · Track 4',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/hold-my-right-hand-163FR-387-v1.mp3',
+ note: 'The held hand, the other take — for I the LORD thy God will hold thy right hand, saying unto thee, Fear not; I will help thee (Isaiah 41:13). Imani Rose answers the final chorus.',
+},
+/* — Track 5 · BANKED 163FR-388, alternate take (V1) · ft. Miriam Shiloh — */
+{
+ catalog: '163FR-388',
+ title: 'Followeth Hard After Thee ft. Miriam Shiloh',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence — The Remix" · Track 5',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/followeth-hard-after-thee-163FR-388-v1.mp3',
+ note: 'The strongest ballad, the other take — my soul followeth hard after thee: thy right hand upholdeth me (Psalm 63:8). Miriam Shiloh sings her passage plain over the piano.',
+},
+/* — Track 6 · PLACED, NOT BANKED 163FR-036 — mirrors the Original's open slot — */
+{
+ catalog: '163FR-036',
+ title: 'You Never Let Me Go',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence — The Remix" · Track 6',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'notyet',
+ note: 'The held life, answered, in its other take — the song of a love that never lets go. The song is written and its takes exist; its masters are not yet banked, and it joins this page the moment they land.',
+},
+/* — Track 7 · NOT YET BANKED 163FR-389 alternate take (V1) — freight pending; mirrors nothing on the Original, whose main take is banked — */
+{
+ catalog: '163FR-389',
+ title: 'Held in Thy Hand',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence — The Remix" · Track 7',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'notyet',
+ note: 'Security, in its other take — they shall never perish, neither shall any man pluck them out of my hand (John 10:28). This take is still being banked, and it joins this page the moment it lands.',
+},
+/* — Track 8 · BANKED 163FR-390, alternate take (V1) · ft. Silas Reed — */
+{
+ catalog: '163FR-390',
+ title: 'Thou Art Mine ft. Silas Reed',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence — The Remix" · Track 8',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/thou-art-mine-163FR-390-v1.mp3',
+ note: 'The deepest performance, the other take — I have redeemed thee, I have called thee by thy name; thou art mine (Isaiah 43:1). Silas Reed answers the final chorus.',
+},
+/* — Track 9 · BANKED 163FR-391, alternate take (V1) — */
+{
+ catalog: '163FR-391',
+ title: 'Still With Thee',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence — The Remix" · Track 9',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/still-with-thee-163FR-391-v1.mp3',
+ note: 'The Psalm 139 bookend, the other take — when I awake, I am still with thee (Psalm 139:18).',
+},
+/* — Track 10 · BANKED 163FR-392, alternate take (V1) · ft. Althea Simmons — */
+{
+ catalog: '163FR-392',
+ title: 'Rest in His Love ft. Althea Simmons',
+ artistName: 'Micah Sterling',
+ kind: 'Album · "Closer Than the Silence — The Remix" · Track 10',
+ art: 'assets/img/label/micah-sterling.webp',
+ state: 'playable',
+ src: 'assets/audio/rest-in-his-love-163FR-392-v1.mp3',
+ note: 'The quiet close, the other take — he will rest in his love, he will joy over thee with singing (Zephaniah 3:17). Althea Simmons sings the third verse hushed and close.',
+},
+];
+
+/* ================= ALBUM PAGES =================
+   The two house records get pages of their own — #/records/the-one
+   and #/records/163-faith-christmas — checked in render() BEFORE the
+   artist lookup, so the slugs stay reserved as the roster grows.
+   A page's tracklist is DERIVED from RELEASES by kind prefix, never
+   by array position: prepends and appends elsewhere in the list
+   cannot shift a record's tracks. The Christmas EP's cards are the
+   two takes of each song in sequence; its rows group the takes by
+   catalog — the main take plays from the row, Version 2 is one more
+   tap. Copy lives here and only here, like everything else in the
+   data layer. */
+const ALBUMS = [
+  {
+    slug: '163-faith-christmas',
+    kindPrefix: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track ',
+    groupVersions: true,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: '163 Faith Christmas',
+    title: '163 Faith Christmas',
+    docTitle: '163 Faith Christmas — The Label — 163 Faith',
+    cover: 'assets/img/label/christmas-cover.webp',
+    meta: '7 songs \u00b7 two takes of each \u00b7 27:11 \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'The Christmas EP — 7 songs, every one in two takes \u00b7 27:11',
+    hubAction: 'Open the EP \u2197',
+    aboutNo: 'The EP',
+    playLabel: 'Play the EP',
+    tracksBlurb: 'Every song in both its takes, the way this house keeps its music — one tap plays the main take; the remix is one more tap.',
+    durations: ['4:10', '5:04', '3:12', '3:42', '3:08', '3:17', '4:39'],
+    altDurations: ['3:22', '4:58', '3:09', '3:48', '3:14', '3:26', '4:52'],
+    about: [
+      '163 Faith Christmas is this house at Christmas — seven songs, and the old songs made new in this house\u2019s sound. The carols are the carols: sung as they were written, the way they have been sung for hundreds of years. What is new is who is carrying them — and the verses this house wove between theirs.',
+      'The Multitude opens the doors with \u201cJoy to the World.\u201d Miriam carries \u201cO Holy Night\u201d to its summit. Malachi and Amara trade the herald song, verse and bars. Amara hushes the house with \u201cSilent Night,\u201d Zaire carries the Gloria on \u201cAngels We Have Heard on High,\u201d and Jonah asks \u201cWhat Child Is This\u201d with Bars & Benediction answering between the verses. Then the whole family closes it with an original — \u201cChristmas at the House\u201d — because nobody God loves sits outside in the cold.',
+      'One more is still coming: \u201cGo Tell It on the Mountain,\u201d Silas Reed with The Multitude — it joins this record the moment it is made. And every song here is carried in two takes, the way this house keeps its music: hear it both ways.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d — Proverbs 16:3 (KJV). Even at Christmas — especially at Christmas — that is the ground this house stands on.',
+    ],
+    credits: 'The carols are traditional (public domain), arranged by 16:3 Faith Records; the verses woven into them are original to this house. \u201cChristmas at the House\u201d is an original song of this house. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'The Multitude', tracks: 'Track 1', page: 'multitude', art: 'assets/img/label/multitude.webp' },
+      { name: 'Miriam Shiloh', tracks: 'Track 2', page: 'miriam-shiloh', art: 'assets/img/label/miriam-shiloh.webp' },
+      { name: 'Malachi & Amara Grace', tracks: 'Track 3 (together) \u00b7 Track 4 (Amara solo)', page: 'malachi-amara', art: 'assets/img/label/malachi-amara-duo-cover-163.webp' },
+      { name: 'Zaire Cole', tracks: 'Track 5', page: 'zaire-cole', art: 'assets/img/label/zaire-cole.webp' },
+      { name: 'Jonah Pierce', tracks: 'Track 6 (with Bars & Benediction)', page: 'jonah-pierce', art: 'assets/img/label/jonah-pierce.webp' },
+      { name: 'Bars & Benediction', tracks: 'Track 6 (with Jonah Pierce)', page: 'bars-and-benediction', art: 'assets/img/label/bars-and-benediction.webp' },
+      { name: 'Silas Reed', tracks: 'Go Tell It on the Mountain — still coming, with The Multitude', page: 'silas-reed', art: 'assets/img/label/silas-reed.webp' },
+      { name: '16:3 Faith Records Family', tracks: 'Track 7 — the whole house', page: null, art: 'assets/img/label/label-compact.webp' },
+    ],
+  },
+  {
+    slug: 'the-one',
+    kindPrefix: 'Album \u00b7 "The One" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH PRESENTS',
+    name: 'The One',
+    title: "16:3 Faith Presents 'The One'",
+    docTitle: "16:3 Faith Presents 'The One' — The Label — 163 Faith",
+    cover: 'assets/img/label/the-one-cover.webp',
+    meta: '20 tracks \u00b7 1:19:01 \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'The first album — 20 tracks \u00b7 1:19:01',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'All twenty, in album order — one tap on a row\u2019s Play and the track plays.',
+    durations: ['2:32', '3:59', '3:53', '3:56', '4:30', '4:45', '4:00', '5:00', '3:53', '4:28', '4:00', '4:00', '4:05', '2:26', '3:07', '3:52', '3:49', '4:34', '3:58', '4:14'],
+    altDurations: [],
+    about: [
+      'The One is the first album from this house — twenty tracks, and one thread running through all of them: the one who wandered off matters to God, and He goes after the one.',
+      'It opens with Pastor Chico Mills in his own voice, telling the heart of Luke 15 — the shepherd who leaves the ninety-nine to find the one sheep. Everything after that is the house answering. The founding song, \u201c16:3 (God So Loved),\u201d is here sung together and carried solo, so you can hear it both ways. Miriam, Silas, Jonah, Zaire, and Bars & Benediction each take their own lane. Near the end, the flock turns around and sings \u201cFor the Shepherd\u201d — a thank you to God for their pastor — and then the whole family closes it with the anthem. Twice. Once wasn\u2019t enough.',
+      'Some of these songs live in the catalog on their own. Here they sit in order, as one record, the way they were made to be heard — front to back, like a story.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d — Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs — 16:3 Faith Records. Track 1 is Pastor Chico Mills\u2019 own recorded voice. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Pastor Chico Mills', tracks: 'Track 1 — in his own voice', page: null, art: 'assets/img/label/label-seal.webp' },
+      { name: 'Malachi & Amara Grace', tracks: 'Tracks 2 (together) \u00b7 3 (Malachi solo) \u00b7 4, 5 (Amara solo) \u00b7 9 (Amara, feat.) \u00b7 17 (Amara, with Miriam) \u00b7 18 (Amara)', page: 'malachi-amara', art: 'assets/img/label/malachi-amara-duo-cover-163.webp' },
+      { name: 'Miriam Shiloh', tracks: 'Tracks 6 \u00b7 13 \u00b7 17 \u00b7 18', page: 'miriam-shiloh', art: 'assets/img/label/miriam-shiloh.webp' },
+      { name: 'Silas Reed', tracks: 'Tracks 7 \u00b7 8 \u00b7 9 \u00b7 12 \u00b7 18', page: 'silas-reed', art: 'assets/img/label/silas-reed.webp' },
+      { name: 'Jonah Pierce', tracks: 'Track 10', page: 'jonah-pierce', art: 'assets/img/label/jonah-pierce.webp' },
+      { name: 'Zaire Cole', tracks: 'Tracks 11 \u00b7 16', page: 'zaire-cole', art: 'assets/img/label/zaire-cole.webp' },
+      { name: 'Bars & Benediction', tracks: 'Track 14', page: 'bars-and-benediction', art: 'assets/img/label/bars-and-benediction.webp' },
+      { name: 'The Multitude', tracks: 'Tracks 15 \u00b7 18', page: 'multitude', art: 'assets/img/label/multitude.webp' },
+      { name: '16:3 Faith Records Family', tracks: 'Tracks 19 \u00b7 20 — the whole house', page: null, art: 'assets/img/label/label-compact.webp' },
+    ],
+  },
+  {
+    slug: 'war-with-these-strings',
+    kindPrefix: 'Album \u00b7 "War With These Strings" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'War With These Strings',
+    title: 'War With These Strings \u2014 Gideon Vale',
+    docTitle: 'War With These Strings \u2014 Gideon Vale \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/war-with-these-strings-cover.webp',
+    meta: '8 tracks \u00b7 31:13 \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Gideon Vale\u2019s debut album \u2014 8 tracks \u00b7 31:13',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'All eight, in album order \u2014 one tap on a row and the album plays through from that song.',
+    durations: ['4:54', '3:29', '3:52', '3:57', '3:55', '3:51', '3:33', '3:42'],
+    altDurations: [],
+    about: [
+      'War With These Strings is Gideon Vale\u2019s first album \u2014 eight tracks, and one sound at the center of all of them: a violin played like it means war, under bars that do not blink. This is the record the label\u2019s standard was named for.',
+      'It opens with \u201cHeartstrings,\u201d the signature song \u2014 the heart tuned before a single shot is fired. Then the work songs rise: \u201cHands Strengthened\u201d and \u201cOne Hand on the Wall,\u201d one hand on the work and one on the weapon, until the title track lands at the album\u2019s exact center \u2014 the hardest record this house has made.',
+      'The second half is the aftermath. \u201cStill Small Voice\u201d is the hush after the trumpet. \u201cChange of Raiment\u201d takes the old garments off, \u201cMore Are With Us\u201d opens the eyes, and \u201cRansomed\u201d has the last word \u2014 redemption, not the battle.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Gideon Vale, 16:3 Faith Records. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Gideon Vale', tracks: 'All 8 tracks', page: 'gideon-vale', art: 'assets/img/label/gideon-vale.webp' },
+    ],
+  },
+  {
+    slug: 'the-one-volume-2',
+    kindPrefix: 'Album \u00b7 "The One" Volume 2 \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH PRESENTS',
+    name: 'The One Volume 2',
+    title: "16:3 Faith Presents 'The One' Volume 2",
+    docTitle: "16:3 Faith Presents 'The One' Volume 2 \u2014 The Label \u2014 163 Faith",
+    cover: 'assets/img/label/the-one-volume-2-cover.webp',
+    meta: '23 tracks \u00b7 1:13:16 \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'The second album \u2014 23 tracks \u00b7 1:13:16',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'All twenty-three, in album order \u2014 one tap on a row and the album plays through from that song.',
+    durations: ['3:15', '3:34', '3:07', '3:10', '3:30', '2:48', '3:06', '3:10', '3:18', '2:41', '2:32', '3:21', '3:15', '3:12', '3:13', '3:18', '3:14', '3:17', '3:34', '3:01', '3:22', '3:16', '3:02'],
+    altDurations: [],
+    about: [
+      'The One Volume 2 is the second album from this house \u2014 twenty-three tracks, one for every voice on the roster, and one thread running through all of them: the God who comes near, and stays near.',
+      'It opens with Micah Sterling\u2019s \u201cCloser Still,\u201d the sound this house is known for, and the founding duo follows \u2014 Malachi and Amara singing the Shepherd who comes looking. From there the record widens: The Multitude\u2019s throne-room choir, Silas with a new name, Imani\u2019s morning mercy, and Miriam\u2019s quiet waters at the center of the front half. Zaire Cole turns the album at its hinge \u2014 mourning into dancing \u2014 and the back half walks it home: doctrine with joy from Bars & Benediction, the elder\u2019s stillness from Obadiah Grant, the household\u2019s answer from the Brightwell Family, and Ezra the Scribe slowing the whole room down to listening.',
+      'It closes the way this house closes everything \u2014 together. One Accord, five voices and no instruments, with one mouth glorifying God. One version of every song, the way the record was made to be heard \u2014 front to back, like a story.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 16:3 Faith Records. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Micah Sterling', tracks: 'Track 1', page: 'micah-sterling', art: 'assets/img/label/micah-sterling.webp' },
+      { name: 'Malachi & Amara Grace', tracks: 'Track 2', page: 'malachi-amara', art: 'assets/img/label/malachi-amara-duo-cover-163.webp' },
+      { name: 'The Multitude', tracks: 'Track 3', page: 'multitude', art: 'assets/img/label/multitude.webp' },
+      { name: 'Silas Reed', tracks: 'Track 4', page: 'silas-reed', art: 'assets/img/label/silas-reed.webp' },
+      { name: 'Imani Rose', tracks: 'Track 5', page: 'imani-rose', art: 'assets/img/label/imani-rose.webp' },
+      { name: 'Cornerstone Collective', tracks: 'Track 6', page: 'cornerstone-collective', art: 'assets/img/label/cornerstone-collective.webp' },
+      { name: 'Nova Reign', tracks: 'Track 7', page: 'nova-reign', art: 'assets/img/label/nova-reign.webp' },
+      { name: 'Miriam Shiloh', tracks: 'Track 8', page: 'miriam-shiloh', art: 'assets/img/label/miriam-shiloh.webp' },
+      { name: 'Zaire Cole', tracks: 'Track 9', page: 'zaire-cole', art: 'assets/img/label/zaire-cole.webp' },
+      { name: 'The Ebenezer Four', tracks: 'Track 10', page: 'the-ebenezer-four', art: 'assets/img/label/the-ebenezer-four.webp' },
+      { name: 'Jonah Pierce', tracks: 'Track 11', page: 'jonah-pierce', art: 'assets/img/label/jonah-pierce.webp' },
+      { name: 'Malik Turner', tracks: 'Track 12', page: 'malik-turner', art: 'assets/img/label/malik-turner.webp' },
+      { name: 'Ember Choir', tracks: 'Track 13', page: 'ember-choir', art: 'assets/img/label/ember-choir.webp' },
+      { name: 'Bars & Benediction', tracks: 'Track 14', page: 'bars-and-benediction', art: 'assets/img/label/bars-and-benediction.webp' },
+      { name: 'Marisol Vega', tracks: 'Track 15', page: 'marisol-vega', art: 'assets/img/label/marisol-vega.webp' },
+      { name: 'Obadiah Grant', tracks: 'Track 16', page: 'obadiah-grant', art: 'assets/img/label/obadiah-grant.webp' },
+      { name: 'The Brightwell Family', tracks: 'Track 17', page: 'the-brightwell-family', art: 'assets/img/label/the-brightwell-family.webp' },
+      { name: 'Celestine Ward', tracks: 'Track 18', page: 'celestine-ward', art: 'assets/img/label/celestine-ward.webp' },
+      { name: 'Ezra the Scribe', tracks: 'Track 19', page: 'ezra-the-scribe', art: 'assets/img/label/ezra-the-scribe.webp' },
+      { name: 'The Meridian Sound', tracks: 'Track 20', page: 'the-meridian-sound', art: 'assets/img/label/the-meridian-sound.webp' },
+      { name: 'Sadie Lark', tracks: 'Track 21', page: 'sadie-lark', art: 'assets/img/label/sadie-lark.webp' },
+      { name: 'Elias Thorne', tracks: 'Track 22', page: 'elias-thorne', art: 'assets/img/label/elias-thorne.webp' },
+      { name: 'One Accord', tracks: 'Track 23', page: 'one-accord', art: 'assets/img/label/one-accord.webp' },
+    ],
+  },
+  {
+    slug: 'sing-o-heavens',
+    kindPrefix: 'Album \u00b7 "Sing, O Heavens" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Sing, O Heavens',
+    title: 'Sing, O Heavens \u2014 Of The Heavens',
+    docTitle: 'Sing, O Heavens \u2014 Of The Heavens \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/sing-o-heavens-cover.webp',
+    meta: '11 songs \u00b7 10 playable \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Of The Heavens\u2019 debut album \u2014 11 songs \u00b7 10 playable',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'All eleven songs, in album order \u2014 one tap on a playable row and the album plays through from that song. The song still awaiting its final take stays listed, honestly, until it is chosen.',
+    /* Durations measured at landing from the banked masters (ffprobe, 2026-12-13, house rounding). Track 5 stays '' until its activation. */
+    durations: ['4:10', '3:33', '3:32', '2:56', '', '3:45', '3:38', '3:23', '2:52', '3:30', '3:50'],
+    altDurations: [],
+    pendingBookends: [
+      { position: 'intro', title: 'Intro', artistName: 'Pastor Chico Mills \u2014 in his own voice', src: 'assets/audio/intro-163FR-360.mp3', duration: '1:13', note: 'Pastor Chico Mills opens his daughters\u2019 album in his own voice \u2014 the lean years, and how proud he is of the godly young ladies they have become \u2014 over piano and violin. He closes it himself: \u201cThanks, Jesus. 163 Faith.\u201d' },
+      { position: 'outro', title: 'Outro', artistName: 'Their mom \u2014 in her own voice', note: 'Spoken closing blessing \u2014 the recording is still to come. This slot stays silent until the real recording is placed here; it is never filled with a generated voice.' },
+    ],
+    about: [
+      'Sing, O Heavens is the debut album from Of The Heavens \u2014 eleven songs built on one command, the one Isaiah spoke first: Sing, O heavens. The title track opens the heavens, and the record walks from there \u2014 the Father joying over His own, the daughters called His, and a house learning to stand.',
+      'The front of the record belongs to the duo alone. Then the house\u2019s players step in behind them, the way Psalm 68 tells it \u2014 the singers go before, the players follow after: Gideon Vale\u2019s strings on the battle song, Silas Reed soft beside the still waters, and Micah Sterling at the piano through the night song, carrying features across the back half as well.',
+      'It closes the way it was built to close \u2014 the heavens declaring, and then the bonus: a song for the father of this house, sung back to him by his own. One version of every song, front to back, like a story.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Of The Heavens, 16:3 Faith Records. Featured artists: Micah Sterling (Tracks 1, 7, 9, 10) \u00b7 Gideon Vale (Track 5) \u00b7 Silas Reed (Track 6). The spoken Intro is Pastor Chico Mills\u2019 own voice, recorded by him; the spoken Outro is still to be recorded by their mom, in hers. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Of The Heavens', tracks: 'All 11 songs', page: 'of-the-heavens', art: 'assets/img/label/of-the-heavens.webp' },
+      { name: 'Micah Sterling', tracks: 'Tracks 1 \u00b7 7 \u00b7 9 \u00b7 10 \u2014 featured', page: 'micah-sterling', art: 'assets/img/label/micah-sterling.webp' },
+      { name: 'Gideon Vale', tracks: 'Track 5 \u2014 featured', page: 'gideon-vale', art: 'assets/img/label/gideon-vale.webp' },
+      { name: 'Silas Reed', tracks: 'Track 6 \u2014 featured', page: 'silas-reed', art: 'assets/img/label/silas-reed.webp' },
+    ],
+  },
+  {
+    slug: 'the-sound-of-the-seventh',
+    kindPrefix: 'Album \u00b7 "The Sound of the Seventh" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'The Sound of the Seventh',
+    title: 'The Sound of the Seventh \u2014 Jubal Banks',
+    docTitle: 'The Sound of the Seventh \u2014 Jubal Banks \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/the-sound-of-the-seventh-cover.webp',
+    meta: '10 tracks \u00b7 four songs here, six on the way \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Jubal Banks\u2019 first album \u2014 being made now; songs land as they finish',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'Four songs are here \u2014 the album takes, one version of each song. Their other takes ride the companion album, The Sound of the Seventh \u2014 The Remix, in the same order. The other six join one by one as they are finished.',
+    durations: ['', '', '3:27', '4:16', '', '4:42', '4:01', '', '', ''],
+    altDurations: [],
+    about: [
+      'The Sound of the Seventh is Jubal Banks\u2019 first album \u2014 ten tracks of hard rap and a tenor saxophone played like a weapon, with a sung hook on every song. Its subject is persistence: standing when the battle returns, and marching until the wall comes down.',
+      'It opens with the horn\u2019s declaration and the warrior\u2019s identity, then the songs already here arrive \u2014 \u201cThe Seventh Time\u201d and \u201cThe Armor of God,\u201d each in its album take. At the center sits the valley: \u201cI Will Give You Rest,\u201d the tender original, before \u201cLook Unto Me\u201d lifts the eyes again. The back of the album is second wind and the last war cut, and it closes the way it was built to close \u2014 \u201cFinished My Course,\u201d victory through perseverance.',
+      'This album is still being made, and this page grows with it: songs land here one by one as they are finished \u2014 no finished song waits for the rest of the record. Four are here today; six are on the way.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Jubal Banks, 16:3 Faith Records \u00b7 Produced by Block Party. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Jubal Banks', tracks: 'All 10 tracks', page: 'jubal-banks', art: 'assets/img/label/jubal-banks.webp' },
+    ],
+  },
+  {
+    slug: 'the-sound-of-the-seventh-remix',
+    kindPrefix: 'Album \u00b7 "The Sound of the Seventh \u2014 The Remix" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'The Sound of the Seventh \u2014 The Remix',
+    title: 'The Sound of the Seventh \u2014 The Remix \u2014 Jubal Banks',
+    docTitle: 'The Sound of the Seventh \u2014 The Remix \u2014 Jubal Banks \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/the-sound-of-the-seventh-remix-cover.webp',
+    meta: '10 tracks \u00b7 four songs here, six on the way \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Jubal Banks\u2019 remix album \u2014 the other takes of the same ten songs, in the same order',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'The other takes of the same ten songs, in the same order as the album \u2014 one version of each song, the alternate takes. Four are here; the other six join one by one as they are finished.',
+    durations: ['', '', '3:38', '3:55', '', '4:39', '4:03', '', '', ''],
+    altDurations: [],
+    about: [
+      'The Sound of the Seventh \u2014 The Remix is the companion to Jubal Banks\u2019 first album: the same ten songs, in the same order, in their other takes. Every song was recorded more than once; the album carries the main takes, and this record keeps the alternates whole.',
+      'The journey is the same \u2014 the horn\u2019s declaration and the warrior\u2019s identity, the songs already here, the valley at the center, second wind and the last war cut, and the closer, \u201cFinished My Course.\u201d What changes is the performance. This house keeps both versions of Jubal\u2019s music \u2014 one on each record.',
+      'This album is still being made, and this page grows with it: songs land here one by one as they are finished \u2014 no finished song waits for the rest of the record. Four are here today; six are on the way.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Jubal Banks, 16:3 Faith Records \u00b7 Produced by Block Party. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Jubal Banks', tracks: 'All 10 tracks', page: 'jubal-banks', art: 'assets/img/label/jubal-banks.webp' },
+    ],
+  },
+  {
+    slug: 'hands-that-hold-the-line',
+    kindPrefix: 'Album \u00b7 "Hands That Hold the Line" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Hands That Hold the Line',
+    title: 'Hands That Hold the Line \u2014 Levi Hart',
+    docTitle: 'Hands That Hold the Line \u2014 Levi Hart \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/hands-that-hold-the-line-cover.webp',
+    meta: '10 tracks \u00b7 nine songs here, one on the way \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Levi Hart\u2019 first album \u2014 the piano taught to war; nine songs here, one on the way',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'Nine songs are here \u2014 the album takes, one version of each song. Their other takes ride the companion album, Hands That Hold the Line \u2014 The Remix, in the same order. One song joins the moment its masters are banked.',
+    durations: ['3:37', '3:38', '3:27', '2:56', '', '3:38', '3:36', '3:04', '3:22', '3:24'],
+    altDurations: [],
+    about: [
+      'Hands That Hold the Line is Levi Hart\u2019 first album \u2014 ten tracks of piano played like a weapon: hard rhythmic keys and aggressive rap balanced by beautiful, memorable sung hooks. Its subject is the arc strength walks when mercy has had it \u2014 the war the hands were trained for, the turn at the center, and the standing that comes after.',
+      'It opens with the attack \u2014 \u201cA Bow of Steel,\u201d with Gideon Vale\u2019s violin duelling the keys \u2014 and the identity record it was built around, \u201cTeach My Hands to War.\u201d The war runs through the stones and the troop until the album turns on \u201cRobed in Mercy,\u201d where the piano itself is reclothed. The back of the album is what strength looks like after mercy: broken, restored, standing fast \u2014 and it closes not with another battle but with a declaration of life, \u201cI Shall Not Die.\u201d',
+      'This album is nearly complete, and this page grows with it: songs land here one by one as they are finished \u2014 no finished song waits for the rest of the record. Nine are here today; one is on the way.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Levi Hart, 16:3 Faith Records \u00b7 Produced by Block Party. Guest appearances \u2014 Gideon Vale, Titus Oyelaran, Micah Sterling, Jubal Banks and Miriam Shiloh. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Levi Hart', tracks: 'All 10 tracks', page: 'levi-hart', art: 'assets/img/label/levi-hart.webp' },
+    ],
+  },
+  {
+    slug: 'hands-that-hold-the-line-remix',
+    kindPrefix: 'Album \u00b7 "Hands That Hold the Line \u2014 The Remix" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Hands That Hold the Line \u2014 The Remix',
+    title: 'Hands That Hold the Line \u2014 The Remix \u2014 Levi Hart',
+    docTitle: 'Hands That Hold the Line \u2014 The Remix \u2014 Levi Hart \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/hands-that-hold-the-line-remix-cover.webp',
+    meta: '10 tracks \u00b7 nine songs here, one on the way \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Levi Hart\u2019 remix album \u2014 the other takes of the same ten songs, in the same order',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'The other takes of the same ten songs, in the same order as the album \u2014 one version of each song, the alternate takes. Nine are here; one joins the moment its masters are banked.',
+    durations: ['3:26', '3:39', '3:18', '3:00', '', '3:43', '3:30', '2:38', '3:07', '3:18'],
+    altDurations: [],
+    about: [
+      'Hands That Hold the Line \u2014 The Remix is the companion to Levi Hart\u2019 first album: the same ten songs, in the same order, in their other takes. Every song was recorded more than once; the album carries the main takes, and this record keeps the alternates whole.',
+      'The journey is the same \u2014 the piano attack and the identity record, the war through the stones and the troop, the turn at \u201cRobed in Mercy,\u201d the broken and restored standing of the back half, and the closer, \u201cI Shall Not Die.\u201d What changes is the performance. This house keeps both versions of Levi\u2019s music \u2014 one on each record.',
+      'This album is nearly complete, and this page grows with it: songs land here one by one as they are finished \u2014 no finished song waits for the rest of the record. Nine are here today; one is on the way.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Levi Hart, 16:3 Faith Records \u00b7 Produced by Block Party. Guest appearances \u2014 Gideon Vale, Titus Oyelaran, Micah Sterling, Jubal Banks and Miriam Shiloh. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Levi Hart', tracks: 'All 10 tracks', page: 'levi-hart', art: 'assets/img/label/levi-hart.webp' },
+    ],
+  },
+  {
+    slug: 'closer-than-the-silence',
+    kindPrefix: 'Album \u00b7 "Closer Than the Silence" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Closer Than the Silence',
+    title: 'Closer Than the Silence \u2014 Micah Sterling',
+    docTitle: 'Closer Than the Silence \u2014 Micah Sterling \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/closer-than-the-silence-cover.webp',
+    meta: '10 tracks \u00b7 nine songs here, one on the way \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Micah Sterling\u2019 first album \u2014 closer than the silence; nine songs here, one on the way',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'Nine songs are here \u2014 the album takes, one version of each song. Their other takes ride the companion album, Closer Than the Silence \u2014 The Remix, in the same order. One song joins the moment its masters are banked.',
+    durations: ['3:28', '3:15', '3:02', '3:43', '4:03', '', '3:17', '4:17', '4:03', '3:57'],
+    altDurations: [],
+    about: [
+      'Closer Than the Silence is Micah Sterling\u2019 first album \u2014 ten slow acoustic R&B piano ballads in the register he owns for this house: a light honeyed tenor, tender first, the soul kept light. Its subject is one thing stated ten ways \u2014 the nearness of God: closer than breath, closer than the doubt is loud, closer than the silence.',
+      'It opens inside Psalm 139 \u2014 \u201cThou Art There,\u201d with Dario Mendoza \u2014 states its thesis early in \u201cCloser Still,\u201d and deepens it in \u201cYou Stayed\u201d: He did not leave, and He will not cast out. The middle of the album is held \u2014 a right hand held through fear, a soul following hard after God at the midpoint \u2014 and the final third is security: held in His hand, called by name, and waking still with Him, before the quiet close of \u201cRest in His Love.\u201d',
+      'This album is nearly complete, and this page grows with it: songs land here one by one as they are finished \u2014 no finished song waits for the rest of the record. Nine are here today; one is on the way.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Micah Sterling, 16:3 Faith Records \u00b7 Produced by Mother Hattie. Guest appearances \u2014 Dario Mendoza, Imani Rose, Miriam Shiloh, Silas Reed and Althea Simmons. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Micah Sterling', tracks: 'All 10 tracks', page: 'micah-sterling', art: 'assets/img/label/micah-sterling.webp' },
+    ],
+  },
+  {
+    slug: 'closer-than-the-silence-remix',
+    kindPrefix: 'Album \u00b7 "Closer Than the Silence \u2014 The Remix" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Closer Than the Silence \u2014 The Remix',
+    title: 'Closer Than the Silence \u2014 The Remix \u2014 Micah Sterling',
+    docTitle: 'Closer Than the Silence \u2014 The Remix \u2014 Micah Sterling \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/closer-than-the-silence-remix-cover.webp',
+    meta: '10 tracks \u00b7 eight songs here, two on the way \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Micah Sterling\u2019 remix album \u2014 the other takes of the same ten songs, in the same order',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'The other takes of the same ten songs, in the same order as the album \u2014 one version of each song, the alternate takes. Eight are here; two join the moment their masters are banked.',
+    durations: ['3:34', '3:15', '2:58', '3:42', '4:18', '', '', '4:17', '3:53', '4:00'],
+    altDurations: [],
+    about: [
+      'Closer Than the Silence \u2014 The Remix is the companion to Micah Sterling\u2019 first album: the same ten songs, in the same order, in their other takes. Every song was recorded more than once; the album carries the main takes, and this record keeps the alternates whole.',
+      'The journey is the same \u2014 the Psalm 139 opener and the thesis, the staying and the held hand, the midpoint ballad, and the final third of security, name, morning and rest. What changes is the performance. This house keeps both versions of Micah\u2019s music \u2014 one on each record. One song, \u201cCloser Still,\u201d exists in a single master, and it rides both records whole.',
+      'This album is nearly complete, and this page grows with it: songs land here one by one as they are finished \u2014 no finished song waits for the rest of the record. Eight are here today; two are on the way.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Micah Sterling, 16:3 Faith Records \u00b7 Produced by Mother Hattie. Guest appearances \u2014 Dario Mendoza, Imani Rose, Miriam Shiloh, Silas Reed and Althea Simmons. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Micah Sterling', tracks: 'All 10 tracks', page: 'micah-sterling', art: 'assets/img/label/micah-sterling.webp' },
+    ],
+  },
+];
+
+/* An album's rows, derived from RELEASES by kind prefix (see the
+   ALBUMS note). Returns [{ rel, alt }] in album order — alt is the
+   Version 2 card for grouped releases, else null. */
+function albumRows(album) {
+  const found = [];
+  RELEASES.forEach((rel) => {
+    if (!rel.kind || !rel.kind.startsWith(album.kindPrefix)) return;
+    const n = parseInt(rel.kind.slice(album.kindPrefix.length), 10);
+    if (Number.isFinite(n)) found.push({ n, rel });
+  });
+  found.sort((a, b) => a.n - b.n);
+  if (!album.groupVersions) return found.map((f) => ({ rel: f.rel, alt: null }));
+  const songs = [];
+  found.forEach((f) => {
+    const last = songs[songs.length - 1];
+    if (last && f.rel.catalog && last.rel.catalog === f.rel.catalog) last.alt = f.rel;
+    else songs.push({ rel: f.rel, alt: null });
+  });
+  return songs;
+}
+
+/* ================= ARTIST PAGES DATA =================
+   One data file carries every act's page: bio, identity, story,
+   sound, Scripture anchor, members, releases with play fields.
+   Built from the roster record (ROSTER.md + DEBUT-SINGLE files +
+   ARTIST.md) by the packet's build_data.mjs; Scripture text is
+   injected from the banked KJV chapter files, byte-exact.
+   A release's play field is the ONLY play truth on an artist page:
+   { state: 'playable', src } renders a real play control wired to
+   the house Player; anything else renders NOT YET PLAYABLE. The
+   duo's single flips by a named landing step that sets its play
+   field once the single wiring is verified live — never by
+   implication, never by editing this module. */
+const ARTIST_DATA_URL = 'assets/data/label-artists.json';
+let pagesDoc = null;
+let pagesTried = false;
+async function loadArtistPages() {
+  if (pagesTried) return pagesDoc;
+  pagesTried = true;
+  try {
+    const r = await fetch(ARTIST_DATA_URL);
+    if (!r.ok) throw new Error('label artists ' + r.status);
+    pagesDoc = await r.json();
+  } catch { pagesDoc = null; }
+  return pagesDoc;
+}
+const hasPage = (slug) => !!(pagesDoc && pagesDoc.artists.some((a) => a.slug === slug));
+
+/* The label story (below the results, per house layout law). */
+const STORY = [
+  {
+    h: 'The house label',
+    p: '16:3 Faith Records is 16:3 Faith\u2019s own imprint — the standing home for every Faith-owned recording. What this house makes, this label carries: the anthem first, and every release after it, filed in order under the 163FR catalog.',
+  },
+  {
+    h: 'The sound',
+    p: 'Futuristic hip hop church. Gospel truth carried by rap and sung worship — a herald\u2019s verses, a worship leader\u2019s voice, a choir behind them — gold on black, made for the block and the sanctuary at the same time.',
+  },
+  {
+    h: 'Said plainly',
+    p: 'Every act on this page is signed to 16:3 Faith Records. No fabricated biographies, no invented life stories, no fake stats. Their story is this house\u2019s story: the 16:3 sound, made in this house.',
+  },
+];
+
+/* What we stand on — editorial copy only; no data claims. */
+const VALUES = [
+  { n: '01', h: 'Faith first.', p: 'We\u2019re rooted in Christ. The music can be fearless, fresh, tender, noisy, and full of life.' },
+  { n: '02', h: 'The artist matters.', p: 'There\u2019s a person behind every song. Their story, originality, and creative voice matter.' },
+  { n: '03', h: 'No genre gatekeeping.', p: 'Hip-hop belongs here. So does gospel, rock, neo-soul, Afrobeats, jazz, country, and whatever is next.' },
+  { n: '04', h: 'Let the work speak.', p: 'We\u2019re inviting original music, real testimony, and artistic expression — not a copy of someone else\u2019s sound.' },
+];
+
+/* THE SOUNDS — the landed door's sixteen lanes (names, one-liners
+   and form values kept verbatim from the landed page), reframed as
+   the sounds this label is building toward. Presentation only: the
+   wall of tiles is now one list + one detail panel. */
+const GENRES = [
+  { n: 'HIP-HOP / TRAP', mini: '808S / BARS', accent: '#d4af37', description: 'Raw honesty over hard drums. Your testimony does not need to whisper.', select: 'Hip-Hop / Rap / Trap', slug: 'hip-hop-trap', art: 'assets/img/label/sounds/sound-hip-hop-trap.webp', tag: 'Bars and testimony — verses carried hard, hooks sung plain.' },
+  { n: 'GOSPEL / CHOIR', mini: 'SOUL / POWER', accent: '#e8c36d', description: 'Voices together. A full-room kind of joy, built from the traditions that move generations.', select: 'Gospel / Choir', slug: 'gospel-choir', art: 'assets/img/label/sounds/sound-gospel-choir.webp', tag: 'Many voices, one sound — choirs, quartets and voices only.' },
+  { n: 'R&B / NEO-SOUL', mini: 'GROOVE / FEELING', accent: '#c9a227', description: 'Real love, real questions and real hope, carried by melody, warmth and the pocket.', select: 'R&B / Neo-Soul', slug: 'rnb-neo-soul', art: 'assets/img/label/sounds/sound-rnb-neo-soul.webp', tag: 'Melody first — warm voices, deep pocket, feelings on the table.' },
+  { n: 'WORSHIP', mini: 'HEART / PRAISE', accent: '#f3d27a', description: 'Space for the quiet prayer and the loud declaration — and everything in between.', select: 'Worship', slug: 'worship', art: 'assets/img/label/sounds/sound-worship.webp', tag: 'Songs for the room — lifted voices, unhurried, aimed at God.' },
+  { n: 'AFROBEATS / AMAPIANO', mini: 'RHYTHM / ROOTS', accent: '#b8912f', description: 'Global rhythm with joy, bounce and soul. Bring the sound of where you come from.', select: 'Afrobeats / Amapiano', slug: 'afrobeats-amapiano', art: 'assets/img/label/sounds/sound-afrobeats-amapiano.webp' },
+  { n: 'LATIN / REGGAETÓN', mini: 'FUEGO / FE', accent: '#d9b45b', description: 'Heart, heritage and movement. Spanish, English, both — or your own language.', select: 'Latin / Reggaetón', slug: 'latin-reggaeton', art: 'assets/img/label/sounds/sound-latin-reggaeton.webp' },
+  { n: 'ROCK / ALTERNATIVE', mini: 'GUITARS / GRIT', accent: '#a8873a', description: 'Turn up the distortion. Tell the truth. Sing through the struggle.', select: 'Rock / Alternative', slug: 'rock-alternative', art: 'assets/img/label/sounds/sound-rock-alternative.webp' },
+  { n: 'COUNTRY / FOLK', mini: 'STORY / STRINGS', accent: '#e3c878', description: 'Every road has a story. Acoustic honesty and big-hearted songwriting belong here.', select: 'Country / Folk', slug: 'country-folk', art: 'assets/img/label/sounds/sound-country-folk.webp' },
+  { n: 'POP', mini: 'HOOKS / HEART', accent: '#caa93f', description: 'Huge melodies, bright energy, unashamed meaning. Make something the whole world can sing.', select: 'Pop', slug: 'pop', art: 'assets/img/label/sounds/sound-pop.webp' },
+  { n: 'EDM / ELECTRONIC', mini: 'FREQUENCY / LIGHT', accent: '#9a7f2c', description: 'Electronic pulse. Festival-sized moments. Sound design without limits.', select: 'EDM / Electronic', slug: 'edm-electronic', art: 'assets/img/label/sounds/sound-edm-electronic.webp' },
+  { n: 'JAZZ / BLUES', mini: 'BRASS / SOUL', accent: '#dfc06a', description: 'Improvisation, legacy, musicianship and feeling in every note.', select: 'Jazz / Blues', slug: 'jazz-blues', art: 'assets/img/label/sounds/sound-jazz-blues.webp', tag: 'Blues, jazz and the spoken word — the deep shelves of the house.' },
+  { n: 'LO-FI / AMBIENT', mini: 'STILL / DEEP', accent: '#bfa04a', description: 'For late nights, quiet minds and the spaces between words.', select: 'Lo-Fi / Ambient', slug: 'lofi-ambient', art: 'assets/img/label/sounds/sound-lofi-ambient.webp' },
+  { n: 'SPOKEN WORD', mini: 'VOICE / TRUTH', accent: '#eed289', description: 'Poetry, testimony and the power of a voice that refuses to be invisible.', select: 'Spoken Word', slug: 'spoken-word', art: 'assets/img/label/sounds/sound-spoken-word.webp' },
+  { n: 'METAL / HARDCORE', mini: 'HEAVY / HOPE', accent: '#8f7124', description: 'Big sound, honest battles. Even the heaviest music can carry light.', select: 'Metal / Hardcore', slug: 'metal-hardcore' },
+  { n: 'INDIE / ACOUSTIC', mini: 'ORIGINAL / RAW', accent: '#d4af37', description: 'Unfiltered songcraft. Your voice and your instrument are enough.', select: 'Indie / Acoustic', slug: 'indie-acoustic' },
+  { n: 'GENRELESS', mini: 'NEXT / UNKNOWN', accent: '#cbb26a', description: 'Your sound does not need a category. Bring us something we have never heard before.', select: 'Other / Genre-blending', slug: 'genreless' },
+];
+
+/* ================= ROSTER GENRES (browse layer) =================
+   The discovery spine (founder direction 2026-12-08): genre card →
+   the artists in that genre → their card → their music plays. NOT
+   the GENRES wall above — those sixteen lanes are the Open Call's
+   submission door for outside artists and stay untouched. This set
+   is the SIGNED roster's own taxonomy: five shelves, hip-hop + R&B
+   family only (house taste law), small enough to read at a glance
+   on a phone. Every act holds exactly ONE primary shelf (acts, in
+   display order); a genuine straddler may also appear on one other
+   shelf's "Also in this sound" rail (cross). A deep-roster signing
+   joins by adding its slug to one shelf's acts — one data line,
+   the same population discipline as every other field here. An act
+   renders only once its label-artists page record exists (the same
+   data the artist pages read), so a shelf never promises a card
+   that is not there; counts are counted from what renders. */
+
+/* THE GRID (founder order 2026-12-10 — "a cool grid like Kairo, with
+   pics to match... more interactive. AI intense."): the first
+   SOUND_GRID_COUNT sounds render as cinematic image cards; the
+   remaining sounds keep the list + detail door below the grid, so no
+   existing door dies. SOUND_ACTS assigns roster acts to sounds —
+   built from the genre-cards taxonomy (TAXONOMY.md) and each New
+   Voices act's own GENRE-ASSIGNMENT note. A card's artist count is
+   COUNTED at render from this table against the page records that
+   actually exist (hasPage) — never hand-typed — so the grid
+   re-counts itself as Gideon, Micah and the New Voices land, with
+   no code change: a signing joins a sound with one line here plus
+   its page record. Sounds with no assigned page-backed act are
+   OPEN LANES and say so. */
+/* Sound families: the five retired shelf names live on as filter chips   above the sound grid. Each is a family mapping over GENRES sounds —   never a membership list; counts always come from soundActs. */const SOUND_FAMILIES = [  { slug: 'hip-hop', name: 'Hip-Hop', sounds: ['hip-hop-trap'] },  { slug: 'rnb-soul', name: 'R&B-Soul', sounds: ['rnb-neo-soul'] },  { slug: 'worship', name: 'Worship', sounds: ['worship'] },  { slug: 'choir-harmony', name: 'Choir & Harmony', sounds: ['gospel-choir'] },  { slug: 'roots-word', name: 'Roots & Word', sounds: ['spoken-word', 'jazz-blues', 'country-folk'] },];let soundFamilyFilter = null;let soundSectionPending = false;const SOUND_GRID_COUNT = 13;
+const SOUND_ACTS = {
+  'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson', 'levi-hart'],
+  'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'],
+  'rnb-neo-soul': ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'hadassah-wynn', 'selah-brooks', 'tobias-kane', 'asher-blake', 'judah-cross', 'ruth-selene', 'talitha-grey', 'barnabas-wells', 'chloe-bennett', 'ezekiel-ford', 'mara-naomi', 'priscilla-aquila', 'dario-mendoza', 'althea-simmons', 'julian-ashe', 'malachi-amara', 'of-the-heavens'],
+  'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield', 'samuel-whitaker', 'of-the-heavens'],
+  'jazz-blues': ['elias-thorne', 'the-meridian-sound', 'otis-beaumont', 'dinah-reyes', 'cyrus-delacroix', 'jubal-banks', 'sadie-lark'],
+'afrobeats-amapiano': ['adaeze-okafor', 'kwame-asante', 'efua-mensah', 'naledi-khumalo', 'tunde-adeyemi'],
+'latin-reggaeton': ['mateo-delgado', 'lucia-herrera', 'valentina-rojas', 'andres-paula-leon'],
+'pop': ['ivy-callahan', 'owen-beckett', 'noelle-sandoval', 'ethan-alden', 'clara-jude'],
+'edm-electronic': ['josiah-renn', 'aria-monroe'],
+'lofi-ambient': ['theo-marchetti', 'wren-ellison', 'seth-rowan'],
+'spoken-word': ['darius-osei', 'ezra-the-scribe', 'odessa-merritt'],
+'rock-alternative': ['ambrose-keller', 'iona-marlowe'],
+'country-folk': ['hollis-truett', 'lorene-calloway', 'wyatt-pruitt'],
+};
+const soundActs = (g) => (SOUND_ACTS[g.slug] || []).filter((s) => hasPage(s));
+/* SECONDARY MEMBERSHIPS (genre-first reconciliation, PACKET §6.2.2):
+   a secondary is a real SOUND_ACTS entry — counted by soundActs()
+   and rendered by that sound's view — whose primary home is another
+   sound. This table names the ROLE only; it is not a second
+   membership list. The sound view renders these acts in its
+   "Also in this sound" rail, and the Step-0 pin accounts them by
+   name so the primary sum stays exactly the page-record count.
+   A third membership for any act is never permitted. */
+const SOUND_SECONDARY = {
+  'rnb-neo-soul': ['malachi-amara', 'of-the-heavens'],
+  'jazz-blues': ['sadie-lark'],
+};
+const secondaryOf = (g) => (SOUND_SECONDARY[g.slug] || []).filter((s) => hasPage(s));
+
+/* FIND YOUR SOUND — the mood picker (founder order 2026-12-10).
+
+   Self-contained and honest: FaithGuide (shell.js mountFaithGuide)
+   is a static FAQ/door panel with no text input and no query API,
+   so there is no clean hook to route a typed question into it.
+   This matcher is the page's own — labeled as such — and maps mood
+   words to a sound locally; the strip's second action opens the
+   real FaithGuide panel via its shell button. No dead buttons. */
+const MOOD_MAP = [
+  ['hip-hop-trap', ['rap', 'bars', 'hype', 'energy', 'hard', 'fire', 'battle', 'fight', 'street', 'testimony hard', 'workout', 'drive']],
+  ['gospel-choir', ['joy', 'joyful', 'celebrate', 'celebration', 'choir', 'together', 'family', 'sunday', 'happy', 'praise party']],
+  ['rnb-neo-soul', ['love', 'feelings', 'heart', 'slow', 'smooth', 'romantic', 'cry', 'healing', 'feel', 'soulful', 'night drive']],
+  ['worship', ['worship', 'pray', 'prayer', 'quiet with god', 'surrender', 'holy', 'presence', 'altar', 'morning', 'devotion']],
+  ['afrobeats-amapiano', ['dance', 'party', 'bounce', 'rhythm', 'celebrate big', 'cookout', 'summer', 'move']],
+  ['latin-reggaeton', ['fuego', 'fiesta', 'spanish', 'español', 'heritage', 'perreo', 'caliente']],
+  ['rock-alternative', ['rock', 'guitar', 'struggle', 'raw', 'angry', 'fight through', 'grit']],
+  ['country-folk', ['story', 'road', 'home', 'country', 'acoustic story', 'front porch', 'small town', 'journey']],
+  ['pop', ['hook', 'sing along', 'singalong', 'bright', 'catchy', 'radio', 'anthem', 'upbeat']],
+  ['edm-electronic', ['edm', 'electronic', 'festival', 'light', 'pulse', 'rave', 'future', 'run', 'gym']],
+  ['jazz-blues', ['jazz', 'blues', 'sax', 'saxophone', 'late night', 'legacy', 'musicianship', 'improv']],
+  ['lofi-ambient', ['calm', 'peace', 'sleep', 'study', 'focus', 'anxious', 'anxiety', 'still', 'deep', 'breathe', 'rest', 'quiet']],
+];
+function matchMood(text) {
+  const t = ' ' + String(text || '').toLowerCase().replace(/[^a-zñ ]/g, ' ') + ' ';
+  let best = null, bestScore = 0;
+  for (const [slug, words] of MOOD_MAP) {
+    let score = 0;
+    for (const w of words) if (t.includes(' ' + w + ' ') || t.includes(' ' + w)) score += w.length;
+    if (score > bestScore) { bestScore = score; best = slug; }
+  }
+  return best ? GENRES.findIndex((g) => g.slug === best) : -1;
+}
+
+/* ================= PRESENTATION (CSS) =================
+   House register: gold #d4af37 on #050505, shell tokens throughout.
+   The redesign keeps the loud display type for section heads and
+   the closing chant, and drops the chip wall: navigation is the
+   Seal, the artists' faces, and one refined sounds list. Every
+   class is rec- prefixed; nothing here reaches another hub. The
+   standalone extract of this block ships beside the module as
+   assets/css/records.css (byte-identical; the JS string is the
+   source the site loads). */
+
+const CSS = `
+.rec{--loud:Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif}
+.rec ::selection{background:var(--gold);color:#0a0a0a}
+.rec [id]{scroll-margin-top:calc(var(--topbar-h,58px) + 30px)}
+/* ——— kicker + subnav ——— */
+.rec-kicker{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:26px 0 0}
+.rec-kicker .hair{flex:1;height:1px;background:var(--line)}
+.rec-kicker .tag{color:var(--mute);letter-spacing:.18em}
+.rec-subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.rec-subnav button,.rec-subnav a{background:none;border:1px solid var(--line);text-decoration:none;color:var(--bone);border-radius:999px;padding:8px 15px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.rec-subnav button:hover,.rec-subnav a:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rec-subnav button:focus-visible,.rec-sound-row:focus-visible,.rec-genre-pitch:focus-visible,.rec-formwrap input:focus-visible,.rec-formwrap select:focus-visible,.rec-formwrap textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* ——— HERO: the Seal, centered ——— */
+.rec-hero{position:relative;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;margin-top:16px;background:radial-gradient(ellipse at 50% -10%,rgba(212,175,55,.14),rgba(5,5,5,0) 55%),linear-gradient(170deg,#171106,#070707 70%);padding:44px 22px 38px;text-align:center}
+@media(min-width:820px){.rec-hero{padding:34px 40px 32px}}
+.rec-card-art--wide,.rec-voice--wide{aspect-ratio:16/9}
+.rec-duo--wide .rec-voice{aspect-ratio:16/10}
+.rec-family-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.rec-family-chip{background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rec-cream);cursor:pointer}
+.rec-family-chip:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rec-family-chip.is-active{border-color:var(--gold);color:var(--gold-hi);background:rgba(216,178,90,.12)}
+.rec-seal{width:min(168px,44vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 18px 44px rgba(0,0,0,.65))}
+.rec-imprint{margin-top:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi)}
+.rec-loud{font-family:var(--loud);text-transform:uppercase;line-height:.82;letter-spacing:-.01em;margin-top:14px}
+.rec-loud .l1{display:block;font-size:clamp(44px,10vw,76px);color:var(--bone)}
+.rec-loud .l2{display:block;font-size:clamp(44px,10vw,76px);color:var(--gold)}
+.rec-loud .l3{display:block;font-size:clamp(44px,10vw,76px);color:transparent;-webkit-text-stroke:2px var(--gold-hi)}
+@supports not (-webkit-text-stroke:1px black){.rec-loud .l3{color:var(--gold-dim)}}
+.rec-tagline{font-family:var(--serif);font-size:clamp(19px,3.4vw,25px);line-height:1.45;color:var(--bone);max-width:34ch;margin:18px auto 0}
+.rec-whatitis{color:var(--mute);font-size:14.5px;line-height:1.65;max-width:56ch;margin:12px auto 0}
+.rec-ownerline{color:var(--gold);font-size:14.5px;line-height:1.65;max-width:56ch;margin:12px auto 0}
+.rec-hero-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.rec-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.rec-btn.gold{background:var(--gold);color:#0a0a0a;border:1px solid var(--gold)}
+.rec-btn.gold:hover{background:var(--gold-hi)}
+.rec-btn.ghost{background:none;color:var(--bone);border:1px solid var(--gold-dim)}
+.rec-btn.ghost:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rec-hero-note{margin-top:20px;font-size:11.5px;color:var(--mute);letter-spacing:.04em}
+.rec-hero-note b{color:var(--gold-hi);font-weight:700}
+/* ——— section heads (loud) ——— */
+.rec-sechead{margin:52px 0 6px}
+.rec-sechead .no{font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.rec-sechead h2{font-family:var(--loud);text-transform:uppercase;font-size:clamp(44px,9vw,76px);line-height:.88;color:var(--bone);margin:10px 0 8px}
+.rec-sechead h2 em{color:var(--gold);font-style:normal}
+.rec-sechead h2 .outl{color:transparent;-webkit-text-stroke:1.6px var(--gold-hi)}
+@supports not (-webkit-text-stroke:1px black){.rec-sechead h2 .outl{color:var(--gold-dim)}}
+.rec-sechead p{color:var(--mute);font-size:14.5px;line-height:1.6;max-width:62ch}
+/* ——— play state (honest, stated) ——— */
+.rec-notplay{display:inline-flex;align-items:center;gap:9px;border:1px dashed var(--gold-dim);border-radius:999px;padding:8px 14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
+.rec-notplay .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 2px rgba(212,175,55,.55)}
+.rec-notplay-note{font-size:12.5px;color:var(--mute);line-height:1.55}
+/* ——— THE ARTISTS: artwork-led cards ——— */
+.rec-acts{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media(min-width:700px){.rec-acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1080px){.rec-acts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rec-card{border:1px solid var(--line);border-radius:18px;background:var(--coal);overflow:hidden;display:flex;flex-direction:column}
+.rec-card-art{position:relative;aspect-ratio:4/3;background:#0a0a0a}
+.rec-card-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.rec-card-art .cat{position:absolute;top:10px;left:10px;font-size:9.5px;letter-spacing:.2em;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:3px 9px;font-weight:700;text-transform:uppercase}
+.rec-card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.rec-card-body h3{font-family:var(--serif);font-size:clamp(21px,4.2vw,25px);line-height:1.1;color:var(--bone);margin:0}
+.rec-card .lane{color:var(--gold-hi);font-size:13px;line-height:1.45}
+.rec-card .single{color:var(--mute);font-size:13px;line-height:1.5}
+.rec-card .single b{color:var(--bone);font-weight:600}
+.rec-chip{display:inline-block;align-self:flex-start;margin-top:auto;padding-top:2px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);border:1px solid var(--gold-dim);border-radius:999px;padding:6px 12px;background:rgba(212,175,55,.07)}
+/* featured duo card — spans the grid, cover-led */
+.rec-act{border:1px solid var(--gold-dim);border-radius:20px;background:linear-gradient(150deg,#141003,#070707 70%);padding:18px;margin-top:16px}
+@media(min-width:760px){.rec-act{padding:24px}}
+.rec-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:760px){.rec-duo{gap:18px}}
+.rec-voice{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(212,175,55,.35);margin:0}
+.rec-voice img{width:100%;height:100%;min-height:230px;object-fit:cover;object-position:50% 22%;display:block}
+@media(min-width:760px){.rec-voice img{min-height:320px}}
+.rec-voice .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(0deg,rgba(5,5,5,.88),rgba(5,5,5,0));display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rec-voice .cap b{font-family:var(--serif);font-size:clamp(16px,3.4vw,21px);color:var(--bone)}
+.rec-voice .cap span{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-hi);white-space:nowrap}
+.rec-act-main{margin-top:16px}
+.rec-act-main h3{font-family:var(--serif);font-size:clamp(28px,5.6vw,40px);line-height:1;color:var(--bone);margin:0}
+.rec-act .rec-chip{margin-top:10px}
+.rec-actbio{margin-top:12px;color:var(--bone);opacity:.92;font-size:15px;line-height:1.65;max-width:68ch}
+.rec-voicebios{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:760px){.rec-voicebios{grid-template-columns:1fr 1fr}}
+.rec-voicebio{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:rgba(255,255,255,.02)}
+.rec-voicebio b{color:var(--gold-hi);font-family:var(--serif);font-size:15.5px}
+.rec-voicebio p{color:var(--mute);font-size:13.5px;line-height:1.6;margin-top:4px}
+.rec-actlinks{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+.rec-goldbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#0a0a0a;border-radius:999px;padding:11px 20px;font-size:13px;font-weight:700;letter-spacing:.05em}
+.rec-goldbtn:hover{background:var(--gold-hi)}
+/* ——— RELEASE cards ——— */
+.rec-rel{display:grid;grid-template-columns:104px 1fr;gap:16px;border:1px solid var(--line);border-radius:18px;background:var(--coal);padding:16px;margin-top:14px}
+@media(min-width:760px){.rec-rel{grid-template-columns:150px 1fr;padding:20px}}
+.rec-rel img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;border:1px solid rgba(212,175,55,.4)}
+.rec-rel .t{font-family:var(--serif);font-size:clamp(21px,4.4vw,28px);color:var(--bone);line-height:1.15}
+.rec-rel .a{color:var(--bone);opacity:.85;font-size:14.5px;margin-top:3px}
+.rec-rel .k{color:var(--mute);font-size:12.5px;margin-top:2px}
+.rec-rel .credits{color:var(--mute);font-size:12.5px;margin-top:10px;letter-spacing:.04em}
+.rec-rel .state{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.rec-cat{display:inline-block;font-size:10px;letter-spacing:.22em;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:3px 9px;font-weight:700;vertical-align:2px;margin-left:8px}
+/* ——— THE SOUNDS: one refined list, one detail panel ——— */
+/* ——— THE SOUNDS GRID (2026-12-10): cinematic image cards ——— */
+.rec-sgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media(min-width:820px){.rec-sgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1200px){.rec-sgrid{grid-template-columns:1fr 1fr 1fr}}
+.rec-scard{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--coal);color:var(--bone);cursor:pointer;font:inherit;text-align:left;padding:0;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.rec-scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:saturate(.82) brightness(.88);transform:scale(1.001);transition:filter .45s ease,transform .6s ease}
+.rec-scard .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.14) 34%,rgba(5,5,5,.58) 68%,rgba(5,5,5,.92) 100%)}
+.rec-scard .num{position:absolute;top:12px;left:14px;font-size:9.5px;letter-spacing:.18em;font-weight:700;color:var(--bone);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.rec-scard .chip{position:absolute;top:10px;right:12px;background:var(--gold);color:#0a0a0a;font-size:9px;font-weight:800;letter-spacing:.14em;padding:5px 9px;border-radius:999px}
+.rec-scard .chip.open{background:rgba(5,5,5,.55);color:var(--gold);border:1px solid var(--gold)}
+.rec-scard .body{position:absolute;left:16px;right:16px;bottom:13px}
+.rec-scard .name{font-family:var(--loud);text-transform:uppercase;line-height:.98;font-size:clamp(30px,6.4vw,42px);letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.rec-scard .mini{margin-top:5px;font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+.rec-scard .go{margin-top:7px;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--bone)}
+.rec-scard .go b{color:var(--gold)}
+@media(hover:hover){.rec-scard:hover{transform:translateY(-3px);border-color:var(--gold)} .rec-scard:hover img{filter:saturate(1.06) brightness(1);transform:scale(1.045)}}
+.rec-scard:active{transform:translateY(-1px) scale(.995)}
+.rec-scard[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold),0 10px 30px rgba(0,0,0,.45)}
+.rec-scard:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@keyframes rec-scard-pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 0 4px rgba(212,175,55,.85),0 14px 34px rgba(0,0,0,.5)}}
+.rec-scard.pulse{animation:rec-scard-pulse 1.1s ease-in-out 2;border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.rec-scard,.rec-scard img{transition:none}.rec-scard.pulse{animation:none}}
+.rec-soundlist.more{margin-top:14px}
+.rec-mood{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--coal);padding:16px 18px}
+.rec-mood .k{font-size:9.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.rec-mood h4{font-family:var(--loud);text-transform:uppercase;font-size:clamp(22px,4.6vw,30px);line-height:1;margin-top:6px}
+.rec-mood .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.rec-mood input{flex:1 1 220px;background:#0a0a0a;border:1px solid var(--line);border-radius:999px;color:var(--bone);padding:13px 18px;font:inherit;font-size:14px}
+.rec-mood input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rec-mood .find{background:var(--gold);color:#0a0a0a;border:0;border-radius:999px;padding:13px 20px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.rec-mood .ask{background:none;border:1px solid var(--gold-dim);color:var(--bone);border-radius:999px;padding:13px 18px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.rec-mood .ask:hover{border-color:var(--gold);color:var(--gold)}
+.rec-mood .ans{margin-top:11px;font-size:13.5px;color:var(--bone);min-height:1.2em}
+.rec-mood .ans b{color:var(--gold)}
+.rec-soundlist{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:16px;background:var(--coal)}
+.rec-sound-row{display:flex;width:100%;align-items:baseline;gap:14px;text-align:left;padding:15px 18px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--bone);cursor:pointer;font:inherit}
+.rec-sound-row:last-child{border-bottom:0}
+.rec-sound-row:hover{background:rgba(212,175,55,.05)}
+.rec-sound-row[aria-pressed="true"]{background:rgba(212,175,55,.1);box-shadow:inset 3px 0 0 var(--gold)}
+.rec-sound-num{font-size:9.5px;letter-spacing:.18em;font-weight:700;color:var(--mute);flex:none;width:64px}
+.rec-sound-name{font-family:var(--loud);text-transform:uppercase;line-height:1;font-size:clamp(21px,4.6vw,29px);letter-spacing:.01em;flex:1;min-width:0}
+.rec-sound-mini{font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--mute);flex:none}
+@media(max-width:560px){.rec-sound-mini{display:none}.rec-sound-num{width:52px}}
+.rec-sound-row .arr{color:var(--gold);font-size:17px;flex:none}
+.rec-genre-detail{margin-top:12px;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;background:var(--coal);display:grid;grid-template-columns:1fr;gap:12px;padding:20px}
+@media(min-width:820px){.rec-genre-detail{grid-template-columns:120px 1fr auto;align-items:center;gap:24px}}
+.rec-genre-detail-index{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}
+.rec-genre-detail h4{font-family:var(--loud);text-transform:uppercase;font-size:clamp(28px,5.4vw,38px);line-height:1;color:var(--bone);margin:0}
+.rec-genre-detail p{font-size:14px;color:var(--mute);line-height:1.6;margin-top:7px;max-width:56ch}
+.rec-genre-pitch{background:none;border:1px solid var(--gold-dim);color:var(--bone);border-radius:999px;padding:13px 18px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.rec-genre-pitch span{color:var(--gold)}
+.rec-genre-pitch:hover{background:var(--gold);color:#0a0a0a}
+.rec-genre-pitch:hover span{color:#0a0a0a}
+/* ——— BY SOUND: the genre poster grid ———
+   Founder re-spec (2026-12-09): "a grid, with genre cards that
+   look awesome." Each card is a poster for its sound: the shelf's
+   real faces fill the whole card as a full-bleed fan, the genre
+   name lands over them in oversized loud type on a black shade,
+   and the roster is named along the bottom in gold. One column on
+   the phone — at 390px a poster needs the width; two-up would
+   shrink the faces to stamps and the type to a label. Desktop
+   opens to a true two-column grid, the fifth card spanning wide. */
+.rec-gcards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+.rec-gcard{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--coal);overflow:hidden;display:flex;min-height:330px;cursor:pointer;isolation:isolate;transition:border-color .25s ease,transform .25s ease}
+.rec-gcard:hover{border-color:var(--gold);transform:translateY(-3px)}
+.rec-gcard:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rec-gcard-faces{position:absolute;inset:0;z-index:0;display:flex;background:#0a0a0a}
+.rec-gcard-faces img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;object-position:50% 18%;display:block;filter:grayscale(.45) contrast(1.06) brightness(.8);transition:filter .3s ease}
+.rec-gcard:hover .rec-gcard-faces img{filter:grayscale(.08) contrast(1.05) brightness(.96)}
+.rec-gcard-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,5,5,.38) 0%,rgba(5,5,5,0) 30%,rgba(5,5,5,.08) 52%,rgba(5,5,5,.88) 76%,rgba(5,5,5,.97) 100%)}
+.rec-gcard-idx{position:absolute;top:15px;left:17px;z-index:2;font-family:var(--loud);font-size:15px;letter-spacing:.16em;color:var(--gold-hi);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.rec-gcard-count{position:absolute;top:14px;right:14px;z-index:2;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:7px 12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.rec-gcard-main{position:relative;z-index:2;margin-top:auto;width:100%;padding:64px 18px 18px}
+.rec-gcard-main h3{font-family:var(--loud);text-transform:uppercase;font-size:clamp(40px,11vw,54px);line-height:.92;color:var(--bone);margin:0;text-shadow:0 3px 20px rgba(0,0,0,.8)}
+.rec-gcard-tag{font-size:13.5px;color:var(--bone);opacity:.94;line-height:1.5;margin-top:8px;max-width:46ch;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.rec-gcard-names{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi);line-height:1.75;margin-top:13px;border-top:1px solid rgba(212,175,55,.4);padding-top:11px}
+.rec-gcard-go{display:inline-flex;align-items:center;gap:9px;margin-top:13px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--bone)}
+.rec-gcard-go span{color:var(--gold);font-size:16px;line-height:1}
+@media(min-width:820px){.rec-gcards{grid-template-columns:repeat(2,1fr);gap:18px}.rec-gcard{min-height:350px}.rec-gcard:last-child{grid-column:1/-1;min-height:310px}.rec-gcard:last-child .rec-gcard-main h3{font-size:clamp(46px,5.6vw,62px)}}
+@media(min-width:1200px){.rec-gcard{min-height:370px}}
+.rec-gview-head{padding:30px 0 4px;text-align:left}
+.rec-gview-head h1{font-family:var(--loud);text-transform:uppercase;font-size:clamp(40px,9vw,58px);line-height:.95;color:var(--bone);margin:10px 0 0}
+.rec-gview-tag{font-size:15px;color:var(--mute);line-height:1.6;margin-top:10px;max-width:56ch}
+.rec-gview-count{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:12px}
+.rec-gcard-play{margin-top:12px}
+.rec-grail-head{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:26px 0 10px}
+/* ——— break band ——— */
+.rec-break{margin-top:52px;background:var(--gold);color:#0a0a0a;border-radius:20px;padding:34px 24px;position:relative;overflow:hidden}
+@media(min-width:820px){.rec-break{padding:46px 40px}}
+.rec-break .side{font-size:9.5px;font-weight:900;letter-spacing:.26em;text-transform:uppercase}
+.rec-break p{font-family:var(--loud);text-transform:uppercase;font-size:clamp(42px,9.4vw,84px);line-height:.88;margin-top:14px}
+.rec-break p i{font-style:normal;color:transparent;-webkit-text-stroke:2px #0a0a0a}
+@supports not (-webkit-text-stroke:1px black){.rec-break p i{color:#0a0a0a;opacity:.55}}
+.rec-break .stk{position:absolute;right:22px;bottom:20px;width:104px;height:104px;border:2px solid #0a0a0a;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:11.5px;line-height:1.2;transform:rotate(11deg)}
+@media(max-width:640px){.rec-break .stk{display:none}}
+/* ——— STORY: manifesto + cards + values ——— */
+.rec-manifesto{margin-top:14px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#141003,#070707 72%);padding:26px 22px}
+@media(min-width:820px){.rec-manifesto{padding:36px}}
+.rec-manifesto h3{font-family:var(--loud);text-transform:uppercase;font-size:clamp(36px,7.4vw,62px);line-height:.92;color:var(--bone);margin:0}
+.rec-manifesto h3 em{font-style:normal;color:var(--gold)}
+.rec-manifesto p{max-width:64ch;font-size:16px;line-height:1.65;color:var(--bone);opacity:.88;margin-top:18px}
+.rec-manifesto .mbottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;border-top:1px solid var(--line);padding-top:14px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.rec-story{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:820px){.rec-story{grid-template-columns:repeat(3,1fr)}}
+.rec-story article{border:1px solid var(--line);border-radius:16px;background:var(--coal);padding:18px}
+.rec-story h3{color:var(--gold-hi);font-family:var(--serif);font-size:20px;margin:0 0 8px}
+.rec-story p{color:var(--bone);opacity:.88;font-size:14px;line-height:1.65;margin:0}
+.rec-values{display:grid;grid-template-columns:1fr;gap:11px;margin-top:12px}
+@media(min-width:640px){.rec-values{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.rec-values{grid-template-columns:repeat(4,1fr)}}
+.rec-values article{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;background:var(--coal);padding:19px}
+.rec-values article>span{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.14em}
+.rec-values h3{font-family:var(--loud);text-transform:uppercase;font-size:30px;line-height:.95;color:var(--bone);margin:16px 0 10px}
+.rec-values p{font-size:13.5px;color:var(--mute);line-height:1.6;margin:0}
+/* ——— SUBMISSIONS (the landed door: form + mailto mechanism) ——— */
+.rec-submit{display:grid;grid-template-columns:1fr;gap:26px;margin-top:14px}
+@media(min-width:920px){.rec-submit{grid-template-columns:1fr .95fr;gap:40px;align-items:start}}
+.rec-submit-copy h3{font-family:var(--loud);text-transform:uppercase;font-size:clamp(56px,12vw,104px);line-height:.8;color:var(--bone);margin:0}
+.rec-submit-copy h3 span{color:var(--gold)}
+.rec-submit-copy p{color:var(--mute);font-size:15.5px;line-height:1.7;margin-top:20px;max-width:44ch}
+.rec-submit-copy .sideline{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.rec-submit-copy .sideline b{font-size:26px}
+.rec-formwrap{border:1px solid var(--gold-dim);border-radius:18px;background:#0d0b06;padding:24px 20px 26px}
+@media(min-width:760px){.rec-formwrap{padding:28px 26px 30px}}
+.rec-formhead{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px;color:var(--gold-hi);font-weight:700;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.rec-formhead span:last-child{color:var(--mute)}
+.rec-formwrap form{display:flex;flex-direction:column}
+.rec-formwrap label{font-weight:700;letter-spacing:.16em;font-size:10px;text-transform:uppercase;color:var(--bone);margin-top:16px}
+.rec-formwrap label b{color:var(--gold)}
+.rec-formwrap input:not([type=checkbox]),.rec-formwrap select,.rec-formwrap textarea{background:#171410;border:1px solid var(--line);border-radius:10px;color:var(--bone);width:100%;padding:13px 12px;min-height:48px;font-size:14px;font-family:inherit;margin-top:7px}
+.rec-formwrap input::placeholder,.rec-formwrap textarea::placeholder{color:var(--mute)}
+.rec-formwrap textarea{resize:vertical;min-height:96px}
+.rec-formrow{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:640px){.rec-formrow{grid-template-columns:1fr 1fr;gap:12px}}
+.rec-formrow>div{display:flex;flex-direction:column}
+.rec-consent{display:flex;align-items:flex-start;gap:10px;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.55;color:var(--mute);cursor:pointer}
+.rec-consent input{accent-color:var(--gold);width:16px;height:16px;flex:none;margin-top:2px}
+.rec-submitbtn{margin-top:20px;border:1px solid var(--gold);background:var(--gold);color:#0a0a0a;border-radius:999px;padding:15px 20px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-family:inherit}
+.rec-submitbtn:hover{background:var(--gold-hi)}
+.rec-submitbtn span{font-size:19px}
+.rec-formfine{font-size:11.5px;color:var(--mute);line-height:1.6;margin-top:12px}
+.rec-formfine a{color:var(--gold-hi);text-decoration:underline}
+.rec-formstatus{color:var(--gold-hi);font-size:12.5px;line-height:1.55;margin-top:10px;min-height:0}
+.rec-copybtn{background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);border-radius:999px;padding:11px 16px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin-top:10px;align-self:flex-start}
+/* ——— closing chant + footer strip ——— */
+.rec-chant{margin-top:52px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;overflow:hidden}
+.rec-chant-track{white-space:nowrap;min-width:max-content;display:flex;animation:rec-marquee 24s linear infinite}
+.rec-chant-track span{font-family:var(--loud);text-transform:uppercase;font-size:clamp(30px,6.4vw,46px);color:var(--bone);padding-right:20px}
+.rec-chant-track i{color:var(--gold);font-style:normal}
+@keyframes rec-marquee{to{transform:translateX(-50%)}}
+.rec-foot{margin:26px 0 10px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;color:var(--mute);font-size:12.5px;letter-spacing:.06em}
+.rec-foot .lab{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+.rec-note{margin-top:30px;color:var(--mute);font-size:14.5px;line-height:1.6}
+/* ——— reduced motion: the chant rests ——— */
+@media (prefers-reduced-motion:reduce){.rec-chant-track{animation:none}}
+/* ——— artist pages (packet 2026-11-28) ——— */
+.rec-card.linked{cursor:pointer}
+.rec-card-page{margin:10px 0 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.rec-back{display:inline-flex;align-items:center;gap:8px;margin:26px 0 0;background:none;border:1px solid var(--line);border-radius:999px;color:var(--bone);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 16px;cursor:pointer}
+.rec-back:hover{border-color:var(--gold);color:var(--gold)}
+.rec-ap-hero{text-align:center;padding:34px 0 8px}
+.rec-ap-seal{width:92px;height:92px;object-fit:contain;display:block;margin:0 auto 10px}
+.rec-ap-art{max-width:520px;margin:22px auto 0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rec-ap-art img{width:100%;height:auto;display:block}
+.rec-ap-members{max-width:520px;margin:14px auto 0}
+.rec-ap-cat{margin:20px 0 0}
+.rec-ap-name{font-family:var(--loud);font-size:clamp(38px,9vw,64px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin:10px 0 0;color:var(--bone)}
+.rec-ap-lane{margin:10px 0 0;color:var(--gold-hi);font-size:15px}
+.rec-ap-chip{margin-top:14px}
+.rec-ap-bio{max-width:620px;margin:16px auto 0;color:var(--bone);font-size:16px;line-height:1.55}
+.rec-playbtn{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#0a0a0a;border:0;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.04em;padding:11px 20px;cursor:pointer}
+.rec-playbtn:hover{background:var(--gold-hi)}
+.rec-ap-story{max-width:720px}
+.rec-ap-story p{color:var(--bone);line-height:1.65;margin:0 0 14px}
+.rec-ap-story .lead{color:var(--gold-hi);font-size:17px}
+.rec-ap-block{margin:22px 0 0}
+.rec-ap-block h3{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.rec-ap-scripture{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:0}
+.rec-ap-scripture p{font-family:var(--serif);font-size:18px;line-height:1.6;color:var(--bone);margin:0}
+.rec-ap-scripture cite{display:block;margin-top:8px;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.rec-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.rec-railcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);cursor:pointer;text-align:left}
+.rec-railcard:hover{border-color:var(--gold)}
+.rec-railcard img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}
+.rec-railcard div{padding:10px 12px}
+.rec-railcard b{display:block;font-size:13px;color:var(--bone);line-height:1.3}
+.rec-railcard span{display:block;margin-top:3px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.rec-scard-play{margin-top:8px}
+.rec-scard-artist .rec-notplay{display:block;margin-top:8px}
+@media(max-width:480px){.rec-rail{grid-template-columns:repeat(2,1fr)}.rec-railcard img{height:132px}.rec-ap-art{border-radius:14px}}
+.rec-azfilter{margin-top:14px}
+.rec-azfilter input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--bone);padding:12px 14px;font-size:15px}
+.rec-azlist{margin-top:12px;border-top:1px solid var(--line)}
+.rec-azrow{display:flex;gap:12px;align-items:baseline;padding:11px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.rec-azrow b{color:var(--bone);font-size:15px}
+.rec-az-cat{color:var(--gold);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.rec-az-sound{margin-left:auto;color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:right}
+.rec-az-none{color:var(--mute);padding:16px 6px}
+.rec-railcard-index div{padding-top:22px}
+.rec-search{margin-top:18px}
+.rec-search-label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.rec-search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--bone);padding:13px 14px;font-size:15px}
+.rec-search-results{margin-top:8px}
+.rec-search-hit{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:6px;cursor:pointer;color:var(--bone)}
+.rec-search-hit span{color:var(--gold);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.rec-search-none{color:var(--mute);padding:8px 2px}
+/* ——— album pages (The One + 163 Faith Christmas, packet 2026-12-06) ——— */
+.rec-alb-card{display:grid;grid-template-columns:104px 1fr;gap:16px;border:1px solid var(--gold-dim);border-radius:18px;background:linear-gradient(150deg,#141003,#070707 70%);padding:16px;margin-top:14px;cursor:pointer}
+@media(min-width:760px){.rec-alb-card{grid-template-columns:150px 1fr;padding:20px}}
+.rec-alb-card img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;border:1px solid rgba(212,175,55,.4)}
+.rec-alb-card .t{font-family:var(--serif);font-size:clamp(21px,4.4vw,28px);color:var(--bone);line-height:1.15}
+.rec-alb-card .a{color:var(--mute);font-size:14px;margin-top:4px;line-height:1.5}
+.rec-alb-card-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px}
+.rec-alb-open{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.rec-alb-eyebrow{margin:24px 0 0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.rec-alb-playwrap{margin-top:22px}
+.rec-alb-playall{font-size:15px;padding:14px 30px}
+.rec-rel.rec-alb-row{grid-template-columns:24px 104px 1fr}
+@media(min-width:760px){.rec-rel.rec-alb-row{grid-template-columns:36px 150px 1fr}}
+.rec-alb-no{font-family:var(--loud);font-size:clamp(19px,3.6vw,28px);color:var(--gold);line-height:1.1;padding-top:8px}
+.rec-alb-altbtn{display:inline-flex;align-items:center;gap:8px;background:none;color:var(--gold-hi);border:1px solid var(--gold-dim);border-radius:999px;font-weight:700;font-size:12.5px;letter-spacing:.04em;padding:10px 18px;cursor:pointer}
+.rec-alb-altbtn:hover{border-color:var(--gold);color:var(--gold)}
+.rec-alb-static{cursor:default}
+.rec-alb-static:hover{border-color:var(--line)}
+/* ——— album pages v2: playlist rows (founder direction 2026-12-06 — cover on top, numbered song list below, no artist grid) ——— */
+.rec-pl-list{margin-top:28px;border-top:1px solid var(--line)}
+.rec-pl-row{display:flex;align-items:center;gap:14px;padding:13px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+.rec-pl-row:hover{background:rgba(212,175,55,.06)}
+.rec-pl-row:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.rec-pl-no{font-family:var(--loud);font-size:17px;color:var(--gold);min-width:26px;text-align:right;line-height:1}
+.rec-pl-main{flex:1;min-width:0}
+.rec-pl-t{font-size:15.5px;color:var(--bone);line-height:1.35}
+.rec-pl-dur{font-size:13px;color:var(--mute);white-space:nowrap}
+.rec-pl-video{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.18em;color:var(--gold);border:1px solid var(--gold-dim);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.rec-pl-v2{flex:none;padding:7px 14px;font-size:12px}
+.rec-pl-row.rec-pl-off{cursor:default}
+.rec-pl-row.rec-pl-off:hover{background:none}
+@media(max-width:480px){.rec-pl-row{gap:10px;padding:12px 6px}.rec-pl-t{font-size:14.5px}}
+
+`;
+
+/* ================= STRUCTURE ================= */
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+let cssDone = false;
+function injectCss() {
+  if (cssDone) return; cssDone = true;
+  const st = document.createElement('style');
+  st.dataset.recordsCss = '1';
+  st.textContent = CSS;
+  document.head.appendChild(st);
+}
+
+function heroHtml() {
+  return `<section class="rec-hero reveal" aria-label="${esc(LABEL.name)}">
+    <img class="rec-seal" src="${esc(LABEL.seal)}" alt="${esc(LABEL.name)} — the Seal" onerror="this.remove()">
+    <p class="rec-imprint">${esc(LABEL.imprint)}</p>
+    <h1 class="rec-loud"><span class="l1">Loud</span><span class="l2">Faith.</span><span class="l3">No boxes.</span></h1>
+    <p class="rec-tagline">${esc(LABEL.tagline)}</p>
+    <p class="rec-whatitis">${esc(LABEL.whatItIs)}</p>
+    <p class="rec-ownerline">${esc(LABEL.ownerLine)}</p>
+    <div class="rec-hero-actions">
+      <button type="button" class="rec-btn gold" data-scrollto="rec-sound">Find your sound <span>↗</span></button>
+      <button type="button" class="rec-btn ghost" data-scrollto="rec-releases">The albums</button>
+    </div>
+    <p class="rec-hero-note">The sound is real. The roster is signed. <b>✦</b> Proverbs 16:3</p>
+  </section>`;
+}
+
+/* Framing interface (interface only — no calibrated values yet): an act,
+   member, artist page, or release may carry focus (vertical object-position,
+   e.g. '30%', or a full '35% 30%' pair), focusX (horizontal override, e.g.
+   '35%'), and artClass (extra frame class: 'rec-card-art--wide' on cards,
+   'rec-voice--wide' on a duo member, 'rec-duo--wide' on the duo band).
+   Absent fields render exactly as before. */
+function frameClass(x) { return x && x.artClass ? ` ${esc(x.artClass)}` : ''; }
+function frameStyle(x) {
+  if (!x || (!x.focus && !x.focusX)) return '';
+  let px = x.focusX || '50%';
+  let py = '50%';
+  if (x.focus) {
+    const parts = String(x.focus).trim().split(/\s+/);
+    if (parts.length > 1) { px = x.focusX || parts[0]; py = parts[1]; } else { py = parts[0]; }
+  }
+  return ` style="object-position:${esc(px)} ${esc(py)}"`;
+}
+
+function featuredHtml(act) {
+  return `
+  <article class="rec-act reveal">
+    <div class="rec-duo${frameClass(act)}">
+      ${act.members.map((m) => `
+      <figure class="rec-voice${frameClass(m)}">
+        <img loading="lazy" src="${esc(m.portrait)}" alt=""${frameStyle(m)} onerror="this.remove()">
+        <figcaption class="cap"><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption>
+      </figure>`).join('')}
+    </div>
+    <div class="rec-act-main">
+      <h3><a href="${esc(act.artistHash)}" style="color:inherit;text-decoration:none">${esc(act.billing)}</a></h3>
+      <span class="rec-chip">${esc(act.chip)}</span>
+      <p class="rec-actbio">${esc(act.actBio)}</p>
+      <div class="rec-voicebios">
+        ${act.members.map((m) => `<div class="rec-voicebio"><b>${esc(m.name)}</b><p>${esc(m.bio)}</p></div>`).join('')}
+      </div>
+      <div class="rec-actlinks">
+        <a class="rec-goldbtn" href="${esc(act.artistHash)}">Hear the duo <span>↗</span></a>
+        ${hasPage(act.slug) ? `<a class="rec-card-page" href="#/records/${esc(act.slug)}" data-artist-page="${esc(act.slug)}">Their page <span>↗</span></a>` : ''}
+      </div>
+    </div>
+  </article>`;
+}
+
+
+   
+function stateHtml(rel) {
+     if (rel.state === 'playable' && rel.src) {
+          return `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.artistName)}"${rel.video ? ` data-play-video="${esc(rel.video)}"` : ''}>▶ Play</button>`;
+     }
+  const label = rel.state === 'coming' ? 'Arrives with the film' : 'Not yet playable';
+  return `<span class="rec-notplay"><span class="dot"></span>${label}</span>
+    <p class="rec-notplay-note">${esc(rel.note)}</p>`;
+}
+
+function releasesHtml() {
+  return RELEASES.map((rel) => `
+  <article class="rec-rel reveal">
+    <img loading="lazy" src="${esc(rel.art)}" alt=""${frameStyle(rel)} onerror="this.remove()">
+    <div>
+      <div class="t">${esc(rel.title)}${rel.catalog ? `<span class="rec-cat">${esc(rel.catalog)}</span>` : ''}</div>
+      <div class="a">${esc(rel.artistName)}</div>
+      <div class="k">${esc(rel.kind)} · ${esc(LABEL.name)}</div>
+      <p class="credits">${LABEL.credits.map(esc).join(' · ')}</p>
+      <div class="state">${stateHtml(rel)}</div>
+    </div>
+  </article>`).join('');
+}
+
+function soundCardHtml(g, i) {
+  const acts = soundActs(g);
+  const count = acts.length;
+  const chip = count ? `<span class="chip">${count} ARTIST${count === 1 ? '' : 'S'}</span>` : '<span class="chip open">OPEN LANE</span>';
+  const go = count
+    ? 'Meet the artists <b>\u2192</b>'
+    : (count ? 'Explore the sound <b>\u2197</b>' : 'Bring us this sound <b>\u2197</b>');
+  return `
+    <button type="button" class="rec-scard" data-genre-card="${i}" aria-pressed="${i === 0}" aria-label="Explore ${esc(g.n)}${count ? ` \u2014 ${count} artists on the roster` : ' \u2014 an open lane'}">
+      <img loading="lazy" src="${esc(g.art || '')}" alt="" onerror="this.remove()">
+      <span class="shade"></span>
+      <span class="num">SOUND ${String(i + 1).padStart(2, '0')}</span>
+      ${chip}
+      <span class="body">
+        <span class="name">${esc(g.n)}</span>
+        <span class="mini" style="display:block">${esc(g.mini)}</span>
+        <span class="go" style="display:block">${go}</span>
+      </span>
+    </button>`;
+}
+
+function familyChipsHtml() {
+  const chip = (slug, name) => {
+    const active = (slug || null) === soundFamilyFilter;
+    return '<button type="button" class="rec-family-chip' + (active ? ' is-active' : '') + '" data-family="' + esc(slug) + '" aria-pressed="' + active + '">' + esc(name) + '</button>';
+  };
+  return '<div class="rec-family-chips" role="group" aria-label="Filter sounds by family">' + chip('', 'All Sounds') + SOUND_FAMILIES.map((f) => chip(f.slug, f.name)).join('') + '</div>';
+}
+
+function soundHtml() {
+  const g0 = GENRES[0];
+  const family = SOUND_FAMILIES.find((f) => f.slug === soundFamilyFilter);  const visibleGenres = family ? GENRES.filter((g) => family.sounds.includes(g.slug)) : GENRES;  const gridGenres = visibleGenres.filter((g) => GENRES.indexOf(g) < SOUND_GRID_COUNT);
+  const moreGenres = visibleGenres.filter((g) => GENRES.indexOf(g) >= SOUND_GRID_COUNT);
+  return `
+  <div class="rec-mood reveal" id="rec-mood">
+    <span class="k">\u2726 Find your sound</span>
+    <h4>What are you carrying today?</h4>
+    <div class="row">
+      <input id="rec-mood-input" type="text" maxlength="90" placeholder="Tell the page your mood \u2014 joy, battle, late-night peace\u2026" aria-label="Your mood">
+      <button type="button" class="find" id="rec-mood-find">Find my sound</button>
+      <button type="button" class="ask" id="rec-mood-ask">Ask FaithGuide \u2726</button>
+    </div>
+    <p class="ans" id="rec-mood-answer" aria-live="polite">The page\u2019s own picker \u2014 it reads your words and lights up your sound. For doors and questions, FaithGuide is one tap away.</p>
+  </div>
+  <div class="rec-sgrid" id="rec-genre-grid" role="group" aria-label="The sounds of the label \u2014 choose one">
+    ${familyChipsHtml()}
+      ${gridGenres.map((g) => soundCardHtml(g, GENRES.indexOf(g))).join('')}
+  </div>
+  <div class="rec-soundlist more" id="rec-genre-more" role="group" aria-label="More sounds">
+    ${moreGenres.map((g, j) => `
+    <button type="button" class="rec-sound-row" data-genre="${GENRES.indexOf(g)}" aria-pressed="false" aria-label="Explore ${esc(g.n)}">
+      <span class="rec-sound-num">SOUND ${String(GENRES.indexOf(g) + 1).padStart(2, '0')}</span>
+      <span class="rec-sound-name">${esc(g.n)}</span>
+      <span class="rec-sound-mini">${esc(g.mini)}</span>
+      <span class="arr">\u2197</span>
+    </button>`).join('')}
+  </div>
+  <div class="rec-genre-detail" id="rec-genre-detail" aria-live="polite">
+    <div class="rec-genre-detail-index" id="rec-genre-detail-index">SOUND 01 / ${GENRES.length}</div>
+    <div><h4 id="rec-genre-detail-title">${esc(g0.n)}</h4><p id="rec-genre-detail-copy">${esc(g0.description)}</p></div>
+    <button type="button" class="rec-genre-pitch" id="rec-genre-pitch">Bring us this sound <span>\u2197</span></button>
+  </div>`;
+}
+
+function breakHtml() {
+  return `<section class="rec-break reveal" aria-label="16:3 Faith Records mission statement">
+    <span class="side">No perfect people needed</span>
+    <p>Faith isn&rsquo;t<br><i>quiet.</i><br>Neither are we.</p>
+    <span class="stk">A movement<br>not a mold ✦</span>
+  </section>`;
+}
+
+function storyHtml() {
+  return `
+  <div class="rec-manifesto reveal">
+    <h3>This isn&rsquo;t about<br>making <em>church music.</em><br>It&rsquo;s about making<br><em>honest music.</em></h3>
+    <p>Not a checklist. Not a formula. Not a demand that you sound like somebody else. We believe the gifts you&rsquo;ve been given deserve to be heard, and the person behind the music deserves to be seen.</p>
+    <div class="mbottom"><span>All genres. One foundation.</span><span>16:3 Faith Records</span></div>
+  </div>
+  <div class="rec-story">
+    ${STORY.map((s) => `<article class="reveal"><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></article>`).join('')}
+  </div>
+  <div class="rec-values">
+    ${VALUES.map((v) => `<article class="reveal"><span>${esc(v.n)} /</span><h3>${esc(v.h)}</h3><p>${esc(v.p)}</p></article>`).join('')}
+  </div>`;
+}
+
+function submitHtml() {
+  return `
+  <div class="rec-submit">
+    <div class="rec-submit-copy">
+      <h3>Got a<br><span>voice?</span><br>Let&rsquo;s hear<br>it.</h3>
+      <p>Rappers. Singers. Producers. Bands. Songwriters. DJs. Choirs. All backgrounds. All genres. If your music is genuine and your heart is in it, introduce yourself.</p>
+      <p>This door is an introduction, nothing more — it makes no promises. No A&amp;R review, signing, or reply is guaranteed; what&rsquo;s guaranteed is that a real introduction lands in the house inbox.</p>
+      <div class="sideline"><b>✦</b> Your name could go here.</div>
+    </div>
+    <div class="rec-formwrap">
+      <div class="rec-formhead"><span>Artist introduction / 001</span><span>✦ First contact</span></div>
+      <form id="rec-submit-form" novalidate>
+        <label for="recf-name">Artist / group name <b>*</b></label>
+        <input id="recf-name" name="artist" autocomplete="name" required maxlength="90" placeholder="What do we call you?">
+        <div class="rec-formrow">
+          <div><label for="recf-email">Email address <b>*</b></label><input type="email" id="recf-email" name="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div><label for="recf-genre">Your sound <b>*</b></label><select id="recf-genre" name="genre" required>
+            <option value="">Choose your lane</option>
+            ${GENRES.map((g) => `<option>${esc(g.select)}</option>`).join('')}
+          </select></div>
+        </div>
+        <label for="recf-link">A link to your music <b>*</b></label>
+        <input id="recf-link" name="music" type="url" required placeholder="https://soundcloud.com/... or other listening link">
+        <label for="recf-story">Tell us your story</label>
+        <textarea id="recf-story" name="story" rows="4" maxlength="1600" placeholder="What moves you to make music? What&rsquo;s your sound? (Optional)"></textarea>
+        <label class="rec-consent"><input id="recf-confirm" type="checkbox" required><span>I own or have permission to share the music in my submission. <b>*</b></span></label>
+        <button class="rec-submitbtn" type="submit">Prepare my email introduction <span>↗</span></button>
+        <p class="rec-formfine">This form opens your email app with a prepared message to <a href="mailto:hello@163faith.com">hello@163faith.com</a>. Nothing is uploaded, stored, or sent by this page — you press Send in your own email app. Introducing yourself does not promise a response, representation, or recording agreement.</p>
+        <p class="rec-formstatus" id="rec-form-status" aria-live="polite"></p>
+        <button class="rec-copybtn" type="button" id="rec-copy-submission" hidden>Copy introduction details instead ↗</button>
+      </form>
+    </div>
+  </div>`;
+}
+
+
+/* ================= ARTIST PAGE =================
+   The Kairo template, adapted: the host presents the artist (Seal +
+   imprint), the portrait hero, the releases sequenced as the core,
+   the story below, and a closing rail of fellow acts. */
+
+function apReleaseHtml(rel) {
+  const playable = !!(rel.play && rel.play.state === 'playable' && rel.play.src);
+  const state = playable
+    ? `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.play.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.billing)}"${rel.play.video ? ` data-play-video="${esc(rel.play.video)}"` : ''}>▶ Play</button>`
+    : `<span class="rec-notplay"><span class="dot"></span>Not yet playable</span>
+    <p class="rec-notplay-note">${esc(rel.note || 'On paper in the 163FR catalog. A record plays here the moment its master is live on this site — the founder hears every master first.')}</p>`;
+  return `
+  <article class="rec-rel reveal">
+    <img loading="lazy" src="${esc(rel.art)}" alt=""${frameStyle(rel)} onerror="this.remove()">
+    <div>
+      <div class="t">${esc(rel.title)}${rel.catalog ? `<span class="rec-cat">${esc(rel.catalog)}</span>` : ''}</div>
+      <div class="a">${esc(rel.billing)}</div>
+      <div class="k">${esc(rel.kind)} · ${esc(LABEL.name)}</div>
+      <p class="credits">${LABEL.credits.map(esc).join(' · ')}</p>
+      <div class="state">${state}</div>
+    </div>
+  </article>`;
+}
+
+/* The act's primary sound: its SOUND_ACTS home that is not a
+   secondary membership (SOUND_SECONDARY names the exceptions). */
+function primarySoundOf(slug) {
+  for (const g of GENRES) {
+    const list = SOUND_ACTS[g.slug] || [];
+    if (list.includes(slug) && !(SOUND_SECONDARY[g.slug] || []).includes(slug)) return g;
+  }
+  return null;
+}
+
+function railCardHtml(a) {
+  return `
+    <article class="rec-railcard${frameClass(a)}" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
+      <img loading="lazy" src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()">
+      <div><b>${esc(a.name)}</b><span>${esc(a.catalog)}</span></div>
+    </article>`;
+}
+
+/* The More-from-the-Label rail, capped (PACKET §2.3e): same-sound
+   siblings first (SOUND_ACTS list order), then playable-flagship
+   acts, then the rest in roster order — 24 cards, then the index
+   card. Per-page rail cost is constant at any roster size. */
+function apRailHtml(page) {
+  const g = primarySoundOf(page.slug);
+  const sibs = g ? soundActs(g).filter((s) => s !== page.slug) : [];
+  const sibSet = new Set(sibs);
+  const rest = pagesDoc.artists.filter((a) => a.slug !== page.slug && !sibSet.has(a.slug));
+  const playableFirst = (arr) => [...arr].sort((x, y) => (flagshipOf(y) ? 1 : 0) - (flagshipOf(x) ? 1 : 0));
+  const ordered = [
+    ...sibs.map((s) => pagesDoc.artists.find((a) => a.slug === s)).filter(Boolean),
+    ...playableFirst(rest),
+  ].slice(0, 24);
+  return `<div class="rec-rail">${ordered.map(railCardHtml).join('')}
+    <article class="rec-railcard rec-railcard-index" data-artists-index role="link" tabindex="0" aria-label="See everyone — the A–Z index">
+      <div><b>See everyone</b><span>The A–Z index →</span></div>
+    </article></div>`;
+}
+
+function artistPageHtml(page) {
+  const members = page.members && page.members.length ? `
+    <div class="rec-duo rec-ap-members">
+      ${page.members.map((m) => `
+      <figure class="rec-voice${frameClass(m)}">
+        <img loading="lazy" src="${esc(m.portrait)}" alt=""${frameStyle(m)} onerror="this.remove()">
+        <figcaption class="cap"><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption>
+      </figure>`).join('')}
+    </div>
+    <div class="rec-voicebios" style="max-width:620px;margin:14px auto 0;text-align:left">
+      ${page.members.map((m) => `<div class="rec-voicebio"><b>${esc(m.name)}</b><p>${esc(m.bio)}</p></div>`).join('')}
+    </div>` : '';
+  return `
+    <button type="button" class="rec-back" data-back>← The Label</button>
+    <section class="rec-ap-hero reveal" aria-label="${esc(page.name)}">
+      <img class="rec-ap-seal" src="${esc(LABEL.seal)}" alt="${esc(LABEL.name)} — the Seal" onerror="this.remove()">
+      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
+      <div class="rec-ap-art"><img src="${esc(page.portrait)}" alt="${esc(page.name)}" onerror="this.remove()"></div>
+      ${members}
+      <p class="rec-ap-cat"><span class="rec-cat">${esc(page.catalog)}</span></p>
+      <h1 class="rec-ap-name">${esc(page.name)}</h1>
+      <p class="rec-ap-lane">${esc(page.lane)}</p>
+      <span class="rec-chip rec-ap-chip">Signed to 16:3 Faith Records</span>
+      <p class="rec-ap-bio">${esc(page.bio)}</p>
+    </section>
+    <div class="rec-sechead reveal"><span class="no">The Records</span><h2>The <em>records.</em></h2><p>Filed in order, states stated plainly — a record plays here when its master is live, and not a moment before.</p></div>
+    <div>${page.releases.map(apReleaseHtml).join('')}</div>
+    <div class="rec-sechead reveal"><span class="no">The Story</span><h2>Who <em>they are.</em></h2></div>
+    <div class="rec-ap-story reveal">
+      <p class="lead">${esc(page.identity)}</p>
+      <p>${esc(page.story)}</p>
+      <div class="rec-ap-block"><h3>The sound</h3><p>${esc(page.sound)}</p></div>
+      <div class="rec-ap-block"><h3>The anchor</h3>
+        <blockquote class="rec-ap-scripture"><p>&ldquo;${esc(page.scripture.text)}&rdquo;</p><cite>${esc(page.scripture.ref)} · ${esc(page.scripture.translation)}</cite></blockquote>
+      </div>
+    </div>
+    <div class="rec-sechead reveal"><span class="no">More from The Label</span><h2>The <em>house.</em></h2></div>
+    ${apRailHtml(page)}
+    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
+}
+
+function wirePageNav(root) {
+  root.querySelectorAll('[data-artist-page]').forEach((el) => {
+    el.addEventListener('click', () => { location.hash = '#/records/' + el.dataset.artistPage; });
+    if (el.getAttribute('role') === 'link') el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#/records/' + el.dataset.artistPage; }
+    });
+  });
+
+  root.querySelectorAll('[data-artists-index]').forEach((el) => {
+    el.addEventListener('click', () => { location.hash = '#/records/artists'; });
+    if (el.getAttribute('role') === 'link') el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#/records/artists'; }
+    });
+  });
+}
+
+function renderArtistPage(root, { player } = {}, page) {
+  document.title = page.name + ' — The Label — 163 Faith';
+  root.classList.add('rec');
+  root.innerHTML = artistPageHtml(page);
+  const back = root.querySelector('[data-back]');
+  if (back) {
+    /* Arrived from a genre shelf: back returns to the shelf, not
+       the hub top. The marker is set by the genre view's card
+       wiring and spent on use, so a later direct visit to this
+       page gets the plain label back button. */
+    let fromGenre = null;
+    try { fromGenre = sessionStorage.getItem('rec-from-genre'); } catch { fromGenre = null; }
+    const gSound = fromGenre ? GENRES.find((g) => g.slug === fromGenre) : null;
+    const gBack = !gSound && fromGenre ? SOUND_FAMILIES.find((f) => f.slug === fromGenre) : null;
+    if (gSound) {
+      back.textContent = '← ' + gSound.n;
+      back.addEventListener('click', () => {
+        try { sessionStorage.removeItem('rec-from-genre'); } catch { /* private mode */ }
+        location.hash = '#/records/sound/' + gSound.slug;
+      });
+    } else if (gBack) {
+      back.textContent = '← ' + gBack.n;
+      back.addEventListener('click', () => {
+        try { sessionStorage.removeItem('rec-from-genre'); } catch { /* private mode */ }
+        soundFamilyFilter = gBack.slug; soundSectionPending = true; location.hash = '#/records';
+      });
+    } else {
+      back.addEventListener('click', () => { location.hash = '#/records'; });
+    }
+  }
+  wirePageNav(root);
+  root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
+    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, video: btn.dataset.playVideo || null });
+  }));
+  if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  window.__records = {
+    ready: true,
+    view: page.slug,
+    pages: pagesDoc.artists.length,
+    acts: ACTS.length,
+    releases: RELEASES.length,
+    genres: GENRES.length,
+  };
+}
+
+/* ================= ALBUM PAGE =================
+   The One and 163 Faith Christmas, one mechanism, PLAYLIST anatomy
+   (founder direction 2026-12-06): the real cover large on top, the
+   title block under it, then the songs as a numbered list — each
+   row titled "Song Title — Artist Name", duration at the right,
+   the whole row one tap from playing. No artist grid, no About
+   block. Album pages play like an album (founder direction
+   2026-12-06, queue amendment): a row tap or the gold play button
+   hands the album's whole track list to the house player —
+   player.playQueue(tracks, index, albumTitle) — so the big player
+   opens with the album queued, auto-advances at track end, and
+   its prev/next arrows step through the album. No second player.
+   On the Christmas EP each row also carries its Version 2 chip;
+   the row queues the main (V1) takes, the chip plays Version 2
+   alone (the same player.play({title, sub, src}) call as
+   everywhere else in this module), so no audio is dropped. */
+
+function albumTrackHtml(album, row, i) {
+  const rel = row.rel;
+  const playable = rel.state === 'playable' && rel.src;
+  const dur = album.durations && album.durations[i] ? album.durations[i] : '';
+  const altDur = row.alt && album.altDurations && album.altDurations[i] ? ` \u00b7 ${album.altDurations[i]}` : '';
+  const altBtn = row.alt && row.alt.state === 'playable' && row.alt.src
+    ? `<button type="button" class="rec-alb-altbtn rec-pl-v2" data-play-src="${esc(row.alt.src)}" data-play-title="${esc(row.alt.title)}" data-play-sub="${esc(row.alt.artistName)}"${row.alt.video ? ` data-play-video="${esc(row.alt.video)}"` : ''}>\u25b6 V2${altDur}</button>`
+    : '';
+  /* MUSIC VIDEO marker (2026-12-08): a small gold chip, shown only
+     when this song carries a video on either take — no marker, no
+     clutter, for every audio-only row. */
+  const videoMark = (rel.video || (row.alt && row.alt.video))
+    ? `<span class="rec-pl-video" title="This song has a music video">\u25b6 VIDEO</span>` : '';
+  const label = `${rel.title} \u2014 ${rel.artistName}`;
+  if (!playable) {
+    return `
+  <div class="rec-pl-row rec-pl-off reveal">
+    <span class="rec-pl-no">${i + 1}</span>
+    <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div>${stateHtml(rel)}</div>
+    ${dur ? `<span class="rec-pl-dur">${esc(dur)}</span>` : ''}
+  </div>`;
+  }
+  return `
+  <div class="rec-pl-row reveal" role="button" tabindex="0" data-row-src="${esc(rel.src)}" data-row-title="${esc(rel.title)}" data-row-sub="${esc(rel.artistName)}"${rel.video ? ` data-row-video="${esc(rel.video)}"` : ''} aria-label="Play ${esc(label)}">
+    <span class="rec-pl-no">${i + 1}</span>
+    <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
+    ${altBtn}
+    ${videoMark}
+    ${dur ? `<span class="rec-pl-dur">${esc(dur)}</span>` : ''}
+  </div>`;
+}
+
+/* Pending-bookend rows: an album's pendingBookends data (ALBUMS entry) rendered through the stock pending-row classes — the Sing, O Heavens intro/outro slots, the family's own voices, never generated. */
+function albumBookendHtml(slot) {
+  if (!slot) return '';
+  const marker = slot.position === 'intro' ? 'IN' : 'OUT';
+  if (slot.src) {
+    const label = `${slot.title} \u2014 ${slot.artistName}`;
+    return `
+  <div class="rec-pl-row rec-pl-bookend reveal" role="button" tabindex="0" data-row-src="${esc(slot.src)}" data-row-title="${esc(slot.title)}" data-row-sub="${esc(slot.artistName)}" aria-label="Play ${esc(label)}">
+    <span class="rec-pl-no">${marker}</span>
+    <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
+    ${slot.duration ? `<span class="rec-pl-dur">${esc(slot.duration)}</span>` : ''}
+  </div>`;
+  }
+  return `
+  <div class="rec-pl-row rec-pl-off rec-pl-bookend reveal" aria-label="${esc(slot.title)} \u2014 not yet recorded">
+    <span class="rec-pl-no">${marker}</span>
+    <div class="rec-pl-main"><div class="rec-pl-t">${esc(slot.title)} \u2014 ${esc(slot.artistName)}</div><span class="rec-notplay"><span class="dot"></span>Not yet recorded</span><p class="rec-notplay-note">${esc(slot.note)}</p></div>
+  </div>`;
+}
+
+function albumBookendsHtml(album, position) {
+  return (album.pendingBookends || []).filter((slot) => slot.position === position).map(albumBookendHtml).join('');
+}
+
+function albumPageHtml(album) {
+  const rows = albumRows(album);
+  const first = rows.length ? rows[0].rel : null;
+  return `
+    <button type="button" class="rec-back" data-back>\u2190 The Label</button>
+    <section class="rec-ap-hero reveal" aria-label="${esc(album.title)}">
+      <div class="rec-ap-art"><img src="${esc(album.cover)}" alt="${esc(album.title)} — the cover" onerror="this.remove()"></div>
+      <p class="rec-alb-eyebrow">${esc(album.eyebrow)}</p>
+      <h1 class="rec-ap-name">${esc(album.name)}</h1>
+      <p class="rec-ap-lane">${esc(album.meta)}</p>
+      ${first && first.state === 'playable' && first.src ? `<div class="rec-alb-playwrap"><button type="button" class="rec-playbtn rec-alb-playall" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}"${first.video ? ` data-play-video="${esc(first.video)}"` : ''}>\u25b6 ${esc(album.playLabel)}</button></div>` : ''}
+    </section>
+    <div class="rec-pl-list">${albumBookendsHtml(album, 'intro')}${rows.map((row, i) => albumTrackHtml(album, row, i)).join('')}${albumBookendsHtml(album, 'outro')}</div>
+    <div class="rec-ap-story reveal"><p>${esc(album.credits)}</p></div>
+    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' \u00b7 ')}</span></footer>`;
+}
+
+function renderAlbumPage(root, { player } = {}, album) {
+  document.title = album.docTitle;
+  root.classList.add('rec');
+  root.innerHTML = albumPageHtml(album);
+  const back = root.querySelector('[data-back]');
+  if (back) back.addEventListener('click', () => { location.hash = '#/records'; });
+  wirePageNav(root);
+  /* ALBUM QUEUE (founder direction 2026-12-06): the queue is the
+     album's playable tracks in album order, each {title: "Song
+     Title — Artist Name", sub: <album title>, src} — Christmas
+     queues the main (V1) takes. A row tap and the gold play button
+     both hand the whole queue to the house player, so the album
+     plays through from the tapped song. If a shell without
+     playQueue ever serves this module, rows fall back to the
+     single-track call rather than going dead. */
+  const albumTitle = album.title;
+  const albumTracks = [];
+  const queueIndexBySrc = {};
+  (album.pendingBookends || []).filter((slot) => slot.position === 'intro' && slot.src).forEach((slot) => {
+    queueIndexBySrc[slot.src] = albumTracks.length;
+    albumTracks.push({ title: `${slot.title} \u2014 ${slot.artistName}`, sub: albumTitle, src: slot.src, cover: album.cover, video: null });
+  });
+  albumRows(album).forEach(({ rel }) => {
+    if (rel.state === 'playable' && rel.src) {
+      queueIndexBySrc[rel.src] = albumTracks.length;
+      albumTracks.push({ title: `${rel.title} \u2014 ${rel.artistName}`, sub: albumTitle, src: rel.src, cover: album.cover, video: rel.video || null });
+    }
+  });
+  root.querySelectorAll('[data-play-src]').forEach((btn) => {
+    if (btn.classList.contains('rec-alb-playall')) return; /* the album button queues — wired below */
+    btn.addEventListener('click', () => {
+      if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: album.cover, video: btn.dataset.playVideo || null });
+    });
+  });
+  const playAll = root.querySelector('.rec-alb-playall');
+  if (playAll) playAll.addEventListener('click', () => {
+    if (!player) return;
+    if (player.playQueue && albumTracks.length) { player.playQueue(albumTracks, 0, albumTitle); return; }
+    player.play({ title: playAll.dataset.playTitle, sub: playAll.dataset.playSub, src: playAll.dataset.playSrc, cover: album.cover, video: playAll.dataset.playVideo || null });
+  });
+  /* Playlist rows: a row tap starts the album queue at that row.
+     A tap on the row's V2 chip is the chip's own [data-play-src]
+     click — the row handler steps aside for it. */
+  root.querySelectorAll('[data-row-src]').forEach((rowEl) => {
+    const playRow = () => {
+      if (!player) return;
+      const qi = queueIndexBySrc[rowEl.dataset.rowSrc];
+      if (player.playQueue && albumTracks.length && qi !== undefined) { player.playQueue(albumTracks, qi, albumTitle); return; }
+      player.play({ title: rowEl.dataset.rowTitle, sub: rowEl.dataset.rowSub, src: rowEl.dataset.rowSrc, cover: album.cover, video: rowEl.dataset.rowVideo || null });
+    };
+    rowEl.addEventListener('click', (e) => { if (e.target.closest('button')) return; playRow(); });
+    rowEl.addEventListener('keydown', (e) => {
+      if (e.target !== rowEl) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playRow(); }
+    });
+  });
+  if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  window.__records = {
+    ready: true,
+    view: album.slug,
+    pages: pagesDoc ? pagesDoc.artists.length : 0,
+    acts: ACTS.length,
+    releases: RELEASES.length,
+    genres: GENRES.length,
+  };
+}
+
+/* The hub's album cards — a tap on the card opens the record's own
+   page; a tap on its play button plays track 1 and never navigates
+   (the guard in wireAlbumNav), so the one-tap law holds on the
+   card too. */
+function albumCardHtml(album) {
+  const rows = albumRows(album);
+  const first = rows.length ? rows[0].rel : null;
+  return `
+  <article class="rec-alb-card reveal" data-album-page="${esc(album.slug)}" role="link" tabindex="0" aria-label="Open ${esc(album.title)} — its page">
+    <img loading="lazy" src="${esc(album.cover)}" alt="" onerror="this.remove()">
+    <div>
+      <div class="t">${esc(album.title)}</div>
+      <div class="a">${esc(album.hubLine)}</div>
+      <div class="rec-alb-card-actions">
+        ${first && first.state === 'playable' && first.src ? `<button type="button" class="rec-playbtn" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}"${first.video ? ` data-play-video="${esc(first.video)}"` : ''}>\u25b6 Play</button>` : ''}
+        <span class="rec-alb-open">${esc(album.hubAction)}</span>
+      </div>
+    </div>
+  </article>`;
+}
+
+function albumCardsHtml() {
+  return [...ALBUMS].sort((a, b) => (a.slug === 'the-one' ? 0 : 1) - (b.slug === 'the-one' ? 0 : 1)).map(albumCardHtml).join('');
+}
+
+function wireAlbumNav(root) {
+  root.querySelectorAll('[data-album-page]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-play-src]')) return;
+      location.hash = '#/records/' + el.dataset.albumPage;
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#/records/' + el.dataset.albumPage; }
+    });
+  });
+}
+
+/* ================= GENRE BROWSE =================
+   Hub genre card → #/records/genre/<slug> → that shelf's artist
+   cards → the act's own page (the existing destination), with the
+   play step on the card itself: where the act has a playable
+   flagship — the first playable release in its page record, the
+   same play truth the artist page reads — the card carries the
+   same ▶ Play control, wired to the same house-player call as
+   everywhere else in this module. Where no master is live, the
+   card says so plainly and still opens the page; no play control
+   is ever faked. The genre view is rendered from pagesDoc, so an
+   act appears the moment its page record exists. */
+function flagshipOf(page) {
+  const rel = (page.releases || []).find((r) => r.play && r.play.state === 'playable' && r.play.src);
+  return rel ? { src: rel.play.src, title: rel.title, sub: rel.billing || page.name } : null;
+}
+
+/* ================= SOUND VIEWS (genre-first) =================
+   One view for every populated sound, keyed on GENRES. Membership
+   is soundActs(g) — the exact list the grid chip counts — so chip
+   count, view header count and rendered cards agree by
+   construction. Cards are the railcard anatomy (the founder's
+   two-up pattern) extended with the flagship play chip where a
+   master is live; an act with no live master shows the honest
+   not-yet state and still opens its page. Secondary members
+   (SOUND_SECONDARY) render in the "Also in this sound" rail. */
+function soundArtistCardHtml(page) {
+  const flag = flagshipOf(page);
+  return `
+  <article class="rec-railcard rec-scard-artist${frameClass(page)}" data-artist-page="${esc(page.slug)}" role="link" tabindex="0" aria-label="Open ${esc(page.name)} — their page">
+    <img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)} onerror="this.remove()">
+    <div><b>${esc(page.name)}</b><span>${esc(page.catalog)}</span>
+    ${flag
+      ? `<button type="button" class="rec-playbtn rec-scard-play" data-play-src="${esc(flag.src)}" data-play-title="${esc(flag.title)}" data-play-sub="${esc(flag.sub)}">▶ Play — &ldquo;${esc(flag.title)}&rdquo;</button>`
+      : `<span class="rec-notplay"><span class="dot"></span>Not yet playable</span>`}
+    </div>
+  </article>`;
+}
+
+function soundPageHtml(g) {
+  const all = soundActs(g).map((s) => pagesDoc.artists.find((a) => a.slug === s)).filter(Boolean);
+  const sec = new Set(secondaryOf(g));
+  const main = all.filter((a) => !sec.has(a.slug));
+  const cross = all.filter((a) => sec.has(a.slug));
+  return `
+    <button type="button" class="rec-back" data-back>← The Label</button>
+    <section class="rec-gview-head reveal" aria-label="${esc(g.n)}">
+      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
+      <h1>${esc(g.n)}</h1>
+      <p class="rec-gview-tag">${esc(g.tag || g.mini)}</p>
+      <p class="rec-gview-count">${all.length} artist${all.length === 1 ? '' : 's'} carry this sound</p>
+    </section>
+    <div class="rec-rail rec-sview-grid">${main.map(soundArtistCardHtml).join('')}</div>
+    ${cross.length ? `<p class="rec-grail-head">Also in this sound</p>
+    <div class="rec-rail">${cross.map(soundArtistCardHtml).join('')}</div>` : ''}
+    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
+}
+
+function renderSoundPage(root, { player } = {}, g) {
+  document.title = g.n + ' — The Label — 163 Faith';
+  root.classList.add('rec');
+  root.innerHTML = soundPageHtml(g);
+  const back = root.querySelector('[data-back]');
+  if (back) back.addEventListener('click', () => {
+    try { sessionStorage.setItem('rec-scroll', 'rec-sound'); } catch { /* private mode */ }
+    location.hash = '#/records';
+  });
+  root.querySelectorAll('[data-artist-page]').forEach((el) => {
+    const go = () => {
+      try { sessionStorage.setItem('rec-from-genre', g.slug); } catch { /* private mode */ }
+      location.hash = '#/records/' + el.dataset.artistPage;
+    };
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-play-src]')) return;
+      go();
+    });
+    if (el.getAttribute('role') === 'link') el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  });
+  root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
+    if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc });
+  }));
+  if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  window.__records = {
+    ready: true,
+    view: 'sound:' + g.slug,
+    pages: pagesDoc ? pagesDoc.artists.length : 0,
+    acts: ACTS.length,
+    releases: RELEASES.length,
+    genres: GENRES.length,
+  };
+}
+
+
+
+
+
+
+/* ================= A–Z INDEX (the secondary find path) =================
+   Every act, one tap away, at text weight: name + catalog +
+   primary sound — no portraits, no cards, so the page costs the
+   same at 82 acts and at 301. Rendered from pagesDoc (already
+   loaded); the filter is a local substring match over the same
+   data — no search infrastructure. */
+function artistsIndexRowsHtml(filter) {
+  const q = String(filter || '').trim().toLowerCase();
+  const rows = [...pagesDoc.artists]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .filter((a) => !q || a.name.toLowerCase().includes(q));
+  if (!rows.length) return '<p class="rec-az-none">No artist by that name yet — the roster grows every wave.</p>';
+  return rows.map((a) => {
+    const g = primarySoundOf(a.slug);
+    return `
+      <article class="rec-azrow" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
+        <b>${esc(a.name)}</b><span class="rec-az-cat">${esc(a.catalog)}</span><span class="rec-az-sound">${esc(g ? g.n : '')}</span>
+      </article>`;
+  }).join('');
+}
+
+function artistsIndexHtml() {
+  return `
+    <button type="button" class="rec-back" data-back>← The Label</button>
+    <section class="rec-gview-head reveal" aria-label="Every artist, A to Z">
+      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
+      <h1>Every artist, A–Z</h1>
+      <p class="rec-gview-count">${pagesDoc.artists.length} artists on the roster</p>
+    </section>
+    <div class="rec-azfilter"><input id="rec-az-input" type="text" maxlength="60" placeholder="Filter by name…" aria-label="Filter artists by name"></div>
+    <div class="rec-azlist" id="rec-az-list">${artistsIndexRowsHtml('')}</div>
+    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
+}
+
+function renderArtistsIndex(root, { player } = {}) {
+  document.title = 'Every Artist A–Z — The Label — 163 Faith';
+  root.classList.add('rec');
+  root.innerHTML = artistsIndexHtml();
+  const back = root.querySelector('[data-back]');
+  if (back) back.addEventListener('click', () => { location.hash = '#/records'; });
+  const input = root.querySelector('#rec-az-input');
+  if (input) input.addEventListener('input', () => {
+    const list = root.querySelector('#rec-az-list');
+    if (list) { list.innerHTML = artistsIndexRowsHtml(input.value); wirePageNav(root); }
+  });
+  wirePageNav(root);
+  if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  window.__records = { ready: true, view: 'artists', pages: pagesDoc ? pagesDoc.artists.length : 0, acts: ACTS.length, releases: RELEASES.length, genres: GENRES.length };
+}
+
+
+/* ================= ARTIST SEARCH (the primary find path) =================
+   Live suggestions over pagesDoc.artists — every signed act,
+   playable or not-yet: presence-first means a name is findable
+   before its music lands. One tap on a suggestion goes straight
+   to the artist page. Same data the index reads; no search
+   infrastructure, no new store. */
+function artistSearchHtml() {
+  return `
+  <div class="rec-search reveal" id="rec-search">
+    <label class="rec-search-label" for="rec-search-input">Find an artist</label>
+    <input id="rec-search-input" type="text" maxlength="60" placeholder="Type a name — Miriam, Gideon, Of The Heavens…" aria-label="Find an artist by name" autocomplete="off">
+    <div class="rec-search-results" id="rec-search-results" aria-live="polite"></div>
+  </div>`;
+}
+
+function wireArtistSearch(root) {
+  const input = root.querySelector('#rec-search-input');
+  const box = root.querySelector('#rec-search-results');
+  if (!input || !box || !pagesDoc) return;
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { box.innerHTML = ''; return; }
+    const hits = pagesDoc.artists.filter((a) => a.name.toLowerCase().includes(q)).slice(0, 8);
+    box.innerHTML = hits.length
+      ? hits.map((a) => `
+      <button type="button" class="rec-search-hit" data-artist-page="${esc(a.slug)}">
+        <b>${esc(a.name)}</b><span>${esc(a.catalog)}</span>
+      </button>`).join('')
+      : '<p class="rec-search-none">No artist by that name yet — the roster grows every wave.</p>';
+    wirePageNav(root);
+  });
+}
+
+function wireGenreNav(root) {
+  root.querySelectorAll('[data-genre-page]').forEach((el) => {
+    el.addEventListener('click', () => { location.hash = '#/records/genre/' + el.dataset.genrePage; });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#/records/genre/' + el.dataset.genrePage; }
+    });
+  });
+}
+
+
+/* ================= RENDER + WIRING ================= */
+
+export async function render(root, { player } = {}) {
+  injectCss();
+  window.__records = { ready: false };
+  /* Sub-route: the shell routes the first hash segment here; this
+     module reads the rest — #/records/<slug> is the act's own page. */
+  const m = location.hash.match(/^#\/records(?:\/([a-z0-9-]+))?(?:\/([a-z0-9-]+))?/);
+  const slug = m && m[1];
+  const sub = m && m[2];
+  /* Reserved release slugs first — an album page wins over the
+     artist lookup, so the route holds even if the roster grows. */
+  const album = slug ? ALBUMS.find((a) => a.slug === slug) : null;
+  if (album) { renderAlbumPage(root, { player }, album); return; }
+  pagesDoc = await loadArtistPages();
+  /* Sound views — #/records/sound/<genre-slug>. The 'sound'
+     segment is a reserved namespace of its own, checked before the
+     artist lookup like the others; membership is soundActs(), so
+     an unpopulated sound never opens a view — it falls through to
+     the hub, where its card keeps the select + detail behavior. */
+  if (slug === 'sound' && sub) {
+    const g = GENRES.find((x) => x.slug === sub);
+    if (g && soundActs(g).length) { renderSoundPage(root, { player }, g); return; }
+  }
+  /* Genre browse — #/records/genre/<genre-slug>. The literal
+     'genre' segment is a reserved namespace of its own: it is
+     checked before the artist lookup (the same reason albums win
+     above), so no artist slug can shadow a shelf and no shelf can
+     shadow an artist. An unknown shelf falls through to the hub. */
+  if (slug === 'genre' && sub) {
+    const family = SOUND_FAMILIES.find((f) => f.slug === sub);
+    if (family) {
+      soundFamilyFilter = family.slug;
+      soundSectionPending = true;
+      try { sessionStorage.setItem('rec-sound-return', String(GENRES.findIndex((g) => g.slug === family.sounds[0]))); } catch { /* private mode */ }
+      history.replaceState(null, '', '#/records');
+      await renderHub(root, { player });
+      return;
+    }
+  }
+  /* The A–Z index — #/records/artists. A reserved segment like
+     the others; no artist carries the slug. */
+  if (slug === 'artists' && !sub) { renderArtistsIndex(root, { player }); return; }
+  const page = slug && pagesDoc ? pagesDoc.artists.find((a) => a.slug === slug) : null;
+  if (page) { renderArtistPage(root, { player }, page); return; }
+  await renderHub(root, { player });
+}
+
+async function renderHub(root, { player } = {}) {
+  document.title = 'The Label — 163 Faith';
+  window.__records = { ready: false };
+  root.classList.add('rec');
+
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const anthem = RELEASES[0];
+
+  root.innerHTML = `
+    <p class="rec-kicker"><span>The Label</span><span class="hair"></span><span class="tag">163FR Catalog</span></p>
+    <nav class="rec-subnav" aria-label="On this page">
+      <button type="button" data-scrollto="rec-sound">Find Your Sound</button>
+      <button type="button" data-scrollto="rec-releases">The Albums</button>
+      <button type="button" data-scrollto="rec-story">The Story</button>
+      <button type="button" data-scrollto="rec-submit">Introduce Yourself</button>
+      <button type="button" data-artists-index>A–Z Index ↗</button>
+      <a href="#/records/artists">A–Z Index ↗</a>
+    </nav>
+    ${heroHtml()}
+    ${featuredHtml(ACTS.find(a => a.featured))}
+      ${artistSearchHtml()}
+    <div class="rec-sechead reveal" id="rec-sound"><h2>Find your <em>sound.</em></h2></div>
+    ${soundHtml()}
+    <div class="rec-sechead reveal" id="rec-releases"><span class="no">01 / The Albums</span><h2>The <em>albums.</em></h2><p>Every song this house makes lives on an album — tap one to open it. The songs are on the album&rsquo;s page, in order, ready to play.</p></div>
+    ${albumCardsHtml()}
+      ${breakHtml()}
+    <div class="rec-sechead reveal" id="rec-story"><span class="no">02 / The Story</span><h2>Why a <em>label?</em></h2></div>
+    ${storyHtml()}
+    <div class="rec-sechead reveal" id="rec-submit"><span class="no">03 / The Open Call</span><h2>The <em>open call.</em></h2></div>
+    ${submitHtml()}
+    <div class="rec-chant" aria-hidden="true"><div class="rec-chant-track"><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span></div></div>
+    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')} — ${esc(anthem.title)} (${esc(anthem.catalog)})</span></footer>`;
+
+  /* In-page navigation — buttons + scrollIntoView (never hash links:
+     the hash belongs to the router). */
+  root.querySelectorAll('[data-scrollto]').forEach((btn) => btn.addEventListener('click', () => {
+    const el = root.querySelector('#' + btn.dataset.scrollto);
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }));
+  root.querySelectorAll('[data-artists-index]').forEach((btn) => btn.addEventListener('click', () => { location.hash = '#/records/artists'; }));
+
+  /* Artist pages — a card tap opens the act's own page (the hash
+     belongs to the router; this is navigation, not scrolling). */
+  wirePageNav(root);
+  wireArtistSearch(root);
+  wireAlbumNav(root);
+  wireGenreNav(root);
+   /* R-2: wire the hub card's play control (same house-player call as the artist page). */
+   root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
+        if (player) player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, video: btn.dataset.playVideo || null });
+   }));
+
+  /* The sounds door — upgraded 2026-12-10 to the image grid. The
+     landed door's core behavior is unchanged: select a sound, read
+     its vision in the detail panel, pitch it straight into the
+     introduction form with the lane already chosen. The grid adds:
+     a card for a sound with a roster shelf deep-links to that
+     shelf's genre view (the genre-cards route — until that packet
+     lands, the router's unknown-slug fall-through returns the hub,
+     no dead end); an open-lane card selects + scrolls to the
+     detail panel where the pitch lives. Returning from a shelf
+     view re-selects the sound via a spent-on-use marker. */
+  let selectedGenre = 0;
+  const grid = root.querySelector('#rec-genre-grid');
+  const moreList = root.querySelector('#rec-genre-more');
+  const detail = root.querySelector('#rec-genre-detail');
+  const dTitle = root.querySelector('#rec-genre-detail-title');
+  const dCopy = root.querySelector('#rec-genre-detail-copy');
+  const dIndex = root.querySelector('#rec-genre-detail-index');
+  function selectGenre(i) {
+    selectedGenre = i;
+    const g = GENRES[i];
+    if (grid) grid.querySelectorAll('[data-genre-card]').forEach((b) => b.setAttribute('aria-pressed', String(i === +b.dataset.genreCard)));
+    if (moreList) moreList.querySelectorAll('.rec-sound-row').forEach((b) => b.setAttribute('aria-pressed', String(i === +b.dataset.genre)));
+    if (dTitle) dTitle.textContent = g.n;
+    if (dCopy) dCopy.textContent = g.description;
+    if (dIndex) dIndex.textContent = 'SOUND ' + String(i + 1).padStart(2, '0') + ' / ' + GENRES.length;
+    if (detail) detail.style.borderLeftColor = g.accent;
+  }
+  if (grid) grid.querySelectorAll('[data-genre-card]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const i = +b.dataset.genreCard;
+      const g = GENRES[i];
+      selectGenre(i);
+      if (soundActs(g).length) {
+        try { sessionStorage.setItem('rec-sound-return', String(i)); } catch { /* private mode: return lands at hub top */ }
+        location.hash = '#/records/sound/' + g.slug;
+      } else if (detail) {
+        detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    }));
+  if (moreList) moreList.querySelectorAll('.rec-sound-row').forEach((b) =>
+    b.addEventListener('click', () => {
+      const i = +b.dataset.genre;
+      const g = GENRES[i];
+      selectGenre(i);
+      if (soundActs(g).length) {
+        try { sessionStorage.setItem('rec-sound-return', String(i)); } catch { /* private mode: return lands at hub top */ }
+        location.hash = '#/records/sound/' + g.slug;
+      } else if (detail) {
+        detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    }));
+
+  /* Find your sound — the mood picker (see MOOD_MAP note at the
+     data). Local matcher; pulses + selects + reveals the card.
+     The Ask button opens the real FaithGuide panel (shell-owned
+     #fg-btn) — the one clean hook that exists. */
+  const moodInput = root.querySelector('#rec-mood-input');
+  const moodAnswer = root.querySelector('#rec-mood-answer');
+  function runMood() {
+    const i = matchMood(moodInput ? moodInput.value : '');
+    if (i < 0) {
+      if (moodAnswer) moodAnswer.innerHTML = 'No match in those words \\u2014 try <b>joy</b>, <b>battle</b>, <b>love</b>, <b>late-night peace</b>\\u2026 or tap any sound below.';
+      return;
+    }
+    const g = GENRES[i];
+    selectGenre(i);
+    const acts = soundActs(g);
+    if (moodAnswer) moodAnswer.innerHTML = 'Your sound: <b>' + esc(g.n) + '</b> \\u2014 ' + esc(g.description) + (acts.length ? ' ' + acts.length + ' artist' + (acts.length === 1 ? '' : 's') + ' on the roster carry it.' : ' An open lane \\u2014 the door below is how it gets its first voice.');
+    const card = grid ? grid.querySelector('[data-genre-card="' + i + '"]') : null;
+    if (card) {
+      card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      if (!reduced) { card.classList.remove('pulse'); void card.offsetWidth; card.classList.add('pulse'); }
+    } else if (detail) {
+      detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+    }
+  }
+  const moodFind = root.querySelector('#rec-mood-find');
+  if (moodFind) moodFind.addEventListener('click', runMood);
+  if (moodInput) moodInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runMood(); } });
+  const moodAsk = root.querySelector('#rec-mood-ask');
+  if (moodAsk) moodAsk.addEventListener('click', () => {
+    const fg = document.querySelector('#fg-btn');
+    if (fg) fg.click();
+  });
+
+  /* Return from a shelf view: re-select the sound the visitor left
+     from and bring the section back into view (spent-on-use). */
+  try {
+    root.querySelectorAll('.rec-family-chip').forEach((b) =>
+    b.addEventListener('click', () => {
+      const slug = b.dataset.family || null;
+      soundFamilyFilter = soundFamilyFilter === slug ? null : slug;
+      const family = SOUND_FAMILIES.find((f) => f.slug === soundFamilyFilter);
+      const first = family ? GENRES.findIndex((g) => g.slug === family.sounds[0]) : 0;
+      try { sessionStorage.setItem('rec-sound-return', String(first)); } catch { /* private mode */ }
+      soundSectionPending = true;
+      renderHub(root, { player });
+    }));
+  if (soundSectionPending) {
+    soundSectionPending = false;
+    const section = root.querySelector('#rec-sound');
+    if (section) section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  const back = sessionStorage.getItem('rec-sound-return');
+    if (back !== null) {
+      sessionStorage.removeItem('rec-sound-return');
+      const i = +back;
+      if (GENRES[i]) {
+        selectGenre(i);
+        const sec = root.querySelector('#rec-sound');
+        if (sec) sec.scrollIntoView({ block: 'start' });
+      }
+    }
+  } catch { /* private mode: no restore, hub renders as usual */ }
+  const genreSel = root.querySelector('#recf-genre');
+  const pitch = root.querySelector('#rec-genre-pitch');
+  if (pitch) pitch.addEventListener('click', () => {
+    if (genreSel) genreSel.value = GENRES[selectedGenre].select;
+    const target = root.querySelector('#rec-submit');
+    if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    const status = root.querySelector('#rec-form-status');
+    if (status) status.textContent = 'Your sound is set to ' + GENRES[selectedGenre].select + ' — now tell us who you are.';
+  });
+
+  /* Submissions — the landed mechanism, honestly labeled: the form
+     prepares a mailto to hello@163faith.com in the visitor's own
+     email app. Nothing is transmitted, stored, or promised here. */
+  const form = root.querySelector('#rec-submit-form');
+  const status = root.querySelector('#rec-form-status');
+  const copyBtn = root.querySelector('#rec-copy-submission');
+  let submissionCopy = '';
+  function makeSubmission() {
+    const data = new FormData(form);
+    const name = String(data.get('artist') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const genre = String(data.get('genre') || '').trim();
+    const music = String(data.get('music') || '').trim();
+    const story = String(data.get('story') || '').trim();
+    return {
+      name,
+      text: '16:3 FAITH RECORDS — ARTIST INTRODUCTION\n\nArtist / Group: ' + name + '\nEmail: ' + email + '\nGenre: ' + genre + '\nMusic Link: ' + music + '\n\nStory:\n' + (story || '(No additional note)') + '\n\nI confirm I own or have permission to share the music in my submission.',
+    };
+  }
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) {
+      if (status) status.textContent = 'Please complete the required fields, including a valid music link and the permission confirmation.';
+      return;
+    }
+    const sub = makeSubmission();
+    submissionCopy = sub.text;
+    const url = 'mailto:hello@163faith.com?subject=' + encodeURIComponent('16:3 Records artist introduction — ' + sub.name) + '&body=' + encodeURIComponent(sub.text);
+    if (status) status.textContent = 'Your email app will open with your introduction ready. Please press Send there to complete it — nothing has been sent by this page.';
+    if (copyBtn) copyBtn.hidden = false;
+    window.location.href = url;
+  });
+  if (copyBtn) copyBtn.addEventListener('click', async () => {
+    if (!submissionCopy) return;
+    try {
+      await navigator.clipboard.writeText(submissionCopy);
+      if (status) status.textContent = 'Introduction details copied. Email them to hello@163faith.com.';
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = submissionCopy;
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      root.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      ta.remove();
+      if (status) status.textContent = ok ? 'Introduction copied. Email it to hello@163faith.com.' : 'Please copy your form details manually and send them to hello@163faith.com.';
+    }
+  });
+
+  /* Returning from a genre shelf: land back on the browse
+     section, not the hub top. The flag is set by the genre view's
+     back button and spent here. */
+  let scrollBack = null;
+  try { scrollBack = sessionStorage.getItem('rec-scroll'); if (scrollBack) sessionStorage.removeItem('rec-scroll'); } catch { scrollBack = null; }
+  if (scrollBack) {
+    const target = root.querySelector('#' + scrollBack);
+    if (target) target.scrollIntoView({ block: 'start' });
+  }
+
+  if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  window.__records = {
+    ready: true,
+    view: 'hub',
+    pages: pagesDoc ? pagesDoc.artists.length : 0,
+    acts: ACTS.length,
+    releases: RELEASES.length,
+    genres: GENRES.length,
+    browse: SOUND_FAMILIES.length,
+    soundGrid: { cards: SOUND_GRID_COUNT, counts: GENRES.slice(0, SOUND_GRID_COUNT).map((g) => soundActs(g).length) },
+  };
+}
