@@ -184,16 +184,39 @@ const Player = {
     const title = track.title || 'Untitled';
     this.titleEl.textContent = title;
     this.subEl.textContent = track.sub || '';
-    const coverHtml = (track.cover ? `<img src="${track.cover}" alt="" onerror="this.remove()">` : '') + '<span>16:3</span>';
-    this.coverEl.innerHTML = coverHtml;
+    /* NOW-PLAYING STAGE (now-playing-stage packet): the still chain --
+       release cover, falling back ONCE to the artist portrait when
+       the cover file fails, then the seal. Before this packet the
+       seal was the default for every non-album play path; now it is
+       the last resort, reached only when a track carries no art at
+       any level. The one-shot data-fb flag makes the swap happen at
+       most once, so a dead portrait still ends at the seal. */
+    let stillHtml = '';
+    if (track.cover) {
+      stillHtml = track.artistArt
+        ? `<img src="${track.cover}" alt="" data-fb="${track.artistArt}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.remove();}">`
+        : `<img src="${track.cover}" alt="" onerror="this.remove()">`;
+    } else if (track.artistArt) {
+      stillHtml = `<img src="${track.artistArt}" alt="" onerror="this.remove()">`;
+    }
+    stillHtml += '<span>16:3</span>';
+    this.coverEl.innerHTML = stillHtml;
     /* Stage face mirrors the bar: same exact cover, full identity (G-01). */
     this.stageTitleEl.textContent = title;
     this.stageSubEl.textContent = track.sub || '';
-    this.stageCoverEl.innerHTML = coverHtml;
-    /* Now Playing face mirrors too: same exact cover, full identity. */
+    this.stageCoverEl.innerHTML = stillHtml;
+    /* Now Playing face mirrors too: same exact cover, full identity.
+       The NP face alone also carries the artist cinematic tag when
+       the track's artist has one -- muted, looped, pointer-transparent,
+       and born with NO src (preload="none"): syncCine() is the only
+       code that ever assigns it a source, under the SS5 gates. Its
+       poster is the best still, so the element is invisible until
+       it moves; a load error hides it and the still chain stands. */
     this.npTitleEl.textContent = title;
     this.npSubEl.textContent = track.sub || '';
-    this.npCoverEl.innerHTML = coverHtml;
+    this.npCoverEl.innerHTML = stillHtml + (track.cine
+      ? `<video class="np-cine" muted loop playsinline preload="none" poster="${track.cover || track.artistArt || ''}" aria-hidden="true" onerror="this.removeAttribute('src');this.style.display='none';"></video>`
+      : '');
     /* G-07 provenance: the source fact rides the face. Wording is Faith's
        (full songs, YouTube source) — shown only for the YouTube engine. */
     const prov = this.engine === 'yt' ? 'Full song · YouTube'
@@ -217,6 +240,7 @@ const Player = {
     this.renderQueue();
     this.renderNpQueue();
     this.syncVideoSurface();
+    this.syncCine();
     this.syncLyrics();
     this.syncRepeat();
     this.emit();
@@ -233,6 +257,41 @@ const Player = {
     if (this.npVideoSlotEl) this.npVideoSlotEl.hidden = !hasVideo;
     if (this.npCoverEl) this.npCoverEl.hidden = hasVideo;
     if (this.npEl) this.npEl.classList.toggle('has-video', hasVideo);
+  },
+  /* ARTIST CINEMATIC sync -- the ONLY place the Now Playing stage's
+     cinematic element is loaded, played, paused, or released
+     (mirrors syncVideoSurface's one-owner discipline). The element
+     is an ambient visual, never an engine: no transport method
+     references it, it is muted in markup and as a property here,
+     and the asset itself carries no audio track -- the song's own
+     element stays the one playback source, start to finish. Closing
+     the page pauses only the visual. Show gates (packet SS5): the
+     track carries a cinematic - the NP page is open - the engine
+     is not the music-video engine and the track has no music video
+     - motion is not reduced - Save-Data is off - the tab is
+     visible. Any gate failing stands the cinematic down and
+     releases its source, so a song picked and never opened costs
+     zero video bytes. */
+  syncCine() {
+    const el = this.npCoverEl ? this.npCoverEl.querySelector('video.np-cine') : null;
+    const t = this.current;
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+    const show = !!(el && t && t.cine && this.npOpen && this.engine !== 'video' && !t.video
+      && !document.hidden && !reduced && !saveData);
+    if (this.npEl) this.npEl.classList.toggle('has-cine', show);
+    if (!el) return;
+    if (show) {
+      if (this.npFilmEl) this.npFilmEl.pause();
+      el.muted = true;
+      el.style.objectPosition = t.cineFocus || '50% 22%';
+      if (el.getAttribute('src') !== t.cine) el.src = t.cine;
+      const p = el.play();
+      if (p && p.catch) p.catch(() => { /* poster/still stands -- ambience only */ });
+    } else {
+      el.pause();
+      if (el.getAttribute('src')) { el.removeAttribute('src'); el.load(); }
+    }
   },
   /* LYRICS sync — the toggle + panel inside the Now Playing page,
      synced from setFace exactly like the video surface. The data file
@@ -435,6 +494,7 @@ const Player = {
     this.npEl.hidden = false;
     document.body.classList.add('np-open');
     this.startFilm();
+    this.syncCine();
     this.renderNpQueue();
     this.ensureLyrics();
     this.syncLyrics();
@@ -446,6 +506,7 @@ const Player = {
     this.npEl.hidden = true;
     document.body.classList.remove('np-open');
     if (this.npFilmEl) this.npFilmEl.pause();
+    this.syncCine();
     this.emit();
   },
   startFilm() {
@@ -453,6 +514,10 @@ const Player = {
     if (!film) return;
     /* A music video owns the page — no ambience film behind it. */
     if (this.current && this.current.video) return;
+    /* NOW-PLAYING STAGE: an artist cinematic owns the page's motion --
+       no ambience film behind it (CSS also stands the film down
+       under has-cine). */
+    if (this.current && this.current.cine) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!film.getAttribute('src') && film.dataset.src) film.src = film.dataset.src;
     const p = film.play();
@@ -630,6 +695,7 @@ const Player = {
         title: t.title, video: t.video, src: t.src || null,
         sub: (t.sub && t.sub === this.queueLabel) ? t.sub : [t.sub, this.queueLabel].filter(Boolean).join(' · '),
         cover: t.cover || null,
+        artistArt: t.artistArt || null, cine: t.cine || null, cineFocus: t.cineFocus || null,
       });
       return;
     }
@@ -648,6 +714,7 @@ const Player = {
         title: t.title, src: t.src,
         sub: (t.sub && t.sub === this.queueLabel) ? t.sub : [t.sub, this.queueLabel].filter(Boolean).join(' · '),
         cover: t.cover || null,
+        artistArt: t.artistArt || null, cine: t.cine || null, cineFocus: t.cineFocus || null,
       });
       this.syncTransport();
       this.renderQueue();
@@ -666,6 +733,7 @@ const Player = {
       title: t.title, youtubeId: t.youtubeId,
       sub: (t.sub && t.sub === this.queueLabel) ? t.sub : [t.sub, this.queueLabel].filter(Boolean).join(' · '),
       cover: t.cover || null,
+      artistArt: t.artistArt || null, cine: t.cine || null, cineFocus: t.cineFocus || null,
     });
     this._ytLoad(t.youtubeId);
     this.applyVolume();
@@ -1193,6 +1261,9 @@ if (npLyricsBtn) npLyricsBtn.addEventListener('click', () => {
   Player.syncLyrics();
 });
 $('np-film').addEventListener('playing', () => $('nowplaying').classList.add('film-on'));
+/* NOW-PLAYING STAGE: a hidden tab pauses the cinematic; a visible
+   one re-syncs it (syncCine re-reads every gate). */
+document.addEventListener('visibilitychange', () => Player.syncCine());
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (Player.npOpen) Player.closeNowPlaying();
