@@ -208,6 +208,7 @@ const ACTS = [
 { slug: 'of-the-heavens', billing: 'Of The Heavens', catalog: '163FR-360', lane: 'Worship / R&B — Sister duo — one voice grounds, one soars, harmony is the signature', single: 'Called His Own', art: 'assets/img/label/of-the-heavens.webp'},
    { slug: 'levi-hart', billing: 'Levi Hart', catalog: '163FR-085', lane: 'Christian hip-hop — piano as a weapon, bars like orders', single: 'Teach My Hands to War', art: 'assets/img/label/levi-hart.webp' },
    { slug: 'jubal-banks', billing: 'Jubal Banks', catalog: '163FR-086', lane: 'Christian hip-hop — tenor saxophone, bars like the shout', single: 'The Seventh Time', art: 'assets/img/label/jubal-banks.webp' },
+  { slug: 'alondra-solana', billing: 'Alondra Solana', catalog: '163FR-395', lane: 'Spanish Pop — rich lower-register lead with a crystalline upper register; soaring controlled highs, expressive melisma, layered Spanish harmonies', single: 'Cielo Abierto', art: 'assets/img/label/alondra-solana.webp' },
 ];
 
 /* ================= PREMIERE — TIER 2 PREMIERE #1 =================
@@ -1685,6 +1686,208 @@ const RELEASES = [
  src: 'assets/audio/rest-in-his-love-163FR-392-v1.mp3',
  note: 'The quiet close, the other take — he will rest in his love, he will joy over thee with singing (Zephaniah 3:17). Althea Simmons sings the third verse hushed and close.',
 },
+/* CIELO ABIERTO — the ORIGINAL album (Alondra Solana), her debut. TWO-ALBUM MODEL: MAIN takes only (V2); alternates ride the companion remix album under their own kind prefix. All-Spanish gospel pop (Casa Dorada chair); the two rap verses are the packets' own design — Track 5's guest verse in English (Jabari Sarpong), Track 6's entirely in Spanish (Rafael Cabrera). The album is STILL BEING MADE: no track is banked yet; all ten rows are honest rows — state 'notyet', no src, every row carrying her assigned catalog 163FR-395 (Music seat registry, 2026-12-17). Sheet: albums/alondra-solana/FIRING-PACKET-CIELO-ABIERTO.md. */
+/* — Track 1 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Cielo Abierto',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto" \u00b7 Track 1',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'Her placed debut and the title track \u2014 a full-pop opener: the heavens opened over the exile, and the King descended (Ezekiel 1:1).',
+},
+/* — Track 2 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Gloria a Tu Nombre',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto" \u00b7 Track 2',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'Bright, infectious Latin pop praise \u2014 not unto us, but unto His name give glory (Psalm 115:1).',
+},
+/* — Track 3 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Grande Es Tu Fidelidad',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto" \u00b7 Track 3',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'Her vocal showcase \u2014 a piano and orchestral power ballad of pure tone and big highs: His mercies never fail, new every morning (Lamentations 3:22–23).',
+},
+/* — Track 4 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Cantaré Mientras Viva',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto" \u00b7 Track 4',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'Joyful rhythmic summer-pop \u2014 I will sing unto the LORD as long as I live (Psalm 104:33).',
+},
+/* — Track 5 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Sin Miedo ft. Jabari Sarpong',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto" \u00b7 Track 5',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'The American rapper slot \u2014 Jabari Sarpong\'s hard English verse inside her Spanish hook: power, and love, and a sound mind (2 Timothy 1:7).',
+},
+/* — Track 6 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Arde en Mí ft. Rafael Cabrera',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto" \u00b7 Track 6',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'The Spanish rapper slot \u2014 Rafael Cabrera\'s verse entirely in Spanish, native and fast: the heart burning on the road while He opened the Scriptures (Luke 24:32).',
+},
+/* — Track 7 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Mi Amado ft. Marisol Vega',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto" \u00b7 Track 7',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'The duet ballad \u2014 Marisol Vega\'s warm alto grounded against Alondra\'s soaring lead: my beloved is mine, and I am his (Song of Solomon 2:16).',
+},
+/* — Track 8 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Digno ft. Valentina Rojas',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto" \u00b7 Track 8',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'The worship anthem and the vocal summit \u2014 Valentina Rojas joins at the highest highs on the record: Worthy is the Lamb (Revelation 5:12).',
+},
+/* — Track 9 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Ríos de Agua Viva ft. Camila Serrano',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto" \u00b7 Track 9',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'Flowing gospel-pop \u2014 Camila Serrano joins: out of his belly shall flow rivers of living water (John 7:38).',
+},
+/* — Track 10 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Amén',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto" \u00b7 Track 10',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'The closer \u2014 entirely Alondra, her own layered voice resolving the whole record: Even so, come, Lord Jesus (Revelation 22:20).',
+},
+/* CIELO ABIERTO — THE REMIX — the companion album (Alondra Solana): the ALTERNATE takes only (V1 = remix), same ten songs, same order, under its own kind prefix. Rows carry the songs' plain titles including their ft. credits; no "(Remix)" row suffixes. All ten rows honest not-yet, every row carrying her catalog 163FR-395. */
+/* — Track 1 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Cielo Abierto',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto \u2014 The Remix" \u00b7 Track 1',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'Her placed debut and the title track \u2014 a full-pop opener: the heavens opened over the exile, and the King descended (Ezekiel 1:1), in its other take.',
+},
+/* — Track 2 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Gloria a Tu Nombre',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto \u2014 The Remix" \u00b7 Track 2',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'Bright, infectious Latin pop praise \u2014 not unto us, but unto His name give glory (Psalm 115:1), in its other take.',
+},
+/* — Track 3 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Grande Es Tu Fidelidad',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto \u2014 The Remix" \u00b7 Track 3',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'Her vocal showcase \u2014 a piano and orchestral power ballad of pure tone and big highs: His mercies never fail, new every morning (Lamentations 3:22–23), in its other take.',
+},
+/* — Track 4 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Cantaré Mientras Viva',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto \u2014 The Remix" \u00b7 Track 4',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'Joyful rhythmic summer-pop \u2014 I will sing unto the LORD as long as I live (Psalm 104:33), in its other take.',
+},
+/* — Track 5 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Sin Miedo ft. Jabari Sarpong',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto \u2014 The Remix" \u00b7 Track 5',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'The American rapper slot \u2014 Jabari Sarpong\'s hard English verse inside her Spanish hook: power, and love, and a sound mind (2 Timothy 1:7), in its other take.',
+},
+/* — Track 6 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Arde en Mí ft. Rafael Cabrera',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto \u2014 The Remix" \u00b7 Track 6',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'The Spanish rapper slot \u2014 Rafael Cabrera\'s verse entirely in Spanish, native and fast: the heart burning on the road while He opened the Scriptures (Luke 24:32), in its other take.',
+},
+/* — Track 7 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Mi Amado ft. Marisol Vega',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto \u2014 The Remix" \u00b7 Track 7',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'The duet ballad \u2014 Marisol Vega\'s warm alto grounded against Alondra\'s soaring lead: my beloved is mine, and I am his (Song of Solomon 2:16), in its other take.',
+},
+/* — Track 8 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Digno ft. Valentina Rojas',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto \u2014 The Remix" \u00b7 Track 8',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'The worship anthem and the vocal summit \u2014 Valentina Rojas joins at the highest highs on the record: Worthy is the Lamb (Revelation 5:12), in its other take.',
+},
+/* — Track 9 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Ríos de Agua Viva ft. Camila Serrano',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto \u2014 The Remix" \u00b7 Track 9',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'Flowing gospel-pop \u2014 Camila Serrano joins: out of his belly shall flow rivers of living water (John 7:38), in its other take.',
+},
+/* — Track 10 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-395',
+ title: 'Amén',
+ artistName: 'Alondra Solana',
+ kind: 'Album \u00b7 "Cielo Abierto \u2014 The Remix" \u00b7 Track 10',
+ art: 'assets/img/label/alondra-solana.webp',
+ state: 'notyet',
+ note: 'The closer \u2014 entirely Alondra, her own layered voice resolving the whole record: Even so, come, Lord Jesus (Revelation 22:20), in its other take.',
+},
 ];
 
 /* ================= ALBUM PAGES =================
@@ -2052,6 +2255,62 @@ const ALBUMS = [
       { name: 'Micah Sterling', tracks: 'All 10 tracks', page: 'micah-sterling', art: 'assets/img/label/micah-sterling.webp' },
     ],
   },
+  {
+    slug: 'cielo-abierto',
+    kindPrefix: 'Album \u00b7 "Cielo Abierto" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Cielo Abierto',
+    title: 'Cielo Abierto \u2014 Alondra Solana',
+    docTitle: 'Cielo Abierto \u2014 Alondra Solana \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/cielo-abierto-cover.webp',
+    meta: '10 tracks \u00b7 ten songs on the way \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Alondra Solana\u2019s first album \u2014 Spanish gospel pop under an open heaven; songs land as they finish',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'No songs are here yet \u2014 the album takes, one version of each song, land here one by one as they are finished. Their other takes ride the companion album, Cielo Abierto \u2014 The Remix, in the same order.',
+    durations: ['', '', '', '', '', '', '', '', '', ''],
+    altDurations: [],
+    about: [
+      'Cielo Abierto is Alondra Solana\u2019s first album \u2014 ten tracks of Spanish gospel pop, every word in Spanish: some full pop, some pure beautiful-tone ballads, built on a rich lower-register lead with a crystalline upper register and highs that soar. It is the record that opens this label\u2019s Spanish pop style.',
+      'The first four tracks are Alondra alone \u2014 the open heaven of the title track, praise that gives the glory to His name, His great faithfulness sung as her vocal showcase, and a vow to sing while she lives. Then the styles open exactly as designed: Jabari Sarpong\u2019s English rap verse inside \u201cSin Miedo,\u201d Rafael Cabrera\u2019s Spanish verse on \u201cArde en Mí,\u201d and three Spanish singers \u2014 Marisol Vega on the duet ballad, Valentina Rojas at the worship summit, and Camila Serrano beside the rivers of living water. It closes with Alondra entirely alone: \u201cAmén.\u201d',
+      'This album is still being made, and this page grows with it: songs land here one by one as they are finished \u2014 no finished song waits for the rest of the record.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Alondra Solana, 16:3 Faith Records \u00b7 Produced by Casa Dorada. Guest appearances \u2014 Jabari Sarpong, Rafael Cabrera, Marisol Vega, Valentina Rojas and Camila Serrano. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Alondra Solana', tracks: 'All 10 tracks', page: 'alondra-solana', art: 'assets/img/label/alondra-solana.webp' },
+    ],
+  },
+  {
+    slug: 'cielo-abierto-remix',
+    kindPrefix: 'Album \u00b7 "Cielo Abierto \u2014 The Remix" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Cielo Abierto \u2014 The Remix',
+    title: 'Cielo Abierto \u2014 The Remix \u2014 Alondra Solana',
+    docTitle: 'Cielo Abierto \u2014 The Remix \u2014 Alondra Solana \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/cielo-abierto-remix-cover.webp',
+    meta: '10 tracks \u00b7 ten songs on the way \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Alondra Solana\u2019s remix album \u2014 the other takes of the same ten songs, in the same order',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'The other takes of the same ten songs, in the same order as the album \u2014 one version of each song, the alternate takes. They land here one by one as they are finished.',
+    durations: ['', '', '', '', '', '', '', '', '', ''],
+    altDurations: [],
+    about: [
+      'Cielo Abierto \u2014 The Remix is the companion to Alondra Solana\u2019s first album: the same ten songs, in the same order, in their other takes. Every song was recorded more than once; the album carries the main takes, and this record keeps the alternates whole.',
+      'The journey is the same \u2014 the open heaven and the glory given to His name, the great faithfulness and the vow to sing, the two rap verses and the three Spanish singers, and the lone \u201cAmén\u201d at the end. What changes is the performance. This house keeps both versions of Alondra\u2019s music \u2014 one on each record.',
+      'This album is still being made, and this page grows with it: songs land here one by one as they are finished \u2014 no finished song waits for the rest of the record.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Alondra Solana, 16:3 Faith Records \u00b7 Produced by Casa Dorada. Guest appearances \u2014 Jabari Sarpong, Rafael Cabrera, Marisol Vega, Valentina Rojas and Camila Serrano. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Alondra Solana', tracks: 'All 10 tracks', page: 'alondra-solana', art: 'assets/img/label/alondra-solana.webp' },
+    ],
+  },
 ];
 
 /* An album's rows, derived from RELEASES by kind prefix (see the
@@ -2187,7 +2446,7 @@ const SOUND_ACTS = {
   'jazz-blues': ['elias-thorne', 'the-meridian-sound', 'otis-beaumont', 'dinah-reyes', 'cyrus-delacroix', 'jubal-banks', 'sadie-lark'],
 'afrobeats-amapiano': ['adaeze-okafor', 'kwame-asante', 'efua-mensah', 'naledi-khumalo', 'tunde-adeyemi'],
 'latin-reggaeton': ['mateo-delgado', 'lucia-herrera', 'valentina-rojas', 'andres-paula-leon'],
-'pop': ['ivy-callahan', 'owen-beckett', 'noelle-sandoval', 'ethan-alden', 'clara-jude'],
+'pop': ['ivy-callahan', 'owen-beckett', 'noelle-sandoval', 'ethan-alden', 'clara-jude', 'alondra-solana'],
 'edm-electronic': ['josiah-renn', 'aria-monroe'],
 'lofi-ambient': ['theo-marchetti', 'wren-ellison', 'seth-rowan'],
 'spoken-word': ['darius-osei', 'ezra-the-scribe', 'odessa-merritt'],
