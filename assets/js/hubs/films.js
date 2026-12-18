@@ -109,7 +109,7 @@ function ensureStyle() {
   .fl-card.flagship .fl-sheet{border-width:2px;padding:12px;box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 26px rgba(212,167,44,.2),inset 0 1px 0 rgba(255,217,100,.4)}
   .fl-sheet.dim{border-color:rgba(212,167,44,.3);background:linear-gradient(180deg,#100c06,#090705);box-shadow:0 10px 26px rgba(0,0,0,.55)}
   .fl-sheet.dim img{filter:brightness(.88) saturate(.85)}
-  .fl-sheet .fl-ribbon{position:absolute;display:block;white-space:nowrap;top:16px;right:-38px;transform:rotate(45deg);background:var(--gold,#d4a72c);color:#14100a;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 40px;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:5;pointer-events:none}
+  .fl-sheet .fl-ribbon{position:absolute;display:block;white-space:nowrap;top:35px;right:-38px;transform:rotate(45deg);background:var(--gold,#d4a72c);color:#14100a;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 40px;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:5;pointer-events:none}
   /* — theater billing, under the sheet — */
   .fl-billing{padding:12px 4px 4px}
   .fl-cardname{font-family:var(--serif,Georgia,serif);font-size:clamp(17px,2.2vw,19px);line-height:1.15;color:#fff;margin-bottom:6px}
@@ -150,7 +150,7 @@ function ensureStyle() {
     .fl-billing{padding:9px 2px 2px}
     .fl-cardname{font-size:15px}
     .fl-admit{font-size:12px;padding:10px 8px;white-space:normal}
-    .fl-sheet .fl-ribbon{top:14px;right:-40px}
+    .fl-sheet .fl-ribbon{top:35px;right:-40px}
     .fl-screen-cap{letter-spacing:.22em}
     .fl-premiere{flex-direction:column;align-items:flex-start;gap:14px;padding:14px}
     .fl-premiere-art{width:104px}
