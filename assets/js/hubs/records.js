@@ -1888,6 +1888,208 @@ const RELEASES = [
  state: 'notyet',
  note: 'The closer \u2014 entirely Alondra, her own layered voice resolving the whole record: Even so, come, Lord Jesus (Revelation 22:20), in its other take.',
 },
+/* EIGHTY YEARS AT THE TABLE — the ORIGINAL album (June Abernathy). TWO-ALBUM MODEL: this album carries the designated MAIN takes only (V2 = album/main); the V1 alternates ride the companion remix album under their own kind prefix, so the two tracklists derive separately and never mix. PURE-COUNTRY LAW (founder ruling 2026-12-17): no rap anywhere on this record, by any voice, including the guests — every guest SINGS. The album is STILL BEING MADE: no track is banked yet; all ten rows are honest rows — state 'notyet', no src. Track 2 carries its assigned catalog (163FR-194, her placed debut); the nine new tracks carry catalog null until the parent seat assigns numbers at firing. Sheet: albums/june-abernathy/FIRING-PACKET-EIGHTY-YEARS-AT-THE-TABLE.md. */
+/* — Track 1 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Eighty Years at the Table',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 1',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The opener \u2014 the table is set and the charge is laid on the teller herself first: what her eyes have seen must not depart from her heart (Deuteronomy 4:9).',
+},
+/* — Track 2 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-194',
+ title: 'Tell the Children',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 2',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'Her designed debut, placed inside the album \u2014 the hook issues the charge, one spoken testimony verse serves the stories plain, and family voices join the final hook (Psalm 78:4).',
+},
+/* — Track 3 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Multitude of Years ft. Lorene Calloway',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 3',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'Two grandmothers at one table \u2014 Lorene Calloway trades storyteller verses with June, her dulcimer answering June\'s fiddle (Job 32:7).',
+},
+/* — Track 4 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'The Field That Wouldn\'t Rain',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 4',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The plainest story on the record \u2014 a granddaddy praying over a dry field, and heaven answering in its own good time (James 5:18).',
+},
+/* — Track 5 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'The Night Shineth as the Day ft. Garrett Mercer',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 5',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The valley track \u2014 Garrett Mercer\'s pedal steel leads and cries; two people who walked the dark reporting it never hid them from Him (Psalm 139:12).',
+},
+/* — Track 6 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'The Little Hills Rejoice ft. Wyatt Pruitt',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 6',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The lift \u2014 Wyatt Pruitt sings in the high lonesome gear while his five-string rolls under the band; his recitation gear stays parked for this record (Psalm 65:12).',
+},
+/* — Track 7 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Loved the Habitation ft. Ida Pennington',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 7',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The little church at the head of the holler \u2014 Ida Pennington\'s clawhammer banjo leads, fifty years of playing in that little room (Psalm 26:8).',
+},
+/* — Track 8 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Born for Adversity ft. Beau & Daisy Larkin',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 8',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The family track \u2014 Beau & Daisy Larkin\'s blood harmony braids with June\'s alto on the final hook (Proverbs 17:17).',
+},
+/* — Track 9 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Unto Children\'s Children',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 9',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The handing-down stated as doctrine \u2014 His mercy landing on the grandchildren by name (Psalm 103:17). The quietest singing on the record.',
+},
+/* — Track 10 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Written in Heaven',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 10',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The closer \u2014 the telling is done and the teller\'s joy is the Book: her name is written (Luke 10:20). Family voices join the final hook.',
+},
+/* EIGHTY YEARS AT THE TABLE — THE REMIX — the companion album (June Abernathy): the ALTERNATE takes only (V1 = remix), same ten songs, same order, under its own kind prefix. Rows carry the songs' plain titles including their ft. credits — the album itself is the remix; no "(Remix)" row suffixes. All ten rows honest not-yet. */
+/* — Track 1 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Eighty Years at the Table',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 1',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The opener \u2014 the table is set and the charge is laid on the teller herself first: what her eyes have seen must not depart from her heart (Deuteronomy 4:9), in its other take.',
+},
+/* — Track 2 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: '163FR-194',
+ title: 'Tell the Children',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 2',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'Her designed debut, placed inside the album \u2014 the hook issues the charge, one spoken testimony verse serves the stories plain, and family voices join the final hook (Psalm 78:4), in its other take.',
+},
+/* — Track 3 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Multitude of Years ft. Lorene Calloway',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 3',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'Two grandmothers at one table \u2014 Lorene Calloway trades storyteller verses with June, her dulcimer answering June\'s fiddle (Job 32:7), in its other take.',
+},
+/* — Track 4 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'The Field That Wouldn\'t Rain',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 4',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The plainest story on the record \u2014 a granddaddy praying over a dry field, and heaven answering in its own good time (James 5:18), in its other take.',
+},
+/* — Track 5 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'The Night Shineth as the Day ft. Garrett Mercer',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 5',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The valley track \u2014 Garrett Mercer\'s pedal steel leads and cries; two people who walked the dark reporting it never hid them from Him (Psalm 139:12), in its other take.',
+},
+/* — Track 6 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'The Little Hills Rejoice ft. Wyatt Pruitt',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 6',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The lift \u2014 Wyatt Pruitt sings in the high lonesome gear while his five-string rolls under the band; his recitation gear stays parked for this record (Psalm 65:12), in its other take.',
+},
+/* — Track 7 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Loved the Habitation ft. Ida Pennington',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 7',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The little church at the head of the holler \u2014 Ida Pennington\'s clawhammer banjo leads, fifty years of playing in that little room (Psalm 26:8), in its other take.',
+},
+/* — Track 8 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Born for Adversity ft. Beau & Daisy Larkin',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 8',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The family track \u2014 Beau & Daisy Larkin\'s blood harmony braids with June\'s alto on the final hook (Proverbs 17:17), in its other take.',
+},
+/* — Track 9 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Unto Children\'s Children',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 9',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The handing-down stated as doctrine \u2014 His mercy landing on the grandchildren by name (Psalm 103:17). The quietest singing on the record, in its other take.',
+},
+/* — Track 10 · PENDING (sheet: see COMPOSE-REPORT sources) — */
+{
+ catalog: null,
+ title: 'Written in Heaven',
+ artistName: 'June Abernathy',
+ kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 10',
+ art: 'assets/img/label/june-abernathy.webp',
+ state: 'notyet',
+ note: 'The closer \u2014 the telling is done and the teller\'s joy is the Book: her name is written (Luke 10:20). Family voices join the final hook, in its other take.',
+},
 ];
 
 /* ================= ALBUM PAGES =================
@@ -2309,6 +2511,62 @@ const ALBUMS = [
     credits: 'All songs \u2014 Alondra Solana, 16:3 Faith Records \u00b7 Produced by Casa Dorada. Guest appearances \u2014 Jabari Sarpong, Rafael Cabrera, Marisol Vega, Valentina Rojas and Camila Serrano. Scripture quotations are from the King James Version (public domain). No third-party samples.',
     artists: [
       { name: 'Alondra Solana', tracks: 'All 10 tracks', page: 'alondra-solana', art: 'assets/img/label/alondra-solana.webp' },
+    ],
+  },
+  {
+    slug: 'eighty-years-at-the-table',
+    kindPrefix: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Eighty Years at the Table',
+    title: 'Eighty Years at the Table \u2014 June Abernathy',
+    docTitle: 'Eighty Years at the Table \u2014 June Abernathy \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/eighty-years-at-the-table-cover.webp',
+    meta: '10 tracks \u00b7 ten songs on the way \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'June Abernathy\u2019s first album \u2014 eighty years of faith told at the kitchen table; songs land as they finish',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'No songs are here yet \u2014 the album takes, one version of each song, land here one by one as they are finished. Their other takes ride the companion album, Eighty Years at the Table \u2014 The Remix, in the same order.',
+    durations: ['', '', '', '', '', '', '', '', '', ''],
+    altDurations: [],
+    about: [
+      'Eighty Years at the Table is June Abernathy\u2019s first album \u2014 ten tracks of pure country testimony: fiddle, pedal steel, banjo, parlor piano and an elder alto setting eighty years of faith on the table for the children. No rap anywhere on this record, by any voice \u2014 its hardness is the country kind: truth told plain by a woman who has buried loved ones and kept singing.',
+      'It opens at the table, where the charge is laid on the teller herself, and her placed debut \u201cTell the Children\u201d issues it. Then the elders speak \u2014 Lorene Calloway at the same table \u2014 and the stories walk the life: the field that wouldn\u2019t rain, the valley where the night shines as the day, the little hills rejoicing, the little church at the head of the holler, and the family gathered in blood harmony. It hands mercy down to children\u2019s children, and closes with the only boast an eighty-year teller has left: her name is written in heaven.',
+      'This album is still being made, and this page grows with it: songs land here one by one as they are finished \u2014 no finished song waits for the rest of the record.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 June Abernathy, 16:3 Faith Records \u00b7 Produced by Rosin & Ivory. Guest appearances \u2014 Lorene Calloway, Garrett Mercer, Wyatt Pruitt, Ida Pennington and Beau & Daisy Larkin. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'June Abernathy', tracks: 'All 10 tracks', page: 'june-abernathy', art: 'assets/img/label/june-abernathy.webp' },
+    ],
+  },
+  {
+    slug: 'eighty-years-at-the-table-remix',
+    kindPrefix: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Eighty Years at the Table \u2014 The Remix',
+    title: 'Eighty Years at the Table \u2014 The Remix \u2014 June Abernathy',
+    docTitle: 'Eighty Years at the Table \u2014 The Remix \u2014 June Abernathy \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/eighty-years-at-the-table-remix-cover.webp',
+    meta: '10 tracks \u00b7 ten songs on the way \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'June Abernathy\u2019s remix album \u2014 the other takes of the same ten songs, in the same order',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'The other takes of the same ten songs, in the same order as the album \u2014 one version of each song, the alternate takes. They land here one by one as they are finished.',
+    durations: ['', '', '', '', '', '', '', '', '', ''],
+    altDurations: [],
+    about: [
+      'Eighty Years at the Table \u2014 The Remix is the companion to June Abernathy\u2019s first album: the same ten songs, in the same order, in their other takes. Every song was recorded more than once; the album carries the main takes, and this record keeps the alternates whole.',
+      'The journey is the same \u2014 the table and the charge, the elders and the field, the valley and the hills, the little church and the family, mercy handed down and the name written in heaven. What changes is the performance. This house keeps both versions of June\u2019s music \u2014 one on each record.',
+      'This album is still being made, and this page grows with it: songs land here one by one as they are finished \u2014 no finished song waits for the rest of the record.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 June Abernathy, 16:3 Faith Records \u00b7 Produced by Rosin & Ivory. Guest appearances \u2014 Lorene Calloway, Garrett Mercer, Wyatt Pruitt, Ida Pennington and Beau & Daisy Larkin. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'June Abernathy', tracks: 'All 10 tracks', page: 'june-abernathy', art: 'assets/img/label/june-abernathy.webp' },
     ],
   },
 ];
