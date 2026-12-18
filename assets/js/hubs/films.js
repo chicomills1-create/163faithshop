@@ -26,7 +26,17 @@
    its frames and wears corner ribbons; its state badges and progress
    lines print word for word. Presentation only: data fetch, routing,
    shelf membership, the film page's video wiring, stateBadge strings,
-   the link-vs-article rule, and films.json are untouched. */
+   the link-vs-article rule, and films.json are untouched.
+   PREMIERE ADDENDUM 2026-12-17 (premiere-gideon packet): a PREMIERE
+   band under the featured screening presents Tier 2 label music-video
+   premieres, driven by the PREMIERES registry in this file — a music
+   video is a LABEL release, not a house film, so it never enters
+   films.json and never renders as a film card. The band gates on the
+   premiere's own video value: set = PREMIERING NOW (the CTA routes
+   to the album page, where the track's video field makes the house
+   player own the Now Playing page); empty = IN THE CUTTING ROOM
+   (honest coming state, no watch claim). The catalog render above
+   is untouched: 21 films, each exactly once. */
 
 const DATA_URL = new URL('../../data/films.json', import.meta.url).href;
 
@@ -73,6 +83,15 @@ function ensureStyle() {
   .fl-cta.ghost{background:rgba(0,0,0,.45);color:var(--gold,#d4a72c);border:1px solid rgba(212,167,44,.7);box-shadow:none;font-weight:600}
   .fl-hero-state{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#f3ead2;opacity:.92;border:1px solid rgba(243,234,210,.35);border-radius:999px;padding:9px 15px;background:rgba(0,0,0,.45)}
   .fl-screen-cap{display:flex;justify-content:space-between;gap:14px;margin:0 2px 4px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold,#d4a72c)}
+  /* — the premiere band (Tier 2 music-video premieres; registry-driven, NOT films.json) — */
+  .fl-premiere{display:flex;gap:22px;align-items:center;border:2px solid rgba(212,167,44,.65);border-radius:16px;background:radial-gradient(620px 210px at 18% 0,rgba(212,167,44,.12),rgba(212,167,44,0) 70%),#050403;box-shadow:0 0 34px rgba(212,167,44,.13),inset 0 0 34px rgba(0,0,0,.8);padding:18px;margin:22px 0 6px}
+  .fl-premiere-art{flex:none;width:132px;aspect-ratio:1/1;padding:8px;background:linear-gradient(180deg,#1a1408,#0d0b06);border:1px solid rgba(212,167,44,.55);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 18px rgba(212,167,44,.14),inset 0 1px 0 rgba(255,217,100,.35)}
+  .fl-premiere-art img{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px;background:#000}
+  .fl-premiere-body{flex:1;min-width:0}
+  .fl-premiere-body h3{font-family:var(--serif,Georgia,serif);font-size:clamp(24px,3.6vw,34px);line-height:1.05;margin:8px 0 6px;color:#fff}
+  .fl-premiere-body h3 em{color:var(--gold,#d4a72c);font-style:normal}
+  .fl-premiere-line{font-size:clamp(14.5px,2.2vw,16.5px);line-height:1.5;margin:0 0 10px;color:#f3ead2}
+  .fl-premiere .fl-hero-row{margin-top:12px}
   /* — shelves — */
   .fl-shelfhead{display:flex;align-items:baseline;gap:14px;margin:44px 0 16px;border-bottom:1px solid rgba(212,167,44,.35);padding-bottom:9px;box-shadow:inset 3px 0 0 var(--gold,#d4a72c);padding-left:14px}
   .fl-shelfhead h2{font-family:var(--serif,Georgia,serif);font-size:clamp(23px,3.8vw,32px);margin:0;color:#fff}
@@ -133,6 +152,8 @@ function ensureStyle() {
     .fl-admit{font-size:12px;padding:10px 8px;white-space:normal}
     .fl-ribbon{top:14px;right:-40px}
     .fl-screen-cap{letter-spacing:.22em}
+    .fl-premiere{flex-direction:column;align-items:flex-start;gap:14px;padding:14px}
+    .fl-premiere-art{width:104px}
   }
   @media (prefers-reduced-motion:reduce){.fl-card{transition:none}a.fl-card:hover,a.fl-card:focus-visible{transform:none}.fl-marquee{animation:none}.fl-sheet{transition:none}}
   `;
@@ -200,6 +221,56 @@ function creditsHtml() {
     <p><b>16:3 Faith</b><br>Founded and led by <b>Pastor Jeremy “Chico” Mills</b>.</p>
   </footer>`;
 }
+/* ---------- premieres (Tier 2 — label music-video premieres) ----------
+   A music video is a LABEL release, not a house film: it never enters
+   films.json and never renders as a film card. This registry is the
+   whole presentation surface — one entry per premiere, in premiere
+   order. The band gates on the entry's own `video` value:
+   - non-empty = PREMIERING NOW: the video exists at that URL and the
+     track's RELEASES row carries the same value as its `video` field
+     (records.js, PREMIERE_VIDEO_GIDEON_084), so the CTA routes to the
+     album page, where the house player owns the Now Playing page.
+   - empty = IN THE CUTTING ROOM: the honest pre-premiere state — the
+     band presents the song and the album, claims no watch, and the
+     CTA is the album itself (the song plays there today, audio only).
+   LANDING LAW (premiere-gideon/LANDING-BRIEF.md): the `video` string
+   below and records.js's PREMIERE_VIDEO_GIDEON_084 are set from the
+   SAME verified served URL in the SAME landing, and neither file
+   lands until the brief's video-exists gate has verified that URL
+   serves the banked, QA-passed deliverable byte-for-byte. */
+const PREMIERES = [
+  {
+    key: 'gideon-vale-war-with-these-strings',
+    artist: 'Gideon Vale',
+    trackTitle: "I'm Coming to War With These Strings",
+    catalog: '163FR-084',
+    albumTitle: 'War With These Strings',
+    albumSlug: 'war-with-these-strings',
+    cover: 'assets/img/label/war-with-these-strings-cover.webp',
+    scripture: 'Proverbs 16:3',
+    runtime: '3:57',
+    video: 'https://storage.googleapis.com/faith-films/gideon-vale-war-with-these-strings-music-video.mp4',
+  },
+];
+function premiereHtml(p) {
+  if (!p) return '';
+  const live = !!(p.video && String(p.video).trim());
+  return `<section class="fl-premiere" aria-label="Music video premiere — ${esc(p.trackTitle)} by ${esc(p.artist)}">
+    <div class="fl-premiere-art"><img src="${esc(p.cover)}" alt="${esc(p.albumTitle)} — the album cover" loading="lazy"></div>
+    <div class="fl-premiere-body">
+      <div class="fl-eyebrow">16:3 Faith Records · <b>Music Video Premiere</b></div>
+      <h3>${esc(p.trackTitle)}</h3>
+      <p class="fl-premiere-line"><b>${esc(p.artist)}</b> — from the album <b>${esc(p.albumTitle)}</b>. The violin played like it means war — now it goes to war on screen.</p>
+      <div class="fl-hero-meta"><span>${esc(p.scripture)}</span><span>${esc(p.runtime)}</span><span>Official Music Video</span></div>
+      <div class="fl-hero-row">
+        ${live
+          ? `<a class="fl-cta" href="#/records/${esc(p.albumSlug)}">▶ Watch the Premiere</a><span class="fl-hero-state">Premiere — playing now on the album page</span>`
+          : `<span class="fl-hero-state">In the cutting room — the film is being made</span><a class="fl-cta ghost" href="#/records/${esc(p.albumSlug)}">Hear the Album →</a>`}
+      </div>
+    </div>
+  </section>`;
+}
+
 function renderHub() {
   const flagship = shelfOf('flagship');
   const features = shelfOf('features');
@@ -223,6 +294,7 @@ function renderHub() {
       <div class="fl-bulbs" aria-hidden="true"></div>
     </header>
     ${heroHtml(hero)}
+    ${PREMIERES.map(premiereHtml).join('')}
     <section aria-label="The flagship films">
       <div class="fl-shelfhead"><h2>THE BIG THREE</h2><span>Three flagship films from 16:3 Faith. Coming to the Films page.</span></div>
       <div class="fl-grid flagship">${bigThree.map(cardHtml).join('')}</div>
