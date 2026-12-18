@@ -210,6 +210,25 @@ const ACTS = [
    { slug: 'jubal-banks', billing: 'Jubal Banks', catalog: '163FR-086', lane: 'Christian hip-hop — tenor saxophone, bars like the shout', single: 'The Seventh Time', art: 'assets/img/label/jubal-banks.webp' },
 ];
 
+/* ================= PREMIERE — TIER 2 PREMIERE #1 =================
+   GIDEON VALE — "I'm Coming to War With These Strings" (163FR-084),
+   the title track of WAR WITH THESE STRINGS, carries this house's
+   first official music video (premiere-gideon packet, 2026-12-17).
+   The video field on its RELEASES row below reads THIS constant and
+   nothing else, so the value lives in exactly one place in this
+   file. LANDING SEAT: this constant must hold the delivered video's
+   final served URL before this file lands, and the landing brief's
+   video-exists gate must verify that exact URL serves the banked,
+   QA-passed deliverable byte-for-byte (banked at cine-delivery/
+   premieres/gideon-vale-war-with-these-strings.mp4; QA record
+   cine-delivery/qa/gideon-vale-premiere.json). Placement is ruled
+   in premiere-gideon/DESIGN.md §3 — the film lane's GCS bucket, the
+   player-video-upgrade DESIGN's named form for this field. If the
+   chair re-rules placement, change this one string only; the
+   Films hub premiere block (films.js PREMIERES registry) carries
+   the same string and must match it byte-for-byte. */
+const PREMIERE_VIDEO_GIDEON_084 = 'https://storage.googleapis.com/faith-films/gideon-vale-war-with-these-strings-music-video.mp4';
+
 /* THE RELEASES — states are honest at build time and flip only by a
    landing step, never by implication. */
 const RELEASES = [
@@ -632,6 +651,7 @@ const RELEASES = [
  art: 'assets/img/label/gideon-vale.webp',
  state: 'playable',
  src: 'assets/audio/im-coming-to-war-with-these-strings-163FR-084.mp3',
+ video: PREMIERE_VIDEO_GIDEON_084,
  note: 'The title track, and the standard this label is now held to — hardcore rap, beautiful soulful singing, and the violin played as a weapon.',
 },
 {
