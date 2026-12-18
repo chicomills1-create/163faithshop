@@ -260,6 +260,13 @@ body.np-open{overflow:hidden}
   background:#000;border:1px solid var(--gold-dim);box-shadow:0 26px 64px rgba(0,0,0,.85);
   display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--gold);font-size:34px}
 .np-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* NOW-PLAYING STAGE -- artist cinematic (now-playing-stage packet):
+   the artist's muted loop fills the stage over the still; its poster
+   IS the still, so the load is invisible and a refused or failed
+   load changes nothing on screen. has-cine stands the crowd
+   ambience film down -- one moving image on the page at a time. */
+.np-cover video.np-cine{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#nowplaying.has-cine #np-film{display:none}
 .np-video{position:relative;width:min(560px,calc(100vw - 24px));aspect-ratio:16/9;flex:none;margin:26px auto 18px;border-radius:16px;overflow:hidden;background:#000}
 .np-video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 #nowplaying.has-video #np-film{display:none}
