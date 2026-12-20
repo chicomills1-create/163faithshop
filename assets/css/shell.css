@@ -511,3 +511,54 @@ body.player-on #faithguide{bottom:calc(var(--bottombar-h) + env(safe-area-inset-
 #faith-read-app .ai-shelf .ai-tag{background:linear-gradient(120deg,var(--gold-dim),var(--gold) 45%,var(--gold-hi));color:#141005;font-weight:700}
 @keyframes fr-shelf-glow{from{box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 34px rgba(212,175,55,.07)}to{box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 52px rgba(212,175,55,.14)}}
 @media(prefers-reduced-motion:reduce){#faith-read-app .ai-shelf{animation:none}}
+
+/* =====================================================================
+   PLAYER + GUIDE FIX (founder defects, 2026-12-19 — packet player-fab-fix)
+   Two phone-only cures (<=860px, where both defects live). Desktop rules
+   above are untouched. This block is APPENDED at EOF: it modifies zero
+   existing lines, and wins its cascade ties by source order.
+
+   DEFECT 1 — the mini-player hid the song name ("The Sound o…").
+   The bar's side-by-side geometry leaves the meta column ~58-100px:
+   cover (46) + five 38px transport buttons (214) + gaps inside a 342px
+   inner width. No font trick fixes that; the bar must stack. On phone
+   the transport moves to its own full-width row under the meta, the
+   provenance chip leaves the title row and rides as a badge straddling
+   the bar's top-right border (out of every text flow), and the title
+   gets the meta's full ~284px, wrapping to at most two lines at full
+   size — the catalog's longest face string (64 chars, the album-queue
+   composite) fits two lines; the longest track title (47) fits easily.
+   --player-h grows 96 -> 134 on phone only; every offset that derives
+   from it (body padding, guide dock) follows the token.
+
+   DEFECT 2 — the floating gold guide circle (✦) covered page content.
+   It was position:fixed above the bottom bar; the body padding only
+   ever protected the FOOT of a page, so mid-scroll the circle floated
+   over whatever passed beneath it (credits text, album cards). On
+   phone the button now DOCKS inside the bottom bar's own band — the
+   one strip of the screen that is always chrome, never content: the
+   bar reserves a 54px lane at its right end (padding-right) and the
+   button (44px) sits centered in the 62px band. It no longer moves
+   when the player opens, and the dead guide reservation comes out of
+   the body padding, so page feet end at the bar, not 84px past it.
+   Same button, same ✦, same panel — it just lives in the bar now.
+   ===================================================================== */
+@media(max-width:860px){
+  :root{--player-h:134px}
+
+  /* --- Defect 1: stacked mini-player, full song name --- */
+  #player{flex-wrap:wrap;align-content:center;row-gap:6px}
+  .player-cover{order:1}
+  .player-meta{order:2;flex:1 1 0;min-width:0}
+  .player-title{white-space:normal;text-overflow:clip;line-height:1.28;max-height:2.56em;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  #player .prov-chip{position:absolute;top:-9px;right:14px;background:#0d0d0d;z-index:2}
+  .player-controls{order:3;flex:1 1 100%;justify-content:flex-end}
+
+  /* --- Defect 2: guide button docked in the bottom bar --- */
+  .bottombar{padding-right:54px}
+  #faithguide{right:5px;bottom:9px}
+  body.player-on #faithguide{bottom:9px}
+  body{padding-bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px))}
+  body.player-on{padding-bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + 8px + var(--player-h))}
+}
