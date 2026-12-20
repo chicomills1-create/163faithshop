@@ -221,7 +221,7 @@ const Player = {
        (full songs) — the video engine reads Official music video; the
        YouTube and direct-file engines read Full song · YouTube. */
     const prov = this.engine === 'yt' ? 'Full song · YouTube'
-      : this.engine === 'audio' ? 'Full song · YouTube'
+      : this.engine === 'audio' ? 'Full song'
       : this.engine === 'video' ? 'Official music video' : '';
     this.provEl.hidden = !prov;
     this.stageProvEl.hidden = !prov;
@@ -307,6 +307,23 @@ const Player = {
       if (el.getAttribute('src') !== t.cine) el.src = t.cine;
       const p = el.play();
       if (p && p.catch) p.catch(() => { this.armCineGestureRetry(); /* poster/still stands until the next tap -- ambience only */ });
+      /* ROUND-2 HARDENING (2026-12-20): a gesture-gated WebView can
+         swallow a script-started play() WITHOUT rejecting its promise
+         -- the element simply stays paused, the catch above never
+         fires, and the film froze in silence on exactly the in-app
+         browsers the walks test with. Verify the play actually took:
+         a beat later, if the element is STILL paused while every show
+         condition still holds for this same cinematic, arm the same
+         one-tap retry. A play that took flips paused to false at
+         once (even while buffering), so a true paused here means the
+         play never landed. */
+      const cineSrc = t.cine;
+      setTimeout(() => {
+        if (el.paused && el.getAttribute('src') === cineSrc && this.npOpen
+          && this.current && this.current.cine === cineSrc && !document.hidden) {
+          this.armCineGestureRetry();
+        }
+      }, 400);
     } else {
       el.pause();
       if (el.getAttribute('src')) { el.removeAttribute('src'); el.load(); }
