@@ -229,6 +229,7 @@ const ACTS = [
    Films hub premiere block (films.js PREMIERES registry) carries
    the same string and must match it byte-for-byte. */
 const PREMIERE_VIDEO_GIDEON_084 = 'https://storage.googleapis.com/faith-films/gideon-vale-war-with-these-strings-music-video.mp4';
+const PREMIERE_VIDEO_JUNE_194 = 'https://storage.googleapis.com/faith-films/june-abernathy-tell-the-children-music-video.mp4';
 
 /* THE RELEASES — states are honest at build time and flip only by a
    landing step, never by implication. */
@@ -1945,6 +1946,7 @@ const RELEASES = [
  art: 'assets/img/label/june-abernathy.webp',
  state: 'playable',
  src: 'assets/audio/wave-d/tell-the-children-163FR-194.mp3',
+ video: PREMIERE_VIDEO_JUNE_194,
  note: 'Her designed debut, placed inside the album \u2014 the hook issues the charge, one spoken testimony verse serves the stories plain, and family voices join the final hook (Psalm 78:4).',
 },
 /* — Track 3 · BANKED 163FR-2341, main take (V2) — */
