@@ -1452,6 +1452,218 @@ window.FaithMotion = {
   }));
 })();
 
+/* ---------- FRESHNESS PILL (2026-12-19, Rev 2) ----------
+   THE DEFECT (founder's phone, 2026-12-18): an open tab kept executing a
+   pre-landing copy of the site for hours — records.js answers with
+   Cache-Control max-age=600 and the app-shell service worker serves JS
+   stale-while-revalidate — so songs that had already landed rendered as
+   "not yet playable." Nothing ever told the tab it was old.
+   THE CURE, in two halves:
+   1. VERSION CHECK. assets/build-stamp.json carries the build stamp of
+      the current deploy. This module fetches it (unique query + no-store,
+      so neither the HTTP cache nor the service worker can hand back a
+      stale copy — the SW passes .json through untouched) once at boot to
+      pin the stamp this page load belongs to, then again whenever the
+      tab becomes visible (and on a bfcache restore). When the served
+      stamp has moved past the pinned one, this tab is running an old
+      deploy: a discreet gold-on-black pill appears — "Something new just
+      landed — tap to refresh" (generic copy: the stamp also moves for
+      non-music deployments) — and tapping it reloads the page exactly
+      once for that stamp. Dismissing hides it for that stamp only.
+      PLAYBACK GUARD (Rev 2): if the shell's Player is actively playing
+      (or buffering a YouTube track) when the pill is tapped, the first
+      tap only flips the pill to a warning — "Refreshing will pause your
+      music — tap again to refresh" — and a second tap reloads. Nothing
+      ever auto-reloads, and the pill appearing never interrupts playback.
+   2. CACHE-BUSTED HUBS. loadHub() loads every hub module — records.js
+      included — under ?v=<boot stamp>, so a fresh load after a deploy
+      can never execute a cached module from the previous deploy, and the
+      pill's reload genuinely arrives on the new code. The shell entry
+      point itself is versioned the same way in index.html
+      (assets/js/shell.js?v=<stamp>) so a returning visitor's cached
+      shell cannot predate this mechanism unnoticed.
+   CHECK DISCIPLINE (Rev 2): re-checks are throttled (30 s minimum gap),
+   never overlap (an in-flight check suppresses new ones), and are
+   bounded — a check fetch that has not settled in 4 s is abandoned as
+   "no stamp," so a hung fetch can never suppress checks for the rest of
+   the page's life.
+   FUTURE NOTE (not built): build-stamp.json may one day carry a
+   release-type flag (e.g. "kind": "music"); the pill copy could then
+   branch to music-specific wording. Today the code reads only `build`
+   and always uses the generic copy.
+   FAIL-SOFT LAW (the Living Cards lesson): if the stamp fetch fails,
+   hangs, or returns junk, this module does nothing at all — no pill, no
+   bust, hub loading proceeds exactly as it did before the cure. Storage
+   failures (sessionStorage throwing) degrade the same way: the reload
+   still happens, guarded by the boot re-pin after it. The check never
+   gates content, never touches the hash router, and consults the Player
+   read-only; diagnostics live on window.__faithBuild for field proof. */
+(function faithFreshness() {
+  var STAMP_URL = 'assets/build-stamp.json';
+  var FIRST_WAIT_MS = 900;         /* loadHub never waits longer than this for the boot stamp */
+  var CHECK_GAP_MS = 30000;        /* minimum gap between visibility checks */
+  var CHECK_FETCH_TIMEOUT_MS = 4000; /* a re-check fetch is abandoned after this */
+  var PILL_COPY = 'Something new just landed — tap to refresh';
+  var PILL_WARN_COPY = 'Refreshing will pause your music — tap again to refresh';
+  var bootStamp = null;       /* the stamp this page load pinned at boot */
+  var firstDone = false;
+  var resolveFirst = null;
+  var firstPromise = new Promise(function (res) { resolveFirst = res; });
+  var lastCheckAt = 0;
+  var checkInFlight = false;
+  var pillEl = null;
+  var pillStamp = null;       /* served stamp the visible pill belongs to */
+  var pillWarned = false;     /* the visible pill has flipped to its playback warning */
+  var dismissedFor = null;    /* served stamp the user dismissed */
+
+  function settleFirst() {
+    if (!firstDone) { firstDone = true; resolveFirst(bootStamp); }
+  }
+
+  /* timeoutMs > 0 bounds the wait: the race resolves null when the fetch
+     has not settled in time (the fetch itself is left to finish into the
+     void — its value is discarded, never applied twice). */
+  function fetchStamp(timeoutMs) {
+    var u = STAMP_URL + '?t=' + Date.now();
+    var got = fetch(u, { cache: 'no-store' }).then(function (r) {
+      return r && r.ok ? r.json() : null;
+    }).then(function (j) {
+      return (j && typeof j.build === 'string' && j.build) ? j.build : null;
+    }).catch(function () { return null; });
+    if (!timeoutMs) return got;
+    return Promise.race([got, new Promise(function (res) {
+      setTimeout(function () { res(null); }, timeoutMs);
+    })]);
+  }
+
+  /* Boot: pin this load's stamp. settleFirst also fires on the timeout
+     below, so a hung fetch can never hold hub loading hostage. */
+  fetchStamp(0).then(function (v) { if (v) bootStamp = v; settleFirst(); });
+  setTimeout(settleFirst, FIRST_WAIT_MS);
+
+  function bust(url) {
+    return bootStamp ? url + '?v=' + encodeURIComponent(bootStamp) : url;
+  }
+
+  /* Playback state comes from the shell's own Player (read-only):
+     Player.state() reports `paused` per engine — false while an audio
+     or video track plays, and for the YouTube engine false exactly when
+     the player state is PLAYING; a YouTube track BUFFERING (ytState 3)
+     counts as active too, since a refresh would discard it mid-load.
+     Any failure to read the Player degrades to "not playing." */
+  function playbackActive() {
+    try {
+      if (typeof Player === 'undefined' || !Player || typeof Player.state !== 'function') return false;
+      var s = Player.state();
+      if (!s) return false;
+      if (s.paused === false) return true;
+      if (s.engine === 'yt' && (s.ytState === 1 || s.ytState === 3)) return true;
+      return false;
+    } catch (e) { return false; }
+  }
+
+  function ensureStyle() {
+    if (document.getElementById('faith-pill-style')) return;
+    var st = document.createElement('style');
+    st.id = 'faith-pill-style';
+    st.textContent = [
+      '#faith-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bottombar-h,62px) + 14px + env(safe-area-inset-bottom,0px));z-index:66;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);background:#0a0a0a;border:1px solid #d4af37;border-radius:999px;padding:10px 8px 10px 16px;box-shadow:0 6px 24px rgba(0,0,0,.55);cursor:pointer;}',
+      'body.player-on #faith-pill{bottom:calc(var(--bottombar-h,62px) + var(--player-h,96px) + 18px + env(safe-area-inset-bottom,0px));}',
+      '@media(min-width:861px){body.player-on #faith-pill{bottom:calc(var(--player-h,96px) + 26px);}}',
+      '#faith-pill .fp-label{color:#d4af37;font-size:14px;font-weight:600;letter-spacing:.02em;white-space:nowrap;}',
+      '#faith-pill.fp-warn .fp-label{white-space:normal;}',
+      '#faith-pill .fp-close{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(212,175,55,.5);background:transparent;color:#d4af37;font-size:14px;line-height:1;cursor:pointer;padding:0;}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function hidePill() {
+    if (pillEl) { pillEl.remove(); pillEl = null; pillStamp = null; pillWarned = false; }
+  }
+
+  function reloadOnce(stamp) {
+    var KEY = 'faith-pill-reloaded-for';
+    try {
+      if (sessionStorage.getItem(KEY) === stamp) { hidePill(); return; }
+      sessionStorage.setItem(KEY, stamp);
+    } catch (e) { /* storage unavailable: reload anyway — after it, the boot stamp re-pins to the served stamp, so no loop forms */ }
+    window.location.reload();
+  }
+
+  function showPill(stamp) {
+    if (pillEl && pillStamp === stamp) return;
+    hidePill();
+    ensureStyle();
+    var el = document.createElement('div');
+    el.id = 'faith-pill';
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', PILL_COPY);
+    var label = document.createElement('span');
+    label.className = 'fp-label';
+    label.textContent = PILL_COPY;
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'fp-close';
+    close.setAttribute('aria-label', 'Dismiss');
+    close.textContent = '✕';
+    close.addEventListener('click', function (ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      dismissedFor = stamp;
+      hidePill();
+    });
+    el.appendChild(label);
+    el.appendChild(close);
+    el.addEventListener('click', function () {
+      /* Playback guard: a tap during active playback warns first; only
+         the second tap reloads. With nothing playing, one tap reloads. */
+      if (!pillWarned && playbackActive()) {
+        pillWarned = true;
+        el.className = 'fp-warn';
+        label.textContent = PILL_WARN_COPY;
+        el.setAttribute('aria-label', PILL_WARN_COPY);
+        return;
+      }
+      reloadOnce(stamp);
+    });
+    document.body.appendChild(el);
+    pillEl = el;
+    pillStamp = stamp;
+    pillWarned = false;
+  }
+
+  function runCheck() {
+    if (checkInFlight) return;             /* never overlap checks */
+    var now = Date.now();
+    if (now - lastCheckAt < CHECK_GAP_MS) return;
+    lastCheckAt = now;
+    checkInFlight = true;
+    fetchStamp(CHECK_FETCH_TIMEOUT_MS).then(function (served) {
+      checkInFlight = false;
+      if (!served) return;
+      if (!bootStamp) { bootStamp = served; return; }  /* first success pins late; never a pill */
+      if (served !== bootStamp && served !== dismissedFor) showPill(served);
+    });
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') runCheck();
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e && e.persisted) runCheck();
+  });
+
+  window.__faithBuild = {
+    first: function () { return firstPromise; },
+    stamp: function () { return bootStamp; },
+    bust: bust,
+    check: runCheck,
+    pillStamp: function () { return pillStamp; },
+    warned: function () { return pillWarned; },
+    playing: playbackActive
+  };
+})();
+
 function setActiveNav(name) {
   document.querySelectorAll('[data-nav]').forEach((a) => {
     a.classList.toggle('on', a.dataset.nav === name);
@@ -1464,7 +1676,12 @@ async function loadHub(name) {
     /* SIGN-IN PAGE (2026-11-24): #/join is the same module as #/signin —
        hubs/signin.js reads the hash to pick its mode. */
     const file = name === 'join' ? 'signin' : name;
-    const module = await import(`./hubs/${file}.js`);
+    /* FRESHNESS PILL (2026-12-19): hub modules load under the boot build
+       stamp so a fresh load after a deploy never executes a stale cached
+       module (records.js included). No stamp — the fetch failed — means
+       the plain URL, exactly the pre-cure behavior. */
+    if (window.__faithBuild) await window.__faithBuild.first();
+    const module = await import(window.__faithBuild ? window.__faithBuild.bust(`./hubs/${file}.js`) : `./hubs/${file}.js`);
     loaded.set(name, { module, loadedAt: performance.now(), loadMs: performance.now() - t0 });
   }
   return loaded.get(name).module;
