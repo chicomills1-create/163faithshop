@@ -2522,6 +2522,361 @@ const RELEASES = [
  src: 'assets/audio/the-whole-house-163FR-361-v2.mp3',
  note: 'The posse-cut closer \u2014 Gideon Vale, Levi Hart, Jubal Banks, Silas Reed and Bars & Benediction on one Block Party beat, the whole house closing the album together (1 Peter 2:5). Cut for this album.',
 },
+/* EVERY INSTRUMENT IN THE HOUSE — the ORIGINAL album (Titus Oyelaran, 163FR-362), inserted as one block at the TRUE END of RELEASES, in album order. TWO-ALBUM MODEL (founder ruling 2026-12-13, the Kairo pattern): this album carries the designated MAIN takes only — the V2 file of each song (version law: V2 = album/main). The V1 alternates ride the companion album “Every Instrument in the House — The Remix” under their own kind prefix, so the two tracklists derive separately and never mix. The album is COMPLETE: all 16 songs banked 2026-12-19 — 32 WAV masters + 32 MP3 320k verified on disk by the Music desk, ffprobe re-verified at this build. GUEST FEATURES: all 16 tracks carry the chair-holder for the track’s instrument as a featured artist, credited IN THE TITLE — per albums/titus-oyelaran/FIRING-PACKET-EVERY-INSTRUMENT-IN-THE-HOUSE.md. The firing sheets assign no per-track catalog numbers — the album number only (163FR-362) — so these rows carry catalog null (the All Stars precedent). */
+/* — Track 1 · BANKED 163FR-362, main take (V2) · ft. Keiko Mori — */
+{
+ catalog: null,
+ title: 'Pipe in the Company ft. Keiko Mori',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 1',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t01-pipe-in-the-company-v2.mp3',
+ note: 'The opener \u2014 Keiko Mori\u2019s flute out front like a banner: a company of prophets coming down from the high place, and the errand-runner turned into another man (1 Samuel 10:5). The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 2 · BANKED 163FR-362, main take (V2) · ft. Levi Hart — */
+{
+ catalog: null,
+ title: 'Play Skilfully ft. Levi Hart',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 2',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t02-play-skilfully-v2.mp3',
+ note: 'Levi Hart at the piano \u2014 sing unto him a new song; play skilfully with a loud noise (Psalm 33:3). The keys answer the bars line for line, a second witness at the instrument. The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 3 · BANKED 163FR-362, main take (V2) · ft. Odell Harrington — */
+{
+ catalog: null,
+ title: 'Voice Like a Trumpet ft. Odell Harrington',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 3',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t03-voice-like-a-trumpet-v2.mp3',
+ note: 'Odell Harrington\u2019s saxophone lifts its voice like a trumpet \u2014 cry aloud, spare not (Isaiah 58:1). The horn preaches beside the bars. The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 4 · BANKED 163FR-362, main take (V2) · ft. Gideon Vale — */
+{
+ catalog: null,
+ title: 'The Lovely Song ft. Gideon Vale',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 4',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t04-the-lovely-song-v2.mp3',
+ note: 'Gideon Vale\u2019s violin \u2014 lo, thou art unto them as a very lovely song of one that hath a pleasant voice, and can play well on an instrument (Ezekiel 33:32). The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 5 · BANKED 163FR-362, main take (V2) · ft. Tomás Aguirre — */
+{
+ catalog: null,
+ title: 'Songs to the Strings ft. Tom\u00e1s Aguirre',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 5',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t05-songs-to-the-strings-v2.mp3',
+ note: 'Tom\u00e1s Aguirre\u2019s cello carries the vow of the healed king \u2014 we will sing my songs to the stringed instruments (Isaiah 38:20). The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 6 · BANKED 163FR-362, main take (V2) · ft. Mairead Sullivan — */
+{
+ catalog: null,
+ title: 'O God My God ft. Mairead Sullivan',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 6',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t06-o-god-my-god-v2.mp3',
+ note: 'Mairead Sullivan\u2019s harp \u2014 upon the harp will I praise thee, O God my God (Psalm 43:4). The altar approached with the instrument in hand. The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 7 · BANKED 163FR-362, main take (V2) · ft. Miles Okonkwo — */
+{
+ catalog: null,
+ title: 'Make a Joyful Noise ft. Miles Okonkwo',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 7',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t07-make-a-joyful-noise-v2.mp3',
+ note: 'Miles Okonkwo\u2019s trumpet \u2014 with trumpets and sound of cornet make a joyful noise before the LORD, the King (Psalm 98:6). The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 8 · BANKED 163FR-362, main take (V2) · ft. Obed Ncube — */
+{
+ catalog: null,
+ title: 'Upon Ten Strings ft. Obed Ncube',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 8',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t08-upon-ten-strings-v2.mp3',
+ note: 'Obed Ncube\u2019s guitar \u2014 I will sing a new song unto thee, O God: upon a psaltery and an instrument of ten strings will I sing praises unto thee (Psalm 144:9). The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 9 · BANKED 163FR-362, main take (V2) · ft. Booker Tate — */
+{
+ catalog: null,
+ title: 'Praise Him with Organs ft. Booker Tate',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 9',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t09-praise-him-with-organs-v2.mp3',
+ note: 'Booker Tate at the organ \u2014 praise him with stringed instruments and organs (Psalm 150:4). The big pipes carry the praise. The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 10 · BANKED 163FR-362, main take (V2) · ft. Alvin Thibodeaux — */
+{
+ catalog: null,
+ title: 'Praise His Name in the Dance ft. Alvin Thibodeaux',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 10',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t10-praise-his-name-in-the-dance-v2.mp3',
+ note: 'Alvin Thibodeaux on the drums \u2014 let them praise his name in the dance: let them sing praises unto him with the timbrel and harp (Psalm 149:3). The war drums keep the saints moving. The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 11 · BANKED 163FR-362, main take (V2) · ft. Ephraim Morrow — */
+{
+ catalog: null,
+ title: 'Melody in the Heart ft. Ephraim Morrow',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 11',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t11-melody-in-the-heart-v2.mp3',
+ note: 'Ephraim Morrow\u2019s bass \u2014 speaking to yourselves in psalms and hymns and spiritual songs, singing and making melody in your heart to the Lord (Ephesians 5:19). The low end carries the melody. The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 12 · BANKED 163FR-362, main take (V2) · ft. Sidney Cresswell — */
+{
+ catalog: null,
+ title: 'Rejoiced with Great Joy ft. Sidney Cresswell',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 12',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t12-rejoiced-with-great-joy-v2.mp3',
+ note: 'Sidney Cresswell\u2019s clarinet \u2014 the people piped with pipes, and rejoiced with great joy, so that the earth rent with the sound of them (1 Kings 1:40). The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 13 · BANKED 163FR-362, main take (V2) · ft. Grover Landry — */
+{
+ catalog: null,
+ title: 'Sound an Alarm ft. Grover Landry',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 13',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t13-sound-an-alarm-v2.mp3',
+ note: 'Grover Landry\u2019s trombone \u2014 blow ye the trumpet in Zion, and sound an alarm in my holy mountain (Joel 2:1). The slide answers every line the voice sings. The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 14 · BANKED 163FR-362, main take (V2) · ft. Ida Pennington — */
+{
+ catalog: null,
+ title: 'Awake, My Glory ft. Ida Pennington',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 14',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t14-awake-my-glory-v2.mp3',
+ note: 'Ida Pennington\u2019s banjo \u2014 awake up, my glory; awake, psaltery and harp (Psalm 57:8). The morning instrument, played hard and front. The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 15 · BANKED 163FR-362, main take (V2) · ft. Angelo Benedetti — */
+{
+ catalog: null,
+ title: 'Even Thy Truth ft. Angelo Benedetti',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 15',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t15-even-thy-truth-v2.mp3',
+ note: 'Angelo Benedetti\u2019s mandolin \u2014 I will also praise thee with the psaltery, even thy truth, O my God (Psalm 71:22). The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+/* — Track 16 · BANKED 163FR-362, main take (V2) · ft. Leroy Ruffin — */
+{
+ catalog: null,
+ title: 'Handle the Harp and Organ ft. Leroy Ruffin',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track 16',
+ art: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t16-handle-the-harp-and-organ-v2.mp3',
+ note: 'The closer \u2014 Leroy Ruffin\u2019s harmonica at the head of the line: Jubal, the father of all such as handle the harp and organ (Genesis 4:21). The album ends where music begins. The album version \u2014 the main take; its other take carries the companion remix album.',
+},
+
+/* EVERY INSTRUMENT IN THE HOUSE — THE REMIX — the companion album (Titus Oyelaran, 163FR-362), inserted as one block at the TRUE END of RELEASES, after the Original block, in album order: the V1 alternate takes of the same sixteen songs, in the same order, under their own kind prefix. catalog null throughout — the album number only, as on the Original block. */
+/* — Track 1 · BANKED 163FR-362, remix take (V1) · ft. Keiko Mori — */
+{
+ catalog: null,
+ title: 'Pipe in the Company ft. Keiko Mori',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 1',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t01-pipe-in-the-company-v1.mp3',
+ note: 'The opener \u2014 Keiko Mori\u2019s flute out front like a banner: a company of prophets coming down from the high place, and the errand-runner turned into another man (1 Samuel 10:5), in its other take.',
+},
+/* — Track 2 · BANKED 163FR-362, remix take (V1) · ft. Levi Hart — */
+{
+ catalog: null,
+ title: 'Play Skilfully ft. Levi Hart',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 2',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t02-play-skilfully-v1.mp3',
+ note: 'Levi Hart at the piano \u2014 sing unto him a new song; play skilfully with a loud noise (Psalm 33:3). The keys answer the bars line for line, a second witness at the instrument, in its other take.',
+},
+/* — Track 3 · BANKED 163FR-362, remix take (V1) · ft. Odell Harrington — */
+{
+ catalog: null,
+ title: 'Voice Like a Trumpet ft. Odell Harrington',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 3',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t03-voice-like-a-trumpet-v1.mp3',
+ note: 'Odell Harrington\u2019s saxophone lifts its voice like a trumpet \u2014 cry aloud, spare not (Isaiah 58:1). The horn preaches beside the bars, in its other take.',
+},
+/* — Track 4 · BANKED 163FR-362, remix take (V1) · ft. Gideon Vale — */
+{
+ catalog: null,
+ title: 'The Lovely Song ft. Gideon Vale',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 4',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t04-the-lovely-song-v1.mp3',
+ note: 'Gideon Vale\u2019s violin \u2014 lo, thou art unto them as a very lovely song of one that hath a pleasant voice, and can play well on an instrument (Ezekiel 33:32), in its other take.',
+},
+/* — Track 5 · BANKED 163FR-362, remix take (V1) · ft. Tomás Aguirre — */
+{
+ catalog: null,
+ title: 'Songs to the Strings ft. Tom\u00e1s Aguirre',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 5',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t05-songs-to-the-strings-v1.mp3',
+ note: 'Tom\u00e1s Aguirre\u2019s cello carries the vow of the healed king \u2014 we will sing my songs to the stringed instruments (Isaiah 38:20), in its other take.',
+},
+/* — Track 6 · BANKED 163FR-362, remix take (V1) · ft. Mairead Sullivan — */
+{
+ catalog: null,
+ title: 'O God My God ft. Mairead Sullivan',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 6',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t06-o-god-my-god-v1.mp3',
+ note: 'Mairead Sullivan\u2019s harp \u2014 upon the harp will I praise thee, O God my God (Psalm 43:4). The altar approached with the instrument in hand, in its other take.',
+},
+/* — Track 7 · BANKED 163FR-362, remix take (V1) · ft. Miles Okonkwo — */
+{
+ catalog: null,
+ title: 'Make a Joyful Noise ft. Miles Okonkwo',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 7',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t07-make-a-joyful-noise-v1.mp3',
+ note: 'Miles Okonkwo\u2019s trumpet \u2014 with trumpets and sound of cornet make a joyful noise before the LORD, the King (Psalm 98:6), in its other take.',
+},
+/* — Track 8 · BANKED 163FR-362, remix take (V1) · ft. Obed Ncube — */
+{
+ catalog: null,
+ title: 'Upon Ten Strings ft. Obed Ncube',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 8',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t08-upon-ten-strings-v1.mp3',
+ note: 'Obed Ncube\u2019s guitar \u2014 I will sing a new song unto thee, O God: upon a psaltery and an instrument of ten strings will I sing praises unto thee (Psalm 144:9), in its other take.',
+},
+/* — Track 9 · BANKED 163FR-362, remix take (V1) · ft. Booker Tate — */
+{
+ catalog: null,
+ title: 'Praise Him with Organs ft. Booker Tate',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 9',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t09-praise-him-with-organs-v1.mp3',
+ note: 'Booker Tate at the organ \u2014 praise him with stringed instruments and organs (Psalm 150:4). The big pipes carry the praise, in its other take.',
+},
+/* — Track 10 · BANKED 163FR-362, remix take (V1) · ft. Alvin Thibodeaux — */
+{
+ catalog: null,
+ title: 'Praise His Name in the Dance ft. Alvin Thibodeaux',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 10',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t10-praise-his-name-in-the-dance-v1.mp3',
+ note: 'Alvin Thibodeaux on the drums \u2014 let them praise his name in the dance: let them sing praises unto him with the timbrel and harp (Psalm 149:3). The war drums keep the saints moving, in its other take.',
+},
+/* — Track 11 · BANKED 163FR-362, remix take (V1) · ft. Ephraim Morrow — */
+{
+ catalog: null,
+ title: 'Melody in the Heart ft. Ephraim Morrow',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 11',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t11-melody-in-the-heart-v1.mp3',
+ note: 'Ephraim Morrow\u2019s bass \u2014 speaking to yourselves in psalms and hymns and spiritual songs, singing and making melody in your heart to the Lord (Ephesians 5:19). The low end carries the melody, in its other take.',
+},
+/* — Track 12 · BANKED 163FR-362, remix take (V1) · ft. Sidney Cresswell — */
+{
+ catalog: null,
+ title: 'Rejoiced with Great Joy ft. Sidney Cresswell',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 12',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t12-rejoiced-with-great-joy-v1.mp3',
+ note: 'Sidney Cresswell\u2019s clarinet \u2014 the people piped with pipes, and rejoiced with great joy, so that the earth rent with the sound of them (1 Kings 1:40), in its other take.',
+},
+/* — Track 13 · BANKED 163FR-362, remix take (V1) · ft. Grover Landry — */
+{
+ catalog: null,
+ title: 'Sound an Alarm ft. Grover Landry',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 13',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t13-sound-an-alarm-v1.mp3',
+ note: 'Grover Landry\u2019s trombone \u2014 blow ye the trumpet in Zion, and sound an alarm in my holy mountain (Joel 2:1). The slide answers every line the voice sings, in its other take.',
+},
+/* — Track 14 · BANKED 163FR-362, remix take (V1) · ft. Ida Pennington — */
+{
+ catalog: null,
+ title: 'Awake, My Glory ft. Ida Pennington',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 14',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t14-awake-my-glory-v1.mp3',
+ note: 'Ida Pennington\u2019s banjo \u2014 awake up, my glory; awake, psaltery and harp (Psalm 57:8). The morning instrument, played hard and front, in its other take.',
+},
+/* — Track 15 · BANKED 163FR-362, remix take (V1) · ft. Angelo Benedetti — */
+{
+ catalog: null,
+ title: 'Even Thy Truth ft. Angelo Benedetti',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 15',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t15-even-thy-truth-v1.mp3',
+ note: 'Angelo Benedetti\u2019s mandolin \u2014 I will also praise thee with the psaltery, even thy truth, O my God (Psalm 71:22), in its other take.',
+},
+/* — Track 16 · BANKED 163FR-362, remix take (V1) · ft. Leroy Ruffin — */
+{
+ catalog: null,
+ title: 'Handle the Harp and Organ ft. Leroy Ruffin',
+ artistName: 'Titus Oyelaran',
+ kind: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track 16',
+ art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+ state: 'playable',
+ src: 'assets/audio/wave-d/titus-t16-handle-the-harp-and-organ-v1.mp3',
+ note: 'The closer \u2014 Leroy Ruffin\u2019s harmonica at the head of the line: Jubal, the father of all such as handle the harp and organ (Genesis 4:21). The album ends where music begins, in its other take.',
+},
 ];
 
 /* ================= ALBUM PAGES =================
@@ -3160,6 +3515,62 @@ const ALBUMS = [
       { name: 'Bars & Benediction', tracks: 'Track 12', page: 'bars-and-benediction', art: 'assets/img/label/bars-and-benediction.webp' },
     ],
   },
+  {
+    slug: 'every-instrument-in-the-house',
+    kindPrefix: 'Album \u00b7 "Every Instrument in the House" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Every Instrument in the House',
+    title: 'Every Instrument in the House \u2014 Titus Oyelaran',
+    docTitle: 'Every Instrument in the House \u2014 Titus Oyelaran \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/every-instrument-in-the-house-cover.webp',
+    meta: '16 tracks \u00b7 50:59 \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Titus Oyelaran\u2019s debut album \u2014 16 tracks \u00b7 50:59',
+    hubAction: 'Open the album ↗',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'All sixteen songs are here \u2014 the album takes, one version of each song. Their other takes ride the companion album, Every Instrument in the House \u2014 The Remix, in the same order.',
+    durations: ['3:00', '2:45', '3:13', '3:16', '3:03', '3:31', '3:38', '3:09', '3:10', '3:01', '2:58', '2:58', '3:33', '3:01', '3:33', '3:10'],
+    altDurations: [],
+    about: [
+      'Every Instrument in the House is Titus Oyelaran\u2019s debut album \u2014 sixteen tracks, sixteen instruments, one rapper. Titus rotated every chair in his father\u2019s nine-piece church band before he ever touched a microphone, and this record calls the whole board in: every track is built around one lead instrument played hard and front \u2014 the instrument testifying as a second witness beside his bars and his sung hooks \u2014 over Block Party production, war drums and deep rounded bass.',
+      'It opens on the hill of God with the flute \u2014 \u201cPipe in the Company,\u201d the company of prophets coming down from the high place, and the errand-runner turned into another man. Then the board answers chair by chair: Levi Hart\u2019s piano, Odell Harrington\u2019s saxophone, Gideon Vale\u2019s violin, the cello and the harp, Miles Okonkwo\u2019s trumpet, the guitar of ten strings, Booker Tate\u2019s organ, the drums, the bass, the clarinet, the trombone, the banjo at morning, the mandolin \u2014 until the record closes where music itself begins, at Genesis 4:21: Leroy Ruffin\u2019s harmonica on \u201cHandle the Harp and Organ,\u201d the father of all such as handle them.',
+      'The record is complete \u2014 all sixteen songs are here, each in its album take. No finished song waited for the rest of the record.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Titus Oyelaran, 16:3 Faith Records \u00b7 Produced by Block Party. Guest appearances \u2014 Keiko Mori, Levi Hart, Odell Harrington, Gideon Vale, Tom\u00e1s Aguirre, Mairead Sullivan, Miles Okonkwo, Obed Ncube, Booker Tate, Alvin Thibodeaux, Ephraim Morrow, Sidney Cresswell, Grover Landry, Ida Pennington, Angelo Benedetti and Leroy Ruffin \u2014 the chair-holder for each track\u2019s instrument, featured in its title. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Titus Oyelaran', tracks: 'All 16 tracks', page: 'titus-oyelaran', art: 'assets/img/label/every-instrument-in-the-house-cover.webp' },
+    ],
+  },
+  {
+    slug: 'every-instrument-in-the-house-remix',
+    kindPrefix: 'Album \u00b7 "Every Instrument in the House \u2014 The Remix" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Every Instrument in the House \u2014 The Remix',
+    title: 'Every Instrument in the House \u2014 The Remix \u2014 Titus Oyelaran',
+    docTitle: 'Every Instrument in the House \u2014 The Remix \u2014 Titus Oyelaran \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp',
+    meta: '16 tracks \u00b7 51:52 \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Titus Oyelaran\u2019s remix album \u2014 16 tracks \u00b7 51:52',
+    hubAction: 'Open the album ↗',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'All sixteen songs are here \u2014 the other takes of the same sixteen songs, in the same order as the album \u2014 one version of each song, the alternate takes.',
+    durations: ['3:22', '2:48', '3:09', '3:33', '3:18', '3:46', '3:16', '3:04', '3:15', '2:50', '3:06', '2:58', '3:40', '3:01', '3:21', '3:25'],
+    altDurations: [],
+    about: [
+      'Every Instrument in the House \u2014 The Remix is the companion to Titus Oyelaran\u2019s debut album: the same sixteen songs, in the same order, in their other takes. Every song was recorded more than once; the album carries the main takes, and this record keeps the alternates whole.',
+      'The journey is the same \u2014 the flute and the company of prophets, the board answering chair by chair, the organ and the drums, the banjo at morning, and the harmonica closing at the first musician in Scripture. What changes is the performance. This house keeps both versions of Titus\u2019 music \u2014 one on each record.',
+      'The record is complete \u2014 all sixteen songs are here, each in its alternate take. No finished song waited for the rest of the record.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Titus Oyelaran, 16:3 Faith Records \u00b7 Produced by Block Party. Guest appearances \u2014 Keiko Mori, Levi Hart, Odell Harrington, Gideon Vale, Tom\u00e1s Aguirre, Mairead Sullivan, Miles Okonkwo, Obed Ncube, Booker Tate, Alvin Thibodeaux, Ephraim Morrow, Sidney Cresswell, Grover Landry, Ida Pennington, Angelo Benedetti and Leroy Ruffin \u2014 the chair-holder for each track\u2019s instrument, featured in its title. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Titus Oyelaran', tracks: 'All 16 tracks', page: 'titus-oyelaran', art: 'assets/img/label/every-instrument-in-the-house-remix-cover.webp' },
+    ],
+  },
 ];
 
 /* An album's rows, derived from RELEASES by kind prefix (see the
@@ -3256,6 +3667,7 @@ const ALBUM_RELEASE_META = {
   'eighty-years-at-the-table': { row: 'country', familyId: 'eighty-years-at-the-table', editions: { original: { siteReleasedAt: '2026-12-18T05:21' }, remix: { siteReleasedAt: '2026-12-18T05:21' } } },
   'more-of-you': { row: 'worship', familyId: 'more-of-you', editions: { original: { siteReleasedAt: '2026-12-18T23:22' }, remix: { siteReleasedAt: '2026-12-18T23:22' } } },
   '163-faith-all-stars': { row: 'collections', familyId: '163-faith-all-stars', editions: { original: { siteReleasedAt: '2026-12-19T00:45' } } },
+  'every-instrument-in-the-house': { row: 'rap', familyId: 'every-instrument-in-the-house', editions: { original: { siteReleasedAt: '2026-12-20' }, remix: { siteReleasedAt: '2026-12-20' } } },
 };
 
 /* The Batch 8 debut singles (Wave D batch 8, 163FR-230–236), banked
@@ -3371,7 +3783,7 @@ const GENRES = [
    OPEN LANES and say so. */
 /* Sound families: the five retired shelf names live on as filter chips   above the sound grid. Each is a family mapping over GENRES sounds —   never a membership list; counts always come from soundActs. */const SOUND_FAMILIES = [  { slug: 'hip-hop', name: 'Hip-Hop', sounds: ['hip-hop-trap'] },  { slug: 'rnb-soul', name: 'R&B-Soul', sounds: ['rnb-neo-soul'] },  { slug: 'worship', name: 'Worship', sounds: ['worship'] },  { slug: 'choir-harmony', name: 'Choir & Harmony', sounds: ['gospel-choir'] },  { slug: 'roots-word', name: 'Roots & Word', sounds: ['spoken-word', 'jazz-blues', 'country-folk'] },];let soundFamilyFilter = null;let soundSectionPending = false;const SOUND_GRID_COUNT = 13;
 const SOUND_ACTS = {
-  'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson', 'levi-hart'],
+  'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson', 'levi-hart', 'titus-oyelaran'],
   'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'],
   'rnb-neo-soul': ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'hadassah-wynn', 'selah-brooks', 'tobias-kane', 'asher-blake', 'judah-cross', 'ruth-selene', 'talitha-grey', 'barnabas-wells', 'chloe-bennett', 'ezekiel-ford', 'mara-naomi', 'priscilla-aquila', 'dario-mendoza', 'althea-simmons', 'julian-ashe', 'malachi-amara', 'of-the-heavens'],
   'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield', 'samuel-whitaker', 'of-the-heavens'],
@@ -4288,6 +4700,8 @@ const ALBUM_PRINCIPALS = {
   'rita-and-kevin': ['miriam-shiloh', 'silas-reed'],
   'more-of-you': ['miriam-shiloh'],
   'more-of-you-remix': ['miriam-shiloh'],
+  'every-instrument-in-the-house': ['titus-oyelaran'],
+  'every-instrument-in-the-house-remix': ['titus-oyelaran'],
 };
 
 /* The artist's own albums, in ALBUMS order — an Original and its
@@ -4955,6 +5369,13 @@ const PRODUCER_BREAKDOWN = {
       "artist": "jubal-banks",
       "albums": [
         "the-sound-of-the-seventh"
+      ]
+    },
+    {
+      "row": "rap",
+      "artist": "titus-oyelaran",
+      "albums": [
+        "every-instrument-in-the-house"
       ]
     },
     {
