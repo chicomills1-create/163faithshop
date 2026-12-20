@@ -271,33 +271,65 @@ const Player = {
      references it, it is muted in markup and as a property here,
      and the asset itself carries no audio track -- the song's own
      element stays the one playback source, start to finish. Closing
-     the page pauses only the visual. Show gates (packet SS5): the
-     track carries a cinematic - the NP page is open - the engine
-     is not the music-video engine and the track has no music video
-     - motion is not reduced - Save-Data is off - the tab is
-     visible. Any gate failing stands the cinematic down and
-     releases its source, so a song picked and never opened costs
-     zero video bytes. */
+     the page pauses only the visual. Show gates (CINE-PLAYBACK-CURE,
+     founder directive 2026-12-20 -- "artists on the site need their
+     cinematic player going"): the track carries a cinematic - the
+     NP page is open - the engine is not the music-video engine and
+     the track has no music video - the tab is visible. That is the
+     whole list. The SS5 prefers-reduced-motion and Save-Data gates
+     are REMOVED: on a real phone each one silently froze the film
+     forever (the element is born with no src, the stand-down path
+     also strips it, and the poster IS the still -- so a gated phone
+     showed a portrait, no error, no affordance, indistinguishable
+     from "no cinematic exists"). Save-Data on Android Chrome now
+     follows the system Data Saver switch on metered connections,
+     and reduced motion follows the system Remove-animations switch:
+     ordinary phone settings, not edge cases. The protections that
+     remain are structural, not signal-based: the element is born
+     with preload="none" and no src, so a song picked and never
+     opened still costs zero video bytes; the source is released
+     the moment the page closes or the tab hides; the film itself
+     is a short muted loop of a few MB. A browser that refuses
+     script-started playback (gesture-gated WebViews) arms a
+     one-tap retry instead of standing down in silence. */
   syncCine() {
     const el = this.npCoverEl ? this.npCoverEl.querySelector('video.np-cine') : null;
     const t = this.current;
-    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const saveData = !!(navigator.connection && navigator.connection.saveData);
     const show = !!(el && t && t.cine && this.npOpen && this.engine !== 'video' && !t.video
-      && !document.hidden && !reduced && !saveData);
+      && !document.hidden);
     if (this.npEl) this.npEl.classList.toggle('has-cine', show);
     if (!el) return;
     if (show) {
       if (this.npFilmEl) this.npFilmEl.pause();
       el.muted = true;
       el.style.objectPosition = t.cineFocus || '50% 22%';
+      if (el.style.display === 'none') el.style.display = '';
       if (el.getAttribute('src') !== t.cine) el.src = t.cine;
       const p = el.play();
-      if (p && p.catch) p.catch(() => { /* poster/still stands -- ambience only */ });
+      if (p && p.catch) p.catch(() => { this.armCineGestureRetry(); /* poster/still stands until the next tap -- ambience only */ });
     } else {
       el.pause();
       if (el.getAttribute('src')) { el.removeAttribute('src'); el.load(); }
     }
+  },
+  /* CINE GESTURE RETRY: if the browser refused the script-started
+     play() above (a WebView that requires a user gesture for media),
+     the member's next tap anywhere retries once -- the transport
+     controls themselves are taps inside this page, so the film
+     joins on the first interaction instead of never. Armed at most
+     once per refusal; the retry is just syncCine again, which
+     re-reads every show condition before touching the element. */
+  armCineGestureRetry() {
+    if (this._cineRetryArmed) return;
+    this._cineRetryArmed = true;
+    const retry = () => {
+      this._cineRetryArmed = false;
+      document.removeEventListener('pointerdown', retry, true);
+      document.removeEventListener('touchend', retry, true);
+      this.syncCine();
+    };
+    document.addEventListener('pointerdown', retry, true);
+    document.addEventListener('touchend', retry, true);
   },
   /* LYRICS sync — the toggle + panel inside the Now Playing page,
      synced from setFace exactly like the video surface. The data file
