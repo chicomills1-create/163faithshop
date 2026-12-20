@@ -4183,6 +4183,21 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 .rec-nr-rowhead .ct{font-size:11px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;margin-left:auto}
 .rec-nr-chip{display:inline-block;margin-top:8px;border:1px solid var(--gold-dim);border-radius:999px;padding:4px 10px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .rec-nr-chip-new{background:var(--gold);border-color:var(--gold);color:#0a0a0a;margin-left:6px}
+/* ——— THE ALBUMS WALL — CONDENSED (founder rulings 2026-12-19 23:54 + 2026-12-20 00:00; verdict fresh-build/condense/CONSULT-VERDICT.md): genre rows in the New Releases taxonomy, ONE card per artist, full and partial albums together. Mobile-first like the rest of this sheet: the base grid IS the 390px layout — two across, minmax(0,1fr) so no card can push the row wider than the screen; min-width queries only add columns. Row heads reuse .rec-nr-rowhead. ——— */
+.rec-wall-row{margin-top:30px}
+.rec-wall-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(min-width:760px){.rec-wall-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:1100px){.rec-wall-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rec-wall-card{border:1px solid var(--gold-dim);border-radius:18px;background:linear-gradient(150deg,#141003,#070707 70%);padding:12px;cursor:pointer;min-width:0}
+.rec-wall-card img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;border:1px solid rgba(212,175,55,.4);display:block}
+.rec-wall-name{font-family:var(--loud);text-transform:uppercase;font-size:clamp(17px,4.6vw,22px);line-height:1.05;color:var(--bone);margin-top:12px}
+.rec-wall-card .t{font-family:var(--serif);font-size:clamp(17px,4vw,21px);color:var(--bone);line-height:1.2;margin-top:6px}
+.rec-wall-card .a{color:var(--mute);font-size:12.5px;margin-top:4px;line-height:1.45}
+.rec-wall-count{margin-top:8px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.rec-wall-toggle{margin-top:14px;background:none;border:1px solid var(--gold-dim);color:var(--bone);border-radius:999px;padding:10px 18px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.rec-wall-toggle span{color:var(--gold)}
+.rec-wall-toggle:hover{background:var(--gold);color:#0a0a0a}
+.rec-wall-toggle:hover span{color:#0a0a0a}
 .rec-nr-note{display:block;margin-top:8px;font-size:11.5px;color:var(--mute);letter-spacing:.02em}
 .rec-nr-edition{background:none;border:1px solid var(--gold-dim);color:var(--bone);border-radius:999px;padding:9px 14px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 .rec-nr-edition span{color:var(--gold)}
@@ -5065,8 +5080,318 @@ function albumCardHtml(album) {
   </article>`;
 }
 
+/* ================= THE ALBUMS WALL — CONDENSED =================
+   Founder rulings 2026-12-19 23:54 + 2026-12-20 00:00 ("condense
+   everything down to genre with artists full albums and partial
+   albums together — we don't need 400 genre cards with 400 genre
+   sections") and the ChatGPT verdict GO WITH REQUIRED CHANGES
+   (fresh-build/condense/CONSULT-VERDICT.md). The wall is no longer
+   one card per album entry in a flat list. It is:
+
+     GENRE ROW — the RELEASE_ROWS taxonomy, in New Releases order;
+     an empty row renders nothing.
+       → ONE CARD PER PRINCIPAL ARTIST: the most recent Original
+         family's cover + title, a derived count line, and a tap
+         through to the artist page, where the full discography
+         already lives — every family, Original + The Remix,
+         complete pairs and in-progress frames together in the
+         one THE ALBUMS list, no separate "in progress" section.
+       → A principal-less or multi-principal family keeps a
+         FAMILY CARD to its own album page (the three Label
+         Collections, the Christmas EP, the Malachi & Amara
+         duo frame).
+
+   Genre comes ONLY from ALBUM_RELEASE_META[family].row — never
+   from SOUND_ACTS (the shelf classifies acts, not releases: it
+   shelves Jubal Banks under jazz-blues for his saxophone while
+   his album's row is rap). Grouping is by ALBUM_PRINCIPALS
+   identity + the release-unit family registry — never by
+   stripping "The Remix" from a title. A building frame carries
+   the house state line on the same card; a provisional-title
+   family displays its "[Artist] — Debut Album" form — the
+   proposed title is never the card's title. The dedication
+   (rita-and-kevin, hideFromListings) never reaches the wall:
+   releaseUnits() excludes it, and no wall count includes it. */
+
+/* A family's wall facts: its release unit, its curated meta, and
+   the distinct principal pages its editions name, in edition
+   order. */
+function wallFamily(unit) {
+  const meta = ALBUM_RELEASE_META[unit.album.slug] || null;
+  const principals = [];
+  for (const a of [unit.album, unit.remix]) {
+    if (!a) continue;
+    for (const p of (ALBUM_PRINCIPALS[a.slug] || [])) {
+      if (!principals.includes(p)) principals.push(p);
+    }
+  }
+  return { unit, meta, row: meta ? meta.row : null, principals };
+}
+
+/* The state line for a building frame. When this module carries
+   the album-frame packet's albumStateLine() (the migration
+   lineage), that derivation governs; otherwise the identical
+   derivation runs locally (the producer lineage). One line,
+   either road: ALBUM IN PROGRESS · N OF T AVAILABLE, with the
+   timed suffix when every available track carries a duration. */
+function wallStateLine(album) {
+  if (typeof albumStateLine === 'function') return albumStateLine(album);
+  if (!album || album.albumState !== 'building') return '';
+  const rows = albumRows(album);
+  const total = album.designatedTotal || rows.length;
+  let n = 0;
+  let secs = 0;
+  let timed = 0;
+  rows.forEach(({ rel }, i) => {
+    if (rel.state === 'playable' && rel.src) {
+      n++;
+      const d = album.durations && album.durations[i];
+      const m = d && String(d).match(/^(\d+):([0-5]\d)$/);
+      if (m) { secs += Number(m[1]) * 60 + Number(m[2]); timed++; }
+    }
+  });
+  let line = `ALBUM IN PROGRESS \u00b7 ${n} OF ${total} AVAILABLE`;
+  if (n > 0 && timed === n && secs > 0) {
+    line += ` \u00b7 ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} available so far`;
+  }
+  return line;
+}
+
+/* A family's derived line parts: its editions (an Original and
+   its Remix are ONE family, never two; a groupVersions entry
+   carries both takes inside itself, so it names no edition),
+   then its honest state while it is still being built. */
+function wallFamilyLineParts(fam) {
+  const parts = [];
+  if (!fam.unit.album.groupVersions) parts.push(fam.unit.remix ? 'ORIGINAL + REMIX' : 'ORIGINAL');
+  const state = wallStateLine(fam.unit.album) || (fam.unit.remix ? wallStateLine(fam.unit.remix) : '');
+  if (state) parts.push(state);
+  return parts;
+}
+
+/* The wall's cards: one per principal artist (their families
+   together; the lead family is the most recently released
+   Original — undated families keep ALBUMS order behind dated
+   ones) and one per principal-less or multi-principal family.
+   A family with no curated meta is never misfiled: it stays off
+   the wall and validateReleaseMeta() flags it, the New Releases
+   rule. */
+function wallCards() {
+  const artists = new Map();
+  const families = [];
+  for (const unit of releaseUnits()) {
+    const fam = wallFamily(unit);
+    if (!fam.row) continue;
+    if (fam.principals.length === 1) {
+      const slug = fam.principals[0];
+      if (!artists.has(slug)) artists.set(slug, { type: 'artist', slug, families: [] });
+      artists.get(slug).families.push(fam);
+    } else {
+      families.push({ type: 'family', fam });
+    }
+  }
+  const cards = [];
+  for (const g of artists.values()) {
+    g.lead = g.families.reduce((best, fam) => {
+      if (!best) return fam;
+      const d = nrFamilyDate(fam.meta);
+      const bd = nrFamilyDate(best.meta);
+      return d && (!bd || d > bd) ? fam : best;
+    }, null);
+    g.row = g.lead.row;
+    cards.push(g);
+  }
+  for (const c of families) { c.row = c.fam.row; cards.push(c); }
+  return cards;
+}
+
+/* The artist's display name: the lead album's own billing for
+   the principal page, with the title's suffix as a display-only
+   fallback. Never a grouping key — display text only. */
+function wallArtistName(g) {
+  for (const a of [g.lead.unit.album, g.lead.unit.remix]) {
+    if (!a) continue;
+    const hit = (a.artists || []).find((x) => x.page === g.slug);
+    if (hit && hit.name) return hit.name;
+  }
+  const t = g.lead.unit.album.title || '';
+  const i = t.lastIndexOf(' \u2014 ');
+  return i > 0 ? t.slice(i + 3) : t;
+}
+
+/* The artist card's derived count line: the family count first
+   when the artist owns more than one family, then the lead
+   family's editions and state (wallFamilyLineParts). */
+function wallCountLine(g) {
+  const parts = [];
+  if (g.families.length > 1) parts.push(`${g.families.length} ALBUMS`);
+  return parts.concat(wallFamilyLineParts(g.lead)).join(' \u00b7 ');
+}
+
+function wallArtistCardHtml(g) {
+  const a = g.lead.unit.album;
+  const target = nrPlayTarget(g.lead.unit);
+  const name = wallArtistName(g);
+  const line = wallCountLine(g);
+  return `
+  <article class="rec-wall-card reveal" data-artist-page="${esc(g.slug)}" data-wall-artist="${esc(g.slug)}" role="link" tabindex="0" aria-label="Open ${esc(name)} — their page">
+    <img loading="lazy" src="${esc(a.cover)}" alt="" onerror="this.remove()">
+    <div class="rec-wall-body">
+      <div class="rec-wall-name">${esc(name)}</div>
+      <div class="t">${esc(a.name || a.title)}</div>
+      <div class="a">${esc(a.hubLine)}</div>
+      ${line ? `<div class="rec-wall-count">${esc(line)}</div>` : ''}
+      ${target && target.viaRemix ? '<span class="rec-nr-note">Original not yet playable — Play queues The Remix</span>' : ''}
+      <div class="rec-alb-card-actions">
+        ${target ? `<button type="button" class="rec-playbtn" data-nr-play="${esc(target.album.slug)}">\u25b6 Play${target.viaRemix ? ' The Remix' : ''}</button>` : ''}
+        <span class="rec-alb-open">Explore albums <span>\u2192</span></span>
+      </div>
+    </div>
+  </article>`;
+}
+
+function wallFamilyCardHtml(card) {
+  const a = card.fam.unit.album;
+  const target = nrPlayTarget(card.fam.unit);
+  const line = wallFamilyLineParts(card.fam).join(' \u00b7 ');
+  return `
+  <article class="rec-wall-card reveal" data-album-page="${esc(a.slug)}" data-wall-family="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.title)} — its page">
+    <img loading="lazy" src="${esc(a.cover)}" alt="" onerror="this.remove()">
+    <div class="rec-wall-body">
+      <div class="t">${esc(a.title)}</div>
+      <div class="a">${esc(a.hubLine)}</div>
+      ${line ? `<div class="rec-wall-count">${esc(line)}</div>` : ''}
+      ${target && target.viaRemix ? '<span class="rec-nr-note">Original not yet playable — Play queues The Remix</span>' : ''}
+      <div class="rec-alb-card-actions">
+        ${target ? `<button type="button" class="rec-playbtn" data-nr-play="${esc(target.album.slug)}">\u25b6 Play${target.viaRemix ? ' The Remix' : ''}</button>` : ''}
+        <span class="rec-alb-open">${esc(a.hubAction)}</span>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* The wall itself: genre rows in RELEASE_ROWS order (the New
+   Releases taxonomy), artists alphabetical inside each row, a
+   row with no cards rendering nothing at all. Card navigation
+   rides the house wiring — data-artist-page (wirePageNav) for
+   artist cards, data-album-page (wireAlbumNav) for family cards,
+   data-nr-play (wireNewReleases) for every Play — and wireWall
+   below adds only the disclosure + return-state behavior. */
 function albumCardsHtml() {
-  return [...ALBUMS].filter((a) => !a.hideFromListings).sort((a, b) => (a.slug === 'the-one' ? 0 : 1) - (b.slug === 'the-one' ? 0 : 1)).map(albumCardHtml).join('');
+  const cards = wallCards();
+  return RELEASE_ROWS.map((r) => {
+    const mine = cards.filter((c) => c.row === r.key);
+    if (!mine.length) return '';
+    const named = mine.map((c) => ({ c, name: c.type === 'artist' ? wallArtistName(c) : c.fam.unit.album.title }));
+    named.sort((x, y) => {
+      const a = x.name.toLowerCase();
+      const b = y.name.toLowerCase();
+      return a < b ? -1 : a > b ? 1 : 0;
+    });
+    const noun = mine.every((c) => c.type === 'artist') ? 'ARTISTS' : 'ALBUMS';
+    return `
+    <div class="rec-wall-row" data-wall-row="${esc(r.key)}" data-count="${mine.length}">
+      <div class="rec-nr-rowhead"><span class="no">${esc(r.no)}</span><h3>${esc(r.label)}</h3><span class="ct">${mine.length} ${noun}</span></div>
+      <div class="rec-wall-grid">${named.map((x) => (x.c.type === 'artist' ? wallArtistCardHtml(x.c) : wallFamilyCardHtml(x.c))).join('')}
+      </div>
+      ${mine.length > WALL_LIMIT_MIN ? `<button type="button" class="rec-wall-toggle" data-wall-toggle="${esc(r.key)}" data-wall-more="View all ${mine.length} ${noun.toLowerCase()} \u2192" aria-expanded="false">View all ${mine.length} ${noun.toLowerCase()} <span>\u2192</span></button>` : ''}
+    </div>`;
+  }).join('');
+}
+
+/* Progressive disclosure (verdict §3): rows render OPEN — the
+   first 4 cards on a phone (two across), 6 on a tablet, 8 on a
+   desktop; VIEW ALL expands the row in place and SHOW LESS folds
+   it back, the toggle never moving the reader. Small rows show
+   everything and carry no toggle. */
+const WALL_LIMITS = [[1100, 8], [760, 6], [0, 4]];
+const WALL_LIMIT_MIN = 4;
+function wallInitialLimit(w) {
+  for (const [min, n] of WALL_LIMITS) if (w >= min) return n;
+  return WALL_LIMIT_MIN;
+}
+
+/* Return state (verdict acceptance): leaving for an artist or
+   album page banks the expanded rows + scroll position; coming
+   back restores both, spent on use — the rec-sound-return
+   pattern, one door over. */
+const WALL_STATE_KEY = 'rec-wall-state';
+function wallStateSave(rows, y) {
+  try { sessionStorage.setItem(WALL_STATE_KEY, JSON.stringify({ rows: rows || [], y: y || 0 })); } catch { /* private mode: return lands at the wall top */ }
+}
+function wallStateLoad() {
+  try {
+    const raw = sessionStorage.getItem(WALL_STATE_KEY);
+    if (raw === null) return null;
+    sessionStorage.removeItem(WALL_STATE_KEY);
+    const s = JSON.parse(raw);
+    return s && Array.isArray(s.rows) ? s : null;
+  } catch { return null; }
+}
+
+function wallApplyRow(row) {
+  const grid = row.querySelector('.rec-wall-grid');
+  if (!grid) return;
+  const toggle = row.querySelector('[data-wall-toggle]');
+  const expanded = row.getAttribute('data-expanded') === 'true';
+  const limit = wallInitialLimit(window.innerWidth || 0);
+  const cards = grid.children;
+  for (let i = 0; i < cards.length; i++) {
+    cards[i].style.display = !expanded && i >= limit ? 'none' : '';
+  }
+  if (toggle) {
+    toggle.style.display = expanded || cards.length > limit ? '' : 'none';
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.textContent = expanded ? 'Show less \u2191' : (toggle.getAttribute('data-wall-more') || 'View all');
+  }
+}
+
+let wallResizeArmed = false;
+function wireWall(root) {
+  const rows = [...root.querySelectorAll('[data-wall-row]')];
+  rows.forEach((row) => {
+    const toggle = row.querySelector('[data-wall-toggle]');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const head = row.querySelector('.rec-nr-rowhead');
+        const before = head ? head.getBoundingClientRect().top : 0;
+        row.setAttribute('data-expanded', row.getAttribute('data-expanded') === 'true' ? 'false' : 'true');
+        wallApplyRow(row);
+        if (head && window.scrollBy) window.scrollBy(0, head.getBoundingClientRect().top - before);
+      });
+    }
+    wallApplyRow(row);
+  });
+  if (!wallResizeArmed && window.addEventListener) {
+    wallResizeArmed = true;
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('[data-wall-row]').forEach((row) => wallApplyRow(row));
+    });
+  }
+  const bank = () => {
+    const open = rows
+      .filter((r) => r.getAttribute('data-expanded') === 'true')
+      .map((r) => r.getAttribute('data-wall-row'));
+    wallStateSave(open, window.scrollY || 0);
+  };
+  root.querySelectorAll('.rec-wall-card').forEach((el) => {
+    el.addEventListener('click', bank);
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') bank(); });
+  });
+  const saved = wallStateLoad();
+  if (saved) {
+    rows.forEach((row) => {
+      if (saved.rows.includes(row.getAttribute('data-wall-row'))) {
+        row.setAttribute('data-expanded', 'true');
+        wallApplyRow(row);
+      }
+    });
+    if (saved.y && window.scrollTo) {
+      const y = saved.y;
+      if (window.requestAnimationFrame) window.requestAnimationFrame(() => window.scrollTo(0, y));
+      else window.scrollTo(0, y);
+    }
+  }
 }
 
 function wireAlbumNav(root) {
@@ -7421,7 +7746,7 @@ async function renderHub(root, { player } = {}) {
     ${soundHtml()}
     <div class="rec-sechead reveal" id="rec-new"><h2>New <em>releases.</em></h2><p>The newest music in the house — fresh first, sorted by sound. Every album carries its remix in the same card.</p></div>
     ${newReleasesHtml()}
-    <div class="rec-sechead reveal" id="rec-releases"><span class="no">01 / The Albums</span><h2>The <em>albums.</em></h2><p>Every song this house makes lives on an album — tap one to open it. The songs are on the album&rsquo;s page, in order, ready to play.</p></div>
+    <div class="rec-sechead reveal" id="rec-releases"><span class="no">01 / The Albums</span><h2>The <em>albums.</em></h2><p>One card per artist, filed by sound — full albums and albums still in the studio, together. Tap an artist to open their page: the Original and The Remix live there, every song in order, ready to play.</p></div>
     ${albumCardsHtml()}
     ${producersSectionHtml()}
       ${breakHtml()}
@@ -7446,6 +7771,7 @@ async function renderHub(root, { player } = {}) {
   wireArtistSearch(root);
   wireAlbumNav(root);
   wireNewReleases(root, player);
+  wireWall(root);
   wireProducers(root);
   wireGenreNav(root);
    /* R-2: wire the hub card's play control (same house-player call as the artist page). */
