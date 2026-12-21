@@ -24,6 +24,7 @@
       {
         "catalog": null,
         "title": "16:3 (God So Loved)",
+        "album": "malachi-amara-debut-album",
         "billing": "Malachi feat. Amara Grace",
         "kind": "Single · 1 track",
         "art": "assets/img/label/malachi-amara-duo-cover-163.webp",
@@ -808,18 +809,6 @@
         "translation": "KJV"
       },
       "releases": [
-        {
-          "catalog": "163FR-022",
-          "title": "Lifted Up",
-          "billing": "Jonah Pierce",
-          "kind": "Single · 1 track",
-          "art": "assets/img/label/jonah-pierce.webp",
-          "note": null,
-          "play": {
-            "state": "playable",
-            "src": "assets/audio/lifted-up-163FR-022-jonah-pierce.mp3"
-          }
-        },
         {
           "catalog": null,
           "title": "Lifted Up",
@@ -1758,6 +1747,8 @@
         {
           "catalog": "163FR-087",
           "title": "I Will Give You Rest (Hard Cut)",
+          "album": "the-sound-of-the-seventh-remix",
+          "frameSection": "additional",
           "billing": "Jubal Banks",
           "kind": "Single · 1 track",
           "art": "assets/img/label/jubal-banks.webp",
@@ -1770,6 +1761,8 @@
         {
           "catalog": "163FR-087",
           "title": "I Will Give You Rest (Hard Cut) (Remix)",
+          "album": "the-sound-of-the-seventh",
+          "frameSection": "additional",
           "billing": "Jubal Banks",
           "kind": "Single · 1 track",
           "art": "assets/img/label/jubal-banks.webp",
@@ -3297,33 +3290,7 @@
   },
   "members": [],
   "single": "Cannot But Speak",
-  "releases": [
-    {
-      "catalog": "163FR-160",
-      "title": "Cannot But Speak",
-      "billing": "Emmanuel Darko",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/emmanuel-darko.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/cannot-but-speak-163FR-160.mp3"
-      },
-      "duration": "3:27"
-    },
-    {
-      "catalog": "163FR-160",
-      "title": "Cannot But Speak (Remix)",
-      "billing": "Emmanuel Darko",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/emmanuel-darko.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:17"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3345,33 +3312,7 @@
   },
   "members": [],
   "single": "Girded With Strength",
-  "releases": [
-    {
-      "catalog": "163FR-161",
-      "title": "Girded With Strength",
-      "billing": "Rebekah Acheampong",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/rebekah-acheampong.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/girded-with-strength-163FR-161.mp3"
-      },
-      "duration": "3:10"
-    },
-    {
-      "catalog": "163FR-161",
-      "title": "Girded With Strength (Remix)",
-      "billing": "Rebekah Acheampong",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/rebekah-acheampong.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:04"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3393,33 +3334,7 @@
   },
   "members": [],
   "single": "Hammer and Fire",
-  "releases": [
-    {
-      "catalog": "163FR-162",
-      "title": "Hammer and Fire",
-      "billing": "Thaddeus Onyema",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/thaddeus-onyema.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/hammer-and-fire-163FR-162.mp3"
-      },
-      "duration": "3:51"
-    },
-    {
-      "catalog": "163FR-162",
-      "title": "Hammer and Fire (Remix)",
-      "billing": "Thaddeus Onyema",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/thaddeus-onyema.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:11"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3441,33 +3356,7 @@
   },
   "members": [],
   "single": "God of My Life",
-  "releases": [
-    {
-      "catalog": "163FR-163",
-      "title": "God of My Life",
-      "billing": "Zipporah Nwankwo",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/zipporah-nwankwo.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/god-of-my-life-163FR-163.mp3"
-      },
-      "duration": "4:38"
-    },
-    {
-      "catalog": "163FR-163",
-      "title": "God of My Life (Remix)",
-      "billing": "Zipporah Nwankwo",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/zipporah-nwankwo.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "4:08"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3489,33 +3378,7 @@
   },
   "members": [],
   "single": "Shadow of Thy Wings",
-  "releases": [
-    {
-      "catalog": "163FR-164",
-      "title": "Shadow of Thy Wings",
-      "billing": "Bartholomew Quarshie",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/bartholomew-quarshie.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/shadow-of-thy-wings-163FR-164.mp3"
-      },
-      "duration": "4:26"
-    },
-    {
-      "catalog": "163FR-164",
-      "title": "Shadow of Thy Wings (Remix)",
-      "billing": "Bartholomew Quarshie",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/bartholomew-quarshie.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "4:23"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3537,33 +3400,7 @@
   },
   "members": [],
   "single": "Teach Them Diligently",
-  "releases": [
-    {
-      "catalog": "163FR-165",
-      "title": "Teach Them Diligently",
-      "billing": "The Adebayo Family",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/the-adebayo-family.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/teach-them-diligently-163FR-165.mp3"
-      },
-      "duration": "4:02"
-    },
-    {
-      "catalog": "163FR-165",
-      "title": "Teach Them Diligently (Remix)",
-      "billing": "The Adebayo Family",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/the-adebayo-family.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "4:04"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3585,33 +3422,7 @@
   },
   "members": [],
   "single": "Never Slumbers",
-  "releases": [
-    {
-      "catalog": "163FR-166",
-      "title": "Never Slumbers",
-      "billing": "Evangeline Boateng",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/evangeline-boateng.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/never-slumbers-163FR-166.mp3"
-      },
-      "duration": "4:29"
-    },
-    {
-      "catalog": "163FR-166",
-      "title": "Never Slumbers (Remix)",
-      "billing": "Evangeline Boateng",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/evangeline-boateng.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "4:17"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3633,33 +3444,7 @@
   },
   "members": [],
   "single": "Kept the Faith",
-  "releases": [
-    {
-      "catalog": "163FR-167",
-      "title": "Kept the Faith",
-      "billing": "Hezekiah Frimpong",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/hezekiah-frimpong.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/kept-the-faith-163FR-167.mp3"
-      },
-      "duration": "4:09"
-    },
-    {
-      "catalog": "163FR-167",
-      "title": "Kept the Faith (Remix)",
-      "billing": "Hezekiah Frimpong",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/hezekiah-frimpong.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "4:30"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3681,33 +3466,7 @@
   },
   "members": [],
   "single": "Like Many Waters",
-  "releases": [
-    {
-      "catalog": "163FR-168",
-      "title": "Like Many Waters",
-      "billing": "The Riverbend Choir",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/the-riverbend-choir.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/like-many-waters-163FR-168.mp3"
-      },
-      "duration": "3:40"
-    },
-    {
-      "catalog": "163FR-168",
-      "title": "Like Many Waters (Remix)",
-      "billing": "The Riverbend Choir",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/the-riverbend-choir.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:04"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3729,33 +3488,7 @@
   },
   "members": [],
   "single": "Gone Up With a Shout",
-  "releases": [
-    {
-      "catalog": "163FR-169",
-      "title": "Gone Up With a Shout",
-      "billing": "Triumphant Voices",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/triumphant-voices.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/gone-up-with-a-shout-163FR-169.mp3"
-      },
-      "duration": "3:16"
-    },
-    {
-      "catalog": "163FR-169",
-      "title": "Gone Up With a Shout (Remix)",
-      "billing": "Triumphant Voices",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/triumphant-voices.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:27"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3777,33 +3510,7 @@
   },
   "members": [],
   "single": "In Everything, Give Thanks",
-  "releases": [
-    {
-      "catalog": "163FR-170",
-      "title": "In Everything, Give Thanks",
-      "billing": "Phoebe Marchand",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/phoebe-marchand.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/in-everything-give-thanks-163FR-170.mp3"
-      },
-      "duration": "3:06"
-    },
-    {
-      "catalog": "163FR-170",
-      "title": "In Everything, Give Thanks (Remix)",
-      "billing": "Phoebe Marchand",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/phoebe-marchand.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:09"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3825,33 +3532,7 @@
   },
   "members": [],
   "single": "In Thy Light",
-  "releases": [
-    {
-      "catalog": "163FR-171",
-      "title": "In Thy Light",
-      "billing": "Caspian Holt",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/caspian-holt.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/in-thy-light-163FR-171.mp3"
-      },
-      "duration": "3:33"
-    },
-    {
-      "catalog": "163FR-171",
-      "title": "In Thy Light (Remix)",
-      "billing": "Caspian Holt",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/caspian-holt.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:13"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3873,33 +3554,7 @@
   },
   "members": [],
   "single": "Mourning Into Dancing",
-  "releases": [
-    {
-      "catalog": "163FR-172",
-      "title": "Mourning Into Dancing",
-      "billing": "Funmi Balogun",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/funmi-balogun.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/mourning-into-dancing-163FR-172.mp3"
-      },
-      "duration": "2:45"
-    },
-    {
-      "catalog": "163FR-172",
-      "title": "Mourning Into Dancing (Remix)",
-      "billing": "Funmi Balogun",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/funmi-balogun.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "2:42"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3921,33 +3576,7 @@
   },
   "members": [],
   "single": "All Nations Come",
-  "releases": [
-    {
-      "catalog": "163FR-173",
-      "title": "All Nations Come",
-      "billing": "Sipho Dlamini",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/sipho-dlamini.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/all-nations-come-163FR-173.mp3"
-      },
-      "duration": "4:27"
-    },
-    {
-      "catalog": "163FR-173",
-      "title": "All Nations Come (Remix)",
-      "billing": "Sipho Dlamini",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/sipho-dlamini.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:49"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -3969,33 +3598,7 @@
   },
   "members": [],
   "single": "Full of Power",
-  "releases": [
-    {
-      "catalog": "163FR-174",
-      "title": "Full of Power",
-      "billing": "Esperanza Quintero",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/esperanza-quintero.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/full-of-power-163FR-174.mp3"
-      },
-      "duration": "2:23"
-    },
-    {
-      "catalog": "163FR-174",
-      "title": "Full of Power (Remix)",
-      "billing": "Esperanza Quintero",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/esperanza-quintero.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "2:33"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4017,33 +3620,7 @@
   },
   "members": [],
   "single": "Known of Mine",
-  "releases": [
-    {
-      "catalog": "163FR-175",
-      "title": "Known of Mine",
-      "billing": "Wade Tillman",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/wade-tillman.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/known-of-mine-163FR-175.mp3"
-      },
-      "duration": "3:28"
-    },
-    {
-      "catalog": "163FR-175",
-      "title": "Known of Mine (Remix)",
-      "billing": "Wade Tillman",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/wade-tillman.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:16"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4065,33 +3642,7 @@
   },
   "members": [],
   "single": "Voice of Melody",
-  "releases": [
-    {
-      "catalog": "163FR-176",
-      "title": "Voice of Melody",
-      "billing": "Odell Harrington",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/odell-harrington.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/voice-of-melody-163FR-176.mp3"
-      },
-      "duration": "4:17"
-    },
-    {
-      "catalog": "163FR-176",
-      "title": "Voice of Melody (Remix)",
-      "billing": "Odell Harrington",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/odell-harrington.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "5:00"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4113,33 +3664,7 @@
   },
   "members": [],
   "single": "Night Watches",
-  "releases": [
-    {
-      "catalog": "163FR-177",
-      "title": "Night Watches",
-      "billing": "Noor El-Amin",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/noor-el-amin.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/night-watches-163FR-177.mp3"
-      },
-      "duration": "3:56"
-    },
-    {
-      "catalog": "163FR-177",
-      "title": "Night Watches (Remix)",
-      "billing": "Noor El-Amin",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/noor-el-amin.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:47"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4161,33 +3686,7 @@
   },
   "members": [],
   "single": "Arise, Shine",
-  "releases": [
-    {
-      "catalog": "163FR-178",
-      "title": "Arise, Shine",
-      "billing": "The Static Bloom",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/the-static-bloom.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/arise-shine-163FR-178.mp3"
-      },
-      "duration": "4:14"
-    },
-    {
-      "catalog": "163FR-178",
-      "title": "Arise, Shine (Remix)",
-      "billing": "The Static Bloom",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/the-static-bloom.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "4:37"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4209,33 +3708,7 @@
   },
   "members": [],
   "single": "Healing in His Wings",
-  "releases": [
-    {
-      "catalog": "163FR-179",
-      "title": "Healing in His Wings",
-      "billing": "Asa Lindqvist",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/asa-lindqvist.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/healing-in-his-wings-163FR-179.mp3"
-      },
-      "duration": "3:53"
-    },
-    {
-      "catalog": "163FR-179",
-      "title": "Healing in His Wings (Remix)",
-      "billing": "Asa Lindqvist",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/asa-lindqvist.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:54"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4257,33 +3730,7 @@
   },
   "members": [],
   "single": "Strengthen My Hands",
-  "releases": [
-    {
-      "catalog": "163FR-180",
-      "title": "Strengthen My Hands",
-      "billing": "Nehemiah Agyeman",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/nehemiah-agyeman.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/strengthen-my-hands-163FR-180.mp3"
-      },
-      "duration": "2:46"
-    },
-    {
-      "catalog": "163FR-180",
-      "title": "Strengthen My Hands (Remix)",
-      "billing": "Nehemiah Agyeman",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/nehemiah-agyeman.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "2:52"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4305,33 +3752,7 @@
   },
   "members": [],
   "single": "I Shall Arise",
-  "releases": [
-    {
-      "catalog": "163FR-181",
-      "title": "I Shall Arise",
-      "billing": "Khadijah Jalloh",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/khadijah-jalloh.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/i-shall-arise-163FR-181.mp3"
-      },
-      "duration": "2:42"
-    },
-    {
-      "catalog": "163FR-181",
-      "title": "I Shall Arise (Remix)",
-      "billing": "Khadijah Jalloh",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/khadijah-jalloh.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "2:41"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4353,33 +3774,7 @@
   },
   "members": [],
   "single": "Shall Not Depart",
-  "releases": [
-    {
-      "catalog": "163FR-182",
-      "title": "Shall Not Depart",
-      "billing": "Delia Falana",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/delia-falana.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/shall-not-depart-163FR-182.mp3"
-      },
-      "duration": "3:48"
-    },
-    {
-      "catalog": "163FR-182",
-      "title": "Shall Not Depart (Remix)",
-      "billing": "Delia Falana",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/delia-falana.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:58"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4401,33 +3796,7 @@
   },
   "members": [],
   "single": "So Have I Loved You",
-  "releases": [
-    {
-      "catalog": "163FR-183",
-      "title": "So Have I Loved You",
-      "billing": "Solomon Adeleke",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/solomon-adeleke.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/so-have-i-loved-you-163FR-183.mp3"
-      },
-      "duration": "3:35"
-    },
-    {
-      "catalog": "163FR-183",
-      "title": "So Have I Loved You (Remix)",
-      "billing": "Solomon Adeleke",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/solomon-adeleke.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:58"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4449,33 +3818,7 @@
   },
   "members": [],
   "single": "Wisdom From Above",
-  "releases": [
-    {
-      "catalog": "163FR-184",
-      "title": "Wisdom From Above",
-      "billing": "Prudence Nyarko",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/prudence-nyarko.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/wisdom-from-above-163FR-184.mp3"
-      },
-      "duration": "3:58"
-    },
-    {
-      "catalog": "163FR-184",
-      "title": "Wisdom From Above (Remix)",
-      "billing": "Prudence Nyarko",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/prudence-nyarko.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "4:02"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4497,33 +3840,7 @@
   },
   "members": [],
   "single": "One Generation to Another",
-  "releases": [
-    {
-      "catalog": "163FR-185",
-      "title": "One Generation to Another",
-      "billing": "The Mwangi Family",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/the-mwangi-family.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/one-generation-to-another-163FR-185.mp3"
-      },
-      "duration": "3:46"
-    },
-    {
-      "catalog": "163FR-185",
-      "title": "One Generation to Another (Remix)",
-      "billing": "The Mwangi Family",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/the-mwangi-family.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:54"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4545,33 +3862,7 @@
   },
   "members": [],
   "single": "In Quietness",
-  "releases": [
-    {
-      "catalog": "163FR-186",
-      "title": "In Quietness",
-      "billing": "Abigail Tembo",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/abigail-tembo.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/in-quietness-163FR-186.mp3"
-      },
-      "duration": "4:30"
-    },
-    {
-      "catalog": "163FR-186",
-      "title": "In Quietness (Remix)",
-      "billing": "Abigail Tembo",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/abigail-tembo.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "4:38"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4593,33 +3884,7 @@
   },
   "members": [],
   "single": "One Sound",
-  "releases": [
-    {
-      "catalog": "163FR-187",
-      "title": "One Sound",
-      "billing": "The Goshen Choir",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/the-goshen-choir.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/one-sound-163FR-187.mp3"
-      },
-      "duration": "3:50"
-    },
-    {
-      "catalog": "163FR-187",
-      "title": "One Sound (Remix)",
-      "billing": "The Goshen Choir",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/the-goshen-choir.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:34"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4641,33 +3906,7 @@
   },
   "members": [],
   "single": "Songs of Deliverance",
-  "releases": [
-    {
-      "catalog": "163FR-188",
-      "title": "Songs of Deliverance",
-      "billing": "Sounds of Deliverance",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/sounds-of-deliverance.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/songs-of-deliverance-163FR-188.mp3"
-      },
-      "duration": "3:01"
-    },
-    {
-      "catalog": "163FR-188",
-      "title": "Songs of Deliverance (Remix)",
-      "billing": "Sounds of Deliverance",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/sounds-of-deliverance.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:17"
-    }
-  ]
+  "releases": []
 }
 ,
 {
@@ -4689,74 +3928,48 @@
   },
   "members": [],
   "single": "Sun of Righteousness",
-  "releases": [
-    {
-      "catalog": "163FR-189",
-      "title": "Sun of Righteousness",
-      "billing": "Isabela Quintana",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/isabela-quintana.webp",
-      "note": null,
-      "play": {
-        "state": "playable",
-        "src": "assets/audio/wave-d/sun-of-righteousness-163FR-189.mp3"
-      },
-      "duration": "4:14"
-    },
-    {
-      "catalog": "163FR-189",
-      "title": "Sun of Righteousness (Remix)",
-      "billing": "Isabela Quintana",
-      "kind": "Single · 1 track",
-      "art": "assets/img/label/isabela-quintana.webp",
-      "note": null,
-      "play": {
-        "state": "notyet"
-      },
-      "duration": "3:57"
-    }
-  ]
+  "releases": []
 }
 , {"slug": "emil-verhoeven", "name": "Emil Verhoeven", "catalog": "163FR-190", "lane": "Pop — bright tenor; Dutch-pop sheen, handclap choruses, synth-brass stabs", "portrait": "assets/img/label/emil-verhoeven.webp", "focus": "50% 9.5%",
-  "cine": "assets/cine/emil-verhoeven.mp4", "bio": "Emil Verhoeven is an artist signed to 16:3 Faith Records — Amsterdam pop craft pointed at heaven. Bright tenor; Dutch-pop sheen, handclap choruses, synth-brass stabs.", "identity": "Bright-pop vocalist signed to 16:3 Faith Records — Amsterdam pop craft pointed at heaven.", "story": "Everything is engineered joy — choruses built like clockwork, every clap placed, every stab on time — and the craft is the offering: praise with its sleeves rolled up and its timing perfect. Creation itself keeps the beat: the floods clap, the hills answer joyful together; the whole world is a percussion section for a new song.", "sound": "Bright pop worship, 104 BPM, bright male tenor lead vocal, handclap choruses, synth-brass stabs, clean electric piano, tight pop drums, gang vocal answers on the final hook, joyful and polished, beautiful soulful sung hook, intensity from bounce and brightness, never shouting.", "scripture": {"ref": "Psalm 98:8", "text": "Let the floods clap their hands: let the hills be joyful together", "translation": "KJV"}, "members": [], "single": "Floods Clap Their Hands", "releases": [{"catalog": "163FR-190", "title": "Floods Clap Their Hands", "billing": "Emil Verhoeven", "kind": "Single · 1 track", "art": "assets/img/label/emil-verhoeven.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/floods-clap-their-hands-163FR-190.mp3"}, "duration": "2:54"}, {"catalog": "163FR-190", "title": "Floods Clap Their Hands (Remix)", "billing": "Emil Verhoeven", "kind": "Single · 1 track", "art": "assets/img/label/emil-verhoeven.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:01"}]}, {"slug": "zainab-bello", "name": "Zainab Bello", "catalog": "163FR-191", "lane": "Afrobeats / Amapiano — golden alto; Hausa-English praise-pop, talking-drum bounce, layered female harmonies", "portrait": "assets/img/label/zainab-bello.webp", "focus": "50% 5.5%",
-  "cine": "assets/cine/zainab-bello.mp4", "bio": "Zainab Bello is an artist signed to 16:3 Faith Records — Northern Nigerian praise with pop polish. Golden alto; Hausa-English praise-pop, talking-drum bounce, layered female harmonies.", "identity": "Praise-pop vocalist signed to 16:3 Faith Records — Northern Nigerian praise with pop polish.", "story": "The harmonies are her own voice stacked into a sisterhood — she sings lead and answers herself in layers until one woman sounds like a courtyard of women praising. The groove never rushes her; the talking drum bounces and she floats golden over the top of it. The call goes out to all lands at once: the joyful noise is not local.", "sound": "Afrobeats amapiano praise-pop, 102 BPM, golden female alto lead vocal, Hausa-English praise lines, talking drum bounce, log drum pulse, layered female harmonies stacking the hook wider each time, soft piano chords, call and response with her own harmonies, beautiful soulful sung hook, intensity from groove and density, never shouting.", "scripture": {"ref": "Psalm 100:1", "text": "Make a joyful noise unto the Lord, all ye lands", "translation": "KJV"}, "members": [], "single": "All Ye Lands", "releases": [{"catalog": "163FR-191", "title": "All Ye Lands", "billing": "Zainab Bello", "kind": "Single · 1 track", "art": "assets/img/label/zainab-bello.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/all-ye-lands-163FR-191.mp3"}, "duration": "3:18"}, {"catalog": "163FR-191", "title": "All Ye Lands (Remix)", "billing": "Zainab Bello", "kind": "Single · 1 track", "art": "assets/img/label/zainab-bello.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:07"}]}, {"slug": "rafael-cabrera", "name": "Rafael Cabrera", "catalog": "163FR-192", "lane": "Latin / Reggaetón — rasp-baritone reggaetón MC; dembow pressure, sung coro with grit kept musical", "portrait": "assets/img/label/rafael-cabrera.webp", "focus": "50% 8%",
-  "cine": "assets/cine/rafael-cabrera.mp4", "bio": "Rafael Cabrera is an artist signed to 16:3 Faith Records — Barrio reggaetón with a preacher's urgency. Rasp-baritone reggaetón MC; dembow pressure, sung coro with grit kept musical.", "identity": "Rasp-baritone reggaetón MC, signed to 16:3 Faith Records — Barrio reggaetón with a preacher's urgency.", "story": "The corner preacher of the hard Latin lane — his verses are street sermons at dembow speed and his coro carries the grit of the block without ever losing the melody. No shame in the gospel on the street where he lives.", "sound": "Hard reggaeton barrio praise, 96 BPM, rasp-baritone male reggaeton MC, dembow pressure played front and aggressive, rapid Spanish-led rap verses with English fire, sung coro with grit kept musical, heavy low end, intensity from dembow attack and flow density, never shouting.", "scripture": {"ref": "Romans 1:16", "text": "For I am not ashamed of the gospel of Christ", "translation": "KJV"}, "members": [], "single": "Not Ashamed", "releases": [{"catalog": "163FR-192", "title": "Not Ashamed", "billing": "Rafael Cabrera", "kind": "Single · 1 track", "art": "assets/img/label/rafael-cabrera.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/not-ashamed-163FR-192.mp3"}, "duration": "2:35"}, {"catalog": "163FR-192", "title": "Not Ashamed (Remix)", "billing": "Rafael Cabrera", "kind": "Single · 1 track", "art": "assets/img/label/rafael-cabrera.webp", "note": null, "play": {"state": "notyet"}, "duration": "2:37"}]}, {"slug": "camila-serrano", "name": "Camila Serrano", "catalog": "163FR-193", "lane": "Latin / Reggaetón — velvet mezzo; bachata-guitar worship, intimate doubles, reggaetón restraint", "portrait": "assets/img/label/camila-serrano.webp", "focus": "50% 12%",
-  "cine": "assets/cine/camila-serrano.mp4", "bio": "Camila Serrano is an artist signed to 16:3 Faith Records — Bachata tenderness over a dembow heartbeat. Velvet mezzo; bachata-guitar worship, intimate doubles, reggaetón restraint.", "identity": "Velvet mezzo singer, signed to 16:3 Faith Records — Bachata tenderness over a dembow heartbeat.", "story": "The tender counterweight to the label's hard Latin lane — where the hard lane preaches at the block, Camila sings close to one heart at a time, the dembow kept to a heartbeat under the guitar. Loved with an everlasting love, drawn by lovingkindness.", "sound": "Velvet Latin soul worship, 76 BPM, warm female mezzo lead vocal, bachata guitar figures over a soft dembow heartbeat, intimate doubled vocals close to the ear, lush string swells, tender sung verses in Spanish and English, intensity from closeness and texture, never belting.", "scripture": {"ref": "Jeremiah 31:3", "text": "The Lord hath appeared of old unto me, saying, Yea, I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee.", "translation": "KJV"}, "members": [], "single": "Everlasting Love", "releases": [{"catalog": "163FR-193", "title": "Everlasting Love", "billing": "Camila Serrano", "kind": "Single · 1 track", "art": "assets/img/label/camila-serrano.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/everlasting-love-163FR-193.mp3"}, "duration": "4:02"}, {"catalog": "163FR-193", "title": "Everlasting Love (Remix)", "billing": "Camila Serrano", "kind": "Single · 1 track", "art": "assets/img/label/camila-serrano.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:14"}]}, {"slug": "june-abernathy", "name": "June Abernathy", "catalog": "163FR-194", "lane": "Country / Folk — elder alto storyteller; parlor piano and fiddle, front-porch harmonies sung from memory", "portrait": "assets/img/label/june-abernathy.webp", "focus": "50% 3%", "cine": "assets/cine/june-abernathy.mp4", "bio": "June Abernathy is an artist signed to 16:3 Faith Records — Eighty years of faith, told like kitchen-table stories. Elder alto storyteller; parlor piano and fiddle, front-porch harmonies sung from memory.", "identity": "Elder alto storyteller, signed to 16:3 Faith Records — Eighty years of faith, told like kitchen-table stories.", "story": "Not a worship elder at the organ — June is a kitchen-table witness; her songs are stories set down like dishes for the next generation, her testimony verse spoken plain at the table. The wonders of God are not hidden from the children.", "sound": "Country folk testimony ballad, 72 BPM, elder female alto storyteller lead vocal, parlor piano and fiddle, front-porch harmony answers, one spoken kitchen-table testimony verse delivered plain and unhurried, warm acoustic room sound, intensity from memory and stillness, never shouting.", "scripture": {"ref": "Psalm 78:4", "text": "We will not hide them from their children", "translation": "KJV"}, "members": [], "single": "Tell the Children", "releases": [{"catalog": "163FR-194", "title": "Tell the Children", "billing": "June Abernathy", "kind": "Single · 1 track", "art": "assets/img/label/june-abernathy.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/tell-the-children-163FR-194.mp3"}, "duration": "3:43"}, {"catalog": "163FR-194", "title": "Tell the Children (Remix)", "billing": "June Abernathy", "kind": "Single · 1 track", "art": "assets/img/label/june-abernathy.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:39"}, {"catalog": "163FR-194", "title": "Eighty Years at the Table", "album": "eighty-years-at-the-table", "billing": "June Abernathy", "kind": "Album · \"Eighty Years at the Table\"", "art": "assets/img/label/june-abernathy.webp", "note": null, "play": {"state": "notyet", "src": null}, "tracks": [{"n": 1, "title": "Eighty Years at the Table", "album": "eighty-years-at-the-table", "anchor": "Deuteronomy 4:9", "producer": "Rosin & Ivory"}, {"n": 2, "title": "Tell the Children", "album": "eighty-years-at-the-table", "anchor": "Psalm 78:4", "producer": "Rosin & Ivory", "note": "her placed debut — also released as the single above"}, {"n": 3, "title": "Multitude of Years", "album": "eighty-years-at-the-table", "anchor": "Job 32:7", "producer": "Rosin & Ivory", "feature": "Lorene Calloway"}, {"n": 4, "title": "The Field That Wouldn't Rain", "album": "eighty-years-at-the-table", "anchor": "James 5:18", "producer": "Rosin & Ivory"}, {"n": 5, "title": "The Night Shineth as the Day", "album": "eighty-years-at-the-table", "anchor": "Psalm 139:12", "producer": "Rosin & Ivory", "feature": "Garrett Mercer"}, {"n": 6, "title": "The Little Hills Rejoice", "album": "eighty-years-at-the-table", "anchor": "Psalm 65:12", "producer": "Rosin & Ivory", "feature": "Wyatt Pruitt"}, {"n": 7, "title": "Loved the Habitation", "album": "eighty-years-at-the-table", "anchor": "Psalm 26:8", "producer": "Rosin & Ivory", "feature": "Ida Pennington"}, {"n": 8, "title": "Born for Adversity", "album": "eighty-years-at-the-table", "anchor": "Proverbs 17:17", "producer": "Rosin & Ivory", "feature": "Beau & Daisy Larkin"}, {"n": 9, "title": "Unto Children's Children", "album": "eighty-years-at-the-table", "anchor": "Psalm 103:17", "producer": "Rosin & Ivory"}, {"n": 10, "title": "Written in Heaven", "album": "eighty-years-at-the-table", "anchor": "Luke 10:20", "producer": "Rosin & Ivory"}]}, {"catalog": "163FR-194", "title": "Eighty Years at the Table — The Remix", "album": "eighty-years-at-the-table-remix", "billing": "June Abernathy", "kind": "Album · \"Eighty Years at the Table — The Remix\"", "art": "assets/img/label/june-abernathy.webp", "note": null, "play": {"state": "notyet", "src": null}, "tracks": [{"n": 1, "title": "Eighty Years at the Table", "album": "eighty-years-at-the-table-remix", "anchor": "Deuteronomy 4:9", "producer": "Rosin & Ivory"}, {"n": 2, "title": "Tell the Children", "album": "eighty-years-at-the-table-remix", "anchor": "Psalm 78:4", "producer": "Rosin & Ivory", "note": "her placed debut — also released as the single above"}, {"n": 3, "title": "Multitude of Years", "album": "eighty-years-at-the-table-remix", "anchor": "Job 32:7", "producer": "Rosin & Ivory", "feature": "Lorene Calloway"}, {"n": 4, "title": "The Field That Wouldn't Rain", "album": "eighty-years-at-the-table-remix", "anchor": "James 5:18", "producer": "Rosin & Ivory"}, {"n": 5, "title": "The Night Shineth as the Day", "album": "eighty-years-at-the-table-remix", "anchor": "Psalm 139:12", "producer": "Rosin & Ivory", "feature": "Garrett Mercer"}, {"n": 6, "title": "The Little Hills Rejoice", "album": "eighty-years-at-the-table-remix", "anchor": "Psalm 65:12", "producer": "Rosin & Ivory", "feature": "Wyatt Pruitt"}, {"n": 7, "title": "Loved the Habitation", "album": "eighty-years-at-the-table-remix", "anchor": "Psalm 26:8", "producer": "Rosin & Ivory", "feature": "Ida Pennington"}, {"n": 8, "title": "Born for Adversity", "album": "eighty-years-at-the-table-remix", "anchor": "Proverbs 17:17", "producer": "Rosin & Ivory", "feature": "Beau & Daisy Larkin"}, {"n": 9, "title": "Unto Children's Children", "album": "eighty-years-at-the-table-remix", "anchor": "Psalm 103:17", "producer": "Rosin & Ivory"}, {"n": 10, "title": "Written in Heaven", "album": "eighty-years-at-the-table-remix", "anchor": "Luke 10:20", "producer": "Rosin & Ivory"}]}]}, {"slug": "colton-briggs", "name": "Colton Briggs", "catalog": "163FR-195", "lane": "Country / Folk — young tenor twang; banjo-led praise, boot-stomp choruses", "portrait": "assets/img/label/colton-briggs.webp", "focus": "50% 0%",
-  "cine": "assets/cine/colton-briggs.mp4", "bio": "Colton Briggs is an artist signed to 16:3 Faith Records — A farm kid's faith at full volume. Young tenor twang; banjo-led praise, boot-stomp choruses.", "identity": "Young tenor with a farm-bred twang, signed to 16:3 Faith Records — A farm kid's faith at full volume.", "story": "The young end of the label's country lane — where June Abernathy tells the stories, Colton is living the first chapters out loud; his faith is morning-early, full-volume, and unembarrassed. Remember the Creator while the years are strong.", "sound": "Young country praise, 98 BPM, bright young male tenor lead vocal with twang, banjo-led drive, boot-stomp chorus, fiddle runs and handclaps, full-volume sung hooks, one firm spoken verse over the banjo, intensity from stomp and lift, never shouting.", "scripture": {"ref": "Ecclesiastes 12:1", "text": "Remember now thy Creator in the days of thy youth", "translation": "KJV"}, "members": [], "single": "Days of Thy Youth", "releases": [{"catalog": "163FR-195", "title": "Days of Thy Youth", "billing": "Colton Briggs", "kind": "Single · 1 track", "art": "assets/img/label/colton-briggs.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/days-of-thy-youth-163FR-195.mp3"}, "duration": "2:52"}, {"catalog": "163FR-195", "title": "Days of Thy Youth (Remix)", "billing": "Colton Briggs", "kind": "Single · 1 track", "art": "assets/img/label/colton-briggs.webp", "note": null, "play": {"state": "notyet"}, "duration": "2:51"}]}, {"slug": "miles-okonkwo", "name": "Miles Okonkwo", "catalog": "163FR-196", "lane": "Jazz / Blues — trumpet-led crooner; muted-horn lines answering a smoke-blue baritone", "portrait": "assets/img/label/miles-okonkwo.webp", "focus": "50% 28.5%",
-  "cine": "assets/cine/miles-okonkwo.mp4", "bio": "Miles Okonkwo is an artist signed to 16:3 Faith Records — The horn and the voice taking turns testifying. Trumpet-led crooner; muted-horn lines answering a smoke-blue baritone.", "identity": "Trumpet-led crooner, signed to 16:3 Faith Records — The horn and the voice taking turns testifying.", "story": "A true double act in one man — the trumpet is not decoration, it is the second witness; where the voice stops, the horn testifies, and where the horn rests, the voice answers. The trumpet appointed for the feast, blown on time.", "sound": "Jazz blues worship, 82 BPM, smoke-blue male baritone crooner lead vocal, muted trumpet lines answering the voice phrase for phrase, brushed drums, upright bass, late-night piano chords, sung verses with horn testimony breaks, intensity from smoke and space, never shouting.", "scripture": {"ref": "Psalm 81:3", "text": "Blow up the trumpet in the new moon", "translation": "KJV"}, "members": [], "single": "Trumpet in the New Moon", "releases": [{"catalog": "163FR-196", "title": "Trumpet in the New Moon", "billing": "Miles Okonkwo", "kind": "Single · 1 track", "art": "assets/img/label/miles-okonkwo.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/trumpet-in-the-new-moon-163FR-196.mp3"}, "duration": "4:21"}, {"catalog": "163FR-196", "title": "Trumpet in the New Moon (Remix)", "billing": "Miles Okonkwo", "kind": "Single · 1 track", "art": "assets/img/label/miles-okonkwo.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:18"}]}, {"slug": "sable-iwu", "name": "Sable Iwu", "catalog": "163FR-197", "lane": "Lo-Fi / Ambient — feather alto; cassette-warm loops, whispered doubles, rain-on-window textures", "portrait": "assets/img/label/sable-iwu.webp", "focus": "50% 49.5%",
-  "cine": "assets/cine/sable-iwu.mp4", "bio": "Sable Iwu is an artist signed to 16:3 Faith Records — Lo-fi worship for the girls who pray with headphones on. Feather alto; cassette-warm loops, whispered doubles, rain-on-window textures.", "identity": "Feather alto singer, signed to 16:3 Faith Records — Lo-fi worship for the girls who pray with headphones on.", "story": "The quietest voice on the roster by design — a headphone prayer closet in song form, built for one listener at a time at midnight. Rest found by learning of the meek and lowly One.", "sound": "Lo-fi ambient worship, 70 BPM, feather-light female alto lead vocal, cassette-warm loops, whispered doubled vocals, rain-on-window texture under felt piano, close and dry lead vocal, tender and gentle delivery, intensity from texture and closeness, never belting, never a massive chorus.", "scripture": {"ref": "Matthew 11:29", "text": "Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls.", "translation": "KJV"}, "members": [], "single": "Rest Unto Your Souls", "releases": [{"catalog": "163FR-197", "title": "Rest Unto Your Souls", "billing": "Sable Iwu", "kind": "Single · 1 track", "art": "assets/img/label/sable-iwu.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/rest-unto-your-souls-163FR-197.mp3"}, "duration": "3:51"}, {"catalog": "163FR-197", "title": "Rest Unto Your Souls (Remix)", "billing": "Sable Iwu", "kind": "Single · 1 track", "art": "assets/img/label/sable-iwu.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:42"}]}, {"slug": "the-glass-cathedral", "name": "The Glass Cathedral", "catalog": "163FR-198", "lane": "EDM / Electronic — production duo; trance-worship builds and cathedral pads under her soprano toplines", "portrait": "assets/img/label/the-glass-cathedral.webp", "focus": "50% 37.5%",
-  "cine": "assets/cine/the-glass-cathedral.mp4", "bio": "The Glass Cathedral is an artist signed to 16:3 Faith Records — Two producers building stained glass out of synths. Production duo; trance-worship builds and cathedral pads under her soprano toplines.", "identity": "Production duo, signed to 16:3 Faith Records — Two producers building stained glass out of synths.", "story": "Worship built like architecture — the synths are glass and light, and the soprano is the voice inside the building; the drops are weightless, never aggressive. God is light; broken pieces become a window when His light comes through.", "sound": "Trance worship EDM, 128 BPM, female soprano topline lead vocal, cathedral pads and stained-glass synth arpeggios, long luminous builds and weightless drops, airy doubled toplines, one soft spoken verse over the pads, intensity from light and lift, never aggressive.", "scripture": {"ref": "1 John 1:5", "text": "God is light, and in him is no darkness at all", "translation": "KJV"}, "members": [], "single": "Stained Glass", "releases": [{"catalog": "163FR-198", "title": "Stained Glass", "billing": "The Glass Cathedral", "kind": "Single · 1 track", "art": "assets/img/label/the-glass-cathedral.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/stained-glass-163FR-198.mp3"}, "duration": "5:02"}, {"catalog": "163FR-198", "title": "Stained Glass (Remix)", "billing": "The Glass Cathedral", "kind": "Single · 1 track", "art": "assets/img/label/the-glass-cathedral.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:29"}]}, {"slug": "ingrid-halvorsen", "name": "Ingrid Halvorsen", "catalog": "163FR-199", "lane": "Rock / Alternative — fjord-clear alto; atmospheric soft-rock, bowed-guitar textures (soft by packet law)", "portrait": "assets/img/label/ingrid-halvorsen.webp", "focus": "50% 21%",
-  "cine": "assets/cine/ingrid-halvorsen.mp4", "bio": "Ingrid Halvorsen is an artist signed to 16:3 Faith Records — Norwegian stillness — worship like cold light on water. Fjord-clear alto; atmospheric soft-rock, bowed-guitar textures (soft by packet law).", "identity": "Fjord-clear alto singer, signed to 16:3 Faith Records — Norwegian stillness — worship like cold light on water.", "story": "Stillness as a sound — Ingrid sings the way northern water holds light, slow and clear, with the waiting itself as the record's subject and strength. The soul waiting on God alone.", "sound": "Atmospheric soft rock worship, 74 BPM, fjord-clear female alto lead vocal, bowed-guitar textures and slow piano, distant strings like cold light on water, hushed doubled vocals, one quiet spoken verse, intensity from stillness and space, never belting, no hard guitars.", "scripture": {"ref": "Psalm 62:1", "text": "Truly my soul waiteth upon God", "translation": "KJV"}, "members": [], "single": "My Soul Waiteth", "releases": [{"catalog": "163FR-199", "title": "My Soul Waiteth", "billing": "Ingrid Halvorsen", "kind": "Single · 1 track", "art": "assets/img/label/ingrid-halvorsen.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/my-soul-waiteth-163FR-199.mp3"}, "duration": "4:03"}, {"catalog": "163FR-199", "title": "My Soul Waiteth (Remix)", "billing": "Ingrid Halvorsen", "kind": "Single · 1 track", "art": "assets/img/label/ingrid-halvorsen.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:54"}]}, {"slug": "baruch-kimaro", "name": "Baruch Kimaro", "catalog": "163FR-200", "lane": "Hip-Hop / Trap — prophetic baritone MC; Tanzanian cadence, taarab-string hooks, measured thunder", "portrait": "assets/img/label/baruch-kimaro.webp", "focus": "50% 44.5%",
-  "cine": "assets/cine/baruch-kimaro.mp4", "bio": "Baruch Kimaro is an artist signed to 16:3 Faith Records — A watchman's flow — warnings and welcomes in equal weight. Prophetic baritone MC; Tanzanian cadence, taarab-string hooks, measured thunder.", "identity": "Prophetic baritone MC signed to 16:3 Faith Records — A watchman's flow — warnings and welcomes in equal weight.", "story": "Not a street-corner evangelist turned inward or outward — Baruch is posted, not wandering; his verses are a watchman's report from the wall, half warning to the sleeping city, half welcome to everyone coming home. God sets the watchman and gives him the word; the watchman's job is to hear it and warn the house.", "sound": "Hard gospel trap, 90 BPM, prophetic male baritone rap lead, measured Tanzanian cadence, taarab string lines as the featured weapon, deep war drums, sung baritone hook sung by the same voice, choir answers under the final hook, warnings and welcomes at full conviction, beautiful soulful sung hook, intensity from density and conviction, never shouting.", "scripture": {"ref": "Ezekiel 33:7", "text": "I have set thee a watchman unto the house of Israel", "translation": "KJV"}, "members": [], "single": "Set Thee a Watchman", "releases": [{"catalog": "163FR-200", "title": "Set Thee a Watchman", "billing": "Baruch Kimaro", "kind": "Single · 1 track", "art": "assets/img/label/baruch-kimaro.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/set-thee-a-watchman-163FR-200.mp3"}, "duration": "3:35"}, {"catalog": "163FR-200", "title": "Set Thee a Watchman (Remix)", "billing": "Baruch Kimaro", "kind": "Single · 1 track", "art": "assets/img/label/baruch-kimaro.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:30"}]}, {"slug": "shania-coleman", "name": "Shania Coleman", "catalog": "163FR-201", "lane": "Hip-Hop / Trap — rapid alto flow over chipmunk-soul samples; sung-rap hybrid hooks she carries herself", "portrait": "assets/img/label/shania-coleman.webp", "focus": "50% 15%",
-  "cine": "assets/cine/shania-coleman.mp4", "bio": "Shania Coleman is an artist signed to 16:3 Faith Records — Trap-soul testimony with a producer's ear. Rapid alto flow over chipmunk-soul samples; sung-rap hybrid hooks she carries herself.", "identity": "Rapper-producer signed to 16:3 Faith Records — Trap-soul testimony with a producer's ear.", "story": "The producer's ear is her testimony — she hears mercy in loops and chops; her songs are built like tracks and preached like testimony at the same time. A heart fixed on God in the middle of the cave season: David's answer to trouble is a settled heart that sings.", "sound": "Trap-soul, 88 BPM, rapid female alto rap lead, pitched-up chipmunk-soul sample chops as the featured texture, deep trap drums, sung-rap hybrid hooks sung by the same voice, warm Rhodes under the verses, producer's-ear precision, beautiful soulful sung hook, intensity from flow and density, never shouting.", "scripture": {"ref": "Psalm 57:7", "text": "My heart is fixed, O God, my heart is fixed", "translation": "KJV"}, "members": [], "single": "My Heart Is Fixed", "releases": [{"catalog": "163FR-201", "title": "My Heart Is Fixed", "billing": "Shania Coleman", "kind": "Single · 1 track", "art": "assets/img/label/shania-coleman.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/my-heart-is-fixed-163FR-201.mp3"}, "duration": "2:36"}, {"catalog": "163FR-201", "title": "My Heart Is Fixed (Remix)", "billing": "Shania Coleman", "kind": "Single · 1 track", "art": "assets/img/label/shania-coleman.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:10"}]}, {"slug": "obed-ncube", "name": "Obed Ncube", "catalog": "163FR-202", "lane": "R&B / Neo-Soul — honeyed tenor; guitar-soul warmth, feather vibrato, doubled hooks", "portrait": "assets/img/label/obed-ncube.webp", "focus": "50% 2%",
-  "cine": "assets/cine/obed-ncube.mp4", "bio": "Obed Ncube is an artist signed to 16:3 Faith Records — Zimbabwean guitar-soul in the ZERO register. Honeyed tenor; guitar-soul warmth, feather vibrato, doubled hooks.", "identity": "Guitar-soul vocalist signed to 16:3 Faith Records — Zimbabwean guitar-soul in the ZERO register.", "story": "The ZERO register with a guitar in it — his tenderness is plucked, not padded; every song is a man, a guitar, and a mercy too gentle to break what it heals. The Servant's gentleness: He does not break the bruised reed or quench the smoking flax.", "sound": "Neo-soul guitar ballad, 72 BPM, light honeyed male pop tenor lead, tender delivery, gentle vibrato, heavy vocal doubling on the hooks, fingerpicked acoustic guitar as the featured instrument, warm Rhodes, soft brushed drums, close dry intimate mix, intensity from texture and density, never belting.", "scripture": {"ref": "Isaiah 42:3", "text": "A bruised reed shall he not break, and the smoking flax shall he not quench", "translation": "KJV"}, "members": [], "single": "Bruised Reed", "releases": [{"catalog": "163FR-202", "title": "Bruised Reed", "billing": "Obed Ncube", "kind": "Single · 1 track", "art": "assets/img/label/obed-ncube.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/bruised-reed-163FR-202.mp3"}, "duration": "3:55"}, {"catalog": "163FR-202", "title": "Bruised Reed (Remix)", "billing": "Obed Ncube", "kind": "Single · 1 track", "art": "assets/img/label/obed-ncube.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:55"}]}, {"slug": "tirzah-ben-david", "name": "Tirzah Ben-David", "catalog": "163FR-203", "lane": "R&B / Neo-Soul — desert-honey alto; oud-tinged neo-soul, slow-bloom runs", "portrait": "assets/img/label/tirzah-ben-david.webp", "focus": "50% 27.5%",
-  "cine": "assets/cine/tirzah-ben-david.mp4", "bio": "Tirzah Ben-David is an artist signed to 16:3 Faith Records — Jerusalem soul — ancient timbres, modern ache. Desert-honey alto; oud-tinged neo-soul, slow-bloom runs.", "identity": "Neo-soul vocalist signed to 16:3 Faith Records — Jerusalem soul — ancient timbres, modern ache.", "story": "The ancient world is her instrument — oud, stone, dust and dawn — and the ache is entirely present-tense; she sings old promises to a modern heart. The Beloved looks at his bride and calls her beautiful as Tirzah, comely as Jerusalem.", "sound": "Desert neo-soul ballad, 74 BPM, desert-honey female alto lead, oud lines as the featured instrument, warm Rhodes and soft pads, slow-bloom vocal runs, brushed drums low, ancient timbres with a modern ache, beautiful soulful sung hook, intensity from texture and ache, never belting.", "scripture": {"ref": "Song of Solomon 6:4", "text": "Thou art beautiful, O my love, as Tirzah, comely as Jerusalem", "translation": "KJV"}, "members": [], "single": "Comely as Jerusalem", "releases": [{"catalog": "163FR-203", "title": "Comely as Jerusalem", "billing": "Tirzah Ben-David", "kind": "Single · 1 track", "art": "assets/img/label/tirzah-ben-david.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/comely-as-jerusalem-163FR-203.mp3"}, "duration": "4:53"}, {"catalog": "163FR-203", "title": "Comely as Jerusalem (Remix)", "billing": "Tirzah Ben-David", "kind": "Single · 1 track", "art": "assets/img/label/tirzah-ben-david.webp", "note": null, "play": {"state": "notyet"}, "duration": "5:06"}]}, {"slug": "the-kamau-family", "name": "The Kamau Family", "catalog": "163FR-204", "lane": "Worship — kenyan five-voice family band; mother leads, children on harmony (never solo leads)", "portrait": "assets/img/label/the-kamau-family.webp", "focus": "45.5% 50%",
-  "cine": "assets/cine/the-kamau-family.mp4", "bio": "The Kamau Family is an artist signed to 16:3 Faith Records — The family band as the first church. Kenyan five-voice family band; mother leads, children on harmony (never solo leads).", "identity": "Family worship band signed to 16:3 Faith Records — The family band as the first church.", "story": "Not a choir and not a soloist with backing — one blood, one sound; the lead law is the identity. The telling must not stop with one generation: tell your children, and let them tell theirs.", "sound": "Family worship ballad, 76 BPM, warm female lead vocal with acoustic guitar, mother singing lead, father and children on blood harmony only and never solo, acoustic guitar as the featured instrument, soft piano, gentle brushed drums, home-room warmth, beautiful soulful sung hook, intensity from harmony density and closeness, never shouting.", "scripture": {"ref": "Joel 1:3", "text": "Tell ye your children of it, and let your children tell their children", "translation": "KJV"}, "members": [], "single": "Tell Ye Your Children", "releases": [{"catalog": "163FR-204", "title": "Tell Ye Your Children", "billing": "The Kamau Family", "kind": "Single · 1 track", "art": "assets/img/label/the-kamau-family.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/tell-ye-your-children-163FR-204.mp3"}, "duration": "3:50"}, {"catalog": "163FR-204", "title": "Tell Ye Your Children (Remix)", "billing": "The Kamau Family", "kind": "Single · 1 track", "art": "assets/img/label/the-kamau-family.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:53"}]}, {"slug": "elisheva-rahal", "name": "Elisheva Rahal", "catalog": "163FR-205", "lane": "Worship — crystal soprano; Hebrew-English worship, harp-led arrangements, weightless top notes", "portrait": "assets/img/label/elisheva-rahal.webp", "focus": "50% 11.5%",
-  "cine": "assets/cine/elisheva-rahal.mp4", "bio": "Elisheva Rahal is an artist signed to 16:3 Faith Records — Worship in two tongues, one flame. Crystal soprano; Hebrew-English worship, harp-led arrangements, weightless top notes.", "identity": "Worship vocalist signed to 16:3 Faith Records — Worship in two tongues, one flame.", "story": "Two tongues, one flame — the Hebrew phrases are carried inside English lines the way a flame sits inside a lamp, never as decoration and never translated on the record. Thanksgiving is sung, and it is sung upon the harp.", "sound": "Harp-led worship ballad, 70 BPM, crystal female soprano lead, weightless top notes, gentle vibrato, light vocal doubling, harp arpeggios as the featured instrument, soft piano and warm pads, Hebrew and English sung lines woven together, intensity from texture and stillness, never belting.", "scripture": {"ref": "Psalm 147:7", "text": "sing praise upon the harp unto our God", "translation": "KJV"}, "members": [], "single": "Upon the Harp", "releases": [{"catalog": "163FR-205", "title": "Upon the Harp", "billing": "Elisheva Rahal", "kind": "Single · 1 track", "art": "assets/img/label/elisheva-rahal.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/upon-the-harp-163FR-205.mp3"}, "duration": "4:43"}, {"catalog": "163FR-205", "title": "Upon the Harp (Remix)", "billing": "Elisheva Rahal", "kind": "Single · 1 track", "art": "assets/img/label/elisheva-rahal.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:53"}]}, {"slug": "naphtali-chirwa", "name": "Naphtali Chirwa", "catalog": "163FR-206", "lane": "Worship — malawian tenor; choir-raised phrasing, acoustic worship with choral stacks behind his lead", "portrait": "assets/img/label/naphtali-chirwa.webp", "focus": "50% 24.5%",
-  "cine": "assets/cine/naphtali-chirwa.mp4", "bio": "Naphtali Chirwa is an artist signed to 16:3 Faith Records — A choirboy grown into the lead mic, still singing with the choir. Malawian tenor; choir-raised phrasing, acoustic worship with choral stacks behind his lead.", "identity": "Worship tenor signed to 16:3 Faith Records — A choirboy grown into the lead mic, still singing with the choir.", "story": "The lead singer who never left the choir — he fronts the record the way he was raised, from inside the sound, and the choir is not his backing but his home. The watchmen lift up the voice and sing with the voice together, eye to eye.", "sound": "Acoustic worship, 80 BPM, warm male tenor lead with choir-raised phrasing, full choir stacks answering behind the lead, acoustic guitar and piano as the featured instruments, soft drums, congregation warmth, beautiful soulful sung hook, intensity from harmony density, never shouting.", "scripture": {"ref": "Isaiah 52:8", "text": "with the voice together shall they sing", "translation": "KJV"}, "members": [], "single": "Eye to Eye", "releases": [{"catalog": "163FR-206", "title": "Eye to Eye", "billing": "Naphtali Chirwa", "kind": "Single · 1 track", "art": "assets/img/label/naphtali-chirwa.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/eye-to-eye-163FR-206.mp3"}, "duration": "3:55"}, {"catalog": "163FR-206", "title": "Eye to Eye (Remix)", "billing": "Naphtali Chirwa", "kind": "Single · 1 track", "art": "assets/img/label/naphtali-chirwa.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:10"}]}, {"slug": "choir-of-the-open-door", "name": "Choir of the Open Door", "catalog": "163FR-207", "lane": "Gospel / Choir — prison-ministry choir of twenty-five voices; work-song rhythms, baritone cantor", "portrait": "assets/img/label/choir-of-the-open-door.webp", "focus": "38% 50%",
-  "cine": "assets/cine/choir-of-the-open-door.mp4", "bio": "Choir of the Open Door is an artist signed to 16:3 Faith Records — The choir that started behind walls and now tours freedom. Prison-ministry choir of twenty-five voices; work-song rhythms, baritone cantor.", "identity": "Massed gospel choir signed to 16:3 Faith Records — The choir that started behind walls and now tours freedom.", "story": "The rhythm is the testimony — songs built the way work songs are built, call and response, made to be sung by people carrying something heavy together. At midnight, singing; then the foundations shake, every door opens, and every band is loosed.", "sound": "Massed gospel choir, 84 BPM, twenty-five voice choir, baritone cantor call and full choir response, work-song rhythms and handclaps, Hammond organ and piano as the featured instruments, deep drums, freedom-song conviction, beautiful soulful massed hook, intensity from density and numbers, never shouting.", "scripture": {"ref": "Acts 16:26", "text": "And suddenly there was a great earthquake, so that the foundations of the prison were shaken: and immediately all the doors were opened, and every one’s bands were loosed.", "translation": "KJV"}, "members": [], "single": "All the Doors Opened", "releases": [{"catalog": "163FR-207", "title": "All the Doors Opened", "billing": "Choir of the Open Door", "kind": "Single · 1 track", "art": "assets/img/label/choir-of-the-open-door.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/all-the-doors-opened-163FR-207.mp3"}, "duration": "3:19"}, {"catalog": "163FR-207", "title": "All the Doors Opened (Remix)", "billing": "Choir of the Open Door", "kind": "Single · 1 track", "art": "assets/img/label/choir-of-the-open-door.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:36"}]}, {"slug": "the-mwamba-sisters", "name": "The Mwamba Sisters", "catalog": "163FR-208", "lane": "Gospel / Choir — two-sister close harmony; a cappella openers, hand-drum pulse, traded lead lines", "portrait": "assets/img/label/the-mwamba-sisters.webp", "focus": "65.5% 50%",
-  "cine": "assets/cine/the-mwamba-sisters.mp4", "bio": "The Mwamba Sisters is an artist signed to 16:3 Faith Records — Zambian sisters — harmony as a birthright. Two-sister close harmony; a cappella openers, hand-drum pulse, traded lead lines.", "identity": "Two sisters singing in close harmony, signed to 16:3 Faith Records — Zambian sisters — harmony as a birthright.", "story": "Neither sister is the soloist — the blend itself is the lead voice; the traded lines are one instrument played by two people. The watchmen lift up the voice and sing together, with the voice together.", "sound": "Gospel sister harmony, 84 BPM, two female voices in close harmony, a cappella opener, hand-drum pulse, traded lead lines, warm piano entering under the verses, beautiful soulful sung hook sung together, intensity from blend, closeness and lift, never shouting.", "scripture": {"ref": "Isaiah 52:8", "text": "Thy watchmen shall lift up the voice; with the voice together shall they sing: for they shall see eye to eye, when the Lord shall bring again Zion", "translation": "KJV"}, "members": [], "single": "With the Voice Together", "releases": [{"catalog": "163FR-208", "title": "With the Voice Together", "billing": "The Mwamba Sisters", "kind": "Single · 1 track", "art": "assets/img/label/the-mwamba-sisters.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/with-the-voice-together-163FR-208.mp3"}, "duration": "3:38"}, {"catalog": "163FR-208", "title": "With the Voice Together (Remix)", "billing": "The Mwamba Sisters", "kind": "Single · 1 track", "art": "assets/img/label/the-mwamba-sisters.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:38"}]}, {"slug": "luka-petrov", "name": "Luka Petrov", "catalog": "163FR-209", "lane": "Pop — feather-light tenor; Balkan-pop melodic turns, piano-house choruses", "portrait": "assets/img/label/luka-petrov.webp", "focus": "50% 16.5%",
-  "cine": "assets/cine/luka-petrov.mp4", "bio": "Luka Petrov is an artist signed to 16:3 Faith Records — Belgrade pop worship with a dancer's bounce. Feather-light tenor; Balkan-pop melodic turns, piano-house choruses.", "identity": "Belgrade pop-worship singer signed to 16:3 Faith Records — Belgrade pop worship with a dancer's bounce.", "story": "The ZERO tenderness set on dancing feet — his records stay light, close and tender while the chorus physically lifts; the bounce is the arrangement's, never the voice's volume. The seasons are God's to appoint: a time to mourn, and a time to dance.", "sound": "Sunlit pop worship, 104 BPM, feather-light male tenor lead, tender delivery, gentle vibrato, heavy vocal doubling on the hooks, Balkan-pop melodic turns, piano-house chorus lift, soft electronic drums, warm synth wash, intensity from texture, sheen and bounce, never belting.", "scripture": {"ref": "Ecclesiastes 3:4", "text": "A time to weep, and a time to laugh; a time to mourn, and a time to dance;", "translation": "KJV"}, "members": [], "single": "A Time to Dance", "releases": [{"catalog": "163FR-209", "title": "A Time to Dance", "billing": "Luka Petrov", "kind": "Single · 1 track", "art": "assets/img/label/luka-petrov.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/a-time-to-dance-163FR-209.mp3"}, "duration": "3:16"}, {"catalog": "163FR-209", "title": "A Time to Dance (Remix)", "billing": "Luka Petrov", "kind": "Single · 1 track", "art": "assets/img/label/luka-petrov.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:33"}]}, {"slug": "anouk-de-vries", "name": "Anouk De Vries", "catalog": "163FR-210", "lane": "Pop — honeyed alto; sunlit pop, gentle vibrato, stacked doubles on the hooks", "portrait": "assets/img/label/anouk-de-vries.webp", "focus": "50% 19.5%",
-  "cine": "assets/cine/anouk-de-vries.mp4", "bio": "Anouk De Vries is an artist signed to 16:3 Faith Records — Dutch pop worship — tulip-bright and tender. Honeyed alto; sunlit pop, gentle vibrato, stacked doubles on the hooks.", "identity": "Dutch pop-worship singer signed to 16:3 Faith Records — Dutch pop worship — tulip-bright and tender.", "story": "Brightness without force — her records glow at low volume; the joy is in the closeness of the voice and the density of the doubles, never in size. In His presence is fulness of joy.", "sound": "Tender pop worship, 92 BPM, honeyed female alto lead, sunlit tender delivery, gentle vibrato, stacked vocal doubles on the hooks, soft piano, warm synth pads, light electronic pulse, brushed low foundation, intensity from texture, closeness and density, never belting.", "scripture": {"ref": "Psalm 16:11", "text": "Thou wilt shew me the path of life: in thy presence is fulness of joy; at thy right hand there are pleasures for evermore", "translation": "KJV"}, "members": [], "single": "Fulness of Joy", "releases": [{"catalog": "163FR-210", "title": "Fulness of Joy", "billing": "Anouk De Vries", "kind": "Single · 1 track", "art": "assets/img/label/anouk-de-vries.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/fulness-of-joy-163FR-210.mp3"}, "duration": "3:28"}, {"catalog": "163FR-210", "title": "Fulness of Joy (Remix)", "billing": "Anouk De Vries", "kind": "Single · 1 track", "art": "assets/img/label/anouk-de-vries.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:28"}]}, {"slug": "diego-salcedo", "name": "Diego Salcedo", "catalog": "163FR-211", "lane": "Pop — sun tenor; Latin-pop crossover, nylon-guitar hooks, coro-style gang vocals", "portrait": "assets/img/label/diego-salcedo.webp", "focus": "50% 6.5%",
-  "cine": "assets/cine/diego-salcedo.mp4", "bio": "Diego Salcedo is an artist signed to 16:3 Faith Records — Madrid-to-Miami pop praise. Sun tenor; Latin-pop crossover, nylon-guitar hooks, coro-style gang vocals.", "identity": "Madrid-to-Miami pop-praise singer signed to 16:3 Faith Records — Madrid-to-Miami pop praise.", "story": "One voice carrying two coastlines — the nylon guitar and the coro are his signature; the praise runs sun-up to sun-down and the whole room sings the hook with him. From the rising of the sun to its going down, the Lord's name is to be praised: praise that follows the sun across Madrid to Miami.", "sound": "Latin-pop praise, 100 BPM, warm sun-tenor male lead, nylon-guitar hooks played bright and front, coro-style gang vocals answering the hook, light percussion, piano montuno touches, beautiful soulful sung hook, intensity from lift, rhythm and coro density, never shouting.", "scripture": {"ref": "Psalm 113:3", "text": "From the rising of the sun unto the going down of the same the Lord's name is to be praised", "translation": "KJV"}, "members": [], "single": "Rising of the Sun", "releases": [{"catalog": "163FR-211", "title": "Rising of the Sun", "billing": "Diego Salcedo", "kind": "Single · 1 track", "art": "assets/img/label/diego-salcedo.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/rising-of-the-sun-163FR-211.mp3"}, "duration": "3:20"}, {"catalog": "163FR-211", "title": "Rising of the Sun (Remix)", "billing": "Diego Salcedo", "kind": "Single · 1 track", "art": "assets/img/label/diego-salcedo.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:27"}]}, {"slug": "zuri-njoroge", "name": "Zuri Njoroge", "catalog": "163FR-212", "lane": "Afrobeats / Amapiano — bright mezzo; Kenyan benga-guitar praise-pop, call-and-response hooks", "portrait": "assets/img/label/zuri-njoroge.webp", "focus": "50% 12%",
-  "cine": "assets/cine/zuri-njoroge.mp4", "bio": "Zuri Njoroge is an artist signed to 16:3 Faith Records — Nairobi praise-pop with benga sparkle. Bright mezzo; Kenyan benga-guitar praise-pop, call-and-response hooks.", "identity": "Nairobi praise-pop singer signed to 16:3 Faith Records — Nairobi praise-pop with benga sparkle.", "story": "She leads by calling and the room answers — the response is part of her instrument; the benga guitar sparkles over the log-drum pocket and her joy is rhythmic, never forced. The great call-and-response psalm: thanks given to the Lord, for He is good, and the people answer with the mercy that endures for ever.", "sound": "Amapiano praise-pop, 112 BPM, bright female mezzo lead, Kenyan benga-guitar figures sparkling front, log-drum pocket, call-and-response hook traded with backing voices, warm keys, joyful bounce, beautiful soulful sung hook, intensity from groove density and response stacking, never shouting.", "scripture": {"ref": "Psalm 136:1", "text": "O give thanks unto the Lord; for he is good: for his mercy endureth for ever", "translation": "KJV"}, "members": [], "single": "His Mercy Endureth", "releases": [{"catalog": "163FR-212", "title": "His Mercy Endureth", "billing": "Zuri Njoroge", "kind": "Single · 1 track", "art": "assets/img/label/zuri-njoroge.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/his-mercy-endureth-163FR-212.mp3"}, "duration": "3:46"}, {"catalog": "163FR-212", "title": "His Mercy Endureth (Remix)", "billing": "Zuri Njoroge", "kind": "Single · 1 track", "art": "assets/img/label/zuri-njoroge.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:41"}]}, {"slug": "yaw-darkwa", "name": "Yaw Darkwa", "catalog": "163FR-213", "lane": "Afrobeats / Amapiano — rap-led afrobeats baritone; drill-leaning verses, sung pidgin hooks", "portrait": "assets/img/label/yaw-darkwa.webp", "focus": "50% 25%",
-  "cine": "assets/cine/yaw-darkwa.mp4", "bio": "Yaw Darkwa is an artist signed to 16:3 Faith Records — Accra street praise — the hard register in an afrobeats frame. Rap-led afrobeats baritone; drill-leaning verses, sung pidgin hooks.", "identity": "Accra street-praise MC signed to 16:3 Faith Records — Accra street praise — the hard register in an afrobeats frame.", "story": "The war cut in a bounce frame — his verses preach outward to the street at full conviction while the hook he sings himself carries the heart; the pidgin is light, exact and joyful, never costume. The bearer of good tidings is told to lift up the voice with strength and be not afraid.", "sound": "Hard afrobeats street praise, 98 BPM, rap-led male baritone, drill-leaning verses at full conviction, sung pidgin hook sung by the same voice, log drum and street percussion hard and front, dark synth stabs, beautiful soulful sung hook, intensity from flow density and conviction, never shouting.", "scripture": {"ref": "Isaiah 40:9", "text": "O Zion, that bringest good tidings, get thee up into the high mountain; O Jerusalem, that bringest good tidings, lift up thy voice with strength; lift it up, be not afraid; say unto the cities of Judah, Behold your God!", "translation": "KJV"}, "members": [], "single": "Lift Up Thy Voice", "releases": [{"catalog": "163FR-213", "title": "Lift Up Thy Voice", "billing": "Yaw Darkwa", "kind": "Single · 1 track", "art": "assets/img/label/yaw-darkwa.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/lift-up-thy-voice-163FR-213.mp3"}, "duration": "2:32"}, {"catalog": "163FR-213", "title": "Lift Up Thy Voice (Remix)", "billing": "Yaw Darkwa", "kind": "Single · 1 track", "art": "assets/img/label/yaw-darkwa.webp", "note": null, "play": {"state": "notyet"}, "duration": "2:36"}]}, {"slug": "rosario-campos", "name": "Rosario Campos", "catalog": "163FR-214", "lane": "Latin / Reggaetón — smoky alto; bolero-reggaetón fusion, string-section coros, old-soul ache", "portrait": "assets/img/label/rosario-campos.webp", "focus": "50% 27.5%",
-  "cine": "assets/cine/rosario-campos.mp4", "bio": "Rosario Campos is an artist signed to 16:3 Faith Records — Havana bolero heart over a reggaetón pulse. Smoky alto; bolero-reggaetón fusion, string-section coros, old-soul ache.", "identity": "Havana bolero singer signed to 16:3 Faith Records — Havana bolero heart over a reggaetón pulse.", "story": "Forty years of phrasing in one voice — nothing rushed, nothing decorated; the ache is carried in the tone and the strings, and the dembow pulse stays low like a heartbeat under the bolero. He healeth the broken in heart, and bindeth up their wounds.", "sound": "Bolero-reggaeton, 88 BPM, smoky female alto lead, old-soul ache in every phrase, string-section coros swelling behind the hook, slow dembow pulse kept low and tender, nylon guitar and piano, beautiful soulful sung hook, intensity from ache, texture and string density, never belting.", "scripture": {"ref": "Psalm 147:3", "text": "He healeth the broken in heart, and bindeth up their wounds", "translation": "KJV"}, "members": [], "single": "Healeth the Broken", "releases": [{"catalog": "163FR-214", "title": "Healeth the Broken", "billing": "Rosario Campos", "kind": "Single · 1 track", "art": "assets/img/label/rosario-campos.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/healeth-the-broken-163FR-214.mp3"}, "duration": "4:28"}, {"catalog": "163FR-214", "title": "Healeth the Broken (Remix)", "billing": "Rosario Campos", "kind": "Single · 1 track", "art": "assets/img/label/rosario-campos.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:08"}]}, {"slug": "grady-holcomb", "name": "Grady Holcomb", "catalog": "163FR-215", "lane": "Country / Folk — elder bass-baritone; railroad songs turned testimonies, harmonica breaks", "portrait": "assets/img/label/grady-holcomb.webp", "focus": "50% 27.5%",
-  "cine": "assets/cine/grady-holcomb.mp4", "bio": "Grady Holcomb is an artist signed to 16:3 Faith Records — A retired railman's hymnbook. Elder bass-baritone; railroad songs turned testimonies, harmonica breaks.", "identity": "Retired railman and hymnbook singer signed to 16:3 Faith Records — A retired railman's hymnbook.", "story": "Not a storyteller-baritone of the country lane — Grady is a testimony keeper; his songs are hymns sung from the far end of a working life, the harmonica answering like an old friend between verses. As thy days, so shall thy strength be: strength measured out day by day, enough for every mile of the track.", "sound": "Country testimony ballad, 76 BPM, elder male bass-baritone lead, weathered and steady, harmonica breaks between verses, fingerpicked acoustic guitar and fiddle played full and front, soft upright bass, one spoken testimony verse delivered slow and immovable, beautiful soulful sung hook, intensity from weight, story and stillness, never shouting.", "scripture": {"ref": "Deuteronomy 33:25", "text": "Thy shoes shall be iron and brass; and as thy days, so shall thy strength be", "translation": "KJV"}, "members": [], "single": "As Thy Days", "releases": [{"catalog": "163FR-215", "title": "As Thy Days", "billing": "Grady Holcomb", "kind": "Single · 1 track", "art": "assets/img/label/grady-holcomb.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/as-thy-days-163FR-215.mp3"}, "duration": "4:43"}, {"catalog": "163FR-215", "title": "As Thy Days (Remix)", "billing": "Grady Holcomb", "kind": "Single · 1 track", "art": "assets/img/label/grady-holcomb.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:52"}]}, {"slug": "august-moreau", "name": "August Moreau", "catalog": "163FR-216", "lane": "Jazz / Blues — piano-led crooner; stride-to-swing arrangements, Creole warmth, baritone ease", "portrait": "assets/img/label/august-moreau.webp", "focus": "50% 6%",
-  "cine": "assets/cine/august-moreau.mp4", "bio": "August Moreau is an artist signed to 16:3 Faith Records — New Orleans piano rooms, gospel underneath. Piano-led crooner; stride-to-swing arrangements, Creole warmth, baritone ease.", "identity": "Pianist-vocalist signed to 16:3 Faith Records — New Orleans piano rooms, gospel underneath.", "story": "He is a piano-room player, not a stage act — the song sits at one piano, voice first, the left hand walking like a second witness. Praise on the psaltery and an instrument of ten strings; the player's instrument itself becomes the testimony when the Player changes.", "sound": "New Orleans piano-room worship, 84 BPM, warm male baritone crooner lead vocal, grand piano front in stride-to-swing, upright bass, brushed drums, soft gospel organ underneath, one hard spoken testimony verse delivered with commanding conviction, beautiful soulful sung hook, Creole warmth, intensity from touch and swing, never shouting.", "scripture": {"ref": "Psalm 33:2", "text": "sing unto him with the psaltery and an instrument of ten strings", "translation": "KJV"}, "members": [], "single": "Instrument of Ten Strings", "releases": [{"catalog": "163FR-216", "title": "Instrument of Ten Strings", "billing": "August Moreau", "kind": "Single · 1 track", "art": "assets/img/label/august-moreau.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/instrument-of-ten-strings-163FR-216.mp3"}, "duration": "4:27"}, {"catalog": "163FR-216", "title": "Instrument of Ten Strings (Remix)", "billing": "August Moreau", "kind": "Single · 1 track", "art": "assets/img/label/august-moreau.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:21"}]}, {"slug": "billie-renaud", "name": "Billie Renaud", "catalog": "163FR-217", "lane": "Jazz / Blues — whiskey-honey contralto; torch-song worship, brushed drums, held notes", "portrait": "assets/img/label/billie-renaud.webp", "focus": "50% 41.5%",
-  "cine": "assets/cine/billie-renaud.mp4", "bio": "Billie Renaud is an artist signed to 16:3 Faith Records — Torch songs for the altar — longing as liturgy. Whiskey-honey contralto; torch-song worship, brushed drums, held notes.", "identity": "Torch singer signed to 16:3 Faith Records — Torch songs for the altar — longing as liturgy.", "story": "Longing itself is her instrument — the song holds one flame in one low-lit room and lets the held note carry the thirst. The hart panting after the water brooks; holy thirst as worship, longing laid on the altar instead of fed by the night.", "sound": "Late-night torch worship ballad, 68 BPM, whiskey-honey female contralto lead vocal with long held notes, intimate piano trio, upright bass, brushed drums, smoky room warmth, one low spoken testimony verse delivered with quiet immovable conviction, beautiful soulful sung hook, intensity from sustain and space, never shouting.", "scripture": {"ref": "Psalm 42:1", "text": "so panteth my soul after thee, O God", "translation": "KJV"}, "members": [], "single": "So Panteth My Soul", "releases": [{"catalog": "163FR-217", "title": "So Panteth My Soul", "billing": "Billie Renaud", "kind": "Single · 1 track", "art": "assets/img/label/billie-renaud.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/so-panteth-my-soul-163FR-217.mp3"}, "duration": "5:09"}, {"catalog": "163FR-217", "title": "So Panteth My Soul (Remix)", "billing": "Billie Renaud", "kind": "Single · 1 track", "art": "assets/img/label/billie-renaud.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:55"}]}, {"slug": "juniper-faye", "name": "Juniper Faye", "catalog": "163FR-218", "lane": "Lo-Fi / Ambient — dream-hazed soprano; bedroom-pop worship, vinyl-crackle beds, layered breath harmonies", "portrait": "assets/img/label/juniper-faye.webp", "focus": "50% 8.5%",
-  "cine": "assets/cine/juniper-faye.mp4", "bio": "Juniper Faye is an artist signed to 16:3 Faith Records — Lo-fi lullabies for anxious hearts. Dream-hazed soprano; bedroom-pop worship, vinyl-crackle beds, layered breath harmonies.", "identity": "Bedroom-worship singer signed to 16:3 Faith Records — Lo-fi lullabies for anxious hearts.", "story": "She sings one tired listener to rest at close range — the song is a 2 a.m. room, not a stage. Rising early and sitting up late over the bread of sorrows is vain, because sleep itself is God's gift to His beloved; rest received, not earned.", "sound": "Bedroom lo-fi worship lullaby, 72 BPM, dream-hazed female soprano lead vocal sung soft and breath-close with heavy vocal doubling and layered breath harmonies, felt piano, vinyl crackle, soft tape loops, gentle vibrato, tender and intimate, intensity from texture and density, never belting, never loud.", "scripture": {"ref": "Psalm 127:2", "text": "for so he giveth his beloved sleep", "translation": "KJV"}, "members": [], "single": "Beloved Sleep", "releases": [{"catalog": "163FR-218", "title": "Beloved Sleep", "billing": "Juniper Faye", "kind": "Single · 1 track", "art": "assets/img/label/juniper-faye.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/beloved-sleep-163FR-218.mp3"}, "duration": "3:57"}, {"catalog": "163FR-218", "title": "Beloved Sleep (Remix)", "billing": "Juniper Faye", "kind": "Single · 1 track", "art": "assets/img/label/juniper-faye.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:46"}]}, {"slug": "the-seventh-bell", "name": "The Seventh Bell", "catalog": "163FR-219", "lane": "EDM / Electronic — bell-toned synth worship; future-house pulse, tenor toplines over tuned-percussion arps", "portrait": "assets/img/label/the-seventh-bell.webp", "focus": "50% 7%",
-  "cine": "assets/cine/the-seventh-bell.mp4", "bio": "The Seventh Bell is an artist signed to 16:3 Faith Records — A trio ringing electronic bells for a new day. Bell-toned synth worship; future-house pulse, tenor toplines over tuned-percussion arps.", "identity": "Electronic worship trio signed to 16:3 Faith Records — A trio ringing electronic bells for a new day.", "story": "The bells are the choir — the song is built as a ringing-out over a city at dusk, not a club record with worship words. The blessedness of the people who know the joyful sound; the call going out and the wanderers coming home.", "sound": "Bell-tone worship EDM, 122 BPM, male tenor topline lead vocal with two harmony voices, tuned percussion bells and pealing bell pads front, carillon-style arpeggiators, warm sub-bass pulse, one spoken declaration at the bridge, beautiful soulful sung hook, intensity from the peal and the pulse, never shouting.", "scripture": {"ref": "Psalm 89:15", "text": "Blessed is the people that know the joyful sound", "translation": "KJV"}, "members": [], "single": "The Joyful Sound", "releases": [{"catalog": "163FR-219", "title": "The Joyful Sound", "billing": "The Seventh Bell", "kind": "Single · 1 track", "art": "assets/img/label/the-seventh-bell.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/the-joyful-sound-163FR-219.mp3"}, "duration": "3:59"}, {"catalog": "163FR-219", "title": "The Joyful Sound (Remix)", "billing": "The Seventh Bell", "kind": "Single · 1 track", "art": "assets/img/label/the-seventh-bell.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:18"}]}, {"slug": "omari-zoe-bakker", "name": "Omari & Zoe Bakker", "catalog": "163FR-220", "lane": "Hip-Hop / Trap — husband-wife MC duo; traded 16s, her sung hooks over boom-bap revival drums", "portrait": "assets/img/label/omari-zoe-bakker.webp", "focus": "50% 8.5%",
-  "cine": "assets/cine/omari-zoe-bakker.mp4", "bio": "Omari & Zoe Bakker is an artist signed to 16:3 Faith Records — Marriage as a tag team — two voices, one pulpit. Husband-wife MC duo; traded 16s, her sung hooks over boom-bap revival drums.", "identity": "Married MC duo signed to 16:3 Faith Records — Marriage as a tag team — two voices, one pulpit.", "story": "Two full MCs in one covenant — neither is the other's feature, and the marriage itself is the argument of the song. One strand falls, two stand, and the threefold cord is not quickly broken; Jesus as the third strand in a marriage.", "sound": "Hard boom-bap revival hip hop, 92 BPM, husband-and-wife MC duo trading hard verses, male grounded baritone and female bright precise flow, female sung soulful hooks, dusty drums and vinyl texture, covenant conviction, intensity from attack and pocket, never shouting.", "scripture": {"ref": "Ecclesiastes 4:12", "text": "a threefold cord is not quickly broken", "translation": "KJV"}, "members": [], "single": "Threefold Cord", "releases": [{"catalog": "163FR-220", "title": "Threefold Cord", "billing": "Omari & Zoe Bakker", "kind": "Single · 1 track", "art": "assets/img/label/omari-zoe-bakker.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/threefold-cord-163FR-220.mp3"}, "duration": "2:31"}, {"catalog": "163FR-220", "title": "Threefold Cord (Remix)", "billing": "Omari & Zoe Bakker", "kind": "Single · 1 track", "art": "assets/img/label/omari-zoe-bakker.webp", "note": null, "play": {"state": "notyet"}, "duration": "2:34"}]}, {"slug": "jamal-adebowale", "name": "Jamal Adebowale", "catalog": "163FR-221", "lane": "Hip-Hop / Trap — dense baritone flow; jazz-rap samples, spoken-word bridges, unhurried menace-to-mercy arc", "portrait": "assets/img/label/jamal-adebowale.webp", "focus": "50% 36.5%",
-  "cine": "assets/cine/jamal-adebowale.mp4", "bio": "Jamal Adebowale is an artist signed to 16:3 Faith Records — Lagos-to-London jazz-rap testimony. Dense baritone flow; jazz-rap samples, spoken-word bridges, unhurried menace-to-mercy arc.", "identity": "MC-poet signed to 16:3 Faith Records — Lagos-to-London jazz-rap testimony.", "story": "Freedom argued like a case — the song moves from the trap's geography to the courtroom of heaven, and the spoken-word verse testifies without the beat. The soul escaped as a bird out of the fowler's snare; the trap is real but not final.", "sound": "Hard jazz-rap hip hop, 90 BPM, dense male baritone rap lead with layered bars, chopped jazz samples and dusty drums, one spoken-word verse delivered with commanding conviction over the bare sample, beautiful soulful sung hook, intensity from density and pocket, never shouting.", "scripture": {"ref": "Psalm 124:7", "text": "the snare is broken, and we are escaped", "translation": "KJV"}, "members": [], "single": "The Snare Is Broken", "releases": [{"catalog": "163FR-221", "title": "The Snare Is Broken", "billing": "Jamal Adebowale", "kind": "Single · 1 track", "art": "assets/img/label/jamal-adebowale.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/the-snare-is-broken-163FR-221.mp3"}, "duration": "3:09"}, {"catalog": "163FR-221", "title": "The Snare Is Broken (Remix)", "billing": "Jamal Adebowale", "kind": "Single · 1 track", "art": "assets/img/label/jamal-adebowale.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:00"}]}, {"slug": "marcel-yvette-fofana", "name": "Marcel & Yvette Fofana", "catalog": "163FR-222", "lane": "R&B / Neo-Soul — silk-and-sandpaper duo; her honeyed alto over his grainy tenor, quiet-storm duets", "portrait": "assets/img/label/marcel-yvette-fofana.webp", "focus": "50% 33%",
-  "cine": "assets/cine/marcel-yvette-fofana.mp4", "bio": "Marcel & Yvette Fofana is an artist signed to 16:3 Faith Records — Abidjan duet soul — two testimonies braided. Silk-and-sandpaper duo; her honeyed alto over his grainy tenor, quiet-storm duets.", "identity": "Duet-soul pair signed to 16:3 Faith Records — Abidjan duet soul — two testimonies braided.", "story": "One testimony in two voices — the song is a marriage recounting mercy in turns, never two soloists sharing a track. Come and hear, all ye that fear God, and I will declare what he hath done for my soul; testimony as the couple's shared work.", "sound": "Quiet-storm neo-soul duet, 76 BPM, female honeyed alto lead and male grainy tenor answering, traded verses and braided two-voice hooks, warm Rhodes, soft guitar, brushed drums, beautiful soulful singing with conviction, intensity from blend and grain, never shouting, never belting.", "scripture": {"ref": "Psalm 66:16", "text": "I will declare what he hath done for my soul", "translation": "KJV"}, "members": [], "single": "What He Hath Done", "releases": [{"catalog": "163FR-222", "title": "What He Hath Done", "billing": "Marcel & Yvette Fofana", "kind": "Single · 1 track", "art": "assets/img/label/marcel-yvette-fofana.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/what-he-hath-done-163FR-222.mp3"}, "duration": "3:57"}, {"catalog": "163FR-222", "title": "What He Hath Done (Remix)", "billing": "Marcel & Yvette Fofana", "kind": "Single · 1 track", "art": "assets/img/label/marcel-yvette-fofana.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:57"}]}, {"slug": "nia-sissoko", "name": "Nia Sissoko", "catalog": "163FR-223", "lane": "R&B / Neo-Soul — honeyed alto; kora-tinged neo-soul, tender vibrato, heavy doubling", "portrait": "assets/img/label/nia-sissoko.webp", "focus": "50% 15.5%",
-  "cine": "assets/cine/nia-sissoko.mp4", "bio": "Nia Sissoko is an artist signed to 16:3 Faith Records — Malian kora light inside the ZERO register. Honeyed alto; kora-tinged neo-soul, tender vibrato, heavy doubling.", "identity": "Neo-soul singer signed to 16:3 Faith Records — Malian kora light inside the ZERO register.", "story": "Peace as a kept gift, sung at close range — the song is a held room, not a stage. Peace left and given, not as the world gives; a peace that stays in the room.", "sound": "Kora-tinged neo-soul worship, 74 BPM, honeyed female alto lead vocal close and tender with gentle vibrato and heavy vocal doubling, kora figures answering the voice over soft Rhodes and brushed drums, beautiful soulful singing, intensity from texture and density, never belting, never loud.", "scripture": {"ref": "John 14:27", "text": "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.", "translation": "KJV"}, "members": [], "single": "My Peace I Give", "releases": [{"catalog": "163FR-223", "title": "My Peace I Give", "billing": "Nia Sissoko", "kind": "Single · 1 track", "art": "assets/img/label/nia-sissoko.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/my-peace-i-give-163FR-223.mp3"}, "duration": "4:20"}, {"catalog": "163FR-223", "title": "My Peace I Give (Remix)", "billing": "Nia Sissoko", "kind": "Single · 1 track", "art": "assets/img/label/nia-sissoko.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:27"}]}, {"slug": "eben-leah-sorensen", "name": "Eben & Leah Sorensen", "catalog": "163FR-224", "lane": "Worship — piano-worship duo; her clear soprano over his warm baritone, congregational hooks", "portrait": "assets/img/label/eben-leah-sorensen.webp", "focus": "50% 7.5%",
-  "cine": "assets/cine/eben-leah-sorensen.mp4", "bio": "Eben & Leah Sorensen is an artist signed to 16:3 Faith Records — A Danish couple leading worship like a conversation. Piano-worship duo; her clear soprano over his warm baritone, congregational hooks.", "identity": "Piano-worship duo signed to 16:3 Faith Records — A Danish couple leading worship like a conversation.", "story": "Not a performance duo — the piano sits between them like a table, and the worship is the conversation itself. The soul's longing for the courts of the Lord, carried by two voices at one piano: her verse reaches, his verse answers, the hook gathers the room into the longing, and the bridge rests on the verse itself.", "sound": "Piano worship ballad, 72 BPM, female clear soprano lead with warm male baritone answering, one piano carrying the whole record, soft strings underneath, verses traded like a conversation across the keys, congregational sung hook sung by both voices together, beautiful soulful singing, intensity from closeness and blend, never shouting.", "scripture": {"ref": "Psalm 84:2", "text": "my heart and my flesh crieth out for the living God", "translation": "KJV"}, "members": [], "single": "My Soul Longeth", "releases": [{"catalog": "163FR-224", "title": "My Soul Longeth", "billing": "Eben & Leah Sorensen", "kind": "Single · 1 track", "art": "assets/img/label/eben-leah-sorensen.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/my-soul-longeth-163FR-224.mp3"}, "duration": "4:03"}, {"catalog": "163FR-224", "title": "My Soul Longeth (Remix)", "billing": "Eben & Leah Sorensen", "kind": "Single · 1 track", "art": "assets/img/label/eben-leah-sorensen.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:16"}]}, {"slug": "hosea-lindgren", "name": "Hosea Lindgren", "catalog": "163FR-225", "lane": "Worship — swedish tenor; hymn-revival arrangements, string quartets, cathedral patience", "portrait": "assets/img/label/hosea-lindgren.webp", "focus": "50% 37%",
-  "cine": "assets/cine/hosea-lindgren.mp4", "bio": "Hosea Lindgren is an artist signed to 16:3 Faith Records — Old Scandinavian hymns rebuilt for new rooms. Swedish tenor; hymn-revival arrangements, string quartets, cathedral patience.", "identity": "Hymn-revival tenor signed to 16:3 Faith Records — Old Scandinavian hymns rebuilt for new rooms.", "story": "Not a storyteller and not a choir — one tenor standing in stone-church light, carrying the old hymns into new rooms at a walking pace. The new song sung from the end of the earth: the far north answers the call, the tenor carries the verse stanza by stanza over the string quartet, and the congregation of the new room joins the final hook.", "sound": "Hymn revival worship, 66 BPM, Swedish male tenor lead, string quartet front and patient, cathedral patience in every phrase, old-hymn stanza verses rebuilt over warm piano, congregation joining the final hook, beautiful soulful singing, intensity from stillness, weight and long sustained lines, never shouting.", "scripture": {"ref": "Isaiah 42:10", "text": "Sing unto the LORD a new song, and his praise from the end of the earth", "translation": "KJV"}, "members": [], "single": "From the End of the Earth", "releases": [{"catalog": "163FR-225", "title": "From the End of the Earth", "billing": "Hosea Lindgren", "kind": "Single · 1 track", "art": "assets/img/label/hosea-lindgren.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/from-the-end-of-the-earth-163FR-225.mp3"}, "duration": "4:43"}, {"catalog": "163FR-225", "title": "From the End of the Earth (Remix)", "billing": "Hosea Lindgren", "kind": "Single · 1 track", "art": "assets/img/label/hosea-lindgren.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:33"}]}, {"slug": "the-antioch-choir", "name": "The Antioch Choir", "catalog": "163FR-226", "lane": "Gospel / Choir — university gospel choir; precision stacks, soprano-alto fireworks, director-led dynamics", "portrait": "assets/img/label/the-antioch-choir.webp", "focus": "50% 31.5%",
-  "cine": "assets/cine/the-antioch-choir.mp4", "bio": "The Antioch Choir is an artist signed to 16:3 Faith Records — The college choir that out-sings stadiums. University gospel choir; precision stacks, soprano-alto fireworks, director-led dynamics.", "identity": "Massed university choir signed to 16:3 Faith Records — The college choir that out-sings stadiums.", "story": "Not a backing choir and not a worship team — a named company of singers whose discipline is the sound: every section enters like a door opening, and the director's hand is part of the music. The city where the disciples were first called by His name: the choir sings the naming itself — verses traded between sections, the hook carried by the full company, the bridge resting on the verse, the final hook rising like a city answering.", "sound": "Massed gospel choir, 84 BPM, university choir precision vocal stacks, soprano-alto fireworks over warm piano and organ, director-led dynamics with sharp cutoffs and swells, verses traded between choir sections, huge beautiful sung hook carried by the full choir, intensity from blend, density and precision, never shouting over the blend.", "scripture": {"ref": "Acts 11:26", "text": "And when he had found him, he brought him unto Antioch. And it came to pass, that a whole year they assembled themselves with the church, and taught much people. And the disciples were called Christians first in Antioch.", "translation": "KJV"}, "members": [], "single": "First in Antioch", "releases": [{"catalog": "163FR-226", "title": "First in Antioch", "billing": "The Antioch Choir", "kind": "Single · 1 track", "art": "assets/img/label/the-antioch-choir.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/first-in-antioch-163FR-226.mp3"}, "duration": "3:52"}, {"catalog": "163FR-226", "title": "First in Antioch (Remix)", "billing": "The Antioch Choir", "kind": "Single · 1 track", "art": "assets/img/label/the-antioch-choir.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:34"}]}, {"slug": "the-kwarteng-sisters", "name": "The Kwarteng Sisters", "catalog": "163FR-227", "lane": "Gospel / Choir — sister duo; Igbo-Ghanaian harmony blend, call-and-response with the congregation", "portrait": "assets/img/label/the-kwarteng-sisters.webp", "focus": "50% 28.5%",
-  "cine": "assets/cine/the-kwarteng-sisters.mp4", "bio": "The Kwarteng Sisters is an artist signed to 16:3 Faith Records — Two sisters, one blood harmony, church in their throats. Sister duo; Igbo-Ghanaian harmony blend, call-and-response with the congregation.", "identity": "Sister-harmony gospel duo signed to 16:3 Faith Records — Two sisters, one blood harmony, church in their throats.", "story": "Not a choir and not a soloist with backup — two sisters trading call and answer like Miriam with a tambourine at the edge of the sea. Miriam's answer-song at the sea: one sister calls the triumph, the other answers, the congregation takes the response in the final hook, and the bridge rests on Miriam's own line.", "sound": "Sister-harmony gospel, 78 BPM, two female voices in close blood harmony, elder sister calling and younger sister answering, congregation call-and-response under the hooks, warm piano, Hammond organ and handclaps, beautiful soulful singing, intensity from blend and answering voices, never shouting.", "scripture": {"ref": "Exodus 15:21", "text": "And Miriam answered them, Sing ye to the Lord, for he hath triumphed gloriously; the horse and his rider hath he thrown into the sea.", "translation": "KJV"}, "members": [], "single": "Sing Ye to the Lord", "releases": [{"catalog": "163FR-227", "title": "Sing Ye to the Lord", "billing": "The Kwarteng Sisters", "kind": "Single · 1 track", "art": "assets/img/label/the-kwarteng-sisters.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/sing-ye-to-the-lord-163FR-227.mp3"}, "duration": "3:57"}, {"catalog": "163FR-227", "title": "Sing Ye to the Lord (Remix)", "billing": "The Kwarteng Sisters", "kind": "Single · 1 track", "art": "assets/img/label/the-kwarteng-sisters.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:45"}]}, {"slug": "leo-mia-andersen", "name": "Leo & Mia Andersen", "catalog": "163FR-228", "lane": "Pop — scandi-pop duo; traded verses, gang-vocal choruses, her topline leading the hooks", "portrait": "assets/img/label/leo-mia-andersen.webp", "focus": "50% 11.5%",
-  "cine": "assets/cine/leo-mia-andersen.mp4", "bio": "Leo & Mia Andersen is an artist signed to 16:3 Faith Records — Copenhagen pop worship, bright as winter sun. Scandi-pop duo; traded verses, gang-vocal choruses, her topline leading the hooks.", "identity": "Scandi-pop duo signed to 16:3 Faith Records — Copenhagen pop worship, bright as winter sun.", "story": "Not a ballad duo — the light is the production itself: a pop record that sounds like sunrise over snow. The people who walked in darkness have seen a great light: the verses trade between the two voices in the dark half of the song, her topline hook carries the light, and the bridge rests on the verse itself before the gang-vocal final chorus.", "sound": "Scandi-pop worship, 104 BPM, female topline leading the hooks, male and female traded verses, gang-vocal choruses, bright synths, piano chords and clean electronic drums, Copenhagen winter-bright production, beautiful melodic singing, intensity from brightness and stacked voices, never shouting.", "scripture": {"ref": "Isaiah 9:2", "text": "The people that walked in darkness have seen a great light", "translation": "KJV"}, "members": [], "single": "Great Light", "releases": [{"catalog": "163FR-228", "title": "Great Light", "billing": "Leo & Mia Andersen", "kind": "Single · 1 track", "art": "assets/img/label/leo-mia-andersen.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/great-light-163FR-228.mp3"}, "duration": "3:19"}, {"catalog": "163FR-228", "title": "Great Light (Remix)", "billing": "Leo & Mia Andersen", "kind": "Single · 1 track", "art": "assets/img/label/leo-mia-andersen.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:12"}]}, {"slug": "freya-nilsen", "name": "Freya Nilsen", "catalog": "163FR-229", "lane": "Pop — ice-clear soprano; Nordic pop minimalism, piano ballads, weightless high notes", "portrait": "assets/img/label/freya-nilsen.webp", "focus": "50% 8.5%",
-  "cine": "assets/cine/freya-nilsen.mp4", "bio": "Freya Nilsen is an artist signed to 16:3 Faith Records — Minimalist pop worship — less, but brighter. Ice-clear soprano; Nordic pop minimalism, piano ballads, weightless high notes.", "identity": "Minimalist Nordic pop-worship soloist signed to 16:3 Faith Records — Minimalist pop worship — less, but brighter.", "story": "Not a belter and not a pop maximalist — the weightless high note placed once, exactly where the song turns, is her signature. The winter is past: the verses sit in the last of the cold, the hook opens like the first morning after it, the bridge rests on the verse itself, and the final hook lets the light in without raising its voice.", "sound": "Minimalist Nordic pop worship ballad, 64 BPM, ice-clear female soprano, tender close delivery, gentle vibrato, heavy vocal doubling on the hook, solo piano with soft string pads, weightless high notes placed sparingly, intensity from texture, sparkle and closeness, never belting, never a massive chorus.", "scripture": {"ref": "Song of Solomon 2:11", "text": "the winter is past, the rain is over and gone", "translation": "KJV"}, "members": [], "single": "The Winter Is Past", "releases": [{"catalog": "163FR-229", "title": "The Winter Is Past", "billing": "Freya Nilsen", "kind": "Single · 1 track", "art": "assets/img/label/freya-nilsen.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/the-winter-is-past-163FR-229.mp3"}, "duration": "4:07"}, {"catalog": "163FR-229", "title": "The Winter Is Past (Remix)", "billing": "Freya Nilsen", "kind": "Single · 1 track", "art": "assets/img/label/freya-nilsen.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:33"}]},
+  "cine": "assets/cine/emil-verhoeven.mp4", "bio": "Emil Verhoeven is an artist signed to 16:3 Faith Records — Amsterdam pop craft pointed at heaven. Bright tenor; Dutch-pop sheen, handclap choruses, synth-brass stabs.", "identity": "Bright-pop vocalist signed to 16:3 Faith Records — Amsterdam pop craft pointed at heaven.", "story": "Everything is engineered joy — choruses built like clockwork, every clap placed, every stab on time — and the craft is the offering: praise with its sleeves rolled up and its timing perfect. Creation itself keeps the beat: the floods clap, the hills answer joyful together; the whole world is a percussion section for a new song.", "sound": "Bright pop worship, 104 BPM, bright male tenor lead vocal, handclap choruses, synth-brass stabs, clean electric piano, tight pop drums, gang vocal answers on the final hook, joyful and polished, beautiful soulful sung hook, intensity from bounce and brightness, never shouting.", "scripture": {"ref": "Psalm 98:8", "text": "Let the floods clap their hands: let the hills be joyful together", "translation": "KJV"}, "members": [], "single": "Floods Clap Their Hands", "releases": []}, {"slug": "zainab-bello", "name": "Zainab Bello", "catalog": "163FR-191", "lane": "Afrobeats / Amapiano — golden alto; Hausa-English praise-pop, talking-drum bounce, layered female harmonies", "portrait": "assets/img/label/zainab-bello.webp", "focus": "50% 5.5%",
+  "cine": "assets/cine/zainab-bello.mp4", "bio": "Zainab Bello is an artist signed to 16:3 Faith Records — Northern Nigerian praise with pop polish. Golden alto; Hausa-English praise-pop, talking-drum bounce, layered female harmonies.", "identity": "Praise-pop vocalist signed to 16:3 Faith Records — Northern Nigerian praise with pop polish.", "story": "The harmonies are her own voice stacked into a sisterhood — she sings lead and answers herself in layers until one woman sounds like a courtyard of women praising. The groove never rushes her; the talking drum bounces and she floats golden over the top of it. The call goes out to all lands at once: the joyful noise is not local.", "sound": "Afrobeats amapiano praise-pop, 102 BPM, golden female alto lead vocal, Hausa-English praise lines, talking drum bounce, log drum pulse, layered female harmonies stacking the hook wider each time, soft piano chords, call and response with her own harmonies, beautiful soulful sung hook, intensity from groove and density, never shouting.", "scripture": {"ref": "Psalm 100:1", "text": "Make a joyful noise unto the Lord, all ye lands", "translation": "KJV"}, "members": [], "single": "All Ye Lands", "releases": []}, {"slug": "rafael-cabrera", "name": "Rafael Cabrera", "catalog": "163FR-192", "lane": "Latin / Reggaetón — rasp-baritone reggaetón MC; dembow pressure, sung coro with grit kept musical", "portrait": "assets/img/label/rafael-cabrera.webp", "focus": "50% 8%",
+  "cine": "assets/cine/rafael-cabrera.mp4", "bio": "Rafael Cabrera is an artist signed to 16:3 Faith Records — Barrio reggaetón with a preacher's urgency. Rasp-baritone reggaetón MC; dembow pressure, sung coro with grit kept musical.", "identity": "Rasp-baritone reggaetón MC, signed to 16:3 Faith Records — Barrio reggaetón with a preacher's urgency.", "story": "The corner preacher of the hard Latin lane — his verses are street sermons at dembow speed and his coro carries the grit of the block without ever losing the melody. No shame in the gospel on the street where he lives.", "sound": "Hard reggaeton barrio praise, 96 BPM, rasp-baritone male reggaeton MC, dembow pressure played front and aggressive, rapid Spanish-led rap verses with English fire, sung coro with grit kept musical, heavy low end, intensity from dembow attack and flow density, never shouting.", "scripture": {"ref": "Romans 1:16", "text": "For I am not ashamed of the gospel of Christ", "translation": "KJV"}, "members": [], "single": "Not Ashamed", "releases": []}, {"slug": "camila-serrano", "name": "Camila Serrano", "catalog": "163FR-193", "lane": "Latin / Reggaetón — velvet mezzo; bachata-guitar worship, intimate doubles, reggaetón restraint", "portrait": "assets/img/label/camila-serrano.webp", "focus": "50% 12%",
+  "cine": "assets/cine/camila-serrano.mp4", "bio": "Camila Serrano is an artist signed to 16:3 Faith Records — Bachata tenderness over a dembow heartbeat. Velvet mezzo; bachata-guitar worship, intimate doubles, reggaetón restraint.", "identity": "Velvet mezzo singer, signed to 16:3 Faith Records — Bachata tenderness over a dembow heartbeat.", "story": "The tender counterweight to the label's hard Latin lane — where the hard lane preaches at the block, Camila sings close to one heart at a time, the dembow kept to a heartbeat under the guitar. Loved with an everlasting love, drawn by lovingkindness.", "sound": "Velvet Latin soul worship, 76 BPM, warm female mezzo lead vocal, bachata guitar figures over a soft dembow heartbeat, intimate doubled vocals close to the ear, lush string swells, tender sung verses in Spanish and English, intensity from closeness and texture, never belting.", "scripture": {"ref": "Jeremiah 31:3", "text": "The Lord hath appeared of old unto me, saying, Yea, I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee.", "translation": "KJV"}, "members": [], "single": "Everlasting Love", "releases": []}, {"slug": "june-abernathy", "name": "June Abernathy", "catalog": "163FR-194", "lane": "Country / Folk — elder alto storyteller; parlor piano and fiddle, front-porch harmonies sung from memory", "portrait": "assets/img/label/june-abernathy.webp", "focus": "50% 3%", "cine": "assets/cine/june-abernathy.mp4", "bio": "June Abernathy is an artist signed to 16:3 Faith Records — Eighty years of faith, told like kitchen-table stories. Elder alto storyteller; parlor piano and fiddle, front-porch harmonies sung from memory.", "identity": "Elder alto storyteller, signed to 16:3 Faith Records — Eighty years of faith, told like kitchen-table stories.", "story": "Not a worship elder at the organ — June is a kitchen-table witness; her songs are stories set down like dishes for the next generation, her testimony verse spoken plain at the table. The wonders of God are not hidden from the children.", "sound": "Country folk testimony ballad, 72 BPM, elder female alto storyteller lead vocal, parlor piano and fiddle, front-porch harmony answers, one spoken kitchen-table testimony verse delivered plain and unhurried, warm acoustic room sound, intensity from memory and stillness, never shouting.", "scripture": {"ref": "Psalm 78:4", "text": "We will not hide them from their children", "translation": "KJV"}, "members": [], "single": "Tell the Children", "releases": [{"catalog": "163FR-194", "title": "Tell the Children", "billing": "June Abernathy", "kind": "Single · 1 track", "art": "assets/img/label/june-abernathy.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/tell-the-children-163FR-194.mp3"}, "duration": "3:43"}, {"catalog": "163FR-194", "title": "Tell the Children (Remix)", "billing": "June Abernathy", "kind": "Single · 1 track", "art": "assets/img/label/june-abernathy.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:39"}, {"catalog": "163FR-194", "title": "Eighty Years at the Table", "album": "eighty-years-at-the-table", "billing": "June Abernathy", "kind": "Album · \"Eighty Years at the Table\"", "art": "assets/img/label/june-abernathy.webp", "note": null, "play": {"state": "notyet", "src": null}, "tracks": [{"n": 1, "title": "Eighty Years at the Table", "album": "eighty-years-at-the-table", "anchor": "Deuteronomy 4:9", "producer": "Rosin & Ivory"}, {"n": 2, "title": "Tell the Children", "album": "eighty-years-at-the-table", "anchor": "Psalm 78:4", "producer": "Rosin & Ivory", "note": "her placed debut — also released as the single above"}, {"n": 3, "title": "Multitude of Years", "album": "eighty-years-at-the-table", "anchor": "Job 32:7", "producer": "Rosin & Ivory", "feature": "Lorene Calloway"}, {"n": 4, "title": "The Field That Wouldn't Rain", "album": "eighty-years-at-the-table", "anchor": "James 5:18", "producer": "Rosin & Ivory"}, {"n": 5, "title": "The Night Shineth as the Day", "album": "eighty-years-at-the-table", "anchor": "Psalm 139:12", "producer": "Rosin & Ivory", "feature": "Garrett Mercer"}, {"n": 6, "title": "The Little Hills Rejoice", "album": "eighty-years-at-the-table", "anchor": "Psalm 65:12", "producer": "Rosin & Ivory", "feature": "Wyatt Pruitt"}, {"n": 7, "title": "Loved the Habitation", "album": "eighty-years-at-the-table", "anchor": "Psalm 26:8", "producer": "Rosin & Ivory", "feature": "Ida Pennington"}, {"n": 8, "title": "Born for Adversity", "album": "eighty-years-at-the-table", "anchor": "Proverbs 17:17", "producer": "Rosin & Ivory", "feature": "Beau & Daisy Larkin"}, {"n": 9, "title": "Unto Children's Children", "album": "eighty-years-at-the-table", "anchor": "Psalm 103:17", "producer": "Rosin & Ivory"}, {"n": 10, "title": "Written in Heaven", "album": "eighty-years-at-the-table", "anchor": "Luke 10:20", "producer": "Rosin & Ivory"}]}, {"catalog": "163FR-194", "title": "Eighty Years at the Table — The Remix", "album": "eighty-years-at-the-table-remix", "billing": "June Abernathy", "kind": "Album · \"Eighty Years at the Table — The Remix\"", "art": "assets/img/label/june-abernathy.webp", "note": null, "play": {"state": "notyet", "src": null}, "tracks": [{"n": 1, "title": "Eighty Years at the Table", "album": "eighty-years-at-the-table-remix", "anchor": "Deuteronomy 4:9", "producer": "Rosin & Ivory"}, {"n": 2, "title": "Tell the Children", "album": "eighty-years-at-the-table-remix", "anchor": "Psalm 78:4", "producer": "Rosin & Ivory", "note": "her placed debut — also released as the single above"}, {"n": 3, "title": "Multitude of Years", "album": "eighty-years-at-the-table-remix", "anchor": "Job 32:7", "producer": "Rosin & Ivory", "feature": "Lorene Calloway"}, {"n": 4, "title": "The Field That Wouldn't Rain", "album": "eighty-years-at-the-table-remix", "anchor": "James 5:18", "producer": "Rosin & Ivory"}, {"n": 5, "title": "The Night Shineth as the Day", "album": "eighty-years-at-the-table-remix", "anchor": "Psalm 139:12", "producer": "Rosin & Ivory", "feature": "Garrett Mercer"}, {"n": 6, "title": "The Little Hills Rejoice", "album": "eighty-years-at-the-table-remix", "anchor": "Psalm 65:12", "producer": "Rosin & Ivory", "feature": "Wyatt Pruitt"}, {"n": 7, "title": "Loved the Habitation", "album": "eighty-years-at-the-table-remix", "anchor": "Psalm 26:8", "producer": "Rosin & Ivory", "feature": "Ida Pennington"}, {"n": 8, "title": "Born for Adversity", "album": "eighty-years-at-the-table-remix", "anchor": "Proverbs 17:17", "producer": "Rosin & Ivory", "feature": "Beau & Daisy Larkin"}, {"n": 9, "title": "Unto Children's Children", "album": "eighty-years-at-the-table-remix", "anchor": "Psalm 103:17", "producer": "Rosin & Ivory"}, {"n": 10, "title": "Written in Heaven", "album": "eighty-years-at-the-table-remix", "anchor": "Luke 10:20", "producer": "Rosin & Ivory"}]}]}, {"slug": "colton-briggs", "name": "Colton Briggs", "catalog": "163FR-195", "lane": "Country / Folk — young tenor twang; banjo-led praise, boot-stomp choruses", "portrait": "assets/img/label/colton-briggs.webp", "focus": "50% 0%",
+  "cine": "assets/cine/colton-briggs.mp4", "bio": "Colton Briggs is an artist signed to 16:3 Faith Records — A farm kid's faith at full volume. Young tenor twang; banjo-led praise, boot-stomp choruses.", "identity": "Young tenor with a farm-bred twang, signed to 16:3 Faith Records — A farm kid's faith at full volume.", "story": "The young end of the label's country lane — where June Abernathy tells the stories, Colton is living the first chapters out loud; his faith is morning-early, full-volume, and unembarrassed. Remember the Creator while the years are strong.", "sound": "Young country praise, 98 BPM, bright young male tenor lead vocal with twang, banjo-led drive, boot-stomp chorus, fiddle runs and handclaps, full-volume sung hooks, one firm spoken verse over the banjo, intensity from stomp and lift, never shouting.", "scripture": {"ref": "Ecclesiastes 12:1", "text": "Remember now thy Creator in the days of thy youth", "translation": "KJV"}, "members": [], "single": "Days of Thy Youth", "releases": []}, {"slug": "miles-okonkwo", "name": "Miles Okonkwo", "catalog": "163FR-196", "lane": "Jazz / Blues — trumpet-led crooner; muted-horn lines answering a smoke-blue baritone", "portrait": "assets/img/label/miles-okonkwo.webp", "focus": "50% 28.5%",
+  "cine": "assets/cine/miles-okonkwo.mp4", "bio": "Miles Okonkwo is an artist signed to 16:3 Faith Records — The horn and the voice taking turns testifying. Trumpet-led crooner; muted-horn lines answering a smoke-blue baritone.", "identity": "Trumpet-led crooner, signed to 16:3 Faith Records — The horn and the voice taking turns testifying.", "story": "A true double act in one man — the trumpet is not decoration, it is the second witness; where the voice stops, the horn testifies, and where the horn rests, the voice answers. The trumpet appointed for the feast, blown on time.", "sound": "Jazz blues worship, 82 BPM, smoke-blue male baritone crooner lead vocal, muted trumpet lines answering the voice phrase for phrase, brushed drums, upright bass, late-night piano chords, sung verses with horn testimony breaks, intensity from smoke and space, never shouting.", "scripture": {"ref": "Psalm 81:3", "text": "Blow up the trumpet in the new moon", "translation": "KJV"}, "members": [], "single": "Trumpet in the New Moon", "releases": []}, {"slug": "sable-iwu", "name": "Sable Iwu", "catalog": "163FR-197", "lane": "Lo-Fi / Ambient — feather alto; cassette-warm loops, whispered doubles, rain-on-window textures", "portrait": "assets/img/label/sable-iwu.webp", "focus": "50% 49.5%",
+  "cine": "assets/cine/sable-iwu.mp4", "bio": "Sable Iwu is an artist signed to 16:3 Faith Records — Lo-fi worship for the girls who pray with headphones on. Feather alto; cassette-warm loops, whispered doubles, rain-on-window textures.", "identity": "Feather alto singer, signed to 16:3 Faith Records — Lo-fi worship for the girls who pray with headphones on.", "story": "The quietest voice on the roster by design — a headphone prayer closet in song form, built for one listener at a time at midnight. Rest found by learning of the meek and lowly One.", "sound": "Lo-fi ambient worship, 70 BPM, feather-light female alto lead vocal, cassette-warm loops, whispered doubled vocals, rain-on-window texture under felt piano, close and dry lead vocal, tender and gentle delivery, intensity from texture and closeness, never belting, never a massive chorus.", "scripture": {"ref": "Matthew 11:29", "text": "Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls.", "translation": "KJV"}, "members": [], "single": "Rest Unto Your Souls", "releases": []}, {"slug": "the-glass-cathedral", "name": "The Glass Cathedral", "catalog": "163FR-198", "lane": "EDM / Electronic — production duo; trance-worship builds and cathedral pads under her soprano toplines", "portrait": "assets/img/label/the-glass-cathedral.webp", "focus": "50% 37.5%",
+  "cine": "assets/cine/the-glass-cathedral.mp4", "bio": "The Glass Cathedral is an artist signed to 16:3 Faith Records — Two producers building stained glass out of synths. Production duo; trance-worship builds and cathedral pads under her soprano toplines.", "identity": "Production duo, signed to 16:3 Faith Records — Two producers building stained glass out of synths.", "story": "Worship built like architecture — the synths are glass and light, and the soprano is the voice inside the building; the drops are weightless, never aggressive. God is light; broken pieces become a window when His light comes through.", "sound": "Trance worship EDM, 128 BPM, female soprano topline lead vocal, cathedral pads and stained-glass synth arpeggios, long luminous builds and weightless drops, airy doubled toplines, one soft spoken verse over the pads, intensity from light and lift, never aggressive.", "scripture": {"ref": "1 John 1:5", "text": "God is light, and in him is no darkness at all", "translation": "KJV"}, "members": [], "single": "Stained Glass", "releases": []}, {"slug": "ingrid-halvorsen", "name": "Ingrid Halvorsen", "catalog": "163FR-199", "lane": "Rock / Alternative — fjord-clear alto; atmospheric soft-rock, bowed-guitar textures (soft by packet law)", "portrait": "assets/img/label/ingrid-halvorsen.webp", "focus": "50% 21%",
+  "cine": "assets/cine/ingrid-halvorsen.mp4", "bio": "Ingrid Halvorsen is an artist signed to 16:3 Faith Records — Norwegian stillness — worship like cold light on water. Fjord-clear alto; atmospheric soft-rock, bowed-guitar textures (soft by packet law).", "identity": "Fjord-clear alto singer, signed to 16:3 Faith Records — Norwegian stillness — worship like cold light on water.", "story": "Stillness as a sound — Ingrid sings the way northern water holds light, slow and clear, with the waiting itself as the record's subject and strength. The soul waiting on God alone.", "sound": "Atmospheric soft rock worship, 74 BPM, fjord-clear female alto lead vocal, bowed-guitar textures and slow piano, distant strings like cold light on water, hushed doubled vocals, one quiet spoken verse, intensity from stillness and space, never belting, no hard guitars.", "scripture": {"ref": "Psalm 62:1", "text": "Truly my soul waiteth upon God", "translation": "KJV"}, "members": [], "single": "My Soul Waiteth", "releases": []}, {"slug": "baruch-kimaro", "name": "Baruch Kimaro", "catalog": "163FR-200", "lane": "Hip-Hop / Trap — prophetic baritone MC; Tanzanian cadence, taarab-string hooks, measured thunder", "portrait": "assets/img/label/baruch-kimaro.webp", "focus": "50% 44.5%",
+  "cine": "assets/cine/baruch-kimaro.mp4", "bio": "Baruch Kimaro is an artist signed to 16:3 Faith Records — A watchman's flow — warnings and welcomes in equal weight. Prophetic baritone MC; Tanzanian cadence, taarab-string hooks, measured thunder.", "identity": "Prophetic baritone MC signed to 16:3 Faith Records — A watchman's flow — warnings and welcomes in equal weight.", "story": "Not a street-corner evangelist turned inward or outward — Baruch is posted, not wandering; his verses are a watchman's report from the wall, half warning to the sleeping city, half welcome to everyone coming home. God sets the watchman and gives him the word; the watchman's job is to hear it and warn the house.", "sound": "Hard gospel trap, 90 BPM, prophetic male baritone rap lead, measured Tanzanian cadence, taarab string lines as the featured weapon, deep war drums, sung baritone hook sung by the same voice, choir answers under the final hook, warnings and welcomes at full conviction, beautiful soulful sung hook, intensity from density and conviction, never shouting.", "scripture": {"ref": "Ezekiel 33:7", "text": "I have set thee a watchman unto the house of Israel", "translation": "KJV"}, "members": [], "single": "Set Thee a Watchman", "releases": []}, {"slug": "shania-coleman", "name": "Shania Coleman", "catalog": "163FR-201", "lane": "Hip-Hop / Trap — rapid alto flow over chipmunk-soul samples; sung-rap hybrid hooks she carries herself", "portrait": "assets/img/label/shania-coleman.webp", "focus": "50% 15%",
+  "cine": "assets/cine/shania-coleman.mp4", "bio": "Shania Coleman is an artist signed to 16:3 Faith Records — Trap-soul testimony with a producer's ear. Rapid alto flow over chipmunk-soul samples; sung-rap hybrid hooks she carries herself.", "identity": "Rapper-producer signed to 16:3 Faith Records — Trap-soul testimony with a producer's ear.", "story": "The producer's ear is her testimony — she hears mercy in loops and chops; her songs are built like tracks and preached like testimony at the same time. A heart fixed on God in the middle of the cave season: David's answer to trouble is a settled heart that sings.", "sound": "Trap-soul, 88 BPM, rapid female alto rap lead, pitched-up chipmunk-soul sample chops as the featured texture, deep trap drums, sung-rap hybrid hooks sung by the same voice, warm Rhodes under the verses, producer's-ear precision, beautiful soulful sung hook, intensity from flow and density, never shouting.", "scripture": {"ref": "Psalm 57:7", "text": "My heart is fixed, O God, my heart is fixed", "translation": "KJV"}, "members": [], "single": "My Heart Is Fixed", "releases": []}, {"slug": "obed-ncube", "name": "Obed Ncube", "catalog": "163FR-202", "lane": "R&B / Neo-Soul — honeyed tenor; guitar-soul warmth, feather vibrato, doubled hooks", "portrait": "assets/img/label/obed-ncube.webp", "focus": "50% 2%",
+  "cine": "assets/cine/obed-ncube.mp4", "bio": "Obed Ncube is an artist signed to 16:3 Faith Records — Zimbabwean guitar-soul in the ZERO register. Honeyed tenor; guitar-soul warmth, feather vibrato, doubled hooks.", "identity": "Guitar-soul vocalist signed to 16:3 Faith Records — Zimbabwean guitar-soul in the ZERO register.", "story": "The ZERO register with a guitar in it — his tenderness is plucked, not padded; every song is a man, a guitar, and a mercy too gentle to break what it heals. The Servant's gentleness: He does not break the bruised reed or quench the smoking flax.", "sound": "Neo-soul guitar ballad, 72 BPM, light honeyed male pop tenor lead, tender delivery, gentle vibrato, heavy vocal doubling on the hooks, fingerpicked acoustic guitar as the featured instrument, warm Rhodes, soft brushed drums, close dry intimate mix, intensity from texture and density, never belting.", "scripture": {"ref": "Isaiah 42:3", "text": "A bruised reed shall he not break, and the smoking flax shall he not quench", "translation": "KJV"}, "members": [], "single": "Bruised Reed", "releases": []}, {"slug": "tirzah-ben-david", "name": "Tirzah Ben-David", "catalog": "163FR-203", "lane": "R&B / Neo-Soul — desert-honey alto; oud-tinged neo-soul, slow-bloom runs", "portrait": "assets/img/label/tirzah-ben-david.webp", "focus": "50% 27.5%",
+  "cine": "assets/cine/tirzah-ben-david.mp4", "bio": "Tirzah Ben-David is an artist signed to 16:3 Faith Records — Jerusalem soul — ancient timbres, modern ache. Desert-honey alto; oud-tinged neo-soul, slow-bloom runs.", "identity": "Neo-soul vocalist signed to 16:3 Faith Records — Jerusalem soul — ancient timbres, modern ache.", "story": "The ancient world is her instrument — oud, stone, dust and dawn — and the ache is entirely present-tense; she sings old promises to a modern heart. The Beloved looks at his bride and calls her beautiful as Tirzah, comely as Jerusalem.", "sound": "Desert neo-soul ballad, 74 BPM, desert-honey female alto lead, oud lines as the featured instrument, warm Rhodes and soft pads, slow-bloom vocal runs, brushed drums low, ancient timbres with a modern ache, beautiful soulful sung hook, intensity from texture and ache, never belting.", "scripture": {"ref": "Song of Solomon 6:4", "text": "Thou art beautiful, O my love, as Tirzah, comely as Jerusalem", "translation": "KJV"}, "members": [], "single": "Comely as Jerusalem", "releases": []}, {"slug": "the-kamau-family", "name": "The Kamau Family", "catalog": "163FR-204", "lane": "Worship — kenyan five-voice family band; mother leads, children on harmony (never solo leads)", "portrait": "assets/img/label/the-kamau-family.webp", "focus": "45.5% 50%",
+  "cine": "assets/cine/the-kamau-family.mp4", "bio": "The Kamau Family is an artist signed to 16:3 Faith Records — The family band as the first church. Kenyan five-voice family band; mother leads, children on harmony (never solo leads).", "identity": "Family worship band signed to 16:3 Faith Records — The family band as the first church.", "story": "Not a choir and not a soloist with backing — one blood, one sound; the lead law is the identity. The telling must not stop with one generation: tell your children, and let them tell theirs.", "sound": "Family worship ballad, 76 BPM, warm female lead vocal with acoustic guitar, mother singing lead, father and children on blood harmony only and never solo, acoustic guitar as the featured instrument, soft piano, gentle brushed drums, home-room warmth, beautiful soulful sung hook, intensity from harmony density and closeness, never shouting.", "scripture": {"ref": "Joel 1:3", "text": "Tell ye your children of it, and let your children tell their children", "translation": "KJV"}, "members": [], "single": "Tell Ye Your Children", "releases": []}, {"slug": "elisheva-rahal", "name": "Elisheva Rahal", "catalog": "163FR-205", "lane": "Worship — crystal soprano; Hebrew-English worship, harp-led arrangements, weightless top notes", "portrait": "assets/img/label/elisheva-rahal.webp", "focus": "50% 11.5%",
+  "cine": "assets/cine/elisheva-rahal.mp4", "bio": "Elisheva Rahal is an artist signed to 16:3 Faith Records — Worship in two tongues, one flame. Crystal soprano; Hebrew-English worship, harp-led arrangements, weightless top notes.", "identity": "Worship vocalist signed to 16:3 Faith Records — Worship in two tongues, one flame.", "story": "Two tongues, one flame — the Hebrew phrases are carried inside English lines the way a flame sits inside a lamp, never as decoration and never translated on the record. Thanksgiving is sung, and it is sung upon the harp.", "sound": "Harp-led worship ballad, 70 BPM, crystal female soprano lead, weightless top notes, gentle vibrato, light vocal doubling, harp arpeggios as the featured instrument, soft piano and warm pads, Hebrew and English sung lines woven together, intensity from texture and stillness, never belting.", "scripture": {"ref": "Psalm 147:7", "text": "sing praise upon the harp unto our God", "translation": "KJV"}, "members": [], "single": "Upon the Harp", "releases": []}, {"slug": "naphtali-chirwa", "name": "Naphtali Chirwa", "catalog": "163FR-206", "lane": "Worship — malawian tenor; choir-raised phrasing, acoustic worship with choral stacks behind his lead", "portrait": "assets/img/label/naphtali-chirwa.webp", "focus": "50% 24.5%",
+  "cine": "assets/cine/naphtali-chirwa.mp4", "bio": "Naphtali Chirwa is an artist signed to 16:3 Faith Records — A choirboy grown into the lead mic, still singing with the choir. Malawian tenor; choir-raised phrasing, acoustic worship with choral stacks behind his lead.", "identity": "Worship tenor signed to 16:3 Faith Records — A choirboy grown into the lead mic, still singing with the choir.", "story": "The lead singer who never left the choir — he fronts the record the way he was raised, from inside the sound, and the choir is not his backing but his home. The watchmen lift up the voice and sing with the voice together, eye to eye.", "sound": "Acoustic worship, 80 BPM, warm male tenor lead with choir-raised phrasing, full choir stacks answering behind the lead, acoustic guitar and piano as the featured instruments, soft drums, congregation warmth, beautiful soulful sung hook, intensity from harmony density, never shouting.", "scripture": {"ref": "Isaiah 52:8", "text": "with the voice together shall they sing", "translation": "KJV"}, "members": [], "single": "Eye to Eye", "releases": []}, {"slug": "choir-of-the-open-door", "name": "Choir of the Open Door", "catalog": "163FR-207", "lane": "Gospel / Choir — prison-ministry choir of twenty-five voices; work-song rhythms, baritone cantor", "portrait": "assets/img/label/choir-of-the-open-door.webp", "focus": "38% 50%",
+  "cine": "assets/cine/choir-of-the-open-door.mp4", "bio": "Choir of the Open Door is an artist signed to 16:3 Faith Records — The choir that started behind walls and now tours freedom. Prison-ministry choir of twenty-five voices; work-song rhythms, baritone cantor.", "identity": "Massed gospel choir signed to 16:3 Faith Records — The choir that started behind walls and now tours freedom.", "story": "The rhythm is the testimony — songs built the way work songs are built, call and response, made to be sung by people carrying something heavy together. At midnight, singing; then the foundations shake, every door opens, and every band is loosed.", "sound": "Massed gospel choir, 84 BPM, twenty-five voice choir, baritone cantor call and full choir response, work-song rhythms and handclaps, Hammond organ and piano as the featured instruments, deep drums, freedom-song conviction, beautiful soulful massed hook, intensity from density and numbers, never shouting.", "scripture": {"ref": "Acts 16:26", "text": "And suddenly there was a great earthquake, so that the foundations of the prison were shaken: and immediately all the doors were opened, and every one’s bands were loosed.", "translation": "KJV"}, "members": [], "single": "All the Doors Opened", "releases": []}, {"slug": "the-mwamba-sisters", "name": "The Mwamba Sisters", "catalog": "163FR-208", "lane": "Gospel / Choir — two-sister close harmony; a cappella openers, hand-drum pulse, traded lead lines", "portrait": "assets/img/label/the-mwamba-sisters.webp", "focus": "65.5% 50%",
+  "cine": "assets/cine/the-mwamba-sisters.mp4", "bio": "The Mwamba Sisters is an artist signed to 16:3 Faith Records — Zambian sisters — harmony as a birthright. Two-sister close harmony; a cappella openers, hand-drum pulse, traded lead lines.", "identity": "Two sisters singing in close harmony, signed to 16:3 Faith Records — Zambian sisters — harmony as a birthright.", "story": "Neither sister is the soloist — the blend itself is the lead voice; the traded lines are one instrument played by two people. The watchmen lift up the voice and sing together, with the voice together.", "sound": "Gospel sister harmony, 84 BPM, two female voices in close harmony, a cappella opener, hand-drum pulse, traded lead lines, warm piano entering under the verses, beautiful soulful sung hook sung together, intensity from blend, closeness and lift, never shouting.", "scripture": {"ref": "Isaiah 52:8", "text": "Thy watchmen shall lift up the voice; with the voice together shall they sing: for they shall see eye to eye, when the Lord shall bring again Zion", "translation": "KJV"}, "members": [], "single": "With the Voice Together", "releases": []}, {"slug": "luka-petrov", "name": "Luka Petrov", "catalog": "163FR-209", "lane": "Pop — feather-light tenor; Balkan-pop melodic turns, piano-house choruses", "portrait": "assets/img/label/luka-petrov.webp", "focus": "50% 16.5%",
+  "cine": "assets/cine/luka-petrov.mp4", "bio": "Luka Petrov is an artist signed to 16:3 Faith Records — Belgrade pop worship with a dancer's bounce. Feather-light tenor; Balkan-pop melodic turns, piano-house choruses.", "identity": "Belgrade pop-worship singer signed to 16:3 Faith Records — Belgrade pop worship with a dancer's bounce.", "story": "The ZERO tenderness set on dancing feet — his records stay light, close and tender while the chorus physically lifts; the bounce is the arrangement's, never the voice's volume. The seasons are God's to appoint: a time to mourn, and a time to dance.", "sound": "Sunlit pop worship, 104 BPM, feather-light male tenor lead, tender delivery, gentle vibrato, heavy vocal doubling on the hooks, Balkan-pop melodic turns, piano-house chorus lift, soft electronic drums, warm synth wash, intensity from texture, sheen and bounce, never belting.", "scripture": {"ref": "Ecclesiastes 3:4", "text": "A time to weep, and a time to laugh; a time to mourn, and a time to dance;", "translation": "KJV"}, "members": [], "single": "A Time to Dance", "releases": []}, {"slug": "anouk-de-vries", "name": "Anouk De Vries", "catalog": "163FR-210", "lane": "Pop — honeyed alto; sunlit pop, gentle vibrato, stacked doubles on the hooks", "portrait": "assets/img/label/anouk-de-vries.webp", "focus": "50% 19.5%",
+  "cine": "assets/cine/anouk-de-vries.mp4", "bio": "Anouk De Vries is an artist signed to 16:3 Faith Records — Dutch pop worship — tulip-bright and tender. Honeyed alto; sunlit pop, gentle vibrato, stacked doubles on the hooks.", "identity": "Dutch pop-worship singer signed to 16:3 Faith Records — Dutch pop worship — tulip-bright and tender.", "story": "Brightness without force — her records glow at low volume; the joy is in the closeness of the voice and the density of the doubles, never in size. In His presence is fulness of joy.", "sound": "Tender pop worship, 92 BPM, honeyed female alto lead, sunlit tender delivery, gentle vibrato, stacked vocal doubles on the hooks, soft piano, warm synth pads, light electronic pulse, brushed low foundation, intensity from texture, closeness and density, never belting.", "scripture": {"ref": "Psalm 16:11", "text": "Thou wilt shew me the path of life: in thy presence is fulness of joy; at thy right hand there are pleasures for evermore", "translation": "KJV"}, "members": [], "single": "Fulness of Joy", "releases": []}, {"slug": "diego-salcedo", "name": "Diego Salcedo", "catalog": "163FR-211", "lane": "Pop — sun tenor; Latin-pop crossover, nylon-guitar hooks, coro-style gang vocals", "portrait": "assets/img/label/diego-salcedo.webp", "focus": "50% 6.5%",
+  "cine": "assets/cine/diego-salcedo.mp4", "bio": "Diego Salcedo is an artist signed to 16:3 Faith Records — Madrid-to-Miami pop praise. Sun tenor; Latin-pop crossover, nylon-guitar hooks, coro-style gang vocals.", "identity": "Madrid-to-Miami pop-praise singer signed to 16:3 Faith Records — Madrid-to-Miami pop praise.", "story": "One voice carrying two coastlines — the nylon guitar and the coro are his signature; the praise runs sun-up to sun-down and the whole room sings the hook with him. From the rising of the sun to its going down, the Lord's name is to be praised: praise that follows the sun across Madrid to Miami.", "sound": "Latin-pop praise, 100 BPM, warm sun-tenor male lead, nylon-guitar hooks played bright and front, coro-style gang vocals answering the hook, light percussion, piano montuno touches, beautiful soulful sung hook, intensity from lift, rhythm and coro density, never shouting.", "scripture": {"ref": "Psalm 113:3", "text": "From the rising of the sun unto the going down of the same the Lord's name is to be praised", "translation": "KJV"}, "members": [], "single": "Rising of the Sun", "releases": []}, {"slug": "zuri-njoroge", "name": "Zuri Njoroge", "catalog": "163FR-212", "lane": "Afrobeats / Amapiano — bright mezzo; Kenyan benga-guitar praise-pop, call-and-response hooks", "portrait": "assets/img/label/zuri-njoroge.webp", "focus": "50% 12%",
+  "cine": "assets/cine/zuri-njoroge.mp4", "bio": "Zuri Njoroge is an artist signed to 16:3 Faith Records — Nairobi praise-pop with benga sparkle. Bright mezzo; Kenyan benga-guitar praise-pop, call-and-response hooks.", "identity": "Nairobi praise-pop singer signed to 16:3 Faith Records — Nairobi praise-pop with benga sparkle.", "story": "She leads by calling and the room answers — the response is part of her instrument; the benga guitar sparkles over the log-drum pocket and her joy is rhythmic, never forced. The great call-and-response psalm: thanks given to the Lord, for He is good, and the people answer with the mercy that endures for ever.", "sound": "Amapiano praise-pop, 112 BPM, bright female mezzo lead, Kenyan benga-guitar figures sparkling front, log-drum pocket, call-and-response hook traded with backing voices, warm keys, joyful bounce, beautiful soulful sung hook, intensity from groove density and response stacking, never shouting.", "scripture": {"ref": "Psalm 136:1", "text": "O give thanks unto the Lord; for he is good: for his mercy endureth for ever", "translation": "KJV"}, "members": [], "single": "His Mercy Endureth", "releases": []}, {"slug": "yaw-darkwa", "name": "Yaw Darkwa", "catalog": "163FR-213", "lane": "Afrobeats / Amapiano — rap-led afrobeats baritone; drill-leaning verses, sung pidgin hooks", "portrait": "assets/img/label/yaw-darkwa.webp", "focus": "50% 25%",
+  "cine": "assets/cine/yaw-darkwa.mp4", "bio": "Yaw Darkwa is an artist signed to 16:3 Faith Records — Accra street praise — the hard register in an afrobeats frame. Rap-led afrobeats baritone; drill-leaning verses, sung pidgin hooks.", "identity": "Accra street-praise MC signed to 16:3 Faith Records — Accra street praise — the hard register in an afrobeats frame.", "story": "The war cut in a bounce frame — his verses preach outward to the street at full conviction while the hook he sings himself carries the heart; the pidgin is light, exact and joyful, never costume. The bearer of good tidings is told to lift up the voice with strength and be not afraid.", "sound": "Hard afrobeats street praise, 98 BPM, rap-led male baritone, drill-leaning verses at full conviction, sung pidgin hook sung by the same voice, log drum and street percussion hard and front, dark synth stabs, beautiful soulful sung hook, intensity from flow density and conviction, never shouting.", "scripture": {"ref": "Isaiah 40:9", "text": "O Zion, that bringest good tidings, get thee up into the high mountain; O Jerusalem, that bringest good tidings, lift up thy voice with strength; lift it up, be not afraid; say unto the cities of Judah, Behold your God!", "translation": "KJV"}, "members": [], "single": "Lift Up Thy Voice", "releases": []}, {"slug": "rosario-campos", "name": "Rosario Campos", "catalog": "163FR-214", "lane": "Latin / Reggaetón — smoky alto; bolero-reggaetón fusion, string-section coros, old-soul ache", "portrait": "assets/img/label/rosario-campos.webp", "focus": "50% 27.5%",
+  "cine": "assets/cine/rosario-campos.mp4", "bio": "Rosario Campos is an artist signed to 16:3 Faith Records — Havana bolero heart over a reggaetón pulse. Smoky alto; bolero-reggaetón fusion, string-section coros, old-soul ache.", "identity": "Havana bolero singer signed to 16:3 Faith Records — Havana bolero heart over a reggaetón pulse.", "story": "Forty years of phrasing in one voice — nothing rushed, nothing decorated; the ache is carried in the tone and the strings, and the dembow pulse stays low like a heartbeat under the bolero. He healeth the broken in heart, and bindeth up their wounds.", "sound": "Bolero-reggaeton, 88 BPM, smoky female alto lead, old-soul ache in every phrase, string-section coros swelling behind the hook, slow dembow pulse kept low and tender, nylon guitar and piano, beautiful soulful sung hook, intensity from ache, texture and string density, never belting.", "scripture": {"ref": "Psalm 147:3", "text": "He healeth the broken in heart, and bindeth up their wounds", "translation": "KJV"}, "members": [], "single": "Healeth the Broken", "releases": []}, {"slug": "grady-holcomb", "name": "Grady Holcomb", "catalog": "163FR-215", "lane": "Country / Folk — elder bass-baritone; railroad songs turned testimonies, harmonica breaks", "portrait": "assets/img/label/grady-holcomb.webp", "focus": "50% 27.5%",
+  "cine": "assets/cine/grady-holcomb.mp4", "bio": "Grady Holcomb is an artist signed to 16:3 Faith Records — A retired railman's hymnbook. Elder bass-baritone; railroad songs turned testimonies, harmonica breaks.", "identity": "Retired railman and hymnbook singer signed to 16:3 Faith Records — A retired railman's hymnbook.", "story": "Not a storyteller-baritone of the country lane — Grady is a testimony keeper; his songs are hymns sung from the far end of a working life, the harmonica answering like an old friend between verses. As thy days, so shall thy strength be: strength measured out day by day, enough for every mile of the track.", "sound": "Country testimony ballad, 76 BPM, elder male bass-baritone lead, weathered and steady, harmonica breaks between verses, fingerpicked acoustic guitar and fiddle played full and front, soft upright bass, one spoken testimony verse delivered slow and immovable, beautiful soulful sung hook, intensity from weight, story and stillness, never shouting.", "scripture": {"ref": "Deuteronomy 33:25", "text": "Thy shoes shall be iron and brass; and as thy days, so shall thy strength be", "translation": "KJV"}, "members": [], "single": "As Thy Days", "releases": []}, {"slug": "august-moreau", "name": "August Moreau", "catalog": "163FR-216", "lane": "Jazz / Blues — piano-led crooner; stride-to-swing arrangements, Creole warmth, baritone ease", "portrait": "assets/img/label/august-moreau.webp", "focus": "50% 6%",
+  "cine": "assets/cine/august-moreau.mp4", "bio": "August Moreau is an artist signed to 16:3 Faith Records — New Orleans piano rooms, gospel underneath. Piano-led crooner; stride-to-swing arrangements, Creole warmth, baritone ease.", "identity": "Pianist-vocalist signed to 16:3 Faith Records — New Orleans piano rooms, gospel underneath.", "story": "He is a piano-room player, not a stage act — the song sits at one piano, voice first, the left hand walking like a second witness. Praise on the psaltery and an instrument of ten strings; the player's instrument itself becomes the testimony when the Player changes.", "sound": "New Orleans piano-room worship, 84 BPM, warm male baritone crooner lead vocal, grand piano front in stride-to-swing, upright bass, brushed drums, soft gospel organ underneath, one hard spoken testimony verse delivered with commanding conviction, beautiful soulful sung hook, Creole warmth, intensity from touch and swing, never shouting.", "scripture": {"ref": "Psalm 33:2", "text": "sing unto him with the psaltery and an instrument of ten strings", "translation": "KJV"}, "members": [], "single": "Instrument of Ten Strings", "releases": []}, {"slug": "billie-renaud", "name": "Billie Renaud", "catalog": "163FR-217", "lane": "Jazz / Blues — whiskey-honey contralto; torch-song worship, brushed drums, held notes", "portrait": "assets/img/label/billie-renaud.webp", "focus": "50% 41.5%",
+  "cine": "assets/cine/billie-renaud.mp4", "bio": "Billie Renaud is an artist signed to 16:3 Faith Records — Torch songs for the altar — longing as liturgy. Whiskey-honey contralto; torch-song worship, brushed drums, held notes.", "identity": "Torch singer signed to 16:3 Faith Records — Torch songs for the altar — longing as liturgy.", "story": "Longing itself is her instrument — the song holds one flame in one low-lit room and lets the held note carry the thirst. The hart panting after the water brooks; holy thirst as worship, longing laid on the altar instead of fed by the night.", "sound": "Late-night torch worship ballad, 68 BPM, whiskey-honey female contralto lead vocal with long held notes, intimate piano trio, upright bass, brushed drums, smoky room warmth, one low spoken testimony verse delivered with quiet immovable conviction, beautiful soulful sung hook, intensity from sustain and space, never shouting.", "scripture": {"ref": "Psalm 42:1", "text": "so panteth my soul after thee, O God", "translation": "KJV"}, "members": [], "single": "So Panteth My Soul", "releases": []}, {"slug": "juniper-faye", "name": "Juniper Faye", "catalog": "163FR-218", "lane": "Lo-Fi / Ambient — dream-hazed soprano; bedroom-pop worship, vinyl-crackle beds, layered breath harmonies", "portrait": "assets/img/label/juniper-faye.webp", "focus": "50% 8.5%",
+  "cine": "assets/cine/juniper-faye.mp4", "bio": "Juniper Faye is an artist signed to 16:3 Faith Records — Lo-fi lullabies for anxious hearts. Dream-hazed soprano; bedroom-pop worship, vinyl-crackle beds, layered breath harmonies.", "identity": "Bedroom-worship singer signed to 16:3 Faith Records — Lo-fi lullabies for anxious hearts.", "story": "She sings one tired listener to rest at close range — the song is a 2 a.m. room, not a stage. Rising early and sitting up late over the bread of sorrows is vain, because sleep itself is God's gift to His beloved; rest received, not earned.", "sound": "Bedroom lo-fi worship lullaby, 72 BPM, dream-hazed female soprano lead vocal sung soft and breath-close with heavy vocal doubling and layered breath harmonies, felt piano, vinyl crackle, soft tape loops, gentle vibrato, tender and intimate, intensity from texture and density, never belting, never loud.", "scripture": {"ref": "Psalm 127:2", "text": "for so he giveth his beloved sleep", "translation": "KJV"}, "members": [], "single": "Beloved Sleep", "releases": []}, {"slug": "the-seventh-bell", "name": "The Seventh Bell", "catalog": "163FR-219", "lane": "EDM / Electronic — bell-toned synth worship; future-house pulse, tenor toplines over tuned-percussion arps", "portrait": "assets/img/label/the-seventh-bell.webp", "focus": "50% 7%",
+  "cine": "assets/cine/the-seventh-bell.mp4", "bio": "The Seventh Bell is an artist signed to 16:3 Faith Records — A trio ringing electronic bells for a new day. Bell-toned synth worship; future-house pulse, tenor toplines over tuned-percussion arps.", "identity": "Electronic worship trio signed to 16:3 Faith Records — A trio ringing electronic bells for a new day.", "story": "The bells are the choir — the song is built as a ringing-out over a city at dusk, not a club record with worship words. The blessedness of the people who know the joyful sound; the call going out and the wanderers coming home.", "sound": "Bell-tone worship EDM, 122 BPM, male tenor topline lead vocal with two harmony voices, tuned percussion bells and pealing bell pads front, carillon-style arpeggiators, warm sub-bass pulse, one spoken declaration at the bridge, beautiful soulful sung hook, intensity from the peal and the pulse, never shouting.", "scripture": {"ref": "Psalm 89:15", "text": "Blessed is the people that know the joyful sound", "translation": "KJV"}, "members": [], "single": "The Joyful Sound", "releases": []}, {"slug": "omari-zoe-bakker", "name": "Omari & Zoe Bakker", "catalog": "163FR-220", "lane": "Hip-Hop / Trap — husband-wife MC duo; traded 16s, her sung hooks over boom-bap revival drums", "portrait": "assets/img/label/omari-zoe-bakker.webp", "focus": "50% 8.5%",
+  "cine": "assets/cine/omari-zoe-bakker.mp4", "bio": "Omari & Zoe Bakker is an artist signed to 16:3 Faith Records — Marriage as a tag team — two voices, one pulpit. Husband-wife MC duo; traded 16s, her sung hooks over boom-bap revival drums.", "identity": "Married MC duo signed to 16:3 Faith Records — Marriage as a tag team — two voices, one pulpit.", "story": "Two full MCs in one covenant — neither is the other's feature, and the marriage itself is the argument of the song. One strand falls, two stand, and the threefold cord is not quickly broken; Jesus as the third strand in a marriage.", "sound": "Hard boom-bap revival hip hop, 92 BPM, husband-and-wife MC duo trading hard verses, male grounded baritone and female bright precise flow, female sung soulful hooks, dusty drums and vinyl texture, covenant conviction, intensity from attack and pocket, never shouting.", "scripture": {"ref": "Ecclesiastes 4:12", "text": "a threefold cord is not quickly broken", "translation": "KJV"}, "members": [], "single": "Threefold Cord", "releases": []}, {"slug": "jamal-adebowale", "name": "Jamal Adebowale", "catalog": "163FR-221", "lane": "Hip-Hop / Trap — dense baritone flow; jazz-rap samples, spoken-word bridges, unhurried menace-to-mercy arc", "portrait": "assets/img/label/jamal-adebowale.webp", "focus": "50% 36.5%",
+  "cine": "assets/cine/jamal-adebowale.mp4", "bio": "Jamal Adebowale is an artist signed to 16:3 Faith Records — Lagos-to-London jazz-rap testimony. Dense baritone flow; jazz-rap samples, spoken-word bridges, unhurried menace-to-mercy arc.", "identity": "MC-poet signed to 16:3 Faith Records — Lagos-to-London jazz-rap testimony.", "story": "Freedom argued like a case — the song moves from the trap's geography to the courtroom of heaven, and the spoken-word verse testifies without the beat. The soul escaped as a bird out of the fowler's snare; the trap is real but not final.", "sound": "Hard jazz-rap hip hop, 90 BPM, dense male baritone rap lead with layered bars, chopped jazz samples and dusty drums, one spoken-word verse delivered with commanding conviction over the bare sample, beautiful soulful sung hook, intensity from density and pocket, never shouting.", "scripture": {"ref": "Psalm 124:7", "text": "the snare is broken, and we are escaped", "translation": "KJV"}, "members": [], "single": "The Snare Is Broken", "releases": []}, {"slug": "marcel-yvette-fofana", "name": "Marcel & Yvette Fofana", "catalog": "163FR-222", "lane": "R&B / Neo-Soul — silk-and-sandpaper duo; her honeyed alto over his grainy tenor, quiet-storm duets", "portrait": "assets/img/label/marcel-yvette-fofana.webp", "focus": "50% 33%",
+  "cine": "assets/cine/marcel-yvette-fofana.mp4", "bio": "Marcel & Yvette Fofana is an artist signed to 16:3 Faith Records — Abidjan duet soul — two testimonies braided. Silk-and-sandpaper duo; her honeyed alto over his grainy tenor, quiet-storm duets.", "identity": "Duet-soul pair signed to 16:3 Faith Records — Abidjan duet soul — two testimonies braided.", "story": "One testimony in two voices — the song is a marriage recounting mercy in turns, never two soloists sharing a track. Come and hear, all ye that fear God, and I will declare what he hath done for my soul; testimony as the couple's shared work.", "sound": "Quiet-storm neo-soul duet, 76 BPM, female honeyed alto lead and male grainy tenor answering, traded verses and braided two-voice hooks, warm Rhodes, soft guitar, brushed drums, beautiful soulful singing with conviction, intensity from blend and grain, never shouting, never belting.", "scripture": {"ref": "Psalm 66:16", "text": "I will declare what he hath done for my soul", "translation": "KJV"}, "members": [], "single": "What He Hath Done", "releases": []}, {"slug": "nia-sissoko", "name": "Nia Sissoko", "catalog": "163FR-223", "lane": "R&B / Neo-Soul — honeyed alto; kora-tinged neo-soul, tender vibrato, heavy doubling", "portrait": "assets/img/label/nia-sissoko.webp", "focus": "50% 15.5%",
+  "cine": "assets/cine/nia-sissoko.mp4", "bio": "Nia Sissoko is an artist signed to 16:3 Faith Records — Malian kora light inside the ZERO register. Honeyed alto; kora-tinged neo-soul, tender vibrato, heavy doubling.", "identity": "Neo-soul singer signed to 16:3 Faith Records — Malian kora light inside the ZERO register.", "story": "Peace as a kept gift, sung at close range — the song is a held room, not a stage. Peace left and given, not as the world gives; a peace that stays in the room.", "sound": "Kora-tinged neo-soul worship, 74 BPM, honeyed female alto lead vocal close and tender with gentle vibrato and heavy vocal doubling, kora figures answering the voice over soft Rhodes and brushed drums, beautiful soulful singing, intensity from texture and density, never belting, never loud.", "scripture": {"ref": "John 14:27", "text": "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.", "translation": "KJV"}, "members": [], "single": "My Peace I Give", "releases": []}, {"slug": "eben-leah-sorensen", "name": "Eben & Leah Sorensen", "catalog": "163FR-224", "lane": "Worship — piano-worship duo; her clear soprano over his warm baritone, congregational hooks", "portrait": "assets/img/label/eben-leah-sorensen.webp", "focus": "50% 7.5%",
+  "cine": "assets/cine/eben-leah-sorensen.mp4", "bio": "Eben & Leah Sorensen is an artist signed to 16:3 Faith Records — A Danish couple leading worship like a conversation. Piano-worship duo; her clear soprano over his warm baritone, congregational hooks.", "identity": "Piano-worship duo signed to 16:3 Faith Records — A Danish couple leading worship like a conversation.", "story": "Not a performance duo — the piano sits between them like a table, and the worship is the conversation itself. The soul's longing for the courts of the Lord, carried by two voices at one piano: her verse reaches, his verse answers, the hook gathers the room into the longing, and the bridge rests on the verse itself.", "sound": "Piano worship ballad, 72 BPM, female clear soprano lead with warm male baritone answering, one piano carrying the whole record, soft strings underneath, verses traded like a conversation across the keys, congregational sung hook sung by both voices together, beautiful soulful singing, intensity from closeness and blend, never shouting.", "scripture": {"ref": "Psalm 84:2", "text": "my heart and my flesh crieth out for the living God", "translation": "KJV"}, "members": [], "single": "My Soul Longeth", "releases": []}, {"slug": "hosea-lindgren", "name": "Hosea Lindgren", "catalog": "163FR-225", "lane": "Worship — swedish tenor; hymn-revival arrangements, string quartets, cathedral patience", "portrait": "assets/img/label/hosea-lindgren.webp", "focus": "50% 37%",
+  "cine": "assets/cine/hosea-lindgren.mp4", "bio": "Hosea Lindgren is an artist signed to 16:3 Faith Records — Old Scandinavian hymns rebuilt for new rooms. Swedish tenor; hymn-revival arrangements, string quartets, cathedral patience.", "identity": "Hymn-revival tenor signed to 16:3 Faith Records — Old Scandinavian hymns rebuilt for new rooms.", "story": "Not a storyteller and not a choir — one tenor standing in stone-church light, carrying the old hymns into new rooms at a walking pace. The new song sung from the end of the earth: the far north answers the call, the tenor carries the verse stanza by stanza over the string quartet, and the congregation of the new room joins the final hook.", "sound": "Hymn revival worship, 66 BPM, Swedish male tenor lead, string quartet front and patient, cathedral patience in every phrase, old-hymn stanza verses rebuilt over warm piano, congregation joining the final hook, beautiful soulful singing, intensity from stillness, weight and long sustained lines, never shouting.", "scripture": {"ref": "Isaiah 42:10", "text": "Sing unto the LORD a new song, and his praise from the end of the earth", "translation": "KJV"}, "members": [], "single": "From the End of the Earth", "releases": []}, {"slug": "the-antioch-choir", "name": "The Antioch Choir", "catalog": "163FR-226", "lane": "Gospel / Choir — university gospel choir; precision stacks, soprano-alto fireworks, director-led dynamics", "portrait": "assets/img/label/the-antioch-choir.webp", "focus": "50% 31.5%",
+  "cine": "assets/cine/the-antioch-choir.mp4", "bio": "The Antioch Choir is an artist signed to 16:3 Faith Records — The college choir that out-sings stadiums. University gospel choir; precision stacks, soprano-alto fireworks, director-led dynamics.", "identity": "Massed university choir signed to 16:3 Faith Records — The college choir that out-sings stadiums.", "story": "Not a backing choir and not a worship team — a named company of singers whose discipline is the sound: every section enters like a door opening, and the director's hand is part of the music. The city where the disciples were first called by His name: the choir sings the naming itself — verses traded between sections, the hook carried by the full company, the bridge resting on the verse, the final hook rising like a city answering.", "sound": "Massed gospel choir, 84 BPM, university choir precision vocal stacks, soprano-alto fireworks over warm piano and organ, director-led dynamics with sharp cutoffs and swells, verses traded between choir sections, huge beautiful sung hook carried by the full choir, intensity from blend, density and precision, never shouting over the blend.", "scripture": {"ref": "Acts 11:26", "text": "And when he had found him, he brought him unto Antioch. And it came to pass, that a whole year they assembled themselves with the church, and taught much people. And the disciples were called Christians first in Antioch.", "translation": "KJV"}, "members": [], "single": "First in Antioch", "releases": []}, {"slug": "the-kwarteng-sisters", "name": "The Kwarteng Sisters", "catalog": "163FR-227", "lane": "Gospel / Choir — sister duo; Igbo-Ghanaian harmony blend, call-and-response with the congregation", "portrait": "assets/img/label/the-kwarteng-sisters.webp", "focus": "50% 28.5%",
+  "cine": "assets/cine/the-kwarteng-sisters.mp4", "bio": "The Kwarteng Sisters is an artist signed to 16:3 Faith Records — Two sisters, one blood harmony, church in their throats. Sister duo; Igbo-Ghanaian harmony blend, call-and-response with the congregation.", "identity": "Sister-harmony gospel duo signed to 16:3 Faith Records — Two sisters, one blood harmony, church in their throats.", "story": "Not a choir and not a soloist with backup — two sisters trading call and answer like Miriam with a tambourine at the edge of the sea. Miriam's answer-song at the sea: one sister calls the triumph, the other answers, the congregation takes the response in the final hook, and the bridge rests on Miriam's own line.", "sound": "Sister-harmony gospel, 78 BPM, two female voices in close blood harmony, elder sister calling and younger sister answering, congregation call-and-response under the hooks, warm piano, Hammond organ and handclaps, beautiful soulful singing, intensity from blend and answering voices, never shouting.", "scripture": {"ref": "Exodus 15:21", "text": "And Miriam answered them, Sing ye to the Lord, for he hath triumphed gloriously; the horse and his rider hath he thrown into the sea.", "translation": "KJV"}, "members": [], "single": "Sing Ye to the Lord", "releases": []}, {"slug": "leo-mia-andersen", "name": "Leo & Mia Andersen", "catalog": "163FR-228", "lane": "Pop — scandi-pop duo; traded verses, gang-vocal choruses, her topline leading the hooks", "portrait": "assets/img/label/leo-mia-andersen.webp", "focus": "50% 11.5%",
+  "cine": "assets/cine/leo-mia-andersen.mp4", "bio": "Leo & Mia Andersen is an artist signed to 16:3 Faith Records — Copenhagen pop worship, bright as winter sun. Scandi-pop duo; traded verses, gang-vocal choruses, her topline leading the hooks.", "identity": "Scandi-pop duo signed to 16:3 Faith Records — Copenhagen pop worship, bright as winter sun.", "story": "Not a ballad duo — the light is the production itself: a pop record that sounds like sunrise over snow. The people who walked in darkness have seen a great light: the verses trade between the two voices in the dark half of the song, her topline hook carries the light, and the bridge rests on the verse itself before the gang-vocal final chorus.", "sound": "Scandi-pop worship, 104 BPM, female topline leading the hooks, male and female traded verses, gang-vocal choruses, bright synths, piano chords and clean electronic drums, Copenhagen winter-bright production, beautiful melodic singing, intensity from brightness and stacked voices, never shouting.", "scripture": {"ref": "Isaiah 9:2", "text": "The people that walked in darkness have seen a great light", "translation": "KJV"}, "members": [], "single": "Great Light", "releases": []}, {"slug": "freya-nilsen", "name": "Freya Nilsen", "catalog": "163FR-229", "lane": "Pop — ice-clear soprano; Nordic pop minimalism, piano ballads, weightless high notes", "portrait": "assets/img/label/freya-nilsen.webp", "focus": "50% 8.5%",
+  "cine": "assets/cine/freya-nilsen.mp4", "bio": "Freya Nilsen is an artist signed to 16:3 Faith Records — Minimalist pop worship — less, but brighter. Ice-clear soprano; Nordic pop minimalism, piano ballads, weightless high notes.", "identity": "Minimalist Nordic pop-worship soloist signed to 16:3 Faith Records — Minimalist pop worship — less, but brighter.", "story": "Not a belter and not a pop maximalist — the weightless high note placed once, exactly where the song turns, is her signature. The winter is past: the verses sit in the last of the cold, the hook opens like the first morning after it, the bridge rests on the verse itself, and the final hook lets the light in without raising its voice.", "sound": "Minimalist Nordic pop worship ballad, 64 BPM, ice-clear female soprano, tender close delivery, gentle vibrato, heavy vocal doubling on the hook, solo piano with soft string pads, weightless high notes placed sparingly, intensity from texture, sparkle and closeness, never belting, never a massive chorus.", "scripture": {"ref": "Song of Solomon 2:11", "text": "the winter is past, the rain is over and gone", "translation": "KJV"}, "members": [], "single": "The Winter Is Past", "releases": []},
 {
   "slug": "alondra-solana",
   "name": "Alondra Solana",
@@ -4960,19 +4173,19 @@
   ]
 },
 {"slug": "bongani-nkosi", "name": "Bongani Nkosi", "catalog": "163FR-230", "lane": "Afrobeats / Amapiano — rich baritone; maskandi-guitar amapiano, Zulu praise chants, deep-log pulse", "portrait": "assets/img/label/bongani-nkosi.webp", "focus": "50% 0%",
-  "cine": "assets/cine/bongani-nkosi.mp4", "bio": "Bongani Nkosi is an artist signed to 16:3 Faith Records — Maskandi tradition riding the amapiano wave. Rich baritone; maskandi-guitar amapiano, Zulu praise chants, deep-log pulse.", "identity": "Maskandi-amapiano praise soloist signed to 16:3 Faith Records — Maskandi tradition riding the amapiano wave.", "story": "Not a generic afrobeats act — the maskandi guitar is the bloodline and the chant is the congregation; the groove kneels without slowing down. Every kingdom of the earth summoned to sing — the baritone verses call nation by nation over the maskandi groove, and the hooks answer with Zulu praise chants.", "sound": "Maskandi amapiano, 112 BPM, rich male baritone lead, fingerpicked maskandi guitar riding a deep log-drum pulse, Zulu praise-chant answers stacked behind the hooks, concertina touches and warm bass, beautiful soulful singing over the groove, intensity from groove and chant density, never shouting.", "scripture": {"ref": "Psalm 68:32", "text": "Sing unto God, ye kingdoms of the earth; O sing praises unto the Lord", "translation": "KJV"}, "members": [], "single": "Kingdoms of the Earth", "releases": [{"catalog": "163FR-230", "title": "Kingdoms of the Earth", "billing": "Bongani Nkosi", "kind": "Single · 1 track", "art": "assets/img/label/bongani-nkosi.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/kingdoms-of-the-earth-163FR-230.mp3"}, "duration": "5:12"}, {"catalog": "163FR-230", "title": "Kingdoms of the Earth (Remix)", "billing": "Bongani Nkosi", "kind": "Single · 1 track", "art": "assets/img/label/bongani-nkosi.webp", "note": null, "play": {"state": "notyet"}, "duration": "5:08"}]},
+  "cine": "assets/cine/bongani-nkosi.mp4", "bio": "Bongani Nkosi is an artist signed to 16:3 Faith Records — Maskandi tradition riding the amapiano wave. Rich baritone; maskandi-guitar amapiano, Zulu praise chants, deep-log pulse.", "identity": "Maskandi-amapiano praise soloist signed to 16:3 Faith Records — Maskandi tradition riding the amapiano wave.", "story": "Not a generic afrobeats act — the maskandi guitar is the bloodline and the chant is the congregation; the groove kneels without slowing down. Every kingdom of the earth summoned to sing — the baritone verses call nation by nation over the maskandi groove, and the hooks answer with Zulu praise chants.", "sound": "Maskandi amapiano, 112 BPM, rich male baritone lead, fingerpicked maskandi guitar riding a deep log-drum pulse, Zulu praise-chant answers stacked behind the hooks, concertina touches and warm bass, beautiful soulful singing over the groove, intensity from groove and chant density, never shouting.", "scripture": {"ref": "Psalm 68:32", "text": "Sing unto God, ye kingdoms of the earth; O sing praises unto the Lord", "translation": "KJV"}, "members": [], "single": "Kingdoms of the Earth", "releases": []},
 {"slug": "marco-elena-villalobos", "name": "Marco & Elena Villalobos", "catalog": "163FR-231", "lane": "Latin / Reggaetón — reggaetón duo; his rapid-fire bars against her soaring coros, dembow drive", "portrait": "assets/img/label/marco-elena-villalobos.webp", "focus": "50% 15%",
-  "cine": "assets/cine/marco-elena-villalobos.mp4", "bio": "Marco & Elena Villalobos is an artist signed to 16:3 Faith Records — A duo built like a conversation at full volume. Reggaetón duo; his rapid-fire bars against her soaring coros, dembow drive.", "identity": "Hard-register reggaetón duo signed to 16:3 Faith Records — A duo built like a conversation at full volume.", "story": "Not a pop-reggaetón act — the bars are warfare and the coros are the banner over them: hard rap and beautiful singing on the same record, dembow underneath like a heartbeat that refuses to retreat. The good fight of faith, fought out loud — his verses bar the fight round by round, her coros lift the banner over each one, and the final coro takes the whole record home.", "sound": "Hard gospel reggaeton, 92 BPM, male rapid-fire rap verses over heavy dembow drive, female soaring sung coros carrying every hook, piano stabs and war-string hits as the featured weapons, beautiful soulful singing against hard bars, intensity from density and conviction, never mumbling the coros.", "scripture": {"ref": "1 Timothy 6:12", "text": "Fight the good fight of faith, lay hold on eternal life", "translation": "KJV"}, "members": [], "single": "Fight the Good Fight", "releases": [{"catalog": "163FR-231", "title": "Fight the Good Fight", "billing": "Marco & Elena Villalobos", "kind": "Single · 1 track", "art": "assets/img/label/marco-elena-villalobos.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/fight-the-good-fight-163FR-231.mp3"}, "duration": "3:01"}, {"catalog": "163FR-231", "title": "Fight the Good Fight (Remix)", "billing": "Marco & Elena Villalobos", "kind": "Single · 1 track", "art": "assets/img/label/marco-elena-villalobos.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:36"}]},
+  "cine": "assets/cine/marco-elena-villalobos.mp4", "bio": "Marco & Elena Villalobos is an artist signed to 16:3 Faith Records — A duo built like a conversation at full volume. Reggaetón duo; his rapid-fire bars against her soaring coros, dembow drive.", "identity": "Hard-register reggaetón duo signed to 16:3 Faith Records — A duo built like a conversation at full volume.", "story": "Not a pop-reggaetón act — the bars are warfare and the coros are the banner over them: hard rap and beautiful singing on the same record, dembow underneath like a heartbeat that refuses to retreat. The good fight of faith, fought out loud — his verses bar the fight round by round, her coros lift the banner over each one, and the final coro takes the whole record home.", "sound": "Hard gospel reggaeton, 92 BPM, male rapid-fire rap verses over heavy dembow drive, female soaring sung coros carrying every hook, piano stabs and war-string hits as the featured weapons, beautiful soulful singing against hard bars, intensity from density and conviction, never mumbling the coros.", "scripture": {"ref": "1 Timothy 6:12", "text": "Fight the good fight of faith, lay hold on eternal life", "translation": "KJV"}, "members": [], "single": "Fight the Good Fight", "releases": []},
 {"slug": "yesenia-robles", "name": "Yesenia Robles", "catalog": "163FR-232", "lane": "Latin / Reggaetón — honeyed soprano; regional-Mexican brass kept under glass, tender vibrato, doubled lines", "portrait": "assets/img/label/yesenia-robles.webp", "focus": "50% 43%",
-  "cine": "assets/cine/yesenia-robles.mp4", "bio": "Yesenia Robles is an artist signed to 16:3 Faith Records — Mariachi light in the ZERO register. Honeyed soprano; regional-Mexican brass kept under glass, tender vibrato, doubled lines.", "identity": "Vocalist signed to 16:3 Faith Records — Mariachi light in the ZERO register.", "story": "The mariachi colors are present but never loud — trumpet and strings glow behind glass while the voice stays close, tender, and doubled, the ZERO register carried into a Latin room. The desert itself rejoices and blossoms — the dry places named, the blooming declared, the wilderness flowering in the present tense.", "sound": "Latin worship ballad with a soft reggaetón pulse, 76 BPM, honeyed female soprano lead vocal, tender vibrato, heavy vocal doubling, regional-Mexican trumpet and strings kept soft under glass, gentle dembow rhythm low in the mix, warm nylon guitar, verses sung close and tender, soft doubled hook, intensity from texture and closeness, never belting.", "scripture": {"ref": "Isaiah 35:1", "text": "the desert shall rejoice, and blossom as the rose", "translation": "KJV"}, "members": [], "single": "Blossom as the Rose", "releases": [{"catalog": "163FR-232", "title": "Blossom as the Rose", "billing": "Yesenia Robles", "kind": "Single · 1 track", "art": "assets/img/label/yesenia-robles.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/blossom-as-the-rose-163FR-232.mp3"}, "duration": "4:19"}, {"catalog": "163FR-232", "title": "Blossom as the Rose (Remix)", "billing": "Yesenia Robles", "kind": "Single · 1 track", "art": "assets/img/label/yesenia-robles.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:07"}]},
+  "cine": "assets/cine/yesenia-robles.mp4", "bio": "Yesenia Robles is an artist signed to 16:3 Faith Records — Mariachi light in the ZERO register. Honeyed soprano; regional-Mexican brass kept under glass, tender vibrato, doubled lines.", "identity": "Vocalist signed to 16:3 Faith Records — Mariachi light in the ZERO register.", "story": "The mariachi colors are present but never loud — trumpet and strings glow behind glass while the voice stays close, tender, and doubled, the ZERO register carried into a Latin room. The desert itself rejoices and blossoms — the dry places named, the blooming declared, the wilderness flowering in the present tense.", "sound": "Latin worship ballad with a soft reggaetón pulse, 76 BPM, honeyed female soprano lead vocal, tender vibrato, heavy vocal doubling, regional-Mexican trumpet and strings kept soft under glass, gentle dembow rhythm low in the mix, warm nylon guitar, verses sung close and tender, soft doubled hook, intensity from texture and closeness, never belting.", "scripture": {"ref": "Isaiah 35:1", "text": "the desert shall rejoice, and blossom as the rose", "translation": "KJV"}, "members": [], "single": "Blossom as the Rose", "releases": []},
 {"slug": "beau-daisy-larkin", "name": "Beau & Daisy Larkin", "catalog": "163FR-233", "lane": "Country / Folk — brother-sister country duo; fiddle and flatpick, blood harmony on every chorus", "portrait": "assets/img/label/beau-daisy-larkin.webp", "focus": "50% 25.5%",
-  "cine": "assets/cine/beau-daisy-larkin.mp4", "bio": "Beau & Daisy Larkin is an artist signed to 16:3 Faith Records — Appalachian siblings — harmony they were born into. Brother-sister country duo; fiddle and flatpick, blood harmony on every chorus.", "identity": "Brother-sister country duo signed to 16:3 Faith Records — Appalachian siblings — harmony they were born into.", "story": "Not a storyteller act and not a worship ensemble — two voices from one house, raised on the same porch songs, singing in the harmony they were born into. Two walk together because they are agreed — the road set out on, the pace held through hard weather, the blood harmony carried at full blend.", "sound": "Appalachian country folk, 84 BPM, brother-sister duo, female lead vocal with male harmony a third below, blood harmony on every chorus, fiddle and flatpicked acoustic guitar front and honest, upright bass, brushed drums, verses trading lines, warm porch-light warmth, beautiful soulful sung hook, intensity from the sibling blend, never shouting.", "scripture": {"ref": "Amos 3:3", "text": "Can two walk together, except they be agreed?", "translation": "KJV"}, "members": [], "single": "Walk Together", "releases": [{"catalog": "163FR-233", "title": "Walk Together", "billing": "Beau & Daisy Larkin", "kind": "Single · 1 track", "art": "assets/img/label/beau-daisy-larkin.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/walk-together-163FR-233.mp3"}, "duration": "3:47"}, {"catalog": "163FR-233", "title": "Walk Together (Remix)", "billing": "Beau & Daisy Larkin", "kind": "Single · 1 track", "art": "assets/img/label/beau-daisy-larkin.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:58"}]},
+  "cine": "assets/cine/beau-daisy-larkin.mp4", "bio": "Beau & Daisy Larkin is an artist signed to 16:3 Faith Records — Appalachian siblings — harmony they were born into. Brother-sister country duo; fiddle and flatpick, blood harmony on every chorus.", "identity": "Brother-sister country duo signed to 16:3 Faith Records — Appalachian siblings — harmony they were born into.", "story": "Not a storyteller act and not a worship ensemble — two voices from one house, raised on the same porch songs, singing in the harmony they were born into. Two walk together because they are agreed — the road set out on, the pace held through hard weather, the blood harmony carried at full blend.", "sound": "Appalachian country folk, 84 BPM, brother-sister duo, female lead vocal with male harmony a third below, blood harmony on every chorus, fiddle and flatpicked acoustic guitar front and honest, upright bass, brushed drums, verses trading lines, warm porch-light warmth, beautiful soulful sung hook, intensity from the sibling blend, never shouting.", "scripture": {"ref": "Amos 3:3", "text": "Can two walk together, except they be agreed?", "translation": "KJV"}, "members": [], "single": "Walk Together", "releases": []},
 {"slug": "hank-sorrell", "name": "Hank Sorrell", "catalog": "163FR-234", "lane": "Country / Folk — gravel-warm bass; outlaw-country testimony, telecaster bite, plainspoken verses", "portrait": "assets/img/label/hank-sorrell.webp", "focus": "50% 6.5%",
-  "cine": "assets/cine/hank-sorrell.mp4", "bio": "Hank Sorrell is an artist signed to 16:3 Faith Records — The outlaw years, redeemed and retold. Gravel-warm bass; outlaw-country testimony, telecaster bite, plainspoken verses.", "identity": "Vocalist signed to 16:3 Faith Records — The outlaw years, redeemed and retold.", "story": "Not a storyteller-baritone of the worship lane and not a polished country crooner — Hank tells it plain and low, the guitar biting between the lines, every verse a testimony told straight; the outlaw years are carried as the register's premise — redeemed and retold. The father sees the son while he is still a great way off, has compassion, and runs — the far road walked, the Father's eyes declared, the welcome home brought to the whole room.", "sound": "Outlaw country testimony, 78 BPM, gravel-warm male bass lead vocal, plainspoken sung verses, telecaster with country twang bite between the lines, fiddle fills, upright bass, brushed snare, one hard spoken testimony verse delivered straight and unhurried, beautiful soulful sung hook, intensity from grain and weight, never shouting.", "scripture": {"ref": "Luke 15:20", "text": "his father saw him, and had compassion, and ran", "translation": "KJV"}, "members": [], "single": "Great Way Off", "releases": [{"catalog": "163FR-234", "title": "Great Way Off", "billing": "Hank Sorrell", "kind": "Single · 1 track", "art": "assets/img/label/hank-sorrell.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/great-way-off-163FR-234.mp3"}, "duration": "4:04"}, {"catalog": "163FR-234", "title": "Great Way Off (Remix)", "billing": "Hank Sorrell", "kind": "Single · 1 track", "art": "assets/img/label/hank-sorrell.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:02"}]},
+  "cine": "assets/cine/hank-sorrell.mp4", "bio": "Hank Sorrell is an artist signed to 16:3 Faith Records — The outlaw years, redeemed and retold. Gravel-warm bass; outlaw-country testimony, telecaster bite, plainspoken verses.", "identity": "Vocalist signed to 16:3 Faith Records — The outlaw years, redeemed and retold.", "story": "Not a storyteller-baritone of the worship lane and not a polished country crooner — Hank tells it plain and low, the guitar biting between the lines, every verse a testimony told straight; the outlaw years are carried as the register's premise — redeemed and retold. The father sees the son while he is still a great way off, has compassion, and runs — the far road walked, the Father's eyes declared, the welcome home brought to the whole room.", "sound": "Outlaw country testimony, 78 BPM, gravel-warm male bass lead vocal, plainspoken sung verses, telecaster with country twang bite between the lines, fiddle fills, upright bass, brushed snare, one hard spoken testimony verse delivered straight and unhurried, beautiful soulful sung hook, intensity from grain and weight, never shouting.", "scripture": {"ref": "Luke 15:20", "text": "his father saw him, and had compassion, and ran", "translation": "KJV"}, "members": [], "single": "Great Way Off", "releases": []},
 {"slug": "mahalia-farrow", "name": "Mahalia Farrow", "catalog": "163FR-235", "lane": "Jazz / Blues — contralto torch-worship; gospel-blues piano, testimony monologues between songs", "portrait": "assets/img/label/mahalia-farrow.webp", "focus": "50% 29.5%",
-  "cine": "assets/cine/mahalia-farrow.mp4", "bio": "Mahalia Farrow is an artist signed to 16:3 Faith Records — A blues singer who testifies between the numbers. Contralto torch-worship; gospel-blues piano, testimony monologues between songs.", "identity": "Vocalist signed to 16:3 Faith Records — A blues singer who testifies between the numbers.", "story": "Not a worship-ballad singer and not a jazz stylist for hire — Mahalia sings the blues like a testimony service, the piano rolling gospel changes under a torch contralto, and between the numbers she talks to the room like a witness. He heard my voice and my supplications — the cry goes out from the low place, the hook declares the answer, and the room answers with her.", "sound": "Gospel blues, 72 BPM, deep female contralto lead vocal, torch-warm and low, gospel-blues piano played full and front, upright bass, brushed drums, soft horn answers kept low, one spoken testimony monologue delivered unhurried between the verses, beautiful soulful sung hook, intensity from grain and weight, never shouting.", "scripture": {"ref": "Psalm 116:1", "text": "he hath heard my voice and my supplications", "translation": "KJV"}, "members": [], "single": "He Heard My Voice", "releases": [{"catalog": "163FR-235", "title": "He Heard My Voice", "billing": "Mahalia Farrow", "kind": "Single · 1 track", "art": "assets/img/label/mahalia-farrow.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/he-heard-my-voice-163FR-235.mp3"}, "duration": "4:23"}, {"catalog": "163FR-235", "title": "He Heard My Voice (Remix)", "billing": "Mahalia Farrow", "kind": "Single · 1 track", "art": "assets/img/label/mahalia-farrow.webp", "note": null, "play": {"state": "notyet"}, "duration": "4:17"}]},
+  "cine": "assets/cine/mahalia-farrow.mp4", "bio": "Mahalia Farrow is an artist signed to 16:3 Faith Records — A blues singer who testifies between the numbers. Contralto torch-worship; gospel-blues piano, testimony monologues between songs.", "identity": "Vocalist signed to 16:3 Faith Records — A blues singer who testifies between the numbers.", "story": "Not a worship-ballad singer and not a jazz stylist for hire — Mahalia sings the blues like a testimony service, the piano rolling gospel changes under a torch contralto, and between the numbers she talks to the room like a witness. He heard my voice and my supplications — the cry goes out from the low place, the hook declares the answer, and the room answers with her.", "sound": "Gospel blues, 72 BPM, deep female contralto lead vocal, torch-warm and low, gospel-blues piano played full and front, upright bass, brushed drums, soft horn answers kept low, one spoken testimony monologue delivered unhurried between the verses, beautiful soulful sung hook, intensity from grain and weight, never shouting.", "scripture": {"ref": "Psalm 116:1", "text": "he hath heard my voice and my supplications", "translation": "KJV"}, "members": [], "single": "He Heard My Voice", "releases": []},
 {"slug": "remy-solene-fabre", "name": "Remy & Solene Fabre", "catalog": "163FR-236", "lane": "Lo-Fi / Ambient — french lo-fi worship duo; her whispered soprano over his tape-loop baritone", "portrait": "assets/img/label/remy-solene-fabre.webp", "focus": "50% 16.5%",
-  "cine": "assets/cine/remy-solene-fabre.mp4", "bio": "Remy & Solene Fabre is an artist signed to 16:3 Faith Records — Paris quiet-room worship, dubbed in two languages. French lo-fi worship duo; her whispered soprano over his tape-loop baritone.", "identity": "French lo-fi worship duo signed to 16:3 Faith Records — Paris quiet-room worship, dubbed in two languages.", "story": "Not a solo quiet-room act and not an electronic duo — one small Paris studio, one lamp, her voice close at the mic while his loops roll under her line, the song moving between English and French: dubbed in two languages, one prayer. The Beloved calls the hidden one out of the clefts of the rock — let me hear thy voice: the hiding, the answering, the stepping into the open.", "sound": "Lo-fi ambient worship, 64 BPM, female whispered soprano lead vocal close to the microphone, male tape-loop baritone low underneath, tape hiss, felt piano, soft nylon-string loops, short French answer lines inside the verses, English hooks, soft doubled hook, intensity from closeness and texture, never belting, never loud.", "scripture": {"ref": "Song of Solomon 2:14", "text": "for sweet is thy voice, and thy countenance is comely", "translation": "KJV"}, "members": [], "single": "Sweet Is Thy Voice", "releases": [{"catalog": "163FR-236", "title": "Sweet Is Thy Voice", "billing": "Remy & Solene Fabre", "kind": "Single · 1 track", "art": "assets/img/label/remy-solene-fabre.webp", "note": null, "play": {"state": "playable", "src": "assets/audio/wave-d/sweet-is-thy-voice-163FR-236.mp3"}, "duration": "3:42"}, {"catalog": "163FR-236", "title": "Sweet Is Thy Voice (Remix)", "billing": "Remy & Solene Fabre", "kind": "Single · 1 track", "art": "assets/img/label/remy-solene-fabre.webp", "note": null, "play": {"state": "notyet"}, "duration": "3:57"}]},
+  "cine": "assets/cine/remy-solene-fabre.mp4", "bio": "Remy & Solene Fabre is an artist signed to 16:3 Faith Records — Paris quiet-room worship, dubbed in two languages. French lo-fi worship duo; her whispered soprano over his tape-loop baritone.", "identity": "French lo-fi worship duo signed to 16:3 Faith Records — Paris quiet-room worship, dubbed in two languages.", "story": "Not a solo quiet-room act and not an electronic duo — one small Paris studio, one lamp, her voice close at the mic while his loops roll under her line, the song moving between English and French: dubbed in two languages, one prayer. The Beloved calls the hidden one out of the clefts of the rock — let me hear thy voice: the hiding, the answering, the stepping into the open.", "sound": "Lo-fi ambient worship, 64 BPM, female whispered soprano lead vocal close to the microphone, male tape-loop baritone low underneath, tape hiss, felt piano, soft nylon-string loops, short French answer lines inside the verses, English hooks, soft doubled hook, intensity from closeness and texture, never belting, never loud.", "scripture": {"ref": "Song of Solomon 2:14", "text": "for sweet is thy voice, and thy countenance is comely", "translation": "KJV"}, "members": [], "single": "Sweet Is Thy Voice", "releases": []},
 {"slug": "titus-oyelaran", "name": "Titus Oyelaran", "catalog": "163FR-362", "lane": "Christian hip-hop — sixteen instruments, one per record, bars like orders", "portrait": "assets/img/label/every-instrument-in-the-house-cover.webp", "focus": "50% 23.5%", "bio": "Titus Oyelaran is an artist signed to 16:3 Faith Records — the label’s flagship rapper: a Nigerian-American gospel rapper who rotated every chair in his father’s nine-piece church band before he ever touched a microphone. His records call on the whole board — one lead instrument a track, played hard and front as a second witness beside the bars, with his own sung hooks carrying the heart of every record.", "identity": "The band kid grown — two voices, one man: the rap voice, a chest-forward, diction-first baritone with grit in the delivery and breath-control double-time runs, and the singing voice, a warm soul baritone-tenor with rich vibrato, close and tender over the hard beat. He came to rap last, at seventeen, because it was the only chair that let him preach.", "story": "Raised between Lagos and Houston, in a storefront church where his father led the music ministry of a nine-piece band under one rule: nobody sits out. Titus carried every instrument case in the building from age nine — drums first, then bass, keys, guitar, horns, strings. He is not renting instrumentation: he is calling on the band that raised him, one chair at a time, and the instrument testifies beside him. Present-tense faith and the Scripture narrative — his story is this house’s story, told that way, and no other way.", "sound": "Christian hip-hop on a hard Block Party pocket — war drums and deep rounded bass under one featured lead instrument per record, dueling the rap in the verses and carrying the sung hook’s melody: flute, piano, saxophone, violin, cello, harp, trumpet, guitar, organ, drums, bass, clarinet, trombone, banjo, mandolin and harmonica. Hard rap verses and genuinely sung hooks on every track.", "scripture": {"ref": "1 Samuel 10:5", "text": "thou shalt meet a company of prophets coming down from the high place with a psaltery, and a tabret, and a pipe, and a harp, before them; and they shall prophesy", "translation": "KJV"}, "members": [], "single": "Pipe in the Company", "releases": [{"catalog": "163FR-362", "title": "Every Instrument in the House", "album": "every-instrument-in-the-house", "billing": "Titus Oyelaran", "kind": "Album · \"Every Instrument in the House\"", "art": "assets/img/label/every-instrument-in-the-house-cover.webp", "note": null, "play": {"state": "notyet", "src": null}, "tracks": [{"n": 1, "title": "Pipe in the Company", "album": "every-instrument-in-the-house", "anchor": "1 Samuel 10:5", "producer": "Block Party", "feature": "Keiko Mori"}, {"n": 2, "title": "Play Skilfully", "album": "every-instrument-in-the-house", "anchor": "Psalm 33:3", "producer": "Block Party", "feature": "Levi Hart"}, {"n": 3, "title": "Voice Like a Trumpet", "album": "every-instrument-in-the-house", "anchor": "Isaiah 58:1", "producer": "Block Party", "feature": "Odell Harrington"}, {"n": 4, "title": "The Lovely Song", "album": "every-instrument-in-the-house", "anchor": "Ezekiel 33:32", "producer": "Block Party", "feature": "Gideon Vale"}, {"n": 5, "title": "Songs to the Strings", "album": "every-instrument-in-the-house", "anchor": "Isaiah 38:20", "producer": "Block Party", "feature": "Tomás Aguirre"}, {"n": 6, "title": "O God My God", "album": "every-instrument-in-the-house", "anchor": "Psalm 43:4", "producer": "Block Party", "feature": "Mairead Sullivan"}, {"n": 7, "title": "Make a Joyful Noise", "album": "every-instrument-in-the-house", "anchor": "Psalm 98:6", "producer": "Block Party", "feature": "Miles Okonkwo"}, {"n": 8, "title": "Upon Ten Strings", "album": "every-instrument-in-the-house", "anchor": "Psalm 144:9", "producer": "Block Party", "feature": "Obed Ncube"}, {"n": 9, "title": "Praise Him with Organs", "album": "every-instrument-in-the-house", "anchor": "Psalm 150:4", "producer": "Block Party", "feature": "Booker Tate"}, {"n": 10, "title": "Praise His Name in the Dance", "album": "every-instrument-in-the-house", "anchor": "Psalm 149:3", "producer": "Block Party", "feature": "Alvin Thibodeaux"}, {"n": 11, "title": "Melody in the Heart", "album": "every-instrument-in-the-house", "anchor": "Ephesians 5:19", "producer": "Block Party", "feature": "Ephraim Morrow"}, {"n": 12, "title": "Rejoiced with Great Joy", "album": "every-instrument-in-the-house", "anchor": "1 Kings 1:40", "producer": "Block Party", "feature": "Sidney Cresswell"}, {"n": 13, "title": "Sound an Alarm", "album": "every-instrument-in-the-house", "anchor": "Joel 2:1", "producer": "Block Party", "feature": "Grover Landry"}, {"n": 14, "title": "Awake, My Glory", "album": "every-instrument-in-the-house", "anchor": "Psalm 57:8", "producer": "Block Party", "feature": "Ida Pennington"}, {"n": 15, "title": "Even Thy Truth", "album": "every-instrument-in-the-house", "anchor": "Psalm 71:22", "producer": "Block Party", "feature": "Angelo Benedetti"}, {"n": 16, "title": "Handle the Harp and Organ", "album": "every-instrument-in-the-house", "anchor": "Genesis 4:21", "producer": "Block Party", "feature": "Leroy Ruffin"}]}, {"catalog": "163FR-362", "title": "Every Instrument in the House — The Remix", "album": "every-instrument-in-the-house-remix", "billing": "Titus Oyelaran", "kind": "Album · \"Every Instrument in the House — The Remix\"", "art": "assets/img/label/every-instrument-in-the-house-remix-cover.webp", "note": null, "play": {"state": "notyet", "src": null}, "tracks": [{"n": 1, "title": "Pipe in the Company", "album": "every-instrument-in-the-house-remix", "anchor": "1 Samuel 10:5", "producer": "Block Party", "feature": "Keiko Mori"}, {"n": 2, "title": "Play Skilfully", "album": "every-instrument-in-the-house-remix", "anchor": "Psalm 33:3", "producer": "Block Party", "feature": "Levi Hart"}, {"n": 3, "title": "Voice Like a Trumpet", "album": "every-instrument-in-the-house-remix", "anchor": "Isaiah 58:1", "producer": "Block Party", "feature": "Odell Harrington"}, {"n": 4, "title": "The Lovely Song", "album": "every-instrument-in-the-house-remix", "anchor": "Ezekiel 33:32", "producer": "Block Party", "feature": "Gideon Vale"}, {"n": 5, "title": "Songs to the Strings", "album": "every-instrument-in-the-house-remix", "anchor": "Isaiah 38:20", "producer": "Block Party", "feature": "Tomás Aguirre"}, {"n": 6, "title": "O God My God", "album": "every-instrument-in-the-house-remix", "anchor": "Psalm 43:4", "producer": "Block Party", "feature": "Mairead Sullivan"}, {"n": 7, "title": "Make a Joyful Noise", "album": "every-instrument-in-the-house-remix", "anchor": "Psalm 98:6", "producer": "Block Party", "feature": "Miles Okonkwo"}, {"n": 8, "title": "Upon Ten Strings", "album": "every-instrument-in-the-house-remix", "anchor": "Psalm 144:9", "producer": "Block Party", "feature": "Obed Ncube"}, {"n": 9, "title": "Praise Him with Organs", "album": "every-instrument-in-the-house-remix", "anchor": "Psalm 150:4", "producer": "Block Party", "feature": "Booker Tate"}, {"n": 10, "title": "Praise His Name in the Dance", "album": "every-instrument-in-the-house-remix", "anchor": "Psalm 149:3", "producer": "Block Party", "feature": "Alvin Thibodeaux"}, {"n": 11, "title": "Melody in the Heart", "album": "every-instrument-in-the-house-remix", "anchor": "Ephesians 5:19", "producer": "Block Party", "feature": "Ephraim Morrow"}, {"n": 12, "title": "Rejoiced with Great Joy", "album": "every-instrument-in-the-house-remix", "anchor": "1 Kings 1:40", "producer": "Block Party", "feature": "Sidney Cresswell"}, {"n": 13, "title": "Sound an Alarm", "album": "every-instrument-in-the-house-remix", "anchor": "Joel 2:1", "producer": "Block Party", "feature": "Grover Landry"}, {"n": 14, "title": "Awake, My Glory", "album": "every-instrument-in-the-house-remix", "anchor": "Psalm 57:8", "producer": "Block Party", "feature": "Ida Pennington"}, {"n": 15, "title": "Even Thy Truth", "album": "every-instrument-in-the-house-remix", "anchor": "Psalm 71:22", "producer": "Block Party", "feature": "Angelo Benedetti"}, {"n": 16, "title": "Handle the Harp and Organ", "album": "every-instrument-in-the-house-remix", "anchor": "Genesis 4:21", "producer": "Block Party", "feature": "Leroy Ruffin"}]}]}
 ],
   "producers": [
