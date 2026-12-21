@@ -1946,7 +1946,7 @@ const RELEASES = [
  title: 'Eighty Years at the Table',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 1',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/eighty-years-at-the-table-163FR-2340-v2.mp3',
  note: 'The opener \u2014 the table is set and the charge is laid on the teller herself first: what her eyes have seen must not depart from her heart (Deuteronomy 4:9). The album version \u2014 the main take; its other take carries the companion remix album.',
@@ -1957,7 +1957,7 @@ const RELEASES = [
  title: 'Tell the Children',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 2',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/wave-d/tell-the-children-163FR-194.mp3',
  video: PREMIERE_VIDEO_JUNE_194,
@@ -1969,7 +1969,7 @@ const RELEASES = [
  title: 'Multitude of Years ft. Lorene Calloway',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 3',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/multitude-of-years-163FR-2341-v2.mp3',
  note: 'Two grandmothers at one table \u2014 Lorene Calloway trades storyteller verses with June, her dulcimer answering June\'s fiddle (Job 32:7). The album version \u2014 the main take; its other take carries the companion remix album.',
@@ -1980,7 +1980,7 @@ const RELEASES = [
  title: 'The Field That Wouldn\'t Rain',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 4',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/the-field-that-wouldnt-rain-163FR-2342-v2.mp3',
  note: 'The plainest story on the record \u2014 a granddaddy praying over a dry field, and heaven answering in its own good time (James 5:18). The album version \u2014 the main take; its other take carries the companion remix album.',
@@ -1991,7 +1991,7 @@ const RELEASES = [
  title: 'The Night Shineth as the Day ft. Garrett Mercer',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 5',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/the-night-shineth-as-the-day-163FR-2343-v2.mp3',
  note: 'The valley track \u2014 Garrett Mercer\'s pedal steel leads and cries; two people who walked the dark reporting it never hid them from Him (Psalm 139:12). The album version \u2014 the main take; its other take carries the companion remix album.',
@@ -2002,7 +2002,7 @@ const RELEASES = [
  title: 'The Little Hills Rejoice ft. Wyatt Pruitt',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 6',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/the-little-hills-rejoice-163FR-2344.mp3',
  note: 'The lift \u2014 Wyatt Pruitt sings in the high lonesome gear while his five-string rolls under the band; his recitation gear stays parked for this record (Psalm 65:12). The album version \u2014 the main take; its other take carries the companion remix album.',
@@ -2013,7 +2013,7 @@ const RELEASES = [
  title: 'Loved the Habitation ft. Ida Pennington',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 7',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/loved-the-habitation-163FR-2345.mp3',
  note: 'The little church at the head of the holler \u2014 Ida Pennington\'s clawhammer banjo leads, fifty years of playing in that little room (Psalm 26:8). The album version \u2014 the main take; its other take carries the companion remix album.',
@@ -2024,7 +2024,7 @@ const RELEASES = [
  title: 'Born for Adversity ft. Beau & Daisy Larkin',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 8',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/born-for-adversity-163FR-2346.mp3',
  note: 'The family track \u2014 Beau & Daisy Larkin\'s blood harmony braids with June\'s alto on the final hook (Proverbs 17:17). The album version \u2014 the main take; its other take carries the companion remix album.',
@@ -2035,7 +2035,7 @@ const RELEASES = [
  title: 'Unto Children\'s Children',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 9',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/unto-childrens-children-163FR-2347.mp3',
  note: 'The handing-down stated as doctrine \u2014 His mercy landing on the grandchildren by name (Psalm 103:17). The quietest singing on the record. The album version \u2014 the main take; its other take carries the companion remix album.',
@@ -2046,7 +2046,7 @@ const RELEASES = [
  title: 'Written in Heaven',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table" \u00b7 Track 10',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/written-in-heaven-163FR-2348.mp3',
  note: 'The closer \u2014 the telling is done and the teller\'s joy is the Book: her name is written (Luke 10:20). Family voices join the final hook. The album version \u2014 the main take; its other take carries the companion remix album.',
@@ -2058,7 +2058,7 @@ const RELEASES = [
  title: 'Eighty Years at the Table',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 1',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/eighty-years-at-the-table-remix-163FR-2340-v2.mp3',
  note: 'The opener \u2014 the table is set and the charge is laid on the teller herself first: what her eyes have seen must not depart from her heart (Deuteronomy 4:9), in its other take.',
@@ -2069,7 +2069,7 @@ const RELEASES = [
  title: 'Tell the Children',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 2',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/tell-the-children-remix-163FR-194-v2.mp3',
  note: 'Her designed debut, placed inside the album \u2014 the hook issues the charge, one spoken testimony verse serves the stories plain, and family voices join the final hook (Psalm 78:4), in its other take.',
@@ -2080,7 +2080,7 @@ const RELEASES = [
  title: 'Multitude of Years ft. Lorene Calloway',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 3',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/multitude-of-years-remix-163FR-2341-v2.mp3',
  note: 'Two grandmothers at one table \u2014 Lorene Calloway trades storyteller verses with June, her dulcimer answering June\'s fiddle (Job 32:7), in its other take.',
@@ -2091,7 +2091,7 @@ const RELEASES = [
  title: 'The Field That Wouldn\'t Rain',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 4',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/the-field-that-wouldnt-rain-remix-163FR-2342-v2.mp3',
  note: 'The plainest story on the record \u2014 a granddaddy praying over a dry field, and heaven answering in its own good time (James 5:18), in its other take.',
@@ -2102,7 +2102,7 @@ const RELEASES = [
  title: 'The Night Shineth as the Day ft. Garrett Mercer',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 5',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/the-night-shineth-as-the-day-remix-163FR-2343-v2.mp3',
  note: 'The valley track \u2014 Garrett Mercer\'s pedal steel leads and cries; two people who walked the dark reporting it never hid them from Him (Psalm 139:12), in its other take.',
@@ -2113,7 +2113,7 @@ const RELEASES = [
  title: 'The Little Hills Rejoice ft. Wyatt Pruitt',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 6',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/the-little-hills-rejoice-remix-163FR-2344-v2.mp3',
  note: 'The lift \u2014 Wyatt Pruitt sings in the high lonesome gear while his five-string rolls under the band; his recitation gear stays parked for this record (Psalm 65:12), in its other take.',
@@ -2124,7 +2124,7 @@ const RELEASES = [
  title: 'Loved the Habitation ft. Ida Pennington',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 7',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/loved-the-habitation-remix-163FR-2345-v2.mp3',
  note: 'The little church at the head of the holler \u2014 Ida Pennington\'s clawhammer banjo leads, fifty years of playing in that little room (Psalm 26:8), in its other take.',
@@ -2135,7 +2135,7 @@ const RELEASES = [
  title: 'Born for Adversity ft. Beau & Daisy Larkin',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 8',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/born-for-adversity-remix-163FR-2346-v2.mp3',
  note: 'The family track \u2014 Beau & Daisy Larkin\'s blood harmony braids with June\'s alto on the final hook (Proverbs 17:17), in its other take.',
@@ -2146,7 +2146,7 @@ const RELEASES = [
  title: 'Unto Children\'s Children',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 9',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/unto-childrens-children-remix-163FR-2347-v2.mp3',
  note: 'The handing-down stated as doctrine \u2014 His mercy landing on the grandchildren by name (Psalm 103:17). The quietest singing on the record, in its other take.',
@@ -2157,7 +2157,7 @@ const RELEASES = [
  title: 'Written in Heaven',
  artistName: 'June Abernathy',
  kind: 'Album \u00b7 "Eighty Years at the Table \u2014 The Remix" \u00b7 Track 10',
- art: 'assets/img/label/june-abernathy.webp',
+ art: 'assets/img/label/june-abernathy-v2.webp',
  state: 'playable',
  src: 'assets/audio/written-in-heaven-remix-163FR-2348-v2.mp3',
  note: 'The closer \u2014 the telling is done and the teller\'s joy is the Book: her name is written (Luke 10:20). Family voices join the final hook, in its other take.',
@@ -19542,7 +19542,7 @@ const ALBUMS = [
     ],
     credits: 'All songs \u2014 June Abernathy, 16:3 Faith Records \u00b7 Produced by Rosin & Ivory. Guest appearances \u2014 Lorene Calloway, Garrett Mercer, Wyatt Pruitt, Ida Pennington and Beau & Daisy Larkin. Scripture quotations are from the King James Version (public domain). No third-party samples.',
     artists: [
-      { name: 'June Abernathy', tracks: 'All 10 tracks', page: 'june-abernathy', art: 'assets/img/label/june-abernathy.webp' },
+      { name: 'June Abernathy', tracks: 'All 10 tracks', page: 'june-abernathy', art: 'assets/img/label/june-abernathy-v2.webp' },
     ],
   },
   {
@@ -19570,7 +19570,7 @@ const ALBUMS = [
     ],
     credits: 'All songs \u2014 June Abernathy, 16:3 Faith Records \u00b7 Produced by Rosin & Ivory. Guest appearances \u2014 Lorene Calloway, Garrett Mercer, Wyatt Pruitt, Ida Pennington and Beau & Daisy Larkin. Scripture quotations are from the King James Version (public domain). No third-party samples.',
     artists: [
-      { name: 'June Abernathy', tracks: 'All 10 tracks', page: 'june-abernathy', art: 'assets/img/label/june-abernathy.webp' },
+      { name: 'June Abernathy', tracks: 'All 10 tracks', page: 'june-abernathy', art: 'assets/img/label/june-abernathy-v2.webp' },
     ],
   },
   {
@@ -25394,6 +25394,20 @@ function cineOfSlug(slug) {
   if (!pagesDoc || !slug) return { cine: null, cineFocus: null };
   return cineOfPage(pagesDoc.artists.find((a) => a.slug === slug) || null);
 }
+/* NP SPLIT CURE (2026-12-21): a track's music video lives ONLY on
+   its canonical RELEASES row. The pagesDoc rows carry no video at
+   all, so a door that forwards only its own button data hands the
+   player a DIFFERENT track object for the same recording than the
+   album door does (June's 163FR-194 played audio-only from her
+   artist page while her album page played the premiere film).
+   Every single-play door now resolves the video from the same
+   canonical row the album queue builder reads, so the same
+   recording can never render two ways. */
+function videoOfSrc(src) {
+  if (!src) return null;
+  const rel = RELEASES.find((r) => r.src === src);
+  return rel ? (rel.video || null) : null;
+}
 function stageOfNamePacket(artistName) {
   const none = { artistArt: null, cine: null, cineFocus: null };
   if (!artistName) return none;
@@ -26031,7 +26045,7 @@ function renderArtistPage(root, { player } = {}, page) {
        screenshot (Levi Hart, 2026-12-13). */
     const apRel = (page.releases || []).find((r) => r.play && r.play.src === btn.dataset.playSrc);
     const apCine = cineOfPage(page);
-    player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: apRel ? (apRel.art || null) : null, artistArt: page.portrait || null, cine: apCine.cine, cineFocus: apCine.cineFocus, video: btn.dataset.playVideo || null });
+    player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: apRel ? (apRel.art || null) : null, artistArt: page.portrait || null, cine: apCine.cine, cineFocus: apCine.cineFocus, video: videoOfSrc(btn.dataset.playSrc) || btn.dataset.playVideo || null });
   }));
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   window.__records = {
@@ -28930,7 +28944,7 @@ function renderSoundPage(root, { player } = {}, g) {
     const scPage = scCard && pagesDoc ? pagesDoc.artists.find((a) => a.slug === scCard.dataset.artistPage) : null;
     const scRel = scPage ? (scPage.releases || []).find((r) => r.play && r.play.src === btn.dataset.playSrc) : null;
     const scCine = cineOfPage(scPage);
-    player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: scRel ? (scRel.art || null) : null, artistArt: scPage ? (scPage.portrait || null) : null, cine: scCine.cine, cineFocus: scCine.cineFocus });
+    player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: scRel ? (scRel.art || null) : null, artistArt: scPage ? (scPage.portrait || null) : null, cine: scCine.cine, cineFocus: scCine.cineFocus, video: videoOfSrc(btn.dataset.playSrc) || btn.dataset.playVideo || null });
   }));
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   wireLivingCards(root);
@@ -29155,7 +29169,7 @@ async function renderHub(root, { player } = {}) {
            the album cards' Play buttons alike. */
         const hubRel = RELEASES.find((r) => r.src === btn.dataset.playSrc);
         const hubStage = hubRel ? stageOfName(hubRel.artistName) : { artistArt: null, cine: null, cineFocus: null };
-        player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: hubRel ? (hubRel.art || null) : null, artistArt: hubStage.artistArt, cine: hubStage.cine, cineFocus: hubStage.cineFocus, video: btn.dataset.playVideo || null });
+        player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: hubRel ? (hubRel.art || null) : null, artistArt: hubStage.artistArt, cine: hubStage.cine, cineFocus: hubStage.cineFocus, video: videoOfSrc(btn.dataset.playSrc) || btn.dataset.playVideo || null });
    }));
 
   /* The sounds door — upgraded 2026-12-10 to the image grid. The
