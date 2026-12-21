@@ -446,6 +446,8 @@ const RELEASES = [
  art: 'assets/img/label/silas-reed.webp',
  state: 'playable',
  src: 'assets/audio/born-again-163FR-003.mp3',
+ frameSlug: 'always-still-yours',
+ frameTrack: 2,
  note: 'Ye must be born again — the new-birth record.',
 },
 {
@@ -496,6 +498,8 @@ const RELEASES = [
  art: 'assets/img/label/silas-reed.webp',
  state: 'playable',
  src: 'assets/audio/always-you-silas-solo.mp3',
+ frameSlug: 'always-still-yours',
+ frameTrack: 5,
  note: 'Silas alone — every "You" in this song is the Lord.',
 },
 {
@@ -739,6 +743,8 @@ const RELEASES = [
  art: 'assets/img/label/silas-reed.webp',
  state: 'playable',
  src: 'assets/audio/new-name-163FR-040.mp3',
+ frameSlug: 'always-still-yours',
+ frameTrack: 6,
  note: 'The energy stays up — Silas carries the renamed-identity proclamation in the light melodic register.',
 },
 {
@@ -18883,6 +18889,198 @@ const RELEASES = [
  src: null,
  note: 'Not yet available \u2014 the other take of the album\u2019s Track 10; it joins this record the day it banks.',
 },
+/* ALWAYS, STILL YOURS — the ORIGINAL album (Silas Reed), his first album. Its seven new songs are inserted as one block at the TRUE END of RELEASES, in album order; its three placed songs claim their seats by field on their existing filings (see below). TWO-ALBUM MODEL: this album carries the designated MAIN takes only (V2 = album/main); the V1 alternates ride the companion album "Always, Still Yours — The Remix" under their own kind prefix, so the two tracklists derive separately and never mix. Chair: Mother Hattie (the whole album). Exactly 5 guest appearances by law, credited IN THE TITLE: Track 1 ft. Micah Sterling · Track 3 ft. Malachi & Amara Grace · Track 7 ft. Sadie Lark · Track 8 ft. Serena Duarte · Track 10 ft. Theo Marchetti. THREE tracks are PLACED — banked masters already live on the site: Track 2 (163FR-003, "Born Again (Ye Must Be)," his debut — filed on The One, Track 7), Track 5 (163FR-025, "Always You," his SOLO master — filed on The One, Track 12; Miriam Shiloh's solo of the shared number belongs to her album, not this one) and Track 6 (163FR-040, "New Name" — filed on The One Volume 2, Track 4). Their filings claim their seats HERE by frameSlug + frameTrack (the anthem pattern — fields only; kind, catalog, title and src byte-untouched), so no Library identity moves: a duplicate filing would re-derive their keys. The seven new songs were banked 2026-12-20 (Faith Music freight, Suno #3) and carry the catalog block assigned at firing, by slot: T1 620 · T3 621 · T4 622 · T7 623 · T8 624 · T9 625 · T10 626. The album is COMPLETE: 10 of 10. */
+/* — Track 1 · BANKED 163FR-620, main take (V2) — */
+{
+ catalog: '163FR-620',
+ title: 'Before I Call ft. Micah Sterling',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours" \u00b7 Track 1',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/before-i-call-163FR-620-v2.mp3',
+ note: 'Isaiah 65:24 \u2014 \u201cbefore they call, I will answer\u201d: the prayer answered on the way. Micah Sterling sings the guest verse.',
+},
+/* — Track 2 · PLACED 163FR-003 — claimed by field on its The One filing (no row here) — */
+/* — Track 3 · BANKED 163FR-621, main take (V2) — */
+{
+ catalog: '163FR-621',
+ title: 'All Things Become New ft. Malachi & Amara Grace',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours" \u00b7 Track 3',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/all-things-become-new-163FR-621-v2.mp3',
+ note: '2 Corinthians 5:17 \u2014 \u201cold things are passed away; behold, all things are become new.\u201d Malachi & Amara Grace trade the hook in true harmony.',
+},
+/* — Track 4 · BANKED 163FR-622, main take (V2) — */
+{
+ catalog: '163FR-622',
+ title: 'I Change Not',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours" \u00b7 Track 4',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/i-change-not-163FR-622-v2.mp3',
+ note: 'Malachi 3:6 \u2014 \u201cI am the LORD, I change not\u201d: the unchanging God, sung soft.',
+},
+/* — Track 5 · PLACED 163FR-025 (his SOLO) — claimed by field on its The One filing (no row here) — */
+/* — Track 6 · PLACED 163FR-040 — claimed by field on its Volume 2 filing (no row here) — */
+/* — Track 7 · BANKED 163FR-623, main take (V2) — */
+{
+ catalog: '163FR-623',
+ title: 'Morning by Morning ft. Sadie Lark',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours" \u00b7 Track 7',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/morning-by-morning-163FR-623-v2.mp3',
+ note: 'Lamentations 3:22\u201323 \u2014 \u201cgreat is thy faithfulness.\u201d Sadie Lark sings the guest verse.',
+},
+/* — Track 8 · BANKED 163FR-624, main take (V2) — */
+{
+ catalog: '163FR-624',
+ title: 'Tears in Thy Bottle ft. Serena Duarte',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours" \u00b7 Track 8',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/tears-in-thy-bottle-163FR-624-v2.mp3',
+ note: 'Psalm 56:8 \u2014 \u201cput thou my tears into thy bottle.\u201d Serena Duarte answers at the bridge, near a whisper.',
+},
+/* — Track 9 · BANKED 163FR-625, main take (V2) — */
+{
+ catalog: '163FR-625',
+ title: 'Abide in Me',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours" \u00b7 Track 9',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/abide-in-me-163FR-625-v2.mp3',
+ note: 'John 15:4 \u2014 \u201cAbide in me, and I in you\u201d: the branch and the vine.',
+},
+/* — Track 10 · BANKED 163FR-626, main take (V2) — */
+{
+ catalog: '163FR-626',
+ title: 'Return Unto Thy Rest ft. Theo Marchetti',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours" \u00b7 Track 10',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/return-unto-thy-rest-163FR-626-v2.mp3',
+ note: 'Psalm 116:7 \u2014 \u201cReturn unto thy rest, O my soul.\u201d Theo Marchetti closes the record in a hush.',
+},
+/* ALWAYS, STILL YOURS — THE REMIX — the companion album (Silas Reed): the ALTERNATE takes only (V1 = remix), same ten songs, same order, under its own kind prefix. Rows carry the songs' plain titles including their ft. credits; no "(Remix)" row suffixes. The frame stands at 8 OF 10, honestly: the seven new songs' V1 takes banked with their mains 2026-12-20, and Track 5's V1 — the banked alternate of his "Always You" solo (163FR-025) — is wired from its banked file, carrying catalog null so it keys by its own kind, exactly as this recording's The One filing does (a second catalogued 025 V1 filing would re-key Miriam Shiloh's). Tracks 2 and 6 are honestly NOT YET: the V1 takes of the placed masters 163FR-003 and 163FR-040 were never banked (the placed songs banked as single masters), no served file exists for either, and their rows flip in place the hour Faith Music banks those takes. */
+/* — Track 1 · BANKED 163FR-620, alternate take (V1) — */
+{
+ catalog: '163FR-620',
+ title: 'Before I Call ft. Micah Sterling',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours \u2014 The Remix" \u00b7 Track 1',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/before-i-call-163FR-620-v1.mp3',
+ note: 'Isaiah 65:24 \u2014 the prayer answered on the way, in its other take. Micah Sterling sings the guest verse.',
+},
+/* — Track 2 · NOT YET — the V1 take of placed master 163FR-003 was never banked; catalog null BY LAW here: a catalogued src-less row would join 163FR-003's sibling set and re-derive its Library version — the seat's identity rides its kind, title and note — */
+{
+ catalog: null,
+ title: 'Born Again (Ye Must Be)',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours \u2014 The Remix" \u00b7 Track 2',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'notyet',
+ src: null,
+ note: 'Not yet available \u2014 the other take of the album\u2019s Track 2; it joins this record the day it banks.',
+},
+/* — Track 3 · BANKED 163FR-621, alternate take (V1) — */
+{
+ catalog: '163FR-621',
+ title: 'All Things Become New ft. Malachi & Amara Grace',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours \u2014 The Remix" \u00b7 Track 3',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/all-things-become-new-163FR-621-v1.mp3',
+ note: '2 Corinthians 5:17 \u2014 all things become new, in its other take. Malachi & Amara Grace trade the hook in true harmony.',
+},
+/* — Track 4 · BANKED 163FR-622, alternate take (V1) — */
+{
+ catalog: '163FR-622',
+ title: 'I Change Not',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours \u2014 The Remix" \u00b7 Track 4',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/i-change-not-163FR-622-v1.mp3',
+ note: 'Malachi 3:6 \u2014 \u201cI am the LORD, I change not,\u201d in its other take.',
+},
+/* — Track 5 · BANKED 163FR-025, alternate take (V1) — the banked V1 master of his solo; catalog null (keys by kind, as its The One filing does) — */
+{
+ catalog: null,
+ title: 'Always You',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours \u2014 The Remix" \u00b7 Track 5',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/always-you-remix-163FR-025-v1.mp3',
+ note: 'His solo devotion from The One \u2014 every \u201cYou\u201d in this song is the Lord \u2014 in its banked other take.',
+},
+/* — Track 6 · NOT YET — the V1 take of placed master 163FR-040 was never banked; catalog null BY LAW, same as Track 2 — */
+{
+ catalog: null,
+ title: 'New Name',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours \u2014 The Remix" \u00b7 Track 6',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'notyet',
+ src: null,
+ note: 'Not yet available \u2014 the other take of the album\u2019s Track 6; it joins this record the day it banks.',
+},
+/* — Track 7 · BANKED 163FR-623, alternate take (V1) — */
+{
+ catalog: '163FR-623',
+ title: 'Morning by Morning ft. Sadie Lark',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours \u2014 The Remix" \u00b7 Track 7',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/morning-by-morning-163FR-623-v1.mp3',
+ note: 'Lamentations 3:22\u201323 \u2014 \u201cgreat is thy faithfulness,\u201d in its other take. Sadie Lark sings the guest verse.',
+},
+/* — Track 8 · BANKED 163FR-624, alternate take (V1) — */
+{
+ catalog: '163FR-624',
+ title: 'Tears in Thy Bottle ft. Serena Duarte',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours \u2014 The Remix" \u00b7 Track 8',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/tears-in-thy-bottle-163FR-624-v1.mp3',
+ note: 'Psalm 56:8 \u2014 \u201cput thou my tears into thy bottle,\u201d in its other take. Serena Duarte answers at the bridge, near a whisper.',
+},
+/* — Track 9 · BANKED 163FR-625, alternate take (V1) — */
+{
+ catalog: '163FR-625',
+ title: 'Abide in Me',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours \u2014 The Remix" \u00b7 Track 9',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/abide-in-me-163FR-625-v1.mp3',
+ note: 'John 15:4 \u2014 \u201cAbide in me, and I in you,\u201d in its other take.',
+},
+/* — Track 10 · BANKED 163FR-626, alternate take (V1) — */
+{
+ catalog: '163FR-626',
+ title: 'Return Unto Thy Rest ft. Theo Marchetti',
+ artistName: 'Silas Reed',
+ kind: 'Album \u00b7 "Always, Still Yours \u2014 The Remix" \u00b7 Track 10',
+ art: 'assets/img/label/silas-reed.webp',
+ state: 'playable',
+ src: 'assets/audio/return-unto-thy-rest-163FR-626-v1.mp3',
+ note: 'Psalm 116:7 \u2014 \u201cReturn unto thy rest, O my soul,\u201d in its other take. Theo Marchetti closes the record in a hush.',
+},
 ];
 
 /* ================= ALBUM PAGES =================
@@ -24215,6 +24413,63 @@ const ALBUMS = [
       { name: 'Amara Grace', tracks: 'The other takes, as they land', page: 'amara-grace', art: 'assets/img/label/amara-grace-portrait.webp' },
     ],
   },
+  {
+    slug: 'always-still-yours',
+    kindPrefix: 'Album \u00b7 "Always, Still Yours" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Always, Still Yours',
+    title: 'Always, Still Yours \u2014 Silas Reed',
+    docTitle: 'Always, Still Yours \u2014 Silas Reed \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/always-still-yours-cover.webp',
+    meta: '10 tracks \u00b7 36:47 \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Silas Reed\u2019s first album \u2014 10 tracks \u00b7 36:47',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'All ten songs are here \u2014 the album takes, one version of each song. Their other takes ride the companion album, Always, Still Yours \u2014 The Remix, in the same order.',
+    durations: ['3:51', '4:00', '3:48', '3:11', '4:00', '3:10', '3:14', '4:03', '3:32', '3:58'],
+    altDurations: [],
+    about: [
+      'Always, Still Yours is Silas Reed\u2019s first album \u2014 the new-birth record sung soft. The voice the house first heard preaching John 3:3 at full volume here slows down and sings it: ten devotion songs about the God who answers before we call, who changes not, and who keeps every tear in His bottle. Its three placed songs stand where they were always headed \u2014 \u201cBorn Again (Ye Must Be),\u201d his debut; \u201cAlways You,\u201d his solo devotion from The One; and \u201cNew Name,\u201d from The One Volume 2 \u2014 come home to his own record, with seven new songs built around them.',
+      'The journey runs on answered prayer. \u201cBefore I Call\u201d opens it \u2014 heaven moved before the words were formed \u2014 and \u201cAll Things Become New\u201d answers with the exchanged life. \u201cI Change Not\u201d rests on the God who does not move; \u201cMorning by Morning\u201d wakes on His faithfulness; \u201cTears in Thy Bottle\u201d trusts that nothing shed is lost; \u201cAbide in Me\u201d stays in the vine; and \u201cReturn Unto Thy Rest\u201d lays the striving down at the close. Five guests sing inside the record\u2019s soft register \u2014 Micah Sterling, Malachi & Amara Grace, Sadie Lark, Serena Duarte and Theo Marchetti \u2014 each once, and each in the title.',
+      'The record is complete \u2014 all ten songs are here, each in its album take. No finished song waited for the rest of the record.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Silas Reed, 16:3 Faith Records \u00b7 Produced by Mother Hattie. Guest appearances \u2014 Micah Sterling, Malachi & Amara Grace, Sadie Lark, Serena Duarte and Theo Marchetti. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Silas Reed', tracks: 'All 10 tracks', page: 'silas-reed', art: 'assets/img/label/silas-reed.webp' },
+    ],
+  },
+  {
+    slug: 'always-still-yours-remix',
+    kindPrefix: 'Album \u00b7 "Always, Still Yours \u2014 The Remix" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Always, Still Yours \u2014 The Remix',
+    title: 'Always, Still Yours \u2014 The Remix \u2014 Silas Reed',
+    docTitle: 'Always, Still Yours \u2014 The Remix \u2014 Silas Reed \u2014 The Label \u2014 163 Faith',
+    cover: 'assets/img/label/always-still-yours-remix-cover.webp',
+    albumState: 'building',
+    designatedTotal: 10,
+    meta: 'The remix album \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Silas Reed\u2019s remix album \u2014 the other takes, landing take by take',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play available tracks',
+    tracksBlurb: 'The other takes of the album\u2019s ten songs, in the same order \u2014 each stands here the day it banks, and the page says plainly which have and which have not.',
+    durations: ['3:52', '', '3:23', '3:28', '3:57', '', '3:37', '4:05', '3:27', '4:15'],
+    altDurations: [],
+    about: [
+      'Always, Still Yours \u2014 The Remix is the companion to Silas Reed\u2019s first album: the same ten songs, in the same order, in their other takes. Every new song on the album was recorded more than once; the album carries the main takes, and this record keeps the alternates whole.',
+      'Eight of its ten takes are here. The other takes of \u201cBorn Again (Ye Must Be)\u201d and \u201cNew Name\u201d were never banked with their placed masters, so their seats stand honestly open \u2014 they join this record the day those takes bank, and not a day before. \u201cAlways You\u201d stands here in its banked other take, beside the seven new songs\u2019 alternates.',
+      '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Silas Reed, 16:3 Faith Records \u00b7 Produced by Mother Hattie. Guest appearances \u2014 Micah Sterling, Malachi & Amara Grace, Sadie Lark, Serena Duarte and Theo Marchetti. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Silas Reed', tracks: 'The other takes, as they land', page: 'silas-reed', art: 'assets/img/label/silas-reed.webp' },
+    ],
+  },
 ];
 
 /* An album's rows, derived from RELEASES by kind prefix (see the
@@ -24318,6 +24573,7 @@ const ALBUM_RELEASE_META = {
   'cielo-abierto': { row: 'latino', familyId: 'cielo-abierto', editions: { original: { siteReleasedAt: '2026-12-18T04:15' }, remix: { siteReleasedAt: '2026-12-18T04:15' } } },
   'eighty-years-at-the-table': { row: 'country', familyId: 'eighty-years-at-the-table', editions: { original: { siteReleasedAt: '2026-12-18T05:21' }, remix: { siteReleasedAt: '2026-12-18T05:21' } } },
   'more-of-you': { row: 'worship', familyId: 'more-of-you', editions: { original: { siteReleasedAt: '2026-12-18T23:22' }, remix: { siteReleasedAt: '2026-12-18T23:22' } } },
+  'always-still-yours': { row: 'rap', familyId: 'always-still-yours', editions: { original: { siteReleasedAt: '2026-12-20' }, remix: { siteReleasedAt: '2026-12-20' } } },
   '163-faith-all-stars': { row: 'collections', familyId: '163-faith-all-stars', editions: { original: { siteReleasedAt: '2026-12-19T00:45' } } },
   'emmanuel-darko-debut-album': { row: 'rap', familyId: 'emmanuel-darko-debut-album', editions: { original: { siteReleasedAt: null }, remix: { siteReleasedAt: null } } },
   'rebekah-acheampong-debut-album': { row: 'rap', familyId: 'rebekah-acheampong-debut-album', editions: { original: { siteReleasedAt: null }, remix: { siteReleasedAt: null } } },
@@ -25472,6 +25728,8 @@ const ALBUM_PRINCIPALS = {
   'rita-and-kevin': ['miriam-shiloh', 'silas-reed'],
   'more-of-you': ['miriam-shiloh'],
   'more-of-you-remix': ['miriam-shiloh'],
+  'always-still-yours': ['silas-reed'],
+  'always-still-yours-remix': ['silas-reed'],
   'every-instrument-in-the-house': ['titus-oyelaran'],
   'every-instrument-in-the-house-remix': ['titus-oyelaran'],
   'emmanuel-darko-debut-album': ['emmanuel-darko'],
