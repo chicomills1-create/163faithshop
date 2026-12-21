@@ -562,3 +562,19 @@ body.player-on #faithguide{bottom:calc(var(--bottombar-h) + env(safe-area-inset-
   body{padding-bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px))}
   body.player-on{padding-bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + 8px + var(--player-h))}
 }
+
+/* ===== CURE BUILD (2026-12-20) — shell footer + account-chrome affordance.
+   Appended block, same pattern as the Door-1 FAB fix: the footer is
+   injected by shell.js (Privacy beside Community Rules, per the
+   verdict) and the signed-in name/initials/avatar open Settings. */
+.house-footer{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center;padding:26px 18px 30px;border-top:1px solid #2a2519;color:#a89f8d;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.house-footer .hf-brand{color:#d4af37;font-weight:900;letter-spacing:2px}
+.house-footer a{color:#a89f8d;text-decoration:none}
+.house-footer a:hover{color:#d4af37}
+.house-footer .hf-rules{background:none;border:0;color:#a89f8d;font:inherit;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;padding:0}
+.house-footer .hf-rules:hover{color:#d4af37}
+@media(max-width:860px){.house-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
+#acct-member .acct-name{cursor:pointer}
+#acct-member .acct-name:hover{color:#d4af37}
+#acct-member .acct-initials{cursor:pointer}
+#acct-member .acct-avatar{cursor:pointer}
