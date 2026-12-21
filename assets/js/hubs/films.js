@@ -1,4 +1,18 @@
 /* FILMS — 16:3 Faith Films, the house movie section (DESIGN: watch-our-own/DESIGN.md).
+   HYPE BUILD 2026-12-19 (films-hype packet; ChatGPT verdict GO WITH REQUIRED
+   CHANGES): Anton display type for statement lines + major headings only
+   (Georgia keeps Scripture/editorial/body); the Big Three as numbered
+   attraction bands 01 JESUS (the hero) / 02 ADAM / 03 EVE with the heading
+   before the first attraction and the Gideon premiere OUTSIDE the sequence;
+   the hero state pill becomes the statement bar; NOW SHOWING gains a jumbo
+   first card + a render-derived count line; the SAVE THE 1 statement section
+   stands between NOW SHOWING and IN PRODUCTION; Jacob's progress renders as
+   a derived field report (bar + %); film pages gain pull-quote loglines,
+   scene-painting art bands, one-sheet prev/next cards, and a preview block
+   gated on PREVIEW_VERIFIED (see preview-reconciliation.json — with the
+   current catalog NO unstreamable film has a verified hosted preview, so
+   the block renders nowhere until the hosting lane verifies one). No new
+   motion classes: the only animation remains the base marquee entry fade.
    Every film here was made by this house. One house-owned data file
    (assets/data/films.json) is the whole catalog — no runtime fetch to the
    cinema-hub API, no outside titles, no borrowed-catalog language.
@@ -13,7 +27,7 @@
    Jesus feature as the featured screening, poster-forward cards, dramatic
    type. Look only: routing, player wiring, states and data flow are
    byte-for-byte the built payload's behavior. The hero is data-driven —
-   when the Jesus record flips to playable on the hosting flip, the hero
+   when the Jesus record flips to playable, the hero
    CTA becomes WATCH THE FILM with no code change.
    THEATER REDESIGN 2026-12-17 (films-theater/DESIGN-SPEC.md, ChatGPT
    consult GO WITH REQUIRED GUARDS): the hub becomes a movie theater —
@@ -53,11 +67,16 @@ function ensureStyle() {
   const st = document.createElement('style');
   st.id = 'films-style';
   st.textContent = `
+  @font-face{font-family:'Anton';src:url('assets/fonts/anton-400-latin-v1.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+  .fl-display{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-weight:400}
   .fl-wrap{max-width:1240px;margin:0 auto;padding:26px 18px calc(132px + env(safe-area-inset-bottom,0px));color:var(--ink,#f3ead2);background:radial-gradient(1100px 480px at 50% -60px,rgba(212,167,44,.14),rgba(212,167,44,0) 62%)}
   .fl-mark{font-family:var(--serif,Georgia,serif);font-size:15px;letter-spacing:.42em;color:var(--gold,#d4a72c);text-transform:uppercase}
-  .fl-title{font-family:var(--serif,Georgia,serif);font-size:clamp(34px,6vw,54px);margin:10px 0 6px;color:#fff}
+  .fl-title{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-weight:400;font-size:clamp(46px,9vw,86px);line-height:1.02;margin:12px 0 8px;color:#fff;text-shadow:0 0 18px rgba(255,217,100,.35),0 0 46px rgba(212,167,44,.25)}
   .fl-title em{color:var(--gold,#d4a72c);font-style:normal}
-  .fl-tag{color:var(--gold,#d4a72c);letter-spacing:.22em;font-size:clamp(12px,2vw,15px);margin:0;opacity:.92}
+  .fl-tag{color:var(--gold,#d4a72c);letter-spacing:.22em;font-size:clamp(14px,2.4vw,19px);margin:0;opacity:.92}
+  .fl-marquee-one{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-size:clamp(26px,6.4vw,52px);line-height:1.04;margin:14px 0 2px;color:#fff;text-shadow:0 0 16px rgba(255,217,100,.3),0 0 40px rgba(212,167,44,.22)}
+  .fl-marquee-one span{display:block}
+  .fl-marquee-one span:last-child{color:var(--gold,#d4a72c)}
   /* — the marquee (steady burn; one restrained entry fade, opacity only) — */
   .fl-marquee{position:relative;text-align:center;border:2px solid rgba(212,167,44,.65);border-radius:16px;background:radial-gradient(620px 210px at 50% 0,rgba(212,167,44,.12),rgba(212,167,44,0) 70%),#050403;box-shadow:0 0 44px rgba(212,167,44,.16),inset 0 0 34px rgba(0,0,0,.8);padding:20px 16px 22px;margin:6px 0 26px;animation:fl-mq-in 2.4s ease-out 1}
   .fl-bulbs{height:14px;background-image:radial-gradient(circle,#ffd964 2.5px,rgba(255,217,100,0) 3.5px);background-size:26px 14px;background-repeat:repeat-x;background-position:center;filter:drop-shadow(0 0 6px rgba(255,217,100,.55))}
@@ -71,10 +90,11 @@ function ensureStyle() {
   .fl-hero-art img{width:100%;height:100%;object-fit:cover;display:block}
   .fl-hero-art .fl-markframe{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif,Georgia,serif);letter-spacing:.4em;color:var(--gold,#d4a72c);font-size:clamp(20px,4vw,34px)}
   .fl-hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,.06) 34%,rgba(0,0,0,.66) 68%,rgba(0,0,0,.93) 100%),linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 55%)}
-  .fl-hero-body{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:min(72vh,620px);padding:clamp(20px,4.5vw,52px)}
+  .fl-hero-body{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:min(82vh,680px);padding:clamp(20px,4.5vw,52px)}
+  .fl-hero-mark{position:absolute;top:6px;right:10px;font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;font-size:clamp(64px,17vw,220px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(212,167,44,.34);letter-spacing:.02em;pointer-events:none;user-select:none}
   .fl-eyebrow{font-size:12.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold,#d4a72c)}
   .fl-eyebrow b{color:#fff;font-weight:600}
-  .fl-hero h2{font-family:var(--serif,Georgia,serif);font-size:clamp(42px,8.4vw,88px);line-height:.98;margin:0;color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.8)}
+  .fl-hero h2{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-weight:400;font-size:clamp(44px,8.6vw,92px);line-height:.99;margin:0;color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.8)}
   .fl-hero h2 em{color:var(--gold,#d4a72c);font-style:normal}
   .fl-hero-log{max-width:560px;font-size:clamp(15.5px,2.4vw,19px);line-height:1.5;margin:0;color:#f3ead2;text-shadow:0 2px 14px rgba(0,0,0,.85)}
   .fl-hero-meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--gold,#d4a72c);letter-spacing:.1em;text-transform:uppercase}
@@ -82,19 +102,23 @@ function ensureStyle() {
   .fl-cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold,#d4a72c);color:#14100a;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;padding:14px 26px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(212,167,44,.35)}
   .fl-cta.ghost{background:rgba(0,0,0,.45);color:var(--gold,#d4a72c);border:1px solid rgba(212,167,44,.7);box-shadow:none;font-weight:600}
   .fl-hero-state{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#f3ead2;opacity:.92;border:1px solid rgba(243,234,210,.35);border-radius:999px;padding:9px 15px;background:rgba(0,0,0,.45)}
+  .fl-statebar{margin-top:8px;border:1px solid rgba(212,167,44,.75);border-radius:10px;background:rgba(0,0,0,.55);padding:12px 16px;font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;font-size:clamp(19px,3.6vw,30px);line-height:1.12;letter-spacing:.02em;color:#fff;text-transform:uppercase}
+  .fl-statebar span{display:block}
+  .fl-statebar span:last-child{color:var(--gold,#d4a72c)}
+  .fl-film .fl-statebar{margin:14px 0 4px}
   .fl-screen-cap{display:flex;justify-content:space-between;gap:14px;margin:0 2px 4px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold,#d4a72c)}
   /* — the premiere band (Tier 2 music-video premieres; registry-driven, NOT films.json) — */
   .fl-premiere{display:flex;gap:22px;align-items:center;border:2px solid rgba(212,167,44,.65);border-radius:16px;background:radial-gradient(620px 210px at 18% 0,rgba(212,167,44,.12),rgba(212,167,44,0) 70%),#050403;box-shadow:0 0 34px rgba(212,167,44,.13),inset 0 0 34px rgba(0,0,0,.8);padding:18px;margin:22px 0 6px}
   .fl-premiere-art{flex:none;width:132px;aspect-ratio:1/1;padding:8px;background:linear-gradient(180deg,#1a1408,#0d0b06);border:1px solid rgba(212,167,44,.55);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 18px rgba(212,167,44,.14),inset 0 1px 0 rgba(255,217,100,.35)}
   .fl-premiere-art img{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px;background:#000}
   .fl-premiere-body{flex:1;min-width:0}
-  .fl-premiere-body h3{font-family:var(--serif,Georgia,serif);font-size:clamp(24px,3.6vw,34px);line-height:1.05;margin:8px 0 6px;color:#fff}
+  .fl-premiere-body h3{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-weight:400;font-size:clamp(28px,4.4vw,42px);line-height:1.05;margin:8px 0 6px;color:#fff}
   .fl-premiere-body h3 em{color:var(--gold,#d4a72c);font-style:normal}
   .fl-premiere-line{font-size:clamp(14.5px,2.2vw,16.5px);line-height:1.5;margin:0 0 10px;color:#f3ead2}
   .fl-premiere .fl-hero-row{margin-top:12px}
   /* — shelves — */
   .fl-shelfhead{display:flex;align-items:baseline;gap:14px;margin:44px 0 16px;border-bottom:1px solid rgba(212,167,44,.35);padding-bottom:9px;box-shadow:inset 3px 0 0 var(--gold,#d4a72c);padding-left:14px}
-  .fl-shelfhead h2{font-family:var(--serif,Georgia,serif);font-size:clamp(23px,3.8vw,32px);margin:0;color:#fff}
+  .fl-shelfhead h2{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-weight:400;font-size:clamp(30px,5.6vw,46px);line-height:1.04;margin:0;color:#fff}
   .fl-shelfhead span{color:var(--gold,#d4a72c);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
   .fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px}
   .fl-grid.flagship{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
@@ -119,10 +143,44 @@ function ensureStyle() {
   .fl-state{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.78);color:var(--gold,#d4a72c);border:1px solid rgba(212,167,44,.6);border-radius:999px;padding:4px 11px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
   .fl-billing .fl-state{position:static;display:inline-block;margin:2px 0 8px}
   .fl-progress{font-size:13.5px;opacity:.8;border-top:1px dashed rgba(212,167,44,.35);padding-top:8px;margin:0}
+  /* — the Big Three attraction bands (numbered; one-sheet whole at 2:3) — */
+  .fl-attraction{display:grid;grid-template-columns:minmax(210px,300px) 1fr;gap:26px;align-items:center;border:2px solid rgba(212,167,44,.65);border-radius:16px;background:radial-gradient(620px 260px at 12% 0,rgba(212,167,44,.12),rgba(212,167,44,0) 70%),#050403;box-shadow:0 0 34px rgba(212,167,44,.13),inset 0 0 34px rgba(0,0,0,.8);padding:20px;margin:0 0 22px}
+  .fl-attraction .fl-sheet{max-width:300px}
+  .fl-attraction-num{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;font-size:clamp(52px,8vw,96px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(212,167,44,.55)}
+  .fl-attraction h3{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-weight:400;font-size:clamp(36px,6vw,62px);line-height:1.02;margin:6px 0 8px;color:#fff}
+  .fl-attraction h3 em{color:var(--gold,#d4a72c);font-style:normal}
+  .fl-attraction-log{max-width:560px;font-size:clamp(15.5px,2.4vw,19px);line-height:1.5;margin:0 0 12px;color:#f3ead2}
+  /* — NOW SHOWING jumbo first card — */
+  .fl-jumbo{display:grid;grid-template-columns:minmax(210px,300px) 1fr;gap:26px;align-items:center;background:#0d0b06;border:2px solid rgba(212,167,44,.65);border-radius:16px;padding:16px;text-decoration:none;color:inherit;margin:0 0 26px;box-shadow:0 0 0 1px rgba(212,167,44,.25),0 18px 44px rgba(0,0,0,.55)}
+  .fl-jumbo h3{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-weight:400;font-size:clamp(32px,5.4vw,54px);line-height:1.03;margin:6px 0 8px;color:#fff}
+  .fl-jumbo h3 em{color:var(--gold,#d4a72c);font-style:normal}
+  .fl-jumbo-log{max-width:560px;font-size:clamp(15.5px,2.4vw,18px);line-height:1.55;margin:0 0 12px;color:#f3ead2}
+  .fl-jumbo .fl-admit{display:inline-flex;margin-top:4px;padding:12px 22px}
+  /* — SAVE THE 1 statement section — */
+  .fl-one{position:relative;border:2px solid rgba(212,167,44,.65);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 54px rgba(212,167,44,.2),0 30px 70px rgba(0,0,0,.6);margin:52px 0 6px}
+  .fl-one-art{position:relative;max-width:760px;margin:0 auto}
+  .fl-one-art img{width:100%;height:auto;display:block}
+  .fl-one-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.88) 100%)}
+  .fl-one-mark{position:absolute;top:4px;right:12px;font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;font-size:clamp(60px,16vw,200px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(212,167,44,.32);pointer-events:none;user-select:none}
+  .fl-one-body{position:relative;padding:clamp(20px,4.5vw,48px)}
+  .fl-one-stack{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-size:clamp(46px,11vw,108px);line-height:.99;margin:0 0 18px;color:#fff;text-transform:uppercase}
+  .fl-one-stack span{display:block}
+  .fl-one-stack .gold{color:var(--gold,#d4a72c);text-shadow:0 0 18px rgba(255,217,100,.35),0 0 46px rgba(212,167,44,.25)}
+  .fl-one-verse{border-left:3px solid var(--gold,#d4a72c);padding-left:16px;margin:0 0 16px;font-family:var(--serif,Georgia,serif);font-size:clamp(20px,3.4vw,28px);line-height:1.4;color:#f3ead2}
+  .fl-one-verse b{color:var(--gold,#d4a72c)}
+  .fl-one-copy{max-width:640px;font-size:clamp(15.5px,2.4vw,18px);line-height:1.6;margin:0 0 20px;color:#f3ead2}
+  .fl-one-exits{display:flex;flex-wrap:wrap;gap:14px}
+  /* — IN PRODUCTION field reports — */
+  .fl-field{border-top:1px dashed rgba(212,167,44,.35);padding-top:10px;margin-top:2px}
+  .fl-field-line{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:0 0 8px}
+  .fl-field-line b{color:var(--gold,#d4a72c)}
+  .fl-field-bar{height:10px;border:1px solid rgba(212,167,44,.55);border-radius:999px;background:rgba(0,0,0,.6);overflow:hidden}
+  .fl-field-fill{height:100%;background:linear-gradient(90deg,#8a6414,var(--gold,#d4a72c),#ffd964)}
+  .fl-field-text{font-size:13.5px;line-height:1.55;margin:0;color:#f3ead2}
   .fl-credits{margin:52px auto 0;max-width:760px;text-align:center;border-top:1px solid rgba(212,167,44,.35);padding-top:22px;line-height:1.7;opacity:.92}
   .fl-credits .fl-mark{font-size:13px}
   .fl-credits p{margin:0 0 10px}
-  .fl-closing{font-family:var(--serif,Georgia,serif);font-size:clamp(19px,3vw,25px);color:#fff;line-height:1.3}
+  .fl-closing{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-weight:400;font-size:clamp(28px,5vw,44px);color:#fff;line-height:1.16;letter-spacing:.01em}
   /* — film page — */
   .fl-film{max-width:960px;margin:0 auto;padding:22px 18px calc(120px + env(safe-area-inset-bottom,0px));color:var(--ink,#f3ead2)}
   .fl-back{color:var(--gold,#d4a72c);text-decoration:none;letter-spacing:.08em}
@@ -130,7 +188,21 @@ function ensureStyle() {
   .fl-frame video{width:100%;aspect-ratio:16/9;display:block;background:#000}
   .fl-disc{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;border:2px solid var(--gold,#d4a72c);background:rgba(0,0,0,.55);color:var(--gold,#d4a72c);font-size:13px;letter-spacing:.12em;cursor:pointer}
   .fl-frame.playing .fl-disc{display:none}
-  .fl-film h1{font-family:var(--serif,Georgia,serif);color:#fff;font-size:clamp(32px,5.6vw,50px);line-height:1.04;margin:10px 0 8px}
+  .fl-film h1{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-weight:400;color:#fff;font-size:clamp(36px,6.4vw,58px);line-height:1.03;margin:10px 0 8px}
+  .fl-logline{font-family:var(--serif,Georgia,serif);font-size:clamp(22px,4vw,30px);line-height:1.35;color:#fff;border-left:3px solid var(--gold,#d4a72c);padding-left:16px;margin:20px 0}
+  .fl-artband{margin:20px 0}
+  .fl-artband img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border:1px solid rgba(212,167,44,.55);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 18px rgba(212,167,44,.14)}
+  .fl-preview{margin:18px 0;border:2px solid rgba(212,167,44,.65);border-radius:14px;background:#050403;padding:16px}
+  .fl-preview-btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold,#d4a72c);color:#14100a;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px;padding:14px 24px;border:none;border-radius:999px;cursor:pointer;box-shadow:0 10px 30px rgba(212,167,44,.35)}
+  .fl-preview video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:10px;margin-top:14px}
+  .fl-preview-note{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold,#d4a72c);margin:10px 0 0}
+  .fl-navcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+  .fl-navcard{display:flex;gap:12px;align-items:center;background:#0d0b06;border:1px solid rgba(212,167,44,.45);border-radius:12px;padding:10px;text-decoration:none;color:inherit}
+  .fl-navcard.next{flex-direction:row-reverse;text-align:right}
+  .fl-navthumb{flex:none;width:52px;aspect-ratio:2/3;background:#000;border:1px solid rgba(212,167,44,.55);border-radius:6px;overflow:hidden}
+  .fl-navthumb img{width:100%;height:100%;object-fit:contain;display:block}
+  .fl-navcard small{display:block;color:var(--gold,#d4a72c);letter-spacing:.18em;font-size:11px;text-transform:uppercase;margin-bottom:4px}
+  .fl-navcard b{font-family:var(--serif,Georgia,serif);color:#fff;font-size:15px;line-height:1.2}
   .fl-film .fl-eyebrow{margin-top:14px}
   .fl-poster{position:relative;aspect-ratio:2/3;background:#000;overflow:hidden}
   .fl-poster img{width:100%;height:100%;object-fit:cover;display:block}
@@ -141,7 +213,13 @@ function ensureStyle() {
   @media (max-width:640px){
     .fl-wrap{padding:18px 12px calc(120px + env(safe-area-inset-bottom,0px))}
     .fl-marquee{padding:16px 10px 18px}
-    .fl-hero-body{min-height:min(58vh,480px)}
+    .fl-hero-body{min-height:min(68vh,560px)}
+    .fl-attraction{grid-template-columns:1fr;gap:16px;padding:14px}
+    .fl-attraction .fl-sheet{max-width:250px}
+    .fl-jumbo{grid-template-columns:1fr;gap:16px;padding:12px}
+    .fl-jumbo .fl-sheet{max-width:250px}
+    .fl-one-art img{width:100%;height:auto}
+    .fl-navcards{grid-template-columns:1fr}
     .fl-grid{grid-template-columns:repeat(2,1fr);gap:14px}
     .fl-grid.flagship{grid-template-columns:1fr;gap:20px}
     .fl-card{padding:8px}
@@ -168,17 +246,19 @@ function heroHtml(f) {
   const rest = f.title.includes(' — ') ? f.title.split(' — ').slice(1).join(' — ') : '';
   return `<section class="fl-hero" aria-label="The featured screening — ${esc(f.title)}">
     <div class="fl-hero-art">${posterHtml({ ...f, poster: (f.hero || f.poster) })}</div>
+    ${f.scripture ? `<div class="fl-hero-mark" aria-hidden="true">${esc(f.scripture.toUpperCase())}</div>` : ''}
     <div class="fl-hero-scrim" aria-hidden="true"></div>
     <div class="fl-hero-body">
-      <div class="fl-eyebrow">16:3 Faith Presents · <b>The Featured Screening</b></div>
+      <div class="fl-eyebrow">01 · 16:3 Faith Presents · <b>The Featured Screening</b></div>
       <h2>${esc(name)}${rest ? ` — <em>${esc(rest)}</em>` : ''}</h2>
       <p class="fl-hero-log">${esc(f.logline)}</p>
       <div class="fl-hero-meta"><span>${esc(f.scripture)}</span>${f.runtime ? `<span>${esc(f.runtime.label)}</span>` : ''}<span>A 16:3 Faith Film</span></div>
       <div class="fl-hero-row">
         ${playable
           ? `<a class="fl-cta" href="#/films/${esc(f.slug)}">▶ Watch the Film</a>`
-          : `<a class="fl-cta ghost" href="#/films/${esc(f.slug)}">About This Film →</a><span class="fl-hero-state">Film complete — arrives with the hosting flip</span>`}
+          : `<a class="fl-cta ghost" href="#/films/${esc(f.slug)}">About This Film →</a>`}
       </div>
+      ${playable ? '' : `<div class="fl-statebar" role="note"><span>THE FILM IS COMPLETE.</span><span>AWAITING ITS PREMIERE.</span></div>`}
     </div>
   </section>
   <div class="fl-screen-cap" aria-hidden="true"><span>THE FEATURED SCREENING</span>${f.runtime ? `<span>${esc(f.runtime.label)}</span>` : ''}</div>`;
@@ -203,12 +283,141 @@ function cardHtml(f) {
     <div class="fl-billing">
       <div class="fl-cardname">${esc(f.title)}</div>
       <div class="fl-meta"><span>${esc(f.scripture)}</span>${f.runtime ? `<span>${esc(f.runtime.label)}</span>` : ''}</div>
-      ${playable ? '<span class="fl-admit">▶ ADMIT — WATCH NOW</span>' : `${stateBadge(f)}${f.progress ? `<p class="fl-progress">${esc(f.progress)}</p>` : ''}`}
+      ${playable ? '<span class="fl-admit">▶ ADMIT — WATCH NOW</span>' : `${stateBadge(f)}${slate ? fieldReportHtml(f) : (f.progress ? `<p class="fl-progress">${esc(f.progress)}</p>` : '')}`}
     </div>`;
   if (f.state === 'playable' || f.state === 'coming') {
     return `<a class="fl-card${f.shelf === 'flagship' ? ' flagship' : ''}${slate ? ' slate' : ''}" href="#/films/${esc(f.slug)}">${inner}</a>`;
   }
   return `<article class="fl-card${f.shelf === 'flagship' ? ' flagship' : ''}${slate ? ' slate' : ''}" aria-label="${esc(f.title)} — ${esc(f.progress || 'in production')}">${inner}</article>`;
+}
+function stateBarHtml() {
+  return `<div class="fl-statebar" role="note"><span>THE FILM IS COMPLETE.</span><span>AWAITING ITS PREMIERE.</span></div>`;
+}
+/* The Big Three attractions 02 + 03 (01 is the hero). The one-sheet stays
+   whole at 2:3 inside the lit frame — never cropped, never stretched. */
+function attractionHtml(f, n) {
+  const name = f.title.split(' — ')[0];
+  const rest = f.title.includes(' — ') ? f.title.split(' — ').slice(1).join(' — ') : '';
+  return `<article class="fl-attraction" aria-label="Attraction ${n} — ${esc(f.title)}">
+    <div class="fl-sheet">${posterHtml(f)}</div>
+    <div>
+      <div class="fl-attraction-num" aria-hidden="true">${n}</div>
+      <div class="fl-eyebrow">16:3 Faith Presents · <b>Attraction ${n}</b></div>
+      <h3>${esc(name)}${rest ? ` — <em>${esc(rest)}</em>` : ''}</h3>
+      <p class="fl-attraction-log">${esc(f.logline)}</p>
+      <div class="fl-hero-meta"><span>${esc(f.scripture)}</span>${f.runtime ? `<span>${esc(f.runtime.label)}</span>` : ''}<span>A 16:3 Faith Film</span></div>
+      <div class="fl-hero-row">
+        ${stateBadge(f) ? '' : ''}
+        <a class="fl-cta ghost" href="#/films/${esc(f.slug)}">About This Film →</a>
+      </div>
+    </div>
+  </article>`;
+}
+/* NOW SHOWING jumbo first card — the wall's "start here". */
+function jumboHtml(f) {
+  const name = f.title.split(' — ')[0];
+  const rest = f.title.includes(' — ') ? f.title.split(' — ').slice(1).join(' — ') : '';
+  return `<a class="fl-jumbo" href="#/films/${esc(f.slug)}" aria-label="Start here — ${esc(f.title)}">
+    <div class="fl-sheet">${posterHtml(f)}</div>
+    <div>
+      <div class="fl-eyebrow">Now Showing · <b>Start Here</b></div>
+      <h3>${esc(name)}${rest ? ` — <em>${esc(rest)}</em>` : ''}</h3>
+      <p class="fl-jumbo-log">${esc(f.logline)}</p>
+      <div class="fl-hero-meta"><span>${esc(f.scripture)}</span>${f.runtime ? `<span>${esc(f.runtime.label)}</span>` : ''}</div>
+      <span class="fl-admit">▶ ADMIT — WATCH NOW</span>
+    </div>
+  </a>`;
+}
+/* SAVE THE 1 — the statement section. Founder-review copy (see MANIFEST). */
+const ONE_ART = 'assets/img/films/save-the-1-key-art.webp';
+function oneHtml() {
+  return `<section class="fl-one" aria-label="Save the 1">
+    <div class="fl-one-art">
+      <img src="${ONE_ART}" alt="A shepherd with a gold lantern descending rocky ground at night toward one lost sheep, the flock held safe in stone folds behind him" loading="lazy" width="1080" height="2160">
+      <div class="fl-one-scrim" aria-hidden="true"></div>
+      <div class="fl-one-mark" aria-hidden="true">LUKE 15</div>
+    </div>
+    <div class="fl-one-body">
+      <h2 class="fl-one-stack"><span>WE ARE HERE</span><span>TO SAVE</span><span class="gold">THE 1.</span></h2>
+      <p class="fl-one-verse">“I say unto you, that likewise <b>joy shall be in heaven over one sinner that repenteth</b>, more than over ninety and nine just persons, which need no repentance.” <b>— LUKE 15:7 (KJV)</b></p>
+      <p class="fl-one-copy">Ninety-nine safe in the fold is not the win. The win is the one still out there — the one everybody else walked past. Every film in this house is a search party. Every story is us going back out the door.</p>
+      <div class="fl-one-exits">
+        <a class="fl-cta" href="#/people">MEET THE PEOPLE</a>
+        <a class="fl-cta ghost" href="#/records">HEAR THE MUSIC</a>
+      </div>
+    </div>
+  </section>`;
+}
+/* IN PRODUCTION field report — numbers derived from the record's own
+   progress string ("Filming — 41 of 125 scenes banked; …"). Scene
+   completion ONLY; a record whose numbers do not parse falls back to
+   its progress text, word for word. */
+function fieldReportHtml(f) {
+  if (!f.progress) return '';
+  const m = String(f.progress).match(/(\d+)\s+of\s+(\d+)\s+scenes/i);
+  if (m) {
+    const done = parseInt(m[1], 10), total = parseInt(m[2], 10);
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    return `<div class="fl-field">
+      <p class="fl-field-line"><b>${done} OF ${total} SCENES</b> · ${pct}%</p>
+      <div class="fl-field-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="${esc(f.title)} — ${done} of ${total} scenes complete, ${pct} percent"><div class="fl-field-fill" style="width:${pct}%"></div></div>
+      <span class="fl-progress">${esc(f.progress)}</span>
+    </div>`;
+  }
+  return `<div class="fl-field"><p class="fl-field-text">${esc(f.progress)}</p></div>`;
+}
+/* Scene paintings bank (assets/img/people/) — film-specific matches only.
+   'pentecost' stays banked: no single film owns it. */
+const SCENE_ART = {
+  'jesus': 'scene-jesus-resurrection.webp',
+  'adam': null,
+  'eve': null,
+  'david': 'scene-david-goliath.webp',
+  'john-the-baptist': 'scene-john-jordan.webp',
+  'moses': 'scene-moses-red-sea.webp',
+  'abraham': 'scene-abraham-stars.webp',
+  'joseph': 'scene-joseph-brothers.webp',
+  'daniel': 'scene-daniel-lions.webp',
+  'mary': 'scene-mary-annunciation.webp',
+  'ruth': 'scene-ruth-fields.webp',
+  'esther': 'scene-esther-king.webp',
+  'peter': 'scene-peter-water.webp',
+  'paul': 'scene-paul-damascus.webp',
+  'mary-magdalene': 'scene-jesus-cross.webp',
+};
+function sceneArtHtml(f) {
+  const art = SCENE_ART[f.slug];
+  if (!art) return '';
+  return `<figure class="fl-artband"><img src="assets/img/people/${art}" alt="Scene painting — ${esc(f.title)}" loading="lazy" width="1600" height="1067"></figure>`;
+}
+/* Preview eligibility — filled ONLY from preview-reconciliation.json.
+   Reconciliation result on the current catalog: EMPTY. All 15 hosted
+   previews in films.json belong to the 15 playable features (whose pages
+   carry the full film); no unstreamable film has a verified hosted
+   preview URL (Jesus/Adam/Eve: preview null, no bucket object verified;
+   Mary Magdalene: a local preview master exists on disk but no hosted
+   URL is verified, and no URL is ever constructed). An entry lands here
+   only as { seconds: <confirmed media duration> } beside a non-null
+   preview URL on that film's own record. */
+const PREVIEW_VERIFIED = {
+};
+function previewSecondsLabel(sec) {
+  const s = Math.max(0, Math.round(sec || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+function previewHtml(f) {
+  const v = PREVIEW_VERIFIED[f.slug];
+  if (!v || f.state === 'playable' || !f.preview) return '';
+  return `<div class="fl-preview" data-preview>
+    <div class="fl-eyebrow">16:3 Faith Films · <b>Preview</b></div>
+    <p class="fl-preview-note">A preview — not the full screening.</p>
+    <button class="fl-preview-btn" type="button" data-preview-btn aria-label="Watch the preview of ${esc(f.title)}">▶ WATCH THE PREVIEW · ${previewSecondsLabel(v.seconds)}</button>
+    <video controls preload="none" hidden ${f.poster ? `poster="${esc(f.poster)}"` : ''} aria-label="${esc(f.title)} — preview">
+      <source src="${esc(f.preview)}" type="video/mp4">
+      ${f.captions ? `<track kind="captions" src="${esc(f.captions)}" srclang="en" label="English">` : ''}
+    </video>
+    <p class="fl-preview-note" data-preview-fallback hidden>The preview could not load — the rest of this page still stands.</p>
+  </div>`;
 }
 function creditsHtml() {
   /* Closing statement — approved replacement text (ChatGPT theater
@@ -277,32 +486,43 @@ function renderHub() {
   const slate = shelfOf('in-production');
   const hero = bySlug('jesus') || flagship[0] || null;
   /* Render-time dedupe (theater verdict Q5): collections stay intact;
-     each film renders exactly once on the hub — the hero first, then
-     the Big Three, then the walls — keyed on the film's slug. */
+     each film renders exactly once on the hub — keyed on the film's slug.
+     The Big Three are numbered attractions: 01 = the hero (featured
+     screening), 02 + 03 = the remaining flagship bands. The Gideon
+     premiere band renders OUTSIDE the numbered sequence. */
   const shown = new Set(hero ? [hero.slug] : []);
-  const bigThree = flagship.filter((f) => !shown.has(f.slug));
-  bigThree.forEach((f) => shown.add(f.slug));
+  const bigBands = flagship.filter((f) => !shown.has(f.slug));
+  bigBands.forEach((f) => shown.add(f.slug));
   const feats = features.filter((f) => !shown.has(f.slug));
   feats.forEach((f) => shown.add(f.slug));
   const slateFilms = slate.filter((f) => !shown.has(f.slug));
+  /* NOW SHOWING count — derived at render from distinct publicly playable
+     FULL films (state playable + a stream). Previews, music-video
+     premieres and unavailable features never count. Never hard-coded. */
+  const playableCount = (catalog?.films || []).filter((f) => f.state === 'playable' && f.stream).length;
+  const jumbo = feats[0] || null;
+  const wall = jumbo ? feats.slice(1) : feats;
   rootEl.innerHTML = `<div class="fl-wrap">
     <header class="fl-marquee">
       <div class="fl-bulbs" aria-hidden="true"></div>
       <div class="fl-mark">16:3 Faith</div>
       <h1 class="fl-title">16:3 FAITH <em>FILMS</em></h1>
       <p class="fl-tag">STORIES FOR THE GLORY OF GOD.</p>
+      <p class="fl-marquee-one"><span>WE LEAVE THE 99.</span><span>WE GO GET THE 1.</span></p>
       <div class="fl-bulbs" aria-hidden="true"></div>
     </header>
-    ${heroHtml(hero)}
+    <section aria-label="The Big Three">
+      <div class="fl-shelfhead"><h2>THE BIG THREE</h2><span>Three flagship films from 16:3 Faith.</span></div>
+      ${heroHtml(hero)}
+      ${bigBands.map((f, i) => attractionHtml(f, `0${i + 2}`)).join('')}
+    </section>
     ${PREMIERES.map(premiereHtml).join('')}
-    <section aria-label="The flagship films">
-      <div class="fl-shelfhead"><h2>THE BIG THREE</h2><span>Three flagship films from 16:3 Faith. Coming to the Films page.</span></div>
-      <div class="fl-grid flagship">${bigThree.map(cardHtml).join('')}</div>
-    </section>
     <section aria-label="Now showing">
-      <div class="fl-shelfhead"><h2>NOW SHOWING</h2><span>Watch free. Right here at 16:3 Faith.</span></div>
-      <div class="fl-grid">${feats.map(cardHtml).join('')}</div>
+      <div class="fl-shelfhead"><h2>NOW SHOWING</h2><span>${playableCount} FILMS. ALL FREE. ALL OURS.</span></div>
+      ${jumbo ? jumboHtml(jumbo) : ''}
+      <div class="fl-grid">${wall.map(cardHtml).join('')}</div>
     </section>
+    ${oneHtml()}
     <section aria-label="In production">
       <div class="fl-shelfhead"><h2>IN PRODUCTION</h2><span>The next stories are taking shape.</span></div>
       <div class="fl-grid">${slateFilms.map(cardHtml).join('')}</div>
@@ -332,15 +552,33 @@ function renderFilm(f) {
       <button class="fl-disc" type="button" data-play aria-label="Watch the film">WATCH<br>THE FILM</button>
     </div>` : `
     <div class="fl-frame"><div class="fl-poster fl-litframe" style="aspect-ratio:2/3">${posterHtml(f)}${stateBadge(f)}</div></div>
+    ${f.state === 'coming' ? stateBarHtml() : ''}
+    ${previewHtml(f)}
     ${f.progress ? `<p class="fl-progress">${esc(f.progress)}</p>` : ''}`}
-    <p>${esc(f.logline)}</p>
+    ${sceneArtHtml(f)}
+    <p class="fl-logline">${esc(f.logline)}</p>
     ${f.peopleSlug ? `<p><a class="fl-back" href="#/people/${esc(f.peopleSlug)}">Meet ${esc(f.title.split(' — ')[0])} in the People hall →</a></p>` : ''}
-    <nav class="fl-navrow" aria-label="More films">
-      <a href="#/films/${esc(prev.slug)}">← ${esc(prev.title)}</a>
-      <a href="#/films/${esc(next.slug)}">${esc(next.title)} →</a>
+    <nav class="fl-navcards" aria-label="More films">
+      <a class="fl-navcard prev" href="#/films/${esc(prev.slug)}"><span class="fl-navthumb">${posterHtml(prev)}</span><span><small>← Previous Film</small><b>${esc(prev.title)}</b></span></a>
+      <a class="fl-navcard next" href="#/films/${esc(next.slug)}"><span class="fl-navthumb">${posterHtml(next)}</span><span><small>Next Film →</small><b>${esc(next.title)}</b></span></a>
     </nav>
     ${creditsHtml()}
   </div>`;
+  const pv = rootEl.querySelector('[data-preview]');
+  if (pv) {
+    const pbtn = pv.querySelector('[data-preview-btn]');
+    const pvideo = pv.querySelector('video');
+    const pfallback = pv.querySelector('[data-preview-fallback]');
+    pbtn.addEventListener('click', () => {
+      /* Music yields: every other media element on the page pauses. */
+      document.querySelectorAll('audio,video').forEach((m) => { if (m !== pvideo) { try { m.pause(); } catch {} } });
+      pvideo.hidden = false;
+      pbtn.hidden = true;
+      const played = pvideo.play();
+      if (played && played.catch) played.catch(() => { pfallback.hidden = false; });
+    });
+    pvideo.addEventListener('error', () => { pfallback.hidden = false; }, true);
+  }
   const frame = rootEl.querySelector('[data-frame]');
   if (frame) {
     const video = frame.querySelector('video');
