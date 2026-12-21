@@ -400,6 +400,10 @@ function sceneArtHtml(f) {
    only as { seconds: <confirmed media duration> } beside a non-null
    preview URL on that film's own record. */
 const PREVIEW_VERIFIED = {
+  jesus: { seconds: 90 },
+  adam: { seconds: 90 },
+  eve: { seconds: 90 },
+  'mary-magdalene': { seconds: 90 },
 };
 function previewSecondsLabel(sec) {
   const s = Math.max(0, Math.round(sec || 0));
