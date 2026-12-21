@@ -230,6 +230,8 @@ const ACTS = [
    the same string and must match it byte-for-byte. */
 const PREMIERE_VIDEO_GIDEON_084 = 'https://storage.googleapis.com/faith-films/gideon-vale-war-with-these-strings-music-video.mp4';
 const PREMIERE_VIDEO_JUNE_194 = 'https://storage.googleapis.com/faith-films/june-abernathy-tell-the-children-music-video.mp4';
+const PREMIERE_VIDEO_LEVI_377 = 'https://storage.googleapis.com/faith-films/levi-hart-a-bow-of-steel-music-video.mp4';
+const PREMIERE_VIDEO_MICAH_386 = 'https://storage.googleapis.com/faith-films/micah-sterling-thou-art-there-music-video.mp4';
 
 /* THE RELEASES — states are honest at build time and flip only by a
    landing step, never by implication. */
@@ -1280,6 +1282,7 @@ const RELEASES = [
  art: 'assets/img/label/levi-hart.webp',
  state: 'playable',
  src: 'assets/audio/a-bow-of-steel-163FR-377-v2.mp3',
+ video: PREMIERE_VIDEO_LEVI_377,
  note: 'The opener — the piano attacks from the first bar, no warning: hands trained until the arms bend a bow of steel (Psalm 18:34). Gideon Vale answers the keys with the violin, two weapons in one warfare. The album version — the main take; its other take carries the companion remix album.',
 },
 /* — Track 2 · BANKED 163FR-085, main take (V2) — */
@@ -1502,6 +1505,7 @@ const RELEASES = [
  art: 'assets/img/label/micah-sterling.webp',
  state: 'playable',
  src: 'assets/audio/thou-art-there-163FR-386-v2.mp3',
+ video: PREMIERE_VIDEO_MICAH_386,
  note: 'The opener — if I take the wings of the morning, and dwell in the uttermost parts of the sea, even there shall thy hand lead me (Psalm 139:9–10). Dario Mendoza flies to the edge of the evening in the guest verse and finds the darkness shining like daylight. The album version — the main take; its other take carries the companion remix album.',
 },
 /* — Track 2 · PLACED + BANKED 163FR-037, single master (already in the repo — The One, Volume 2) — */
