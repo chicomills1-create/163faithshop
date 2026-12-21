@@ -204,6 +204,217 @@ async function loadDevotionals() {
   S.dev = d.entries;
   return S.dev;
 }
+
+/* ================= Cinematic Bible layer =================
+   Packet: fresh-build/cinematic-bible/ (READER-DESIGN as amended by the
+   consult VERDICT; CB-01..CB-10 are standing law). The Word stays
+   primary: scenes resolve AFTER the leaves exist, the paginator is
+   never touched, and every failure in this layer degrades toward
+   today's reader — no manifest, no frame, no notice (CB-01).
+   Data: assets/data/read/scenes.json — one record per chapter
+   (key "bookNr-chapter") carrying an ordered scenes array (F-6).
+   A chapter with no record renders exactly as it always has. */
+let sceneMap = null;        /* null = not loaded; {} = loaded empty/failed */
+let scenePromise = null;
+let sceneRoot = null;       /* last desk root, for the load-completion re-sync */
+const sceneState = { key: null, idx: 0, open: false, openMode: null, status: 'still' }; /* status: still | playing | paused | done */
+
+async function loadScenes() {
+  if (sceneMap) return sceneMap;
+  if (!scenePromise) {
+    scenePromise = (async () => {
+      try {
+        const d = await fetchJSON(DATA + 'scenes.json');
+        sceneMap = (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+      } catch { sceneMap = {}; } /* CB-01: silent — the reader is whole without it */
+      if (S && S.desk && sceneRoot && document.contains(sceneRoot)) { renderChapterGrid(sceneRoot); syncSceneFrame(sceneRoot); }
+      return sceneMap;
+    })();
+  }
+  return scenePromise;
+}
+function sceneRecordFor(bookNr, chapter) {
+  if (!sceneMap) return null;
+  const rec = sceneMap[bookNr + '-' + chapter];
+  return (rec && Array.isArray(rec.scenes) && rec.scenes.length) ? rec : null;
+}
+function sceneDurLabel(seconds) {
+  const s = Math.max(0, Math.round(seconds || 0));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function sceneRefEndVerse(ref) {
+  const m = String(ref || '').match(/:(\d+)\s*(?:–\s*(\d+))?\s*$/);
+  return m ? parseInt(m[2] || m[1], 10) : null;
+}
+function sceneRemove(root) {
+  root.querySelectorAll('.fread-scene').forEach((el) => {
+    const v = el.querySelector('video');
+    if (v) { try { v.pause(); } catch { /* noop */ } v.removeAttribute('src'); }
+    el.remove();
+  });
+}
+/* Narration stands the scene down (READER-DESIGN §5): Read Aloud and a
+   playing scene are two postures; the reader picks one at a time. */
+function sceneStandDown(root) {
+  if (!root) return;
+  const el = root.querySelector('.fread-scene');
+  if (!el) return;
+  const v = el.querySelector('video');
+  if (v && !v.paused) { try { v.pause(); } catch { /* noop */ } }
+  if (sceneState.status === 'playing' || sceneState.status === 'paused') {
+    sceneState.status = 'still';
+    if (v) v.hidden = true;
+    const img = el.querySelector('.fread-scene-still');
+    if (img) img.hidden = false;
+    scenePillSync(el);
+  }
+}
+function sceneCurrent(root) {
+  const meta = deskBook();
+  const rec = meta ? sceneRecordFor(meta.nr, S.desk.chapter) : null;
+  if (!rec) return null;
+  return rec.scenes[Math.min(sceneState.idx, rec.scenes.length - 1)] || null;
+}
+function scenePillSync(el) {
+  const pill = el.querySelector('.fread-scene-pill');
+  const sc = sceneCurrent(el);
+  if (!pill || !sc) return;
+  if (sceneState.status === 'playing') { pill.textContent = '❚❚ PAUSE THE SCENE'; pill.removeAttribute('aria-label'); }
+  else if (sceneState.status === 'paused') { pill.textContent = '▶ RESUME THE SCENE'; pill.removeAttribute('aria-label'); }
+  else if (sceneState.status === 'done') { pill.textContent = '↻ REPLAY THE SCENE'; pill.setAttribute('aria-label', 'Watch the scene: ' + sc.title + ', ' + sc.ref + '. Cinematic dramatization.'); }
+  else { pill.textContent = '▶ WATCH THE SCENE'; pill.setAttribute('aria-label', 'Watch the scene: ' + sc.title + ', ' + sc.ref + '. Cinematic dramatization.'); }
+}
+function sceneSettle(el, status) {
+  const v = el.querySelector('video');
+  if (v) { try { v.pause(); } catch { /* noop */ } v.hidden = true; }
+  const img = el.querySelector('.fread-scene-still');
+  if (img) img.hidden = false;
+  sceneState.status = status;
+  scenePillSync(el);
+}
+function scenePlay(root, el) {
+  const n = S && S.narr ? S.narr.state : 'idle';
+  if (n === 'starting' || n === 'speaking' || n === 'paused') { toast(root, 'The scene waits while the Word is read aloud.'); return; }
+  const sc = sceneCurrent(el);
+  const v = el.querySelector('video');
+  const img = el.querySelector('.fread-scene-still');
+  if (!sc || !sc.clip || !v) return;
+  if (!v.getAttribute('src')) v.src = sc.clip; /* preload="none": bytes move only on invocation */
+  if (img) img.hidden = true;
+  v.hidden = false;
+  const key = sceneState.key;
+  const p = v.play();
+  if (p && p.catch) p.catch(() => { if (document.contains(el) && sceneState.key === key) sceneSettle(el, 'still'); });
+  sceneState.status = 'playing';
+  scenePillSync(el);
+}
+function buildSceneFrame(root, rec, meta, openHere) {
+  const d = S.desk;
+  const sc = rec.scenes[Math.min(sceneState.idx, rec.scenes.length - 1)];
+  const el = document.createElement('div');
+  el.className = 'fread-scene' + (openHere ? ' is-stage' : ' is-invite');
+  el.setAttribute('data-scene-key', meta.nr + '-' + d.chapter);
+  const head = document.createElement('div'); head.className = 'fread-scene-head';
+  const eyebrow = document.createElement('span'); eyebrow.className = 'fread-scene-eyebrow';
+  eyebrow.textContent = 'THE WORD IN MOTION · CINEMATIC DRAMATIZATION';
+  const chap = document.createElement('span'); chap.className = 'fread-scene-chapter';
+  chap.textContent = (meta.name || d.book).toUpperCase() + ' ' + d.chapter + ' · CINEMATIC DRAMATIZATION';
+  head.append(eyebrow, chap);
+  const plate = document.createElement('div'); plate.className = 'fread-scene-plate';
+  const img = document.createElement('img');
+  img.className = 'fread-scene-still'; img.src = sc.still; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+  const vid = document.createElement('video');
+  vid.className = 'fread-scene-video'; vid.playsInline = true; vid.preload = 'none';
+  vid.setAttribute('aria-hidden', 'true'); vid.hidden = true;
+  plate.append(img, vid);
+  const billing = document.createElement('p'); billing.className = 'fread-scene-billing';
+  const t = document.createElement('span'); t.className = 'fread-scene-title'; t.textContent = sc.title;
+  const r = document.createElement('span'); r.className = 'fread-scene-ref';
+  r.textContent = sc.ref + ' · ' + sceneDurLabel(sc.seconds);
+  billing.append(t, r);
+  el.append(head, plate, billing);
+  if (rec.scenes.length > 1) {
+    const sel = document.createElement('div'); sel.className = 'fread-scene-selector';
+    rec.scenes.forEach((s2, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fread-scene-sel' + (i === sceneState.idx ? ' is-active' : '');
+      b.textContent = s2.title;
+      b.addEventListener('click', () => { sceneState.idx = i; sceneState.status = 'still'; syncSceneFrame(root); });
+      sel.append(b);
+    });
+    el.append(sel);
+  }
+  const pill = document.createElement('button');
+  pill.type = 'button'; pill.className = 'fread-scene-pill';
+  el.append(pill);
+  scenePillSync(el);
+  const key = sceneState.key;
+  vid.addEventListener('ended', () => { if (document.contains(el) && sceneState.key === key) sceneSettle(el, 'done'); });
+  vid.addEventListener('error', () => { if (document.contains(el) && sceneState.key === key) sceneSettle(el, 'still'); });
+  plate.addEventListener('click', () => {
+    if (el.classList.contains('is-invite')) { sceneState.open = true; sceneState.openMode = S.desk.mode; syncSceneFrame(root); return; }
+    if (sceneState.status === 'playing') { vid.pause(); sceneState.status = 'paused'; scenePillSync(el); }
+    else scenePlay(root, el);
+  });
+  pill.addEventListener('click', () => {
+    if (el.classList.contains('is-invite')) { sceneState.open = true; sceneState.openMode = S.desk.mode; syncSceneFrame(root); return; }
+    if (sceneState.status === 'playing') { vid.pause(); sceneState.status = 'paused'; scenePillSync(el); }
+    else if (sceneState.status === 'paused') {
+      const n = S && S.narr ? S.narr.state : 'idle';
+      if (n === 'starting' || n === 'speaking' || n === 'paused') { toast(root, 'The scene waits while the Word is read aloud.'); return; }
+      vid.hidden = false; img.hidden = true;
+      const p = vid.play(); if (p && p.catch) p.catch(() => sceneSettle(el, 'still'));
+      sceneState.status = 'playing'; scenePillSync(el);
+    }
+    else scenePlay(root, el);
+  });
+  return el;
+}
+/* The one sync point (READER-DESIGN §9, I-2): called at the tail of
+   renderLeaves (every leaf render passes through it — chapter loads,
+   leaf turns, focus jumps), at the tail of renderScrollVerses, and on
+   the renderSpread early-return paths. Placement law (F-2): book mode
+   carries the stage as independent chrome BEFORE the open book, only
+   while the first leaf pair is showing; scroll mode carries the
+   compact invitation after the opening passage (F-5); the expanded
+   (focus) column carries nothing, ever. No record -> nothing. */
+function syncSceneFrame(root) {
+  if (!root || !S || !S.desk) return;
+  sceneRoot = root;
+  loadScenes();
+  const d = S.desk;
+  const meta = deskBook();
+  const rec = meta ? sceneRecordFor(meta.nr, d.chapter) : null;
+  if (!rec || d.loadError || !d.verses || !d.verses.length) { sceneRemove(root); return; }
+  const key = meta.nr + '-' + d.chapter;
+  if (sceneState.key !== key) { sceneState.key = key; sceneState.idx = 0; sceneState.open = false; sceneState.openMode = null; sceneState.status = 'still'; }
+  if (d.mode === 'scroll') {
+    const col = root.querySelector('#fread-scroll-verses');
+    if (!col) { sceneRemove(root); return; }
+    sceneRemove(root);
+    /* Scroll's resting form is the invitation (F-5); an expansion made
+       in scroll survives scroll re-renders, an expansion made in book
+       mode does not leak into scroll. */
+    const el = buildSceneFrame(root, rec, meta, sceneState.open && sceneState.openMode === 'scroll');
+    const endV = sceneRefEndVerse(rec.scenes[0].ref);
+    const verses = [...col.querySelectorAll('.fread-verse')];
+    let anchor = endV ? verses.find((v) => parseInt(v.dataset.num, 10) === endV) : null;
+    if (!anchor) anchor = verses[Math.min(4, verses.length - 1)] || null;
+    if (anchor && anchor.nextSibling) col.insertBefore(el, anchor.nextSibling);
+    else col.append(el);
+    return;
+  }
+  const bookEl = root.querySelector('#fread-open-book');
+  if (!bookEl || !bookEl.parentNode) { sceneRemove(root); return; }
+  if (bookEl.classList.contains('is-expanded')) { sceneRemove(root); return; }
+  if (d.leaf > 0) { sceneRemove(root); return; }
+  sceneRemove(root);
+  const wide = !window.matchMedia('(max-width: 720px)').matches;
+  const el = buildSceneFrame(root, rec, meta, wide || (sceneState.open && sceneState.openMode === 'book')); /* desktop book: the stage itself (F-2) */
+  bookEl.parentNode.insertBefore(el, bookEl);
+}
+
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 function publishedDev() { return (S.dev || []).filter((e) => e.date <= todayISO()).slice().sort((a, b) => (a.date < b.date ? 1 : -1)); }
 function todaysEntry() { const p = publishedDev(); return p[0] || null; } // exact-date match else latest prior — production lookup logic
@@ -437,6 +648,33 @@ const STYLE = `<style>
 /* The data-state label's failure face: an explicit retry, never a
    CONNECTING… that lingers after the load has already failed. */
 #fread-data-state.is-retry{cursor:pointer;color:#e5b974;text-decoration:underline;text-underline-offset:3px}
+
+/* Cinematic Bible layer — the lit frame is the Films wall's .fl-sheet
+   treatment transplanted (READER-DESIGN §2): 10px padding, the dark
+   gold gradient, 1px gold border, outer glow + inset top light. The
+   stage is independent chrome: it never enters the measured leaf. */
+.fread-scene{margin:0 0 14px;padding:10px;background:linear-gradient(180deg,#1a1408,#0d0b06);border:1px solid rgba(212,167,44,.55);border-radius:6px;box-shadow:0 0 24px rgba(212,167,44,.16),inset 0 1px 0 rgba(255,223,145,.22);animation:fread-scene-in 2.4s ease both}
+@keyframes fread-scene-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.fread-scene{animation:none}}
+.fread-scene-head{display:flex;flex-direction:column;gap:2px;margin:2px 2px 8px}
+.fread-scene-eyebrow{color:var(--fr-gold);font:900 9px var(--fr-sans);letter-spacing:2.6px}
+.fread-scene-chapter{color:var(--fr-cream);font:700 13px var(--fr-serif);letter-spacing:1.2px}
+.fread-scene.is-invite .fread-scene-chapter{display:none}
+.fread-scene-plate{position:relative;aspect-ratio:16/9;background:#000;border-radius:3px;overflow:hidden;cursor:pointer}
+.fread-scene-still,.fread-scene-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fread-scene-video[hidden],.fread-scene-still[hidden]{display:none}
+.fread-scene.is-invite .fread-scene-plate{aspect-ratio:auto;height:74px}
+.fread-scene-billing{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:9px 2px 0}
+.fread-scene-title{font:700 15px var(--fr-serif);color:var(--fr-cream)}
+.fread-scene-ref{font:900 10px var(--fr-sans);letter-spacing:1.6px;color:var(--fr-gold);text-transform:uppercase}
+.fread-scene-selector{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px 0}
+.fread-scene.is-invite .fread-scene-selector{display:none}
+.fread-scene-sel{background:transparent;border:1px solid rgba(212,167,44,.35);border-radius:4px;color:#b5ab99;font:800 10px var(--fr-sans);letter-spacing:.8px;padding:7px 10px;cursor:pointer}
+.fread-scene-sel.is-active{border-color:var(--fr-gold);color:var(--fr-gold-pale)}
+.fread-scene-pill{display:block;width:100%;min-height:44px;margin-top:10px;border:none;border-radius:4px;background:linear-gradient(115deg,#fce38a,#d7a93e);color:#171006;font:1000 12px var(--fr-sans);letter-spacing:1.1px;padding:12px 16px;cursor:pointer}
+.fread-scene-pill:hover{background:#ffe7a3}
+#fread-scroll-verses .fread-scene{margin:14px 0}
+.fread-ch-btn .fread-ch-star{color:var(--fr-gold);font-size:9px;margin-left:3px;vertical-align:super}
 </style>`;
 
 
@@ -835,6 +1073,7 @@ function renderLeaves(root) {
   const first = d.leaves[start];
   if (first && first.nums && first.nums.length) d.leafVerse = first.nums[0];
   book.classList.toggle('has-grown', !!((first && first.grow) || (per === 2 && d.leaves[start + 1] && d.leaves[start + 1].grow)));
+  syncSceneFrame(root);
 }
 
 /* FOCUS (is-expanded) keeps its pre-revamp meaning — one unpaginated
@@ -866,6 +1105,7 @@ function renderScrollVerses(root) {
   col.innerHTML = '';
   if (d.loadError) {
     fillerPage(col, '✝', 'Bible service unavailable', 'The live chapter could not be loaded. Nothing was substituted — this reader only ever shows the verified King James text.');
+    syncSceneFrame(root);
     return;
   }
   col.append(d.chapter === 1 ? buildChapterOpeningHead() : buildLeafHead());
@@ -881,6 +1121,7 @@ function renderScrollVerses(root) {
      silently drop the spoken verse's highlight mid-narration.
      Re-apply it (no follow — the reader's scroll is never fought). */
   if (d.narrVerse) markNarrationVerse(root, d.narrVerse, false);
+  syncSceneFrame(root);
 }
 
 function scrollAnchorVerse(root) {
@@ -999,6 +1240,15 @@ function renderChapterGrid(root) {
       b.type = 'button';
       b.className = 'fread-ch-btn' + (n === S.desk.chapter ? ' is-active' : '');
       b.textContent = String(n);
+      const scRec = sceneRecordFor(meta.nr, n);
+      if (scRec) {
+        b.classList.add('has-scene');
+        const star = document.createElement('span');
+        star.className = 'fread-ch-star'; star.setAttribute('aria-hidden', 'true'); star.textContent = '✦';
+        b.append(star);
+        const playable = scRec.scenes.filter((s) => s.clip).length;
+        b.setAttribute('aria-label', meta.name + ', chapter ' + n + '. ' + (playable === 0 ? 'Related feature film available.' : (scRec.scenes.length > 1 ? scRec.scenes.length + ' cinematic scenes available.' : 'Cinematic scene available.')));
+      }
       b.addEventListener('click', () => { closeDrawers(root); selectDeskChapter(root, S.desk.book, n, { scroll: true }); });
       row.append(b);
     }
@@ -1175,11 +1425,13 @@ async function renderSpread(root) {
     if (sc0) sc0.hidden = true;
     if (L) fillerPage(L, '✝', 'Bible service unavailable', 'The live chapter could not be loaded. Please try again.');
     if (R) fillerPage(R, '✝', 'Nothing was substituted.', 'This reader only ever shows the verified King James text — never a fill-in, never another translation standing in its place.');
+    syncSceneFrame(root);
     return;
   }
   if (!d.verses.length) {
     if (L) fillerPage(L, '✦', 'Opening the book…', 'Loading the chapter from the Bible service.');
     if (R) R.innerHTML = '';
+    syncSceneFrame(root);
     return;
   }
   if (d.mode === 'scroll') { renderScrollVerses(root); return; }
@@ -1188,6 +1440,7 @@ async function renderSpread(root) {
   book.hidden = false;
   if (book.classList.contains('is-expanded')) {
     renderExpanded(root);
+    syncSceneFrame(root);
     /* Repair: the expanded column is rebuilt whole, so a font resize
        would lose the reader's place. Put the anchor verse back in
        view — the same retention the leaf path gets from the anchor
@@ -1337,6 +1590,7 @@ function syncSpeechBtn(root) {
   b.innerHTML = active ? '■ &nbsp; STOP AUDIO' : '◉ &nbsp; READ ALOUD — DEVICE VOICE';
 }
 function toggleSpeech(root) {
+  sceneStandDown(root);
   const d = S.desk;
   if (!d.verses.length) { toast(root, 'Load a passage before using Read Aloud.'); return; }
   if (!('speechSynthesis' in window)) { toast(root, 'Read Aloud is not supported in this browser.'); return; }

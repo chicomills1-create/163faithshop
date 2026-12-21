@@ -1,0 +1,13 @@
+{
+  "1-1": {
+    "scenes": [
+      { "slug": "adam", "title": "Let There Be Light", "ref": "Genesis 1:2–5", "still": "assets/img/read/scenes/genesis-1-let-there-be-light.webp", "clip": "assets/video/read/scenes/genesis-1-let-there-be-light.mp4", "seconds": 10 },
+      { "slug": "adam", "title": "The Waters Gathered", "ref": "Genesis 1:9–10", "still": "assets/img/read/scenes/genesis-1-the-waters-gathered.webp", "clip": "assets/video/read/scenes/genesis-1-the-waters-gathered.mp4", "seconds": 10 },
+      { "slug": "adam", "title": "The Green Earth", "ref": "Genesis 1:11–13", "still": "assets/img/read/scenes/genesis-1-the-green-earth.webp", "clip": "assets/video/read/scenes/genesis-1-the-green-earth.mp4", "seconds": 10 },
+      { "slug": "adam", "title": "Lights in the Firmament", "ref": "Genesis 1:14–19", "still": "assets/img/read/scenes/genesis-1-lights-in-the-firmament.webp", "clip": "assets/video/read/scenes/genesis-1-lights-in-the-firmament.mp4", "seconds": 10 },
+      { "slug": "adam", "title": "The Waters Bring Forth", "ref": "Genesis 1:20–23", "still": "assets/img/read/scenes/genesis-1-the-waters-bring-forth.webp", "clip": "assets/video/read/scenes/genesis-1-the-waters-bring-forth.mp4", "seconds": 10 },
+      { "slug": "adam", "title": "Beasts of the Earth", "ref": "Genesis 1:24–25", "still": "assets/img/read/scenes/genesis-1-beasts-of-the-earth.webp", "clip": "assets/video/read/scenes/genesis-1-beasts-of-the-earth.mp4", "seconds": 10 },
+      { "slug": "adam", "title": "It Was Very Good", "ref": "Genesis 1:31", "still": "assets/img/read/scenes/genesis-1-it-was-very-good.webp", "clip": "assets/video/read/scenes/genesis-1-it-was-very-good.mp4", "seconds": 10 }
+    ]
+  }
+}
