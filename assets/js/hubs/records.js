@@ -6915,6 +6915,7 @@ function wireProducers(root) {
 
 const LIVING_CINE_APPROVED = new Set([
   'abigail-tembo',
+  'alondra-solana',
   'amara-grace',
   'anouk-de-vries',
   'asa-lindqvist',
@@ -6955,6 +6956,7 @@ const LIVING_CINE_APPROVED = new Set([
   'jamal-adebowale',
   'jonah-pierce',
   'jubal-banks',
+  'june-abernathy',
   'juniper-faye',
   'khadijah-jalloh',
   'leo-mia-andersen',
