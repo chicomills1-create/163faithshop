@@ -1794,11 +1794,11 @@ async function navigate(name) {
      surface of this house. Every #/listen route (hub, doors, artist
      pages; routeFromHash keeps only the first segment) -> records. */
   if (name === 'listen') name = 'records';
-  if (name === 'watch') { /* retired door — every old link lands on the house Films section */ const rest = window.location.hash.slice('#/watch'.length); history.replaceState(null, '', '#/films' + (rest && rest.startsWith('/') ? rest : '')); name = 'films'; } if (![...HUB_ORDER, 'home', 'people', 'pastor', 'signin', 'join', 'records'].includes(name)) name = 'home';
+  if (name === 'watch') { /* retired door — every old link lands on the house Films section */ const rest = window.location.hash.slice('#/watch'.length); history.replaceState(null, '', '#/films' + (rest && rest.startsWith('/') ? rest : '')); name = 'films'; } if (![...HUB_ORDER, 'home', 'people', 'pastor', 'signin', 'join', 'records', 'settings', 'privacy', 'moderation'].includes(name)) name = 'home';
   root.classList.remove('hub-wide');
   const from = currentHub;
   /* The account page is a desk, not a chapter: no page-turn plane. */
-  if (name === 'signin' || name === 'join') PageTurn.cancel();
+  if (name === 'signin' || name === 'join' || name === 'settings' || name === 'privacy' || name === 'moderation') PageTurn.cancel();
   else PageTurn.begin(name, from);
   const seq = ++navSeq;
   const mod = await loadHub(name);
@@ -1967,7 +1967,7 @@ const Auth = {
   takeReturn() {
     let path = null;
     try { path = sessionStorage.getItem(this.returnKey); sessionStorage.removeItem(this.returnKey); } catch { /* noop */ }
-    if (!path || !/^\/(home|watch|listen|read|pray|community|give|shop|people|pastor)(\/|$)/.test(path)) path = '/home';
+    if (!path || !/^\/(home|watch|listen|read|pray|community|give|shop|people|pastor|settings|privacy|moderation)(\/|$)/.test(path)) path = '/home';
     return `#${path}`;
   },
 
@@ -2143,6 +2143,7 @@ const Auth = {
     const was = !!this.lastUserId;
     this.lastUserId = id;
     window.dispatchEvent(new CustomEvent('faithauth', { detail: { signedIn: !!id } }));
+    this.refreshDeletionStatus();
     if (id && !was) {
       this.closeOverlay();
       let justJoined = false;
@@ -2152,6 +2153,26 @@ const Auth = {
     } else if (!id && was) {
       if (currentHub) navigate(currentHub);
     }
+  },
+
+  /* CURE BUILD (2026-12-20): the deletion-status probe. GET
+     /compliance/delete/status already carries { scheduled,
+     deletionDate, daysLeft }; the answer is stashed on
+     window.FaithDeletion so the community hub can pause posting for
+     a pending-deletion account (the verdict's lifecycle rule) and
+     Settings can open on the truth. Fail-soft by design: an
+     unanswered probe leaves FaithDeletion null — no suspension is
+     ever faked from a guess; the server enforces the pause itself. */
+  deletionStatus: undefined,
+  async refreshDeletionStatus() {
+    if (!this.signedIn()) { this.deletionStatus = null; window.FaithDeletion = null; return; }
+    try {
+      const res = await this.apiFetch(`${this.API}/api/compliance/delete/status`);
+      if (!res.ok) { this.deletionStatus = null; window.FaithDeletion = null; return; }
+      const j = await res.json().catch(() => null);
+      this.deletionStatus = j || null;
+      window.FaithDeletion = this.deletionStatus;
+    } catch { this.deletionStatus = null; window.FaithDeletion = null; }
   },
 
   load() {
@@ -2208,6 +2229,114 @@ document.addEventListener('keydown', (e) => {
 window.FaithAuth = Auth;
 window.FaithTerms = () => Auth.openTerms();
 Auth.load();
+
+/* ================= CURE BUILD (2026-12-20) — HOUSE RULES, ONE SOURCE ====
+   The community standard lives HERE, once (ChatGPT verdict Q-E: the
+   same rules in the lobby, the membership gate, Settings, and the
+   footer). window.FaithHouseRules is the data; window.FaithRules
+   renders it. The membership gate's overlay body is rebuilt from
+   this source at boot, so the text a member accepts is the text
+   every surface shows — the server records the acceptance version
+   (POST /api/terms/acceptance); the API lane keeps its terms
+   version in step with HOUSE_RULES.version (DOOR-MANIFEST). */
+const HOUSE_RULES = {
+  version: '2026-12-20',
+  title: 'ONE HOUSE. ONE STANDARD.',
+  lead: 'Speak life. Come as you are. Treat every person here with dignity.',
+  zero: 'We have zero tolerance for abusive or exploitative behavior.',
+  rules: [
+    'No harassment, bullying, hate or discrimination.',
+    'No threats, intimidation or encouragement of violence or self-harm.',
+    'No sexually explicit or exploitative material.',
+    'No abuse or exploitation of children.',
+    'No spam, scams, impersonation or deceptive activity.',
+    "No sharing another person's private information without permission.",
+    'No targeting someone because of their beliefs, doubts or personal circumstances.',
+  ],
+  freedom: 'You may disagree. You may ask difficult questions. You may come here carrying something heavy. You may never use this house to harm somebody else.',
+  enforcement: 'Content that violates these rules may be removed. Accounts may be restricted or permanently removed.',
+  tools: 'Use Report to bring a concern to our team. Use Block to protect your personal boundaries.',
+  contact: 'hello@163faith.com',
+  entity: '16:3 Faith LLC',
+};
+const rulesEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function houseRulesHtml() {
+  return `<h2 class="terms-h">One house. <span>One standard.</span></h2>
+    <p class="terms-p">${rulesEsc(HOUSE_RULES.lead)}</p>
+    <p class="terms-p">${rulesEsc(HOUSE_RULES.zero)}</p>
+    <ul class="terms-list">${HOUSE_RULES.rules.map((r) => `<li>${rulesEsc(r)}</li>`).join('')}</ul>
+    <p class="terms-p">${rulesEsc(HOUSE_RULES.freedom)}</p>
+    <p class="terms-p">${rulesEsc(HOUSE_RULES.enforcement)}</p>
+    <p class="terms-p">${rulesEsc(HOUSE_RULES.tools)}</p>
+    <p class="terms-p">Community safety contact — <a href="mailto:${rulesEsc(HOUSE_RULES.contact)}">${rulesEsc(HOUSE_RULES.contact)}</a><br>${rulesEsc(HOUSE_RULES.entity)}</p>`;
+}
+let rulesOverlayNode = null;
+function openHouseRules() {
+  if (!rulesOverlayNode) {
+    const d = document.createElement('div');
+    d.id = 'rules-overlay'; d.hidden = true;
+    d.innerHTML = `<div class="auth-scrim" data-rules-close></div>
+      <div class="auth-card terms-card" role="dialog" aria-modal="true" aria-label="Community rules">
+        <div class="auth-brand">16:3 <b>FAITH</b></div>
+        <div data-rules-body></div>
+        <div class="terms-bar"><button type="button" class="acct-btn gold" data-rules-close>CLOSE</button></div>
+      </div>`;
+    d.querySelector('[data-rules-body]').innerHTML = houseRulesHtml();
+    d.querySelectorAll('[data-rules-close]').forEach((n) => n.addEventListener('click', () => { d.hidden = true; }));
+    document.body.appendChild(d);
+    rulesOverlayNode = d;
+  }
+  rulesOverlayNode.hidden = false;
+}
+window.FaithHouseRules = HOUSE_RULES;
+window.FaithRules = { version: HOUSE_RULES.version, data: HOUSE_RULES, html: houseRulesHtml, open: openHouseRules };
+
+/* Boot furniture for the cure build — every piece fail-soft: a
+   failure here never takes the shell down with it. */
+try {
+  /* The gate speaks the canonical standard: rebuild the terms
+     overlay's standard (heading + intro + list) from HOUSE_RULES,
+     keeping the overlay's own status line and accept/later bar. */
+  const termsCard = document.querySelector('#terms-overlay .terms-card');
+  if (termsCard) {
+    const statusEl = termsCard.querySelector('#terms-status');
+    const holder = document.createElement('div');
+    holder.innerHTML = houseRulesHtml();
+    termsCard.querySelectorAll('.terms-h, .terms-p, .terms-list').forEach((n) => n.remove());
+    termsCard.insertBefore(holder, statusEl || termsCard.querySelector('.terms-bar'));
+  }
+  /* The shell footer — Privacy beside Rules, per the verdict: the
+     policy is one tap from every surface, and the rules stand
+     beside it. Injected (not baked) so this packet touches no
+     index.html region another packet owns. */
+  if (!document.querySelector('.house-footer')) {
+    const f = document.createElement('footer');
+    f.className = 'house-footer';
+    f.innerHTML = `<span class="hf-brand">16:3 FAITH LLC</span>
+      <a href="#/privacy">Privacy Policy</a>
+      <button type="button" class="hf-rules" data-footer-rules>Community Rules</button>
+      <a href="mailto:hello@163faith.com">Safety contact</a>`;
+    f.querySelector('[data-footer-rules]')?.addEventListener('click', () => openHouseRules());
+    document.body.appendChild(f);
+  }
+  /* The account chrome leads somewhere now: name / initials /
+     avatar open Settings (the sign-out button keeps its own job). */
+  const memberChrome = document.getElementById('acct-member');
+  if (memberChrome) {
+    memberChrome.addEventListener('click', (e) => {
+      if (memberChrome.hidden) return;
+      if (e.target?.closest?.('#btn-signout')) return;
+      if (e.target?.closest?.('#acct-name, #acct-initials, #acct-avatar')) location.hash = '#/settings';
+    });
+    memberChrome.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target?.closest?.('#acct-name, #acct-initials')) { e.preventDefault(); location.hash = '#/settings'; }
+    });
+    const nm = document.getElementById('acct-name');
+    if (nm) { nm.setAttribute('role', 'link'); nm.setAttribute('tabindex', '0'); nm.title = 'Your settings'; }
+    const ini = document.getElementById('acct-initials');
+    if (ini) { ini.setAttribute('role', 'link'); ini.setAttribute('tabindex', '0'); ini.title = 'Your settings'; }
+  }
+} catch { /* fail-soft: the shell stands without the new furniture */ }
 
 
 
