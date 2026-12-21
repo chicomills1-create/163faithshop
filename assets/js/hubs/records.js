@@ -3948,7 +3948,7 @@ const CSS = `
 /* ——— RELEASE cards ——— */
 .rec-rel{display:grid;grid-template-columns:104px 1fr;gap:16px;border:1px solid var(--line);border-radius:18px;background:var(--coal);padding:16px;margin-top:14px}
 @media(min-width:760px){.rec-rel{grid-template-columns:150px 1fr;padding:20px}}
-.rec-rel img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;border:1px solid rgba(212,175,55,.4)}
+.rec-rel img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;object-position:50% 30%;border:1px solid rgba(212,175,55,.4)}
 .rec-rel .t{font-family:var(--serif);font-size:clamp(21px,4.4vw,28px);color:var(--bone);line-height:1.15}
 .rec-rel .a{color:var(--bone);opacity:.85;font-size:14.5px;margin-top:3px}
 .rec-rel .k{color:var(--mute);font-size:12.5px;margin-top:2px}
@@ -4191,7 +4191,7 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 @media(min-width:760px){.rec-wall-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media(min-width:1100px){.rec-wall-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .rec-wall-card{border:1px solid var(--gold-dim);border-radius:18px;background:linear-gradient(150deg,#141003,#070707 70%);padding:12px;cursor:pointer;min-width:0}
-.rec-wall-card img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;border:1px solid rgba(212,175,55,.4);display:block}
+.rec-wall-card img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;object-position:50% 30%;border:1px solid rgba(212,175,55,.4);display:block}
 .rec-wall-name{font-family:var(--loud);text-transform:uppercase;font-size:clamp(17px,4.6vw,22px);line-height:1.05;color:var(--bone);margin-top:12px}
 .rec-wall-card .t{font-family:var(--serif);font-size:clamp(17px,4vw,21px);color:var(--bone);line-height:1.2;margin-top:6px}
 .rec-wall-card .a{color:var(--mute);font-size:12.5px;margin-top:4px;line-height:1.45}
@@ -4205,7 +4205,7 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 .rec-nr-edition span{color:var(--gold)}
 .rec-nr-edition:hover{background:var(--gold);color:#0a0a0a}
 .rec-nr-edition:hover span{color:#0a0a0a}
-.rec-alb-card img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;border:1px solid rgba(212,175,55,.4)}
+.rec-alb-card img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;object-position:50% 30%;border:1px solid rgba(212,175,55,.4)}
 .rec-alb-card .t{font-family:var(--serif);font-size:clamp(21px,4.4vw,28px);color:var(--bone);line-height:1.15}
 .rec-alb-card .a{color:var(--mute);font-size:14px;margin-top:4px;line-height:1.5}
 .rec-alb-card-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px}
@@ -4342,7 +4342,34 @@ function heroHtml() {
    'rec-voice--wide' on a duo member, 'rec-duo--wide' on the duo band).
    Absent fields render exactly as before. */
 function frameClass(x) { return x && x.artClass ? ` ${esc(x.artClass)}` : ''; }
+/* PORTRAIT FOCUS (2026-12-20): every artist/member/producer record in
+   label-artists.json carries a measured focus point (focus: "PX% PY%",
+   the face's position in its portrait file). Surfaces whose render
+   object carries no focus of its own -- RELEASES rows, ACTS members,
+   album covers that ARE portrait files -- resolve the focus of the
+   record that owns the portrait file, so every cropped portrait
+   renders on its face instead of the bare CSS default. */
+let _artFocusMap = null;
+function artFocusRecord(path) {
+  if (!path || !pagesDoc) return null;
+  if (!_artFocusMap) {
+    if (!pagesDoc.artists || !pagesDoc.artists.length) return null;
+    _artFocusMap = new Map();
+    const put = (rec) => { if (rec && rec.portrait && !_artFocusMap.has(rec.portrait)) _artFocusMap.set(rec.portrait, rec); };
+    for (const a of pagesDoc.artists) { put(a); for (const m of a.members || []) put(m); }
+    for (const p of pagesDoc.producers || []) put(p);
+  }
+  return _artFocusMap.get(path) || null;
+}
+function artFocusStyle(path) {
+  const rec = artFocusRecord(path);
+  return rec ? frameStyle(rec) : '';
+}
 function frameStyle(x) {
+  if (x && !x.focus && !x.focusX) {
+    const owner = artFocusRecord(x.portrait || x.art);
+    if (owner && owner !== x) return frameStyle(owner);
+  }
   if (!x || (!x.focus && !x.focusX)) return '';
   let px = x.focusX || '50%';
   let py = '50%';
@@ -4508,7 +4535,7 @@ function soundCardHtml(g, i) {
     : (count ? 'Explore the sound <b>\u2197</b>' : 'Bring us this sound <b>\u2197</b>');
   return `
     <button type="button" class="rec-scard" data-genre-card="${i}" aria-pressed="${i === 0}" aria-label="Explore ${esc(g.n)}${count ? ` \u2014 ${count} artists on the roster` : ' \u2014 an open lane'}">
-      <img loading="lazy" src="${esc(g.art || '')}" alt="" onerror="this.remove()">
+      <img loading="lazy" src="${esc(g.art || '')}" alt=""${artFocusStyle(g.art || '')} onerror="this.remove()">
       <span class="shade"></span>
       <span class="num">SOUND ${String(i + 1).padStart(2, '0')}</span>
       ${chip}
@@ -5070,7 +5097,7 @@ function albumCardHtml(album) {
   const first = rows.length ? rows[0].rel : null;
   return `
   <article class="rec-alb-card reveal" data-album-page="${esc(album.slug)}" role="link" tabindex="0" aria-label="Open ${esc(album.title)} — its page">
-    <img loading="lazy" src="${esc(album.cover)}" alt="" onerror="this.remove()">
+    <img loading="lazy" src="${esc(album.cover)}" alt=""${artFocusStyle(album.cover)} onerror="this.remove()">
     <div>
       <div class="t">${esc(album.title)}</div>${album.classification ? `<div class="rec-alb-class">${esc(album.classification)}</div>` : ''}
       <div class="a">${esc(album.hubLine)}</div>
@@ -5237,7 +5264,7 @@ function wallArtistCardHtml(g) {
   const line = wallCountLine(g);
   return `
   <article class="rec-wall-card reveal" data-artist-page="${esc(g.slug)}" data-wall-artist="${esc(g.slug)}" role="link" tabindex="0" aria-label="Open ${esc(name)} — their page">
-    <img loading="lazy" src="${esc(a.cover)}" alt="" onerror="this.remove()">
+    <img loading="lazy" src="${esc(a.cover)}" alt=""${artFocusStyle(a.cover)} onerror="this.remove()">
     <div class="rec-wall-body">
       <div class="rec-wall-name">${esc(name)}</div>
       <div class="t">${esc(a.name || a.title)}</div>
@@ -5258,7 +5285,7 @@ function wallFamilyCardHtml(card) {
   const line = wallFamilyLineParts(card.fam).join(' \u00b7 ');
   return `
   <article class="rec-wall-card reveal" data-album-page="${esc(a.slug)}" data-wall-family="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.title)} — its page">
-    <img loading="lazy" src="${esc(a.cover)}" alt="" onerror="this.remove()">
+    <img loading="lazy" src="${esc(a.cover)}" alt=""${artFocusStyle(a.cover)} onerror="this.remove()">
     <div class="rec-wall-body">
       <div class="t">${esc(a.title)}</div>
       <div class="a">${esc(a.hubLine)}</div>
@@ -5532,7 +5559,7 @@ function nrAlbumCardHtml(unit, meta) {
   const target = nrPlayTarget(unit);
   return `
   <article class="rec-alb-card rec-nr-card reveal" data-album-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.title)} — its page">
-    <img loading="lazy" src="${esc(a.cover)}" alt="" onerror="this.remove()">
+    <img loading="lazy" src="${esc(a.cover)}" alt=""${artFocusStyle(a.cover)} onerror="this.remove()">
     <div>
       <div class="t">${esc(a.title)}</div>
       <div class="a">${esc(a.hubLine)}</div>
@@ -5550,7 +5577,7 @@ function nrAlbumCardHtml(unit, meta) {
 function nrDebutCardHtml(artist, rel) {
   return `
   <article class="rec-alb-card rec-nr-card rec-nr-debut reveal" data-artist-page="${esc(artist.slug)}" role="link" tabindex="0" aria-label="Open ${esc(artist.name)} — their page">
-    <img loading="lazy" src="${esc(rel.art || artist.portrait || '')}" alt="" onerror="this.remove()">
+    <img loading="lazy" src="${esc(rel.art || artist.portrait || '')}" alt=""${artFocusStyle(rel.art || artist.portrait || '')} onerror="this.remove()">
     <div>
       <div class="t">${esc(rel.title)}${rel.catalog ? `<span class="rec-cat">${esc(rel.catalog)}</span>` : ''}</div>
       <div class="a">${esc(rel.billing || artist.name)}</div>
@@ -6655,7 +6682,7 @@ const pbdPage = (slug) => (pagesDoc && pagesDoc.artists ? pagesDoc.artists.find(
 function pbdAlbumLine(a) {
   const remix = pbdAlbum(a.slug + '-remix');
   return `<li class="rec-pbd-work rec-pbd-album">
-      <img class="rec-pbd-art" src="${esc(a.art)}" alt="" loading="lazy">
+      <img class="rec-pbd-art" src="${esc(a.art)}"${artFocusStyle(a.art)} alt="" loading="lazy">
       <span class="rec-pbd-workmain"><button type="button" class="rec-pbd-link" data-pbd-go="#/records/${esc(a.slug)}">${esc(a.title)}</button>${remix && !remix.hideFromListings ? '<span class="rec-pbd-chip">Original + The Remix</span>' : ''}</span>
       ${remix && !remix.hideFromListings ? `<button type="button" class="rec-pbd-remix" data-pbd-go="#/records/${esc(remix.slug)}">The Remix ↗</button>` : ''}
     </li>`;
@@ -6687,7 +6714,7 @@ function producerBreakdownHtml(p) {
         const a = pbdAlbum(e.album);
         if (!a || a.hideFromListings) continue;
         items += `<div class="rec-pbd-entry rec-pbd-coll">
-          <img class="rec-pbd-portrait" src="${esc(a.art)}" alt="" loading="lazy">
+          <img class="rec-pbd-portrait" src="${esc(a.art)}"${artFocusStyle(a.art)} alt="" loading="lazy">
           <div class="rec-pbd-body">
             <button type="button" class="rec-pbd-name" data-pbd-go="#/records/${esc(a.slug)}">${esc(a.title)}</button>
             <p class="rec-pbd-note">The whole roster — one album, produced by ${esc(p.name)}.</p>
@@ -6722,14 +6749,14 @@ function producerBreakdownHtml(p) {
         const a = pbdAlbum(aslug);
         if (!a || a.hideFromListings) continue;
         works.push(`<li class="rec-pbd-work rec-pbd-album">
-      <img class="rec-pbd-art" src="${esc(a.art)}" alt="" loading="lazy">
+      <img class="rec-pbd-art" src="${esc(a.art)}"${artFocusStyle(a.art)} alt="" loading="lazy">
       <span class="rec-pbd-workmain"><button type="button" class="rec-pbd-link" data-pbd-go="#/records/${esc(a.slug)}">${esc(a.title)}</button><span class="rec-pbd-tracks">Tracks: ${titles.map(esc).join(' · ')}</span></span>
     </li>`);
       }
       if (!works.length) continue;
       rowArtists++;
       items += `<div class="rec-pbd-entry">
-        <button type="button" class="rec-pbd-head" data-pbd-go="#/records/${esc(page.slug)}"><img class="rec-pbd-portrait" src="${esc(page.portrait)}" alt="" loading="lazy"><span class="rec-pbd-artistname">${esc(page.name)}</span></button>
+        <button type="button" class="rec-pbd-head" data-pbd-go="#/records/${esc(page.slug)}"><img class="rec-pbd-portrait" src="${esc(page.portrait)}"${frameStyle(page)} alt="" loading="lazy"><span class="rec-pbd-artistname">${esc(page.name)}</span></button>
         <ul class="rec-pbd-works">${works.join('')}</ul>
       </div>`;
     }
