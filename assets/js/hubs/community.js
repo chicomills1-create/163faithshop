@@ -454,7 +454,7 @@ const CSS6 = `
 
 const S = {
   view: 'latest', root: null, navigate: null,
-  room: 'faith-talk', composeRoom: null, composeSong: null, composePhoto: null, composeDraft: '', songPickerOpen: false, songPickerArtist: null, labelData: null, reportedPosts: new Set(), reportedComments: new Set(),
+  room: 'faith-talk', composeRoom: null, composeSong: null, composePhoto: null, composeDraft: '', songPickerOpen: false, songPickerArtist: null, labelData: null, reportedPosts: new Set(), reportedComments: new Set(), reportedMembers: new Set(), blockedIds: new Set(), blockedLoaded: false,
   mode: 'snapshot',            // 'live' once the API answers from this browser
   posts: [], testimonies: [], groups: [], members: [], bakedMembers: [], wallPosts: [],
   counters: null, loaded: false, feedNextOffset: null, feedHasMore: false, feedTotal: null, feedBusy: false, feedGrowing: false, freshGlow: null, beatGone: false, chainSettled: false,
@@ -548,7 +548,7 @@ async function postJson(url, body) {
   try { j = await r.json(); } catch { /* non-JSON error body */ }
   if (!r.ok) {
     const e = new Error((j && (j.error || j.message)) || `That didn't go through (HTTP ${r.status}).`);
-    e.status = r.status; throw e;
+    e.status = r.status; e.code = (j && j.code) || null; throw e;
   }
   return j || {};
 }
@@ -563,10 +563,23 @@ async function deleteJson(url) {
   catch { const e = new Error('The house could not be reached just now — try again.'); e.status = 0; throw e; }
   let j = null;
   try { j = await r.json(); } catch { /* non-JSON error body */ }
-  if (!r.ok) { const e = new Error((j && (j.error || j.message)) || `That didn't go through (HTTP ${r.status}).`); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new Error((j && (j.error || j.message)) || `That didn't go through (HTTP ${r.status}).`); e.status = r.status; e.code = (j && j.code) || null; throw e; }
   return j || {};
 }
 const myId = () => { try { return window.Clerk?.user?.id || null; } catch { return null; } };
+/* CURE BUILD (2026-12-20): the authenticated GET — same bound
+   FaithAuth discipline as postJson. Member-private reads (the block
+   list) must ride the session; fetchJson stays for public reads. */
+async function getJson(url) {
+  const doFetch = window.FaithAuth?.apiFetch ? window.FaithAuth.apiFetch.bind(window.FaithAuth) : fetch;
+  let r;
+  try { r = await doFetch(url, { method: 'GET', credentials: 'include' }); }
+  catch { const e = new Error('The house could not be reached just now — try again.'); e.status = 0; throw e; }
+  let j = null;
+  try { j = await r.json(); } catch { /* non-JSON error body */ }
+  if (!r.ok) { const e = new Error((j && (j.error || j.message)) || `That didn't go through (HTTP ${r.status}).`); e.status = r.status; e.code = (j && j.code) || null; throw e; }
+  return j || {};
+}
 const isOwnPost = (p) => { const me = myId(); return !!me && !!p?.authorId && (p.authorId === me || personIds(me).has(p.authorId)); };
 
 function normalizePost(p) {
@@ -661,29 +674,41 @@ function normalizeProfile(j) {
   if (!p) return null;
   return {
     ...p,
+    linkedIds: (Array.isArray(j.linkedIds) ? j.linkedIds : (Array.isArray(p.linkedIds) ? p.linkedIds : [])).filter((x) => typeof x === 'string' && x),
     avatarUrl: absMedia(p.avatarUrl ?? p.avatar ?? null),
     coverUrl: absMedia(p.coverUrl ?? p.cover ?? null),
     postCount: numOrNull(j.postCount), followerCount: numOrNull(j.followerCount), friendCount: numOrNull(j.friendCount),
     posts: Array.isArray(j.posts) ? j.posts : null,
   };
 }
-/* Every account id that belongs to the same person as `id` (split-account
-   merge): ids sharing the member's normalized display name across the
-   baked directory and the carried posts' authors. */
+/* Every account id that belongs to the same person as `id`.
+   P0 CURE (2026-12-20, verdict: identity integrity): the old merge
+   keyed on NORMALIZED DISPLAY NAME — any two distinct accounts that
+   shared a name aggregated each other's posts (the walk's three
+   "QA W." accounts each showed all three accounts' posts). Display
+   names are not unique and are member-editable in principle, so
+   they are NOT identity. The merge now runs on immutable account
+   ids plus ONLY the links the server itself attests: a `linkedIds`
+   array on the member's profile payload or directory record (the
+   API lane's explicit merge record for a genuinely split account).
+   Until the server attests a link, distinct accounts never merge —
+   the safe direction, and the walk's added gate (two same-name
+   members fully independent) holds by construction. */
+function linkedIdsFor(id) {
+  const out = new Set();
+  const dir = (S.bakedMembers || []).find((m) => m.id === id);
+  if (Array.isArray(dir?.linkedIds)) for (const x of dir.linkedIds) if (typeof x === 'string' && x) out.add(x);
+  const prof = S.profileCache.get(id);
+  if (Array.isArray(prof?.linkedIds)) for (const x of prof.linkedIds) if (typeof x === 'string' && x) out.add(x);
+  return out;
+}
 function personIds(id) {
   const ids = new Set([id]);
-  /* Every name this account itself carries — its baked directory name
-     plus the author name on its own carried posts — then every account
-     id standing under any of those names (split accounts). Matching on
-     the full name set keeps profile and directory aggregation over the
-     exact same id set (M4 cure, 2026-11-20). */
-  const names = new Set();
-  const self = (S.bakedMembers || []).find((m) => m.id === id);
-  if (self?.name) names.add(normName(self.name));
-  for (const p of [...S.posts, ...S.testimonies]) if (p.authorId === id && p.authorName) names.add(normName(p.authorName));
-  if (!names.size) return ids;
-  for (const m of S.bakedMembers || []) if (m.id && names.has(normName(m.name))) ids.add(m.id);
-  for (const p of [...S.posts, ...S.testimonies]) if (p.authorId && names.has(normName(p.authorName))) ids.add(p.authorId);
+  for (const x of linkedIdsFor(id)) ids.add(x);
+  /* Reverse links: an account whose own attested record names this
+     id belongs to the same person. */
+  for (const m of S.bakedMembers || []) if (m.id && Array.isArray(m.linkedIds) && m.linkedIds.includes(id)) ids.add(m.id);
+  for (const [pid, prof] of S.profileCache) if (Array.isArray(prof?.linkedIds) && prof.linkedIds.includes(id)) ids.add(pid);
   return ids;
 }
 /* Profile counts: a count renders only when the payload actually carries
@@ -1502,9 +1527,40 @@ const CSS18 = `
 .bk-signincard p{margin:3px 0 0;color:#a69a84;font-size:12px;line-height:1.5}
 @media(max-width:560px){.bk-signincard{flex-wrap:wrap}}
 `;
+const CSS19 = `
+/* ===== CURE BUILD (2026-12-20) — report sheet, placeholders, member
+   actions, rules strip. Inlined like every hub CSS const. ===== */
+.bk-repsheet-wrap{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.bk-repscrim{position:absolute;inset:0;background:rgba(0,0,0,.72)}
+.bk-repsheet{position:relative;background:#101010;border:1px solid #4a4231;border-bottom:0;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));width:min(560px,100%);max-height:88vh;overflow:auto;color:#efe9dc}
+@media(min-width:700px){.bk-repsheet-wrap{align-items:center}.bk-repsheet{border-bottom:1px solid #4a4231;border-radius:18px}}
+.bk-repsheet h3{font-family:Georgia,'Times New Roman',serif;font-size:20px;margin:0 0 6px;color:#efe9dc}
+.bk-repnote{color:#a89f8d;font-size:12.5px;line-height:1.55;margin:0 0 12px}
+.bk-repcats{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.bk-repchip{border:1px solid #4a4231;background:#171510;color:#c9bfa9;border-radius:30px;padding:8px 12px;font-size:11.5px;font-weight:700;cursor:pointer}
+.bk-repchip.on{background:#33270f;color:#ffd968;border-color:#d4af37}
+.bk-replab{display:block;font-size:11px;letter-spacing:1px;color:#a89f8d;text-transform:uppercase;margin:0 0 6px}
+.bk-repdetail{width:100%;box-sizing:border-box;background:#121212;border:1px solid #353027;border-radius:10px;color:#efe9dc;padding:10px;font-size:13.5px;margin-top:6px;text-transform:none;letter-spacing:0}
+.bk-reperr{color:#ff9a86;font-size:12.5px;line-height:1.55;margin:10px 0 0}
+.bk-repbar{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.bk-repcancel{background:none;border:0;color:#a89f8d;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer;text-transform:uppercase;padding:8px}
+.bk-reportedcard{padding:16px}
+.bk-reportedline{color:#ffd968;font-size:11px;font-weight:900;letter-spacing:1px;line-height:1.6;margin:0 0 6px;text-transform:uppercase}
+.bk-reportedbubble p{margin:0 0 4px}
+.bk-profacts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.bk-mreport{margin-left:0}
+.bk-blockbtn{background:#171510;border:1px solid #7a2d1e;color:#ff9a86;border-radius:30px;padding:7px 13px;font-size:10.5px;font-weight:900;letter-spacing:1px;cursor:pointer;text-transform:uppercase}
+.bk-blockbtn:hover{border-color:#e3472e}
+.bk-acterr{color:#ff9a86;font-size:12px}
+.bk-setlink{color:#d4af37;font-weight:700;letter-spacing:.6px;text-decoration:none;white-space:nowrap}
+.bk-rulesstrip{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid #353027;border-radius:12px;padding:12px 14px;margin:14px 0;background:#0d0d0d}
+.bk-rulesstrip span{font-size:10.5px;font-weight:900;letter-spacing:1.6px;color:#cbb26a}
+.bk-rulesbtn{background:none;border:1px solid #4a4231;color:#efe9dc;border-radius:30px;padding:7px 13px;font-size:10.5px;font-weight:900;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+.bk-rulesbtn:hover{border-color:#d4af37;color:#d4af37}
+`;
 
 function frame(mainHtml) {
-  return `<style>${CSS}${CSS2}${CSS3}${CSS4}${CSS5}${CSS6}${CSS7}${CSS8}${CSS9}${CSS10}${CSS11}${CSS12}${CSS13}${CSS14}${CSS15}${CSS16}${CSS17}${CSS18}</style><div class="bk"><div class="bk-shell">${railHtml()}<div class="bk-main">${mainHtml}</div>${sideHtml()}</div></div>`;
+  return `<style>${CSS}${CSS2}${CSS3}${CSS4}${CSS5}${CSS6}${CSS7}${CSS8}${CSS9}${CSS10}${CSS11}${CSS12}${CSS13}${CSS14}${CSS15}${CSS16}${CSS17}${CSS18}${CSS19}</style><div class="bk"><div class="bk-shell">${railHtml()}<div class="bk-main">${mainHtml}</div>${sideHtml()}</div></div>`;
 }
 
 
@@ -1663,6 +1719,7 @@ function lobbyHtml() {
       ${prof}
     </div>
     <button type="button" class="bk-lobbyghost" data-lobbyenter>ENTER THE LOBBY <span aria-hidden="true">→</span></button>
+    ${window.FaithRules ? '<button type="button" class="bk-lobbyghost" data-openrules>HOUSE RULES <span aria-hidden="true">→</span></button>' : ''}
   </div>
   ${searchPillHtml()}
   ${pulseCardHtml()}`;
@@ -1671,6 +1728,13 @@ function lobbyHtml() {
    carried them. Submitting runs the directory's own live member
    search (the members view's flow, same endpoint, same results);
    the ASK chip routes to Faith Answers, which stays shell-wide. */
+/* Cure build: the rules stand at the foot of the wall as well —
+   one tap to the shell's canonical text (window.FaithRules); this
+   hub never carries a second copy of the standard. */
+function rulesStripHtml() {
+  if (!window.FaithRules) return '';
+  return `<div class="bk-rulesstrip"><span>ONE HOUSE. ONE STANDARD.</span><button type="button" class="bk-rulesbtn" data-openrules>READ THE HOUSE RULES</button></div>`;
+}
 function searchPillHtml() {
   return `<form class="bk-searchpill" data-lobbysearch role="search">
     <span class="bk-sp-ic" aria-hidden="true">⌕</span>
@@ -1768,6 +1832,7 @@ function storySet() {
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
   for (const p of all) {
     if (!p.authorId || seen.has(p.authorId)) continue;
+    if (FORUM_FLAGS.block && S.blockedIds.has(p.authorId)) continue;
     seen.set(p.authorId, p);
     if (seen.size >= 7) break;
   }
@@ -1831,6 +1896,7 @@ const FORUM_FLAGS = {
   roomGroups: false, /* D-1 (+D-1r daily-life row): groupId accepted on post create */
   songAttach: false, /* D-2: songRef accepted + returned on post create/read */
   report: false,     /* D-3: report routes live AND the queue is being worked (owner: Muse, V2 §1.3) */
+  block: false,      /* D-4 (cure build): /community/blocks routes exist server-side; flips only when the door's verification pass proves mutual enforcement bilaterally (DOOR-MANIFEST) */
   photoAttach: false,/* D-6: photo upload route + media accepted on post create */
 };
 /* Step-0 re-pin point (G-13): the label data URL the song picker
@@ -1926,28 +1992,168 @@ async function uploadPhoto(file) {
   if (!r.ok || !j?.url) throw new Error((j && (j.error || j.message)) || 'That photo didn\'t upload — try again.');
   return { url: j.url };
 }
-/* B-8 — Report transport (D-3 routes). One tap, {reason: null} (the
-   field exists in the contract; a reason picker is not v1). Success
-   is quiet — the control becomes "Reported — thank you" and the
-   target is held in session state so a repaint never re-offers it.
-   Rendered only under FORUM_FLAGS.report (see reportBtnHtml). */
-async function memberReport(btn) {
-  const kind = btn.dataset.report, id = btn.dataset.rid, parent = btn.dataset.rparent;
-  btn.disabled = true;
-  const url = kind === 'post'
-    ? `${API_BASE}/api/community/posts/${encodeURIComponent(id)}/report`
-    : `${API_BASE}/api/community/posts/${encodeURIComponent(parent)}/comments/${encodeURIComponent(id)}/report`;
-  try {
-    await postJson(url, { reason: null });
-    (kind === 'post' ? S.reportedPosts : S.reportedComments).add(id);
-    btn.outerHTML = '<span class="bk-reported">Reported — thank you</span>';
-  } catch {
-    btn.disabled = false;
-    btn.textContent = 'Report — try again';
-  }
+/* B-8 — Report transport (D-3 routes), REBUILT by the cure build
+   (2026-12-20): the walk requires a MANDATORY reason (A07-1), so a
+   tap now opens the reason sheet — a required category from the
+   verdict's set (detail optional for every category) — and only a
+   chosen category arms Submit. The payload extends the existing
+   routes: { reason: { category, detail? } }; the member route is
+   POST /api/community/users/:userId/report. On durable server
+   acceptance the confirmation is INSTITUTIONAL (verdict C — no
+   staff names): REPORTED_COPY. Reported content hides from the
+   reporter immediately (verdict Q-C escalation law): the post card
+   and the comment bubble render as placeholders for the reporter,
+   held in the session sets so a repaint never re-offers them.
+   Rendered only under FORUM_FLAGS.report (see reportBtnHtml); the
+   flag stays OFF until a report provably reaches the staff desk
+   and receives a verified disposition (DOOR-MANIFEST). */
+const REPORTED_COPY = 'REPORTED — THANK YOU — Your report has been received by our community safety team.';
+const REPORT_CATEGORIES = [
+  ['spam', 'Spam or scams'],
+  ['harassment', 'Harassment or bullying'],
+  ['hate', 'Hate or discrimination'],
+  ['violence', 'Violence or threats'],
+  ['sexual', 'Sexual or explicit content'],
+  ['child-safety', 'Child safety or exploitation'],
+  ['self-harm', 'Self-harm or immediate danger'],
+  ['impersonation', 'Impersonation'],
+  ['private-info', 'Sharing private information'],
+  ['misinformation', 'Misinformation or false claims'],
+  ['other', 'Other community-rule violation'],
+];
+let reportSheetNode = null;
+function closeReportSheet() { if (reportSheetNode) { reportSheetNode.remove(); reportSheetNode = null; } }
+function openReportSheet(target) {
+  closeReportSheet();
+  if (!S.root) return;
+  const kindLabel = target.kind === 'member' ? 'this member' : target.kind === 'comment' ? 'this comment' : 'this post';
+  const el = document.createElement('div');
+  el.className = 'bk-repsheet-wrap';
+  el.innerHTML = `<div class="bk-repscrim" data-repclose></div>
+    <div class="bk-repsheet" role="dialog" aria-modal="true" aria-label="Report ${kindLabel}">
+      <h3>Report ${kindLabel}</h3>
+      <p class="bk-repnote">Tell the safety team why. A category is required — it decides how fast this moves. Your name is never shown to the member reported.</p>
+      <div class="bk-repcats" role="group" aria-label="Choose a reason">${REPORT_CATEGORIES.map(([slug, label]) => `<button type="button" class="bk-repchip" data-repcat="${slug}">${esc(label)}</button>`).join('')}</div>
+      <label class="bk-replab">Anything the team should know? (optional)
+        <textarea class="bk-repdetail" data-repdetail rows="3" maxlength="500" placeholder="Optional — a line is plenty."></textarea></label>
+      <p class="bk-reperr" data-reperr hidden></p>
+      <div class="bk-repbar">
+        <button type="button" class="bk-goldbtn" data-repsubmit disabled>SUBMIT REPORT</button>
+        <button type="button" class="bk-repcancel" data-repclose>CANCEL</button>
+      </div>
+    </div>`;
+  let chosen = null;
+  const submit = el.querySelector('[data-repsubmit]');
+  el.querySelectorAll('[data-repcat]').forEach((chip) => chip.addEventListener('click', () => {
+    chosen = chip.dataset.repcat;
+    el.querySelectorAll('[data-repcat]').forEach((c) => c.classList.toggle('on', c === chip));
+    if (submit) submit.disabled = false;
+  }));
+  el.querySelectorAll('[data-repclose]').forEach((n) => n.addEventListener('click', () => closeReportSheet()));
+  submit?.addEventListener('click', async () => {
+    if (!chosen || submit.disabled) return;
+    submit.disabled = true;
+    const detail = (el.querySelector('[data-repdetail]')?.value || '').trim();
+    const errEl = el.querySelector('[data-reperr]');
+    const url = target.kind === 'post'
+      ? `${API_BASE}/api/community/posts/${encodeURIComponent(target.id)}/report`
+      : target.kind === 'comment'
+        ? `${API_BASE}/api/community/posts/${encodeURIComponent(target.parentId)}/comments/${encodeURIComponent(target.id)}/report`
+        : `${API_BASE}/api/community/users/${encodeURIComponent(target.id)}/report`;
+    try {
+      await postJson(url, { reason: { category: chosen, ...(detail ? { detail } : {}) } });
+      if (target.kind === 'post') S.reportedPosts.add(target.id);
+      else if (target.kind === 'comment') S.reportedComments.add(target.id);
+      else S.reportedMembers.add(target.id);
+      closeReportSheet();
+      if (target.kind === 'member') {
+        if (target.btn) target.btn.outerHTML = `<span class="bk-reported">${esc(REPORTED_COPY)}</span>`;
+      } else if (target.btn) {
+        const card = target.btn.closest('[data-post]');
+        const post = card ? findPost(card.dataset.post) : null;
+        if (target.kind === 'post' && card && post) repaintCard(card, post);
+        else if (target.kind === 'comment') { const box = target.btn.closest('[data-commentsbox]'); const p2 = card ? findPost(card.dataset.post) : null; if (box && p2) fillComments(box, p2); }
+      }
+    } catch (err) {
+      if (errEl) { errEl.hidden = false; errEl.textContent = err.message; }
+      submit.disabled = false;
+    }
+  });
+  S.root.appendChild(el);
+  reportSheetNode = el;
 }
 function wireReportButtons(scope) {
-  scope.querySelectorAll('[data-report]').forEach((b) => b.addEventListener('click', () => memberReport(b)));
+  scope.querySelectorAll('[data-report]').forEach((b) => b.addEventListener('click', () => openReportSheet({ kind: b.dataset.report, id: b.dataset.rid, parentId: b.dataset.rparent, btn: b })));
+}
+
+/* ---------- CURE BUILD — BLOCK / UNBLOCK (D-4, 2026-12-20) ----------
+   The routes exist server-side (POST/DELETE/GET /community/blocks)
+   with MUTUAL enforcement (verdict Q-D): a blocked member's content
+   leaves the blocker's surfaces and the blocker's leaves theirs —
+   posts, comments, testimonies, prayer requests, stories,
+   directory, profiles. The client adds its own respect on top
+   (feedList + storySet filter the loaded block list) — in addition
+   to the server's enforcement, never instead of it: if the block
+   call fails, nothing hides and the member reads the server's
+   words. Everything renders only under FORUM_FLAGS.block, which
+   stays OFF until the door's verification pass proves the mutual
+   effect bilaterally (DOOR-MANIFEST). */
+async function loadBlocked() {
+  if (!FORUM_FLAGS.block || !isSignedIn() || S.blockedLoaded) return;
+  try {
+    const j = await getJson(`${API_BASE}/api/community/blocks`);
+    const rows = Array.isArray(j) ? j : (j.blocks || j.blocked || []);
+    S.blockedIds = new Set(rows.map((r) => (typeof r === 'string' ? r : (r.userId ?? r.id ?? r.blockedUserId))).filter(Boolean));
+    S.blockedLoaded = true;
+    repaintHub();
+  } catch { /* the server enforces regardless; the list retries on the next entry */ }
+}
+function memberActionsHtml(id) {
+  const rep = FORUM_FLAGS.report
+    ? (S.reportedMembers.has(id) ? `<span class="bk-reported">${esc(REPORTED_COPY)}</span>` : '<button type="button" class="bk-report bk-mreport" data-reportmember>REPORT MEMBER</button>')
+    : '';
+  const blk = FORUM_FLAGS.block
+    ? (S.blockedIds.has(id)
+      ? '<button type="button" class="bk-blockbtn" data-unblockmember>UNBLOCK</button>'
+      : '<button type="button" class="bk-blockbtn" data-blockmember>BLOCK MEMBER</button>')
+    : '';
+  if (!rep && !blk) return '';
+  return `<div class="bk-profacts">${rep}${blk}<span class="bk-acterr" data-acterr></span></div>`;
+}
+function wireMemberActions(el, id) {
+  el.querySelector('[data-reportmember]')?.addEventListener('click', (e) => openReportSheet({ kind: 'member', id, btn: e.currentTarget }));
+  const blk = el.querySelector('[data-blockmember]');
+  if (blk) blk.addEventListener('click', () => blockFlow(el, id, blk));
+  const unb = el.querySelector('[data-unblockmember]');
+  if (unb) unb.addEventListener('click', () => unblockFlow(el, id, unb));
+}
+async function blockFlow(el, id, btn) {
+  const errEl = el.querySelector('[data-acterr]');
+  if (!btn.dataset.armed) {
+    btn.dataset.armed = '1';
+    btn.textContent = 'TAP AGAIN TO BLOCK — YOU BOTH GO QUIET TO EACH OTHER';
+    return;
+  }
+  btn.disabled = true;
+  try {
+    await postJson(`${API_BASE}/api/community/blocks/${encodeURIComponent(id)}`, {});
+    S.blockedIds.add(id);
+    /* Mutual hiding includes this profile: leave it for the wall. */
+    if (location.hash !== '#/community') location.hash = '#/community';
+    S.view = 'latest'; paint();
+  } catch (err) {
+    btn.disabled = false; delete btn.dataset.armed; btn.textContent = 'BLOCK MEMBER';
+    if (errEl) errEl.textContent = err.message;
+  }
+}
+async function unblockFlow(el, id, btn) {
+  const errEl = el.querySelector('[data-acterr]');
+  btn.disabled = true;
+  try {
+    await deleteJson(`${API_BASE}/api/community/blocks/${encodeURIComponent(id)}`);
+    S.blockedIds.delete(id);
+    S.view = 'profile'; paint(); viewProfile(id);
+  } catch (err) { btn.disabled = false; if (errEl) errEl.textContent = err.message; }
 }
 
 /* ---------- FORUM V2 — the composer (B-6 + V2 §3.2, B-11) ----------
@@ -2014,8 +2220,11 @@ function feedList() {
      by the B-1 classifier. Faith Talk floats its pinned welcome
      thread to the top of its own room (stable — order otherwise
      untouched). */
-  const all = uniqPosts([...S.posts, ...S.testimonies])
+  let all = uniqPosts([...S.posts, ...S.testimonies])
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  /* D-4: the wall also respects the member's own block list locally
+     (the server's mutual enforcement is the graded half). */
+  if (FORUM_FLAGS.block && S.blockedIds.size) { const me = myId(); all = all.filter((p) => !p.authorId || p.authorId === me || !S.blockedIds.has(p.authorId)); }
   if (S.view === 'room') {
     const inRoom = all.filter((p) => roomOf(p, groupsByIdMap()) === S.room);
     if (S.room === 'faith-talk') {
@@ -2073,10 +2282,16 @@ function songCardHtml(p) {
 function reportBtnHtml(kind, id, parentId) {
   if (!FORUM_FLAGS.report || !isSignedIn() || id == null) return '';
   const done = kind === 'post' ? S.reportedPosts.has(id) : S.reportedComments.has(id);
-  if (done) return '<span class="bk-reported">Reported — thank you</span>';
+  if (done) return `<span class="bk-reported">${esc(REPORTED_COPY)}</span>`;
   return `<button type="button" class="bk-report" data-report="${kind}" data-rid="${esc(id)}"${parentId != null ? ` data-rparent="${esc(parentId)}"` : ''}>Report</button>`;
 }
 function postCard(p, inProfile = false) {
+  if (!isOwnPost(p) && S.reportedPosts.has(p.id)) {
+    return `<article class="bk-card bk-reportedcard" data-post="${esc(p.id)}">
+      <p class="bk-reportedline">${esc(REPORTED_COPY)}</p>
+      <p class="bk-cnote">This post is hidden from your wall while the team reviews it.</p>
+    </article>`;
+  }
   const praying = p.type === 'prayer' ? (p.prayerCount || 0) : ((p.reactionCounts || {}).pray || 0);
   const room = roomById(roomOf(p, groupsByIdMap()));
   const tag = p.type === 'testimony' ? '<span class="bk-tag test">✦ TESTIMONY</span>'
@@ -2208,7 +2423,7 @@ function viewLatest() {
   <div class="bk-feedhead"><div><span class="eyebrow">LATEST THREADS</span><h2>The <em>family feed.</em></h2></div><span class="bk-feedtruth">SHOW UP AS YOU ARE. ♡</span></div>
     <p class="bk-note">${srcNote}</p>
     <div class="bk-newpill" data-newpill hidden><button type="button" data-newpillbtn>✦ NEW POSTS</button></div>
-    ${feedSectionHtml(list, shown, empty)}${belowFeedHtml()}${more ? '' : closeHtml()}`;
+    ${feedSectionHtml(list, shown, empty)}${belowFeedHtml()}${rulesStripHtml()}${more ? '' : closeHtml()}`;
 }
 /* P-4: room empty states say the true thing — which rooms start
    empty on landing day and why. No backfill, ever. */
@@ -2233,7 +2448,7 @@ function viewRoom() {
   ${sceneBreakHtml(sceneKey)}
   <div class="bk-feedhead"><div><span class="eyebrow">ROOM</span><h2>${esc(room.name)}</h2></div></div>
   <p class="bk-note">${esc(room.blurb)} Threads here are in the order they were shared — newest first.</p>
-  ${feedSectionHtml(list, shown, empty)}${belowFeedHtml()}`;
+  ${feedSectionHtml(list, shown, empty)}${belowFeedHtml()}${rulesStripHtml()}`;
 }
 /* FOLD E (2026-11-23, founder): Bible scene art dresses the wall's
    section break — the break between the composer and the feed
@@ -2470,7 +2685,8 @@ async function viewProfile(id) {
   const signedInSelf = !!(window.Clerk?.user?.id && window.Clerk.user.id === id);
   const metaLine = [loc, prof?.createdAt ? 'Member since ' + fmtDate(prof.createdAt) : ''].filter(Boolean).map(esc).join(' · ');
   el.innerHTML = `${headerHtml(prof?.coverUrl, prof?.avatarUrl || first?.authorAvatar || baked?.avatar, !!(prof?.isVerified || first?.authorVerified || baked?.verified), metaLine)}
-  ${signedInSelf ? '<p class="bk-note" style="margin:0 0 14px">This is your profile, and you are signed in — this page is your public family face. Profile editing is the next member build; nothing here is simulated.</p>' : ''}
+  ${signedInSelf ? '<p class="bk-note" style="margin:0 0 14px">This is your profile, and you are signed in — this page is your public family face. Profile editing is the next member build; nothing here is simulated. <a class="bk-setlink" href="#/settings">YOUR SETTINGS →</a></p>' : ''}
+  ${!signedInSelf && isSignedIn() ? memberActionsHtml(id) : ''}
   <div class="bk-profgrid"><div class="bk-profcol">
   ${aboutRows ? `<h3 class="bk-secttl">About <em>${esc(name.split(' ')[0])}</em></h3><div class="bk-about">${aboutRows}</div>` : ''}
   <h3 class="bk-secttl">Their <em>connections</em></h3>
@@ -2486,7 +2702,7 @@ async function viewProfile(id) {
   ${aboutThemHtml(name, posts)}
   ${profTabsHtml(name, theirPosts, theirTest, theirPrayers, prayingTotal, prof?.testimony)}
   </div></div>`;
-  wirePosts(el); wireProfTabs(el);
+  wirePosts(el); wireProfTabs(el); wireMemberActions(el, id);
   el.querySelectorAll('[data-grouplink]').forEach((n) => n.addEventListener('click', () => { const g = S.groups.find((x) => x.id === n.dataset.grouplink); const room = g && GROUP_TO_ROOM[g.slug]; if (room) { S.view = 'room'; S.room = room; } else { S.view = 'members'; } S.gateOpen = false; paint(); window.scrollTo(0, 0); }));
   el.querySelectorAll('[data-view]').forEach((n) => n.addEventListener('click', () => { S.view = n.dataset.view; if (n.dataset.room) S.room = n.dataset.room; S.gateOpen = false; paint(); window.scrollTo(0, 0); }));
 }
@@ -2631,11 +2847,25 @@ async function memberDeletePost(card, gate, post, yesBtn) {
 }
 
 /* ---------------- comments ---------------- */
+/* P1 CURE (2026-12-20): comment rows arrive raw from the API and
+   were rendered raw — a row whose date field rides under another
+   name, in seconds, or as epoch rendered "Dec 31, 1969" to other
+   viewers, and moderation chronology broke with it. Every row is
+   normalized at ingestion: the date resolves from the first field
+   that carries a REAL time (epoch/invalid → null → no date shown,
+   never a fabricated one). */
+function normalizeComment(cm) {
+  const raw = cm?.createdAt ?? cm?.created_at ?? cm?.timestamp ?? null;
+  let iso = null;
+  if (typeof raw === 'number' && isFinite(raw) && raw > 0) iso = new Date(raw < 1e12 ? raw * 1000 : raw).toISOString();
+  else if (typeof raw === 'string' && raw.trim()) { const d = new Date(raw); if (isFinite(d) && d.getTime() > 0) iso = d.toISOString(); }
+  return { ...cm, createdAt: iso };
+}
 async function fillComments(box, post) {
   box.innerHTML = '<p class="bk-cnote">Loading comments from the live community API…</p>';
   let rows = S.commentsCache.get(post.id);
   if (!rows) {
-    try { const j = await fetchJson(`${API_BASE}/api/community/posts/${encodeURIComponent(post.id)}/comments`); rows = j.comments || []; S.commentsCache.set(post.id, rows); }
+    try { const j = await fetchJson(`${API_BASE}/api/community/posts/${encodeURIComponent(post.id)}/comments`); rows = (j.comments || []).map(normalizeComment); S.commentsCache.set(post.id, rows); }
     catch { box.innerHTML = `<p class="bk-cnote">Comments for this post load from the live community API, which did not answer from this network. The count on the card is the post's real recorded count (${post.commentCount}).</p>`; box.dataset.loaded = 'err'; return; }
   }
   box.dataset.loaded = '1';
@@ -2646,9 +2876,13 @@ async function fillComments(box, post) {
     : `<p class="bk-cnote" style="margin-top:8px">Commenting opens with member sign-in — join free or sign in (top right) to add your voice. Reading is open to everyone.</p>`;
   const me = myId();
   const myIds = me ? personIds(me) : new Set();
-  box.innerHTML = (rows.length ? rows.map((cm) => `
+  box.innerHTML = (rows.length ? rows.map((cm) => {
+    if (S.reportedComments.has(cm.id)) return `<div class="bk-cline"><div class="bk-bubble bk-reportedbubble"><p>${esc(REPORTED_COPY)}</p><p class="bk-cnote">This comment is hidden from your view while the team reviews it.</p></div></div>`;
+    const cmWhen = cm.createdAt ? relTime(cm.createdAt) : '';
+    return `
     <div class="bk-cline">${avatarHtml(cm.authorName, cm.authorAvatar, cm.authorId === HOUSE_ID)}
-      <div class="bk-bubble"><b data-profile="${esc(cm.authorId || '')}" style="cursor:pointer">${esc(cm.authorName)}</b><span>${relTime(cm.createdAt)}</span><p>${linkify(cm.body || '')}</p>${cm.authorId && myIds.has(cm.authorId) ? '' : reportBtnHtml('comment', cm.id, post.id)}</div></div>`).join('')
+      <div class="bk-bubble"><b data-profile="${esc(cm.authorId || '')}" style="cursor:pointer">${esc(cm.authorName)}</b>${cmWhen ? `<span>${cmWhen}</span>` : ''}<p>${linkify(cm.body || '')}</p>${cm.authorId && myIds.has(cm.authorId) ? '' : reportBtnHtml('comment', cm.id, post.id)}</div></div>`;
+  }).join('')
     : '<p class="bk-cnote">No comments yet on this post.</p>')
     + tail;
   box.querySelectorAll('[data-profile]').forEach((n) => n.addEventListener('click', () => { const pid = n.getAttribute('data-profile'); if (pid) openProfile(pid); }));
@@ -2661,13 +2895,45 @@ async function fillComments(box, post) {
     const btn = form.querySelector('.bk-csend');
     const body = (input?.value || '').trim();
     if (!body) return;
+    if (window.FaithDeletion?.scheduled) { if (status) status.textContent = 'Posting is paused while your account is scheduled for deletion — you can cancel the deletion any time in Settings.'; return; }
     if (btn) btn.disabled = true;
-    try {
-      await postJson(`${API_BASE}/api/community/posts/${encodeURIComponent(post.id)}/comments`, { body });
-      S.commentsCache.delete(post.id);
+    /* P1 CURE (2026-12-20): the old handler discarded the create
+       response and trusted a bare refetch — when the POST had in
+       fact saved while its answer read as failure, the member was
+       told "couldn't save" over a comment that was live (and a
+       retry double-posted it). Now: a returned row is used as-is;
+       a held answer reads as held; and on ANY error the thread is
+       re-read ONCE before a failure is shown — if the member's own
+       comment is found there, it saved, and no error is shown. */
+    const beforeIds = new Set((S.commentsCache.get(post.id) || []).map((c) => c.id));
+    let j = null, err = null;
+    try { j = await postJson(`${API_BASE}/api/community/posts/${encodeURIComponent(post.id)}/comments`, { body }); }
+    catch (e2) { err = e2; }
+    if (!err && j?.held) {
+      if (status) status.textContent = 'SUBMITTED FOR REVIEW — Your comment is being reviewed by our community team. It isn\'t visible to other members yet.';
+      if (input) input.value = '';
+      if (btn) btn.disabled = false;
+      return;
+    }
+    if (!err && j?.comment) {
+      const rows2 = [...(S.commentsCache.get(post.id) || []), normalizeComment(j.comment)];
+      S.commentsCache.set(post.id, rows2);
       post.commentCount = (post.commentCount || 0) + 1;
       await fillComments(box, post);
-    } catch (err) { if (status) status.textContent = err.message; }
+      if (btn) btn.disabled = false;
+      return;
+    }
+    let landed = false;
+    try {
+      const fresh = await fetchJson(`${API_BASE}/api/community/posts/${encodeURIComponent(post.id)}/comments`);
+      const rows3 = (fresh.comments || []).map(normalizeComment);
+      S.commentsCache.set(post.id, rows3);
+      landed = rows3.some((c) => !beforeIds.has(c.id) && c.body === body && !!c.authorId && myIds.has(c.authorId));
+    } catch { /* the re-read itself failed — the error below stands */ }
+    if (landed || !err) {
+      post.commentCount = (post.commentCount || 0) + 1;
+      await fillComments(box, post);
+    } else if (status) status.textContent = err.message;
     if (btn) btn.disabled = false;
   });
 }
@@ -3021,6 +3287,14 @@ function paint(keepScroll = false) {
     const say = (html) => { if (status) { status.hidden = false; status.innerHTML = html; } };
     const body = (input?.value || '').trim();
     if (!body) { say('Write a line or two first — a sentence is plenty.'); return; }
+    /* Verdict lifecycle rule: a pending-deletion account keeps
+       Settings and cancellation, not the composer. The shell's
+       probe (window.FaithDeletion) carries the status; the server
+       enforces the same pause on its own side. */
+    if (window.FaithDeletion?.scheduled) {
+      say(`<b>Posting is paused.</b> Your account is scheduled for deletion${window.FaithDeletion.deletionDate ? ` on ${esc(fmtDate(window.FaithDeletion.deletionDate))}` : ''} — while that stands, new posts are paused. You can cancel the deletion any time in Settings.`);
+      return;
+    }
     sendBtn.disabled = true; say('Sharing…');
     /* B-6: the room IS the type choice; groupId rides only for a
        group-mapped room and only under the D-1 flag; songRef only
@@ -3039,19 +3313,47 @@ function paint(keepScroll = false) {
     try {
       j = await postJson(`${API_BASE}/api/community/posts`, extended);
     } catch (err) {
+      /* CURE BUILD — submission states (amended verdict A): a filter
+         answer is never a publish and never a retry. A 422 (or a
+         CONTENT_FILTERED code on any status) reads the server's own
+         sentence in the status line and the draft stays in the box. */
+      if (err.code === 'CONTENT_FILTERED' || err.status === 422) { say(esc(err.message)); sendBtn.disabled = false; return; }
       if (hasExt && err.status === 400) {
         try { j = await postJson(`${API_BASE}/api/community/posts`, { type, body }); degraded = true; }
-        catch (err2) { say(esc(err2.message)); sendBtn.disabled = false; return; }
+        catch (err2) {
+          if (err2.code === 'CONTENT_FILTERED' || err2.status === 422) { say(esc(err2.message)); sendBtn.disabled = false; return; }
+          if (err2.status === 403 && /TERM/i.test(err2.message || '')) { say('<b>That wasn\u2019t shared.</b> The house terms come first — agree to them, then press POST again. Your words are still here.'); sendBtn.disabled = false; return; }
+          say(esc(err2.message)); sendBtn.disabled = false; return;
+        }
+      } else if (err.status === 403 && /TERM/i.test(err.message || '')) {
+        /* P0 (terms swallow): a declined gate never reads as a
+           share, and the draft survives to be sent after agreeing. */
+        say('<b>That wasn\u2019t shared.</b> The house terms come first — agree to them, then press POST again. Your words are still here.');
+        sendBtn.disabled = false; return;
       } else { say(esc(err.message)); sendBtn.disabled = false; return; }
+    }
+    /* HELD (amended verdict A): the house filter took this one for
+       review — a 201 carrying held:true. It is NOT on the wall, it
+       is never presented as published, and the confirmation is the
+       private pending-review panel below. The composer clears
+       because the house has the words; resubmission is never
+       encouraged, and no filter term or score is ever surfaced. */
+    if (j?.held) {
+      if (input) input.value = '';
+      S.composeDraft = ''; S.composeSong = null; S.composePhoto = null; S.songPickerOpen = false;
+      S.composerFlash = '<b>SUBMITTED FOR REVIEW</b> — Your post is being reviewed by our community team. It isn\'t visible to other members yet.';
+      paint();
+      sendBtn.disabled = false;
+      return;
     }
     if (input) input.value = '';
     S.composeDraft = ''; S.composeSong = null; S.composePhoto = null; S.songPickerOpen = false;
-    S.composerFlash = degraded
-      ? '<b>Shared.</b> Your post is on the wall. Its room / song / photo extras didn\'t ride this time — the house is still wiring those in — so it stands as a plain thread below.'
-      : '<b>Shared.</b> Your post is on the wall — it leads the feed below.';
     const mine = j?.post?.id ? ingestPosts([j.post]) : [];
     if (mine.length) {
       const p = mine[0];
+      S.composerFlash = degraded
+        ? '<b>Shared.</b> Your post is on the wall. Its room / song / photo extras didn\u2019t ride this time — the house is still wiring those in — so it stands as a plain thread below.'
+        : '<b>Shared.</b> Your post is on the wall — it leads the feed below.';
       /* FOLD D: the member's own fresh post lands glowing. */
       S.freshGlow = { id: p.id, at: Date.now() };
       const list = p.type === 'testimony' ? S.testimonies : S.posts;
@@ -3059,18 +3361,25 @@ function paint(keepScroll = false) {
       S.feedShown = PAGE;
       paint();
     } else {
+      /* P0 (terms swallow / read-lag): the server took the post but
+         returned no row. MERGE the head slice — never replace the
+         wall with a slice that may predate the share (the old code
+         replaced S.posts wholesale, which is how a just-shared post
+         vanished under a "Shared" flash) — and claim only what the
+         merged wall can prove. */
       try {
         const first = await fetchJson(`${API_BASE}/api/community/posts?limit=25`);
-        const live = ingestPosts(first.posts);
-        if (live.length) {
-          S.posts = live.filter((p) => p.type !== 'testimony');
-          const lt = live.filter((p) => p.type === 'testimony');
-          if (lt.length) S.testimonies = lt;
-          S.mode = 'live'; S.loaded = true;
-          const head = live[0];
-          if (head) S.freshGlow = { id: head.id, at: Date.now() };
-        }
+        if (first?.posts?.length) { mergeLiveSlice(first); S.mode = 'live'; S.loaded = true; }
       } catch { /* the wall catches up on its next load */ }
+      const landedMine = [...S.posts, ...S.testimonies].find((p) => p.body === body && isOwnPost(p)) || null;
+      if (landedMine) {
+        S.freshGlow = { id: landedMine.id, at: Date.now() };
+        S.feedShown = PAGE;
+        S.composerFlash = '<b>Shared.</b> Your post is on the wall — it leads the feed below.';
+      } else {
+        S.composerFlash = '<b>Shared.</b> Your post is with the house — the wall will show it as it refreshes.';
+      }
+      if (degraded) S.composerFlash = '<b>Shared.</b> Your post is on the wall. Its room / song / photo extras didn\u2019t ride this time — the house is still wiring those in — so it stands as a plain thread below.';
       paint();
     }
     sendBtn.disabled = false;
@@ -3117,6 +3426,7 @@ function paint(keepScroll = false) {
      count-up. JOIN rides the shell's own #btn-join (the real Clerk
      route the header button uses); ENTER scrolls to the wall; the
      profile circle opens the member's own profile. */
+  S.root.querySelectorAll('[data-openrules]').forEach((n) => n.addEventListener('click', () => window.FaithRules?.open()));
   S.root.querySelectorAll('[data-lobbyjoin]').forEach((n) => n.addEventListener('click', () => {
     const b = document.getElementById('btn-join');
     if (b) b.click(); else window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3333,6 +3643,7 @@ export function render(root, ctx) {
   pulseCounted = false; pulseAnim++; /* R-1: a fresh hub entry earns one count-up */
   S.commentsOpen = new Set(); S.peopleQuery = ''; S.peopleResults = null;
   paint();
+  loadBlocked();
   if (S.view === 'profile') viewProfile(S.profileId);
   S.settlePainted = false;
   loadLive().then(() => {
