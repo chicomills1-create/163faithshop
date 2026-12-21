@@ -36,9 +36,8 @@ jobs:
       - name: Install Capacitor dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Generate the iOS platform
+      - name: Sync the committed iOS platform
         run: |
-          npx cap add ios
           npx @capacitor/assets generate --ios
           npx cap sync ios
 
