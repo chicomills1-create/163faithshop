@@ -4,7 +4,7 @@
 // are never intercepted. Navigations are network-first with the cached shell
 // as offline fallback; static assets are stale-while-revalidate so site
 // updates land on the next load, never pinned stale.
-const VERSION = 'faith-shell-v1';
+const VERSION = 'faith-shell-v2';
 const SHELL = [
   '/',
   '/index.html',
