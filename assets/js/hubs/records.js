@@ -6937,6 +6937,7 @@ const LIVING_CINE_APPROVED = new Set([
   'isabela-quintana',
   'jonah-pierce',
   'jubal-banks',
+  'khadijah-jalloh',
   'levi-hart',
   'malachi',
   'malik-turner',
