@@ -2025,5 +2025,9 @@ async function fillRdAi(root) {
 export function render(root) {
   S = freshState();
   loadReaderPrefs();
-  showFace(root);
+  /* #/read/word lands on the Today's Word page itself (Home's Today's
+     Word button points here) — not the generic desk face, whose reader
+     defaults to Psalms 23 / the saved position. */
+  if (location.hash.startsWith('#/read/word')) showWord(root);
+  else showFace(root);
 }

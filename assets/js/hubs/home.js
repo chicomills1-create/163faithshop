@@ -324,7 +324,7 @@ async function fillTodaysWord(body) {
       <p class="hw-meta" style="margin-top:6px">${esc(e.reference)}</p>
       <div class="hw-quote" data-testid="home-word-verse">“${esc(e.verse)}”</div>
       <button class="hw-btn" type="button" data-hw-open>Read today's word in the Read hub →</button>`;
-    body.querySelector('[data-hw-open]').addEventListener('click', () => { location.hash = '#/read'; });
+    body.querySelector('[data-hw-open]').addEventListener('click', () => { location.hash = '#/read/word'; });
   } catch {
     if (body.isConnected) hwFallback(body);
   }
