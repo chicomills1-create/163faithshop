@@ -2395,7 +2395,21 @@ async function faithAnswer(raw) {
     return show('<b>16:3 Faith is the futuristic hip-hop church</b> — “Commit thy works unto the LORD” (Proverbs 16:3). One faith. Many voices. A place to belong. The house has six hubs: <b>Watch · Read · Pray · Community · Give · Shop</b> — and one label, <b>16:3 Faith Records</b>, whose own signed artists are the music of this house. It is pastored by its founder, <b>Pastor Jeremy “Chico” Mills</b>, a USAF veteran. Membership is free.', 'community');
   }
   const d = await faLoad();
-  const counters = d.meta?.counters?.livePulse20261119 || d.meta?.counters || {};
+  /* Counters live-first — the same one-source rule as Home's strip:
+     the baked meta snapshot (livePulse20261119: 84 requests / 21 lifted)
+     stood still while the live pulse moved (89 / 28 on 2026-12-22), so
+     Faith Answers quoted stale totals. Try the live pulse first; the
+     baked snapshot stands only when the API does not answer. */
+  let counters = d.meta?.counters?.livePulse20261119 || d.meta?.counters || {};
+  try {
+    const pr = await fetch('https://faith-hub-api-railway-production.up.railway.app/api/community/pulse');
+    if (pr.ok) {
+      const lp = await pr.json();
+      if ([lp.members, lp.prayerRequests, lp.prayersLifted].every((n) => Number.isFinite(n))) {
+        counters = { members: lp.members, testimoniesCounter: lp.testimonies, prayerRequests: lp.prayerRequests, prayersLifted: lp.prayersLifted };
+      }
+    }
+  } catch { /* live pulse unreachable — the baked snapshot stands */ }
   /* Today's Word — the day's devotional; the verse is quoted only from
      the carried KJV data, never generated. */
   if (/today'?s word|verse of the day|daily word|devotional/.test(low)) {
