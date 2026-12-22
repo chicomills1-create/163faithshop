@@ -1794,6 +1794,7 @@ async function navigate(name) {
      surface of this house. Every #/listen route (hub, doors, artist
      pages; routeFromHash keeps only the first segment) -> records. */
   if (name === 'listen') name = 'records';
+  if (name === 'account') { /* the account desk IS Settings — the guessed #/account URL rendered a blank main area; land on the real page */ history.replaceState(null, '', '#/settings'); name = 'settings'; }
   if (name === 'watch') { /* retired door — every old link lands on the house Films section */ const rest = window.location.hash.slice('#/watch'.length); history.replaceState(null, '', '#/films' + (rest && rest.startsWith('/') ? rest : '')); name = 'films'; } if (![...HUB_ORDER, 'home', 'people', 'pastor', 'signin', 'join', 'records', 'settings', 'privacy', 'moderation'].includes(name)) name = 'home';
   root.classList.remove('hub-wide');
   const from = currentHub;
@@ -2314,6 +2315,7 @@ try {
     f.className = 'house-footer';
     f.innerHTML = `<span class="hf-brand">16:3 FAITH LLC</span>
       <a href="#/privacy">Privacy Policy</a>
+      <a href="#/settings">Settings</a>
       <button type="button" class="hf-rules" data-footer-rules>Community Rules</button>
       <a href="mailto:hello@163faith.com">Safety contact</a>`;
     f.querySelector('[data-footer-rules]')?.addEventListener('click', () => openHouseRules());
