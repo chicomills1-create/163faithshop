@@ -281,7 +281,7 @@ const RELEASES = [
 {
  catalog: '163FR-030',
  title: 'Hark! The Herald Angels Sing',
- artistName: 'Malachi Reed & Amara Grace',
+ artistName: 'Malachi & Amara Grace',
  kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 5',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/malachi-amara-duo-cover-163.webp',
  state: 'playable',
@@ -291,7 +291,7 @@ const RELEASES = [
 {
  catalog: '163FR-030',
  title: 'Hark! The Herald Angels Sing (Remix)',
- artistName: 'Malachi Reed & Amara Grace',
+ artistName: 'Malachi & Amara Grace',
  kind: 'EP \u00b7 "163 Faith Christmas" \u00b7 Track 6',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/malachi-amara-duo-cover-163.webp',
  state: 'playable',
@@ -393,7 +393,7 @@ const RELEASES = [
 {
  catalog: null,
  title: '16:3 (God So Loved)',
- artistName: 'Malachi Reed & Amara Grace',
+ artistName: 'Malachi & Amara Grace',
  kind: 'Album · "The One" · Track 2',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/malachi-amara-duo-cover-163.webp',
  state: 'playable',
@@ -403,7 +403,7 @@ const RELEASES = [
 {
  catalog: null,
  title: '16:3 (God So Loved) — Malachi Solo',
- artistName: 'Malachi Reed',
+ artistName: 'Malachi',
  kind: 'Album · "The One" · Track 3',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/malachi-portrait.webp',
  state: 'playable',
@@ -25765,10 +25765,14 @@ function interiorRowArtists(rowKey) {
   }
   const poolOrder = new Map(hugeArmyPool().map((a, i) => [a.name, i]));
   const pages = [];
+  let resolved = 0;
   if (pagesDoc && pagesDoc.artists) {
     for (const n of names) {
       const p = pagesDoc.artists.find((a) => a.name === n);
-      if (p && p.portrait) pages.push(p);
+      if (p) {
+        resolved++;
+        if (p.portrait) pages.push(p);
+      }
     }
   }
   pages.sort((x, y) => {
@@ -25776,7 +25780,12 @@ function interiorRowArtists(rowKey) {
     const yi = poolOrder.has(y.name) ? poolOrder.get(y.name) : 10000;
     return xi - yi || x.name.localeCompare(y.name);
   });
-  return { count: names.size, pages };
+  /* The count is DISTINCT ARTISTS (audit D4, chair's ruling): the
+     page artists this row's billings resolve to -- each artist once,
+     however the billings style their name -- never the raw billing
+     count, which read every 'X feat. Y' / 'X & Y' credit as one more
+     artist. (Without the page doc, the billing count stands.) */
+  return { count: (pagesDoc && pagesDoc.artists) ? resolved : names.size, pages };
 }
 function bySoundHtml() {
   const cards = RELEASE_ROWS.map((r) => {
@@ -26017,10 +26026,11 @@ function stageOfName(artistName) {
    the page record whose name is the billing's primary segment; the
    slugified primary (a leading 'The ' is dropped -- RELEASES bills
    'The Multitude' with the article; its slug is 'multitude'); and
-   one explicit alias for the one remaining known variance (RELEASES
-   bills 'Malachi Reed'; his page record is named 'Malachi').
+   any explicit alias in CINE_NAME_ALIASES (the map stands empty:
+   the one known variance was normalized at the billing itself --
+   audit D5 -- and a future variance earns its alias here).
    Returns nulls unless the found record actually carries a cine. */
-const CINE_NAME_ALIASES = { 'Malachi Reed': 'malachi' };
+const CINE_NAME_ALIASES = {};
 function cineRescue(primary) {
   const none = { artistArt: null, cine: null, cineFocus: null };
   if (!primary || !pagesDoc) return none;
