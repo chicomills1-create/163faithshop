@@ -24935,6 +24935,7 @@ const CSS = `
 @media(min-width:760px){.rec-aotm-grid{grid-template-columns:300px 1fr;align-items:center}}
 .rec-aotm-art{position:relative}
 .rec-aotm-art img{width:100%;aspect-ratio:1/1.08;object-fit:cover;border-radius:16px;display:block}
+.rec-aotm-art video{width:100%;aspect-ratio:1/1.08;object-fit:cover;border-radius:16px;display:block}
 .rec-aotm-badge{position:absolute;right:-12px;bottom:-12px;width:66px;height:66px;border-radius:50%;background:#0a0a0a;border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(212,167,44,.22),0 10px 26px rgba(0,0,0,.55);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:30px}
 .rec-aotm-eyebrow{font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi);margin:0}
 .rec-aotm-kicker{font-family:var(--anton);text-transform:uppercase;font-size:clamp(24px,6vw,34px);line-height:1;color:var(--bone);margin:10px 0 0;letter-spacing:.04em}
@@ -25651,9 +25652,13 @@ function houseWordsHtml() {
    builder (wireInterior). Titus carries no live film yet — his
    premiere ("Pipe in the Company") is in the production queue — so
    no film button renders; the packet names the gap. The month line
-   derives from the calendar at render. */
+   derives from the calendar at render. LIVING PORTRAIT (founder,
+   2026-12-22 — the Kairo treatment): the hero art carries Titus's
+   5-second living loop (AOTM_LIVING_SRC) with the still as poster;
+   reduced-motion visitors get the still alone. */
 const AOTM_ARTIST_SLUG = 'titus-oyelaran';
 const AOTM_ALBUM_SLUG = 'every-instrument-in-the-house';
+const AOTM_LIVING_SRC = 'https://storage.googleapis.com/faith-films/assets/img/label/titus-oyelaran-living.mp4';
 function aotmHtml() {
   const album = ALBUMS.find((a) => a.slug === AOTM_ALBUM_SLUG);
   if (!album) return '';
@@ -25665,11 +25670,16 @@ function aotmHtml() {
   const rowDef = RELEASE_ROWS.find((r) => r.key === meta.row);
   const genre = rowDef ? rowDef.label : '';
   const month = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }).toUpperCase();
+  const focusAttr = page ? frameStyle(page) : artFocusStyle(portrait);
+  const aotmMotion = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const artMedia = aotmMotion
+    ? `<video src="${AOTM_LIVING_SRC}" poster="${esc(portrait)}"${focusAttr} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`
+    : `<img loading="lazy" src="${esc(portrait)}" alt=""${focusAttr} onerror="this.remove()">`;
   return `<section class="rec-aotm reveal" aria-label="Artist of the Month \u2014 ${esc(name)}">
     <span class="rec-aotm-star" aria-hidden="true">\u2605</span>
     <div class="rec-aotm-grid">
       <div class="rec-aotm-art">
-        <img loading="lazy" src="${esc(portrait)}" alt=""${page ? frameStyle(page) : artFocusStyle(portrait)} onerror="this.remove()">
+        ${artMedia}
         <span class="rec-aotm-badge" aria-hidden="true">\u2605</span>
       </div>
       <div>
