@@ -24973,8 +24973,8 @@ const CSS = `
 .rec-prods2{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
 @media(min-width:820px){.rec-prods2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rec-prod2{border:1px solid var(--line);border-radius:20px;background:var(--coal);overflow:hidden}
-.rec-prod2-strip{display:flex;height:118px;background:#0a0a0a}
-.rec-prod2-strip img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;object-position:50% 16%;display:block;filter:brightness(.92)}
+.rec-prod2-face{margin:0;aspect-ratio:16/10;background:#0a0a0a;overflow:hidden}
+.rec-prod2-face img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.95)}
 .rec-prod2-body{padding:18px 20px 20px}
 .rec-prod2-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .rec-prod2-tag{font-size:10px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
@@ -25703,46 +25703,16 @@ function aotmHtml() {
    repeats them here), and SEARCH THE LABEL — the hub's existing
    artist search, carried into this section with its wiring intact. */
 function rosterHtml() {
-  const counts = hugeCounters();
   return `<section aria-label="The Roster">
-    <div class="rec-sechead rec-giant-head reveal" id="rec-roster"><span class="no">02 / The Roster</span>
+    <div class="rec-sechead rec-giant-head reveal" id="rec-roster"><span class="no">03 / The Roster</span>
       <div class="rec-split">
         <h2 class="rec-giant">THE<br>ROSTER<span class="gold">.</span></h2>
         <p class="rec-split-copy">Every artist here is <b>signed to 16:3 Faith Records \u2014 and to no one else\u2019s catalog.</b> No borrowed rosters, no rented faces: this house writes its own, records its own, and releases its own. The roster grows by the wave \u2014 search the label and find your new favorite voice.</p>
       </div>
     </div>
-    <div class="rec-army-counts reveal">
-      <div class="rec-count"><span class="rec-count-n">${counts.artists}</span><span class="rec-count-l">ARTISTS</span></div>
-      <div class="rec-count"><span class="rec-count-n">${counts.albums}</span><span class="rec-count-l">ALBUMS</span></div>
-      <div class="rec-count"><span class="rec-count-n">${counts.tracks}</span><span class="rec-count-l">TRACKS</span></div>
-    </div>
     ${artistSearchHtml()}
     <p class="reveal" style="text-align:center;margin-top:14px"><button type="button" class="rec-pill" data-artists-index>Every artist A\u2013Z \u2197</button></p>
-    ${walkOfFameHtml()}
   </section>`;
-}
-
-/* THE WALK OF FAME — the gold star as this house's signature
-   (founder, 2026-12-22 14:24 MST: "we are on hollywood walk of fame
-   like Kairobot... We are Faith.. step back!"). The flagship artists'
-   names set into gold star plaques, Walk-of-Fame style — the name IN
-   the star. This is a ROSTER surface: names live here, on the stars.
-   The genre cards in BY SOUND still carry no names (house law) — the
-   two systems are distinct by design. A plaque is a door to the
-   artist's own page (wirePageNav's [data-artist-page] contract). */
-function walkOfFameHtml() {
-  if (!pagesDoc || !pagesDoc.artists) return '';
-  const stars = INTERIOR_FLAGSHIPS.map((s) => pagesDoc.artists.find((a) => a.slug === s)).filter(Boolean);
-  if (!stars.length) return '';
-  const plaque = (a) => `<article class="rec-walk-star reveal" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} \u2014 their page">
-      <svg class="rec-walk-svg" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,3 61.8,37.1 97.6,37.6 68.9,59.3 79.4,94.4 50,73.5 20.6,94.4 31.1,59.3 2.4,37.6 38.2,37.1" fill="var(--gold)"/></svg>
-      <span class="rec-walk-name">${esc(a.name)}</span>
-    </article>`;
-  return `<div class="rec-walk reveal">
-    <p class="rec-walk-kicker">\u2605 The Walk of Fame \u2605</p>
-    <p class="rec-walk-line">Step back. Faith has arrived.</p>
-    <div class="rec-walk-grid">${stars.map(plaque).join('')}</div>
-  </div>`;
 }
 
 /* 03 — BY SOUND: FIND YOUR SOUND. The genre wall as face-strip
@@ -25805,7 +25775,7 @@ function bySoundHtml() {
     </article>`;
   }).join('');
   return `<section aria-label="By Sound">
-    <div class="rec-sechead rec-giant-head reveal" id="rec-bysound"><span class="no">03 / By Sound</span>
+    <div class="rec-sechead rec-giant-head reveal" id="rec-bysound"><span class="no">04 / By Sound</span>
       <div class="rec-split">
         <h2 class="rec-giant">FIND YOUR<br><span class="out">SOUND.</span></h2>
         <p class="rec-split-copy">Twelve sounds, <b>one house.</b> Every genre on this label is a room with its own weather \u2014 walk the rows, find the sound your spirit has been humming, and press play.</p>
@@ -26048,31 +26018,6 @@ function cineRescue(primary) {
     if (byAlias && byAlias.cine) return fromRecord(byAlias);
   }
   return none;
-}
-
-function featuredHtml(act) {
-  return `
-  <article class="rec-act reveal">
-    <div class="rec-duo${frameClass(act)}">
-      ${act.members.map((m) => `
-      <figure class="rec-voice${frameClass(m)}">
-        <img loading="lazy" src="${esc(m.portrait)}" alt=""${frameStyle(m)} onerror="this.remove()">
-        <figcaption class="cap"><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption>
-      </figure>`).join('')}
-    </div>
-    <div class="rec-act-main">
-      <h3><a href="${esc(act.artistHash)}" style="color:inherit;text-decoration:none">${esc(act.billing)}</a></h3>
-      <span class="rec-chip">${esc(act.chip)}</span>
-      <p class="rec-actbio">${esc(act.actBio)}</p>
-      <div class="rec-voicebios">
-        ${act.members.map((m) => `<div class="rec-voicebio"><b>${esc(m.name)}</b><p>${esc(m.bio)}</p></div>`).join('')}
-      </div>
-      <div class="rec-actlinks">
-        <a class="rec-goldbtn" href="${esc(act.artistHash)}">Hear the duo <span>↗</span></a>
-        ${hasPage(act.slug) ? `<a class="rec-card-page" href="#/records/${esc(act.slug)}" data-artist-page="${esc(act.slug)}">Their page <span>↗</span></a>` : ''}
-      </div>
-    </div>
-  </article>`;
 }
 
 
@@ -28552,22 +28497,24 @@ function producerCardHtml(p) {
         <p>Spanish gospel-pop production.</p>
         <p>Produced by Casa Dorada — 16:3 Faith Records.</p>
       </div>` : '';
-  /* The Kairo format: PRODUCER tag, the face strip of the producer's
-     own artists, the derived artist count, the name huge, the line.
+  /* The featured format (founder orders 2026-12-22 21:11-21:14 MST):
+     the producer's OWN portrait leads the card — face whole in a
+     16/10 feature frame at the record's measured focus — then the
+     PRODUCER tag, the derived artist count, the name huge, the line.
      Artists derive from PRODUCER_BREAKDOWN — the same census the
-     card's own breakdown renders — counted distinct, faces in
-     breakdown order. The Meet-the-producer expansion (bio, sound,
+     card's own breakdown renders — counted distinct. The artists'
+     face strip is retired: on Xavi's card it rendered his one
+     artist (Alondra Solana) full-width, where she read as the DJ's
+     own face cropped to her forehead — the founder's defect report
+     of 21:12 MST. The Meet-the-producer expansion (bio, sound,
      the per-genre breakdown) is preserved whole beneath. */
   const entries = PRODUCER_BREAKDOWN[p.slug] || [];
   const slugs = [];
   for (const e of entries) if (e.artist && !slugs.includes(e.artist)) slugs.push(e.artist);
-  const faces = slugs.slice(0, 5).map((s) => {
-    const pg = pagesDoc && pagesDoc.artists ? pagesDoc.artists.find((a) => a.slug === s) : null;
-    return pg && pg.portrait ? `<img loading="lazy" src="${esc(pg.portrait)}" alt=""${frameStyle(pg)} onerror="this.remove()">` : '';
-  }).join('');
+  const face = p.portrait ? `<figure class="rec-prod2-face"><img loading="lazy" src="${esc(p.portrait)}" alt=""${frameStyle(p)} onerror="this.remove()"></figure>` : '';
   return `
   <article class="rec-prod2 reveal" data-producer="${esc(p.slug)}">
-    ${faces ? `<div class="rec-prod2-strip" aria-hidden="true">${faces}</div>` : ''}
+    ${face}
     <div class="rec-prod2-body">
       <div class="rec-prod2-top"><span class="rec-prod2-tag">Producer</span><span class="rec-prod2-count">${slugs.length} ARTISTS</span></div>
       <h3 class="rec-prod2-name">${esc(p.name)}</h3>
@@ -28591,7 +28538,7 @@ function producersSectionHtml() {
   const list = pagesDoc && Array.isArray(pagesDoc.producers) ? pagesDoc.producers : [];
   if (!list.length) return '';
   return `
-    <div class="rec-sechead rec-giant-head reveal" id="rec-producers"><span class="no">04 / The Producers</span><h2 class="rec-giant">THE<br>PRODUCERS<span class="gold">.</span></h2><p class="rec-pressplay">The hands behind the sound.</p><p>Before the first verse, before the choir comes in, before the room starts moving — somebody has to build the sound. Meet the producers holding down 16:3 Faith Records.</p></div>
+    <div class="rec-sechead rec-giant-head reveal" id="rec-producers"><span class="no">02 / The Producers</span><h2 class="rec-giant">THE<br>PRODUCERS<span class="gold">.</span></h2><p class="rec-pressplay">The hands behind the sound.</p><p>Before the first verse, before the choir comes in, before the room starts moving — somebody has to build the sound. Meet the producers holding down 16:3 Faith Records.</p></div>
     <div class="rec-prods2">${list.map(producerCardHtml).join('')}</div>`;
 }
 
@@ -29499,10 +29446,9 @@ async function renderHub(root, { player } = {}) {
     ${aotmHtml()}
     ${starDividerHtml()}
     ${houseWordsHtml()}
-    ${featuredHtml(ACTS.find(a => a.featured))}
+    ${producersSectionHtml()}
     ${rosterHtml()}
     ${bySoundHtml()}
-    ${producersSectionHtml()}
     <div class="rec-sechead rec-giant-head reveal" id="rec-albums"><span class="no">05 / All Releases</span><h2 class="rec-giant">ALL <span class="gold">RELEASES.</span></h2><p class="rec-pressplay">Press play \u2014 or open the album.</p><p>Every album in the house, filed by sound \u2014 full albums and albums still in the studio, together. The newest carry the NEW tag, right inside their row.</p></div>
     ${albumCardsHtml()}
       ${breakHtml()}
