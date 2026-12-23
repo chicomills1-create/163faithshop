@@ -1,3 +1,34 @@
+/* HOME-HERO AMENDMENT 2026-12-22 (home-hero packet, founder order
+   2026-12-22 14:06 MST, mirroring the kairobot.ai homepage Jeremy
+   screenshotted the same hour): the house hero is RETIRED. The top of
+   Home is now the LABEL hero — four label artists side by side
+   (Gideon Vale · Rebekah Acheampong · Miriam Shiloh · Titus Oyelaran) as
+   one composed strip, a low caption in the Kairo position (label name
+   + a "New:" line, NOT a headline across faces), and the WHOLE hero
+   is one link to #/records. Below it, the door grid carries the six
+   remaining doors — FILMS · READ · PRAY · COMMUNITY · PEOPLE ·
+   ASK FAITH — as image cards with a small label at bottom-left
+   (Kairo's card form; the number chips and blurbs retire). THE LABEL
+   door leaves the grid (promoted to the hero); the GIVE and SHOP
+   grid cards retire with this layout (their hubs and routes are
+   untouched — Give stays in the shell's HUB_ORDER; Shop stays CUT
+   for v1). ASK FAITH has no hub route (the shell router's whitelist
+   carries no 'ask'); its card drives the shell's own Faith Answers
+   strip in index.html — scroll + focus #fa-input. Everything below
+   the grid is UNCHANGED: Today's Word, the showcase row, the
+   counters, Meet the Pastor. The hero composites are built from the
+   bucket-verified label portraits (build-hero.py in the packet);
+   slot 4 is Titus Oyelaran, standing in a true portrait generated
+   2026-12-22 for this hero (PORTRAIT-ADDENDUM.md in the packet) —
+   his data portrait was his album cover, which carries burned-in
+   name text. The "New:" title is DERIVED, never hand-picked: the
+   records hub's own newReleaseCards() ordering (ALBUM_RELEASE_META
+   siteReleasedAt, newest first, ALBUMS order breaking ties) puts
+   "Every Instrument in the House" (Titus Oyelaran, 2026-12-20,
+   first of the five families tied that day) at the head of the
+   label's own New row. If the label's newest changes, the landing
+   seat re-derives and updates the two caption strings + aria-label
+   in render() — the derivation recipe is in the packet. */
 /* KAIRO-FORM REBUILD 2026-12-15 (home-kairo-form packet): the homepage
    takes the Kairo form — ONE big cinematic stage box on top, then a grid
    of door boxes below it (founder direction 2026-12-15, matching the
@@ -46,20 +77,16 @@
    daily-word API exists, the word rides the devotional data). One data
    source, no second copy to drift. If the data cannot load, the section
    says so and points at the Read hub — nothing is fabricated. */
-/* The Crowned Heavy Hoodie's real product photo, referenced exactly as the
-   shop hub's own catalog data references it (assets/data/shop/products.json,
-   product "crowned-heavy-hoodie" → "img"). No generated art on the Shop
-   tile — the real 16:3 mark on the real garment is the point. */
-const SHOP_TILE_IMG = 'https://files.cdn.printful.com/files/165/16596b1e990f2038c70450d8a836d73b_preview.png';
+/* HOME-HERO AMENDMENT: the Shop tile (and its Printful product-photo
+   const) retires with the six-door grid — Shop is CUT for v1 and
+   carries no card. The shop hub itself is untouched. */
 const TILES = [
-  { hub: 'people',    num: '01', name: 'THE PEOPLE', blurb: 'The Hall of Faith — their stories, words & films', film: 'https://storage.googleapis.com/faith-films/assets/video/tile-people-loop.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
- { hub: 'records',   num: '02', name: 'THE LABEL', blurb: '16:3 Faith Records — our own artists & releases', img: 'https://storage.googleapis.com/faith-films/assets/img/label/hero-studio-2026-12-13-square.webp', alt: 'The label studio — a man at the mixing console and a singer in the booth' },
-  { hub: 'films',     num: '03', name: 'FILMS',     blurb: 'Every film here was made by this house', film: 'https://storage.googleapis.com/faith-films/assets/video/loop-films.mp4', poster: 'https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp', img: 'https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp', alt: 'Jesus praying in Gethsemane at night — a 16:3 Faith film' },
-  { hub: 'read',      num: '04', name: 'READ',      blurb: 'Bible, devotionals & the book', film: 'https://storage.googleapis.com/faith-films/assets/video/loop-read.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-read.webp',     alt: 'A young woman with long braids reading an open book in warm window light' },
-  { hub: 'pray',      num: '05', name: 'PRAY',      blurb: 'The Prayer Room',              film: 'https://storage.googleapis.com/faith-films/assets/video/tile-pray-loop.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-pray.webp',      alt: 'A young man in a black hoodie praying by a window, hands open in golden light' },
-  { hub: 'community', num: '06', name: 'COMMUNITY', blurb: 'Feed, testimonies & members',  film: 'https://storage.googleapis.com/faith-films/assets/video/loop-community.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food' },
-  { hub: 'give',      num: '07', name: 'GIVE',      blurb: 'Offerings & partnership',      film: 'https://storage.googleapis.com/faith-films/assets/video/tile-give-loop.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-give.webp',     alt: 'A young man handing a bag of groceries to a young woman at a produce table' },
-  { hub: 'shop',      num: '08', name: 'SHOP',      blurb: 'Wear the work — gold on black', film: 'https://storage.googleapis.com/faith-films/assets/video/tile-shop-loop.mp4', img: SHOP_TILE_IMG, alt: 'The Crowned Heavy Hoodie — a real 16:3 Faith product photo from the shop' },
+  { hub: 'films',     name: 'FILMS',     label: 'Every film here was made by this house', film: 'https://storage.googleapis.com/faith-films/assets/video/loop-films.mp4', poster: 'https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp', img: 'https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp', alt: 'Jesus praying in Gethsemane at night — a 16:3 Faith film' },
+  { hub: 'read',      name: 'READ',      label: 'Bible, devotionals & the book', film: 'https://storage.googleapis.com/faith-films/assets/video/loop-read.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-read.webp',     alt: 'A young woman with long braids reading an open book in warm window light' },
+  { hub: 'pray',      name: 'PRAY',      label: 'The Prayer Room',              film: 'https://storage.googleapis.com/faith-films/assets/video/tile-pray-loop.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-pray.webp',      alt: 'A young man in a black hoodie praying by a window, hands open in golden light' },
+  { hub: 'community', name: 'COMMUNITY', label: 'Feed, testimonies & members',  film: 'https://storage.googleapis.com/faith-films/assets/video/loop-community.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food' },
+  { hub: 'people',    name: 'PEOPLE',    label: 'The Hall of Faith — their stories, words & films', film: 'https://storage.googleapis.com/faith-films/assets/video/tile-people-loop.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
+  { ask: true,        name: 'ASK FAITH', label: 'Faith Answers — from this house’s own shelves', img: 'https://storage.googleapis.com/faith-films/assets/img/people/scene-thaddaeus-question.webp', alt: 'Thaddaeus asks his question at the table and the Lord answers — the upper room by candlelight' },
 ];
 /* Counters — ONE SOURCE for every surface in the house (SPEC §2 D4): the
    live pulse, GET /api/community/pulse on the production API (members /
@@ -200,10 +227,24 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
    over a reserved dark ground (#070707) so the type renders even if
    the art fails (the W-FALL discipline). Gold edge-glow on the panel,
    per the label packet's new-age register. */
-.kf-hero{position:relative;border:1px solid rgba(212,175,55,.35);border-radius:20px;overflow:hidden;background:#070707;aspect-ratio:1/1;box-shadow:0 0 42px rgba(212,175,55,.14),0 24px 60px rgba(0,0,0,.55)}
-@media(min-width:641px){.kf-hero{aspect-ratio:4/3}}
-@media(min-width:921px){.kf-hero{aspect-ratio:16/9}}
-.kf-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:hkenburns 16s ease-in-out infinite alternate}
+/* HOME-HERO LANDING — founder typography ruling 2026-12-22 14:23 MST
+   (packet PORTRAIT-ADDENDUM): the hero caption/wordmark consumes the
+   site's locked ANTON display token — the same stack and self-hosted
+   woff2 the label hub carries — scoped to the hero, which holds the
+   caption. No separate hero font. */
+@font-face{font-family:'Anton';src:url('assets/fonts/anton-400-latin-v1.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+.kf-hero{--anton:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif}
+.kf-hero{position:relative;display:block;text-decoration:none;color:var(--bone);border:1px solid rgba(212,175,55,.35);border-radius:20px;overflow:hidden;background:#070707;aspect-ratio:4/3;box-shadow:0 0 42px rgba(212,175,55,.14),0 24px 60px rgba(0,0,0,.55)}
+@media(min-width:641px){.kf-hero{aspect-ratio:16/9}}
+/* HOME-HERO AMENDMENT: the low caption (Kairo position — bottom-left,
+   over the shade, never across a face). The label name rides the
+   serif in bone with the mark + RECORDS in gold; the New line is
+   small gold beneath it. */
+.kf-cap{position:absolute;left:0;bottom:0;z-index:3;padding:18px 20px 20px;display:block}
+.kf-cap-name{display:flex;align-items:center;gap:10px;font-family:var(--anton);font-size:clamp(21px,3.4vw,34px);letter-spacing:.04em;color:var(--bone);text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.kf-cap-name .gold{color:var(--gold);text-shadow:0 0 22px rgba(212,175,55,.5)}
+.kf-cap-new{display:block;margin-top:5px;font-family:var(--anton);font-size:13.5px;letter-spacing:.02em;color:var(--gold-hi);text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.kf-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;animation:hkenburns 16s ease-in-out infinite alternate}
 /* The hero loop — a real cinematic video layer over the still photo
    (the photo is first paint + the reduced-motion face). The video
    fades in when it can play; JS starts it after first paint and the
@@ -248,9 +289,12 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
 .kf-door-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kf-door-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.16),rgba(5,5,5,0) 38%,rgba(5,5,5,.92))}
 .kf-door-num{position:absolute;top:12px;left:12px;font-size:10px;letter-spacing:.26em;color:var(--gold-hi);background:rgba(5,5,5,.55);border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:4px 9px;text-transform:uppercase}
-.kf-door-name{position:absolute;left:0;right:0;bottom:0;padding:14px}
-.kf-door-name h3{font-family:var(--serif);font-size:clamp(19px,2.6vw,27px);line-height:1.12;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-.kf-door-name p{font-size:12.5px;color:var(--bone);line-height:1.45;margin-top:4px;opacity:.92}
+/* HOME-HERO AMENDMENT: Kairo card form — a small label at bottom-left
+   (gold mark + name), no number chip, no blurb. The blurb text lives
+   on in each door's aria-label. */
+.kf-door-name{position:absolute;left:0;right:0;bottom:0;padding:12px 14px}
+.kf-door-name h3{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:clamp(15px,2vw,20px);line-height:1.12;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.kf-door-mark{color:var(--gold);font-size:.82em;text-shadow:0 0 14px rgba(212,175,55,.55)}
 .showcase{margin-top:26px}
 .showcase-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .showcase-row{display:flex;gap:12px;overflow-x:auto;padding:14px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
@@ -406,23 +450,10 @@ function armDoorVideos(scope) {
   scope.querySelectorAll('.kf-door').forEach((c) => vio.observe(c));
 }
 
-/* The hero loop starts from JS after first paint (CURE 3a — the
-   autoplay attribute is gone) and pauses when the stage scrolls off
-   or the tab hides. The still beneath is the first paint and the
-   reduced-motion face. */
-function armHeroVideo(stage) {
-  const v = stage && stage.querySelector('video.kf-vid');
-  if (!v) return;
-  const start = () => { if (!document.hidden) v.play().catch(() => {}); };
-  start();
-  if (typeof IntersectionObserver === 'function') {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) start(); else v.pause();
-    }), { threshold: 0.1 });
-    io.observe(stage);
-  }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) v.pause(); });
-}
+/* HOME-HERO AMENDMENT: armHeroVideo retired with the house hero's
+   video layer — the label hero is a still composition (the kf-img
+   Ken Burns drift is its only motion, and it dies under
+   prefers-reduced-motion with the rest of the motion system). */
 
 /* Build the showcase row from the carried data — PER-LEG MOUNTING
    (CURE 4(b)): the base awaited one Promise.all of ~530 KB of JSON
@@ -511,31 +542,25 @@ export function render(root, { navigate }) {
     ${HW_STYLE}
     <div class="hm-atmo" aria-hidden="true"></div>
     <div class="${REDUCED ? '' : 'motion'}">
-    <section class="kf-hero gold-frame" data-kf-hero aria-label="16:3 Faith — the house">
-      <img class="kf-img" src="https://storage.googleapis.com/faith-films/assets/img/home/hero-movement.webp" alt="Five friends laughing together on a city street at night, in black streetwear with gold trim" fetchpriority="high">
-      ${REDUCED ? '' : `<video class="kf-vid" muted loop playsinline preload="metadata" poster="https://storage.googleapis.com/faith-films/assets/video/loop-hero-poster.webp" aria-hidden="true" oncanplay="this.classList.add('on')"><source src="https://storage.googleapis.com/faith-films/assets/video/loop-hero.mp4" type="video/mp4"></video>`}
+    <a class="kf-hero gold-frame" data-kf-hero href="#/records" aria-label="16:3 Faith Records — the label. New: Every Instrument in the House, by Titus Oyelaran. Open the label.">
+      <img class="kf-img" src="https://storage.googleapis.com/faith-films/assets/img/home/hero-label-phone.webp" srcset="https://storage.googleapis.com/faith-films/assets/img/home/hero-label-phone.webp 1560w, https://storage.googleapis.com/faith-films/assets/img/home/hero-label-wide.webp 2560w" sizes="100vw" alt="Four 16:3 Faith Records artists in gold light — Gideon Vale with his violin, Rebekah Acheampong, Miriam Shiloh in worship, Titus Oyelaran singing into a raised microphone" fetchpriority="high">
       <span class="glow-sweep" aria-hidden="true"></span>
       <span class="kf-glow" aria-hidden="true"></span>
       <span class="kf-shade"></span>
-      <span class="kf-side" aria-hidden="true">01 / THE HOUSE</span>
-      <span class="kf-type">
-        <span class="hero-mark">16:3 <b>FAITH</b></span>
-        <span class="kf-in">
-          <span class="kf-head" style="display:block">FAITH HAS A <span class="gold">NEW SOUND.</span></span>
-          <span class="kf-line" style="display:block">One faith. Many voices. A place to belong.</span>
-        </span>
+      <span class="kf-cap">
+        <span class="kf-cap-name"><span class="gold" aria-hidden="true">✦</span><span>16:3 FAITH&nbsp;<span class="gold">RECORDS</span></span></span>
+        <span class="kf-cap-new">New: Every Instrument in the House</span>
       </span>
-    </section>
+    </a>
 
     <div class="kf-grid">
       ${TILES.map((t) => `
-        <button class="kf-door" type="button" data-hub="${t.hub}"${t.film ? ' data-hubfilm' : ''} aria-label="${esc(t.name)} — ${esc(t.blurb)}">
+        <button class="kf-door" type="button" ${t.ask ? 'data-ask' : `data-hub="${t.hub}"`}${t.film ? ' data-hubfilm' : ''} aria-label="${esc(t.name)} — ${esc(t.label)}">
           <img class="kf-door-img" src="${esc(t.img)}" alt="${esc(t.alt)}" loading="lazy">
           ${t.film && !REDUCED ? `<video class="kf-door-vid" muted loop playsinline preload="none" poster="${esc(t.poster || t.img)}" aria-hidden="true"><source src="${t.film}" type="video/mp4"></video>` : ''}
           <span class="glow-sweep" aria-hidden="true"></span>
           <span class="kf-door-shade"></span>
-          <span class="kf-door-num">${t.num} / DOOR</span>
-          <span class="kf-door-name"><h3>${t.name}</h3><p>${t.blurb}</p></span>
+          <span class="kf-door-name"><h3><span class="kf-door-mark" aria-hidden="true">✦</span>${t.name}</h3></span>
         </button>`).join('')}
     </div>
 
@@ -573,8 +598,19 @@ export function render(root, { navigate }) {
   root.querySelectorAll('[data-hub]').forEach((el) => {
     el.addEventListener('click', () => { location.hash = `#/${el.dataset.hub}`; });
   });
-  armHeroVideo(root.querySelector('[data-kf-hero]'));
   armDoorVideos(root);
+  /* ASK FAITH: no hub route exists — the card drives the shell's own
+     Faith Answers strip (index.html #faith-answers / #fa-input),
+     scrolling it into view and putting the visitor's cursor in the
+     question box. */
+  root.querySelectorAll('[data-ask]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const inp = document.getElementById('fa-input');
+      if (!inp) return;
+      inp.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' });
+      inp.focus({ preventScroll: true });
+    });
+  });
   fillTodaysWord(root.querySelector('[data-hw-body]'));
   fillCounters(root.querySelector('[data-counters]'), root.querySelector('[data-counters-note]'));
   fillShowcase(root.querySelector('[data-showcase]'));
