@@ -45,7 +45,148 @@
           "state": "playable",
           "src": "https://storage.googleapis.com/faith-films/assets/audio/god-so-loved-malachi-solo.mp3"
         }
-      }
+      },
+    {
+      "catalog": "163FR-001",
+      "title": "Love That Found Us",
+      "album": "malachi-amara-debut-album",
+      "billing": "Malachi & Amara Grace",
+      "kind": "Album · \"Love That Found Us\"",
+      "art": "https://storage.googleapis.com/faith-films/assets/img/label/love-that-found-us-cover.webp",
+      "note": null,
+      "play": {
+        "state": "notyet",
+        "src": null
+      },
+      "tracks": [
+        {
+          "n": 1,
+          "title": "16:3 (God So Loved)",
+          "album": "malachi-amara-debut-album",
+          "anchor": "John 3:16",
+          "producer": "Block Party"
+        },
+        {
+          "n": 2,
+          "title": "While We Were Yet Sinners",
+          "album": "malachi-amara-debut-album",
+          "anchor": "Romans 5:8",
+          "producer": "Block Party",
+          "feature": "Imani Rose"
+        },
+        {
+          "n": 3,
+          "title": "He First Loved Us",
+          "album": "malachi-amara-debut-album",
+          "anchor": "1 John 4:19",
+          "producer": "Block Party",
+          "feature": "Silas Reed"
+        },
+        {
+          "n": 4,
+          "title": "Drawn With Lovingkindness",
+          "album": "malachi-amara-debut-album",
+          "anchor": "Jeremiah 31:3",
+          "producer": "Block Party",
+          "feature": "Micah Sterling"
+        },
+        {
+          "n": 5,
+          "title": "Opened Their Understanding",
+          "album": "malachi-amara-debut-album",
+          "anchor": "Luke 24:45",
+          "producer": "Block Party",
+          "feature": "Ezra the Scribe"
+        },
+        {
+          "n": 6,
+          "title": "Abba, Father",
+          "album": "malachi-amara-debut-album",
+          "anchor": "Romans 8:15",
+          "producer": "Block Party",
+          "feature": "Obadiah Grant"
+        },
+        {
+          "n": 7,
+          "title": "Known of Him",
+          "album": "malachi-amara-debut-album",
+          "anchor": "1 Corinthians 8:3",
+          "producer": "Block Party",
+          "feature": "Miriam Shiloh"
+        },
+        {
+          "n": 8,
+          "title": "Written That Ye Might Believe",
+          "album": "malachi-amara-debut-album",
+          "anchor": "John 20:31",
+          "producer": "Block Party",
+          "feature": "Gideon Vale"
+        },
+        {
+          "n": 9,
+          "title": "No Greater Love",
+          "album": "malachi-amara-debut-album",
+          "anchor": "John 15:13",
+          "producer": "Block Party",
+          "feature": "Levi Hart"
+        },
+        {
+          "n": 10,
+          "title": "Herein Is Love",
+          "album": "malachi-amara-debut-album",
+          "anchor": "1 John 4:10",
+          "producer": "Block Party",
+          "feature": "Alondra Solana"
+        },
+        {
+          "n": 11,
+          "title": "Casteth Out Fear",
+          "album": "malachi-amara-debut-album",
+          "anchor": "1 John 4:18",
+          "producer": "Block Party",
+          "feature": "Jubal Banks"
+        },
+        {
+          "n": 12,
+          "title": "Passeth Knowledge",
+          "album": "malachi-amara-debut-album",
+          "anchor": "Ephesians 3:19",
+          "producer": "Block Party",
+          "feature": "Titus Oyelaran"
+        },
+        {
+          "n": 13,
+          "title": "Nothing Shall Separate",
+          "album": "malachi-amara-debut-album",
+          "anchor": "Romans 8:38–39",
+          "producer": "Block Party",
+          "feature": "June Abernathy"
+        },
+        {
+          "n": 14,
+          "title": "Who Loved Me",
+          "album": "malachi-amara-debut-album",
+          "anchor": "Galatians 2:20",
+          "producer": "Block Party",
+          "feature": "Malik Turner"
+        },
+        {
+          "n": 15,
+          "title": "Charity Never Faileth",
+          "album": "malachi-amara-debut-album",
+          "anchor": "1 Corinthians 13:8",
+          "producer": "Block Party",
+          "feature": "Of The Heavens"
+        },
+        {
+          "n": 16,
+          "title": "Love Came Down Looking for Me",
+          "album": "malachi-amara-debut-album",
+          "anchor": "Luke 15:4–7",
+          "producer": "Block Party"
+        }
+      ]
+    }
     ]
   },
   {
