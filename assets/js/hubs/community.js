@@ -801,7 +801,8 @@ async function loadLive() {
     S.testimonies = b.filter((p) => p.type === 'testimony');
     S.bakedMembers = bakedMembers.members || [];
     S.groups = bakedGroups?.groups || [];
-    S.counters = bakedMeta.counters?.livePulse20261119 || bakedMeta.counters;
+    /* Daily review 2026-12-23 (consult chatcmpl-EyHuMJHphczQqco4rhjHZ83Zu4GyE): do NOT seed counters from the baked 2026-11-19 snapshot — it flashed stale 126/84/21 on first paint before the live pulse settled at 145/89/28. Counters stay null (countersLine '' / pulse cells '…') until the live pulse leg below sets them: suppress-until-settled, the Dec-10 precedent. */
+    S.counters = null;
     S.members = buildDirectory();
     S.loaded = true; // real data backs the door counts from here on
     S.chainSettled = true; // the snapshot is a settled set: its counts are its own tape's counts
