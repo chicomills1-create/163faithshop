@@ -26146,6 +26146,31 @@ body.player-on .rec{padding-bottom:calc(var(--player-h,96px) + 84px)}
 .rec-films-title{font-family:var(--loud);text-transform:uppercase;font-size:21px;line-height:1.05;color:var(--bone);margin:4px 0 0}
 .rec-films-sub{color:var(--gold-hi);font-size:12.5px;margin:4px 0 0}
 @media (prefers-reduced-motion: reduce){.rec-films-card{transition:none}.rec-films-card:hover{transform:none}}
+
+/* ——— ARTIST-FIRST AF-3 (2026-12-23) ———
+   Album bottoms = faces: THE FACES ON THIS RECORD. Face cards
+   carry the Packet 3 artist treatment (4/5, r16, photo-fill on
+   the per-artist focus, gradient name plate) + the §7.6
+   one-liner under the plate; Packet 1 motion (.25s lift,
+   gold-dim brighten, :active .98, reduced-motion kill).
+   New classes only; no base rule is edited by this packet. */
+.rec-faces{margin-top:44px}
+.rec-faces-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;margin-top:18px}
+.rec-faces-rowlabel{margin:26px 0 0;color:var(--gold-hi);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.rec-face-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(18,18,18,.92);cursor:pointer;transition:border-color .25s ease,transform .25s ease}
+.rec-face-card:hover{border-color:var(--gold-dim);transform:translateY(-4px)}
+.rec-face-card:active{transform:scale(.98)}
+.rec-face-art{position:relative;aspect-ratio:4/5;background:#0a0a0a;overflow:hidden}
+.rec-face-art img{width:100%;height:100%;object-fit:cover;display:block}
+.rec-face-plate{position:absolute;left:0;right:0;bottom:0;padding:40px 12px 10px;background:linear-gradient(180deg,transparent,rgba(5,5,5,.88) 62%)}
+.rec-face-name{font-family:var(--loud);text-transform:uppercase;font-size:19px;line-height:1.05;color:var(--bone)}
+.rec-face-line{color:var(--gold-hi);font-size:13px;line-height:1.45;margin:10px 12px 0}
+.rec-face-on{color:var(--bone);opacity:.75;font-size:12px;line-height:1.45;margin:6px 12px 12px}
+.rec-face-index{display:flex;align-items:center;justify-content:center;min-height:120px}
+.rec-face-index-body{text-align:center;padding:18px 10px}
+.rec-face-index-body b{display:block;font-family:var(--loud);text-transform:uppercase;font-size:19px;line-height:1.05;color:var(--bone)}
+.rec-face-index-body span{color:var(--gold-hi);font-size:13px}
+@media (prefers-reduced-motion: reduce){.rec-face-card{transition:none}.rec-face-card:hover{transform:none}.rec-face-card:active{transform:none}}
 `;
 
 /* ================= STRUCTURE ================= */
@@ -27356,6 +27381,280 @@ function filmsHtml(page) {
 }
 
 
+/* ================= ARTIST-FIRST AF-3 — ALBUM BOTTOMS = FACES =================
+   (spec fresh-build/artist-first/SPEC.md §3 Surface 2 + §4 AF-3;
+   the card one-liner per the settled rule, §7.6.)
+
+   THE FACES ON THIS RECORD: one new section on the album page,
+   between the credits and the footer — faces, not albums, are the
+   onward path, so the page no longer dead-ends at the credits.
+   Row 1 = the album's own guests, parsed from the ORIGINAL
+   edition's track titles by the same parser AF-2's HEARD ON index
+   uses (one parser, two surfaces), in track order, deduped,
+   resolved to live pages only: an unresolved guest keeps their
+   credit in the track title and produces no card and no dead link.
+   Row 2 = the principal artist's genre shelf (AF-1's derived
+   table, via primarySoundOf / soundActs), minus the principals
+   and row 1, playable-first in the apRail pattern, capped at 12,
+   closed by the A–Z index card so the loop never dead-ends.
+   House compilations (no principal in ALBUM_PRINCIPALS) render
+   row 1 from their billed artists[] instead — an entry's page
+   when it resolves, else its name through the same resolver (the
+   duo billing reaches both solo pages) — and omit row 2.
+
+   CARD ONE-LINER (§7.6, settled): the ARTIST.md §1 concept clause.
+   CARD_LINE below was baked at build time from the acts' one-line
+   sections (packet-style clauses verbatim, cross-checked against
+   the identity lead; prose clauses cut at the first elaboration;
+   the full table with per-act sources is in the AF-3 landing
+   record for Music-seat verification). Acts with no usable §1
+   are absent from the table and fall back to their complete JSON
+   lane line. Nothing is invented: every CARD_LINE value is a
+   verbatim substring of the act's own one-line text.
+
+   PLACEMENT: albumPageHtml emits only an empty slot between the
+   credits and the footer; fillAlbumFaces fills it once the artist
+   data arrives (the house paint-first pattern) so the album
+   page's first paint is never gated on the roster fetch. A failed
+   fetch leaves the album page exactly as it was before this
+   packet. The section adds zero player surface. */
+
+const CARD_LINE = {
+  "abigail-tembo": "Zambian worship at its most unadorned",
+  "adaeze-okafor": "A Nigerian Afrobeats praise carrier",
+  "althea-simmons": "A midnight-testimony soul singer with a deep honeyed alto",
+  "ambrose-keller": "An atmospheric alternative singer whose guitars wash like weather instead of striking",
+  "andres-paula-leon": "A married Latin duo",
+  "anouk-de-vries": "Dutch pop worship — tulip-bright and tender",
+  "aria-monroe": "A dance-floor worshipper in the line of David",
+  "asa-lindqvist": "Swedish indie-worship — fog, light, and old hymns",
+  "august-moreau": "New Orleans piano rooms, gospel underneath",
+  "aurora-gold": "The day-shift praise singer — the older sister who opened the doors her little sister now dances through",
+  "bartholomew-quarshie": "Ghanaian highlife folded into quiet-storm R&B",
+  "baruch-kimaro": "A watchman's flow — warnings and welcomes in equal weight",
+  "beau-daisy-larkin": "Appalachian siblings — harmony they were born into",
+  "billie-renaud": "Torch songs for the altar — longing as liturgy",
+  "bongani-nkosi": "Maskandi tradition riding the amapiano wave",
+  "camila-serrano": "Bachata tenderness over a dembow heartbeat",
+  "caspian-holt": "Nordic pop worship with a beach-light heart",
+  "choir-of-the-open-door": "The choir that started behind walls and now tours freedom",
+  "clara-jude": "A sister and brother who learned harmony at the same kitchen table",
+  "colton-briggs": "A farm kid's faith at full volume",
+  "cornelius-boone": "A centurion-hearted MC who raps like a man under orders",
+  "cyrus-delacroix": "A New Orleans-bred trumpeter who plays the horn like a rallying signal",
+  "dario-mendoza": "A tender R&B crooner with a light honeyed tenor",
+  "darius-osei": "A spoken-word artist whose instrument is the unaccompanied force of his own voice",
+  "delia-falana": "Lagos quiet-storm — love songs to a faithful God",
+  "desta-rowe": "A hard-hitting female MC out of Atlanta",
+  "diego-salcedo": "Madrid-to-Miami pop praise",
+  "dinah-reyes": "A pianist who plays the grand like David played the harp — to make the darkness leave the room",
+  "eben-leah-sorensen": "A Danish couple leading worship like a conversation",
+  "efua-mensah": "A Ghanaian amapiano soul voice",
+  "elisheva-rahal": "Worship in two tongues, one flame",
+  "emil-verhoeven": "Amsterdam pop craft pointed at heaven",
+  "emmanuel-darko": "Ghanaian-American street evangelist — every verse a corner sermon",
+  "esperanza-quintero": "San Juan street praise — perreo rhythm, altar message",
+  "ethan-alden": "A feather-light tenor with a song in his mouth he didn't write",
+  "evangeline-boateng": "Ghanaian worship lullabies for the night watch",
+  "freya-nilsen": "Minimalist pop worship — less, but brighter",
+  "funmi-balogun": "Lagos amapiano praise built for the church courtyard",
+  "gideon-vale": "A violinist who raps — classical violin and commanding hip-hop in one man",
+  "grady-holcomb": "A retired railman's hymnbook",
+  "hank-sorrell": "The outlaw years, redeemed and retold",
+  "hannah-whitfield": "A worship leader with one desire on the record — to dwell where He is",
+  "hezekiah-frimpong": "A 70-year-old pastor-singer whose cracks are the testimony",
+  "hollis-truett": "A country gospel storyteller from the West Virginia coalfields",
+  "hosea-lindgren": "Old Scandinavian hymns rebuilt for new rooms",
+  "ingrid-halvorsen": "Norwegian stillness — worship like cold light on water",
+  "iona-marlowe": "An atmospheric alternative singer from the cold coast",
+  "isabela-quintana": "Spanish-English pop worship, sunlight in both languages",
+  "ivy-callahan": "A pop invitation singer — a bright, clear mezzo whose melodic rap verses ask the honest questions",
+  "jamal-adebowale": "Lagos-to-London jazz-rap testimony",
+  "josiah-renn": "A producer who builds festival-scale electronic tracks like temple instruments and then raps over his own builds",
+  "jubal-banks": "A saxophonist who raps — tenor saxophone and commanding hip-hop in one man",
+  "julian-ashe": "A silk-tenor crooner who sings worship the way lovers talk",
+  "june-abernathy": "Eighty years of faith, told like kitchen-table stories",
+  "juniper-faye": "Lo-fi lullabies for anxious hearts",
+  "keziah-lawson": "A daughter-of-Job MC with a preacher's cadence and a sprinter's breath control — fast, percussive",
+  "khadijah-jalloh": "Sierra Leonean-American flow, battle-tested and unbowed",
+  "kwame-asante": "A Ghanaian amapiano praise carrier",
+  "leo-mia-andersen": "Copenhagen pop worship, bright as winter sun",
+  "levi-hart": "A pianist who raps — a killer at the keys and hardcore in the verse",
+  "lorene-calloway": "An Appalachian mountain-gospel elder — a smoky low alto in her late 60s with a dulcimer across her lap",
+  "lucia-herrera": "A Latin pop-reggaetón singer",
+  "luka-petrov": "Belgrade pop worship with a dancer's bounce",
+  "mahalia-farrow": "A blues singer who testifies between the numbers",
+  "marcel-yvette-fofana": "Abidjan duet soul — two testimonies braided",
+  "marco-elena-villalobos": "A duo built like a conversation at full volume",
+  "mateo-delgado": "A Latin reggaetón praise carrier",
+  "miles-okonkwo": "The horn and the voice taking turns testifying",
+  "naledi-khumalo": "A South African amapiano confessor",
+  "naphtali-chirwa": "A choirboy grown into the lead mic, still singing with the choir",
+  "nehemiah-agyeman": "The wall-builder as MC — rebuilding ruins in 16s",
+  "nia-sissoko": "Malian kora light inside the ZERO register",
+  "noelle-sandoval": "A bright honeyed soprano turning every morning into a holiday",
+  "noor-el-amin": "Beirut-born quiet-room worship for 2 a.m. prayers",
+  "obed-ncube": "Zimbabwean guitar-soul in the ZERO register",
+  "odell-harrington": "New Orleans blues-room worship — the sax testifies second",
+  "odessa-merritt": "A hymn-keeper with a cavern-deep contralto",
+  "of-the-heavens": "A sister duo on 16:3 Faith Records — two voices woven into one sound",
+  "omari-zoe-bakker": "Marriage as a tag team — two voices, one pulpit",
+  "otis-beaumont": "A tenor saxophonist who treats the horn like ordained artillery",
+  "owen-beckett": "A pop benediction singer",
+  "phoebe-marchand": "Joy-first pop — gratitude with a backbeat",
+  "prudence-nyarko": "Accra jazz-soul — wisdom sung low and slow",
+  "rafael-cabrera": "Barrio reggaetón with a preacher's urgency",
+  "rebekah-acheampong": "Proverbs 31 read as war dress in an Accra cadence",
+  "remy-solene-fabre": "Paris quiet-room worship, dubbed in two languages",
+  "rosario-campos": "Havana bolero heart over a reggaetón pulse",
+  "sable-iwu": "Lo-fi worship for the girls who pray with headphones on",
+  "samuel-whitaker": "A grey-headed worship pastor in his eighth decade, still planting, still singing",
+  "seth-rowan": "A whisper-close lo-fi confessional singer who makes records that sound like a mind deciding to stay",
+  "shania-coleman": "Trap-soul testimony with a producer's ear",
+  "sipho-dlamini": "Durban praise-house — the groove as a gathering",
+  "solomon-adeleke": "Slow-jam worship in the ZERO lineage, silk division",
+  "sounds-of-deliverance": "The quartet tradition, scaled to a wall",
+  "thaddeus-onyema": "Apostle-weight delivery — sermons structured as verses",
+  "the-adebayo-family": "Nigerian family worship dynasty — grandmother to grandchildren on one mic",
+  "the-antioch-choir": "The college choir that out-sings stadiums",
+  "the-glass-cathedral": "Two producers building stained glass out of synths",
+  "the-goshen-choir": "The little church on the corner with the enormous sound",
+  "the-holloway-family": "A three-generation family choir from a Chicago storefront church",
+  "the-kamau-family": "The family band as the first church",
+  "the-kwarteng-sisters": "Two sisters, one blood harmony, church in their throats",
+  "the-mwamba-sisters": "Zambian sisters — harmony as a birthright",
+  "the-mwangi-family": "A household that harmonizes at the dinner table",
+  "the-riverbend-choir": "Small-town mass choir with big-city polish",
+  "the-seventh-bell": "A trio ringing electronic bells for a new day",
+  "the-solano-family": "A mother, a father, and their two grown children singing around one piano the way they learned at one table",
+  "the-static-bloom": "Electronic praise with a soprano lighthouse on top",
+  "the-upper-room-choir": "A full church choir that sings like a procession",
+  "theo-marchetti": "A light honeyed tenor singing over dusty felt-piano loops and vinyl crackle",
+  "tirzah-ben-david": "Jerusalem soul — ancient timbres, modern ache",
+  "triumphant-voices": "A choir that sounds like a parade arriving at the altar",
+  "tunde-adeyemi": "A Nigerian Afrobeats testimony carrier",
+  "valentina-rojas": "A Dominican female MC",
+  "vesper-gold": "The night-shift praise singer",
+  "wade-tillman": "Texas ranch-hand testimonies, one fence post at a time",
+  "wren-ellison": "A light honeyed voice singing lullabies that refuse to be weak — felt piano, tape hiss and a quieted soul",
+  "wyatt-pruitt": "A Kentucky bluegrass gospel singer",
+  "yaw-darkwa": "Accra street praise — the hard register in an afrobeats frame",
+  "yesenia-robles": "Mariachi light in the ZERO register",
+  "zainab-bello": "Northern Nigerian praise with pop polish",
+  "zipporah-nwankwo": "Midnight testimony soul — the diary she finally sang out loud",
+  "zuri-njoroge": "Nairobi praise-pop with benga sparkle"
+};
+
+function cardLineOf(page) {
+  return CARD_LINE[page.slug] || page.lane || '';
+}
+
+function faceCardHtml(page, onLine) {
+  return `
+    <article class="rec-face-card${frameClass(page)}" data-artist-page="${esc(page.slug)}" role="link" tabindex="0" aria-label="Open ${esc(page.name)} — their page">
+      <div class="rec-face-art"><img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)} onerror="this.remove()">
+        <div class="rec-face-plate"><span class="rec-face-name">${esc(page.name)}</span></div>
+      </div>
+      <p class="rec-face-line">${esc(cardLineOf(page))}</p>${onLine ? `
+      <p class="rec-face-on">On: ${esc(onLine)}</p>` : ''}
+    </article>`;
+}
+
+/* The album's own guests (row 1 for original frames): main-take
+   rows only, guests parsed from the titles, principals excluded,
+   first-appearance (track) order, each guest's songs collected
+   under their base title with the credit stripped. */
+function albumGuestsOf(album) {
+  if (!pagesDoc) return [];
+  const nameMap = new Map();
+  for (const a of pagesDoc.artists) nameMap.set(a.name.toLowerCase(), a.slug);
+  const principals = ALBUM_PRINCIPALS[album.slug] || [];
+  const bySlug = new Map();
+  for (const { rel } of albumRows(album)) {
+    const song = baseSongTitle(rel.title).replace(/\s*\b(?:ft\.|feat\.|featuring)\s+.+$/i, '').replace(/\s*\($/, '').trim();
+    for (const g of parseGuestStrings(rel.title)) {
+      for (const slug of resolveGuestSlugs(g, nameMap)) {
+        if (principals.includes(slug)) continue;
+        if (!bySlug.has(slug)) {
+          const page = pagesDoc.artists.find((a) => a.slug === slug);
+          if (!page) continue;
+          bySlug.set(slug, { page, tracks: [] });
+        }
+        const e = bySlug.get(slug);
+        if (song && !e.tracks.includes(song)) e.tracks.push(song);
+      }
+    }
+  }
+  return [...bySlug.values()];
+}
+
+/* Row 1 for house compilations: the frame's billed artists[] —
+   the entry's own page when it resolves, else its billing name
+   through the guest resolver (a duo billing reaches both solo
+   pages; the house-family billing resolves to nothing). */
+function compilationFacesOf(album) {
+  if (!pagesDoc) return [];
+  const nameMap = new Map();
+  for (const a of pagesDoc.artists) nameMap.set(a.name.toLowerCase(), a.slug);
+  const bySlug = new Map();
+  for (const entry of album.artists || []) {
+    const slugs = (entry.page && hasPage(entry.page)) ? [entry.page] : resolveGuestSlugs(entry.name, nameMap);
+    for (const slug of slugs) {
+      if (bySlug.has(slug)) continue;
+      const page = pagesDoc.artists.find((a) => a.slug === slug);
+      if (page) bySlug.set(slug, { page, tracks: entry.tracks ? [entry.tracks] : [] });
+    }
+  }
+  return [...bySlug.values()];
+}
+
+function albumFacesHtml(album) {
+  if (!pagesDoc || hugeIsRemixAlbum(album)) return '';
+  const principals = (ALBUM_PRINCIPALS[album.slug] || []).filter((s) => hasPage(s));
+  const compilation = principals.length === 0;
+  const row1 = compilation ? compilationFacesOf(album) : albumGuestsOf(album);
+  const row1Slugs = new Set(row1.map((e) => e.page.slug));
+  let row2 = [];
+  if (!compilation) {
+    const g = primarySoundOf(principals[0]);
+    const shelf = g ? soundActs(g) : [];
+    row2 = shelf
+      .filter((s) => !principals.includes(s) && !row1Slugs.has(s))
+      .map((s) => pagesDoc.artists.find((a) => a.slug === s))
+      .filter(Boolean)
+      .sort((x, y) => (flagshipOf(y) ? 1 : 0) - (flagshipOf(x) ? 1 : 0))
+      .slice(0, 12);
+  }
+  const indexCard = `
+    <article class="rec-face-card rec-face-index" data-artists-index role="link" tabindex="0" aria-label="See everyone — the A–Z index">
+      <div class="rec-face-index-body"><b>See everyone</b><span>The A–Z index →</span></div>
+    </article>`;
+  const row1Html = row1.map((e) => faceCardHtml(e.page, e.tracks.join(' · '))).join('');
+  const row2Html = row2.map((p) => faceCardHtml(p, '')).join('');
+  return `
+    <section class="rec-faces reveal" aria-label="The faces on this record">
+      <div class="rec-sechead reveal"><span class="no">The Faces</span><h2>THE FACES ON THIS <em>RECORD.</em></h2></div>
+      ${row1Html ? `<div class="rec-faces-grid">${row1Html}${row2Html ? '' : indexCard}
+      </div>` : ''}
+      ${row2Html ? `<p class="rec-faces-rowlabel">Same genre — more faces</p>
+      <div class="rec-faces-grid">${row2Html}${indexCard}
+      </div>` : (row1Html ? '' : `<div class="rec-faces-grid">${indexCard}
+      </div>`)}
+    </section>`;
+}
+
+async function fillAlbumFaces(root, album) {
+  const slot = root.querySelector('[data-faces-for]');
+  if (!slot) return;
+  if (!pagesDoc) await loadArtistPages();
+  if (!pagesDoc) return;
+  const html = albumFacesHtml(album);
+  if (!html) return;
+  slot.innerHTML = html;
+  wirePageNav(slot);
+  if (window.FaithMotion) window.FaithMotion.armReveals(slot);
+}
+
 function artistPageHtml(page) {
   const members = page.members && page.members.length ? `
     <div class="rec-duo rec-ap-members">
@@ -27717,6 +28016,7 @@ function albumPageHtml(album) {
     <div class="rec-pl-list">${albumBookendsHtml(album, 'intro')}${rows.map((row, i) => albumTrackHtml(album, row, i)).join('')}${albumBookendsHtml(album, 'outro')}</div>
     ${albumBayHtml(album, 'additional')}
     <div class="rec-ap-story reveal"><p>${esc(album.credits)}</p></div>
+    <div class="rec-faces-slot" data-faces-for="${esc(album.slug)}"></div>
     <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' \u00b7 ')}</span></footer>`;
 }
 
@@ -27806,6 +28106,7 @@ function renderAlbumPage(root, { player } = {}, album) {
     });
   });
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  fillAlbumFaces(root, album);
   window.__records = {
     ready: true,
     view: album.slug,
