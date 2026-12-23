@@ -253,8 +253,8 @@ function heroHtml(f) {
     ${f.scripture ? `<div class="fl-hero-mark" aria-hidden="true">${esc(f.scripture.toUpperCase())}</div>` : ''}
     <div class="fl-hero-scrim" aria-hidden="true"></div>
     <div class="fl-hero-body">
-      <div class="fl-eyebrow">01 · 16:3 Faith Presents · <b>The Featured Screening</b></div>
-      <h2>${esc(name)}${rest ? ` — <em>${esc(rest)}</em>` : ''}</h2>
+      <div class="fl-eyebrow">01 · 16:3 Faith Presents ·<b> The Featured Screening</b></div>
+      <h2>${esc(name)}${rest ? ` —<em> ${esc(rest)}</em>` : ''}</h2>
       <p class="fl-hero-log">${esc(f.logline)}</p>
       <div class="fl-hero-meta"><span>${esc(f.scripture)}</span>${f.runtime ? `<span>${esc(f.runtime.label)}</span>` : ''}<span>A 16:3 Faith Film</span></div>
       <div class="fl-hero-row">
@@ -306,8 +306,8 @@ function attractionHtml(f, n) {
     <div class="fl-sheet">${posterHtml(f)}</div>
     <div>
       <div class="fl-attraction-num" aria-hidden="true">${n}</div>
-      <div class="fl-eyebrow">16:3 Faith Presents · <b>Attraction ${n}</b></div>
-      <h3>${esc(name)}${rest ? ` — <em>${esc(rest)}</em>` : ''}</h3>
+      <div class="fl-eyebrow">16:3 Faith Presents ·<b> Attraction ${n}</b></div>
+      <h3>${esc(name)}${rest ? ` —<em> ${esc(rest)}</em>` : ''}</h3>
       <p class="fl-attraction-log">${esc(f.logline)}</p>
       <div class="fl-hero-meta"><span>${esc(f.scripture)}</span>${f.runtime ? `<span>${esc(f.runtime.label)}</span>` : ''}<span>A 16:3 Faith Film</span></div>
       <div class="fl-hero-row">
@@ -324,8 +324,8 @@ function jumboHtml(f) {
   return `<a class="fl-jumbo" href="#/films/${esc(f.slug)}" aria-label="Start here — ${esc(f.title)}">
     <div class="fl-sheet">${posterHtml(f)}</div>
     <div>
-      <div class="fl-eyebrow">Now Showing · <b>Start Here</b></div>
-      <h3>${esc(name)}${rest ? ` — <em>${esc(rest)}</em>` : ''}</h3>
+      <div class="fl-eyebrow">Now Showing ·<b> Start Here</b></div>
+      <h3>${esc(name)}${rest ? ` —<em> ${esc(rest)}</em>` : ''}</h3>
       <p class="fl-jumbo-log">${esc(f.logline)}</p>
       <div class="fl-hero-meta"><span>${esc(f.scripture)}</span>${f.runtime ? `<span>${esc(f.runtime.label)}</span>` : ''}</div>
       <span class="fl-admit">▶ ADMIT — WATCH NOW</span>
@@ -343,7 +343,7 @@ function oneHtml() {
     </div>
     <div class="fl-one-body">
       <h2 class="fl-one-stack"><span>WE ARE HERE</span><span>TO SAVE</span><span class="gold">THE 1.</span></h2>
-      <p class="fl-one-verse">“I say unto you, that likewise <b>joy shall be in heaven over one sinner that repenteth</b>, more than over ninety and nine just persons, which need no repentance.” <b>— LUKE 15:7 (KJV)</b></p>
+      <p class="fl-one-verse">“I say unto you, that likewise<b> joy shall be in heaven over one sinner that repenteth</b>, more than over ninety and nine just persons, which need no repentance.”<b> — LUKE 15:7 (KJV)</b></p>
       <p class="fl-one-copy">Ninety-nine safe in the fold is not the win. The win is the one still out there — the one everybody else walked past. Every film in this house is a search party. Every story is us going back out the door.</p>
       <div class="fl-one-exits">
         <a class="fl-cta" href="#/people">MEET THE PEOPLE</a>
@@ -417,7 +417,7 @@ function previewHtml(f) {
   const v = PREVIEW_VERIFIED[f.slug];
   if (!v || f.state === 'playable' || !f.preview) return '';
   return `<div class="fl-preview" data-preview>
-    <div class="fl-eyebrow">16:3 Faith Films · <b>Preview</b></div>
+    <div class="fl-eyebrow">16:3 Faith Films ·<b> Preview</b></div>
     <p class="fl-preview-note">A preview — not the full screening.</p>
     <button class="fl-preview-btn" type="button" data-preview-btn aria-label="Watch the preview of ${esc(f.title)}">▶ WATCH THE PREVIEW · ${previewSecondsLabel(v.seconds)}</button>
     <video controls preload="none" hidden ${f.poster ? `poster="${esc(f.poster)}"` : ''} aria-label="${esc(f.title)} — preview">
@@ -448,7 +448,7 @@ function featureHtml(f) {
   const v = FEATURE_VERIFIED[f.slug];
   if (!v || f.state === 'playable' || !f.feature) return '';
   return `<div class="fl-feature" data-feature>
-    <div class="fl-eyebrow">16:3 Faith Films · <b>The Full Film</b></div>
+    <div class="fl-eyebrow">16:3 Faith Films ·<b> The Full Film</b></div>
     <p class="fl-feature-note">The complete film — the whole story, free.</p>
     <button class="fl-feature-btn" type="button" data-feature-btn aria-label="Watch the full film of ${esc(f.title)}">▶ WATCH THE FULL FILM · ${previewSecondsLabel(v.seconds)}</button>
     <video controls preload="none" hidden ${f.poster ? `poster="${esc(f.poster)}"` : ''} aria-label="${esc(f.title)} — the full film">
@@ -466,7 +466,7 @@ function creditsHtml() {
     <div class="fl-mark">16:3 Faith Films</div>
     <p class="fl-closing"><b>WE MAKE FILMS FOR THE GLORY OF JESUS CHRIST.</b></p>
     <p>For the broken. For the forgotten. For the one who still needs to know that God has not given up on them.</p>
-    <p><b>16:3 Faith</b><br>Founded and led by <b>Pastor Jeremy “Chico” Mills</b>.</p>
+    <p><b>16:3 Faith</b><br>Founded and led by<b> Pastor Jeremy “Chico” Mills</b>.</p>
   </footer>`;
 }
 /* ---------- premieres (Tier 2 — label music-video premieres) ----------
@@ -506,9 +506,9 @@ function premiereHtml(p) {
   return `<section class="fl-premiere" aria-label="Music video premiere — ${esc(p.trackTitle)} by ${esc(p.artist)}">
     <div class="fl-premiere-art"><img src="${esc(p.cover)}" alt="${esc(p.albumTitle)} — the album cover" loading="lazy"></div>
     <div class="fl-premiere-body">
-      <div class="fl-eyebrow">16:3 Faith Records · <b>Music Video Premiere</b></div>
+      <div class="fl-eyebrow">16:3 Faith Records ·<b> Music Video Premiere</b></div>
       <h3>${esc(p.trackTitle)}</h3>
-      <p class="fl-premiere-line"><b>${esc(p.artist)}</b> — from the album <b>${esc(p.albumTitle)}</b>. The violin played like it means war — now it goes to war on screen.</p>
+      <p class="fl-premiere-line"><b>${esc(p.artist)}</b> — from the album<b> ${esc(p.albumTitle)}</b>. The violin played like it means war — now it goes to war on screen.</p>
       <div class="fl-hero-meta"><span>${esc(p.scripture)}</span><span>${esc(p.runtime)}</span><span>Official Music Video</span></div>
       <div class="fl-hero-row">
         ${live
@@ -545,7 +545,7 @@ function renderHub() {
     <header class="fl-marquee">
       <div class="fl-bulbs" aria-hidden="true"></div>
       <div class="fl-mark">16:3 Faith</div>
-      <h1 class="fl-title">16:3 FAITH <em>FILMS</em></h1>
+      <h1 class="fl-title">16:3 FAITH<em> FILMS</em></h1>
       <p class="fl-tag">STORIES FOR THE GLORY OF GOD.</p>
       <p class="fl-marquee-one"><span>WE LEAVE THE 99.</span><span>WE GO GET THE 1.</span></p>
       <div class="fl-bulbs" aria-hidden="true"></div>

@@ -1785,7 +1785,7 @@ window.FaithMotion = {
     <div class="fg-bubble" data-fg-bubble ${dismissed ? 'hidden' : ''}><b>✦ FaithGuide here.</b><br>I'm the house's AI host — doors, questions, and the way around. Tap my name any time.<button type="button" data-fg-dismiss>Got it</button></div>
     <section id="fg-panel" data-fg-panel hidden aria-label="FaithGuide — the house AI host">
       <h3>Faith<span>Guide</span></h3><p class="fg-sub">The house AI host · Powered by AI</p>
-      <p>Welcome home. I keep the doors of this house — <b>Watch, Listen, Read, Pray, Community, Give, Shop</b> — and I can tell you how each room works. I'm a program, labeled as one; I never pretend to be a person.</p>
+      <p>Welcome home. I keep the doors of this house —<b> Watch, Listen, Read, Pray, Community, Give, Shop</b> — and I can tell you how each room works. I'm a program, labeled as one; I never pretend to be a person.</p>
       <div class="fg-doors">${HUB_ORDER.map((h) => `<button type="button" data-fg-door="${h}">${h[0].toUpperCase() + h.slice(1)}</button>`).join('')}</div>
       <p class="fg-q">Is membership free?</p>
       <p>Yes. Joining the house is free — the Join button at the top opens your account. Ministry here is never paywalled.</p>
@@ -1794,7 +1794,7 @@ window.FaithMotion = {
       <p class="fg-q">Who leads the house?</p>
       <p>Pastor Jeremy “Chico” Mills — founder and pastor of 16:3 Faith, and a USAF veteran. You'll find him on the home page, under Meet the Pastor.</p>
       <p class="fg-q">Need a person, not a program?</p>
-      <p>For personalized guidance, please contact our pastoral team — a person, not a program, will walk with you. The Prayer Room is open day and night. If you are in crisis, call or text <b>988</b> — the Suicide and Crisis Lifeline (US), free, 24/7.</p>
+      <p>For personalized guidance, please contact our pastoral team — a person, not a program, will walk with you. The Prayer Room is open day and night. If you are in crisis, call or text<b> 988</b> — the Suicide and Crisis Lifeline (US), free, 24/7.</p>
       <button type="button" class="fg-close" data-fg-close>Close</button>
     </section>
     <button type="button" id="fg-btn" data-fg-btn aria-haspopup="dialog"><span class="fg-spark">✦</span>FaithGuide</button>`;
@@ -2622,7 +2622,7 @@ function openHouseRules() {
     d.id = 'rules-overlay'; d.hidden = true;
     d.innerHTML = `<div class="auth-scrim" data-rules-close></div>
       <div class="auth-card terms-card" role="dialog" aria-modal="true" aria-label="Community rules">
-        <div class="auth-brand">16:3 <b>FAITH</b></div>
+        <div class="auth-brand">16:3<b> FAITH</b></div>
         <div data-rules-body></div>
         <div class="terms-bar"><button type="button" class="acct-btn gold" data-rules-close>CLOSE</button></div>
       </div>`;
@@ -2711,7 +2711,7 @@ async function faLoad() {
   return FA.loading;
 }
 const FA_PASTORAL = 'That is beyond what an answer bar should carry. For personalized guidance, please contact our pastoral team — a person, not a program, will walk with you.';
-const FA_CRISIS = 'Please reach a person right now: call or text <b>988</b> — the Suicide and Crisis Lifeline (US), free, 24/7. And let our pastoral team stand with you too: for personalized guidance, please contact our pastoral team.';
+const FA_CRISIS = 'Please reach a person right now: call or text<b> 988</b> — the Suicide and Crisis Lifeline (US), free, 24/7. And let our pastoral team stand with you too: for personalized guidance, please contact our pastoral team.';
 async function faithAnswer(raw) {
   const panel = $('fa-panel');
   if (!panel) return;
@@ -2736,7 +2736,7 @@ async function faithAnswer(raw) {
      USAF veteran), and the index honesty list ("Membership is free.").
      Nothing aspirational, nothing invented. */
   if (/(what is|what's|who are you|who is|tell me about|about)\s+(16:3|163|this (church|house|site|ministry)|the house|your church)|^(16:3|163)( faith)?[?.!]?$|about 16:3/.test(low)) {
-    return show('<b>16:3 Faith is the futuristic hip-hop church</b> — “Commit thy works unto the LORD” (Proverbs 16:3). One faith. Many voices. A place to belong. The house has six hubs: <b>Watch · Read · Pray · Community · Give · Shop</b> — and one label, <b>16:3 Faith Records</b>, whose own signed artists are the music of this house. It is pastored by its founder, <b>Pastor Jeremy “Chico” Mills</b>, a USAF veteran. Membership is free.', 'community');
+    return show('<b>16:3 Faith is the futuristic hip-hop church</b> — “Commit thy works unto the LORD” (Proverbs 16:3). One faith. Many voices. A place to belong. The house has six hubs:<b> Watch · Read · Pray · Community · Give · Shop</b> — and one label,<b> 16:3 Faith Records</b>, whose own signed artists are the music of this house. It is pastored by its founder,<b> Pastor Jeremy “Chico” Mills</b>, a USAF veteran. Membership is free.', 'community');
   }
   const d = await faLoad();
   /* Counters live-first — the same one-source rule as Home's strip:
@@ -2768,11 +2768,11 @@ async function faithAnswer(raw) {
   const refHit = d.devo?.entries?.find((e) => e.reference && low.includes(e.reference.toLowerCase()));
   if (refHit) return show(`<b>${faEsc(refHit.reference)}</b> (KJV), carried in the devotional “${faEsc(refHit.title)}”:<br>“${faEsc(refHit.verse)}”`, 'read');
   /* Counts — the production counters, named as such. */
-  if (/how many members|member count/.test(low) && counters.members) return show(`The family stands at <b>${counters.members} members</b> (production counters).`, 'community');
-  if (/testimon/.test(low) && counters.testimoniesCounter) return show(`The house counters carry <b>${counters.testimoniesCounter} testimonies</b>; the Label's tape lists the testimonies the wall itself serves.`, 'community');
-  if (/prayer|pray/.test(low) && counters.prayerRequests) return show(`The wall carries <b>${counters.prayerRequests} prayer requests</b>, with <b>${counters.prayersLifted} prayers lifted</b> (production counters). Bring what you carry.`, 'pray');
+  if (/how many members|member count/.test(low) && counters.members) return show(`The family stands at<b> ${counters.members} members</b> (production counters).`, 'community');
+  if (/testimon/.test(low) && counters.testimoniesCounter) return show(`The house counters carry<b> ${counters.testimoniesCounter} testimonies</b>; the Label's tape lists the testimonies the wall itself serves.`, 'community');
+  if (/prayer|pray/.test(low) && counters.prayerRequests) return show(`The wall carries<b> ${counters.prayerRequests} prayer requests</b>, with<b> ${counters.prayersLifted} prayers lifted</b> (production counters). Bring what you carry.`, 'pray');
   /* Groups — the real list. */
-  if (/(groups| circles)/.test(low) && d.groups?.groups?.length) return show(`The house has <b>${d.groups.groups.length} groups</b>: ${d.groups.groups.map((g) => faEsc(g.name)).join(' · ')}.`, 'community');
+  if (/(groups| circles)/.test(low) && d.groups?.groups?.length) return show(`The house has<b> ${d.groups.groups.length} groups</b>: ${d.groups.groups.map((g) => faEsc(g.name)).join(' · ')}.`, 'community');
   /* LABEL-ONLY TRANSITION: no outside-artist lookup — Faith Answers
      speaks for the music of this house's own label only (door answer below). */
 
@@ -2782,8 +2782,8 @@ async function faithAnswer(raw) {
     || (low.length >= 5 ? titles.find((t) => t.title.toLowerCase().includes(low)) : null);
   if (thit) return show(`<b>${faEsc(thit.title)}</b> is a 16:3 Faith film${thit.state === 'playable' ? ' — playing now in the Films hub' : ` — ${faEsc(thit.progress || 'in production')}`}. ${faEsc(String(thit.logline || '').slice(0, 160))}`, 'films');
   /* Door-level answers. */
-  if (/artist|music|song|listen|album/.test(low)) return show(`The music of this house is <b>16:3 Faith Records</b> — our own signed artists, and only them. Hear them on the Label page.`, 'records');
-  if (/film|movie|watch/.test(low)) return show(`The Films hub carries <b>${titles.length} films — every one made by this house</b>. Ask me about one by name.`, 'films');
+  if (/artist|music|song|listen|album/.test(low)) return show(`The music of this house is<b> 16:3 Faith Records</b> — our own signed artists, and only them. Hear them on the Label page.`, 'records');
+  if (/film|movie|watch/.test(low)) return show(`The Films hub carries<b> ${titles.length} films — every one made by this house</b>. Ask me about one by name.`, 'films');
   if (/give|donat|offering|tithe/.test(low)) return show('The Give hub carries the house\'s giving doors — every option, and the honesty line, stated there plainly.', 'give');
   if (/shop|store|buy|merch|shirt|hoodie/.test(low)) return show('The Shop hub carries the house\'s real products — every piece a real, fulfillable product.', 'shop');
   return show('Faith Answers speaks only from this house\'s own shelves — the Films catalog, the day\'s Word, and the family\'s counters — and that isn\'t on them. Try a film by name, "today\'s word", or the Community.');

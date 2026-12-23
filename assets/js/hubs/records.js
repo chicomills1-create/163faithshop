@@ -26046,6 +26046,15 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 .rec-sechead{margin:84px 0 6px}
 @media(min-width:820px){.rec-sechead{margin:110px 0 6px}}
 .rec-sechead h2:not(.rec-giant){font-size:clamp(48px,10vw,96px)}
+
+/* ——— SMOOTHNESS CURE · PLAYER CLEARANCE (2026-12-23) ———
+   The floating player bar is position:fixed; the shell's
+   body.player-on reservation ends exactly AT the bar's top
+   edge (zero margin), so last track rows and card rows sit
+   under the bar. Records surfaces carry .rec: reserve the
+   bar's own height plus an 84px margin beyond it (beats the
+   68px benchmark) at every width. The bar never moves. */
+body.player-on .rec{padding-bottom:calc(var(--player-h,96px) + 84px)}
 `;
 
 /* ================= STRUCTURE ================= */
@@ -26296,7 +26305,7 @@ function houseWordsHtml() {
     <p class="rec-tagline">${esc(LABEL.tagline)}</p>
     <p class="rec-whatitis">${esc(LABEL.whatItIs)}</p>
     <p class="rec-ownerline">${esc(LABEL.ownerLine)}</p>
-    <p class="rec-hero-note">The sound is real. The roster is signed. <b>\u2726</b> Proverbs 16:3</p>
+    <p class="rec-hero-note">The sound is real. The roster is signed.<b> \u2726</b> Proverbs 16:3</p>
   </section>`;
 }
 
@@ -26363,7 +26372,7 @@ function rosterHtml() {
     <div class="rec-sechead rec-giant-head reveal" id="rec-roster"><span class="no">03 / The Roster</span>
       <div class="rec-split">
         <h2 class="rec-giant">THE<br>ROSTER<span class="gold">.</span></h2>
-        <p class="rec-split-copy">Every artist here is <b>signed to 16:3 Faith Records \u2014 and to no one else\u2019s catalog.</b> No borrowed rosters, no rented faces: this house writes its own, records its own, and releases its own. The roster grows by the wave \u2014 search the label and find your new favorite voice.</p>
+        <p class="rec-split-copy">Every artist here is<b> signed to 16:3 Faith Records \u2014 and to no one else\u2019s catalog.</b> No borrowed rosters, no rented faces: this house writes its own, records its own, and releases its own. The roster grows by the wave \u2014 search the label and find your new favorite voice.</p>
       </div>
     </div>
     ${artistSearchHtml()}
@@ -26426,7 +26435,7 @@ function bySoundHtml() {
       <div class="rec-scard-faces" aria-hidden="true">${faces}</div>
       <div class="rec-scard-shade" aria-hidden="true"></div>
       <span class="rec-scard-idx">${esc(r.no)} / SOUND</span>
-      <span class="rec-scard-count">${info.count} ARTISTS</span>
+      <span class="rec-scard-count">${info.count} ARTIST${info.count === 1 ? '' : 'S'}</span>
       <div class="rec-scard-main"><h3>${esc(r.label)}</h3>${tag ? `<p class="rec-scard-tag">${esc(tag)}</p>` : ''}</div>
     </article>`;
   }).join('');
@@ -26434,7 +26443,7 @@ function bySoundHtml() {
     <div class="rec-sechead rec-giant-head reveal" id="rec-bysound"><span class="no">04 / By Sound</span>
       <div class="rec-split">
         <h2 class="rec-giant">FIND YOUR<br><span class="out">SOUND.</span></h2>
-        <p class="rec-split-copy">Twelve sounds, <b>one house.</b> Every genre on this label is a room with its own weather \u2014 walk the rows, find the sound your spirit has been humming, and press play.</p>
+        <p class="rec-split-copy">Twelve sounds,<b> one house.</b> Every genre on this label is a room with its own weather \u2014 walk the rows, find the sound your spirit has been humming, and press play.</p>
       </div>
     </div>
     <div class="rec-scards">${cards}</div>
@@ -26712,7 +26721,7 @@ function breakHtml() {
 function storyHtml() {
   return `
   <div class="rec-manifesto reveal">
-    <h3>This isn&rsquo;t about<br>making <em>church music.</em><br>It&rsquo;s about making<br><em>honest music.</em></h3>
+    <h3>This isn&rsquo;t about<br>making<em> church music.</em><br>It&rsquo;s about making<br><em>honest music.</em></h3>
     <p>Not a checklist. Not a formula. Not a demand that you sound like somebody else. We believe the gifts you&rsquo;ve been given deserve to be heard, and the person behind the music deserves to be seen.</p>
     <div class="mbottom"><span>All genres. One foundation.</span><span>16:3 Faith Records</span></div>
   </div>
@@ -26736,20 +26745,20 @@ function submitHtml() {
     <div class="rec-formwrap">
       <div class="rec-formhead"><span>Artist introduction / 001</span><span>✦ First contact</span></div>
       <form id="rec-submit-form" novalidate>
-        <label for="recf-name">Artist / group name <b>*</b></label>
+        <label for="recf-name">Artist / group name<b> *</b></label>
         <input id="recf-name" name="artist" autocomplete="name" required maxlength="90" placeholder="What do we call you?">
         <div class="rec-formrow">
-          <div><label for="recf-email">Email address <b>*</b></label><input type="email" id="recf-email" name="email" autocomplete="email" required placeholder="you@example.com"></div>
-          <div><label for="recf-genre">Your sound <b>*</b></label><select id="recf-genre" name="genre" required>
+          <div><label for="recf-email">Email address<b> *</b></label><input type="email" id="recf-email" name="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div><label for="recf-genre">Your sound<b> *</b></label><select id="recf-genre" name="genre" required>
             <option value="">Choose your lane</option>
             ${GENRES.map((g) => `<option>${esc(g.select)}</option>`).join('')}
           </select></div>
         </div>
-        <label for="recf-link">A link to your music <b>*</b></label>
+        <label for="recf-link">A link to your music<b> *</b></label>
         <input id="recf-link" name="music" type="url" required placeholder="https://soundcloud.com/... or other listening link">
         <label for="recf-story">Tell us your story</label>
         <textarea id="recf-story" name="story" rows="4" maxlength="1600" placeholder="What moves you to make music? What&rsquo;s your sound? (Optional)"></textarea>
-        <label class="rec-consent"><input id="recf-confirm" type="checkbox" required><span>I own or have permission to share the music in my submission. <b>*</b></span></label>
+        <label class="rec-consent"><input id="recf-confirm" type="checkbox" required><span>I own or have permission to share the music in my submission.<b> *</b></span></label>
         <button class="rec-submitbtn" type="submit">Prepare my email introduction <span>↗</span></button>
         <p class="rec-formfine">This form opens your email app with a prepared message to <a href="mailto:hello@163faith.com">hello@163faith.com</a>. Nothing is uploaded, stored, or sent by this page — you press Send in your own email app. Introducing yourself does not promise a response, representation, or recording agreement.</p>
         <p class="rec-formstatus" id="rec-form-status" aria-live="polite"></p>
@@ -26798,7 +26807,7 @@ function railCardHtml(a) {
   return `
     <article class="rec-railcard${frameClass(a)}" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
       <img loading="lazy" src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()">
-      <div><b>${esc(a.name)}</b><span>${esc(a.catalog)}</span></div>
+      <div><b>${esc(a.name)}</b><span> ${esc(a.catalog)}</span></div>
     </article>`;
 }
 
@@ -26818,7 +26827,7 @@ function apRailHtml(page) {
   ].slice(0, 24);
   return `<div class="rec-rail">${ordered.map(railCardHtml).join('')}
     <article class="rec-railcard rec-railcard-index" data-artists-index role="link" tabindex="0" aria-label="See everyone — the A–Z index">
-      <div><b>See everyone</b><span>The A–Z index →</span></div>
+      <div><b>See everyone</b><span> The A–Z index →</span></div>
     </article></div>`;
 }
 
@@ -27048,7 +27057,7 @@ function artistPageHtml(page) {
       ${page.members.map((m) => `
       <figure class="rec-voice${frameClass(m)}">
         <img loading="lazy" src="${esc(m.portrait)}" alt=""${frameStyle(m)} onerror="this.remove()">
-        <figcaption class="cap"><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption>
+        <figcaption class="cap"><b>${esc(m.name)}</b><span> ${esc(m.role)}</span></figcaption>
       </figure>`).join('')}
     </div>
     <div class="rec-voicebios" style="max-width:620px;margin:14px auto 0;text-align:left">
@@ -27068,10 +27077,10 @@ function artistPageHtml(page) {
   const myAlbumSlugs = new Set(myAlbums.map((a) => a.slug));
   const shownReleases = (page.releases || []).filter((r) => !(r.album && myAlbumSlugs.has(r.album)));
   const albumsSection = myAlbums.length ? `
-    <div class="rec-sechead reveal"><span class="no">The Albums</span><h2>The <em>albums.</em></h2><p>The full-length records — tap one to open its page; every song in order, ready to play.</p></div>
+    <div class="rec-sechead reveal"><span class="no">The Albums</span><h2>The<em> albums.</em></h2><p>The full-length records — tap one to open its page; every song in order, ready to play.</p></div>
     ${myAlbums.map(albumCardHtml).join('')}` : '';
   const recordsSection = shownReleases.length ? `
-    <div class="rec-sechead reveal"><span class="no">The Records</span><h2>The <em>records.</em></h2><p>Filed in order, states stated plainly — a record plays here when its master is live, and not a moment before.</p></div>
+    <div class="rec-sechead reveal"><span class="no">The Records</span><h2>The<em> records.</em></h2><p>Filed in order, states stated plainly — a record plays here when its master is live, and not a moment before.</p></div>
     <div>${shownReleases.map(apReleaseHtml).join('')}</div>` : '';
   return `
     <button type="button" class="rec-back" data-back>← The Label</button>
@@ -27086,7 +27095,7 @@ function artistPageHtml(page) {
       <span class="rec-chip rec-ap-chip">Signed to 16:3 Faith Records</span>
       <p class="rec-ap-bio">${esc(page.bio)}</p>
     </section>${albumsSection}${recordsSection}
-    <div class="rec-sechead reveal"><span class="no">The Story</span><h2>Who <em>they are.</em></h2></div>
+    <div class="rec-sechead reveal"><span class="no">The Story</span><h2>Who<em> they are.</em></h2></div>
     <div class="rec-ap-story reveal">
       <p class="lead">${esc(page.identity)}</p>
       <p>${esc(page.story)}</p>
@@ -27095,7 +27104,7 @@ function artistPageHtml(page) {
         <blockquote class="rec-ap-scripture"><p>&ldquo;${esc(page.scripture.text)}&rdquo;</p><cite>${esc(page.scripture.ref)} · ${esc(page.scripture.translation)}</cite></blockquote>
       </div>
     </div>
-    <div class="rec-sechead reveal"><span class="no">More from The Label</span><h2>The <em>house.</em></h2></div>
+    <div class="rec-sechead reveal"><span class="no">More from The Label</span><h2>The<em> house.</em></h2></div>
     ${apRailHtml(page)}
     <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
 }
@@ -27703,13 +27712,15 @@ function albumCardsHtml() {
       const b = y.name.toLowerCase();
       return a < b ? -1 : a > b ? 1 : 0;
     });
-    const noun = mine.every((c) => c.type === 'artist') ? 'ARTISTS' : 'ALBUMS';
+    const nArt = mine.filter((c) => c.type === 'artist').length;
+    const nAlb = mine.length - nArt;
+    const noun = [nArt ? `${nArt} ARTIST${nArt === 1 ? '' : 'S'}` : '', nAlb ? `${nAlb} ALBUM${nAlb === 1 ? '' : 'S'}` : ''].filter(Boolean).join(' \u00b7 ');
     return `
     <div class="rec-wall-row" id="rec-row-${esc(r.key)}" data-wall-row="${esc(r.key)}" data-count="${mine.length}">
-      <div class="rec-nr-rowhead"><span class="no">${esc(r.no)}</span><h3>${esc(r.label)}</h3><span class="ct">${mine.length} ${noun}</span></div>
+      <div class="rec-nr-rowhead"><span class="no">${esc(r.no)}</span><h3>${esc(r.label)}</h3><span class="ct">${noun}</span></div>
       <div class="rec-wall-grid">${named.map((x) => (x.c.type === 'artist' ? wallArtistCardHtml(x.c) : wallFamilyCardHtml(x.c))).join('')}
       </div>
-      ${mine.length > WALL_LIMIT_MIN ? `<button type="button" class="rec-wall-toggle" data-wall-toggle="${esc(r.key)}" data-wall-more="View all ${mine.length} ${noun.toLowerCase()} \u2192" aria-expanded="false">View all ${mine.length} ${noun.toLowerCase()} <span>\u2192</span></button>` : ''}
+      ${mine.length > WALL_LIMIT_MIN ? `<button type="button" class="rec-wall-toggle" data-wall-toggle="${esc(r.key)}" data-wall-more="View all ${noun.toLowerCase()} \u2192" aria-expanded="false">View all ${noun.toLowerCase()} <span>\u2192</span></button>` : ''}
     </div>`;
   }).join('');
 }
@@ -29204,7 +29215,7 @@ function producerCardHtml(p) {
   <article class="rec-prod2 reveal" data-producer="${esc(p.slug)}">
     ${face}
     <div class="rec-prod2-body">
-      <div class="rec-prod2-top"><span class="rec-prod2-tag">Producer</span><span class="rec-prod2-count">${slugs.length} ARTISTS</span></div>
+      <div class="rec-prod2-top"><span class="rec-prod2-tag">Producer</span><span class="rec-prod2-count">${slugs.length} ARTIST${slugs.length === 1 ? '' : 'S'}</span></div>
       <h3 class="rec-prod2-name">${esc(p.name)}</h3>
       <p class="rec-prod2-lane">${esc(p.lane)}</p>
       <p class="rec-prod2-catch">${esc(p.catchphrase)}</p>
@@ -30018,7 +30029,7 @@ function artistsIndexRowsHtml(filter) {
     const g = primarySoundOf(a.slug);
     return `
       <article class="rec-azrow" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
-        <b>${esc(a.name)}</b><span class="rec-az-cat">${esc(a.catalog)}</span><span class="rec-az-sound">${esc(g ? g.n : '')}</span>
+        <b>${esc(a.name)}</b><span class="rec-az-cat"> ${esc(a.catalog)}</span><span class="rec-az-sound"> ${esc(g ? g.n : '')}</span>
       </article>`;
   }).join('');
 }
@@ -30079,7 +30090,7 @@ function wireArtistSearch(root) {
     box.innerHTML = hits.length
       ? hits.map((a) => `
       <button type="button" class="rec-search-hit" data-artist-page="${esc(a.slug)}">
-        <b>${esc(a.name)}</b><span>${esc(a.catalog)}</span>
+        <b>${esc(a.name)}</b><span> ${esc(a.catalog)}</span>
       </button>`).join('')
       : '<p class="rec-search-none">No artist by that name yet — the roster grows every wave.</p>';
     wirePageNav(root);
@@ -30146,9 +30157,9 @@ async function renderHub(root, { player } = {}) {
     <div class="rec-sechead rec-giant-head reveal" id="rec-albums"><span class="no">05 / All Releases</span><h2 class="rec-giant">ALL <span class="gold">RELEASES.</span></h2><p class="rec-pressplay">Press play \u2014 or open the album.</p><p>Every album in the house, filed by sound \u2014 full albums and albums still in the studio, together. The newest carry the NEW tag, right inside their row.</p></div>
     ${albumCardsHtml()}
       ${breakHtml()}
-    <div class="rec-sechead reveal" id="rec-story"><span class="no">06 / The Story</span><h2>Why a <em>label?</em></h2></div>
+    <div class="rec-sechead reveal" id="rec-story"><span class="no">06 / The Story</span><h2>Why a<em> label?</em></h2></div>
     ${storyHtml()}
-    <div class="rec-sechead reveal" id="rec-submit"><span class="no">07 / The Open Call</span><h2>The <em>open call.</em></h2></div>
+    <div class="rec-sechead reveal" id="rec-submit"><span class="no">07 / The Open Call</span><h2>The<em> open call.</em></h2></div>
     ${submitHtml()}
     <div class="rec-chant" aria-hidden="true"><div class="rec-chant-track"><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span></div></div>
     <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')} — ${esc(anthem.title)} (${esc(anthem.catalog)})</span></footer>`;
