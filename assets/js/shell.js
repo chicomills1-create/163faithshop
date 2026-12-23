@@ -141,6 +141,9 @@ const Player = {
   _wdIntent: false,      // ADVANCE CURE v2 (G1): playback INTENT — armed by play decisions, disarmed only by explicit user pause / close / natural queue end; never read off audio.paused
   _wdBlocked: false,     // ADVANCE CURE v2 (G8): a NotAllowedError left an actionable resume state; the watchdog stands down until the next play decision
   _wdGen: 0,             // ADVANCE CURE v2 (G3): track/session generation — bumped on every source change; stale callbacks no-op
+  _wdEndedGen: -1,       // PLAYTHROUGH CURE (2026-12-21): generation whose track-end the reconcile has already consumed — a late real 'ended' event for the same generation no-ops
+  _wdVideoRetriedGen: -1, // PLAYTHROUGH CURE 2 (2026-12-22): generation whose video track already spent its one reload — the next video stall declaration falls back to the track's audio
+  _wdResumedGen: -1,      // PLAYTHROUGH CURE 2 (2026-12-22): generation whose healthy paused track already spent its one in-place resume — the next stall declaration takes the error road
   _wdRecoveringGen: -1,  // ADVANCE CURE v2 (G3): generation with a recovery in flight (single-flight lease)
   _wdRecoveryAt: 0,      // ADVANCE CURE v2 (G3): monotonic time the in-flight recovery began
   _wdAttempts: 0,        // ADVANCE CURE v2 (G9): recovery attempts on the current generation
@@ -407,8 +410,36 @@ const Player = {
     this.renderQueue();
     this.renderNpQueue();
     this.applyVolume();
+    /* PLAYTHROUGH CURE — HUNK 3: the play() rejection is no
+       longer swallowed. It routes to the SAME surface the audio
+       funnels use (G8): a NotAllowedError parks the player in
+       the actionable resume state instead of stranding the
+       queue in silence; an AbortError no-ops; a source failure
+       routes into onTrackError — whose reload leg is audio-only,
+       so a video failure takes the announced skip / ended path
+       directly. Judged against this generation, like every
+       other funnel (G3). */
+    const lvGen = this._wdGen;
     const pr = v.play();
-    if (pr && pr.catch) pr.catch(() => { /* face stands; transport stays live */ });
+    if (pr && pr.catch) pr.catch((e) => {
+      /* PLAYTHROUGH CURE 2 (2026-12-22): a QUEUED video track
+         whose play() the surface refuses (NotAllowedError —
+         the gesture-gated WebView blesses the audio element
+         the listener tapped, not this fresh video element)
+         falls back to the track's own audio on that blessed
+         element: the song plays and the album finishes,
+         instead of the queue dying in silence at the video
+         track. The single-play video door keeps the G8 park
+         (a human picked that film; the resume state is the
+         honest answer there), and every other rejection
+         class routes exactly as HUNK 3 wrote it. */
+      const qt = this.qIndex >= 0 ? this.queue[this.qIndex] : null;
+      if (e && e.name === 'NotAllowedError' && qt && qt.src) {
+        this._wdVideoFallbackAudio(lvGen);
+        return;
+      }
+      this._wdPlayRejected(e, lvGen);
+    });
     this.emit();
   },
   setPlayingUI(playing) {
@@ -894,9 +925,171 @@ const Player = {
   _wdDisarm() {
     this._wdIntent = false;
   },
+  /* PLAYTHROUGH CURE (founder defect 2026-12-21) — POLL-RECONCILE
+     OF THE ENDED STATE. The 'ended' EVENT is the only door into
+     onEnded(), and a phone can swallow it: with the screen locked
+     or the app backgrounded, the media pipeline finishes the
+     track and the element's ended state sets, but the event
+     dispatch to the frozen page is lost. The stall watchdog then
+     read a.ended as the designed end and stood down forever (the
+     old first guard of _wdTick). The reconcile closes that hole
+     with the watchdog's own senses: on a tick, or on a return
+     from suspension (_wdRevalidate), if the element SAYS ended,
+     play intent is armed (G1), the player is not in the G8
+     blocked state, and Player.ended is false (onEnded never ran
+     for this generation), the end is real and unconsumed —
+     consume it here, exactly once per generation (G3):
+     _wdEndedGen records the consumed generation, and the
+     element 'ended' listeners apply the same record, so the
+     real event arriving late for the same generation cannot
+     advance twice. When the element leaves the ended state (a
+     replay, a seek back), the record clears — the same
+     generation may end honestly again. Designed queue-end is
+     untouched: there onEnded runs (from the event or from here)
+     and enterEnded() sets Player.ended, which stands this
+     reconcile down for that queue. HUNK 3 (video parity): the
+     video engine reconciles through this same helper — its
+     queue advances ride playAt(), which arms intent and bumps
+     the generation exactly as the audio engine's do. */
+  _wdReconcileEnded() {
+    let el = null;
+    if (this.engine === 'audio') el = this.audio;
+    else if (this.engine === 'video') el = this.videoEl;
+    if (!el || !this.current) return false;
+    if (!el.ended) {
+      if (this._wdEndedGen === this._wdGen) this._wdEndedGen = -1;
+      return false;
+    }
+    if (this.ended || !this._wdIntent || this._wdBlocked) return false;
+    if (this._wdEndedGen === this._wdGen) return false;
+    this._wdEndedGen = this._wdGen;
+    this._wdLog('ended-reconciled', { engine: this.engine });
+    this.onEnded();
+    return true;
+  },
+  /* PLAYTHROUGH CURE 2 (2026-12-22) — VIDEO STALL WATCHDOG.
+     DIAGNOSIS-2 proved the video engine was the founder defect's
+     live road: a queued premiere-video track (52-66 MB) whose
+     play() is refused or whose stream hangs fire no 'ended' and
+     no 'error', and the v1/v2 watchdog never looked at the
+     video engine at all — the album stopped dead at the video
+     track, after exactly the songs before it. This branch gives
+     the video engine the audio watchdog's discipline, with a
+     recovery shaped for video: judge position against the
+     monotonic clock (G2/G5, the same fields — engines are
+     exclusive per generation, and playAt re-baselines them);
+     a hung seek suspends judgment inside the same bounded
+     deadline (G4); recovery is single-flight (G3): ONE reload
+     of the video, then — the song matters more than its film —
+     a fall back to the queue track's own audio src on the
+     blessed audio element; a video track with no audio src
+     takes onTrackError's announced skip / ended road. */
+  _wdTickVideo() {
+    const v = this.videoEl;
+    if (!v || !this.current || this.ended || v.ended) return;
+    if (!this._wdIntent || this._wdBlocked) return;
+    const now = this._wdNow();
+    if (this.seeking) {
+      this._wdWasSeeking = true;
+      if (!this._wdSeekSince) this._wdSeekSince = now;
+      if (now - this._wdSeekSince < this.WD_SEEK_MAX_MS) return;
+      this.seeking = false;
+      this._wdSeekSince = 0;
+    }
+    if (this._wdWasSeeking) {
+      this._wdWasSeeking = false;
+      this._wdBasePos = v.currentTime || 0;
+      this._wdLastProgress = now;
+      return;
+    }
+    const pos = v.currentTime || 0;
+    if (this._wdBasePos < 0) { this._wdBasePos = pos; this._wdLastProgress = now; return; }
+    if (pos > this._wdBasePos + 0.1) {
+      this._wdBasePos = pos;
+      this._wdLastProgress = now;
+      if (this._wdRecoveringGen === this._wdGen) {
+        this._wdRecoveringGen = -1;
+        this._wdLog('recovered', { engine: 'video' });
+      }
+      return;
+    }
+    if (now - this._wdLastProgress >= this.WD_STALL_MS) this._wdRecoverVideo();
+  },
+  _wdRecoverVideo() {
+    const gen = this._wdGen;
+    const now = this._wdNow();
+    if (this._wdRecoveringGen === gen && now - this._wdRecoveryAt < this.WD_STALL_MS) return;
+    this._wdRecoveringGen = gen;
+    this._wdRecoveryAt = now;
+    this._wdAttempts++;
+    this._wdLog('stall-declared', { engine: 'video' });
+    this._wdBasePos = -1;
+    this._wdLastProgress = now;
+    const v = this.videoEl;
+    if (this._wdVideoRetriedGen !== gen && v) {
+      this._wdVideoRetriedGen = gen;
+      try { v.load(); } catch (e) { /* a load() refusal changes nothing — the fallback judges next */ }
+      const rp = v.play();
+      if (rp && rp.catch) rp.catch((e) => this._wdPlayRejected(e, gen));
+      return;
+    }
+    const t = this.qIndex >= 0 ? this.queue[this.qIndex] : null;
+    if (t && t.src) { this._wdVideoFallbackAudio(gen); return; }
+    this.onTrackError();
+  },
+  /* The audio fallback: the SAME queue track, played as audio.
+     Every queue video track carries its song's audio src (the
+     queue entry is untouched by _loadVideo — playAt's own
+     comment names the src the fallback). The audio element is
+     the gesture-blessed one, so the fallback succeeds exactly
+     where the fresh video element was refused; and when the
+     video merely hangs, the song still plays and the album
+     still finishes. The generation does NOT bump — it is the
+     same track — so the audio watchdog takes over the watch
+     from this tick forward. */
+  _wdVideoFallbackAudio(gen) {
+    if (gen !== this._wdGen) return;
+    const t = this.qIndex >= 0 ? this.queue[this.qIndex] : null;
+    if (!t || !t.src) return;
+    this._wdLog('video-fallback-audio', { engine: 'video' });
+    this._stopVideo();
+    this.engine = 'audio';
+    this.ended = false;
+    this.stageEndedEl.hidden = true;
+    this.npEndedEl.hidden = true;
+    this.audio.src = t.src;
+    this.setFace({
+      title: t.title, src: t.src,
+      sub: (t.sub && t.sub === this.queueLabel) ? t.sub : [t.sub, this.queueLabel].filter(Boolean).join(' \u00b7 '),
+      cover: t.cover || null,
+      artistArt: t.artistArt || null, cine: t.cine || null, cineFocus: t.cineFocus || null,
+    });
+    this.syncTransport();
+    this.renderQueue();
+    this.renderNpQueue();
+    this.applyVolume();
+    this._wdBasePos = -1;
+    this._wdLastProgress = this._wdNow();
+    const fp = this.audio.play();
+    if (fp && fp.catch) fp.catch((e) => this._wdPlayRejected(e, gen));
+    this.emit();
+  },
   _wdTick() {
     const a = this.audio;
-    if (!a || !this.current || this.engine !== 'audio' || !a.src) return;
+    if (!a || !this.current) return;
+    /* PLAYTHROUGH CURE — HUNK 3 (video parity, bounded): the
+       video engine gets the ended reconcile and nothing else.
+       The stall declaration / recovery below stays audio-only:
+       onTrackError's reload leg is built on the audio element,
+       and a hung video keeps today's behaviour (no worse). */
+    if (this.engine === 'video') { if (this._wdReconcileEnded()) return; this._wdTickVideo(); return; }
+    if (this.engine !== 'audio' || !a.src) return;
+    /* PLAYTHROUGH CURE — HUNK 1: reconcile a swallowed 'ended'
+       BEFORE the stand-down that used to mistake it for the
+       designed end. When the reconcile fires, onEnded has
+       already advanced / wrapped / ended the queue and
+       re-baselined everything — this tick is done. */
+    if (this._wdReconcileEnded()) return;
     if (this.ended || a.ended) return;
     const now = this._wdNow();
     /* G4: a seek in flight suspends judgment, but only inside a
@@ -963,6 +1156,26 @@ const Player = {
        _retried spent and takes the announced skip. */
     this._wdBasePos = -1;
     this._wdLastProgress = now;
+    /* PLAYTHROUGH CURE 2 (2026-12-22, DIAGNOSIS-2 freeze run):
+       a healthy PAUSED track — fully buffered (readyState >= 3),
+       mid-position — is not a hung file: it is a track the
+       browser or OS paused (a page freeze, an audio-focus
+       change) while intent stayed armed. The reload below
+       restarts such a song from 0:00 and loses the listener's
+       place (rig proof: work2/freeze-run.log — the watchdog
+       restarted a frozen-then-thawed track at 106.9 s). Resume
+       it in place ONCE per generation; if a later declaration
+       finds the same generation still stuck, the error road
+       runs as before. A hang at position 0 or with a starved
+       buffer keeps today's reload path untouched. */
+    const ra = this.audio;
+    if (ra && ra.paused && !ra.ended && ra.readyState >= 3 && (ra.currentTime || 0) > 0 && this._wdResumedGen !== gen) {
+      this._wdResumedGen = gen;
+      this._wdLog('resume-first');
+      const rp2 = ra.play();
+      if (rp2 && rp2.catch) rp2.catch((e) => this._wdPlayRejected(e, gen));
+      return;
+    }
     this.onTrackError();
   },
   /* G8: rejected play() promises, classified at the advancement
@@ -997,6 +1210,13 @@ const Player = {
      slept into the baseline and restart the no-progress clock
      HERE. A long suspension gap alone never declares a stall. */
   _wdRevalidate() {
+    /* PLAYTHROUGH CURE — HUNK 1: a page that froze at a track
+       boundary wakes to visibilitychange / pageshow / resume —
+       reconcile a swallowed 'ended' FIRST, before the baseline
+       logic below can re-arm the progress clock over the corpse.
+       When the reconcile fires, playAt has already re-baselined
+       for the new track; nothing here may touch it. */
+    if (this._wdReconcileEnded()) return;
     const a = this.audio;
     if (a && this.engine === 'audio' && this.current && this._wdBasePos >= 0) {
       const pos = a.currentTime || 0;
@@ -1154,6 +1374,7 @@ const Player = {
   replay() {
     if (!this.current) return;
     this._wdArm(); // ADVANCE CURE v2 (G1): replay is a play decision — intent armed
+    this._wdEndedGen = -1; // PLAYTHROUGH CURE: a replayed track may end honestly again — its end is not yet consumed
     this.ended = false;
     this.stageEndedEl.hidden = true;
     this.npEndedEl.hidden = true;
@@ -1247,7 +1468,18 @@ Player.syncRepeat(); /* repeat faces paint their mode from first load */
 Player._wdStart(); /* ADVANCE CURE v2: the stall watchdog runs for the page's life */
 Player.audio.addEventListener('play', () => Player.setPlayingUI(true));
 Player.audio.addEventListener('pause', () => Player.setPlayingUI(false));
-Player.audio.addEventListener('ended', () => Player.onEnded());
+Player.audio.addEventListener('ended', () => {
+  /* PLAYTHROUGH CURE — HUNK 1: if the watchdog reconcile already
+     consumed this generation's end (the event was swallowed and
+     the page healed first), a late delivery of the real event
+     must not advance a second time. An event whose element no
+     longer sits in the ended state is likewise stale — the
+     advance it belonged to has already happened. */
+  if (!Player.audio.ended) return;
+  if (Player._wdEndedGen === Player._wdGen) return;
+  Player._wdEndedGen = Player._wdGen;
+  Player.onEnded();
+});
 Player.audio.addEventListener('error', () => Player.onTrackError());
 /* ADVANCE CURE v2: 'stalled' / 'waiting' are the browser's own
    distress signals — they feed the watchdog an extra observation
@@ -1272,8 +1504,22 @@ Player.audio.addEventListener('canplay', () => Player.setBuffering(false));
 if (Player.videoEl) {
   Player.videoEl.addEventListener('play', () => Player.setPlayingUI(true));
   Player.videoEl.addEventListener('pause', () => Player.setPlayingUI(false));
-  Player.videoEl.addEventListener('ended', () => Player.onEnded());
+  Player.videoEl.addEventListener('ended', () => {
+    /* PLAYTHROUGH CURE — HUNK 3: the identical consumed-end
+       guard as the audio element's listener, above. */
+    if (!Player.videoEl.ended) return;
+    if (Player._wdEndedGen === Player._wdGen) return;
+    Player._wdEndedGen = Player._wdGen;
+    Player.onEnded();
+  });
   Player.videoEl.addEventListener('error', () => Player.onTrackError());
+  /* PLAYTHROUGH CURE 2: the video element's own distress
+     signals feed the watchdog the same extra observation
+     ticks the audio element's do (v2 wired them for audio
+     only) — a hanging premiere announces itself here long
+     before the interval's next pass. */
+  Player.videoEl.addEventListener('stalled', () => Player._wdTick());
+  Player.videoEl.addEventListener('waiting', () => Player._wdTick());
   Player.videoEl.addEventListener('waiting', () => Player.setBuffering(true));
   Player.videoEl.addEventListener('playing', () => Player.setBuffering(false));
   Player.videoEl.addEventListener('canplay', () => Player.setBuffering(false));
