@@ -591,7 +591,7 @@ function renderFilm(f) {
       </video>
       <button class="fl-disc" type="button" data-play aria-label="Watch the film">WATCH<br>THE FILM</button>
     </div>` : `
-    <div class="fl-frame"><div class="fl-poster fl-litframe" style="aspect-ratio:2/3">${posterHtml(f)}${stateBadge(f)}</div></div>
+    <div class="fl-frame"><div class="fl-poster fl-litframe" style="aspect-ratio:2/3">${posterHtml(f)}${feat ? '' : stateBadge(f)}</div></div>
     ${feat}${f.state === 'coming' && !feat ? stateBarHtml() : ''}
     ${previewHtml(f)}
     ${!feat && f.progress ? `<p class="fl-progress">${esc(f.progress)}</p>` : ''}`}
