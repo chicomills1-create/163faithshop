@@ -24895,7 +24895,7 @@ const CSS = `
 .rec-premiere{margin-top:34px;text-align:center}
 .rec-prem-card{position:relative;max-width:560px;margin:0 auto;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;background:#0a0a0a;text-align:left}
 .rec-prem-media{position:relative;aspect-ratio:16/10;background:#000}
-.rec-prem-media img{width:100%;height:100%;object-fit:cover;display:block}
+.rec-prem-media img,.rec-prem-media video{width:100%;height:100%;object-fit:cover;display:block}
 .rec-prem-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.88) 100%)}
 .rec-prem-disc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:1px solid var(--gold);background:rgba(212,167,44,.92);color:#0a0a0a;font-size:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 .rec-prem-disc:hover{background:var(--gold-hi)}
@@ -25592,10 +25592,15 @@ function interiorHeroTiles() {
 function premiereHtml() {
   const row = RELEASES.find((r) => r.video && r.video === PREMIERE_VIDEO_GIDEON_084);
   if (!row) return '';
+  const premStill = `<img src="${esc(row.art)}" alt=""${artFocusStyle(row.art)} onerror="this.remove()">`;
+  const premMotion = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const premMedia = premMotion
+    ? `<video class="rec-prem-vid" src="${esc(row.video)}" poster="${esc(row.art)}"${artFocusStyle(row.art)} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`
+    : premStill;
   return `<section class="rec-premiere reveal" id="rec-premiere" aria-label="The Premiere">
     <article class="rec-prem-card">
       <div class="rec-prem-media">
-        <img src="${esc(row.art)}" alt=""${artFocusStyle(row.art)} onerror="this.remove()">
+        ${premMedia}
         <div class="rec-prem-shade" aria-hidden="true"></div>
         <button type="button" class="rec-prem-disc" data-play-src="${esc(row.src)}" data-play-title="${esc(row.title)}" data-play-sub="${esc(row.artistName)}" data-play-video="${esc(row.video)}" aria-label="Watch the premiere \u2014 ${esc(row.title)} by ${esc(row.artistName)}">\u25b6</button>
         <div class="rec-prem-cap">
