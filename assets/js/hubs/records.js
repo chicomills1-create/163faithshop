@@ -24921,8 +24921,8 @@ const CSS = `
 .rec-stars{margin:40px 0 0;padding:9px 0;border-top:1px solid var(--gold-dim);border-bottom:1px solid var(--gold-dim);color:var(--gold);font-size:13px;letter-spacing:.55em;white-space:nowrap;overflow:hidden;text-align:center;line-height:1}
 /* the founder, Kairo-format card */
 .rec-founder2{margin-top:30px;display:flex;gap:20px;align-items:center;border:1px solid var(--gold-dim);border-radius:22px;background:linear-gradient(150deg,#141003,#070707 72%);padding:22px}
-.rec-founder2 img{width:104px;height:104px;border-radius:16px;object-fit:cover;flex:none}
-@media(min-width:700px){.rec-founder2 img{width:150px;height:150px}}
+.rec-founder2 img,.rec-founder2 video{width:104px;height:104px;border-radius:16px;object-fit:cover;flex:none}
+@media(min-width:700px){.rec-founder2 img,.rec-founder2 video{width:150px;height:150px}}
 .rec-founder2-name{font-family:var(--anton);text-transform:none;font-size:clamp(30px,8vw,52px);line-height:1;color:var(--bone);margin:0}
 .rec-founder2-role{margin:8px 0 0;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
 .rec-founder2-line{margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--bone);opacity:.75}
@@ -25416,9 +25416,20 @@ function injectCss() {
   document.head.appendChild(st);
 }
 
+/* LIVING PORTRAIT (founder, 2026-12-22 — the Kairo treatment): the
+   founder card carries Jeremy's living loop (FOUNDER_LIVING_SRC)
+   over his provided still (FOUNDER_STILL_SRC, the poster);
+   reduced-motion visitors get the still alone. The still replaced
+   the home pastor portrait (assets/img/home/pastor.webp) here. */
+const FOUNDER_STILL_SRC = 'https://storage.googleapis.com/faith-films/assets/img/label/jeremy-founder.webp';
+const FOUNDER_LIVING_SRC = 'https://storage.googleapis.com/faith-films/assets/img/label/jeremy-founder-living.mp4';
 function founderBlockHtml() {
+  const founderMotion = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const founderMedia = founderMotion
+    ? `<video src="${FOUNDER_LIVING_SRC}" poster="${FOUNDER_STILL_SRC}" style="object-position:50% 0%" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`
+    : `<img src="${FOUNDER_STILL_SRC}" alt="Pastor Jeremy “Chico” Mills" width="150" height="150" style="object-position:50% 0%" onerror="this.remove()">`;
   return `<section class="rec-founder2 reveal" aria-label="Founder">
-    <img src="https://storage.googleapis.com/faith-films/assets/img/home/pastor.webp" alt="Pastor Jeremy “Chico” Mills" width="150" height="150" onerror="this.remove()">
+    ${founderMedia}
     <div>
       <p class="rec-founder2-name">Jeremy “Chico” Mills</p>
       <p class="rec-founder2-role">Founder — 16:3 Faith Records</p>
