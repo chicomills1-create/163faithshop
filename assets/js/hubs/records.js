@@ -25516,7 +25516,7 @@ const CSS = `
 .rec-loud .l2{display:block;font-size:clamp(44px,10vw,76px);color:var(--gold)}
 .rec-loud .l3{display:block;font-size:clamp(44px,10vw,76px);color:transparent;-webkit-text-stroke:2px var(--gold-hi)}
 @supports not (-webkit-text-stroke:1px black){.rec-loud .l3{color:var(--gold-dim)}}
-.rec-tagline{font-family:var(--serif);font-size:clamp(19px,3.4vw,25px);line-height:1.45;color:var(--bone);max-width:34ch;margin:18px auto 0}
+.rec-tagline{font-family:var(--sans);font-size:clamp(19px,3.4vw,25px);line-height:1.45;color:var(--bone);max-width:34ch;margin:18px auto 0}
 .rec-whatitis{color:var(--mute);font-size:14.5px;line-height:1.65;max-width:56ch;margin:12px auto 0}
 .rec-ownerline{color:var(--gold);font-size:14.5px;line-height:1.65;max-width:56ch;margin:12px auto 0}
 .rec-hero-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
@@ -25700,7 +25700,7 @@ const CSS = `
 .rec-card-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 .rec-card-art .cat{position:absolute;top:10px;left:10px;font-size:9.5px;letter-spacing:.2em;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:3px 9px;font-weight:700;text-transform:uppercase}
 .rec-card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
-.rec-card-body h3{font-family:var(--serif);font-size:clamp(21px,4.2vw,25px);line-height:1.1;color:var(--bone);margin:0}
+.rec-card-body h3{font-family:var(--sans);font-size:clamp(21px,4.2vw,25px);line-height:1.1;color:var(--bone);margin:0}
 .rec-card .lane{color:var(--gold-hi);font-size:13px;line-height:1.45}
 .rec-card .single{color:var(--mute);font-size:13px;line-height:1.5}
 .rec-card .single b{color:var(--bone);font-weight:600}
@@ -25714,16 +25714,16 @@ const CSS = `
 .rec-voice img{width:100%;height:100%;min-height:230px;object-fit:cover;object-position:50% 22%;display:block}
 @media(min-width:760px){.rec-voice img{min-height:320px}}
 .rec-voice .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(0deg,rgba(5,5,5,.88),rgba(5,5,5,0));display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.rec-voice .cap b{font-family:var(--serif);font-size:clamp(16px,3.4vw,21px);color:var(--bone)}
+.rec-voice .cap b{font-family:var(--sans);font-size:clamp(16px,3.4vw,21px);color:var(--bone)}
 .rec-voice .cap span{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-hi);white-space:nowrap}
 .rec-act-main{margin-top:16px}
-.rec-act-main h3{font-family:var(--serif);font-size:clamp(28px,5.6vw,40px);line-height:1;color:var(--bone);margin:0}
+.rec-act-main h3{font-family:var(--sans);font-size:clamp(28px,5.6vw,40px);line-height:1;color:var(--bone);margin:0}
 .rec-act .rec-chip{margin-top:10px}
 .rec-actbio{margin-top:12px;color:var(--bone);opacity:.92;font-size:15px;line-height:1.65;max-width:68ch}
 .rec-voicebios{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
 @media(min-width:760px){.rec-voicebios{grid-template-columns:1fr 1fr}}
 .rec-voicebio{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:rgba(255,255,255,.02)}
-.rec-voicebio b{color:var(--gold-hi);font-family:var(--serif);font-size:15.5px}
+.rec-voicebio b{color:var(--gold-hi);font-family:var(--sans);font-size:15.5px}
 .rec-voicebio p{color:var(--mute);font-size:13.5px;line-height:1.6;margin-top:4px}
 .rec-actlinks{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
 .rec-goldbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#0a0a0a;border-radius:999px;padding:11px 20px;font-size:13px;font-weight:700;letter-spacing:.05em}
@@ -25732,7 +25732,7 @@ const CSS = `
 .rec-rel{display:grid;grid-template-columns:104px 1fr;gap:16px;border:1px solid var(--line);border-radius:18px;background:var(--coal);padding:16px;margin-top:14px}
 @media(min-width:760px){.rec-rel{grid-template-columns:150px 1fr;padding:20px}}
 .rec-rel img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;object-position:50% 30%;border:1px solid rgba(212,175,55,.4)}
-.rec-rel .t{font-family:var(--serif);font-size:clamp(21px,4.4vw,28px);color:var(--bone);line-height:1.15}
+.rec-rel .t{font-family:var(--sans);font-size:clamp(21px,4.4vw,28px);color:var(--bone);line-height:1.15}
 .rec-rel .a{color:var(--bone);opacity:.85;font-size:14.5px;margin-top:3px}
 .rec-rel .k{color:var(--mute);font-size:12.5px;margin-top:2px}
 .rec-rel .credits{color:var(--mute);font-size:12.5px;margin-top:10px;letter-spacing:.04em}
@@ -25844,7 +25844,7 @@ const CSS = `
 .rec-story{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 @media(min-width:820px){.rec-story{grid-template-columns:repeat(3,1fr)}}
 .rec-story article{border:1px solid var(--line);border-radius:16px;background:var(--coal);padding:18px}
-.rec-story h3{color:var(--gold-hi);font-family:var(--serif);font-size:20px;margin:0 0 8px}
+.rec-story h3{color:var(--gold-hi);font-family:var(--sans);font-size:20px;margin:0 0 8px}
 .rec-story p{color:var(--bone);opacity:.88;font-size:14px;line-height:1.65;margin:0}
 .rec-values{display:grid;grid-template-columns:1fr;gap:11px;margin-top:12px}
 @media(min-width:640px){.rec-values{grid-template-columns:repeat(2,1fr)}}
@@ -25957,7 +25957,8 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 .rec-search-hit span{color:var(--gold);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
 .rec-search-none{color:var(--mute);padding:8px 2px}
 /* ——— album pages (The One + 163 Faith Christmas, packet 2026-12-06) ——— */
-.rec-alb-card{display:grid;grid-template-columns:104px 1fr;gap:16px;border:1px solid var(--gold-dim);border-radius:18px;background:linear-gradient(150deg,#141003,#070707 70%);padding:16px;margin-top:14px;cursor:pointer}
+.rec-alb-card{display:grid;grid-template-columns:104px 1fr;gap:16px;border:1px solid var(--line);border-radius:18px;background:rgba(18,18,18,.92);padding:16px;margin-top:14px;cursor:pointer}
+.rec-alb-card:hover{border-color:var(--gold-dim)}
 @media(min-width:760px){.rec-alb-card{grid-template-columns:150px 1fr;padding:20px}}
 /* ——— NEW RELEASES (settled verdicts 2026-12-19): nine genre rows, newest first, one card per album family. Mobile-first like the rest of this sheet: the base rules ARE the 390px layout; min-width queries only scale up. Cards reuse .rec-alb-card geometry; these rules add the row heads and the pair/debut furniture. No strip, no horizontal rail — rows stack clean at phone width. ——— */
 .rec-nr-row{margin-top:26px}
@@ -25976,7 +25977,7 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 .rec-wall-card{border:1px solid var(--gold-dim);border-radius:18px;background:linear-gradient(150deg,#141003,#070707 70%);padding:12px;cursor:pointer;min-width:0}
 .rec-wall-card img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;object-position:50% 30%;border:1px solid rgba(212,175,55,.4);display:block}
 .rec-wall-name{font-family:var(--loud);text-transform:uppercase;font-size:clamp(17px,4.6vw,22px);line-height:1.05;color:var(--bone);margin-top:12px}
-.rec-wall-card .t{font-family:var(--serif);font-size:clamp(17px,4vw,21px);color:var(--bone);line-height:1.2;margin-top:6px}
+.rec-wall-card .t{font-family:var(--sans);font-size:clamp(17px,4vw,21px);color:var(--bone);line-height:1.2;margin-top:6px}
 .rec-wall-card .a{color:var(--mute);font-size:12.5px;margin-top:4px;line-height:1.45}
 .rec-wall-count{margin-top:8px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .rec-wall-toggle{margin-top:14px;background:none;border:1px solid var(--gold-dim);color:var(--bone);border-radius:999px;padding:10px 18px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
@@ -25989,18 +25990,18 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 .rec-nr-edition:hover{background:var(--gold);color:#0a0a0a}
 .rec-nr-edition:hover span{color:#0a0a0a}
 .rec-alb-card img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;object-position:50% 30%;border:1px solid rgba(212,175,55,.4)}
-.rec-alb-card .t{font-family:var(--serif);font-size:clamp(21px,4.4vw,28px);color:var(--bone);line-height:1.15}
+.rec-alb-card .t{font-family:var(--sans);font-size:clamp(21px,4.4vw,28px);color:var(--bone);line-height:1.15}
 .rec-alb-card .a{color:var(--mute);font-size:14px;margin-top:4px;line-height:1.5}
 .rec-alb-card-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px}
 .rec-alb-open{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .rec-alb-eyebrow{margin:24px 0 0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 .rec-ap-class{display:inline-block;margin:18px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);border-radius:999px;padding:6px 14px}
 .rec-ap-dedication{margin:22px auto 0;max-width:540px}
-.rec-ap-dedication p{font-family:var(--serif);font-size:20px;line-height:1.5;color:var(--bone);margin:0}
+.rec-ap-dedication p{font-family:var(--sans);font-size:20px;line-height:1.5;color:var(--bone);margin:0}
 .rec-ap-dedication p:first-child{font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--gold);margin:0 0 8px}
 .rec-ap-billing{margin:20px auto 0;max-width:540px}
 .rec-ap-billing p{font-size:14px;line-height:1.65;color:var(--mute);margin:0}
-.rec-ap-billing p:first-child{font-family:var(--serif);font-size:18px;color:var(--gold-hi)}
+.rec-ap-billing p:first-child{font-family:var(--sans);font-size:18px;color:var(--gold-hi)}
 .rec-alb-class{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:8px}
 .rec-alb-playwrap{margin-top:22px}
 .rec-alb-playall{font-size:15px;padding:14px 30px}
@@ -26020,9 +26021,9 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 .rec-prod-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 .rec-prod.open .rec-prod-art{width:min(300px,100%);margin:0 auto}
 .rec-prod-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
-.rec-prod-body h3{font-family:var(--serif);font-size:clamp(20px,4vw,24px);line-height:1.1;color:var(--bone);margin:0}
+.rec-prod-body h3{font-family:var(--sans);font-size:clamp(20px,4vw,24px);line-height:1.1;color:var(--bone);margin:0}
 .rec-prod .lane{color:var(--gold-hi);font-size:13px;line-height:1.45}
-.rec-prod-catch{color:var(--bone);font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.4}
+.rec-prod-catch{color:var(--bone);font-family:var(--sans);font-style:italic;font-size:15.5px;line-height:1.4}
 .rec-prod-toggle{align-self:flex-start;background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);border-radius:999px;padding:8px 15px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;margin-top:2px}
 .rec-prod-toggle:hover{border-color:var(--gold);color:var(--gold)}
 .rec-prod-toggle:focus-visible,.rec-prod-sounds button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -26076,7 +26077,7 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 .rec-pl-list{margin-top:28px;border-top:1px solid var(--line)}
 .rec-founder{display:flex;align-items:center;gap:16px;margin-top:16px;border:1px solid var(--gold-dim);border-radius:18px;background:linear-gradient(150deg,#141003,#070707 70%);padding:16px 20px}
 .rec-founder img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 22%;border:1px solid rgba(246,193,72,.63);flex:0 0 auto;box-shadow:0 0 25px rgba(209,151,39,.12)}
-.rec-founder .rec-founder-line{font-family:var(--serif);font-size:clamp(17px,4vw,21px);color:var(--bone);line-height:1.3}
+.rec-founder .rec-founder-line{font-family:var(--sans);font-size:clamp(17px,4vw,21px);color:var(--bone);line-height:1.3}
 @media(max-width:560px){.rec-founder{padding:14px 16px;gap:12px}.rec-founder img{width:52px;height:52px}}
 .rec-alb-state{margin:8px 0 0;color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.14em}
 .rec-pl-bay{margin-top:28px}
@@ -26114,6 +26115,37 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
    bar's own height plus an 84px margin beyond it (beats the
    68px benchmark) at every width. The bar never moves. */
 body.player-on .rec{padding-bottom:calc(var(--player-h,96px) + 84px)}
+
+/* ——— ARTIST-FIRST AF-2 (2026-12-23) ———
+   Artist page = the home: plate hero (Packet 3 artist spec: 4/5,
+   r16, photo-fill on the per-artist focus, gradient name plate),
+   the two-line identity, HEARD ON rows (playlist anatomy — the
+   rows are the album page's own .rec-pl-row stock), THE FILMS
+   cards (Packet 1 motion: .25s lift, gold-dim brighten, reduced-
+   motion kill). New classes only; no base rule outside the
+   artist-page family is edited by this packet. */
+.rec-ap-plate-art{position:relative;aspect-ratio:4/5;border-radius:16px}
+.rec-ap-plate-art img{width:100%;height:100%;object-fit:cover}
+.rec-ap-plate{position:absolute;left:0;right:0;bottom:0;padding:76px 18px 16px;background:linear-gradient(180deg,transparent,rgba(5,5,5,.88) 62%);text-align:center}
+.rec-ap-plate .rec-ap-name{margin:0}
+.rec-ap-plate .rec-ap-cat{margin:10px 0 0}
+.rec-ap-id2{max-width:620px;margin:8px auto 0;color:var(--bone);font-size:16px;line-height:1.55}
+.rec-heard-host{display:flex;gap:14px;align-items:center;margin-top:24px;cursor:pointer;text-align:left}
+.rec-heard-host img{width:64px;height:64px;flex:none;border-radius:12px;object-fit:cover;border:1px solid var(--line);display:block}
+.rec-heard-album{font-family:var(--loud);text-transform:uppercase;font-size:19px;line-height:1.05;color:var(--bone)}
+.rec-heard-host:hover .rec-heard-album{color:var(--gold-hi)}
+.rec-heard-hostname{color:var(--gold-hi);font-size:13px;margin-top:3px}
+.rec-heard-more{margin-top:18px}
+.rec-films{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
+@media(min-width:820px){.rec-films{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rec-films-card{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(18,18,18,.92);transition:border-color .25s ease,transform .25s ease}
+.rec-films-card:hover{border-color:var(--gold-dim);transform:translateY(-4px)}
+.rec-films-media{position:relative;aspect-ratio:16/9;background:#0a0a0a;overflow:hidden}
+.rec-films-media>img,.rec-films-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rec-films-cap{position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(180deg,transparent,rgba(5,5,5,.88) 62%);pointer-events:none}
+.rec-films-title{font-family:var(--loud);text-transform:uppercase;font-size:21px;line-height:1.05;color:var(--bone);margin:4px 0 0}
+.rec-films-sub{color:var(--gold-hi);font-size:12.5px;margin:4px 0 0}
+@media (prefers-reduced-motion: reduce){.rec-films-card{transition:none}.rec-films-card:hover{transform:none}}
 `;
 
 /* ================= STRUCTURE ================= */
@@ -27110,6 +27142,220 @@ function principalAlbumsOf(pageSlug) {
     .sort((x, y) => { const kx = albumCatalogKey(x), ky = albumCatalogKey(y); return kx === ky ? 0 : (kx < ky ? -1 : 1); });
 }
 
+/* ================= ARTIST-FIRST AF-2 — TWO LINES, HEARD ON, THE FILMS =================
+   (spec fresh-build/artist-first/SPEC.md §2b/§2d/§2e + §3 Surface 1
+   items 2–3, 7–8; build packet §4 AF-2.)
+
+   TWO LINES: the hero carries lane (line 1) + the FIRST SENTENCE of
+   identity (line 2), promoted out of THE STORY — the Story renders
+   from the second sentence on, so no sentence renders twice.
+
+   HEARD ON: the edge index is built ONCE from RELEASES via the
+   album frames. A guest appearance is a main-take row on an
+   ORIGINAL album frame (house compilations included — a house
+   record is still a record) whose title bills the guest (ft. /
+   feat. / featuring — the feature law keeps credits in titles).
+   Deduped by catalog + guest (V1/V2 and Original/Remix rows share
+   the song's number; catalog-less songs dedupe by title). A guest
+   who is a principal of the host album is not a guest on it. When
+   a song sits on several frames, the host is a non-compilation
+   frame first, then a playable row. Guests resolve to pages by
+   name (case-insensitive); the duo billing "Malachi & Amara Grace"
+   resolves to BOTH solo pages (SPEC §2d — the 163FR-621 edge
+   renders on each). Unresolved names produce no entry — their
+   credit stays in the track title, untouched (SPEC §2d rule).
+   Zero edges -> the section is omitted whole (SPEC §2d law). */
+
+function firstSentence(text) {
+  const t = String(text || '').trim();
+  const m = t.match(/^[\s\S]*?[.!?…](?=\s|$)/);
+  return m ? m[0].trim() : t;
+}
+function restSentences(text) {
+  const t = String(text || '').trim();
+  const f = firstSentence(t);
+  return t.length > f.length ? t.slice(f.length).trim() : '';
+}
+function baseSongTitle(title) {
+  return String(title).replace(/\s*\((?:remix|v\d)[^)]*\)\s*$/i, '').trim();
+}
+function parseGuestStrings(title) {
+  const m = String(title).match(/\b(?:ft\.|feat\.|featuring)\s+(.+)$/i);
+  if (!m) return [];
+  const rest = baseSongTitle(m[1]);
+  return rest.split(/\s*,\s*/).map((s) => s.trim()).filter(Boolean);
+}
+function resolveGuestSlugs(guest, nameMap) {
+  const whole = nameMap.get(String(guest).trim().toLowerCase());
+  if (whole) return [whole];
+  if (String(guest).trim().toLowerCase() === 'malachi & amara grace') return ['malachi', 'amara-grace'];
+  const parts = String(guest).split(/\s*,\s*/).flatMap((p) => p.split(/\s+&\s+|\s+and\s+/i)).map((s) => s.trim()).filter(Boolean);
+  if (parts.length > 1) {
+    const out = [];
+    for (const p of parts) for (const s of resolveGuestSlugs(p, nameMap)) if (!out.includes(s)) out.push(s);
+    return out;
+  }
+  return [];
+}
+const HEARD_COMPILATIONS = new Set(['the-one', 'the-one-volume-2', '163-faith-christmas', '163-faith-all-stars']);
+let _heardIndex = null;
+function heardOnIndex() {
+  if (_heardIndex) return _heardIndex;
+  const byGuest = new Map();
+  if (!pagesDoc) { _heardIndex = byGuest; return byGuest; }
+  const nameMap = new Map();
+  for (const a of pagesDoc.artists) nameMap.set(a.name.toLowerCase(), a.slug);
+  const best = new Map();
+  for (const album of ALBUMS) {
+    if (hugeIsRemixAlbum(album)) continue;
+    const principals = ALBUM_PRINCIPALS[album.slug] || [];
+    albumRows(album).forEach((row, i) => {
+      const rel = row.rel;
+      for (const g of parseGuestStrings(rel.title)) {
+        for (const slug of resolveGuestSlugs(g, nameMap)) {
+          if (principals.includes(slug)) continue;
+          const key = (rel.catalog || ('title:' + baseSongTitle(rel.title))) + '|' + slug;
+          const entry = { slug, album, rel, trackNo: i + 1, dur: (album.durations && album.durations[i]) || rel.duration || '', playable: !!(rel.state === 'playable' && rel.src) };
+          const prev = best.get(key);
+          if (!prev) { best.set(key, entry); continue; }
+          const prevComp = HEARD_COMPILATIONS.has(prev.album.slug), curComp = HEARD_COMPILATIONS.has(album.slug);
+          if ((prevComp && !curComp) || (prevComp === curComp && !prev.playable && entry.playable)) best.set(key, entry);
+        }
+      }
+    });
+  }
+  for (const e of best.values()) {
+    if (!byGuest.has(e.slug)) byGuest.set(e.slug, []);
+    byGuest.get(e.slug).push(e);
+  }
+  _heardIndex = byGuest;
+  return byGuest;
+}
+function heardRowHtml(t) {
+  const rel = t.rel;
+  const label = `${rel.title} — ${rel.artistName}`;
+  if (!t.playable) {
+    return `
+  <div class="rec-pl-row rec-pl-off reveal">
+    <span class="rec-pl-no">${t.trackNo}</span>
+    <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div>${stateHtml(rel)}</div>
+    ${t.dur ? `<span class="rec-pl-dur">${esc(t.dur)}</span>` : ''}
+  </div>`;
+  }
+  return `
+  <div class="rec-pl-row reveal" role="button" tabindex="0" data-heard-src="${esc(rel.src)}" data-heard-album="${esc(t.album.slug)}" data-heard-title="${esc(rel.title)}"${rel.video ? ` data-heard-video="${esc(rel.video)}"` : ''} aria-label="Play ${esc(label)}">
+    <span class="rec-pl-no">${t.trackNo}</span>
+    <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
+    ${rel.video ? `<span class="rec-pl-video" title="This song has a music video">\u25b6 VIDEO</span>` : ''}
+    ${t.dur ? `<span class="rec-pl-dur">${esc(t.dur)}</span>` : ''}
+  </div>`;
+}
+function heardOnHtml(page) {
+  const entries = (heardOnIndex().get(page.slug) || []).slice();
+  if (!entries.length) return '';
+  const groups = new Map();
+  for (const e of entries) {
+    if (!groups.has(e.album.slug)) groups.set(e.album.slug, { album: e.album, tracks: [] });
+    groups.get(e.album.slug).tracks.push(e);
+  }
+  const groupList = [...groups.values()];
+  for (const g of groupList) g.tracks.sort((a, b) => a.trackNo - b.trackNo);
+  groupList.sort((a, b) => {
+    const pa = a.tracks.some((t) => t.playable) ? 0 : 1, pb = b.tracks.some((t) => t.playable) ? 0 : 1;
+    if (pa !== pb) return pa - pb;
+    const ka = albumCatalogKey(a.album), kb = albumCatalogKey(b.album);
+    return ka === kb ? 0 : (ka < kb ? -1 : 1);
+  });
+  /* Cap (SPEC §3 item 7): past 24 tracks the section keeps the
+     first 24 (playable groups first) and closes with the index
+     card — the discovery loop never dead-ends. */
+  let budget = 24, capped = false;
+  const nameOf = (slug) => { const a = (pagesDoc.artists || []).find((x) => x.slug === slug); return a ? a.name : slug; };
+  const groupHtml = (g) => {
+    if (budget <= 0) { capped = true; return ''; }
+    const tracks = g.tracks.slice(0, budget);
+    if (tracks.length < g.tracks.length) capped = true;
+    budget -= tracks.length;
+    const principals = ALBUM_PRINCIPALS[g.album.slug] || [];
+    const hostName = principals.length ? principals.map(nameOf).join(' & ') : '16:3 Faith Records — the house';
+    return `
+    <div class="rec-heard-host" data-album-page="${esc(g.album.slug)}" role="link" tabindex="0" aria-label="Open ${esc(g.album.title)} — its page">
+      <img loading="lazy" src="${esc(g.album.cover)}" alt="" onerror="this.remove()">
+      <div><div class="rec-heard-album">${esc(g.album.title)}</div><div class="rec-heard-hostname">${esc(hostName)}</div></div>
+    </div>
+    <div class="rec-pl-list">${tracks.map((t) => heardRowHtml(t)).join('')}</div>`;
+  };
+  const body = groupList.map(groupHtml).join('');
+  return `
+    <div class="rec-sechead reveal"><span class="no">Heard On</span><h2>Heard<em> on.</em></h2><p>Guest spots — every door they opened on somebody else's record.</p></div>
+    ${body}${capped ? `
+    <div class="rec-heard-more"><button type="button" class="rec-wall-toggle" data-artists-index>See everyone — the A–Z index <span>→</span></button></div>` : ''}`;
+}
+
+/* THE FILMS (SPEC §2e): the strip exists ONLY for holders — a
+   premiere-video track (poster = the album cover, tap = the house
+   player through the page's own [data-play-src] wiring, exactly
+   the hub premiere's pattern) and/or a suitability-approved cine
+   (LIVING_CINE_APPROVED — the living-cards gate set, verbatim)
+   rendered as a living card on the founder/Titus pattern: motion
+   only when the visitor allows it (reduced-motion and Save-Data
+   arm nothing). A non-approved cine stays in the player stage,
+   where it already lives — no card, no placeholder. Artists with
+   neither get no section at all. */
+function filmMotionOk() {
+  if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  if (typeof navigator !== 'undefined' && navigator.connection && navigator.connection.saveData) return false;
+  return true;
+}
+function filmPremiereCardHtml(album, rel) {
+  const media = filmMotionOk()
+    ? `<video class="rec-films-vid" src="${esc(rel.video)}" poster="${esc(album.cover)}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`
+    : `<img loading="lazy" src="${esc(album.cover)}" alt="" onerror="this.remove()">`;
+  return `
+    <article class="rec-films-card reveal">
+      <div class="rec-films-media">
+        ${media}
+        <button type="button" class="rec-prem-disc" data-play-src="${esc(rel.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.artistName)}" data-play-video="${esc(rel.video)}" aria-label="Watch the premiere — ${esc(rel.title)} by ${esc(rel.artistName)}">\u25b6</button>
+        <div class="rec-films-cap">
+          <p class="rec-prem-eyebrow">The Premiere</p>
+          <p class="rec-films-title">\u201c${esc(rel.title)}\u201d</p>
+          <p class="rec-films-sub">${esc(album.title)} — ${esc(rel.artistName)}</p>
+        </div>
+      </div>
+    </article>`;
+}
+function filmCineCardHtml(page) {
+  const focus = focusPos(page);
+  const media = filmMotionOk()
+    ? `<video class="rec-films-vid" src="${esc(page.cine)}" poster="${esc(page.portrait)}"${focus ? ` style="object-position:${esc(focus)}"` : ''} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`
+    : `<img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)} onerror="this.remove()">`;
+  return `
+    <article class="rec-films-card reveal">
+      <div class="rec-films-media">
+        ${media}
+        <div class="rec-films-cap">
+          <p class="rec-prem-eyebrow">Living Portrait</p>
+          <p class="rec-films-title">${esc(page.name)}</p>
+          <p class="rec-films-sub">Their cinematic — the same film the player stages</p>
+        </div>
+      </div>
+    </article>`;
+}
+function filmsHtml(page) {
+  const cards = [];
+  for (const album of principalAlbumsOf(page.slug)) {
+    for (const row of albumRows(album)) {
+      if (row.rel.video) cards.push(filmPremiereCardHtml(album, row.rel));
+    }
+  }
+  if (page.cine && LIVING_CINE_APPROVED.has(page.slug)) cards.push(filmCineCardHtml(page));
+  if (!cards.length) return '';
+  return `
+    <div class="rec-sechead reveal"><span class="no">The Films</span><h2>On<em> film.</em></h2><p>The camera found them too — their songs, on screen.</p></div>
+    <div class="rec-films">${cards.join('')}</div>`;
+}
+
+
 function artistPageHtml(page) {
   const members = page.members && page.members.length ? `
     <div class="rec-duo rec-ap-members">
@@ -27132,6 +27378,10 @@ function artistPageHtml(page) {
      leaves the records empty, THE RECORDS is omitted whole.
      (Placement flip: swap the two interpolations where the
      template consumes albumsSection/recordsSection below.) */
+  const idFirst = firstSentence(page.identity);
+  const idRest = restSentences(page.identity);
+  const heardSection = heardOnHtml(page);
+  const filmsSection = filmsHtml(page);
   const myAlbums = principalAlbumsOf(page.slug);
   const myAlbumSlugs = new Set(myAlbums.map((a) => a.slug));
   const shownReleases = (page.releases || []).filter((r) => !(r.album && myAlbumSlugs.has(r.album)));
@@ -27146,17 +27396,21 @@ function artistPageHtml(page) {
     <section class="rec-ap-hero reveal" aria-label="${esc(page.name)}">
       <img class="rec-ap-seal" src="${esc(LABEL.seal)}" alt="${esc(LABEL.name)} — the Seal" onerror="this.remove()">
       <p class="rec-imprint">${esc(LABEL.imprint)}</p>
-      <div class="rec-ap-art"><img src="${esc(page.portrait)}" alt="${esc(page.name)}" onerror="this.remove()"></div>
+      <div class="rec-ap-art rec-ap-plate-art"><img src="${esc(page.portrait)}" alt="${esc(page.name)}"${frameStyle(page)} onerror="this.remove()">
+        <div class="rec-ap-plate">
+          <h1 class="rec-ap-name">${esc(page.name)}</h1>
+          <p class="rec-ap-cat"><span class="rec-cat">${esc(page.catalog)}</span></p>
+        </div>
+      </div>
       ${members}
-      <p class="rec-ap-cat"><span class="rec-cat">${esc(page.catalog)}</span></p>
-      <h1 class="rec-ap-name">${esc(page.name)}</h1>
       <p class="rec-ap-lane">${esc(page.lane)}</p>
+      <p class="rec-ap-id2">${esc(idFirst)}</p>
       <span class="rec-chip rec-ap-chip">Signed to 16:3 Faith Records</span>
       <p class="rec-ap-bio">${esc(page.bio)}</p>
-    </section>${albumsSection}${recordsSection}
+    </section>${albumsSection}${recordsSection}${heardSection}${filmsSection}
     <div class="rec-sechead reveal"><span class="no">The Story</span><h2>Who<em> they are.</em></h2></div>
     <div class="rec-ap-story reveal">
-      <p class="lead">${esc(page.identity)}</p>
+      ${idRest ? `<p class="lead">${esc(idRest)}</p>` : ''}
       <p>${esc(page.story)}</p>
       <div class="rec-ap-block"><h3>The sound</h3><p>${esc(page.sound)}</p></div>
       <div class="rec-ap-block"><h3>The anchor</h3>
@@ -27227,6 +27481,28 @@ function renderArtistPage(root, { player } = {}, page) {
     const apCine = cineOfPage(page);
     player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: apRel ? (apRel.art || null) : null, artistArt: page.portrait || null, cine: apCine.cine, cineFocus: apCine.cineFocus, video: videoOfSrc(btn.dataset.playSrc) || btn.dataset.playVideo || null });
   }));
+  /* HEARD ON rows (AF-2): a tap starts the HOST album's queue
+     at that track — the shared albumQueue construction, exactly
+     as the album page's own rows play. A shell without
+     playQueue falls back to the single-track call carrying the
+     queue track's stage fields. */
+  root.querySelectorAll('[data-heard-src]').forEach((rowEl) => {
+    const playRow = () => {
+      if (!player) return;
+      const album = ALBUMS.find((a) => a.slug === rowEl.dataset.heardAlbum);
+      if (!album) return;
+      const { tracks, indexBySrc } = albumQueue(album);
+      const qi = indexBySrc[rowEl.dataset.heardSrc];
+      if (player.playQueue && tracks.length && qi !== undefined) { player.playQueue(tracks, qi, album.title); return; }
+      const t = qi !== undefined ? tracks[qi] : null;
+      player.play({ title: rowEl.dataset.heardTitle, sub: album.title, src: rowEl.dataset.heardSrc, cover: album.cover, artistArt: t ? t.artistArt : null, cine: t ? t.cine : null, cineFocus: t ? t.cineFocus : null, video: rowEl.dataset.heardVideo || null });
+    };
+    rowEl.addEventListener('click', playRow);
+    rowEl.addEventListener('keydown', (e) => {
+      if (e.target !== rowEl) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playRow(); }
+    });
+  });
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   window.__records = {
     ready: true,
