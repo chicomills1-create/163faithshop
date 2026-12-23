@@ -26171,6 +26171,15 @@ body.player-on .rec{padding-bottom:calc(var(--player-h,96px) + 84px)}
 .rec-face-index-body b{display:block;font-family:var(--loud);text-transform:uppercase;font-size:19px;line-height:1.05;color:var(--bone)}
 .rec-face-index-body span{color:var(--gold-hi);font-size:13px}
 @media (prefers-reduced-motion: reduce){.rec-face-card{transition:none}.rec-face-card:hover{transform:none}.rec-face-card:active{transform:none}}
+/* ——— ARTIST-FIRST AF-3B (2026-12-23) ———
+   Music-cards filter composition: when the playable filter leaves
+   a faces grid with one or two cards, the grid keeps the house
+   card size and left-packs — cards never stretch to fill, and a
+   lone card never hangs in a full-width empty band. Section
+   rhythm (.rec-faces margin, row label, grid gap) is untouched. */
+.rec-faces-grid.n1{grid-template-columns:minmax(158px,220px)}
+.rec-faces-grid.n2{grid-template-columns:repeat(2,minmax(158px,220px))}
+@media (max-width:420px){.rec-faces-grid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ——— AF-4 genre face shelves (spec §3 Surface 3 + §4 AF-4): the
    wall of fame inside each wall row — shelf header (tagline +
    count pill + the pilot's motion toggle), face grid 2 across at
@@ -27599,9 +27608,10 @@ function albumGuestsOf(album) {
         if (!bySlug.has(slug)) {
           const page = pagesDoc.artists.find((a) => a.slug === slug);
           if (!page) continue;
-          bySlug.set(slug, { page, tracks: [] });
+          bySlug.set(slug, { page, tracks: [], playable: false });
         }
         const e = bySlug.get(slug);
+        if (rel.state === 'playable' && rel.src) e.playable = true;
         if (song && !e.tracks.includes(song)) e.tracks.push(song);
       }
     }
@@ -27629,11 +27639,62 @@ function compilationFacesOf(album) {
   return [...bySlug.values()];
 }
 
+/* ================= ARTIST-FIRST AF-3B — MUSIC CARDS ONLY =================
+   (founder rule, Jeremy 2026-12-23: "only artists with music get
+   artist cards shown on the bottom. It will grow once more artists
+   have finished albums." Chair's ruling: the bar is PLAYABLE MUSIC
+   — albums and singles/features count; a finished album is not
+   required. Clean composition, same order: "just make sure it
+   looks clean.")
+   THE FACES ON THIS RECORD now cards only the faces whose music
+   plays: row 1 keeps a guest whose appearance on THIS record
+   plays, or who holds playable music of their own; row 2 keeps
+   only acts with a playable principal release. Playability is the
+   module's own truth throughout: a row plays iff
+   rel.state === 'playable' && rel.src (albumQueue); an act's own
+   music is flagshipOf (the artist page's play truth — a playable
+   single or principal album) or a playable HEARD ON edge
+   (heardOnIndex). Dropped guests keep their printed ft. credit in
+   the tracklist — only the card goes. The section grows back on
+   its own as more artists finish music. */
+
+function artistHasPlayableMusic(page) {
+  if (flagshipOf(page)) return true;
+  const edges = heardOnIndex().get(page.slug) || [];
+  return edges.some((e) => e.playable);
+}
+
+/* A compilation's billed act appears on the record when it leads
+   or guests a playable row of the frame (compilations bill their
+   singers as row artists, not only as ft. credits). */
+function billedAppearancePlayable(album, slug) {
+  const nameMap = new Map();
+  for (const a of pagesDoc.artists) nameMap.set(a.name.toLowerCase(), a.slug);
+  for (const { rel } of albumRows(album)) {
+    if (!(rel.state === 'playable' && rel.src)) continue;
+    if (nameMap.get(String(rel.artistName || '').trim().toLowerCase()) === slug) return true;
+    if (resolveGuestSlugs(rel.artistName || '', nameMap).includes(slug)) return true;
+    for (const g of parseGuestStrings(rel.title)) {
+      if (resolveGuestSlugs(g, nameMap).includes(slug)) return true;
+    }
+  }
+  return false;
+}
+
+/* Clean composition: a faces grid holding one or two cards keeps
+   the house card size, left-packed (the .n1/.n2 rules in the CSS
+   beside the AF-3 block) — never a lone card stretched or lost in
+   a full-width empty band. */
+function fewGridCls(n) {
+  return n === 1 ? ' n1' : n === 2 ? ' n2' : '';
+}
+
 function albumFacesHtml(album) {
   if (!pagesDoc || hugeIsRemixAlbum(album)) return '';
   const principals = (ALBUM_PRINCIPALS[album.slug] || []).filter((s) => hasPage(s));
   const compilation = principals.length === 0;
-  const row1 = compilation ? compilationFacesOf(album) : albumGuestsOf(album);
+  const row1 = (compilation ? compilationFacesOf(album) : albumGuestsOf(album))
+    .filter((e) => (compilation ? billedAppearancePlayable(album, e.page.slug) : e.playable) || artistHasPlayableMusic(e.page));
   const row1Slugs = new Set(row1.map((e) => e.page.slug));
   let row2 = [];
   if (!compilation) {
@@ -27643,6 +27704,7 @@ function albumFacesHtml(album) {
       .filter((s) => !principals.includes(s) && !row1Slugs.has(s))
       .map((s) => pagesDoc.artists.find((a) => a.slug === s))
       .filter(Boolean)
+      .filter((p) => flagshipOf(p))
       .sort((x, y) => (flagshipOf(y) ? 1 : 0) - (flagshipOf(x) ? 1 : 0))
       .slice(0, 12);
   }
@@ -27650,17 +27712,19 @@ function albumFacesHtml(album) {
     <article class="rec-face-card rec-face-index" data-artists-index role="link" tabindex="0" aria-label="See everyone — the A–Z index">
       <div class="rec-face-index-body"><b>See everyone</b><span>The A–Z index →</span></div>
     </article>`;
+  if (!row1.length && !row2.length) return '';
   const row1Html = row1.map((e) => faceCardHtml(e.page, e.tracks.join(' · '))).join('');
   const row2Html = row2.map((p) => faceCardHtml(p, '')).join('');
+  const grid1Cls = fewGridCls(row1.length + (row2.length ? 0 : 1));
+  const grid2Cls = fewGridCls(row2.length + 1);
   return `
     <section class="rec-faces reveal" aria-label="The faces on this record">
       <div class="rec-sechead reveal"><span class="no">The Faces</span><h2>THE FACES ON THIS <em>RECORD.</em></h2></div>
-      ${row1Html ? `<div class="rec-faces-grid">${row1Html}${row2Html ? '' : indexCard}
+      ${row1Html ? `<div class="rec-faces-grid${grid1Cls}">${row1Html}${row2Html ? '' : indexCard}
       </div>` : ''}
       ${row2Html ? `<p class="rec-faces-rowlabel">Same genre — more faces</p>
-      <div class="rec-faces-grid">${row2Html}${indexCard}
-      </div>` : (row1Html ? '' : `<div class="rec-faces-grid">${indexCard}
-      </div>`)}
+      <div class="rec-faces-grid${grid2Cls}">${row2Html}${indexCard}
+      </div>` : ''}
     </section>`;
 }
 
