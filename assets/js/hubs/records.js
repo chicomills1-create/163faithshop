@@ -26171,6 +26171,27 @@ body.player-on .rec{padding-bottom:calc(var(--player-h,96px) + 84px)}
 .rec-face-index-body b{display:block;font-family:var(--loud);text-transform:uppercase;font-size:19px;line-height:1.05;color:var(--bone)}
 .rec-face-index-body span{color:var(--gold-hi);font-size:13px}
 @media (prefers-reduced-motion: reduce){.rec-face-card{transition:none}.rec-face-card:hover{transform:none}.rec-face-card:active{transform:none}}
+/* ——— AF-4 genre face shelves (spec §3 Surface 3 + §4 AF-4): the
+   wall of fame inside each wall row — shelf header (tagline +
+   count pill + the pilot's motion toggle), face grid 2 across at
+   phone width, 4 across from 820px. The card itself is AF-3's
+   .rec-face-card (Packet-3 spec + Packet-1 motion); the shelf adds
+   only its frame, the hover art scale, and the living film's
+   full-frame height inside the taller 4/5 art (the pilot's film
+   rule was sized for the retired railcard strip). New classes
+   only; no base rule is edited by this packet. */
+.rec-shelf{margin-top:20px}
+.rec-shelf-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.rec-shelf-tag{font-size:14.5px;color:var(--mute);line-height:1.55;flex:1 1 220px;min-width:0;margin:0}
+.rec-shelf-count{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);flex:none}
+.rec-shelf-head .rec-livingctl{margin-top:0;flex:none}
+.rec-shelf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+@media(min-width:820px){.rec-shelf-grid{grid-template-columns:repeat(4,1fr)}}
+.rec-shelf-crosshead{margin:24px 0 0;color:var(--gold-hi);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.rec-shelf-card .rec-face-art img{transition:transform .25s ease}
+.rec-shelf-card:hover .rec-face-art img{transform:scale(1.05)}
+.rec-shelf-card .rec-face-art video.rec-living-film{height:100%}
+@media (prefers-reduced-motion: reduce){.rec-shelf-card .rec-face-art img{transition:none}.rec-shelf-card:hover .rec-face-art img{transform:none}}
 `;
 
 /* ================= STRUCTURE ================= */
@@ -28330,6 +28351,121 @@ function wallFamilyCardHtml(card) {
   </article>`;
 }
 
+/* ================= AF-4 — GENRE FACE SHELVES =================
+   Spec fresh-build/artist-first/SPEC.md §3 Surface 3 + §4 AF-4.
+   The genre routes were retired with the SOUND wall (founder
+   cleanup 2026-12-21); the wall row inside ALL RELEASES is the
+   shelf now — the surface the hub's By Sound card opens. AF-4
+   applies the face shelf to that surface: inside each wall row,
+   between the row header and the album grid, the row's sound gets
+   its wall of fame — every act whose home sound (or cross-listing)
+   is that row's genre, as a face card: portrait (Packet-3 spec),
+   name plate, and the §7.6 one-liner (CARD_LINE). Nothing else on
+   the card — no album counts, no catalog strings.
+
+   Membership comes from AF-1's table (SOUND_ACTS via soundActs,
+   the §2f derivation — 164/164 coverage), NOT from album data:
+   this is the cure for the acts the album-derived wall never
+   showed. Row → sound mapping is ROW_GENRE's own (the hub card's
+   mapping); the merged Worship & Gospel row carries both of its
+   sounds (worship + gospel-choir — the genre-truth landing's own
+   reading of that row). Label Collections is a releases row with
+   no sound of its own — no act holds it as a home sound — so it
+   renders no shelf. The spoken-word sound keeps no wall row and
+   stays out of scope (spec §3), as do metal-hardcore,
+   indie-acoustic and genreless.
+
+   Order (spec §3): playable first (an act holding a playable
+   flagship), then A–Z. A cross-listed act (SOUND_SECONDARY) is a
+   real membership but not a resident: it renders under "Also in
+   this sound", the landed distinction, in the same card spec.
+   The shelf header carries the row's tagline (the same landed
+   GENRES line the hub card prints — P4's census feeds these
+   headers, §6) and the artist count pill; the pill counts every
+   card the shelf renders, main + also.
+
+   The living-cine pilot's gates live in these cards exactly as
+   built (spec §4: re-verified in the new markup): only
+   sound-shelf cards emit the hook (livingHookOf — suitability set
+   + a cine film), only inside a [data-living-scope="hub"]
+   container, and the ARTIST MOTION toggle stands in the shelf
+   header. The hub's By Sound cards do not change by one byte. */
+
+const ROW_SOUNDS = {
+  rap: ['hip-hop-trap'],
+  worship: ['worship', 'gospel-choir'],
+  country: ['country-folk'],
+  rnb: ['rnb-neo-soul'],
+  latino: ['latin-reggaeton'],
+  afrobeats: ['afrobeats-amapiano'],
+  'jazz-blues': ['jazz-blues'],
+  lofi: ['lofi-ambient'],
+  pop: ['pop'],
+  edm: ['edm-electronic'],
+  rock: ['rock-alternative'],
+  collections: [],
+};
+
+/* The row's shelf membership: main residents + cross-listings,
+   each playable-first then A–Z. Derived from AF-1's table alone. */
+function shelfMembersOf(rowKey) {
+  const sounds = ROW_SOUNDS[rowKey] || [];
+  const seen = new Set();
+  const main = [];
+  const cross = [];
+  for (const slug of sounds) {
+    const g = GENRES.find((x) => x.slug === slug);
+    if (!g) continue;
+    const secondary = new Set(SOUND_SECONDARY[slug] || []);
+    for (const s of soundActs(g)) {
+      if (seen.has(s)) continue;
+      seen.add(s);
+      const page = pagesDoc.artists.find((a) => a.slug === s);
+      if (!page) continue;
+      (secondary.has(s) ? cross : main).push(page);
+    }
+  }
+  const order = (arr) => arr.sort((x, y) =>
+    ((flagshipOf(y) ? 1 : 0) - (flagshipOf(x) ? 1 : 0)) || x.name.localeCompare(y.name));
+  return { main: order(main), cross: order(cross) };
+}
+
+/* The shelf card: AF-3's face card (Packet-3 artist spec) plus the
+   living hook — the one card family the pilot's scope lock names. */
+function shelfCardHtml(page) {
+  return `
+    <article class="rec-face-card rec-shelf-card${frameClass(page)}" data-artist-page="${esc(page.slug)}"${livingHookOf(page)} role="link" tabindex="0" aria-label="Open ${esc(page.name)} — their page">
+      <div class="rec-face-art"><img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)} onerror="this.remove()">
+        <div class="rec-face-plate"><span class="rec-face-name">${esc(page.name)}</span></div>
+      </div>
+      <p class="rec-face-line">${esc(cardLineOf(page))}</p>
+    </article>`;
+}
+
+function genreShelfHtml(r) {
+  const sounds = ROW_SOUNDS[r.key] || [];
+  if (!sounds.length || !pagesDoc) return '';
+  const { main, cross } = shelfMembersOf(r.key);
+  const total = main.length + cross.length;
+  if (!total) return '';
+  const g = GENRES.find((x) => x.slug === ROW_GENRE[r.key]);
+  const tag = g ? (g.tag || g.description || '') : '';
+  const motionOn = livingPrefOn();
+  return `
+      <div class="rec-shelf" data-shelf-for="${esc(r.key)}">
+        <div class="rec-shelf-head">
+          ${tag ? `<p class="rec-shelf-tag">${esc(tag)}</p>` : ''}
+          <span class="rec-shelf-count">${total} ARTIST${total === 1 ? '' : 'S'}</span>
+          <p class="rec-livingctl"><button type="button" class="rec-living-toggle" data-living-toggle aria-pressed="${motionOn ? 'true' : 'false'}">ARTIST MOTION · ${motionOn ? 'ON' : 'OFF'}</button></p>
+        </div>
+        <div class="rec-shelf-grid" data-living-scope="hub">${main.map(shelfCardHtml).join('')}
+        </div>${cross.length ? `
+        <p class="rec-shelf-crosshead">Also in this sound</p>
+        <div class="rec-shelf-grid" data-living-scope="hub">${cross.map(shelfCardHtml).join('')}
+        </div>` : ''}
+      </div>`;
+}
+
 /* The wall itself: genre rows in RELEASE_ROWS order (the New
    Releases taxonomy), artists alphabetical inside each row, a
    row with no cards rendering nothing at all. Card navigation
@@ -28354,6 +28490,7 @@ function albumCardsHtml() {
     return `
     <div class="rec-wall-row" id="rec-row-${esc(r.key)}" data-wall-row="${esc(r.key)}" data-count="${mine.length}">
       <div class="rec-nr-rowhead"><span class="no">${esc(r.no)}</span><h3>${esc(r.label)}</h3><span class="ct">${noun}</span></div>
+      ${genreShelfHtml(r)}
       <div class="rec-wall-grid">${named.map((x) => (x.c.type === 'artist' ? wallArtistCardHtml(x.c) : wallFamilyCardHtml(x.c))).join('')}
       </div>
       ${mine.length > WALL_LIMIT_MIN ? `<button type="button" class="rec-wall-toggle" data-wall-toggle="${esc(r.key)}" data-wall-more="View all ${noun.toLowerCase()} \u2192" aria-expanded="false">View all ${noun.toLowerCase()} <span>\u2192</span></button>` : ''}
