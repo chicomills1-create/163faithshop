@@ -19104,6 +19104,310 @@ const RELEASES = [
  src: 'https://storage.googleapis.com/faith-films/assets/audio/return-unto-thy-rest-163FR-626-v1.mp3',
  note: 'Psalm 116:7 \u2014 \u201cReturn unto thy rest, O my soul,\u201d in its other take. Theo Marchetti closes the record in a hush.',
 },
+
+
+/* — Track 1 · NOT YET BANKED 163FR-2100 · ft. Alondra Solana — */
+{
+ catalog: '163FR-2100',
+ title: 'Beautify the Meek ft. Alondra Solana',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 1',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The album opener — the dressing room of heaven: he will beautify the meek with salvation (Psalm 149:4), Alondra Solana soaring over the top of it. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 2 · NOT YET BANKED 163FR-2101 · ft. Micah Sterling — */
+{
+ catalog: '163FR-2101',
+ title: 'Marvellous Things ft. Micah Sterling',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 2',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The victory record — for he hath done marvellous things (Psalm 98:1), sung as a duet with Micah Sterling. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 3 · NOT YET BANKED 163FR-2102 · ft. Nova Reign — */
+{
+ catalog: '163FR-2102',
+ title: 'Sackcloth Off ft. Nova Reign',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 3',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'Mourning traded for dancing — thou hast put off my sackcloth, and girded me with gladness (Psalm 30:11), with Nova Reign on the guest verse. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 4 · NOT YET BANKED 163FR-2103 · ft. Jubal Banks — */
+{
+ catalog: '163FR-2103',
+ title: 'Trumpet in Zion ft. Jubal Banks',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 4',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The alarm record — blow ye the trumpet in Zion, and sound an alarm in my holy mountain (Joel 2:1), Jubal Banks rapping with his own trumpet out front. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 5 · NOT YET BANKED 163FR-2104 · ft. Imani Rose — */
+{
+ catalog: '163FR-2104',
+ title: 'Joyful in My God ft. Imani Rose',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 5',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The garments record — my soul shall be joyful in my God; for he hath clothed me with the garments of salvation (Isaiah 61:10), Imani Rose in warm alto underneath. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 6 · NOT YET BANKED 163FR-2105 · ft. Silas Reed — */
+{
+ catalog: '163FR-2105',
+ title: 'Merry Heart ft. Silas Reed',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 6',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The medicine record — a merry heart doeth good like a medicine (Proverbs 17:22), Silas Reed trading lines in a warm tenor. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 7 · NOT YET BANKED 163FR-2106 · ft. Miriam Shiloh — */
+{
+ catalog: '163FR-2106',
+ title: 'All That Is Within Me ft. Miriam Shiloh',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 7',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The bless-the-Lord record — Bless the LORD, O my soul: and all that is within me, bless his holy name (Psalm 103:1), a true duet with Miriam Shiloh. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 8 · NOT YET BANKED 163FR-2107 · ft. Levi Hart — */
+{
+ catalog: '163FR-2107',
+ title: 'High Praises ft. Levi Hart',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 8',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The warfare record — let the high praises of God be in their mouth, and a twoedged sword in their hand (Psalm 149:6), Levi Hart carrying the hard rap verse. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 9 · NOT YET BANKED 163FR-2108 · ft. Of The Heavens — */
+{
+ catalog: '163FR-2108',
+ title: 'Stars of Light ft. Of The Heavens',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 9',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The night-sky record — praise ye him, sun and moon: praise him, all ye stars of light (Psalm 148:3), wrapped in the sister harmonies of Of The Heavens. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 10 · NOT YET BANKED 163FR-2109 · ft. Titus Oyelaran — */
+{
+ catalog: '163FR-2109',
+ title: 'Again I Say Rejoice ft. Titus Oyelaran',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 10',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The double-command record — rejoice in the Lord alway: and again I say, Rejoice (Philippians 4:4), Titus Oyelaran chest-forward on the guest verse. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 11 · NOT YET BANKED 163FR-2110 · ft. June Abernathy — */
+{
+ catalog: '163FR-2110',
+ title: 'Reap in Joy ft. June Abernathy',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 11',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The harvest record — they that sow in tears shall reap in joy (Psalm 126:5), June Abernathy singing it like a woman who has kept the books for eighty years. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 12 · NOT YET BANKED 163FR-2111 · ft. Ezra the Scribe — */
+{
+ catalog: '163FR-2111',
+ title: 'My Songs in the House ft. Ezra the Scribe',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 12',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The pilgrimage record — thy statutes have been my songs in the house of my pilgrimage (Psalm 119:54), Ezra the Scribe speaking his passage over the returning groove. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 13 · NOT YET BANKED 163FR-2112 · ft. Gideon Vale — */
+{
+ catalog: '163FR-2112',
+ title: 'Praise Him With Strings ft. Gideon Vale',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 13',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The strings record — praise him with stringed instruments and organs (Psalm 150:4), Gideon Vale rapping with his own violin cutting the lines between. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 14 · NOT YET BANKED 163FR-2113 · ft. Sadie Lark — */
+{
+ catalog: '163FR-2113',
+ title: 'Thou Hast Been My Help ft. Sadie Lark',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 14',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The album\u2019s one slow record — because thou hast been my help, therefore in the shadow of thy wings will I rejoice (Psalm 63:7), Sadie Lark stripped and close on the guest verse. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 15 · NOT YET BANKED 163FR-2114 · ft. Obadiah Grant — */
+{
+ catalog: '163FR-2114',
+ title: 'By Night in His House ft. Obadiah Grant',
+ artistName: 'Vesper Gold',
+ kind: 'Album · "Vespers" · Track 15',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The closer — bless ye the LORD, all ye servants of the LORD, which by night stand in the house of the LORD (Psalm 134:1), Obadiah Grant\u2019s low baritone grounding the benediction. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+
+
+/* — Track 1 · NOT YET BANKED 163FR-4320 · ft. Vesper Gold — */
+{
+ catalog: '163FR-4320',
+ title: 'The Day Is Thine ft. Vesper Gold',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 1',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The sisters\u2019 record — the day is thine, the night also is thine (Psalm 74:16): the day shift and the night shift on one track, a true duet with her younger sister Vesper Gold. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 2 · NOT YET BANKED 163FR-4321 · ft. Jubal Banks — */
+{
+ catalog: '163FR-4321',
+ title: 'Commanded the Morning ft. Jubal Banks',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 2',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The daybreak command record — hast thou commanded the morning since thy days (Job 38:12), Jubal Banks rapping with his own trumpet out front. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 3 · NOT YET BANKED 163FR-4322 · ft. Titus Oyelaran — */
+{
+ catalog: '163FR-4322',
+ title: 'The Day Is at Hand ft. Titus Oyelaran',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 3',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The armour-of-light record — the night is far spent, the day is at hand (Romans 13:12), Titus Oyelaran chest-forward on the guest verse. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 4 · NOT YET BANKED 163FR-4323 · ft. June Abernathy — */
+{
+ catalog: '163FR-4323',
+ title: 'Every Day Will I Bless Thee ft. June Abernathy',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 4',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The daily-praise record — every day will I bless thee; and I will praise thy name for ever and ever (Psalm 145:2), June Abernathy singing it in a warm country alto. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 5 · NOT YET BANKED 163FR-4324 · ft. Gideon Vale — */
+{
+ catalog: '163FR-4324',
+ title: 'His Mighty Acts ft. Gideon Vale',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 5',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The mighty-acts record — praise him for his mighty acts: praise him according to his excellent greatness (Psalm 150:2), Gideon Vale rapping with his own violin cutting the lines between. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 6 · NOT YET BANKED 163FR-4325 · ft. Levi Hart — */
+{
+ catalog: '163FR-4325',
+ title: 'Goeth Forth in His Might ft. Levi Hart',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 6',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The Deborah sun record — let them that love him be as the sun when he goeth forth in his might (Judges 5:31), Levi Hart carrying the hard rap verse. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 7 · NOT YET BANKED 163FR-4326 · ft. Imani Rose — */
+{
+ catalog: '163FR-4326',
+ title: 'Were Lightened ft. Imani Rose',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 7',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The faces-lightened record — they looked unto him, and were lightened: and their faces were not ashamed (Psalm 34:5), Imani Rose in a smooth warm alto underneath. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 8 · NOT YET BANKED 163FR-4327 · ft. Of The Heavens — */
+{
+ catalog: '163FR-4327',
+ title: 'Light Is Sown ft. Of The Heavens',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 8',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The sown-light record — light is sown for the righteous, and gladness for the upright in heart (Psalm 97:11), wrapped in the sister harmonies of Of The Heavens. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 9 · NOT YET BANKED 163FR-4328 · ft. Choir of the Open Door — */
+{
+ catalog: '163FR-4328',
+ title: 'Hath Shewed Us Light ft. Choir of the Open Door',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 9',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The altar-light record — God is the LORD, which hath shewed us light (Psalm 118:27), the Choir of the Open Door answering as a massed wall of voices. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 10 · NOT YET BANKED 163FR-4329 · ft. Alondra Solana — */
+{
+ catalog: '163FR-4329',
+ title: 'Clearer Than the Noonday ft. Alondra Solana',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 10',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The testimony record — thine age shall be clearer than the noonday; thou shalt shine forth, thou shalt be as the morning (Job 11:17), Alondra Solana soaring over the top of it. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 11 · NOT YET BANKED 163FR-4330 · ft. Silas Reed — */
+{
+ catalog: '163FR-4330',
+ title: 'East From the West ft. Silas Reed',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 11',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The removed-transgressions record — as far as the east is from the west, so far hath he removed our transgressions from us (Psalm 103:12), Silas Reed trading lines in a warm tenor. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 12 · NOT YET BANKED 163FR-4331 · ft. Micah Sterling — */
+{
+ catalog: '163FR-4331',
+ title: 'As the Noonday ft. Micah Sterling',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 12',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The vindication record — he shall bring forth thy righteousness as the light, and thy judgment as the noonday (Psalm 37:6), a true duet with Micah Sterling\u2019s light honeyed tenor. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 13 · NOT YET BANKED 163FR-4332 · ft. Sadie Lark — */
+{
+ catalog: '163FR-4332',
+ title: 'Make Thy Face to Shine ft. Sadie Lark',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 13',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The album\u2019s one slow record, and the plea half of the face-shine pair — make thy face to shine upon thy servant: save me for thy mercies\u2019 sake (Psalm 31:16), Sadie Lark stripped and close on the guest verse. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 14 · NOT YET BANKED 163FR-4333 · ft. Obadiah Grant — */
+{
+ catalog: '163FR-4333',
+ title: 'His Face Shine Upon Thee ft. Obadiah Grant',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 14',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The benediction record — the priestly answer to Track 13\u2019s plea: the LORD make his face shine upon thee, and be gracious unto thee (Numbers 6:25), Obadiah Grant\u2019s low baritone grounding the blessing. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
+/* — Track 15 · NOT YET BANKED 163FR-4334 · ft. Ezra the Scribe — */
+{
+ catalog: '163FR-4334',
+ title: 'Bright and Morning Star ft. Ezra the Scribe',
+ artistName: 'Aurora Gold',
+ kind: 'Album · "Lauds" · Track 15',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+ state: 'notyet', src: null,
+ note: 'The closer — I am the root and the offspring of David, and the bright and morning star (Revelation 22:16), Ezra the Scribe speaking his passage after the bridge. The song is still being made — it joins this page, playable, the moment its master banks.',
+},
 ];
 
 /* ================= ALBUM PAGES =================
@@ -24491,6 +24795,70 @@ const ALBUMS = [
       { name: 'Silas Reed', tracks: 'The other takes, as they land', page: 'silas-reed', art: 'https://storage.googleapis.com/faith-films/assets/img/label/silas-reed.webp' },
     ],
   },
+
+  {
+      slug: 'vespers',
+      kindPrefix: 'Album · "Vespers" · Track ',
+      groupVersions: false,
+      eyebrow: '16:3 FAITH RECORDS',
+      name: 'Vespers',
+      title: 'Vespers — Vesper Gold',
+      docTitle: 'Vespers — Vesper Gold — The Label — 163 Faith',
+      cover: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp',
+      albumState: 'building',
+      designatedTotal: 15,
+      meta: '15 tracks · ℗ 2026 16:3 Faith Records',
+      hubLine: 'Vesper Gold\u2019s debut album — 15 tracks, landing song by song',
+      hubAction: 'Open the album ↗',
+      aboutNo: 'The Album',
+      playLabel: 'Play available tracks',
+      tracksBlurb: 'All fifteen songs stand here in album order — the frame is up ahead of the audio, and every song flips to playable in its own seat the moment its master banks.',
+      durations: ['', '', '', '', '', '', '', '', '', '', '', '', '', '', ''],
+      altDurations: [],
+      about: [
+        'Vespers is Vesper Gold\u2019s debut album — fifteen tracks for the night shift of praise. Vespers is the church\u2019s evening prayer, the service sung as the light goes down, and this record is built on her claim that the evening belongs to praise: where the world queues up after dark looking for release, she opens the doors of the house and gives the night a better room — same lights, same bass, same glitter, pointed at the throne.',
+        'The sound is disco-pop at full gloss over Block Party production: four-on-the-floor kick, octave-jumping funk bass, orchestral string stabs like light through stained glass, handclaps on the two and four, and huge chant-along hooks a whole congregation can catch in one listen. The doctrine is full-strength — sin named, blood named, warfare named, the return named — and the gloss is in the production, never in a softened message. She can sing about the twoedged sword over a dance beat and make a stadium chant it.',
+        'Every track carries a guest, featured in its title — fifteen guests, each exactly once: Alondra Solana, Micah Sterling, Nova Reign, Jubal Banks, Imani Rose, Silas Reed, Miriam Shiloh, Levi Hart, Of The Heavens, Titus Oyelaran, June Abernathy, Ezra the Scribe, Gideon Vale, Sadie Lark and Obadiah Grant, who closes the record on the night watch, \u201CBy Night in His House.\u201D Track 14, \u201CThou Hast Been My Help,\u201D is the album\u2019s one slow record — the shelter song, sung close.',
+        'The record is being made now. All fifteen songs stand framed here in album order, and each one joins this page — playable — the moment its master banks. Nothing here pretends to play before it can.',
+        '\u201CCommit thy works unto the LORD, and thy thoughts shall be established.\u201D — Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+      ],
+      credits: 'All songs — Vesper Gold, 16:3 Faith Records · Produced by Block Party. Guest appearances — Alondra Solana, Micah Sterling, Nova Reign, Jubal Banks, Imani Rose, Silas Reed, Miriam Shiloh, Levi Hart, Of The Heavens, Titus Oyelaran, June Abernathy, Ezra the Scribe, Gideon Vale, Sadie Lark and Obadiah Grant — one guest on every track, featured in its title. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+      artists: [
+        { name: 'Vesper Gold', tracks: 'All 15 tracks', page: 'vesper-gold', art: 'https://storage.googleapis.com/faith-films/assets/img/label/vespers-cover.webp' },
+      ],
+    }
+,
+  {
+      slug: 'lauds',
+      kindPrefix: 'Album · "Lauds" · Track ',
+      groupVersions: false,
+      eyebrow: '16:3 FAITH RECORDS',
+      name: 'Lauds',
+      title: 'Lauds — Aurora Gold',
+      docTitle: 'Lauds — Aurora Gold — The Label — 163 Faith',
+      cover: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
+      albumState: 'building',
+      designatedTotal: 15,
+      meta: '15 tracks · ℗ 2026 16:3 Faith Records',
+      hubLine: 'Aurora Gold\u2019s debut album — 15 tracks, landing song by song',
+      hubAction: 'Open the album ↗',
+      aboutNo: 'The Album',
+      playLabel: 'Play available tracks',
+      tracksBlurb: 'All fifteen songs stand here in album order — the frame is up ahead of the audio, and every song flips to playable in its own seat the moment its master banks.',
+      durations: ['', '', '', '', '', '', '', '', '', '', '', '', '', '', ''],
+      altDurations: [],
+      about: [
+        'Lauds is Aurora Gold\u2019s debut album — fifteen tracks for the day shift of praise. Lauds is the church\u2019s morning prayer, the office sung as the light arrives, and this record is built on her claim that the daylight belongs to praise: she is the older sister, the first voice of the Aurell family, the one who was singing at sunup years before her younger sister Vesper Gold took the night shift — and she does not sing like the morning might come; she sings like a woman who has watched it come ten thousand times.',
+        'The sound is arena-pop at full daylight over Rosin & Ivory production: piano front and full, orchestral string swells rising like light over a wall, a big live kit with stadium toms, gang-vocal chant hooks built for ten thousand voices, handclaps, and soaring key changes into the final hooks. The doctrine is full-strength — sin named, blood named, sword named, victory named — and the scale is in the production, never in a softened message.',
+        'Every track carries a guest, featured in its title — fifteen guests, each exactly once, led by her sister herself: Vesper Gold opens the record on \u201CThe Day Is Thine,\u201D a true sister duet, the day watch and the night watch on one track. Then Jubal Banks, Titus Oyelaran, June Abernathy, Gideon Vale, Levi Hart, Imani Rose, Of The Heavens, the Choir of the Open Door, Alondra Solana, Silas Reed, Micah Sterling, Sadie Lark and Obadiah Grant, and Ezra the Scribe, who closes the record on \u201CBright and Morning Star.\u201D Tracks 13 and 14 are a designed pair on the face-shine promise — \u201CMake Thy Face to Shine\u201D asks, \u201CHis Face Shine Upon Thee\u201D answers — and Track 13 is the album\u2019s one slow record, the plea sung close.',
+        'The record is being made now. All fifteen songs stand framed here in album order, and each one joins this page — playable — the moment its master banks. Nothing here pretends to play before it can.',
+        '\u201CCommit thy works unto the LORD, and thy thoughts shall be established.\u201D — Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+      ],
+      credits: 'All songs — Aurora Gold, 16:3 Faith Records · Produced by Rosin & Ivory. Guest appearances — Vesper Gold, Jubal Banks, Titus Oyelaran, June Abernathy, Gideon Vale, Levi Hart, Imani Rose, Of The Heavens, Choir of the Open Door, Alondra Solana, Silas Reed, Micah Sterling, Sadie Lark, Obadiah Grant and Ezra the Scribe — one guest on every track, featured in its title. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+      artists: [
+        { name: 'Aurora Gold', tracks: 'All 15 tracks', page: 'aurora-gold', art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp' },
+      ],
+    }
 ];
 
 /* An album's rows, derived from RELEASES by kind prefix (see the
@@ -24674,6 +25042,10 @@ const ALBUM_RELEASE_META = {
   'remy-solene-fabre-debut-album': { row: 'lofi', familyId: 'remy-solene-fabre-debut-album', editions: { original: { siteReleasedAt: '2026-12-19' }, remix: { siteReleasedAt: null } } },
   'malachi-amara-debut-album': { row: 'rnb', familyId: 'malachi-amara-debut-album', editions: { original: { siteReleasedAt: null }, remix: { siteReleasedAt: null } } },
   'every-instrument-in-the-house': { row: 'rap', familyId: 'every-instrument-in-the-house', editions: { original: { siteReleasedAt: '2026-12-20' }, remix: { siteReleasedAt: '2026-12-20' } } },
+
+  'vespers': { row: 'pop', familyId: 'vespers', editions: { original: { siteReleasedAt: null } } }, /* UNCONFIRMED: frame lands in the post-flip wave; the serving landing stamps the date — catalog-only until established */
+
+  'lauds': { row: 'pop', familyId: 'lauds', editions: { original: { siteReleasedAt: null } } }, /* UNCONFIRMED: frame lands in the post-flip wave; the serving landing stamps the date — catalog-only until established */
 };
 
 /* The Batch 8 debut singles stood here as DEBUT_SPOTLIGHT rows
@@ -24763,7 +25135,7 @@ const SOUND_ACTS = {
   'jazz-blues': ['elias-thorne', 'the-meridian-sound', 'otis-beaumont', 'dinah-reyes', 'cyrus-delacroix', 'jubal-banks', 'sadie-lark'],
 'afrobeats-amapiano': ['adaeze-okafor', 'kwame-asante', 'efua-mensah', 'naledi-khumalo', 'tunde-adeyemi'],
 'latin-reggaeton': ['mateo-delgado', 'lucia-herrera', 'valentina-rojas', 'andres-paula-leon'],
-'pop': ['ivy-callahan', 'owen-beckett', 'noelle-sandoval', 'ethan-alden', 'clara-jude', 'alondra-solana'],
+'pop': ['aurora-gold', 'vesper-gold', 'ivy-callahan', 'owen-beckett', 'noelle-sandoval', 'ethan-alden', 'clara-jude', 'alondra-solana'],
 'edm-electronic': ['josiah-renn', 'aria-monroe'],
 'lofi-ambient': ['theo-marchetti', 'wren-ellison', 'seth-rowan'],
 'spoken-word': ['darius-osei', 'ezra-the-scribe', 'odessa-merritt'],
@@ -27683,7 +28055,9 @@ const PRODUCER_BREAKDOWN = {
         "163FR-113"
       ]
     }
-  ],
+  ,
+    { "row": "pop", "artist": "vesper-gold", "albums": ["vespers"], "singles": [] }
+],
   "mother-hattie": [
     {
       "row": "worship",
@@ -28360,7 +28734,9 @@ const PRODUCER_BREAKDOWN = {
         "163FR-133"
       ]
     }
-  ],
+  ,
+    { "row": "pop", "artist": "aurora-gold", "albums": ["lauds"], "singles": [] }
+],
   "dj-xavi-vertigo": [
     {
       "row": "latino",
