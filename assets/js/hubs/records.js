@@ -26029,6 +26029,16 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 .rec-pl-row.rec-pl-off:hover{background:none}
 @media(max-width:480px){.rec-pl-row{gap:10px;padding:12px 6px}.rec-pl-t{font-size:14.5px}}
 
+/* ——— PARITY P2 · HERO SCALE (2026-12-22) ——— */
+.rec-collage{border:0;border-radius:0;margin-inline:calc(50% - 50vw)}
+.rec-collage-shade{background:radial-gradient(ellipse at 50% -10%,rgba(212,175,55,.18),rgba(5,5,5,0) 55%),linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.28) 34%,rgba(0,0,0,.30) 58%,rgba(0,0,0,.88) 84%,rgba(0,0,0,.97) 100%)}
+.rec-collage-head{line-height:.92;text-shadow:0 0 44px rgba(212,175,55,.28),0 4px 34px rgba(0,0,0,.85)}
+.rec-collage-eyebrow{font-family:var(--anton);font-weight:400;font-size:clamp(13px,2.3vw,22px);letter-spacing:.34em;color:rgba(239,233,220,.85)}
+.rec-count-n{font-size:clamp(40px,6.2vw,80px);font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(212,175,55,.25)}
+.rec-count-l{font-size:10px;font-weight:900;letter-spacing:.3em;color:var(--gold)}
+.rec-sechead{margin:84px 0 6px}
+@media(min-width:820px){.rec-sechead{margin:110px 0 6px}}
+.rec-sechead h2:not(.rec-giant){font-size:clamp(48px,10vw,96px)}
 `;
 
 /* ================= STRUCTURE ================= */
