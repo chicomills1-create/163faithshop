@@ -2548,7 +2548,7 @@ const Auth = {
         if (!window.Clerk) throw new Error('Clerk core did not arrive');
         if (!window.__internal_ClerkUICtor) throw new Error('Clerk UI did not arrive');
         if (typeof window.Clerk.load === 'function' && !window.Clerk.loaded) {
-          await window.Clerk.load({ publishableKey: this.PK, ui: { ClerkUI: window.__internal_ClerkUICtor } });
+          await window.Clerk.load({ publishableKey: this.PK, ui: { ClerkUI: window.__internal_ClerkUICtor }, signInUrl: 'https://www.163faith.com/#/signin', signUpUrl: 'https://www.163faith.com/#/join' });
         }
         this.state = 'ready';
         this._loading = false;
