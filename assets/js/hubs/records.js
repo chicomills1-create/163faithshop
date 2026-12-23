@@ -25382,21 +25382,28 @@ const GENRES = [
    (A–Z index labels + artist-page sibling rails). The browse layer
    that rendered this table — the sound grid, the family filter
    chips and the per-sound views — was removed with the SOUND wall;
-   the family filter table and its state died with it. */
+   the family filter table and its state died with it.
+   AF-1 (ARTIST-FIRST, 2026-12-23): the table now covers the full
+   roster — the 79 acts who held no membership were derived per
+   spec §2f (SOUND_ACTS primary → the principal album's
+   ALBUM_RELEASE_META row → ARTIST.md shelf; the merged worship
+   row splits worship / gospel-choir by the act's ARTIST.md
+   shelf). One primary sound per act; SOUND_SECONDARY still names
+   the only cross-listings. */
 const SOUND_ACTS = {
-  'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson', 'levi-hart', 'titus-oyelaran'],
-  'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'],
-  'rnb-neo-soul': ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'hadassah-wynn', 'selah-brooks', 'tobias-kane', 'asher-blake', 'judah-cross', 'ruth-selene', 'talitha-grey', 'barnabas-wells', 'chloe-bennett', 'ezekiel-ford', 'mara-naomi', 'priscilla-aquila', 'dario-mendoza', 'althea-simmons', 'julian-ashe', 'malachi-amara', 'of-the-heavens'],
-  'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield', 'samuel-whitaker', 'of-the-heavens'],
-  'jazz-blues': ['elias-thorne', 'the-meridian-sound', 'otis-beaumont', 'dinah-reyes', 'cyrus-delacroix', 'jubal-banks', 'sadie-lark'],
-'afrobeats-amapiano': ['adaeze-okafor', 'kwame-asante', 'efua-mensah', 'naledi-khumalo', 'tunde-adeyemi'],
-'latin-reggaeton': ['mateo-delgado', 'lucia-herrera', 'valentina-rojas', 'andres-paula-leon'],
-'pop': ['aurora-gold', 'vesper-gold', 'ivy-callahan', 'owen-beckett', 'noelle-sandoval', 'ethan-alden', 'clara-jude', 'alondra-solana'],
-'edm-electronic': ['josiah-renn', 'aria-monroe'],
-'lofi-ambient': ['theo-marchetti', 'wren-ellison', 'seth-rowan'],
+  'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson', 'levi-hart', 'titus-oyelaran', 'emmanuel-darko', 'rebekah-acheampong', 'thaddeus-onyema', 'nehemiah-agyeman', 'khadijah-jalloh', 'baruch-kimaro', 'shania-coleman', 'omari-zoe-bakker', 'jamal-adebowale'],
+  'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family', 'the-riverbend-choir', 'triumphant-voices', 'the-goshen-choir', 'sounds-of-deliverance', 'choir-of-the-open-door', 'the-mwamba-sisters', 'the-antioch-choir', 'the-kwarteng-sisters'],
+  'rnb-neo-soul': ['imani-rose', 'malik-turner', 'zaire-cole', 'obadiah-grant', 'micah-sterling', 'jonah-pierce', 'hadassah-wynn', 'selah-brooks', 'tobias-kane', 'asher-blake', 'judah-cross', 'ruth-selene', 'talitha-grey', 'barnabas-wells', 'chloe-bennett', 'ezekiel-ford', 'mara-naomi', 'priscilla-aquila', 'dario-mendoza', 'althea-simmons', 'julian-ashe', 'malachi-amara', 'of-the-heavens', 'malachi', 'amara-grace', 'zipporah-nwankwo', 'bartholomew-quarshie', 'delia-falana', 'solomon-adeleke', 'prudence-nyarko', 'obed-ncube', 'tirzah-ben-david', 'marcel-yvette-fofana', 'nia-sissoko'],
+  'worship': ['miriam-shiloh', 'cornerstone-collective', 'celestine-ward', 'marisol-vega', 'sadie-lark', 'the-brightwell-family', 'hannah-whitfield', 'samuel-whitaker', 'of-the-heavens', 'the-adebayo-family', 'evangeline-boateng', 'hezekiah-frimpong', 'the-mwangi-family', 'abigail-tembo', 'the-kamau-family', 'elisheva-rahal', 'naphtali-chirwa', 'eben-leah-sorensen', 'hosea-lindgren'],
+  'jazz-blues': ['elias-thorne', 'the-meridian-sound', 'otis-beaumont', 'dinah-reyes', 'cyrus-delacroix', 'jubal-banks', 'sadie-lark', 'odell-harrington', 'miles-okonkwo', 'august-moreau', 'billie-renaud', 'mahalia-farrow'],
+'afrobeats-amapiano': ['adaeze-okafor', 'kwame-asante', 'efua-mensah', 'naledi-khumalo', 'tunde-adeyemi', 'funmi-balogun', 'sipho-dlamini', 'zainab-bello', 'zuri-njoroge', 'yaw-darkwa', 'bongani-nkosi'],
+'latin-reggaeton': ['mateo-delgado', 'lucia-herrera', 'valentina-rojas', 'andres-paula-leon', 'esperanza-quintero', 'rafael-cabrera', 'camila-serrano', 'rosario-campos', 'marco-elena-villalobos', 'yesenia-robles'],
+'pop': ['aurora-gold', 'vesper-gold', 'ivy-callahan', 'owen-beckett', 'noelle-sandoval', 'ethan-alden', 'clara-jude', 'alondra-solana', 'phoebe-marchand', 'caspian-holt', 'isabela-quintana', 'emil-verhoeven', 'luka-petrov', 'anouk-de-vries', 'diego-salcedo', 'leo-mia-andersen', 'freya-nilsen'],
+'edm-electronic': ['josiah-renn', 'aria-monroe', 'the-static-bloom', 'the-glass-cathedral', 'the-seventh-bell'],
+'lofi-ambient': ['theo-marchetti', 'wren-ellison', 'seth-rowan', 'noor-el-amin', 'sable-iwu', 'juniper-faye', 'remy-solene-fabre'],
 'spoken-word': ['darius-osei', 'ezra-the-scribe', 'odessa-merritt'],
-'rock-alternative': ['ambrose-keller', 'iona-marlowe'],
-'country-folk': ['hollis-truett', 'lorene-calloway', 'wyatt-pruitt'],
+'rock-alternative': ['ambrose-keller', 'iona-marlowe', 'asa-lindqvist', 'ingrid-halvorsen'],
+'country-folk': ['hollis-truett', 'lorene-calloway', 'wyatt-pruitt', 'wade-tillman', 'june-abernathy', 'colton-briggs', 'grady-holcomb', 'beau-daisy-larkin', 'hank-sorrell'],
 };
 const soundActs = (g) => (SOUND_ACTS[g.slug] || []).filter((s) => hasPage(s));
 /* SECONDARY MEMBERSHIPS — data only (founder cleanup 2026-12-21).
@@ -26834,6 +26841,7 @@ function apRailHtml(page) {
    renders as theirs. Producer-only credits never appear here. */
 const ALBUM_PRINCIPALS = {
   'war-with-these-strings': ['gideon-vale'],
+  'after-the-battle': ['gideon-vale'],
   'sing-o-heavens': ['of-the-heavens'],
   'the-sound-of-the-seventh': ['jubal-banks'],
   'the-sound-of-the-seventh-remix': ['jubal-banks'],
@@ -27006,12 +27014,32 @@ const ALBUM_PRINCIPALS = {
   'remy-solene-fabre-debut-album-remix': ['remy-solene-fabre'],
   'malachi-amara-debut-album': ['malachi', 'amara-grace'],
   'malachi-amara-debut-album-remix': ['malachi', 'amara-grace'],
+  'vespers': ['vesper-gold'],
+  'lauds': ['aurora-gold'],
 };
 
-/* The artist's own albums, in ALBUMS order — an Original and its
-   Remix sit adjacent in ALBUMS, so pairs stay together. */
+/* The artist's own albums — order is a RULE, not array accident
+   (ARTIST-FIRST AF-1, spec §2c): ascending by the album's registry
+   catalog key — the minimum 163FR number across its Original
+   edition's tracks, computed from RELEASES at render (no new data
+   fields). Registry numbers are assigned once, blocks in assignment
+   order, so catalog order is the discography's oldest → newest.
+   An album with no RELEASES rows yet takes key Infinity and keeps
+   its ALBUMS position relative to its peers (stable sort). */
+function albumCatalogKey(a) {
+  if (!a.kindPrefix) return Infinity;
+  let min = Infinity;
+  for (const r of RELEASES) {
+    if (r.kind && r.kind.startsWith(a.kindPrefix) && r.catalog) {
+      const n = parseInt(String(r.catalog).replace(/^163FR-/, ''), 10);
+      if (!isNaN(n) && n < min) min = n;
+    }
+  }
+  return min;
+}
 function principalAlbumsOf(pageSlug) {
-  return ALBUMS.filter((a) => !a.hideFromListings && !hugeIsRemixAlbum(a) && (ALBUM_PRINCIPALS[a.slug] || []).includes(pageSlug));
+  return ALBUMS.filter((a) => !a.hideFromListings && !hugeIsRemixAlbum(a) && (ALBUM_PRINCIPALS[a.slug] || []).includes(pageSlug))
+    .sort((x, y) => { const kx = albumCatalogKey(x), ky = albumCatalogKey(y); return kx === ky ? 0 : (kx < ky ? -1 : 1); });
 }
 
 function artistPageHtml(page) {
