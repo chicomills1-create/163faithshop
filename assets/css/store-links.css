@@ -1,0 +1,91 @@
+/* 16:3 Faith — gated app-store links. Loaded after shell.css. */
+.faith-store-links-footer {
+  flex: 1 0 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.faith-store-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.faith-store-badge {
+  display: inline-flex;
+  width: 188px;
+  height: 56px;
+  border-radius: 10px;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.faith-store-badge img {
+  display: block;
+  width: 188px;
+  height: 56px;
+}
+
+.faith-store-badge:focus-visible {
+  outline: 3px solid #f0bf4a;
+  outline-offset: 3px;
+}
+
+.faith-store-links-home {
+  margin: 28px auto 0;
+  padding: 30px 22px 32px;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(212, 175, 55, 0.22), transparent 34%),
+    linear-gradient(145deg, #151207 0%, #050505 58%, #0d0b06 100%);
+  color: #f7f0e1;
+  text-align: center;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.42);
+}
+
+.faith-store-links-kicker {
+  margin: 0 0 8px;
+  color: #d4af37;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.faith-store-links-home h2 {
+  margin: 0;
+  color: #fff8e6;
+  font-size: clamp(30px, 9vw, 52px);
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.faith-store-links-copy {
+  max-width: 560px;
+  margin: 14px auto 22px;
+  color: #d9cfb4;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.faith-store-links-row--home {
+  gap: 14px;
+}
+
+@media (max-width: 430px) {
+  .faith-store-badge,
+  .faith-store-badge img {
+    width: min(188px, 82vw);
+    height: auto;
+  }
+
+  .faith-store-links-home {
+    margin-top: 22px;
+    padding: 26px 16px 28px;
+  }
+}
