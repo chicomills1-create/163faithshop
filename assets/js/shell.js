@@ -252,6 +252,8 @@ const Player = {
     this.syncCine();
     this.syncLyrics();
     this.syncRepeat();
+    this._msMetadata();
+    this._msPlayback();
     this.emit();
   },
   /* MUSIC VIDEO surface sync — the ONLY place the video slot and the
@@ -448,6 +450,7 @@ const Player = {
     this.play2Btn.textContent = glyph;
     this.npPlayBtn.textContent = glyph;
     this.syncTransport(playing);
+    this._msPlayback();
   },
   /* G-05: buffering shows on the play control only — no fake percentages. */
   setBuffering(on) {
@@ -1405,6 +1408,7 @@ const Player = {
     this._stopVideo();
     this.engine = null; this.queue = []; this.qIndex = -1; this.queueLabel = '';
     this.current = null;
+    if (this._msOk()) { try { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } catch (e) {} }
     this.repeatMode = 'off'; this.ended = false;
     this.setBuffering(false);
     this.closeStage();
@@ -1468,9 +1472,96 @@ const Player = {
       npLyricsOpen: this.npLyricsOpen, hasLyrics: !!this.lyricsEntry(),
     };
   },
+  /* MEDIASESSION PACKET 2026-12-21: OS / lock-screen / headphone
+     transport. shell.js shipped with NO MediaSession wiring at all
+     (skip audit observation 1) — this block is the whole surface.
+     Every handler calls the LIVE player method at press time — the
+     same toggle()/next()/prev()/skipBy()/seekTo() the on-screen
+     buttons call — so OS transport reads the same queue/repeat state
+     the buttons use and can never act on a stale snapshot. All of it
+     is guarded: no MediaSession, no wiring, no error. */
+  _msOk() { return typeof navigator !== 'undefined' && 'mediaSession' in navigator; },
+  _msInit() {
+    if (!this._msOk() || this._msWired) return;
+    this._msWired = true;
+    const P = this;
+    const ms = navigator.mediaSession;
+    const wire = (action, fn) => { try { ms.setActionHandler(action, fn); } catch (e) { /* action unsupported on this browser — the rest still wire */ } };
+    /* play/pause route through toggle() — the button path — gated on
+       the live paused state so an OS play on a playing track (or an
+       OS pause on a paused one) is a no-op, never a flip. */
+    wire('play', () => { if (P.state().paused) P.toggle(); });
+    wire('pause', () => { if (P.state().paused === false) P.toggle(); });
+    wire('nexttrack', () => P.next());
+    wire('previoustrack', () => P.prev());
+    /* The NP face's +/-10s buttons call skipBy(+/-10); the OS seek
+       actions call the same function, honoring the OS seekOffset
+       when one is supplied. seekto rides seekTo() — the same call
+       the seek sliders make. */
+    wire('seekbackward', (d) => P.skipBy(-((d && d.seekOffset) || 10)));
+    wire('seekforward', (d) => P.skipBy((d && d.seekOffset) || 10));
+    wire('seekto', (d) => { if (d && typeof d.seekTime === 'number' && isFinite(d.seekTime)) P.seekTo(Math.max(0, d.seekTime)); });
+  },
+  /* Metadata on track change, from the player's own data: the face
+     track (this.current) carries title/sub/cover/artistArt — the
+     exact sources setFace() paints — and the raw queue entry carries
+     records' own encoding (title "Song — Artist", sub = album
+     title), which is decoded back apart here and nowhere else. */
+  _msMetadata() {
+    if (!this._msOk()) return;
+    const cur = this.current;
+    if (!cur) return;
+    const entry = (this.qIndex >= 0 && this.qIndex < this.queue.length) ? this.queue[this.qIndex] : null;
+    const rawTitle = (entry && entry.title) || cur.title || '';
+    let title = rawTitle, artist = '';
+    const cut = rawTitle.lastIndexOf(' — ');
+    if (cut > 0) { title = rawTitle.slice(0, cut); artist = rawTitle.slice(cut + 3); }
+    else if (!entry) artist = cur.sub || '';
+    const album = (entry && entry.sub) || this.queueLabel || '';
+    const art = [];
+    const seen = {};
+    for (const src of [cur.cover, cur.artistArt]) {
+      if (!src || seen[src]) continue;
+      seen[src] = true;
+      const ext = (src.split('?')[0].split('.').pop() || '').toLowerCase();
+      const type = ext === 'webp' ? 'image/webp' : ext === 'png' ? 'image/png'
+        : (ext === 'jpg' || ext === 'jpeg') ? 'image/jpeg' : null;
+      art.push(type ? { src, type } : { src });
+    }
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: title || 'Untitled', artist, album, artwork: art,
+      });
+    } catch (e) { /* a metadata shape this browser rejects must never break playback */ }
+  },
+  /* playbackState, from the same state() the faces read. Called from
+     setPlayingUI (the single play/pause funnel for every engine) and
+     from setFace (a fresh track resets the ended flag). */
+  _msPlayback() {
+    if (!this._msOk()) return;
+    const paused = this.state().paused;
+    if (paused === null) return;
+    try { navigator.mediaSession.playbackState = this.ended ? 'none' : (paused ? 'paused' : 'playing'); } catch (e) {}
+  },
+  /* Position state, from position() — the ticker's own source. Only
+     set when the engine reports a real duration (the G-09 rule the
+     seek sliders already live by). Called from the 500 ms ticker. */
+  _msPosition() {
+    if (!this._msOk() || !this.current) return;
+    const p = this.position();
+    if (!(p.d > 0) || !isFinite(p.d)) return;
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: p.d,
+        playbackPosition: Math.min(Math.max(p.t || 0, 0), p.d),
+        playbackRate: 1,
+      });
+    } catch (e) {}
+  },
 };
 Player.syncDock(); /* idle at first paint: no track, no dock */
 Player.syncRepeat(); /* repeat faces paint their mode from first load */
+Player._msInit(); /* MEDIASESSION PACKET: OS transport handlers, registered once */
 Player._wdStart(); /* ADVANCE CURE v2: the stall watchdog runs for the page's life */
 Player.audio.addEventListener('play', () => Player.setPlayingUI(true));
 Player.audio.addEventListener('pause', () => Player.setPlayingUI(false));
@@ -1603,6 +1694,7 @@ setInterval(() => {
     if (known && !Player.seeking) seek.value = Math.round((t / d) * 1000);
     if (!known) seek.value = 0;
   }
+  Player._msPosition();
 }, 500);
 window.FaithPlayer = Player;
 
