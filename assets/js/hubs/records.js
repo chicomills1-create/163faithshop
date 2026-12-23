@@ -24594,7 +24594,7 @@ const ALBUM_RELEASE_META = {
   'cielo-abierto': { row: 'latino', familyId: 'cielo-abierto', editions: { original: { siteReleasedAt: '2026-12-18T04:15' }, remix: { siteReleasedAt: '2026-12-18T04:15' } } },
   'eighty-years-at-the-table': { row: 'country', familyId: 'eighty-years-at-the-table', editions: { original: { siteReleasedAt: '2026-12-18T05:21' }, remix: { siteReleasedAt: '2026-12-18T05:21' } } },
   'more-of-you': { row: 'worship', familyId: 'more-of-you', editions: { original: { siteReleasedAt: '2026-12-18T23:22' }, remix: { siteReleasedAt: '2026-12-18T23:22' } } },
-  'always-still-yours': { row: 'rap', familyId: 'always-still-yours', editions: { original: { siteReleasedAt: '2026-12-20' }, remix: { siteReleasedAt: '2026-12-20' } } },
+  'always-still-yours': { row: 'rnb', familyId: 'always-still-yours', editions: { original: { siteReleasedAt: '2026-12-20' }, remix: { siteReleasedAt: '2026-12-20' } } },
   '163-faith-all-stars': { row: 'collections', familyId: '163-faith-all-stars', editions: { original: { siteReleasedAt: '2026-12-19T00:45' } } },
   'emmanuel-darko-debut-album': { row: 'rap', familyId: 'emmanuel-darko-debut-album', editions: { original: { siteReleasedAt: '2026-12-20' }, remix: { siteReleasedAt: '2026-12-20' } } },
   'rebekah-acheampong-debut-album': { row: 'rap', familyId: 'rebekah-acheampong-debut-album', editions: { original: { siteReleasedAt: '2026-12-20' }, remix: { siteReleasedAt: '2026-12-20' } } },
@@ -24721,10 +24721,15 @@ const VALUES = [
   { n: '04', h: 'Let the work speak.', p: 'We\u2019re inviting original music, real testimony, and artistic expression — not a copy of someone else\u2019s sound.' },
 ];
 
-/* THE SOUNDS — the landed door's sixteen lanes (names, one-liners
-   and form values kept verbatim from the landed page), reframed as
-   the sounds this label is building toward. Presentation only: the
-   wall of tiles is now one list + one detail panel. */
+/* THE LANES — data only (founder cleanup 2026-12-21). The sixteen
+   names below began as the Open Call's sound list and grew into the
+   public SOUND wall on the hub; the founder ordered the wall OFF
+   the label page, and it is gone — no renderer reads this table to
+   build a public surface anymore. The data stays for exactly two
+   derivations: the Open Call form's lane options (the `select`
+   values in submitHtml) and primarySoundOf(), which names an act's
+   primary sound in the A–Z index and orders the artist pages'
+   sibling rails. Do not rebuild a browse wall from this table. */
 const GENRES = [
   { n: 'HIP-HOP / TRAP', mini: '808S / BARS', accent: '#d4af37', description: 'Raw honesty over hard drums. Your testimony does not need to whisper.', select: 'Hip-Hop / Rap / Trap', slug: 'hip-hop-trap', art: 'https://storage.googleapis.com/faith-films/assets/img/label/sounds/sound-hip-hop-trap.webp', tag: 'Bars and testimony — verses carried hard, hooks sung plain.' },
   { n: 'GOSPEL / CHOIR', mini: 'SOUL / POWER', accent: '#e8c36d', description: 'Voices together. A full-room kind of joy, built from the traditions that move generations.', select: 'Gospel / Choir', slug: 'gospel-choir', art: 'https://storage.googleapis.com/faith-films/assets/img/label/sounds/sound-gospel-choir.webp', tag: 'Many voices, one sound — choirs, quartets and voices only.' },
@@ -24744,36 +24749,12 @@ const GENRES = [
   { n: 'GENRELESS', mini: 'NEXT / UNKNOWN', accent: '#cbb26a', description: 'Your sound does not need a category. Bring us something we have never heard before.', select: 'Other / Genre-blending', slug: 'genreless' },
 ];
 
-/* ================= ROSTER GENRES (browse layer) =================
-   The discovery spine (founder direction 2026-12-08): genre card →
-   the artists in that genre → their card → their music plays. NOT
-   the GENRES wall above — those sixteen lanes are the Open Call's
-   submission door for outside artists and stay untouched. This set
-   is the SIGNED roster's own taxonomy: five shelves, hip-hop + R&B
-   family only (house taste law), small enough to read at a glance
-   on a phone. Every act holds exactly ONE primary shelf (acts, in
-   display order); a genuine straddler may also appear on one other
-   shelf's "Also in this sound" rail (cross). A deep-roster signing
-   joins by adding its slug to one shelf's acts — one data line,
-   the same population discipline as every other field here. An act
-   renders only once its label-artists page record exists (the same
-   data the artist pages read), so a shelf never promises a card
-   that is not there; counts are counted from what renders. */
-
-/* THE GRID (founder order 2026-12-10 — "a cool grid like Kairo, with
-   pics to match... more interactive. AI intense."): the first
-   SOUND_GRID_COUNT sounds render as cinematic image cards; the
-   remaining sounds keep the list + detail door below the grid, so no
-   existing door dies. SOUND_ACTS assigns roster acts to sounds —
-   built from the genre-cards taxonomy (TAXONOMY.md) and each New
-   Voices act's own GENRE-ASSIGNMENT note. A card's artist count is
-   COUNTED at render from this table against the page records that
-   actually exist (hasPage) — never hand-typed — so the grid
-   re-counts itself as Gideon, Micah and the New Voices land, with
-   no code change: a signing joins a sound with one line here plus
-   its page record. Sounds with no assigned page-backed act are
-   OPEN LANES and say so. */
-/* Sound families: the five retired shelf names live on as filter chips   above the sound grid. Each is a family mapping over GENRES sounds —   never a membership list; counts always come from soundActs. */const SOUND_FAMILIES = [  { slug: 'hip-hop', name: 'Hip-Hop', sounds: ['hip-hop-trap'] },  { slug: 'rnb-soul', name: 'R&B-Soul', sounds: ['rnb-neo-soul'] },  { slug: 'worship', name: 'Worship', sounds: ['worship'] },  { slug: 'choir-harmony', name: 'Choir & Harmony', sounds: ['gospel-choir'] },  { slug: 'roots-word', name: 'Roots & Word', sounds: ['spoken-word', 'jazz-blues', 'country-folk'] },];let soundFamilyFilter = null;let soundSectionPending = false;const SOUND_GRID_COUNT = 13;
+/* SOUND MEMBERSHIP — data only (founder cleanup 2026-12-21). Which
+   signed acts carry which lane, kept solely for primarySoundOf()
+   (A–Z index labels + artist-page sibling rails). The browse layer
+   that rendered this table — the sound grid, the family filter
+   chips and the per-sound views — was removed with the SOUND wall;
+   the family filter table and its state died with it. */
 const SOUND_ACTS = {
   'hip-hop-trap': ['malachi-amara', 'silas-reed', 'nova-reign', 'bars-and-benediction', 'gideon-vale', 'caleb-hale', 'desta-rowe', 'cornelius-boone', 'keziah-lawson', 'levi-hart', 'titus-oyelaran'],
   'gospel-choir': ['multitude', 'ember-choir', 'the-ebenezer-four', 'one-accord', 'kingdom-sound', 'harbor-lights', 'the-holloway-family', 'the-upper-room-choir', 'the-solano-family'],
@@ -24790,52 +24771,18 @@ const SOUND_ACTS = {
 'country-folk': ['hollis-truett', 'lorene-calloway', 'wyatt-pruitt'],
 };
 const soundActs = (g) => (SOUND_ACTS[g.slug] || []).filter((s) => hasPage(s));
-/* SECONDARY MEMBERSHIPS (genre-first reconciliation, PACKET §6.2.2):
-   a secondary is a real SOUND_ACTS entry — counted by soundActs()
-   and rendered by that sound's view — whose primary home is another
-   sound. This table names the ROLE only; it is not a second
-   membership list. The sound view renders these acts in its
-   "Also in this sound" rail, and the Step-0 pin accounts them by
-   name so the primary sum stays exactly the page-record count.
-   A third membership for any act is never permitted. */
+/* SECONDARY MEMBERSHIPS — data only (founder cleanup 2026-12-21).
+   A secondary entry is a real SOUND_ACTS membership whose primary
+   home is another lane; primarySoundOf() reads this table so a
+   guest appearance is never mistaken for an act's home sound (it
+   names the A–Z label and the artist-page sibling order). The
+   sound views that rendered these acts on an "Also in this sound"
+   rail died with the SOUND wall, and the helper that fed them is
+   gone. A third membership for any act is never permitted. */
 const SOUND_SECONDARY = {
   'rnb-neo-soul': ['malachi-amara', 'of-the-heavens'],
   'jazz-blues': ['sadie-lark'],
 };
-const secondaryOf = (g) => (SOUND_SECONDARY[g.slug] || []).filter((s) => hasPage(s));
-
-/* FIND YOUR SOUND — the mood picker (founder order 2026-12-10).
-
-   Self-contained and honest: FaithGuide (shell.js mountFaithGuide)
-   is a static FAQ/door panel with no text input and no query API,
-   so there is no clean hook to route a typed question into it.
-   This matcher is the page's own — labeled as such — and maps mood
-   words to a sound locally; the strip's second action opens the
-   real FaithGuide panel via its shell button. No dead buttons. */
-const MOOD_MAP = [
-  ['hip-hop-trap', ['rap', 'bars', 'hype', 'energy', 'hard', 'fire', 'battle', 'fight', 'street', 'testimony hard', 'workout', 'drive']],
-  ['gospel-choir', ['joy', 'joyful', 'celebrate', 'celebration', 'choir', 'together', 'family', 'sunday', 'happy', 'praise party']],
-  ['rnb-neo-soul', ['love', 'feelings', 'heart', 'slow', 'smooth', 'romantic', 'cry', 'healing', 'feel', 'soulful', 'night drive']],
-  ['worship', ['worship', 'pray', 'prayer', 'quiet with god', 'surrender', 'holy', 'presence', 'altar', 'morning', 'devotion']],
-  ['afrobeats-amapiano', ['dance', 'party', 'bounce', 'rhythm', 'celebrate big', 'cookout', 'summer', 'move']],
-  ['latin-reggaeton', ['fuego', 'fiesta', 'spanish', 'español', 'heritage', 'perreo', 'caliente']],
-  ['rock-alternative', ['rock', 'guitar', 'struggle', 'raw', 'angry', 'fight through', 'grit']],
-  ['country-folk', ['story', 'road', 'home', 'country', 'acoustic story', 'front porch', 'small town', 'journey']],
-  ['pop', ['hook', 'sing along', 'singalong', 'bright', 'catchy', 'radio', 'anthem', 'upbeat']],
-  ['edm-electronic', ['edm', 'electronic', 'festival', 'light', 'pulse', 'rave', 'future', 'run', 'gym']],
-  ['jazz-blues', ['jazz', 'blues', 'sax', 'saxophone', 'late night', 'legacy', 'musicianship', 'improv']],
-  ['lofi-ambient', ['calm', 'peace', 'sleep', 'study', 'focus', 'anxious', 'anxiety', 'still', 'deep', 'breathe', 'rest', 'quiet']],
-];
-function matchMood(text) {
-  const t = ' ' + String(text || '').toLowerCase().replace(/[^a-zñ ]/g, ' ') + ' ';
-  let best = null, bestScore = 0;
-  for (const [slug, words] of MOOD_MAP) {
-    let score = 0;
-    for (const w of words) if (t.includes(' ' + w + ' ') || t.includes(' ' + w)) score += w.length;
-    if (score > bestScore) { bestScore = score; best = slug; }
-  }
-  return best ? GENRES.findIndex((g) => g.slug === best) : -1;
-}
 
 /* ================= PRESENTATION (CSS) =================
    House register: gold #d4af37 on #050505, shell tokens throughout.
@@ -24886,6 +24833,157 @@ const CSS = `
 .rec-btn.ghost:hover{border-color:var(--gold);color:var(--gold-hi)}
 .rec-hero-note{margin-top:20px;font-size:11.5px;color:var(--mute);letter-spacing:.04em}
 .rec-hero-note b{color:var(--gold-hi);font-weight:700}
+/* ——— THE HUGE OPENING (founder mandate 2026-12-21): the House + the Army ——— */
+@font-face{font-family:'Anton';src:url('assets/fonts/anton-400-latin-v1.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+.rec{--anton:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif}
+.rec-house{position:relative;margin-top:16px;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;background:#000;text-align:center}
+.rec-house-media{position:absolute;inset:0;display:block}
+.rec-house-media img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}
+.rec-house-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(0,0,0,.74) 76%,rgba(0,0,0,.95) 100%);animation:recHouseGlow 2.2s ease-out 1}
+@keyframes recHouseGlow{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.rec-house-shade{animation:none}}
+.rec-house-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:18svh 18px 30px}
+@media(min-width:820px){.rec-house-in{padding-top:24svh}}
+.rec-house-eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-hi);margin:0}
+.rec-house-head{font-family:var(--anton);text-transform:uppercase;line-height:.9;letter-spacing:.005em;color:var(--bone);font-size:clamp(46px,14vw,84px);margin:12px 0 0;width:calc(100% + 36px);text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.rec-house-head span{display:block;white-space:nowrap}
+.rec-house-mission{margin:16px 0 0;font-size:clamp(21px,5.6vw,26px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);line-height:1.3;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+@media(max-width:819px) and (max-height:780px){.rec-house-in{padding-top:12svh}.rec-house-play{margin-top:18px}}
+.rec-house-play{margin-top:26px;width:100%;max-width:520px;min-height:56px;border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:#0a0a0a;font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:14px 22px}
+.rec-house-play:hover{background:var(--gold-hi)}
+.rec-house-play:focus-visible,.rec-house-meet:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rec-house-meet{margin-top:12px;background:none;border:1px solid var(--gold-dim);border-radius:999px;color:var(--bone);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:11px 20px;min-height:44px}
+.rec-house-meet:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rec-army{margin-top:30px;text-align:center;overflow:hidden}
+.rec-army-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:106%;margin-left:-3%}
+.rec-army-tile{position:relative;margin:0;aspect-ratio:3/4;overflow:hidden;background:#0a0a0a}
+.rec-army-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.rec-army-tile:nth-child(5n+2){transform:translateY(9px)}
+.rec-army-tile:nth-child(5n+4){transform:translateY(9px)}
+.rec-army-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rec-army-counts{display:flex;justify-content:center;gap:clamp(22px,7vw,54px);margin-top:32px}
+.rec-count{display:flex;flex-direction:column;align-items:center}
+.rec-count-n{font-family:var(--anton);font-size:clamp(44px,11vw,56px);line-height:1;color:var(--bone)}
+.rec-count-l{margin-top:6px;font-size:10.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.rec-army-line{font-family:var(--anton);text-transform:uppercase;font-size:clamp(36px,9.6vw,48px);line-height:.95;color:var(--bone);margin:26px 0 0}
+.rec-army-rule{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto 4px;max-width:560px;width:100%}
+/* ——— THE LABEL INTERIOR (founder order 2026-12-22 14:09 + 14:14 + 14:18 MST): the Kairo Records page structure mirrored in Faith's gold — collage hero, premiere, founder, Artist of the Month, the Roster, By Sound, the Producers, All Releases. Gold on black only; no blue, no robots. ——— */
+.rec-giant{font-family:var(--anton);text-transform:uppercase;line-height:.92;letter-spacing:.005em;color:var(--bone);font-size:clamp(54px,15.5vw,104px);margin:10px 0 0}
+.rec-giant .gold{color:var(--gold)}
+.rec-giant .out{color:transparent;-webkit-text-stroke:2px var(--gold)}
+@supports not (-webkit-text-stroke:1px black){.rec-giant .out{color:var(--gold);opacity:.55}}
+.rec-split{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:900px){.rec-split{grid-template-columns:1.15fr .85fr;gap:34px;align-items:end}}
+.rec-split-copy{font-size:15px;line-height:1.65;color:var(--bone);opacity:.88;max-width:52ch}
+.rec-split-copy b{color:var(--gold-hi)}
+/* the collage hero — the Army wall promoted to the hero itself */
+.rec-collage{position:relative;margin-top:16px;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;background:#000;text-align:center}
+.rec-collage-wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:3px;width:106%;margin-left:-3%}
+.rec-collage-wall .rec-army-tile{height:100%;transform:none;margin:0}
+.rec-collage-wall .rec-army-tile img{filter:brightness(.62) contrast(1.05)}
+.rec-collage-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.28) 34%,rgba(0,0,0,.30) 58%,rgba(0,0,0,.88) 84%,rgba(0,0,0,.97) 100%)}
+.rec-collage-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:42px 18px 30px}
+.rec-collage-eyebrow{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi);margin:0;text-shadow:0 2px 14px rgba(0,0,0,.9);max-width:34ch;line-height:2}
+@media(min-width:700px){.rec-collage-eyebrow{max-width:none}}
+.rec-collage-head{font-family:var(--anton);text-transform:uppercase;line-height:.9;letter-spacing:.005em;color:var(--bone);font-size:clamp(52px,16.5vw,120px);margin:14px 0 0;width:calc(100% + 36px);text-shadow:0 4px 34px rgba(0,0,0,.85)}
+.rec-collage-head span{display:block;white-space:nowrap}
+.rec-collage-head .gold{color:var(--gold)}
+.rec-collage-power{margin:14px 0 0;font-size:clamp(20px,5.4vw,27px);font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-hi);line-height:1.35;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+.rec-collage .rec-army-counts{margin-top:22px}
+.rec-collage .rec-house-play{margin-top:24px}
+/* the premiere — centered card over the collage's tail */
+.rec-premiere{margin-top:34px;text-align:center}
+.rec-prem-card{position:relative;max-width:560px;margin:0 auto;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;background:#0a0a0a;text-align:left}
+.rec-prem-media{position:relative;aspect-ratio:16/10;background:#000}
+.rec-prem-media img{width:100%;height:100%;object-fit:cover;display:block}
+.rec-prem-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.88) 100%)}
+.rec-prem-disc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:1px solid var(--gold);background:rgba(212,167,44,.92);color:#0a0a0a;font-size:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.rec-prem-disc:hover{background:var(--gold-hi)}
+.rec-prem-disc:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+.rec-prem-cap{position:absolute;left:20px;right:20px;bottom:16px;z-index:2}
+.rec-prem-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-hi);margin:0}
+.rec-prem-name{font-family:var(--anton);text-transform:uppercase;font-size:clamp(34px,9vw,46px);line-height:.95;color:var(--bone);margin:6px 0 0;text-shadow:0 3px 18px rgba(0,0,0,.85)}
+.rec-prem-title{font-size:15px;font-weight:700;color:var(--bone);margin:5px 0 0;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.rec-prem-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.rec-prem-watch{min-height:54px;border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:#0a0a0a;font-size:13.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:14px 26px}
+.rec-prem-watch:hover{background:var(--gold-hi)}
+.rec-prem-explore{min-height:54px;background:none;border:1px solid var(--gold-dim);border-radius:999px;color:var(--bone);font-size:13.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:14px 26px}
+.rec-prem-explore:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rec-prem-watch:focus-visible,.rec-prem-explore:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rec-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.rec-pill{background:none;border:1px solid var(--line);color:var(--bone);border-radius:999px;padding:11px 22px;min-height:44px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.rec-pill:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rec-pill:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* the protected strings, re-housed under the opening (HUGE preservation floor) */
+.rec-words{margin-top:34px;text-align:center}
+.rec-words .rec-army-line{margin-top:0}
+/* the gold star divider — Kairo's strip, already gold, adopted as-is */
+.rec-stars{margin:40px 0 0;padding:9px 0;border-top:1px solid var(--gold-dim);border-bottom:1px solid var(--gold-dim);color:var(--gold);font-size:13px;letter-spacing:.55em;white-space:nowrap;overflow:hidden;text-align:center;line-height:1}
+/* the founder, Kairo-format card */
+.rec-founder2{margin-top:30px;display:flex;gap:20px;align-items:center;border:1px solid var(--gold-dim);border-radius:22px;background:linear-gradient(150deg,#141003,#070707 72%);padding:22px}
+.rec-founder2 img{width:104px;height:104px;border-radius:16px;object-fit:cover;flex:none}
+@media(min-width:700px){.rec-founder2 img{width:150px;height:150px}}
+.rec-founder2-name{font-family:var(--anton);text-transform:none;font-size:clamp(30px,8vw,52px);line-height:1;color:var(--bone);margin:0}
+.rec-founder2-role{margin:8px 0 0;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.rec-founder2-line{margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--bone);opacity:.75}
+/* Artist of the Month */
+.rec-aotm{position:relative;margin-top:30px;border:1px solid var(--gold-dim);border-radius:22px;background:linear-gradient(160deg,#171106,#070707 74%);padding:26px 22px;overflow:hidden}
+@media(min-width:820px){.rec-aotm{padding:38px}}
+.rec-aotm-star{position:absolute;right:-56px;top:50%;transform:translateY(-50%);font-size:380px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(212,167,44,.35);pointer-events:none;user-select:none}
+@supports not (-webkit-text-stroke:1px black){.rec-aotm-star{color:rgba(212,167,44,.12)}}
+.rec-aotm-grid{position:relative;display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:760px){.rec-aotm-grid{grid-template-columns:300px 1fr;align-items:center}}
+.rec-aotm-art{position:relative}
+.rec-aotm-art img{width:100%;aspect-ratio:1/1.08;object-fit:cover;border-radius:16px;display:block}
+.rec-aotm-badge{position:absolute;right:-12px;bottom:-12px;width:66px;height:66px;border-radius:50%;background:#0a0a0a;border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(212,167,44,.22),0 10px 26px rgba(0,0,0,.55);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:30px}
+.rec-aotm-eyebrow{font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi);margin:0}
+.rec-aotm-kicker{font-family:var(--anton);text-transform:uppercase;font-size:clamp(24px,6vw,34px);line-height:1;color:var(--bone);margin:10px 0 0;letter-spacing:.04em}
+.rec-aotm-name{font-family:var(--anton);text-transform:uppercase;font-size:clamp(46px,12.5vw,84px);line-height:.92;color:var(--gold);margin:6px 0 0}
+.rec-aotm-month{margin:16px 0 0;font-size:13px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-hi)}
+.rec-aotm-genre{margin:5px 0 0;font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--bone)}
+.rec-aotm-tracks{margin:3px 0 0;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bone);opacity:.85}
+.rec-aotm-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+/* The Walk of Fame — gold star plaques, the name IN the star (roster surface) */
+.rec-walk{margin-top:38px;text-align:center}
+.rec-walk-kicker{font-size:11px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0}
+.rec-walk-line{font-family:var(--anton);text-transform:uppercase;font-size:clamp(22px,6vw,32px);line-height:1.05;color:var(--bone);margin:10px 0 0}
+.rec-walk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(min-width:820px){.rec-walk-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.rec-walk-star{position:relative;border:1px solid var(--gold-dim);border-radius:18px;background:radial-gradient(ellipse at 50% 0%,rgba(212,167,44,.13),rgba(5,5,5,0) 60%),#0b0906;padding:16px 10px 14px;cursor:pointer;transition:border-color .25s ease,transform .25s ease}
+.rec-walk-star:hover{border-color:var(--gold);transform:translateY(-3px)}
+.rec-walk-star:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rec-walk-svg{display:block;width:72%;max-width:150px;margin:0 auto;filter:drop-shadow(0 6px 18px rgba(212,167,44,.35))}
+.rec-walk-name{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:54%;font-family:var(--anton);text-transform:uppercase;font-size:clamp(10px,2.8vw,14px);line-height:1.18;letter-spacing:.03em;color:#171106;text-align:center}
+/* By Sound — face-strip genre cards (strip + title + tagline + count only) */
+.rec-scards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
+@media(min-width:820px){.rec-scards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+.rec-scard{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--coal);overflow:hidden;display:flex;min-height:300px;cursor:pointer;isolation:isolate;transition:border-color .25s ease,transform .25s ease;text-align:left;padding:0;width:100%;font:inherit;color:inherit}
+.rec-scard:hover{border-color:var(--gold);transform:translateY(-3px)}
+.rec-scard:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rec-scard-faces{position:absolute;inset:0;z-index:0;display:flex;background:#0a0a0a}
+.rec-scard-faces img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block;filter:grayscale(.45) contrast(1.06) brightness(.8)}
+.rec-scard-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,5,5,.38) 0%,rgba(5,5,5,0) 30%,rgba(5,5,5,.08) 52%,rgba(5,5,5,.88) 76%,rgba(5,5,5,.97) 100%)}
+.rec-scard-idx{position:absolute;top:15px;left:17px;z-index:2;font-family:var(--loud);font-size:14px;letter-spacing:.16em;color:var(--gold-hi);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.rec-scard-count{position:absolute;top:14px;right:14px;z-index:2;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:7px 12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.rec-scard-main{position:relative;z-index:2;margin-top:auto;width:100%;padding:64px 18px 18px}
+.rec-scard-main h3{font-family:var(--loud);text-transform:uppercase;font-size:clamp(38px,10.5vw,52px);line-height:.92;color:var(--bone);margin:0;text-shadow:0 3px 20px rgba(0,0,0,.8)}
+.rec-scard-tag{font-size:13.5px;color:var(--bone);opacity:.94;line-height:1.5;margin:8px 0 0;max-width:46ch;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+/* the Producers, Kairo-format cards */
+.rec-prods2{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
+@media(min-width:820px){.rec-prods2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rec-prod2{border:1px solid var(--line);border-radius:20px;background:var(--coal);overflow:hidden}
+.rec-prod2-strip{display:flex;height:118px;background:#0a0a0a}
+.rec-prod2-strip img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;object-position:50% 16%;display:block;filter:brightness(.92)}
+.rec-prod2-body{padding:18px 20px 20px}
+.rec-prod2-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rec-prod2-tag{font-size:10px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.rec-prod2-count{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:6px 11px}
+.rec-prod2-name{font-family:var(--anton);text-transform:uppercase;font-size:clamp(36px,9.5vw,54px);line-height:.95;color:var(--bone);margin:12px 0 0}
+.rec-prod2-lane{margin:8px 0 0;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--gold-hi)}
+.rec-prod2-catch{margin:6px 0 0;font-size:14.5px;font-style:italic;color:var(--bone);opacity:.9}
+/* All Releases — the NEW tag, inside genre rows only */
+.rec-new-chip{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:4px 10px;margin-top:7px}
+.rec-pressplay{font-family:var(--anton);text-transform:uppercase;font-size:clamp(19px,5vw,26px);letter-spacing:.1em;color:var(--gold);margin:14px 0 0}
 /* ——— section heads (loud) ——— */
 .rec-sechead{margin:52px 0 6px}
 .rec-sechead .no{font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
@@ -25318,25 +25416,457 @@ function injectCss() {
 }
 
 function founderBlockHtml() {
-  return `<section class="rec-founder reveal" aria-label="Founder">
-    <img src="https://storage.googleapis.com/faith-films/assets/img/home/pastor.webp" alt="Pastor Jeremy “Chico” Mills" width="64" height="64" onerror="this.remove()">
-    <p class="rec-founder-line">16:3 Faith Records — founded and owned by Pastor Jeremy “Chico” Mills</p>
+  return `<section class="rec-founder2 reveal" aria-label="Founder">
+    <img src="https://storage.googleapis.com/faith-films/assets/img/home/pastor.webp" alt="Pastor Jeremy “Chico” Mills" width="150" height="150" onerror="this.remove()">
+    <div>
+      <p class="rec-founder2-name">Jeremy “Chico” Mills</p>
+      <p class="rec-founder2-role">Founder — 16:3 Faith Records</p>
+      <p class="rec-founder2-line">16:3 Faith Records — founded and owned by Pastor Jeremy “Chico” Mills</p>
+    </div>
   </section>`;
 }
 
-function heroHtml() {
-  return `<section class="rec-hero reveal" aria-label="${esc(LABEL.name)}">
-    <img class="rec-seal" src="${esc(LABEL.seal)}" alt="${esc(LABEL.name)} — the Seal" onerror="this.remove()">
-    <p class="rec-imprint">${esc(LABEL.imprint)}</p>
-    <h1 class="rec-loud"><span class="l1">Loud</span><span class="l2">Faith.</span><span class="l3">No boxes.</span></h1>
+/* ================= THE HUGE OPENING (founder mandate 2026-12-21) =================
+   The House (viewport one) + the Army (viewport two), built FOR GROWTH:
+   every number derives from the catalog at render time and the Army
+   wall is a SAMPLING system over the artists who have playing music —
+   nothing here is pinned to today's census. When the roster is 300
+   the opening reads 300 without a redesign. */
+
+/* The counters, derived live from the catalog on every render:
+   artists = the roster document's artist count (the hub ACTS list is
+   the honest fallback if that document failed to load); albums = the
+   framed album count; tracks = DISTINCT playable recordings across
+   the release registry and every album queue — actual recordings a
+   visitor can play, never planned slots. */
+/* ORIGINALS ONLY (founder ruling, 2026-12-21 15:58): the label carries
+   originals — remixes live on outside sources. A remix edition is an
+   album frame whose slug carries "remix"; a remix recording is a release
+   row whose title carries "Remix". Both are excluded from the counts. */
+function hugeIsRemixAlbum(a) { return /remix/i.test((a && a.slug) || ''); }
+function hugeIsRemixRow(r) { return /remix/i.test((r && r.title) || ''); }
+function hugeCounters() {
+  const artists = (pagesDoc && pagesDoc.artists && pagesDoc.artists.length) ? pagesDoc.artists.length : ACTS.length;
+  const seen = new Set();
+  for (const r of RELEASES) if (r.state === 'playable' && r.src && !hugeIsRemixRow(r)) seen.add(r.src);
+  for (const a of ALBUMS) {
+    if (hugeIsRemixAlbum(a)) continue;
+    for (const row of albumRows(a)) if (row.rel && row.rel.state === 'playable' && row.rel.src && !hugeIsRemixRow(row.rel)) seen.add(row.rel.src);
+  }
+  return { artists, albums: ALBUMS.filter((a) => !hugeIsRemixAlbum(a)).length, tracks: seen.size };
+}
+
+/* The Army pool: roster artists with a portrait who HAVE PLAYING MUSIC
+   — named on a playable release row, or their portrait is a playable
+   row's art. Derived at render; the pool deepens as the roster grows. */
+function hugeArmyPool() {
+  if (!pagesDoc || !pagesDoc.artists) return [];
+  const names = new Set(), arts = new Set();
+  for (const r of RELEASES) if (r.state === 'playable' && r.src && !hugeIsRemixRow(r)) { names.add(r.artistName); arts.add(r.art); }
+  return pagesDoc.artists.filter((a) => a.portrait && (names.has(a.name) || arts.has(a.portrait)));
+}
+
+/* Deterministic-but-varied selection: the seed mixes a stored visit
+   counter (rotates across visits) with the day of the year (rotates
+   across days). Same visit, same wall — no reshuffle on re-render. */
+function hugeSeed() {
+  let visit = 0;
+  try {
+    visit = parseInt(localStorage.getItem('rec-army-visit') || '0', 10) || 0;
+    localStorage.setItem('rec-army-visit', String(visit + 1));
+  } catch { visit = 0; }
+  const now = new Date();
+  const day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
+  return (visit + 1) * 7919 + day * 131 + 17;
+}
+function hugeRand(seed) {
+  let t = seed >>> 0;
+  return function () {
+    t += 0x6D2B79F5;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* VIEWPORT TWO — THE ARMY: an edge-to-edge sampled portrait wall, the
+   monumental derived counters, the line, the gold rule — and the old
+   hero's protected strings (tagline / whatItIs / ownerLine / note),
+   re-housed here verbatim, never rewritten. */
+
+/* The Army's living tile — the verdict's motion ruling, governed: ONE
+   portrait alive at a time, ~10 s each, at most two, then the wall
+   settles to stills for good. Runs only when the wall is on screen;
+   never under reduced-motion or data-saver; the video is created on
+   its turn (preload discipline) so first paint carries no video
+   bytes. Any failure leaves a complete, still wall. */
+function wireArmy(root) {
+  try {
+    if (!root || !root.querySelector) return;
+    const wall = root.querySelector('.rec-army-wall');
+    if (!wall) return;
+    /* Hydrate the wall's stills as the wall approaches the viewport —
+       first paint carries NONE of the mosaic (the hero paints alone),
+       and the wall is always populated before it can be seen. This is
+       not motion: it runs under every preference, and falls back to
+       immediate hydration where IntersectionObserver is absent. */
+    const stills = Array.prototype.slice.call(wall.querySelectorAll('img[data-src]'));
+    const hydrate = () => { for (const im of stills) { if (!im.getAttribute('src')) im.src = im.dataset.src; } };
+    if ('IntersectionObserver' in window) {
+      const hio = new IntersectionObserver((es) => { for (const e of es) { if (e.isIntersecting) { hio.disconnect(); hydrate(); } } }, { rootMargin: '250px' });
+      hio.observe(wall);
+    } else { hydrate(); }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (navigator && navigator.connection && navigator.connection.saveData) return;
+    const tiles = Array.prototype.slice.call(wall.querySelectorAll('.rec-army-tile[data-cine]'));
+    if (!tiles.length) return;
+    let idx = 0, live = null, stopped = false, started = false;
+    const clearLive = () => { if (live) { try { live.v.pause(); } catch { /* gone */ } live.v.remove(); live.fig.classList.remove('is-live'); live = null; } };
+    const stop = () => { stopped = true; clearLive(); };
+    const step = () => {
+      if (stopped) return;
+      clearLive();
+      if (idx >= Math.min(2, tiles.length)) { stopped = true; return; }
+      const fig = tiles[idx]; idx += 1;
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.className = 'rec-army-vid'; v.setAttribute('aria-hidden', 'true');
+      v.src = fig.dataset.cine;
+      fig.appendChild(v); fig.classList.add('is-live'); live = { v, fig };
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+      setTimeout(step, 10000);
+    };
+    if (document && document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { for (const e of es) { if (e.isIntersecting && !started) { started = true; io.disconnect(); step(); } } }, { threshold: 0.3 });
+      io.observe(wall);
+    } else { step(); }
+  } catch { /* the wall stays still — complete without motion */ }
+}
+
+/* ================= THE LABEL INTERIOR (founder order 2026-12-22) =================
+   The Kairo Records page structure, mirrored in Faith's gold: a collage
+   hero with monumental type and the derived counters, the premiere,
+   the founder, Artist of the Month, the Roster, By Sound, the
+   Producers, All Releases. Every number derives from the catalog at
+   render; every control rides an existing house mechanism (the
+   [data-play-src] player path, [data-scrollto] in-page navigation,
+   albumQueue + playQueue for album plays). No new engine, no new
+   store. */
+
+/* The collage tiles: the Army pool (artists with playing music),
+   sampled by the HUGE seed system — with the premiere four and the
+   flagship faces pinned to the front of the wall, so the first faces
+   a visitor meets are the faces carrying films and flagship albums. */
+const INTERIOR_FLAGSHIPS = ['gideon-vale', 'levi-hart', 'micah-sterling', 'june-abernathy', 'miriam-shiloh', 'rebekah-acheampong', 'titus-oyelaran', 'of-the-heavens'];
+function interiorHeroTiles() {
+  const pool = hugeArmyPool();
+  if (!pool.length) return [];
+  const bySlug = new Map(pool.map((a) => [a.slug, a]));
+  const pinned = INTERIOR_FLAGSHIPS.map((s) => bySlug.get(s)).filter(Boolean);
+  const rest = pool.filter((a) => !INTERIOR_FLAGSHIPS.includes(a.slug));
+  const rnd = hugeRand(hugeSeed());
+  for (let i = rest.length - 1; i > 0; i--) { const k = Math.floor(rnd() * (i + 1)); const t = rest[i]; rest[i] = rest[k]; rest[k] = t; }
+  return pinned.concat(rest).slice(0, 15);
+}
+
+/* 01 — THE OPENING, PART ONE: the collage hero. The wall IS the hero
+   (the Kairo form): tiled faces, darkened, with the monumental type
+   over them, the label's line above, the mission under it, and the
+   derived counters standing on the wall's tail. PLAY THE MUSIC keeps
+   the HUGE verdict's immediate-access seat, bound to the catalog's
+   first playable release through the hub's own [data-play-src]
+   mechanism. The living-tile governor (wireArmy) serves this wall
+   exactly as it served the Army wall — one portrait alive at a time,
+   then stillness. */
+
+/* 01 — THE OPENING, PART TWO: the premiere. The featured premiere is
+   resolved from the data, never hardcoded copy: the RELEASES row
+   carrying the house's designated first premiere film (Tier 2
+   Premiere #1, 163FR-084 — Gideon Vale). Its play controls carry
+   data-play-video, and the hub's generic [data-play-src] wiring
+   resolves the same film through videoOfSrc — one tap, the premiere
+   plays in the house player. The pill row is this page's own anchors:
+   WATCH the premiere, meet the ARTISTS, browse BY SOUND (GENRES),
+   SEARCH the label. */
+function premiereHtml() {
+  const row = RELEASES.find((r) => r.video && r.video === PREMIERE_VIDEO_GIDEON_084);
+  if (!row) return '';
+  return `<section class="rec-premiere reveal" id="rec-premiere" aria-label="The Premiere">
+    <article class="rec-prem-card">
+      <div class="rec-prem-media">
+        <img src="${esc(row.art)}" alt=""${artFocusStyle(row.art)} onerror="this.remove()">
+        <div class="rec-prem-shade" aria-hidden="true"></div>
+        <button type="button" class="rec-prem-disc" data-play-src="${esc(row.src)}" data-play-title="${esc(row.title)}" data-play-sub="${esc(row.artistName)}" data-play-video="${esc(row.video)}" aria-label="Watch the premiere \u2014 ${esc(row.title)} by ${esc(row.artistName)}">\u25b6</button>
+        <div class="rec-prem-cap">
+          <p class="rec-prem-eyebrow">The Premiere</p>
+          <h2 class="rec-prem-name">${esc(row.artistName)}</h2>
+          <p class="rec-prem-title">\u201c${esc(row.title)}\u201d</p>
+        </div>
+      </div>
+    </article>
+    <div class="rec-prem-actions">
+      <button type="button" class="rec-prem-watch" data-play-src="${esc(row.src)}" data-play-title="${esc(row.title)}" data-play-sub="${esc(row.artistName)}" data-play-video="${esc(row.video)}">Watch Premiere \u25b6</button>
+      <button type="button" class="rec-prem-explore" data-scrollto="rec-roster">Explore Artists</button>
+    </div>
+    <nav class="rec-pills" aria-label="On this page">
+      <button type="button" class="rec-pill" data-scrollto="rec-premiere">Watch</button>
+      <button type="button" class="rec-pill" data-scrollto="rec-roster">Artists</button>
+      <button type="button" class="rec-pill" data-scrollto="rec-bysound">Genres</button>
+      <button type="button" class="rec-pill" data-scrollto="rec-search">Search</button>
+    </nav>
+  </section>`;
+}
+
+/* The gold star divider — the strip Kairo runs between its sections,
+   already gold, adopted whole as a house device. */
+function starDividerHtml() {
+  return `<div class="rec-stars" aria-hidden="true">${'\u2605 '.repeat(48)}</div>`;
+}
+
+/* The protected strings (HUGE preservation floor): the old Army
+   block's tail, re-housed under the opening verbatim — tagline,
+   whatItIs, ownerLine and the hero note are never rewritten. */
+function houseWordsHtml() {
+  return `<section class="rec-words reveal" aria-label="The label in its own words">
+    <p class="rec-army-line">MANY VOICES.<br>ONE KING.</p>
+    <hr class="rec-army-rule">
     <p class="rec-tagline">${esc(LABEL.tagline)}</p>
     <p class="rec-whatitis">${esc(LABEL.whatItIs)}</p>
     <p class="rec-ownerline">${esc(LABEL.ownerLine)}</p>
-    <div class="rec-hero-actions">
-      <button type="button" class="rec-btn gold" data-scrollto="rec-sound">Find your sound <span>↗</span></button>
-      <button type="button" class="rec-btn ghost" data-scrollto="rec-releases">The albums</button>
+    <p class="rec-hero-note">The sound is real. The roster is signed. <b>\u2726</b> Proverbs 16:3</p>
+  </section>`;
+}
+
+/* ARTIST OF THE MONTH — designated from the data: TITUS OYELARAN,
+   whose "Every Instrument in the House" is the house's model album
+   (the album-format law is built on it) and its largest complete
+   flagship Original — 16 of 16 tracks playable, a guest on every
+   track. PLAY queues the whole album through the shared albumQueue
+   builder (wireInterior). Titus carries no live film yet — his
+   premiere ("Pipe in the Company") is in the production queue — so
+   no film button renders; the packet names the gap. The month line
+   derives from the calendar at render. */
+const AOTM_ARTIST_SLUG = 'titus-oyelaran';
+const AOTM_ALBUM_SLUG = 'every-instrument-in-the-house';
+function aotmHtml() {
+  const album = ALBUMS.find((a) => a.slug === AOTM_ALBUM_SLUG);
+  if (!album) return '';
+  const page = pagesDoc && pagesDoc.artists ? pagesDoc.artists.find((a) => a.slug === AOTM_ARTIST_SLUG) : null;
+  const name = page ? page.name : 'Titus Oyelaran';
+  const portrait = page && page.portrait ? page.portrait : album.cover;
+  const queue = albumQueue(album).tracks;
+  const meta = ALBUM_RELEASE_META[album.slug] || {};
+  const rowDef = RELEASE_ROWS.find((r) => r.key === meta.row);
+  const genre = rowDef ? rowDef.label : '';
+  const month = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }).toUpperCase();
+  return `<section class="rec-aotm reveal" aria-label="Artist of the Month \u2014 ${esc(name)}">
+    <span class="rec-aotm-star" aria-hidden="true">\u2605</span>
+    <div class="rec-aotm-grid">
+      <div class="rec-aotm-art">
+        <img loading="lazy" src="${esc(portrait)}" alt=""${page ? frameStyle(page) : artFocusStyle(portrait)} onerror="this.remove()">
+        <span class="rec-aotm-badge" aria-hidden="true">\u2605</span>
+      </div>
+      <div>
+        <p class="rec-aotm-eyebrow">\u2605 16:3 Faith Records Presents</p>
+        <h2 class="rec-aotm-kicker">Artist of the Month</h2>
+        <p class="rec-aotm-name">${esc(name)}</p>
+        <p class="rec-aotm-month">${esc(month)}</p>
+        ${genre ? `<p class="rec-aotm-genre">${esc(genre)}</p>` : ''}
+        <p class="rec-aotm-tracks">${esc(name)} \u2014 ${queue.length} Tracks</p>
+        <div class="rec-aotm-actions">
+          <button type="button" class="rec-prem-watch" data-aotm-play="${esc(album.slug)}">\u25b6 Play ${esc(name)}</button>
+          <button type="button" class="rec-prem-explore" data-artist-page="${esc(AOTM_ARTIST_SLUG)}">His page <span aria-hidden="true">\u2197</span></button>
+        </div>
+      </div>
     </div>
-    <p class="rec-hero-note">The sound is real. The roster is signed. <b>✦</b> Proverbs 16:3</p>
+  </section>`;
+}
+
+/* 02 — THE ROSTER: the monumental headline, the house's word on its
+   own artists, the derived counters standing a second time (Kairo
+   repeats them here), and SEARCH THE LABEL — the hub's existing
+   artist search, carried into this section with its wiring intact. */
+function rosterHtml() {
+  const counts = hugeCounters();
+  return `<section aria-label="The Roster">
+    <div class="rec-sechead rec-giant-head reveal" id="rec-roster"><span class="no">02 / The Roster</span>
+      <div class="rec-split">
+        <h2 class="rec-giant">THE<br>ROSTER<span class="gold">.</span></h2>
+        <p class="rec-split-copy">Every artist here is <b>signed to 16:3 Faith Records \u2014 and to no one else\u2019s catalog.</b> No borrowed rosters, no rented faces: this house writes its own, records its own, and releases its own. The roster grows by the wave \u2014 search the label and find your new favorite voice.</p>
+      </div>
+    </div>
+    <div class="rec-army-counts reveal">
+      <div class="rec-count"><span class="rec-count-n">${counts.artists}</span><span class="rec-count-l">ARTISTS</span></div>
+      <div class="rec-count"><span class="rec-count-n">${counts.albums}</span><span class="rec-count-l">ALBUMS</span></div>
+      <div class="rec-count"><span class="rec-count-n">${counts.tracks}</span><span class="rec-count-l">TRACKS</span></div>
+    </div>
+    ${artistSearchHtml()}
+    <p class="reveal" style="text-align:center;margin-top:14px"><button type="button" class="rec-pill" data-artists-index>Every artist A\u2013Z \u2197</button></p>
+    ${walkOfFameHtml()}
+  </section>`;
+}
+
+/* THE WALK OF FAME — the gold star as this house's signature
+   (founder, 2026-12-22 14:24 MST: "we are on hollywood walk of fame
+   like Kairobot... We are Faith.. step back!"). The flagship artists'
+   names set into gold star plaques, Walk-of-Fame style — the name IN
+   the star. This is a ROSTER surface: names live here, on the stars.
+   The genre cards in BY SOUND still carry no names (house law) — the
+   two systems are distinct by design. A plaque is a door to the
+   artist's own page (wirePageNav's [data-artist-page] contract). */
+function walkOfFameHtml() {
+  if (!pagesDoc || !pagesDoc.artists) return '';
+  const stars = INTERIOR_FLAGSHIPS.map((s) => pagesDoc.artists.find((a) => a.slug === s)).filter(Boolean);
+  if (!stars.length) return '';
+  const plaque = (a) => `<article class="rec-walk-star reveal" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} \u2014 their page">
+      <svg class="rec-walk-svg" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,3 61.8,37.1 97.6,37.6 68.9,59.3 79.4,94.4 50,73.5 20.6,94.4 31.1,59.3 2.4,37.6 38.2,37.1" fill="var(--gold)"/></svg>
+      <span class="rec-walk-name">${esc(a.name)}</span>
+    </article>`;
+  return `<div class="rec-walk reveal">
+    <p class="rec-walk-kicker">\u2605 The Walk of Fame \u2605</p>
+    <p class="rec-walk-line">Step back. Faith has arrived.</p>
+    <div class="rec-walk-grid">${stars.map(plaque).join('')}</div>
+  </div>`;
+}
+
+/* 03 — BY SOUND: FIND YOUR SOUND. The genre wall as face-strip
+   cards. HOUSE LAW (founder): a genre card carries the strip, the
+   title, the tagline and the count \u2014 and nothing else; no artist
+   names on cards. Faces and counts derive from the album data: a
+   row's artists are the distinct credited artists on the albums
+   shelved in that row (ALBUM_RELEASE_META), its strip the first
+   five of their portraits, playing-music artists first. A card is
+   a door to that row inside ALL RELEASES below (the genre routes
+   were retired with the SOUND wall; the row is the shelf now). */
+const ROW_GENRE = { rap: 'hip-hop-trap', worship: 'worship', country: 'country-folk', rnb: 'rnb-neo-soul', latino: 'latin-reggaeton', afrobeats: 'afrobeats-amapiano', 'jazz-blues': 'jazz-blues', lofi: 'lofi-ambient', pop: 'pop', edm: 'edm-electronic', rock: 'rock-alternative' };
+function interiorRowArtists(rowKey) {
+  const names = new Set();
+  for (const [slug, m] of Object.entries(ALBUM_RELEASE_META)) {
+    if (!m || m.row !== rowKey) continue;
+    const album = ALBUMS.find((a) => a.slug === slug);
+    if (!album) continue;
+    for (const { rel } of albumRows(album)) if (rel && rel.artistName) names.add(rel.artistName);
+  }
+  const poolOrder = new Map(hugeArmyPool().map((a, i) => [a.name, i]));
+  const pages = [];
+  if (pagesDoc && pagesDoc.artists) {
+    for (const n of names) {
+      const p = pagesDoc.artists.find((a) => a.name === n);
+      if (p && p.portrait) pages.push(p);
+    }
+  }
+  pages.sort((x, y) => {
+    const xi = poolOrder.has(x.name) ? poolOrder.get(x.name) : 10000;
+    const yi = poolOrder.has(y.name) ? poolOrder.get(y.name) : 10000;
+    return xi - yi || x.name.localeCompare(y.name);
+  });
+  return { count: names.size, pages };
+}
+function bySoundHtml() {
+  const cards = RELEASE_ROWS.map((r) => {
+    const info = interiorRowArtists(r.key);
+    if (!info.count) return '';
+    const g = GENRES.find((x) => x.slug === ROW_GENRE[r.key]);
+    const tag = r.key === 'collections'
+      ? 'The whole house on one record \u2014 every voice, one sound.'
+      : (g ? (g.tag || g.description || '') : '');
+    const faces = info.pages.slice(0, 5).map((p) => `<img loading="lazy" src="${esc(p.portrait)}" alt=""${frameStyle(p)} onerror="this.remove()">`).join('');
+    return `<article class="rec-scard reveal" data-scrollto="rec-row-${esc(r.key)}" role="link" tabindex="0" aria-label="Browse the ${esc(r.label)} row in All Releases">
+      <div class="rec-scard-faces" aria-hidden="true">${faces}</div>
+      <div class="rec-scard-shade" aria-hidden="true"></div>
+      <span class="rec-scard-idx">${esc(r.no)} / SOUND</span>
+      <span class="rec-scard-count">${info.count} ARTISTS</span>
+      <div class="rec-scard-main"><h3>${esc(r.label)}</h3>${tag ? `<p class="rec-scard-tag">${esc(tag)}</p>` : ''}</div>
+    </article>`;
+  }).join('');
+  return `<section aria-label="By Sound">
+    <div class="rec-sechead rec-giant-head reveal" id="rec-bysound"><span class="no">03 / By Sound</span>
+      <div class="rec-split">
+        <h2 class="rec-giant">FIND YOUR<br><span class="out">SOUND.</span></h2>
+        <p class="rec-split-copy">Twelve sounds, <b>one house.</b> Every genre on this label is a room with its own weather \u2014 walk the rows, find the sound your spirit has been humming, and press play.</p>
+      </div>
+    </div>
+    <div class="rec-scards">${cards}</div>
+  </section>`;
+}
+
+/* ALL RELEASES — the NEW tag's derivation (founder ruling
+   2026-12-22 14:18 MST: the section is ALL RELEASES; NEW tags live
+   inside genre rows only). A family is NEW when its site-release
+   date (nrFamilyDate, the same derivation the retired New Releases
+   shelf sorted by) falls within 48 hours of the catalog's newest
+   family date \u2014 the current release wave, derived at render,
+   never a baked list. */
+function wallNewestDate() {
+  let max = null;
+  for (const m of Object.values(ALBUM_RELEASE_META)) {
+    const d = nrFamilyDate(m);
+    if (d && (!max || d > max)) max = d;
+  }
+  return max;
+}
+function wallIsNewDate(d) {
+  if (!d) return false;
+  const max = wallNewestDate();
+  if (!max) return false;
+  const t = Date.parse(d);
+  const mt = Date.parse(max);
+  if (isNaN(t) || isNaN(mt)) return d === max;
+  return mt - t <= 2 * 864e5 && t <= mt;
+}
+
+/* The interior's own wiring: the Artist of the Month album play
+   (the shared albumQueue + playQueue contract, the artist pages'
+   own mechanism, with the first-track fallback), keyboard access
+   for the genre cards (their click rides renderHub's [data-scrollto]
+   wiring), and the SEARCH pill's courtesy focus. */
+function wireInterior(root, player) {
+  root.querySelectorAll('[data-aotm-play]').forEach((btn) => btn.addEventListener('click', () => {
+    if (!player) return;
+    const album = ALBUMS.find((a) => a.slug === btn.dataset.aotmPlay);
+    if (!album) return;
+    const { tracks } = albumQueue(album);
+    if (player.playQueue && tracks.length) { player.playQueue(tracks, 0, album.title); return; }
+    if (tracks.length) player.play({ title: tracks[0].title, sub: tracks[0].sub, src: tracks[0].src, cover: tracks[0].cover || album.cover, video: tracks[0].video || null });
+  }));
+  root.querySelectorAll('.rec-scard[data-scrollto]').forEach((el) => {
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+  });
+  const searchPill = root.querySelector('.rec-pill[data-scrollto="rec-search"]');
+  if (searchPill) searchPill.addEventListener('click', () => {
+    setTimeout(() => { const inp = root.querySelector('#rec-search-input'); if (inp) inp.focus({ preventScroll: true }); }, 500);
+  });
+}
+
+/* VIEWPORT ONE — THE HOUSE: one pre-rendered composition (the founder
+   leading his army under a radiant gold cross), poster-first. PLAY THE
+   MUSIC is the hub's own [data-play-src] mechanism bound to the
+   catalog's first playable release; MEET THE ARTISTS rides the
+   existing [data-scrollto] wiring. No new play wiring, no engine
+   change. */
+function heroHtml() {
+  const lead = RELEASES.find((r) => r.state === 'playable' && r.src);
+  const counts = hugeCounters();
+  const tiles = interiorHeroTiles();
+  const tileHtml = tiles.map((a) => `<figure class="rec-army-tile"${a.cine && !/malachi-amara/.test(a.cine) ? ` data-cine="${esc(a.cine)}"` : ''}><img src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()"></figure>`).join('');
+  return `<section class="rec-collage reveal" aria-label="${esc(LABEL.name)}">
+    <div class="rec-collage-wall rec-army-wall" aria-hidden="true">${tileHtml}</div>
+    <div class="rec-collage-shade" aria-hidden="true"></div>
+    <div class="rec-collage-in">
+      <p class="rec-collage-eyebrow">Step back. Faith has arrived.</p>
+      <h1 class="rec-collage-head"><span>16:3 FAITH</span><span class="gold">RECORDS</span></h1>
+      <p class="rec-collage-power">We leave the 99.<br>We go get the 1.</p>
+      <div class="rec-army-counts">
+        <div class="rec-count"><span class="rec-count-n">${counts.artists}</span><span class="rec-count-l">ARTISTS</span></div>
+        <div class="rec-count"><span class="rec-count-n">${counts.albums}</span><span class="rec-count-l">ALBUMS</span></div>
+        <div class="rec-count"><span class="rec-count-n">${counts.tracks}</span><span class="rec-count-l">TRACKS</span></div>
+      </div>
+      ${lead ? `<button type="button" class="rec-house-play" data-play-src="${esc(lead.src)}" data-play-title="${esc(lead.title)}" data-play-sub="${esc(lead.artistName)}">\u25b6 Play the music</button>` : ''}
+      <button type="button" class="rec-house-meet" data-scrollto="rec-roster">Meet the artists <span aria-hidden="true">\u2193</span></button>
+    </div>
   </section>`;
 }
 
@@ -25543,70 +26073,6 @@ function releasesHtml() {
       <div class="state">${stateHtml(rel)}</div>
     </div>
   </article>`).join('');
-}
-
-function soundCardHtml(g, i) {
-  const acts = soundActs(g);
-  const count = acts.length;
-  const chip = count ? `<span class="chip">${count} ARTIST${count === 1 ? '' : 'S'}</span>` : '<span class="chip open">OPEN LANE</span>';
-  const go = count
-    ? 'Meet the artists <b>\u2192</b>'
-    : (count ? 'Explore the sound <b>\u2197</b>' : 'Bring us this sound <b>\u2197</b>');
-  return `
-    <button type="button" class="rec-scard" data-genre-card="${i}" aria-pressed="${i === 0}" aria-label="Explore ${esc(g.n)}${count ? ` \u2014 ${count} artists on the roster` : ' \u2014 an open lane'}">
-      <img loading="lazy" src="${esc(g.art || '')}" alt=""${artFocusStyle(g.art || '')} onerror="this.remove()">
-      <span class="shade"></span>
-      <span class="num">SOUND ${String(i + 1).padStart(2, '0')}</span>
-      ${chip}
-      <span class="body">
-        <span class="name">${esc(g.n)}</span>
-        <span class="mini" style="display:block">${esc(g.mini)}</span>
-        <span class="go" style="display:block">${go}</span>
-      </span>
-    </button>`;
-}
-
-function familyChipsHtml() {
-  const chip = (slug, name) => {
-    const active = (slug || null) === soundFamilyFilter;
-    return '<button type="button" class="rec-family-chip' + (active ? ' is-active' : '') + '" data-family="' + esc(slug) + '" aria-pressed="' + active + '">' + esc(name) + '</button>';
-  };
-  return '<div class="rec-family-chips" role="group" aria-label="Filter sounds by family">' + chip('', 'All Sounds') + SOUND_FAMILIES.map((f) => chip(f.slug, f.name)).join('') + '</div>';
-}
-
-function soundHtml() {
-  const g0 = GENRES[0];
-  const family = SOUND_FAMILIES.find((f) => f.slug === soundFamilyFilter);  const visibleGenres = family ? GENRES.filter((g) => family.sounds.includes(g.slug)) : GENRES;  const gridGenres = visibleGenres.filter((g) => GENRES.indexOf(g) < SOUND_GRID_COUNT);
-  const moreGenres = visibleGenres.filter((g) => GENRES.indexOf(g) >= SOUND_GRID_COUNT);
-  return `
-  <div class="rec-mood reveal" id="rec-mood">
-    <span class="k">\u2726 Find your sound</span>
-    <h4>What are you carrying today?</h4>
-    <div class="row">
-      <input id="rec-mood-input" type="text" maxlength="90" placeholder="Tell the page your mood \u2014 joy, battle, late-night peace\u2026" aria-label="Your mood">
-      <button type="button" class="find" id="rec-mood-find">Find my sound</button>
-      <button type="button" class="ask" id="rec-mood-ask">Ask FaithGuide \u2726</button>
-    </div>
-    <p class="ans" id="rec-mood-answer" aria-live="polite">The page\u2019s own picker \u2014 it reads your words and lights up your sound. For doors and questions, FaithGuide is one tap away.</p>
-  </div>
-  <div class="rec-sgrid" id="rec-genre-grid" role="group" aria-label="The sounds of the label \u2014 choose one">
-    ${familyChipsHtml()}
-      ${gridGenres.map((g) => soundCardHtml(g, GENRES.indexOf(g))).join('')}
-  </div>
-  <div class="rec-soundlist more" id="rec-genre-more" role="group" aria-label="More sounds">
-    ${moreGenres.map((g, j) => `
-    <button type="button" class="rec-sound-row" data-genre="${GENRES.indexOf(g)}" aria-pressed="false" aria-label="Explore ${esc(g.n)}">
-      <span class="rec-sound-num">SOUND ${String(GENRES.indexOf(g) + 1).padStart(2, '0')}</span>
-      <span class="rec-sound-name">${esc(g.n)}</span>
-      <span class="rec-sound-mini">${esc(g.mini)}</span>
-      <span class="arr">\u2197</span>
-    </button>`).join('')}
-  </div>
-  <div class="rec-genre-detail" id="rec-genre-detail" aria-live="polite">
-    <div class="rec-genre-detail-index" id="rec-genre-detail-index">SOUND 01 / ${GENRES.length}</div>
-    <div><h4 id="rec-genre-detail-title">${esc(g0.n)}</h4><p id="rec-genre-detail-copy">${esc(g0.description)}</p></div>
-    <button type="button" class="rec-genre-pitch" id="rec-genre-pitch">Bring us this sound <span>\u2197</span></button>
-  </div>`;
 }
 
 function breakHtml() {
@@ -26009,29 +26475,10 @@ function renderArtistPage(root, { player } = {}, page) {
   root.innerHTML = artistPageHtml(page);
   const back = root.querySelector('[data-back]');
   if (back) {
-    /* Arrived from a genre shelf: back returns to the shelf, not
-       the hub top. The marker is set by the genre view's card
-       wiring and spent on use, so a later direct visit to this
-       page gets the plain label back button. */
-    let fromGenre = null;
-    try { fromGenre = sessionStorage.getItem('rec-from-genre'); } catch { fromGenre = null; }
-    const gSound = fromGenre ? GENRES.find((g) => g.slug === fromGenre) : null;
-    const gBack = !gSound && fromGenre ? SOUND_FAMILIES.find((f) => f.slug === fromGenre) : null;
-    if (gSound) {
-      back.textContent = '← ' + gSound.n;
-      back.addEventListener('click', () => {
-        try { sessionStorage.removeItem('rec-from-genre'); } catch { /* private mode */ }
-        location.hash = '#/records/sound/' + gSound.slug;
-      });
-    } else if (gBack) {
-      back.textContent = '← ' + gBack.n;
-      back.addEventListener('click', () => {
-        try { sessionStorage.removeItem('rec-from-genre'); } catch { /* private mode */ }
-        soundFamilyFilter = gBack.slug; soundSectionPending = true; location.hash = '#/records';
-      });
-    } else {
-      back.addEventListener('click', () => { location.hash = '#/records'; });
-    }
+    /* The back button returns to the hub. (The genre-shelf return
+       marker died with the SOUND wall — founder cleanup 2026-12-21:
+       nothing sets that marker anymore, so no branch reads it.) */
+    back.addEventListener('click', () => { location.hash = '#/records'; });
   }
   wirePageNav(root);
   /* THE ALBUMS cards navigate exactly as the hub's do
@@ -26557,6 +27004,7 @@ function wallArtistCardHtml(g) {
     <img loading="lazy" src="${esc(a.cover)}" alt=""${artFocusStyle(a.cover)} onerror="this.remove()">
     <div class="rec-wall-body">
       <div class="rec-wall-name">${esc(name)}</div>
+      ${wallIsNewDate(nrFamilyDate(g.lead.meta)) ? '<span class="rec-new-chip">NEW</span>' : ''}
       <div class="t">${esc(a.name || a.title)}</div>
       <div class="a">${esc(a.hubLine)}</div>
       ${line ? `<div class="rec-wall-count">${esc(line)}</div>` : ''}
@@ -26579,6 +27027,7 @@ function wallFamilyCardHtml(card) {
     <div class="rec-wall-body">
       <div class="t">${esc(a.title)}</div>
       <div class="a">${esc(a.hubLine)}</div>
+      ${wallIsNewDate(nrFamilyDate(card.fam.meta)) ? '<span class="rec-new-chip">NEW</span>' : ''}
       ${line ? `<div class="rec-wall-count">${esc(line)}</div>` : ''}
       ${target && target.viaRemix ? '<span class="rec-nr-note">Original not yet playable — Play queues The Remix</span>' : ''}
       <div class="rec-alb-card-actions">
@@ -26609,7 +27058,7 @@ function albumCardsHtml() {
     });
     const noun = mine.every((c) => c.type === 'artist') ? 'ARTISTS' : 'ALBUMS';
     return `
-    <div class="rec-wall-row" data-wall-row="${esc(r.key)}" data-count="${mine.length}">
+    <div class="rec-wall-row" id="rec-row-${esc(r.key)}" data-wall-row="${esc(r.key)}" data-count="${mine.length}">
       <div class="rec-nr-rowhead"><span class="no">${esc(r.no)}</span><h3>${esc(r.label)}</h3><span class="ct">${mine.length} ${noun}</span></div>
       <div class="rec-wall-grid">${named.map((x) => (x.c.type === 'artist' ? wallArtistCardHtml(x.c) : wallFamilyCardHtml(x.c))).join('')}
       </div>
@@ -28071,8 +28520,6 @@ function producerBreakdownHtml(p) {
    card only — no fifth chair, no persona. */
 
 function producerCardHtml(p) {
-  const sounds = (Array.isArray(p.sounds) ? p.sounds : [])
-    .map((slug) => GENRES.find((g) => g.slug === slug)).filter(Boolean);
   const casa = p.slug === 'dj-xavi-vertigo' ? `
       <div class="rec-prod-casa">
         <span class="rec-prod-casa-name">Casa Dorada</span>
@@ -28080,19 +28527,32 @@ function producerCardHtml(p) {
         <p>Spanish gospel-pop production.</p>
         <p>Produced by Casa Dorada — 16:3 Faith Records.</p>
       </div>` : '';
+  /* The Kairo format: PRODUCER tag, the face strip of the producer's
+     own artists, the derived artist count, the name huge, the line.
+     Artists derive from PRODUCER_BREAKDOWN — the same census the
+     card's own breakdown renders — counted distinct, faces in
+     breakdown order. The Meet-the-producer expansion (bio, sound,
+     the per-genre breakdown) is preserved whole beneath. */
+  const entries = PRODUCER_BREAKDOWN[p.slug] || [];
+  const slugs = [];
+  for (const e of entries) if (e.artist && !slugs.includes(e.artist)) slugs.push(e.artist);
+  const faces = slugs.slice(0, 5).map((s) => {
+    const pg = pagesDoc && pagesDoc.artists ? pagesDoc.artists.find((a) => a.slug === s) : null;
+    return pg && pg.portrait ? `<img loading="lazy" src="${esc(pg.portrait)}" alt=""${frameStyle(pg)} onerror="this.remove()">` : '';
+  }).join('');
   return `
-  <article class="rec-prod reveal" data-producer="${esc(p.slug)}">
-    <div class="rec-prod-art"><img loading="lazy" src="${esc(p.portrait)}" alt="" onerror="this.remove()"></div>
-    <div class="rec-prod-body">
-      <h3>${esc(p.name)}</h3>
-      <p class="lane">${esc(p.lane)}</p>
-      <p class="rec-prod-catch">${esc(p.catchphrase)}</p>
+  <article class="rec-prod2 reveal" data-producer="${esc(p.slug)}">
+    ${faces ? `<div class="rec-prod2-strip" aria-hidden="true">${faces}</div>` : ''}
+    <div class="rec-prod2-body">
+      <div class="rec-prod2-top"><span class="rec-prod2-tag">Producer</span><span class="rec-prod2-count">${slugs.length} ARTISTS</span></div>
+      <h3 class="rec-prod2-name">${esc(p.name)}</h3>
+      <p class="rec-prod2-lane">${esc(p.lane)}</p>
+      <p class="rec-prod2-catch">${esc(p.catchphrase)}</p>
       <button type="button" class="rec-prod-toggle" data-prod-toggle aria-expanded="false" aria-controls="rec-prod-more-${esc(p.slug)}">Meet the producer</button>
       <div class="rec-prod-more" id="rec-prod-more-${esc(p.slug)}" hidden>
         <p class="rec-prod-bio">${esc(p.bio)}</p>
         <p class="rec-prod-sound">${esc(p.sound)}</p>${casa}${producerBreakdownHtml(p)}
       </div>
-      ${sounds.length ? `<nav class="rec-prod-sounds" aria-label="${esc(p.name)} — their sounds"><span class="rec-prod-sounds-label">Their sounds</span>${sounds.map((g) => `<button type="button" data-prod-sound="${esc(g.slug)}">${esc(g.select)}</button>`).join('')}</nav>` : ''}
     </div>
   </article>`;
 }
@@ -28106,8 +28566,8 @@ function producersSectionHtml() {
   const list = pagesDoc && Array.isArray(pagesDoc.producers) ? pagesDoc.producers : [];
   if (!list.length) return '';
   return `
-    <div class="rec-sechead reveal" id="rec-producers"><span class="no">02 / The Producers</span><h2>The hands behind <em>the sound.</em></h2><p>Before the first verse, before the choir comes in, before the room starts moving — somebody has to build the sound. Meet the producers holding down 16:3 Faith Records.</p></div>
-    <div class="rec-prods">${list.map(producerCardHtml).join('')}</div>`;
+    <div class="rec-sechead rec-giant-head reveal" id="rec-producers"><span class="no">04 / The Producers</span><h2 class="rec-giant">THE<br>PRODUCERS<span class="gold">.</span></h2><p class="rec-pressplay">The hands behind the sound.</p><p>Before the first verse, before the choir comes in, before the room starts moving — somebody has to build the sound. Meet the producers holding down 16:3 Faith Records.</p></div>
+    <div class="rec-prods2">${list.map(producerCardHtml).join('')}</div>`;
 }
 
 function wireProducers(root) {
@@ -28132,9 +28592,6 @@ function wireProducers(root) {
     more.hidden = open;
     card.classList.toggle('open', !open);
     if (!open) card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-  }));
-  root.querySelectorAll('[data-prod-sound]').forEach((btn) => btn.addEventListener('click', () => {
-    location.hash = '#/records/sound/' + btn.dataset.prodSound;
   }));
   root.querySelectorAll('[data-pbd-go]').forEach((el) => el.addEventListener('click', () => {
     location.hash = el.dataset.pbdGo;
@@ -28885,102 +29342,6 @@ function flagshipOf(page) {
   return null;
 }
 
-/* ================= SOUND VIEWS (genre-first) =================
-   One view for every populated sound, keyed on GENRES. Membership
-   is soundActs(g) — the exact list the grid chip counts — so chip
-   count, view header count and rendered cards agree by
-   construction. Cards are the railcard anatomy (the founder's
-   two-up pattern) extended with the flagship play chip where a
-   master is live; an act with no live master shows the honest
-   not-yet state and still opens its page. Secondary members
-   (SOUND_SECONDARY) render in the "Also in this sound" rail. */
-function soundArtistCardHtml(page) {
-  const flag = flagshipOf(page);
-  return `
-  <article class="rec-railcard rec-scard-artist${frameClass(page)}" data-artist-page="${esc(page.slug)}"${livingHookOf(page)} role="link" tabindex="0" aria-label="Open ${esc(page.name)} — their page">
-    <img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)} onerror="this.remove()">
-    <div><b>${esc(page.name)}</b><span>${esc(page.catalog)}</span>
-    ${flag
-      ? `<button type="button" class="rec-playbtn rec-scard-play" data-play-src="${esc(flag.src)}" data-play-title="${esc(flag.title)}" data-play-sub="${esc(flag.sub)}">▶ Play — &ldquo;${esc(flag.title)}&rdquo;</button>`
-      : `<span class="rec-notplay"><span class="dot"></span>Not yet playable</span>`}
-    </div>
-  </article>`;
-}
-
-function soundPageHtml(g) {
-  const all = soundActs(g).map((s) => pagesDoc.artists.find((a) => a.slug === s)).filter(Boolean);
-  const motionOn = livingPrefOn();
-  const sec = new Set(secondaryOf(g));
-  const main = all.filter((a) => !sec.has(a.slug));
-  const cross = all.filter((a) => sec.has(a.slug));
-  return `
-    <button type="button" class="rec-back" data-back>← The Label</button>
-    <section class="rec-gview-head reveal" aria-label="${esc(g.n)}">
-      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
-      <h1>${esc(g.n)}</h1>
-      <p class="rec-gview-tag">${esc(g.tag || g.mini)}</p>
-      <p class="rec-gview-count">${all.length} artist${all.length === 1 ? '' : 's'} carry this sound</p>
-      <p class="rec-livingctl"><button type="button" class="rec-living-toggle" data-living-toggle aria-pressed="${motionOn ? 'true' : 'false'}">ARTIST MOTION · ${motionOn ? 'ON' : 'OFF'}</button></p>
-    </section>
-    <div class="rec-rail rec-sview-grid" data-living-scope="hub" data-living-gate="${livingGateState()}" data-living-counts="${livingInitialCounts(main)}">${main.map(soundArtistCardHtml).join('')}</div>
-    ${cross.length ? `<p class="rec-grail-head">Also in this sound</p>
-    <div class="rec-rail" data-living-scope="hub" data-living-gate="${livingGateState()}" data-living-counts="${livingInitialCounts(cross)}">${cross.map(soundArtistCardHtml).join('')}</div>` : ''}
-    <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')}</span></footer>`;
-}
-
-function renderSoundPage(root, { player } = {}, g) {
-  document.title = g.n + ' — The Label — 163 Faith';
-  root.classList.add('rec');
-  root.innerHTML = soundPageHtml(g);
-  const back = root.querySelector('[data-back]');
-  if (back) back.addEventListener('click', () => {
-    try { sessionStorage.setItem('rec-scroll', 'rec-sound'); } catch { /* private mode */ }
-    location.hash = '#/records';
-  });
-  root.querySelectorAll('[data-artist-page]').forEach((el) => {
-    const go = () => {
-      try { sessionStorage.setItem('rec-from-genre', g.slug); } catch { /* private mode */ }
-      location.hash = '#/records/' + el.dataset.artistPage;
-    };
-    el.addEventListener('click', (e) => {
-      if (e.target.closest('[data-play-src]')) return;
-      go();
-    });
-    if (el.getAttribute('role') === 'link') el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
-    });
-  });
-  root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
-    if (!player) return;
-    /* NOW-PLAYING STAGE: the card that owns this button names the
-       artist (data-artist-page) -- the page record supplies the
-       portrait + cinematic, its flagship release the still. This
-       handler previously dropped even `video`; it now forwards the
-       full stage set (a flagship with a music video still takes
-       the video engine via the row's own data, unchanged). */
-    const scCard = btn.closest('[data-artist-page]');
-    const scPage = scCard && pagesDoc ? pagesDoc.artists.find((a) => a.slug === scCard.dataset.artistPage) : null;
-    const scRel = scPage ? (scPage.releases || []).find((r) => r.play && r.play.src === btn.dataset.playSrc) : null;
-    const scCine = cineOfPage(scPage);
-    player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: scRel ? (scRel.art || null) : null, artistArt: scPage ? (scPage.portrait || null) : null, cine: scCine.cine, cineFocus: scCine.cineFocus, video: videoOfSrc(btn.dataset.playSrc) || btn.dataset.playVideo || null });
-  }));
-  if (window.FaithMotion) window.FaithMotion.armReveals(root);
-  wireLivingCards(root);
-  window.__records = {
-    ready: true,
-    view: 'sound:' + g.slug,
-    pages: pagesDoc ? pagesDoc.artists.length : 0,
-    acts: ACTS.length,
-    releases: RELEASES.length,
-    genres: GENRES.length,
-  };
-}
-
-
-
-
-
-
 /* ================= A–Z INDEX (the secondary find path) =================
    Every act, one tap away, at text weight: name + catalog +
    primary sound — no portraits, no cards, so the page costs the
@@ -29028,7 +29389,7 @@ function renderArtistsIndex(root, { player } = {}) {
   });
   wirePageNav(root);
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
-  window.__records = { ready: true, view: 'artists', pages: pagesDoc ? pagesDoc.artists.length : 0, acts: ACTS.length, releases: RELEASES.length, genres: GENRES.length };
+  window.__records = { ready: true, view: 'artists', pages: pagesDoc ? pagesDoc.artists.length : 0, acts: ACTS.length, releases: RELEASES.length };
 }
 
 
@@ -29041,7 +29402,7 @@ function renderArtistsIndex(root, { player } = {}) {
 function artistSearchHtml() {
   return `
   <div class="rec-search reveal" id="rec-search">
-    <label class="rec-search-label" for="rec-search-input">Find an artist</label>
+    <label class="rec-search-label" for="rec-search-input">Search the label</label>
     <input id="rec-search-input" type="text" maxlength="60" placeholder="Type a name — Miriam, Gideon, Of The Heavens…" aria-label="Find an artist by name" autocomplete="off">
     <div class="rec-search-results" id="rec-search-results" aria-live="polite"></div>
   </div>`;
@@ -29065,16 +29426,6 @@ function wireArtistSearch(root) {
   });
 }
 
-function wireGenreNav(root) {
-  root.querySelectorAll('[data-genre-page]').forEach((el) => {
-    el.addEventListener('click', () => { location.hash = '#/records/genre/' + el.dataset.genrePage; });
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#/records/genre/' + el.dataset.genrePage; }
-    });
-  });
-}
-
-
 /* ================= RENDER + WIRING ================= */
 
 export async function render(root, { player } = {}) {
@@ -29090,31 +29441,6 @@ export async function render(root, { player } = {}) {
   const album = slug ? ALBUMS.find((a) => a.slug === slug) : null;
   if (album) { renderAlbumPage(root, { player }, album); return; }
   pagesDoc = await loadArtistPages();
-  /* Sound views — #/records/sound/<genre-slug>. The 'sound'
-     segment is a reserved namespace of its own, checked before the
-     artist lookup like the others; membership is soundActs(), so
-     an unpopulated sound never opens a view — it falls through to
-     the hub, where its card keeps the select + detail behavior. */
-  if (slug === 'sound' && sub) {
-    const g = GENRES.find((x) => x.slug === sub);
-    if (g && soundActs(g).length) { renderSoundPage(root, { player }, g); return; }
-  }
-  /* Genre browse — #/records/genre/<genre-slug>. The literal
-     'genre' segment is a reserved namespace of its own: it is
-     checked before the artist lookup (the same reason albums win
-     above), so no artist slug can shadow a shelf and no shelf can
-     shadow an artist. An unknown shelf falls through to the hub. */
-  if (slug === 'genre' && sub) {
-    const family = SOUND_FAMILIES.find((f) => f.slug === sub);
-    if (family) {
-      soundFamilyFilter = family.slug;
-      soundSectionPending = true;
-      try { sessionStorage.setItem('rec-sound-return', String(GENRES.findIndex((g) => g.slug === family.sounds[0]))); } catch { /* private mode */ }
-      history.replaceState(null, '', '#/records');
-      await renderHub(root, { player });
-      return;
-    }
-  }
   /* The A–Z index — #/records/artists. A reserved segment like
      the others; no artist carries the slug. */
   if (slug === 'artists' && !sub) { renderArtistsIndex(root, { player }); return; }
@@ -29134,29 +29460,30 @@ async function renderHub(root, { player } = {}) {
   root.innerHTML = `
     <p class="rec-kicker"><span>The Label</span><span class="hair"></span><span class="tag">163FR Catalog</span></p>
     <nav class="rec-subnav" aria-label="On this page">
-      <button type="button" data-scrollto="rec-sound">Find Your Sound</button>
-      <button type="button" data-scrollto="rec-new">New Releases</button>
-      <button type="button" data-scrollto="rec-releases">The Albums</button>
+      <button type="button" data-scrollto="rec-roster">The Roster</button>
+      <button type="button" data-scrollto="rec-bysound">By Sound</button>
+      <button type="button" data-scrollto="rec-albums">All Releases</button>
       ${producersNavHtml()}
-      <button type="button" data-scrollto="rec-story">The Story</button>
-      <button type="button" data-scrollto="rec-submit">Introduce Yourself</button>
       <button type="button" data-artists-index>A–Z Index ↗</button>
     </nav>
     ${heroHtml()}
+    ${premiereHtml()}
+    ${starDividerHtml()}
     ${founderBlockHtml()}
+    ${starDividerHtml()}
+    ${aotmHtml()}
+    ${starDividerHtml()}
+    ${houseWordsHtml()}
     ${featuredHtml(ACTS.find(a => a.featured))}
-      ${artistSearchHtml()}
-    <div class="rec-sechead reveal" id="rec-sound"><h2>Find your <em>sound.</em></h2></div>
-    ${soundHtml()}
-    <div class="rec-sechead reveal" id="rec-new"><h2>New <em>releases.</em></h2><p>The newest music in the house — fresh first, sorted by sound. Every album carries its remix in the same card.</p></div>
-    ${newReleasesHtml()}
-    <div class="rec-sechead reveal" id="rec-releases"><span class="no">01 / The Albums</span><h2>The <em>albums.</em></h2><p>One card per artist, filed by sound — full albums and albums still in the studio, together. Tap an artist to open their page: the Original and The Remix live there, every song in order, ready to play.</p></div>
-    ${albumCardsHtml()}
+    ${rosterHtml()}
+    ${bySoundHtml()}
     ${producersSectionHtml()}
+    <div class="rec-sechead rec-giant-head reveal" id="rec-albums"><span class="no">05 / All Releases</span><h2 class="rec-giant">ALL <span class="gold">RELEASES.</span></h2><p class="rec-pressplay">Press play \u2014 or open the album.</p><p>Every album in the house, filed by sound \u2014 full albums and albums still in the studio, together. The newest carry the NEW tag, right inside their row.</p></div>
+    ${albumCardsHtml()}
       ${breakHtml()}
-    <div class="rec-sechead reveal" id="rec-story"><span class="no">03 / The Story</span><h2>Why a <em>label?</em></h2></div>
+    <div class="rec-sechead reveal" id="rec-story"><span class="no">06 / The Story</span><h2>Why a <em>label?</em></h2></div>
     ${storyHtml()}
-    <div class="rec-sechead reveal" id="rec-submit"><span class="no">04 / The Open Call</span><h2>The <em>open call.</em></h2></div>
+    <div class="rec-sechead reveal" id="rec-submit"><span class="no">07 / The Open Call</span><h2>The <em>open call.</em></h2></div>
     ${submitHtml()}
     <div class="rec-chant" aria-hidden="true"><div class="rec-chant-track"><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span><span>Don&rsquo;t shrink your sound <i>✦</i> </span></div></div>
     <footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' · ')} — ${esc(anthem.title)} (${esc(anthem.catalog)})</span></footer>`;
@@ -29174,10 +29501,8 @@ async function renderHub(root, { player } = {}) {
   wirePageNav(root);
   wireArtistSearch(root);
   wireAlbumNav(root);
-  wireNewReleases(root, player);
   wireWall(root);
   wireProducers(root);
-  wireGenreNav(root);
    /* R-2: wire the hub card's play control (same house-player call as the artist page). */
    root.querySelectorAll('[data-play-src]').forEach((btn) => btn.addEventListener('click', () => {
         if (!player) return;
@@ -29189,130 +29514,6 @@ async function renderHub(root, { player } = {}) {
         const hubStage = hubRel ? stageOfName(hubRel.artistName) : { artistArt: null, cine: null, cineFocus: null };
         player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: hubRel ? (hubRel.art || null) : null, artistArt: hubStage.artistArt, cine: hubStage.cine, cineFocus: hubStage.cineFocus, video: videoOfSrc(btn.dataset.playSrc) || btn.dataset.playVideo || null });
    }));
-
-  /* The sounds door — upgraded 2026-12-10 to the image grid. The
-     landed door's core behavior is unchanged: select a sound, read
-     its vision in the detail panel, pitch it straight into the
-     introduction form with the lane already chosen. The grid adds:
-     a card for a sound with a roster shelf deep-links to that
-     shelf's genre view (the genre-cards route — until that packet
-     lands, the router's unknown-slug fall-through returns the hub,
-     no dead end); an open-lane card selects + scrolls to the
-     detail panel where the pitch lives. Returning from a shelf
-     view re-selects the sound via a spent-on-use marker. */
-  let selectedGenre = 0;
-  const grid = root.querySelector('#rec-genre-grid');
-  const moreList = root.querySelector('#rec-genre-more');
-  const detail = root.querySelector('#rec-genre-detail');
-  const dTitle = root.querySelector('#rec-genre-detail-title');
-  const dCopy = root.querySelector('#rec-genre-detail-copy');
-  const dIndex = root.querySelector('#rec-genre-detail-index');
-  function selectGenre(i) {
-    selectedGenre = i;
-    const g = GENRES[i];
-    if (grid) grid.querySelectorAll('[data-genre-card]').forEach((b) => b.setAttribute('aria-pressed', String(i === +b.dataset.genreCard)));
-    if (moreList) moreList.querySelectorAll('.rec-sound-row').forEach((b) => b.setAttribute('aria-pressed', String(i === +b.dataset.genre)));
-    if (dTitle) dTitle.textContent = g.n;
-    if (dCopy) dCopy.textContent = g.description;
-    if (dIndex) dIndex.textContent = 'SOUND ' + String(i + 1).padStart(2, '0') + ' / ' + GENRES.length;
-    if (detail) detail.style.borderLeftColor = g.accent;
-  }
-  if (grid) grid.querySelectorAll('[data-genre-card]').forEach((b) =>
-    b.addEventListener('click', () => {
-      const i = +b.dataset.genreCard;
-      const g = GENRES[i];
-      selectGenre(i);
-      if (soundActs(g).length) {
-        try { sessionStorage.setItem('rec-sound-return', String(i)); } catch { /* private mode: return lands at hub top */ }
-        location.hash = '#/records/sound/' + g.slug;
-      } else if (detail) {
-        detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-      }
-    }));
-  if (moreList) moreList.querySelectorAll('.rec-sound-row').forEach((b) =>
-    b.addEventListener('click', () => {
-      const i = +b.dataset.genre;
-      const g = GENRES[i];
-      selectGenre(i);
-      if (soundActs(g).length) {
-        try { sessionStorage.setItem('rec-sound-return', String(i)); } catch { /* private mode: return lands at hub top */ }
-        location.hash = '#/records/sound/' + g.slug;
-      } else if (detail) {
-        detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-      }
-    }));
-
-  /* Find your sound — the mood picker (see MOOD_MAP note at the
-     data). Local matcher; pulses + selects + reveals the card.
-     The Ask button opens the real FaithGuide panel (shell-owned
-     #fg-btn) — the one clean hook that exists. */
-  const moodInput = root.querySelector('#rec-mood-input');
-  const moodAnswer = root.querySelector('#rec-mood-answer');
-  function runMood() {
-    const i = matchMood(moodInput ? moodInput.value : '');
-    if (i < 0) {
-      if (moodAnswer) moodAnswer.innerHTML = 'No match in those words \\u2014 try <b>joy</b>, <b>battle</b>, <b>love</b>, <b>late-night peace</b>\\u2026 or tap any sound below.';
-      return;
-    }
-    const g = GENRES[i];
-    selectGenre(i);
-    const acts = soundActs(g);
-    if (moodAnswer) moodAnswer.innerHTML = 'Your sound: <b>' + esc(g.n) + '</b> \\u2014 ' + esc(g.description) + (acts.length ? ' ' + acts.length + ' artist' + (acts.length === 1 ? '' : 's') + ' on the roster carry it.' : ' An open lane \\u2014 the door below is how it gets its first voice.');
-    const card = grid ? grid.querySelector('[data-genre-card="' + i + '"]') : null;
-    if (card) {
-      card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-      if (!reduced) { card.classList.remove('pulse'); void card.offsetWidth; card.classList.add('pulse'); }
-    } else if (detail) {
-      detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-    }
-  }
-  const moodFind = root.querySelector('#rec-mood-find');
-  if (moodFind) moodFind.addEventListener('click', runMood);
-  if (moodInput) moodInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runMood(); } });
-  const moodAsk = root.querySelector('#rec-mood-ask');
-  if (moodAsk) moodAsk.addEventListener('click', () => {
-    const fg = document.querySelector('#fg-btn');
-    if (fg) fg.click();
-  });
-
-  /* Return from a shelf view: re-select the sound the visitor left
-     from and bring the section back into view (spent-on-use). */
-  try {
-    root.querySelectorAll('.rec-family-chip').forEach((b) =>
-    b.addEventListener('click', () => {
-      const slug = b.dataset.family || null;
-      soundFamilyFilter = soundFamilyFilter === slug ? null : slug;
-      const family = SOUND_FAMILIES.find((f) => f.slug === soundFamilyFilter);
-      const first = family ? GENRES.findIndex((g) => g.slug === family.sounds[0]) : 0;
-      try { sessionStorage.setItem('rec-sound-return', String(first)); } catch { /* private mode */ }
-      soundSectionPending = true;
-      renderHub(root, { player });
-    }));
-  if (soundSectionPending) {
-    soundSectionPending = false;
-    const section = root.querySelector('#rec-sound');
-    if (section) section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-  }
-  const back = sessionStorage.getItem('rec-sound-return');
-    if (back !== null) {
-      sessionStorage.removeItem('rec-sound-return');
-      const i = +back;
-      if (GENRES[i]) {
-        selectGenre(i);
-        const sec = root.querySelector('#rec-sound');
-        if (sec) sec.scrollIntoView({ block: 'start' });
-      }
-    }
-  } catch { /* private mode: no restore, hub renders as usual */ }
-  const genreSel = root.querySelector('#recf-genre');
-  const pitch = root.querySelector('#rec-genre-pitch');
-  if (pitch) pitch.addEventListener('click', () => {
-    if (genreSel) genreSel.value = GENRES[selectedGenre].select;
-    const target = root.querySelector('#rec-submit');
-    if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    const status = root.querySelector('#rec-form-status');
-    if (status) status.textContent = 'Your sound is set to ' + GENRES[selectedGenre].select + ' — now tell us who you are.';
-  });
 
   /* Submissions — the landed mechanism, honestly labeled: the form
      prepares a mailto to hello@163faith.com in the visitor's own
@@ -29375,14 +29576,13 @@ async function renderHub(root, { player } = {}) {
 
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   wireLivingCards(root);
+  wireArmy(root);
+  wireInterior(root, player);
   window.__records = {
     ready: true,
     view: 'hub',
     pages: pagesDoc ? pagesDoc.artists.length : 0,
     acts: ACTS.length,
     releases: RELEASES.length,
-    genres: GENRES.length,
-    browse: SOUND_FAMILIES.length,
-    soundGrid: { cards: SOUND_GRID_COUNT, counts: GENRES.slice(0, SOUND_GRID_COUNT).map((g) => soundActs(g).length) },
   };
 }
