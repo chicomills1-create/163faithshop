@@ -8,6 +8,25 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia'>16:3</text></svg>">
 <link rel="stylesheet" href="assets/css/shell.css">
 <link rel="stylesheet" href="assets/css/store-links.css?v=2026-12-22-1">
+<style>
+/* SPA SPEED P5 (2026-12-23): the branded instant frame. #hub-root used
+   to ship EMPTY, so first paint was a black screen until the whole boot
+   chain (CSS -> shell.js -> stamp -> hub module -> render) completed.
+   This static skeleton sits inside #hub-root from the first HTML paint
+   — inline, so it needs no stylesheet at all — and the first hub render
+   replaces it (navigate() swaps #hub-root's children). Gold on black,
+   in the house credit order: the Word (Jesus) -> Pastor Jeremy "Chico"
+   Mills -> the artists -> 16:3 FAITH. */
+body{background:#050505}
+.boot-skel{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 20px;gap:10px}
+.boot-skel-verse{font-family:Georgia,'Times New Roman',serif;font-size:clamp(17px,4.6vw,22px);line-height:1.45;color:#efe9dc;max-width:520px;margin:0}
+.boot-skel-ref{color:#d4af37;letter-spacing:.34em;font-size:11px;margin:0}
+.boot-skel-who{color:#a89f8d;letter-spacing:.22em;font-size:11px;text-transform:uppercase;margin:16px 0 0;line-height:1.9}
+.boot-skel-mark{font-family:Georgia,'Times New Roman',serif;font-size:clamp(44px,13vw,72px);color:#efe9dc;line-height:1;margin-top:2px;animation:bootPulse 1.6s ease-in-out infinite}
+.boot-skel-mark b{color:#d4af37;font-weight:700}
+@keyframes bootPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.boot-skel-mark{animation:none}}
+</style>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#050505">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
@@ -156,7 +175,15 @@
 </section>
 
 <!-- ===== HUB ROOT — only this region is replaced on a hub switch ===== -->
-<main id="hub-root" tabindex="-1" aria-live="polite"></main>
+<main id="hub-root" tabindex="-1" aria-live="polite">
+  <!-- SPA SPEED P5: branded instant frame — replaced by the first hub render. -->
+  <div class="boot-skel" aria-hidden="true">
+    <p class="boot-skel-verse">&ldquo;Commit thy works unto the LORD, and thy thoughts shall be established.&rdquo;</p>
+    <p class="boot-skel-ref">PROVERBS 16:3</p>
+    <p class="boot-skel-who">Pastor Jeremy &ldquo;Chico&rdquo; Mills<br>The artists of 16:3 Faith Records</p>
+    <div class="boot-skel-mark">16:3 <b>FAITH</b></div>
+  </div>
+</main>
 
 <!-- ===== PERSISTENT PLAYER — mounted once, OUTSIDE the hub root.
      Hub switches never touch this node, so playback never interrupts (§4 gate).
@@ -362,7 +389,7 @@
   </div>
 </div>
 
-<script type="module" src="assets/js/shell.js?v=2026-12-22-bartholomew-net"></script>
+<script type="module" src="assets/js/shell.js?v=2026-12-23-spaspeed"></script>
 <script type="module" src="assets/js/store-links.js?v=2026-12-22-1"></script>
 <script>
 if ('serviceWorker' in navigator) {

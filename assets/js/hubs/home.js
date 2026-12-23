@@ -543,7 +543,7 @@ export function render(root, { navigate }) {
     <div class="hm-atmo" aria-hidden="true"></div>
     <div class="${REDUCED ? '' : 'motion'}">
     <a class="kf-hero gold-frame" data-kf-hero href="#/records" aria-label="16:3 Faith Records — the label. New: Every Instrument in the House, by Titus Oyelaran. Open the label.">
-      <img class="kf-img" src="https://storage.googleapis.com/faith-films/assets/img/home/hero-label-phone.webp" srcset="https://storage.googleapis.com/faith-films/assets/img/home/hero-label-phone.webp 1560w, https://storage.googleapis.com/faith-films/assets/img/home/hero-label-wide.webp 2560w" sizes="100vw" alt="Four 16:3 Faith Records artists in gold light — Gideon Vale with his violin, Rebekah Acheampong, Miriam Shiloh in worship, Titus Oyelaran singing into a raised microphone" fetchpriority="high">
+      <img class="kf-img" src="https://storage.googleapis.com/faith-films/assets/img/home/hero-label-phone.webp" srcset="https://storage.googleapis.com/faith-films/assets/img/home/hero-label-phone-1170.webp 1170w, https://storage.googleapis.com/faith-films/assets/img/home/hero-label-phone.webp 1560w, https://storage.googleapis.com/faith-films/assets/img/home/hero-label-wide.webp 2560w" sizes="100vw" alt="Four 16:3 Faith Records artists in gold light — Gideon Vale with his violin, Rebekah Acheampong, Miriam Shiloh in worship, Titus Oyelaran singing into a raised microphone" fetchpriority="high">
       <span class="glow-sweep" aria-hidden="true"></span>
       <span class="kf-glow" aria-hidden="true"></span>
       <span class="kf-shade"></span>

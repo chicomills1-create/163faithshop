@@ -2048,6 +2048,60 @@ async function loadHub(name) {
   return loaded.get(name).module;
 }
 
+/* ---------- HUB PREFETCH (SPA SPEED P1, 2026-12-23) ----------
+   Route changes used to pay the full module download + parse at tap
+   time: navigate() awaits loadHub() before it may swap the view, and
+   nothing anywhere warmed a module early. Now, once the first render
+   lands, an idle sweep warms the hub modules — records and films first
+   (the two heaviest doors), then the rest of HUB_ORDER, people, pastor
+   and home — through the SAME loadHub() the tap uses, so the `loaded`
+   map dedupes and a later tap reuses the parsed module; the import is
+   never fetched twice. A pointerdown / hover on any [data-nav] link
+   warms that link's hub immediately, ahead of the click. The idle
+   sweep spends nothing on a constrained link: Save-Data or a 2g-class
+   effectiveType — the same gate the Player's preload reads — skips it
+   (intent warming still answers an actual touch). Fail-soft: a failed
+   warm is swallowed; the tap path retries through loadHub as before. */
+const Prefetch = {
+  armed: false,
+  warming: new Set(),
+  constrained() {
+    const conn = (typeof navigator !== 'undefined' && navigator.connection) || null;
+    return !!(conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g'));
+  },
+  warm(name) {
+    if (name === 'listen') name = 'records';
+    if (!name || loaded.has(name) || this.warming.has(name)) return;
+    this.warming.add(name);
+    loadHub(name).catch(() => { /* best-effort: the real tap retries */ })
+      .finally(() => this.warming.delete(name));
+  },
+  schedule(fn) {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(fn, { timeout: 5000 });
+    else setTimeout(fn, 1500);
+  },
+  arm() {
+    if (this.armed) return;
+    this.armed = true;
+    const intent = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('[data-nav]') : null;
+      if (a) this.warm(a.dataset.nav);
+    };
+    document.addEventListener('pointerdown', intent, { passive: true });
+    document.addEventListener('mouseover', intent);
+    if (this.constrained()) return; /* metered link: no idle sweep */
+    const queue = [...new Set(['records', 'films', ...HUB_ORDER, 'people', 'pastor', 'home'])];
+    let i = 0;
+    const step = () => {
+      if (i >= queue.length) return;
+      this.warm(queue[i]);
+      i += 1;
+      if (i < queue.length) this.schedule(step);
+    };
+    this.schedule(step);
+  },
+};
+
 let currentHub = null;
 
 /* ---------- PAGE-TURN SHELL (founder directive 2026-11-23 19:12 MST:
@@ -2164,6 +2218,7 @@ async function navigate(name) {
     requestAnimationFrame(() => window.FaithMotion.armReveals(view));
   }
   currentHub = name;
+  if (from === null) Prefetch.arm(); /* SPA SPEED P1: first render landed — start warming the other doors */
   setActiveNav(name);
   root.focus({ preventScroll: true });
   window.scrollTo(0, 0);

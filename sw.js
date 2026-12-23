@@ -11,7 +11,15 @@
 // makes code propagate on the next load regardless of stamp discipline;
 // the cache remains only as the offline fallback. The VERSION bump purges
 // every v2 cache entry on activate.
-const VERSION = 'faith-shell-v3';
+// SPA SPEED P2 (2026-12-23, v4): code requested under a ?v=<build stamp>
+// URL is CACHE-FIRST. The stamp IS the version — bytes under a stamped
+// URL can never change, so serving them from cache is safe, and a deploy
+// still reaches phones on the very next load: the new stamp mints new
+// URLs, which miss the cache and fetch fresh (the cache-cure guarantee,
+// re-proven by the packet harness). Unstamped code keeps the v3
+// network-first rule, and navigations stay network-first. The VERSION
+// bump purges every v3 cache entry on activate.
+const VERSION = 'faith-shell-v4';
 const SHELL = [
   '/',
   '/index.html',
@@ -56,9 +64,25 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (/\.(?:css|js)$/.test(url.pathname)) {
-    // App code: network-first. Fresh bytes win whenever the phone is
-    // online; the cached copy is only the offline fallback, and a
-    // successful fetch refreshes it for that fallback.
+    if (url.searchParams.has('v')) {
+      // Stamped app code: cache-first (see the v4 note above). A cache
+      // miss fetches and stores; a network failure on a miss has no
+      // fallback to give, so the request fails honestly.
+      event.respondWith(
+        caches.match(req).then((hit) => {
+          if (hit) return hit;
+          return fetch(req).then((res) => {
+            const copy = res.clone();
+            caches.open(VERSION).then((cache) => cache.put(req, copy));
+            return res;
+          });
+        })
+      );
+      return;
+    }
+    // Unstamped app code: network-first. Fresh bytes win whenever the
+    // phone is online; the cached copy is only the offline fallback, and
+    // a successful fetch refreshes it for that fallback.
     event.respondWith(
       fetch(req)
         .then((res) => {

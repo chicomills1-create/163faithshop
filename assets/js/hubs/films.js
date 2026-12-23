@@ -74,6 +74,7 @@ function ensureStyle() {
   .fl-title{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-weight:400;font-size:clamp(46px,9vw,86px);line-height:1.02;margin:12px 0 8px;color:#fff;text-shadow:0 0 18px rgba(255,217,100,.35),0 0 46px rgba(212,167,44,.25)}
   .fl-title em{color:var(--gold,#d4a72c);font-style:normal}
   .fl-tag{color:var(--gold,#d4a72c);letter-spacing:.22em;font-size:clamp(14px,2.4vw,19px);margin:0;opacity:.92}
+  .fl-loading{text-align:center;color:var(--gold,#d4a72c);letter-spacing:.22em;font-size:clamp(13px,2.2vw,16px);text-transform:uppercase;margin:34px 0 10px;animation:fl-mq-in 2.4s ease-out 1}
   .fl-marquee-one{font-family:'Anton',Impact,Haettenschweiler,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;font-size:clamp(26px,6.4vw,52px);line-height:1.04;margin:14px 0 2px;color:#fff;text-shadow:0 0 16px rgba(255,217,100,.3),0 0 40px rgba(212,167,44,.22)}
   .fl-marquee-one span{display:block}
   .fl-marquee-one span:last-child{color:var(--gold,#d4a72c)}
@@ -645,14 +646,55 @@ function renderFilm(f) {
 }
 
 /* ---------- entry ---------- */
-export async function render(root) {
-  ensureStyle();
-  rootEl = root;
-  if (!catalog) {
-    try { catalog = await (await fetch(DATA_URL)).json(); }
-    catch { catalog = { films: [] }; }
+/* SPA SPEED P6 (2026-12-23): paint before data. render() used to await
+   the films.json fetch before painting anything, so a Films tap sat on
+   the previous hub for the whole round trip. Now the hub frame — the
+   marquee, which is data-free — paints in the same tick as the tap,
+   and the catalog fill replaces it when films.json lands (the pattern
+   pray and community already use). A fill only ever paints into the
+   view it was started for: navigate() hands every hub its own
+   container inside #hub-root, so a late fill after a hub switch lands
+   in a detached node and can never appear over the hub the visitor is
+   on; the rootEl guard below is the second lock. Film deep links hold
+   the frame until the catalog resolves their slug — the page paints
+   whole, never half. A failed fetch resolves to the empty catalog,
+   exactly the pre-cure failure shape. */
+let catalogPromise = null;
+function loadCatalog() {
+  if (catalog) return Promise.resolve(catalog);
+  if (!catalogPromise) {
+    catalogPromise = fetch(DATA_URL)
+      .then((r) => r.json())
+      .then((j) => { catalog = j; return catalog; })
+      .catch(() => { catalog = { films: [] }; return catalog; });
   }
+  return catalogPromise;
+}
+
+function paintFrame(root) {
+  root.innerHTML = `<div class="fl-wrap">
+    <header class="fl-marquee">
+      <div class="fl-bulbs" aria-hidden="true"></div>
+      <div class="fl-mark">16:3 Faith</div>
+      <h1 class="fl-title">16:3 FAITH<em> FILMS</em></h1>
+      <p class="fl-tag">STORIES FOR THE GLORY OF GOD.</p>
+      <p class="fl-marquee-one"><span>WE LEAVE THE 99.</span><span>WE GO GET THE 1.</span></p>
+      <div class="fl-bulbs" aria-hidden="true"></div>
+    </header>
+    <p class="fl-loading" role="status">The house lights are dimming — the films are loading…</p>
+  </div>`;
+}
+
+function paint() {
   const m = window.location.hash.match(/^#\/films\/([a-z0-9-]+)/);
   const f = m ? bySlug(m[1]) : null;
   if (f) renderFilm(f); else renderHub();
+}
+
+export function render(root) {
+  ensureStyle();
+  rootEl = root;
+  if (catalog) { paint(); return; }
+  paintFrame(root);
+  loadCatalog().then(() => { if (rootEl === root) paint(); });
 }
