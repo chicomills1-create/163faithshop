@@ -196,6 +196,10 @@ function ensureStyle() {
   .fl-preview-btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold,#d4a72c);color:#14100a;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px;padding:14px 24px;border:none;border-radius:999px;cursor:pointer;box-shadow:0 10px 30px rgba(212,167,44,.35)}
   .fl-preview video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:10px;margin-top:14px}
   .fl-preview-note{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold,#d4a72c);margin:10px 0 0}
+  .fl-feature{margin:18px 0;border:2px solid rgba(212,167,44,.65);border-radius:14px;background:#050403;padding:16px}
+  .fl-feature-btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold,#d4a72c);color:#14100a;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:15px;padding:16px 28px;border:none;border-radius:999px;cursor:pointer;box-shadow:0 10px 30px rgba(212,167,44,.35)}
+  .fl-feature video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:10px;margin-top:14px}
+  .fl-feature-note{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold,#d4a72c);margin:10px 0 0}
   .fl-navcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
   .fl-navcard{display:flex;gap:12px;align-items:center;background:#0d0b06;border:1px solid rgba(212,167,44,.45);border-radius:12px;padding:10px;text-decoration:none;color:inherit}
   .fl-navcard.next{flex-direction:row-reverse;text-align:right}
@@ -423,6 +427,37 @@ function previewHtml(f) {
     <p class="fl-preview-note" data-preview-fallback hidden>The preview could not load — the rest of this page still stands.</p>
   </div>`;
 }
+/* Feature eligibility — the full-film door (feature-streaming packet).
+   An entry lands here ONLY as { seconds: <ffprobe-measured duration> }
+   beside a non-null `feature` URL on that film's own record, and only
+   after the bucket object at that URL has been verified (the freight
+   manifest is the evidence — the same discipline as PREVIEW_VERIFIED).
+   The four entries are armed on the masters ffprobe-verified on disk
+   2026-12-21 (jesus 2310.106s · adam 2369.216s · eve 2267.210s ·
+   mary-magdalene 2335.210s, each the complete scored feature). The
+   landing-day gate re-verifies every bucket object (HEAD 200 + exact
+   Content-Length + metadata MD5 against the manifest) before the
+   commit — an entry whose object does not verify comes out. */
+const FEATURE_VERIFIED = {
+  jesus: { seconds: 2310 },
+  adam: { seconds: 2369 },
+  eve: { seconds: 2267 },
+  'mary-magdalene': { seconds: 2335 },
+};
+function featureHtml(f) {
+  const v = FEATURE_VERIFIED[f.slug];
+  if (!v || f.state === 'playable' || !f.feature) return '';
+  return `<div class="fl-feature" data-feature>
+    <div class="fl-eyebrow">16:3 Faith Films · <b>The Full Film</b></div>
+    <p class="fl-feature-note">The complete film — the whole story, free.</p>
+    <button class="fl-feature-btn" type="button" data-feature-btn aria-label="Watch the full film of ${esc(f.title)}">▶ WATCH THE FULL FILM · ${previewSecondsLabel(v.seconds)}</button>
+    <video controls preload="none" hidden ${f.poster ? `poster="${esc(f.poster)}"` : ''} aria-label="${esc(f.title)} — the full film">
+      <source src="${esc(f.feature)}" type="video/mp4">
+      ${f.captions ? `<track kind="captions" src="${esc(f.captions)}" srclang="en" label="English">` : ''}
+    </video>
+    <p class="fl-feature-note" data-feature-fallback hidden>The film could not load — the rest of this page still stands.</p>
+  </div>`;
+}
 function creditsHtml() {
   /* Closing statement — approved replacement text (ChatGPT theater
      verdict 2026-12-17, Q5). Brand stack: Jesus → Pastor Jeremy
@@ -542,6 +577,7 @@ function renderFilm(f) {
   const prev = films[(i - 1 + films.length) % films.length];
   const next = films[(i + 1) % films.length];
   const playable = f.state === 'playable';
+  const feat = featureHtml(f);
   rootEl.innerHTML = `<div class="fl-film">
     <a class="fl-back" href="#/films">← All 16:3 Faith Films</a>
     <div class="fl-eyebrow">16:3 Faith Presents</div>
@@ -556,9 +592,9 @@ function renderFilm(f) {
       <button class="fl-disc" type="button" data-play aria-label="Watch the film">WATCH<br>THE FILM</button>
     </div>` : `
     <div class="fl-frame"><div class="fl-poster fl-litframe" style="aspect-ratio:2/3">${posterHtml(f)}${stateBadge(f)}</div></div>
-    ${f.state === 'coming' ? stateBarHtml() : ''}
+    ${feat}${f.state === 'coming' && !feat ? stateBarHtml() : ''}
     ${previewHtml(f)}
-    ${f.progress ? `<p class="fl-progress">${esc(f.progress)}</p>` : ''}`}
+    ${!feat && f.progress ? `<p class="fl-progress">${esc(f.progress)}</p>` : ''}`}
     ${sceneArtHtml(f)}
     <p class="fl-logline">${esc(f.logline)}</p>
     ${f.peopleSlug ? `<p><a class="fl-back" href="#/people/${esc(f.peopleSlug)}">Meet ${esc(f.title.split(' — ')[0])} in the People hall →</a></p>` : ''}
@@ -582,6 +618,21 @@ function renderFilm(f) {
       if (played && played.catch) played.catch(() => { pfallback.hidden = false; });
     });
     pvideo.addEventListener('error', () => { pfallback.hidden = false; }, true);
+  }
+  const fv = rootEl.querySelector('[data-feature]');
+  if (fv) {
+    const fbtn = fv.querySelector('[data-feature-btn]');
+    const fvideo = fv.querySelector('video');
+    const ffallback = fv.querySelector('[data-feature-fallback]');
+    fbtn.addEventListener('click', () => {
+      /* Music yields: every other media element on the page pauses. */
+      document.querySelectorAll('audio,video').forEach((m) => { if (m !== fvideo) { try { m.pause(); } catch {} } });
+      fvideo.hidden = false;
+      fbtn.hidden = true;
+      const played = fvideo.play();
+      if (played && played.catch) played.catch(() => { ffallback.hidden = false; });
+    });
+    fvideo.addEventListener('error', () => { ffallback.hidden = false; }, true);
   }
   const frame = rootEl.querySelector('[data-frame]');
   if (frame) {
