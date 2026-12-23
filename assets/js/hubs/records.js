@@ -26362,7 +26362,7 @@ const ALBUM_PRINCIPALS = {
 /* The artist's own albums, in ALBUMS order — an Original and its
    Remix sit adjacent in ALBUMS, so pairs stay together. */
 function principalAlbumsOf(pageSlug) {
-  return ALBUMS.filter((a) => !a.hideFromListings && (ALBUM_PRINCIPALS[a.slug] || []).includes(pageSlug));
+  return ALBUMS.filter((a) => !a.hideFromListings && !hugeIsRemixAlbum(a) && (ALBUM_PRINCIPALS[a.slug] || []).includes(pageSlug));
 }
 
 function artistPageHtml(page) {
@@ -28392,8 +28392,7 @@ function pbdAlbumLine(a) {
   const remix = pbdAlbum(a.slug + '-remix');
   return `<li class="rec-pbd-work rec-pbd-album">
       <img class="rec-pbd-art" src="${esc(a.art)}"${artFocusStyle(a.art)} alt="" loading="lazy">
-      <span class="rec-pbd-workmain"><button type="button" class="rec-pbd-link" data-pbd-go="#/records/${esc(a.slug)}">${esc(a.title)}</button>${remix && !remix.hideFromListings ? '<span class="rec-pbd-chip">Original + The Remix</span>' : ''}</span>
-      ${remix && !remix.hideFromListings ? `<button type="button" class="rec-pbd-remix" data-pbd-go="#/records/${esc(remix.slug)}">The Remix ↗</button>` : ''}
+      <span class="rec-pbd-workmain"><button type="button" class="rec-pbd-link" data-pbd-go="#/records/${esc(a.slug)}">${esc(a.title)}</button></span>
     </li>`;
 }
 function pbdSongLine(r, artistSlug) {
@@ -29410,7 +29409,13 @@ export async function render(root, { player } = {}) {
   const sub = m && m[2];
   /* Reserved release slugs first — an album page wins over the
      artist lookup, so the route holds even if the roster grows. */
-  const album = slug ? ALBUMS.find((a) => a.slug === slug) : null;
+  const albumReq = slug ? ALBUMS.find((a) => a.slug === slug) : null;
+  /* ORIGINALS ONLY (founder law, 2026-12-21): a remix album page is off
+     the surface — its route resolves to the Original album page. The
+     remix data stays banked in ALBUMS, never deleted, never served. */
+  const album = albumReq && hugeIsRemixAlbum(albumReq)
+    ? (ALBUMS.find((a) => a.slug === albumReq.slug.replace(/-remix$/, '')) || null)
+    : albumReq;
   if (album) { renderAlbumPage(root, { player }, album); return; }
   pagesDoc = await loadArtistPages();
   /* The A–Z index — #/records/artists. A reserved segment like
