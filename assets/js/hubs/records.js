@@ -19408,6 +19408,108 @@ const RELEASES = [
  state: 'notyet', src: null,
  note: 'The closer — I am the root and the offspring of David, and the bright and morning star (Revelation 22:16), Ezra the Scribe speaking his passage after the bridge. The song is still being made — it joins this page, playable, the moment its master banks.',
 },
+
+/* AFTER THE BATTLE \u2014 the album (Gideon Vale), landed as one block at the TRUE END of RELEASES, in album order. His second album: what happens when the fighting doesn't end \u2014 standing watch, remaining faithful, returning to God, protecting what's entrusted. COMPLETE at landing: all ten tracks banked 2026-12-22 (main takes, V2 \u2014 Take 2 = main throughout; the V1 alternates stay banked, never landed \u2014 originals only on the surface). Tracks 2 and 6 are the placed debut packets (163FR-076 \u00b7 163FR-077 \u2014 one version only by debut law), wired here to their banked masters; the other eight carry the block 163FR-396\u2013403. Producer: Block Party, locked for the whole album. Guests \u2014 five, credited in the titles: Track 1 ft. Levi Hart \u00b7 Track 3 ft. Jubal Banks \u00b7 Track 4 ft. Titus Oyelaran \u00b7 Track 8 ft. Zola Kingsley \u00b7 Track 9 ft. Jabari Sarpong. Sheet: albums/gideon-vale/FIRING-PACKET-AFTER-THE-BATTLE-WITH-FEATURES.md. */
+{
+ catalog: '163FR-396',
+ title: 'Watch and Pray ft. Levi Hart',
+ artistName: 'Gideon Vale',
+ kind: 'Album \u00b7 "After the Battle" \u00b7 Track 1',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/watch-and-pray-163FR-396.mp3',
+ note: 'The watch is taken \u2014 after the battle, the first duty is vigilance in the night: watch and pray, that ye enter not into temptation (Matthew 26:41). Levi Hart holds the other end of the wall.',
+},
+{
+ catalog: '163FR-076',
+ title: 'Mighty Man of Valour',
+ artistName: 'Gideon Vale',
+ kind: 'Album \u00b7 "After the Battle" \u00b7 Track 2',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/mighty-man-of-valour-163FR-076.mp3',
+ note: 'The name God called him before the battle \u2014 the identity the aftermath is lived inside: The Lord is with thee, thou mighty man of valour (Judges 6:12).',
+},
+{
+ catalog: '163FR-397',
+ title: 'Steady Hands ft. Jubal Banks',
+ artistName: 'Gideon Vale',
+ kind: 'Album \u00b7 "After the Battle" \u00b7 Track 3',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/steady-hands-163FR-397.mp3',
+ note: 'Hands grow heavy in a long fight \u2014 brothers hold them up until the going down of the sun (Exodus 17:12). Jubal Banks stands at his side, saxophone answering.',
+},
+{
+ catalog: '163FR-398',
+ title: 'Recover All ft. Titus Oyelaran',
+ artistName: 'Gideon Vale',
+ kind: 'Album \u00b7 "After the Battle" \u00b7 Track 4',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/recover-all-163FR-398.mp3',
+ note: 'Ziklag \u2014 everything burned, everything taken: weep, ask, pursue, and without fail recover all (1 Samuel 30:8). Titus Oyelaran rides with him.',
+},
+{
+ catalog: '163FR-399',
+ title: 'He Endured',
+ artistName: 'Gideon Vale',
+ kind: 'Album \u00b7 "After the Battle" \u00b7 Track 5',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/he-endured-163FR-399.mp3',
+ note: 'The valley \u2014 endurance by seeing Him who is invisible (Hebrews 11:27). Sung-led, the resolve rapped once.',
+},
+{
+ catalog: '163FR-077',
+ title: 'Return Unto Me',
+ artistName: 'Gideon Vale',
+ kind: 'Album \u00b7 "After the Battle" \u00b7 Track 6',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/return-unto-me-163FR-077.mp3',
+ note: 'The turning point of the album \u2014 the call home in the middle of the war: I have blotted out thy transgressions; return unto me (Isaiah 44:22).',
+},
+{
+ catalog: '163FR-400',
+ title: 'I Will Not Let Thee Go',
+ artistName: 'Gideon Vale',
+ kind: 'Album \u00b7 "After the Battle" \u00b7 Track 7',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/i-will-not-let-thee-go-163FR-400.mp3',
+ note: 'Clinging at the ford through the night \u2014 I will not let thee go, except thou bless me (Genesis 32:26). Limping if he must, but walking home whole.',
+},
+{
+ catalog: '163FR-401',
+ title: 'I Believe God ft. Zola Kingsley',
+ artistName: 'Gideon Vale',
+ kind: 'Album \u00b7 "After the Battle" \u00b7 Track 8',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/i-believe-god-163FR-401.mp3',
+ note: 'The fourteenth night at sea \u2014 faith spoken out loud: I believe God, that it shall be even as it was told me (Acts 27:25). Zola Kingsley answers.',
+},
+{
+ catalog: '163FR-402',
+ title: 'Faint, Yet Pursuing ft. Jabari Sarpong',
+ artistName: 'Gideon Vale',
+ kind: 'Album \u00b7 "After the Battle" \u00b7 Track 9',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/faint-yet-pursuing-163FR-402.mp3',
+ note: 'His own aftermath \u2014 three hundred men, empty stomachs, faint, yet pursuing (Judges 8:4). Jabari Sarpong runs beside him.',
+},
+{
+ catalog: '163FR-403',
+ title: 'I Will Not Fail Thee',
+ artistName: 'Gideon Vale',
+ kind: 'Album \u00b7 "After the Battle" \u00b7 Track 10',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/i-will-not-fail-thee-163FR-403.mp3',
+ note: 'The closer \u2014 faithfulness grounded in the promise, not the man: I will not fail thee, nor forsake thee (Joshua 1:5).',
+},
 ];
 
 /* ================= ALBUM PAGES =================
@@ -24859,6 +24961,35 @@ const ALBUMS = [
         { name: 'Aurora Gold', tracks: 'All 15 tracks', page: 'aurora-gold', art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp' },
       ],
     }
+,
+  {
+    slug: 'after-the-battle',
+    kindPrefix: 'Album \u00b7 "After the Battle" \u00b7 Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'After the Battle',
+    title: 'After the Battle \u2014 Gideon Vale',
+    docTitle: 'After the Battle \u2014 Gideon Vale \u2014 The Label \u2014 163 Faith',
+    cover: 'https://storage.googleapis.com/faith-films/assets/img/label/after-the-battle-cover.webp',
+    meta: '10 tracks \u00b7 37:18 \u00b7 \u2117 2026 16:3 Faith Records',
+    hubLine: 'Gideon Vale\'s second album \u2014 10 tracks \u00b7 37:18',
+    hubAction: 'Open the album \u2197',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'All ten, in album order \u2014 one tap on a row and the album plays through from that song.',
+    durations: ['3:47', '3:00', '4:05', '3:57', '3:46', '3:16', '3:35', '3:41', '3:56', '4:15'],
+    altDurations: [],
+    about: [
+      'After the Battle is Gideon Vale\'s second album \u2014 what happens when the fighting doesn\'t end: standing watch, remaining faithful, returning to God, and protecting what\'s entrusted. The strings stay aggressive; the subject changes \u2014 from entering the battle to enduring its consequences.',
+      'It opens on the watch \u2014 \u201cWatch and Pray,\u201d with Levi Hart holding the other end of the wall \u2014 and takes the name God called him before the battle, \u201cMighty Man of Valour,\u201d as the identity the aftermath is lived inside. Then the cost of the long fight: \u201cSteady Hands,\u201d held up by brothers until sundown, and Ziklag\'s ashes answered with \u201cRecover All.\u201d',
+      '\u201cHe Endured\u201d walks the valley \u2014 faith by seeing Him who is invisible \u2014 until the album turns on \u201cReturn Unto Me,\u201d God\'s call home set at its exact center. Everything after is what a returned man does with the rest of the war: clinging at the ford, believing God in the storm, pursuing on empty \u2014 \u201cFaint, Yet Pursuing.\u201d',
+      'It closes not with another battle but with the promise the whole record stands on: \u201cI Will Not Fail Thee.\u201d \u2014 \u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs \u2014 Gideon Vale, 16:3 Faith Records \u00b7 Produced by Block Party. Guest appearances \u2014 Levi Hart, Jubal Banks, Titus Oyelaran, Zola Kingsley and Jabari Sarpong. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Gideon Vale', tracks: 'All 10 tracks', page: 'gideon-vale', art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp' },
+    ],
+  },
 ];
 
 /* An album's rows, derived from RELEASES by kind prefix (see the
@@ -25046,6 +25177,8 @@ const ALBUM_RELEASE_META = {
   'vespers': { row: 'pop', familyId: 'vespers', editions: { original: { siteReleasedAt: null } } }, /* UNCONFIRMED: frame lands in the post-flip wave; the serving landing stamps the date — catalog-only until established */
 
   'lauds': { row: 'pop', familyId: 'lauds', editions: { original: { siteReleasedAt: null } } }, /* UNCONFIRMED: frame lands in the post-flip wave; the serving landing stamps the date — catalog-only until established */
+
+  'after-the-battle': { row: 'rap', familyId: 'after-the-battle', editions: { original: { siteReleasedAt: '2026-12-22' } } },
 };
 
 /* The Batch 8 debut singles stood here as DEBUT_SPOTLIGHT rows
@@ -28057,6 +28190,14 @@ const PRODUCER_BREAKDOWN = {
     }
   ,
     { "row": "pop", "artist": "vesper-gold", "albums": ["vespers"], "singles": [] }
+,
+    {
+      "row": "rap",
+      "artist": "gideon-vale",
+      "albums": [
+        "after-the-battle"
+      ]
+    }
 ],
   "mother-hattie": [
     {

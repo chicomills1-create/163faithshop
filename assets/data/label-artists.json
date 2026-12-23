@@ -964,8 +964,8 @@
           "art": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "https://storage.googleapis.com/faith-films/assets/audio/mighty-man-of-valour-163FR-076.mp3"
           }
         },
         {
@@ -976,8 +976,8 @@
           "art": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
           "note": null,
           "play": {
-            "state": "notyet",
-            "src": null
+            "state": "playable",
+            "src": "https://storage.googleapis.com/faith-films/assets/audio/return-unto-me-163FR-077.mp3"
           }
         },
         {
@@ -1063,8 +1063,104 @@
             "state": "playable",
             "src": "https://storage.googleapis.com/faith-films/assets/audio/im-coming-to-war-with-these-strings-163FR-084.mp3"
           }
+        },
+        {
+          "catalog": "163FR-396",
+          "title": "Watch and Pray",
+          "billing": "Gideon Vale",
+          "kind": "Single \u00b7 1 track",
+          "art": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "https://storage.googleapis.com/faith-films/assets/audio/watch-and-pray-163FR-396.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-397",
+          "title": "Steady Hands",
+          "billing": "Gideon Vale",
+          "kind": "Single \u00b7 1 track",
+          "art": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "https://storage.googleapis.com/faith-films/assets/audio/steady-hands-163FR-397.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-398",
+          "title": "Recover All",
+          "billing": "Gideon Vale",
+          "kind": "Single \u00b7 1 track",
+          "art": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "https://storage.googleapis.com/faith-films/assets/audio/recover-all-163FR-398.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-399",
+          "title": "He Endured",
+          "billing": "Gideon Vale",
+          "kind": "Single \u00b7 1 track",
+          "art": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "https://storage.googleapis.com/faith-films/assets/audio/he-endured-163FR-399.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-400",
+          "title": "I Will Not Let Thee Go",
+          "billing": "Gideon Vale",
+          "kind": "Single \u00b7 1 track",
+          "art": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "https://storage.googleapis.com/faith-films/assets/audio/i-will-not-let-thee-go-163FR-400.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-401",
+          "title": "I Believe God",
+          "billing": "Gideon Vale",
+          "kind": "Single \u00b7 1 track",
+          "art": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "https://storage.googleapis.com/faith-films/assets/audio/i-believe-god-163FR-401.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-402",
+          "title": "Faint, Yet Pursuing",
+          "billing": "Gideon Vale",
+          "kind": "Single \u00b7 1 track",
+          "art": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "https://storage.googleapis.com/faith-films/assets/audio/faint-yet-pursuing-163FR-402.mp3"
+          }
+        },
+        {
+          "catalog": "163FR-403",
+          "title": "I Will Not Fail Thee",
+          "billing": "Gideon Vale",
+          "kind": "Single \u00b7 1 track",
+          "art": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
+          "note": null,
+          "play": {
+            "state": "playable",
+            "src": "https://storage.googleapis.com/faith-films/assets/audio/i-will-not-fail-thee-163FR-403.mp3"
+          }
         }
-      ]
+]
     },
     {
       "slug": "caleb-hale",
