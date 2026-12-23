@@ -229,7 +229,7 @@ const ACTS = [
    Films hub premiere block (films.js PREMIERES registry) carries
    the same string and must match it byte-for-byte. */
 const PREMIERE_VIDEO_GIDEON_084 = 'https://storage.googleapis.com/faith-films/gideon-vale-war-with-these-strings-music-video.mp4';
-const PREMIERE_VIDEO_JUNE_194 = 'https://storage.googleapis.com/faith-films/june-abernathy-tell-the-children-music-video.mp4';
+const PREMIERE_VIDEO_JUNE_194 = 'https://storage.googleapis.com/faith-films/june-abernathy-tell-the-children-music-video-recut.mp4';
 const PREMIERE_VIDEO_LEVI_377 = 'https://storage.googleapis.com/faith-films/levi-hart-a-bow-of-steel-music-video.mp4';
 const PREMIERE_VIDEO_MICAH_386 = 'https://storage.googleapis.com/faith-films/micah-sterling-thou-art-there-music-video.mp4';
 
