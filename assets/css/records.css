@@ -212,3 +212,30 @@
 .rec-railcard span{display:block;margin-top:3px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 @media(max-width:480px){.rec-rail{grid-template-columns:repeat(2,1fr)}.rec-railcard img{height:132px}.rec-ap-art{border-radius:14px}}
 
+
+/* ——— PARITY P1 · MOTION & TOUCH (2026-12-22) ——— */
+.rec-card-art{overflow:hidden}
+.rec-card{transition:transform .25s ease,border-color .25s ease}
+.rec-sound-row{transition:transform .25s ease,border-color .25s ease}
+.rec-railcard{transition:transform .25s ease,border-color .25s ease}
+.rec-card-art img{transition:transform .25s ease}
+.rec-card:hover{transform:translateY(-4px);border-color:var(--gold-dim)}
+.rec-card:focus-visible{transform:translateY(-4px);border-color:var(--gold-dim)}
+.rec-sound-row:hover{transform:translateY(-4px);border-color:var(--gold-dim)}
+.rec-sound-row:focus-visible{transform:translateY(-4px);border-color:var(--gold-dim)}
+.rec-railcard:hover{transform:translateY(-4px)}
+.rec-railcard:focus-visible{transform:translateY(-4px)}
+.rec-card:hover .rec-card-art img{transform:scale(1.05)}
+.rec-card:focus-visible .rec-card-art img{transform:scale(1.05)}
+.rec-playbtn{transition:transform .18s ease,background .18s ease;border-radius:12px;letter-spacing:.12em;font-weight:900;text-transform:uppercase;min-height:52px}
+.rec-goldbtn{transition:transform .18s ease,background .18s ease;border-radius:12px;letter-spacing:.12em;font-weight:900;text-transform:uppercase;min-height:52px}
+.rec-btn{transition:transform .18s ease,background .18s ease;border-radius:12px;letter-spacing:.12em;font-weight:900;text-transform:uppercase;min-height:52px}
+.rec-submitbtn{transition:transform .18s ease,background .18s ease;border-radius:12px;letter-spacing:.12em;font-weight:900;text-transform:uppercase;min-height:52px}
+.rec-card:active{transform:translateY(0) scale(.98)}
+.rec-sound-row:active{transform:translateY(0) scale(.98)}
+.rec-railcard:active{transform:translateY(0) scale(.98)}
+.rec-playbtn:active{transform:translateY(0) scale(.98)}
+.rec-goldbtn:active{transform:translateY(0) scale(.98)}
+.rec-btn:active{transform:translateY(0) scale(.98)}
+.rec-submitbtn:active{transform:translateY(0) scale(.98)}
+@media (prefers-reduced-motion:reduce){.rec-card{transition:none}.rec-sound-row{transition:none}.rec-railcard{transition:none}.rec-card-art img{transition:none}.rec-playbtn{transition:none}.rec-goldbtn{transition:none}.rec-btn{transition:none}.rec-submitbtn{transition:none}.rec-card:hover{transform:none}.rec-card:focus-visible{transform:none}.rec-sound-row:hover{transform:none}.rec-sound-row:focus-visible{transform:none}.rec-railcard:hover{transform:none}.rec-railcard:focus-visible{transform:none}.rec-card:active{transform:none}.rec-sound-row:active{transform:none}.rec-railcard:active{transform:none}.rec-playbtn:active{transform:none}.rec-goldbtn:active{transform:none}.rec-btn:active{transform:none}.rec-submitbtn:active{transform:none}.rec-card:hover .rec-card-art img{transform:none}.rec-card:focus-visible .rec-card-art img{transform:none}}

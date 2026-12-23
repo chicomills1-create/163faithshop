@@ -578,3 +578,8 @@ body.player-on #faithguide{bottom:calc(var(--bottombar-h) + env(safe-area-inset-
 #acct-member .acct-name:hover{color:#d4af37}
 #acct-member .acct-initials{cursor:pointer}
 #acct-member .acct-avatar{cursor:pointer}
+
+/* ——— PARITY P1 · MOTION & TOUCH (2026-12-22) ——— */
+.player-controls button{transition:transform .18s ease,background .18s ease}
+.player-controls button:active{transform:translateY(0) scale(.98)}
+@media (prefers-reduced-motion:reduce){.player-controls button{transition:none}.player-controls button:active{transform:none}}
