@@ -866,6 +866,12 @@ const Player = {
     this.repeatMode = this.repeatMode === 'off' ? 'all'
       : this.repeatMode === 'all' ? 'one' : 'off';
     this.syncRepeat();
+    /* SKIP CURE 2026-12-21: a mode change moves the queue-end wrap
+       term in syncTransport() — without this re-sync the Next trio
+       keeps its stale visibility/name (wrap Next never appears when
+       repeat-all is switched on at the last track, and a stale wrap
+       Next stays visible — and dead — under one/off). */
+    this.syncTransport();
     this.emit();
   },
   /* Track-end routing, all engines (REPEAT ADDENDUM): repeat-one
