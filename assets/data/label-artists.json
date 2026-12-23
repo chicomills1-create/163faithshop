@@ -286,7 +286,8 @@
             "state": "playable",
             "src": "https://storage.googleapis.com/faith-films/assets/audio/where-two-agree-miriam-amara.mp3"
           }
-        }
+        },
+        {"catalog": "163FR-002", "title": "More of You", "album": "more-of-you", "billing": "Miriam Shiloh", "kind": "Album · \"More of You\"", "art": "https://storage.googleapis.com/faith-films/assets/img/label/more-of-you-cover.webp", "note": null, "play": {"state": "notyet", "src": null}, "tracks": [{"n": 1, "title": "More of You (He Must Increase)", "album": "more-of-you", "anchor": "John 3:30", "producer": "Mother Hattie"}, {"n": 2, "title": "Yet Not I", "album": "more-of-you", "anchor": "Galatians 2:20", "producer": "Mother Hattie"}, {"n": 3, "title": "Where Two Agree", "album": "more-of-you", "anchor": "Matthew 18:20", "producer": "Mother Hattie", "feature": "Amara Grace"}, {"n": 4, "title": "We Are the Clay", "album": "more-of-you", "anchor": "Isaiah 64:8", "producer": "Mother Hattie"}, {"n": 5, "title": "Always You", "album": "more-of-you", "producer": "Mother Hattie"}, {"n": 6, "title": "Be Still", "album": "more-of-you", "anchor": "Psalm 46:10", "producer": "Mother Hattie", "feature": "Levi Hart"}, {"n": 7, "title": "Lay Down the Bow", "album": "more-of-you", "anchor": "Psalm 46:9", "producer": "Mother Hattie", "feature": "Gideon Vale"}, {"n": 8, "title": "At the Table, At the Altar", "album": "more-of-you", "anchor": "Psalm 23:5", "producer": "Mother Hattie", "feature": "June Abernathy"}, {"n": 9, "title": "Thou Wilt Not Despise", "album": "more-of-you", "anchor": "Psalm 51:17", "producer": "Mother Hattie"}, {"n": 10, "title": "He Is Here", "album": "more-of-you", "anchor": "Psalm 46:5", "producer": "Mother Hattie", "feature": "Of The Heavens"}]}
       ]
     },
     {

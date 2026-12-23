@@ -2250,7 +2250,7 @@ const RELEASES = [
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/miriam-shiloh.webp',
  state: 'playable',
  src: 'https://storage.googleapis.com/faith-films/assets/audio/be-still-163FR-612-v2.mp3',
- note: 'Psalm 46:10 — “Be still, and know that I am God.” Levi Hart at the piano beneath her.',
+ note: 'Psalm 46:10 — “Be still, and know that I am God.” Levi Hart sings the second verse alone, at prayer volume.',
 },
 /* — Track 7 · BANKED 163FR-613, main take (V2) — */
 {
@@ -2294,7 +2294,7 @@ const RELEASES = [
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/miriam-shiloh.webp',
  state: 'playable',
  src: 'https://storage.googleapis.com/faith-films/assets/audio/he-is-here-163FR-616-v2.mp3',
- note: 'The close — Of The Heavens beside her, and the promise kept: He is in the midst (Matthew 18:20).',
+ note: 'The close — Of The Heavens beside her, and the promise kept: \u201cGod is in the midst of her; she shall not be moved\u201d (Psalm 46:5).',
 },
 /* MORE OF YOU — THE REMIX — the companion album (Miriam Shiloh): the ALTERNATE takes only (V1 = remix), same ten songs, same order, under its own kind prefix. Rows carry the songs’ plain titles including their ft. credits; no "(Remix)" row suffixes. The album is COMPLETE: all ten songs are banked here — their dedicated Remix-Open generations (each remix its own create under the Dec 17 Remix-Open Rule, Mother Hattie’s one-breath producer open baked in), banked 2026-12-18 (Faith Music freight), Take 2 the remix keeper on all ten, carrying their pair-carried catalogs (163FR-002 · 163FR-610 · 163FR-611 · 163FR-025 · 163FR-612 · 163FR-613 · 163FR-614 · 163FR-615 · 163FR-616; Track 3 carries no catalog of its own, as on the Original). Miriam’s pair stands complete with the Original: 20 of 20. */
 /* — Track 1 · BANKED 163FR-002, remix keeper (Take 2) — */
@@ -20202,7 +20202,7 @@ const ALBUMS = [
     altDurations: [],
     about: [
       'More of You is Miriam Shiloh\u2019s first album \u2014 ten worship ballads from the roster\u2019s altar-call voice: a soaring mezzo, unhurried, made for the quiet end of the service when the room goes still. Its thesis is her debut\u2019s own sentence \u2014 \u201cHe must increase, but I must decrease\u201d (John 3:30) \u2014 and every song on the record is a room inside it.',
-      'It opens with her placed debut, \u201cMore of You (He Must Increase),\u201d and \u201cYet Not I\u201d answers it \u2014 the exchanged life, Christ living in her. Amara Grace joins her on \u201cWhere Two Agree,\u201d the duet the house first heard on The One, come home to her own record; \u201cWe Are the Clay\u201d rests in the Potter\u2019s hands; and \u201cAlways You\u201d \u2014 her solo devotion from The One \u2014 stands at the record\u2019s heart. Levi Hart sits at the piano for \u201cBe Still\u201d; Gideon Vale lays the bow of his war record down at this altar; June Abernathy \u2014 eighty years at her table \u2014 meets her at the altar; \u201cThou Wilt Not Despise\u201d brings the broken and contrite heart; and Of The Heavens stand beside her for the close: \u201cHe Is Here.\u201d',
+      'It opens with her placed debut, \u201cMore of You (He Must Increase),\u201d and \u201cYet Not I\u201d answers it \u2014 the exchanged life, Christ living in her. Amara Grace joins her on \u201cWhere Two Agree,\u201d the duet the house first heard on The One, come home to her own record; \u201cWe Are the Clay\u201d rests in the Potter\u2019s hands; and \u201cAlways You\u201d \u2014 her solo devotion from The One \u2014 stands at the record\u2019s heart. Levi Hart sings the second verse of \u201cBe Still\u201d; Gideon Vale lays the bow of his war record down at this altar; June Abernathy \u2014 eighty years at her table \u2014 meets her at the altar; \u201cThou Wilt Not Despise\u201d brings the broken and contrite heart; and Of The Heavens stand beside her for the close: \u201cHe Is Here.\u201d',
       'The record is complete \u2014 all ten songs are here, each in its album take. No finished song waited for the rest of the record.',
       '\u201cCommit thy works unto the LORD, and thy thoughts shall be established.\u201d \u2014 Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
     ],
