@@ -298,7 +298,7 @@ const STYLE = `<style>
    layer (their dead space is minimal). Same system as the Listen
    pilot (.lsn-atmo), geared to this hub's own art. */
 .pr-atmo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#050505}
-.pr-atmo::before{content:"";position:absolute;inset:-48px;background:url('assets/img/pray/pray-dawn.webp') center 40%/cover no-repeat;opacity:.2;filter:blur(9px) brightness(.6) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);animation:prAtmoDrift 90s ease-in-out infinite alternate}
+.pr-atmo::before{content:"";position:absolute;inset:-48px;background:url('https://storage.googleapis.com/faith-films/assets/img/pray/pray-dawn.webp') center 40%/cover no-repeat;opacity:.2;filter:blur(9px) brightness(.6) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);animation:prAtmoDrift 90s ease-in-out infinite alternate}
 @keyframes prAtmoDrift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,1%,0)}}
 @media(max-width:768px){.pr-atmo::before{opacity:.08;animation:none}}
 @media(prefers-reduced-motion:reduce){.pr-atmo::before{animation:none}}</style>`;
@@ -732,7 +732,7 @@ function showDoors(root) {
   const c = S.counters;
   mount(root, `
     <div class="pr-atmo" aria-hidden="true"></div>
-    ${window.FaithFilm ? window.FaithFilm.slotHtml({ src: 'assets/video/film-pray.mp4', poster: 'assets/img/pray/pray-dawn.webp', title: 'Leave it on the wall.', note: 'Pray film · the full 105 seconds' }) : ''}
+    ${window.FaithFilm ? window.FaithFilm.slotHtml({ src: 'https://storage.googleapis.com/faith-films/assets/video/film-pray.mp4', poster: 'https://storage.googleapis.com/faith-films/assets/img/pray/pray-dawn.webp', title: 'Leave it on the wall.', note: 'Pray film · the full 105 seconds' }) : ''}
     <div class="pr-topline"><span>16:3 FAITH <b>///</b> THE PRAYER ROOM</span><span class="pr-top-r">EVERYBODY&rsquo;S CARRYING SOMETHING. NOBODY HAS TO CARRY IT ALONE.</span></div>
     <section class="pr-hero reveal">
       <div class="pr-hero-copy">
@@ -746,16 +746,16 @@ function showDoors(root) {
         <div class="pr-hero-foot"><span class="small-line"></span> COME AS YOU ARE. NO PERFECT PEOPLE REQUIRED.</div>
       </div>
       <div class="pr-hero-art">
-        <img class="pr-hero-cover" src="assets/img/pray/pray-hands.webp" alt="Folded hands in prayer resting on an open Bible in golden window light">
+        <img class="pr-hero-cover" src="https://storage.googleapis.com/faith-films/assets/img/pray/pray-hands.webp" alt="Folded hands in prayer resting on an open Bible in golden window light">
         <span class="pr-sticker">PRAY<br>LOUD.</span>
         <span class="pr-art-vol">THE AFTER-HOURS SESSION / 001</span>
       </div>
     </section>
     <div class="pr-tape"><span>✝ &nbsp; THIS IS WHAT FAMILY LOOKS LIKE</span><span>SPEAK REAL. SHOW LOVE. PRAY OFTEN.</span></div>
     <div class="pr-doors reveal">
-      <button class="pr-door" data-door="wall" type="button"><img class="pr-door-art" src="assets/img/pray/pray-candle.webp" alt="" aria-hidden="true" loading="lazy"><span class="pr-door-n">01 / COME IN</span><span class="pr-door-sym">✛</span><strong>THE WALL<span>.</span></strong><small>Read what the family&rsquo;s carrying — <span data-pcount="requests">${c ? c.requests : '…'}</span> requests open now, newest first. Stand with someone today.</small><span class="pr-door-arrow">EXPLORE THE WALL ↗</span></button>
-      <button class="pr-door hl" data-door="request" type="button"><img class="pr-door-art" src="assets/img/pray/pray-hands.webp" alt="" aria-hidden="true" loading="lazy"><span class="pr-door-n">02 / LET IT OUT</span><span class="pr-door-sym">✎</span><strong>LEAVE A PRAYER<span>.</span></strong><small>Public wall or private to the team. You decide where it goes.</small><span class="pr-chip">Members only — sign-in required</span><span class="pr-door-arrow">WRITE YOUR REQUEST ↗</span></button>
-      <button class="pr-door" data-door="lifted" type="button"><img class="pr-door-art" src="assets/img/pray/pray-dawn.webp" alt="" aria-hidden="true" loading="lazy"><span class="pr-door-n">03 / GIVE THANKS</span><span class="pr-door-sym">♥</span><strong>PRAYERS LIFTED<span>.</span></strong><small><span data-pcount="lifted">${c ? c.lifted : '…'}</span> prayers lifted — the requests the family has lifted, and the ones marked answered.</small><span class="pr-door-arrow">SEE WHAT&rsquo;S BEEN LIFTED ↗</span></button>
+      <button class="pr-door" data-door="wall" type="button"><img class="pr-door-art" src="https://storage.googleapis.com/faith-films/assets/img/pray/pray-candle.webp" alt="" aria-hidden="true" loading="lazy"><span class="pr-door-n">01 / COME IN</span><span class="pr-door-sym">✛</span><strong>THE WALL<span>.</span></strong><small>Read what the family&rsquo;s carrying — <span data-pcount="requests">${c ? c.requests : '…'}</span> requests open now, newest first. Stand with someone today.</small><span class="pr-door-arrow">EXPLORE THE WALL ↗</span></button>
+      <button class="pr-door hl" data-door="request" type="button"><img class="pr-door-art" src="https://storage.googleapis.com/faith-films/assets/img/pray/pray-hands.webp" alt="" aria-hidden="true" loading="lazy"><span class="pr-door-n">02 / LET IT OUT</span><span class="pr-door-sym">✎</span><strong>LEAVE A PRAYER<span>.</span></strong><small>Public wall or private to the team. You decide where it goes.</small><span class="pr-chip">Members only — sign-in required</span><span class="pr-door-arrow">WRITE YOUR REQUEST ↗</span></button>
+      <button class="pr-door" data-door="lifted" type="button"><img class="pr-door-art" src="https://storage.googleapis.com/faith-films/assets/img/pray/pray-dawn.webp" alt="" aria-hidden="true" loading="lazy"><span class="pr-door-n">03 / GIVE THANKS</span><span class="pr-door-sym">♥</span><strong>PRAYERS LIFTED<span>.</span></strong><small><span data-pcount="lifted">${c ? c.lifted : '…'}</span> prayers lifted — the requests the family has lifted, and the ones marked answered.</small><span class="pr-door-arrow">SEE WHAT&rsquo;S BEEN LIFTED ↗</span></button>
     </div>
     ${countersHTML()}
     <section class="ai-shelf" aria-label="Pray AI Prayer Guide">

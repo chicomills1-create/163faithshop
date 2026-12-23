@@ -159,7 +159,7 @@ const CSS = `
 .goe-value-card h3{margin:18px 0 12px;font-family:var(--goe-serif);font-size:23px;line-height:1.16}
 .goe-value-card p{font-size:13px;line-height:1.7;color:var(--goe-muted)}
 .goe-free-preview{display:grid;grid-template-columns:200px 1fr auto;align-items:center;gap:27px;max-width:1290px;margin:90px auto;border:1px solid rgba(231,178,69,.58);border-radius:16px;min-height:198px;padding:20px 26px 20px 0;background:linear-gradient(110deg,rgba(52,39,23,.86),rgba(22,19,13,.96) 50%,rgba(42,31,17,.91));box-shadow:0 20px 45px rgba(0,0,0,.25);overflow:hidden}
-.goe-preview-art{align-self:stretch;min-height:155px;background-image:linear-gradient(90deg,transparent,rgba(25,20,13,.02)),url('assets/img/books/open-bible.webp');background-position:center;background-size:cover;border-right:1px solid rgba(240,188,74,.48)}
+.goe-preview-art{align-self:stretch;min-height:155px;background-image:linear-gradient(90deg,transparent,rgba(25,20,13,.02)),url('https://storage.googleapis.com/faith-films/assets/img/books/open-bible.webp');background-position:center;background-size:cover;border-right:1px solid rgba(240,188,74,.48)}
 .goe-preview-copy h2{font-family:var(--goe-serif);font-size:clamp(27px,3vw,43px);letter-spacing:-.045em;line-height:1.12;margin:7px 0 8px}
 .goe-preview-copy p{max-width:490px;color:var(--goe-muted);font-size:14px;line-height:1.5}
 .goe-letter{max-width:990px;margin:0 auto;padding-top:40px;padding-bottom:105px;text-align:center}
@@ -169,7 +169,7 @@ const CSS = `
 .goe-letter p{font-family:var(--goe-serif);font-size:clamp(17px,1.8vw,22px);line-height:1.65;color:#cec3b2;font-style:italic;max-width:730px;margin:0 auto}
 .goe-letter-signature{display:block;margin-top:24px;letter-spacing:.21em;text-transform:uppercase;color:var(--goe-gold);font-size:10px;font-weight:900}
 .goe-mission{min-height:365px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 110%,rgba(217,138,40,.35),transparent 55%),radial-gradient(ellipse at 14% 100%,rgba(176,106,32,.2),transparent 47%),linear-gradient(180deg,#10100e,#19120c)}
-.goe-mission::after{content:'';position:absolute;inset:auto 0 -12px;height:190px;background-image:linear-gradient(180deg,#110d0900,#08080870),url('assets/img/books/city-base.webp');background-size:cover;background-repeat:no-repeat;background-position:bottom center;opacity:.8;transform:translateY(var(--goe-parallax,0px))}
+.goe-mission::after{content:'';position:absolute;inset:auto 0 -12px;height:190px;background-image:linear-gradient(180deg,#110d0900,#08080870),url('https://storage.googleapis.com/faith-films/assets/img/books/city-base.webp');background-size:cover;background-repeat:no-repeat;background-position:bottom center;opacity:.8;transform:translateY(var(--goe-parallax,0px))}
 .goe-mission-content{position:relative;z-index:2;max-width:750px;margin:0 auto;text-align:center;padding:70px 25px 120px}
 .goe-mission h2{font-family:var(--goe-serif);font-size:clamp(36px,4vw,55px);line-height:1.12;letter-spacing:-.04em;margin:12px 0 18px}
 .goe-mission h2 em{font-style:italic;color:#e6c16b}
@@ -228,7 +228,7 @@ export async function render(root) {
   const view = document.createElement('div');
   view.innerHTML = `
     <section class="pst-hero reveal">
-      <img class="pst-art" src="assets/img/home/pastor.webp" alt="Pastor Jeremy Mills preaching — microphone in hand, arm raised, wearing a black “It Is FINISHED” 16:3 Faith shirt" onerror="this.remove()">
+      <img class="pst-art" src="https://storage.googleapis.com/faith-films/assets/img/home/pastor.webp" alt="Pastor Jeremy Mills preaching — microphone in hand, arm raised, wearing a black “It Is FINISHED” 16:3 Faith shirt" onerror="this.remove()">
       <span class="pst-tint"></span><span class="pst-shade"></span>
       <span class="pst-eyebrow">✦ THE PASTOR</span>
       <div class="pst-body">
@@ -278,13 +278,13 @@ export async function render(root) {
       <a class="goe-btn goe-btn-outline" href="#/read">Read days 1–5 free <span aria-hidden="true">→</span></a>
       </div>
       <div class="goe-author-lockup">
-      <img class="goe-author-photo" src="assets/img/home/pastor.webp" alt="Pastor Jeremy “Chico” Mills" width="55" height="55"/>
+      <img class="goe-author-photo" src="https://storage.googleapis.com/faith-films/assets/img/home/pastor.webp" alt="Pastor Jeremy “Chico” Mills" width="55" height="55"/>
       <div><span class="goe-micro-label">Written by</span><strong>Jeremy “Chico” Mills</strong><span>Pastor · Writer · Founder of 16:3 Faith</span></div>
       </div>
       </div>
       <div aria-label="God Over Everything Volume One and Volume Two paperbacks" class="goe-hero-art">
       <div aria-hidden="true" class="goe-halo"></div>
-      <img alt="Two black-and-gold God Over Everything devotional books, Volume One and Volume Two" fetchpriority="high" height="437" src="assets/img/books/hero-books.webp" width="557"/>
+      <img alt="Two black-and-gold God Over Everything devotional books, Volume One and Volume Two" fetchpriority="high" height="437" src="https://storage.googleapis.com/faith-films/assets/img/books/hero-books.webp" width="557"/>
       <span aria-hidden="true" class="goe-art-note">A year of putting God first.</span>
       </div>
       </div>
@@ -298,7 +298,7 @@ export async function render(root) {
       </div>
       <div class="goe-volume-grid">
       <article class="goe-volume-card">
-      <div class="goe-volume-cover-bg"><img alt="God Over Everything, Volume One: January through June paperback cover" height="396" loading="lazy" src="assets/img/books/volume-one.webp" width="267"/><span class="goe-volume-number">01 / 02</span></div>
+      <div class="goe-volume-cover-bg"><img alt="God Over Everything, Volume One: January through June paperback cover" height="396" loading="lazy" src="https://storage.googleapis.com/faith-films/assets/img/books/volume-one.webp" width="267"/><span class="goe-volume-number">01 / 02</span></div>
       <div class="goe-volume-details">
       <span class="goe-kicker">Volume one</span>
       <h3>January <span class="goe-title-dash">—</span> June</h3>
@@ -308,7 +308,7 @@ export async function render(root) {
       </div>
       </article>
       <article class="goe-volume-card">
-      <div class="goe-volume-cover-bg"><img alt="God Over Everything, Volume Two: July through December paperback cover" height="367" loading="lazy" src="assets/img/books/volume-two.webp" width="260"/><span class="goe-volume-number">02 / 02</span></div>
+      <div class="goe-volume-cover-bg"><img alt="God Over Everything, Volume Two: July through December paperback cover" height="367" loading="lazy" src="https://storage.googleapis.com/faith-films/assets/img/books/volume-two.webp" width="260"/><span class="goe-volume-number">02 / 02</span></div>
       <div class="goe-volume-details">
       <span class="goe-kicker">Volume two</span>
       <h3>July <span class="goe-title-dash">—</span> December</h3>

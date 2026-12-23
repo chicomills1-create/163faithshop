@@ -2467,7 +2467,7 @@ if (new URLSearchParams(location.search).has('selftest')) {
     try {
       await sleep(600);
       const audioNode = Player.audio;
-      Player.play({ title: 'Self-test tone', sub: 'scaffold proof track', src: 'assets/audio/demo-tone.wav' });
+      Player.play({ title: 'Self-test tone', sub: 'scaffold proof track', src: 'https://storage.googleapis.com/faith-films/assets/audio/demo-tone.wav' });
       await sleep(1400);
       for (const hub of HUB_ORDER) {
         location.hash = `#/${hub}`;

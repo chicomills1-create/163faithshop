@@ -52,14 +52,14 @@
    tile — the real 16:3 mark on the real garment is the point. */
 const SHOP_TILE_IMG = 'https://files.cdn.printful.com/files/165/16596b1e990f2038c70450d8a836d73b_preview.png';
 const TILES = [
-  { hub: 'people',    num: '01', name: 'THE PEOPLE', blurb: 'The Hall of Faith — their stories, words & films', film: 'assets/video/tile-people-loop.mp4', img: 'assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
- { hub: 'records',   num: '02', name: 'THE LABEL', blurb: '16:3 Faith Records — our own artists & releases', img: 'assets/img/label/hero-studio-2026-12-13-square.webp', alt: 'The label studio — a man at the mixing console and a singer in the booth' },
-  { hub: 'films',     num: '03', name: 'FILMS',     blurb: 'Every film here was made by this house', film: 'assets/video/loop-films.mp4', poster: 'assets/video/loop-films-poster.webp', img: 'assets/video/loop-films-poster.webp', alt: 'Jesus praying in Gethsemane at night — a 16:3 Faith film' },
-  { hub: 'read',      num: '04', name: 'READ',      blurb: 'Bible, devotionals & the book', film: 'assets/video/loop-read.mp4', img: 'assets/img/home/tile-read.webp',     alt: 'A young woman with long braids reading an open book in warm window light' },
-  { hub: 'pray',      num: '05', name: 'PRAY',      blurb: 'The Prayer Room',              film: 'assets/video/tile-pray-loop.mp4', img: 'assets/img/home/tile-pray.webp',      alt: 'A young man in a black hoodie praying by a window, hands open in golden light' },
-  { hub: 'community', num: '06', name: 'COMMUNITY', blurb: 'Feed, testimonies & members',  film: 'assets/video/loop-community.mp4', img: 'assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food' },
-  { hub: 'give',      num: '07', name: 'GIVE',      blurb: 'Offerings & partnership',      film: 'assets/video/tile-give-loop.mp4', img: 'assets/img/home/tile-give.webp',     alt: 'A young man handing a bag of groceries to a young woman at a produce table' },
-  { hub: 'shop',      num: '08', name: 'SHOP',      blurb: 'Wear the work — gold on black', film: 'assets/video/tile-shop-loop.mp4', img: SHOP_TILE_IMG, alt: 'The Crowned Heavy Hoodie — a real 16:3 Faith product photo from the shop' },
+  { hub: 'people',    num: '01', name: 'THE PEOPLE', blurb: 'The Hall of Faith — their stories, words & films', film: 'https://storage.googleapis.com/faith-films/assets/video/tile-people-loop.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
+ { hub: 'records',   num: '02', name: 'THE LABEL', blurb: '16:3 Faith Records — our own artists & releases', img: 'https://storage.googleapis.com/faith-films/assets/img/label/hero-studio-2026-12-13-square.webp', alt: 'The label studio — a man at the mixing console and a singer in the booth' },
+  { hub: 'films',     num: '03', name: 'FILMS',     blurb: 'Every film here was made by this house', film: 'https://storage.googleapis.com/faith-films/assets/video/loop-films.mp4', poster: 'https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp', img: 'https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp', alt: 'Jesus praying in Gethsemane at night — a 16:3 Faith film' },
+  { hub: 'read',      num: '04', name: 'READ',      blurb: 'Bible, devotionals & the book', film: 'https://storage.googleapis.com/faith-films/assets/video/loop-read.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-read.webp',     alt: 'A young woman with long braids reading an open book in warm window light' },
+  { hub: 'pray',      num: '05', name: 'PRAY',      blurb: 'The Prayer Room',              film: 'https://storage.googleapis.com/faith-films/assets/video/tile-pray-loop.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-pray.webp',      alt: 'A young man in a black hoodie praying by a window, hands open in golden light' },
+  { hub: 'community', num: '06', name: 'COMMUNITY', blurb: 'Feed, testimonies & members',  film: 'https://storage.googleapis.com/faith-films/assets/video/loop-community.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food' },
+  { hub: 'give',      num: '07', name: 'GIVE',      blurb: 'Offerings & partnership',      film: 'https://storage.googleapis.com/faith-films/assets/video/tile-give-loop.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-give.webp',     alt: 'A young man handing a bag of groceries to a young woman at a produce table' },
+  { hub: 'shop',      num: '08', name: 'SHOP',      blurb: 'Wear the work — gold on black', film: 'https://storage.googleapis.com/faith-films/assets/video/tile-shop-loop.mp4', img: SHOP_TILE_IMG, alt: 'The Crowned Heavy Hoodie — a real 16:3 Faith product photo from the shop' },
 ];
 /* Counters — ONE SOURCE for every surface in the house (SPEC §2 D4): the
    live pulse, GET /api/community/pulse on the production API (members /
@@ -170,7 +170,7 @@ const HW_STYLE = `<style>
 .hw-main{padding:24px 28px 26px}
 @media(min-width:861px){.hw-card{grid-template-columns:38% 1fr}.hw-art{height:100%;min-height:280px}}
 section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,.55)}
-.pastor .pastor-body{background:linear-gradient(100deg,rgba(10,9,5,.93),rgba(10,9,5,.86) 60%,rgba(10,9,5,.78)),url('assets/video/concert-crowd-poster.webp') center 30%/cover no-repeat}
+.pastor .pastor-body{background:linear-gradient(100deg,rgba(10,9,5,.93),rgba(10,9,5,.86) 60%,rgba(10,9,5,.78)),url('https://storage.googleapis.com/faith-films/assets/video/concert-crowd-poster.webp') center 30%/cover no-repeat}
 /* CROWD FILM SWAP 2026-11-25 (Living-Site census Wave 2, zero-gen): the
    pastor card's text side now carries the crowd FILM itself playing
    under the same heavy dark wash — the poster above remains the
@@ -291,7 +291,7 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
    layer (their dead space is minimal). Same system as the Listen
    pilot (.lsn-atmo), geared to this hub's own art. */
 .hm-atmo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#050505}
-.hm-atmo::before{content:"";position:absolute;inset:-48px;background:url('assets/video/concert-crowd-poster.webp') center 38%/cover no-repeat;opacity:.18;filter:blur(9px) brightness(.5) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 78% 68% at 50% 42%,transparent 34%,rgba(0,0,0,.85) 56%,rgba(0,0,0,.45) 80%,transparent 97%);mask-image:radial-gradient(ellipse 78% 68% at 50% 42%,transparent 34%,rgba(0,0,0,.85) 56%,rgba(0,0,0,.45) 80%,transparent 97%);animation:hmAtmoDrift 90s ease-in-out infinite alternate}
+.hm-atmo::before{content:"";position:absolute;inset:-48px;background:url('https://storage.googleapis.com/faith-films/assets/video/concert-crowd-poster.webp') center 38%/cover no-repeat;opacity:.18;filter:blur(9px) brightness(.5) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 78% 68% at 50% 42%,transparent 34%,rgba(0,0,0,.85) 56%,rgba(0,0,0,.45) 80%,transparent 97%);mask-image:radial-gradient(ellipse 78% 68% at 50% 42%,transparent 34%,rgba(0,0,0,.85) 56%,rgba(0,0,0,.45) 80%,transparent 97%);animation:hmAtmoDrift 90s ease-in-out infinite alternate}
 @keyframes hmAtmoDrift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,1%,0)}}
 @media(max-width:768px){.hm-atmo::before{opacity:.08;animation:none}}
 @media(prefers-reduced-motion:reduce){.hm-atmo::before{animation:none}}</style>`;
@@ -456,8 +456,8 @@ async function fillShowcase(showBox) {
   const card = ({ chip, title, sub, hub, img }) => `
     <button class="showcard gold-frame" type="button" data-showhub="${hub}" aria-label="${esc(chip)}: ${esc(title)}">
       ${LOOP_HUBS.has(hub)
-        ? `<img class="showcard-img" src="assets/video/loop-${hub}-poster.webp" alt="" aria-hidden="true" loading="lazy">
-      ${REDUCED ? '' : `<video class="showcard-vid" muted loop playsinline preload="none" poster="assets/video/loop-${hub}-poster.webp" aria-hidden="true"><source src="assets/video/loop-${hub}.mp4" type="video/mp4"></video>`}`
+        ? `<img class="showcard-img" src="https://storage.googleapis.com/faith-films/assets/video/loop-${hub}-poster.webp" alt="" aria-hidden="true" loading="lazy">
+      ${REDUCED ? '' : `<video class="showcard-vid" muted loop playsinline preload="none" poster="https://storage.googleapis.com/faith-films/assets/video/loop-${hub}-poster.webp" aria-hidden="true"><source src="https://storage.googleapis.com/faith-films/assets/video/loop-${hub}.mp4" type="video/mp4"></video>`}`
         : `<img class="showcard-img" src="${esc(img || '')}" alt="" aria-hidden="true" loading="lazy">`}
       <span class="glow-sweep" aria-hidden="true"></span>
       <span class="showcard-shade"></span>
@@ -469,7 +469,7 @@ async function fillShowcase(showBox) {
     </button>`;
   devoPromise.then((devo) => {
     const w = pickWord(devo);
-    if (w) cards.word = card({ chip: 'Read', title: w.title, sub: `${w.reference} (KJV)`, hub: 'read', img: 'assets/img/home/tile-read.webp' });
+    if (w) cards.word = card({ chip: 'Read', title: w.title, sub: `${w.reference} (KJV)`, hub: 'read', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-read.webp' });
     mount();
   });
   fetchJSON('assets/data/listen-index.json').catch(() => null).then((listen) => {
@@ -479,7 +479,7 @@ async function fillShowcase(showBox) {
   });
   fetchJSON('assets/data/community/feed.json').catch(() => null).then((feed) => {
     const [t1] = pickTestimonies(feed);
-    if (t1) cards.testimony = card({ chip: 'Community', title: t1.authorName || 'From the wall', sub: excerpt(t1.body, 90), hub: 'community', img: 'assets/img/home/tile-community.webp' });
+    if (t1) cards.testimony = card({ chip: 'Community', title: t1.authorName || 'From the wall', sub: excerpt(t1.body, 90), hub: 'community', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-community.webp' });
     mount();
   });
   fetchJSON('assets/data/films.json').catch(() => null).then((data) => {
@@ -512,8 +512,8 @@ export function render(root, { navigate }) {
     <div class="hm-atmo" aria-hidden="true"></div>
     <div class="${REDUCED ? '' : 'motion'}">
     <section class="kf-hero gold-frame" data-kf-hero aria-label="16:3 Faith — the house">
-      <img class="kf-img" src="assets/img/home/hero-movement.webp" alt="Five friends laughing together on a city street at night, in black streetwear with gold trim" fetchpriority="high">
-      ${REDUCED ? '' : `<video class="kf-vid" muted loop playsinline preload="metadata" poster="assets/video/loop-hero-poster.webp" aria-hidden="true" oncanplay="this.classList.add('on')"><source src="assets/video/loop-hero.mp4" type="video/mp4"></video>`}
+      <img class="kf-img" src="https://storage.googleapis.com/faith-films/assets/img/home/hero-movement.webp" alt="Five friends laughing together on a city street at night, in black streetwear with gold trim" fetchpriority="high">
+      ${REDUCED ? '' : `<video class="kf-vid" muted loop playsinline preload="metadata" poster="https://storage.googleapis.com/faith-films/assets/video/loop-hero-poster.webp" aria-hidden="true" oncanplay="this.classList.add('on')"><source src="https://storage.googleapis.com/faith-films/assets/video/loop-hero.mp4" type="video/mp4"></video>`}
       <span class="glow-sweep" aria-hidden="true"></span>
       <span class="kf-glow" aria-hidden="true"></span>
       <span class="kf-shade"></span>
@@ -540,7 +540,7 @@ export function render(root, { navigate }) {
     </div>
 
 <section class="hw-card reveal" id="todays-word" data-testid="home-todays-word">
-      <img class="hw-art" src="assets/img/home/word-card.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="hw-art" src="https://storage.googleapis.com/faith-films/assets/img/home/word-card.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="hw-main">
       <p class="kicker">Today's Word</p>
       <div data-hw-body><p class="hw-note">Loading today's word…</p></div>
@@ -556,10 +556,10 @@ export function render(root, { navigate }) {
     <section class="pastor reveal" id="meet-the-pastor">
       <div class="pastor-photo">
         <span class="mono">JM</span>
-        <img src="assets/img/home/pastor.webp" alt="Pastor Jeremy Mills preaching — microphone in hand, arm raised, wearing a black “It Is FINISHED” 16:3 Faith shirt" loading="lazy" onerror="this.remove()">
+        <img src="https://storage.googleapis.com/faith-films/assets/img/home/pastor.webp" alt="Pastor Jeremy Mills preaching — microphone in hand, arm raised, wearing a black “It Is FINISHED” 16:3 Faith shirt" loading="lazy" onerror="this.remove()">
       </div>
       <div class="pastor-body" data-hubfilm>
-        ${(window.FaithFilm && window.FaithFilm.reduced) ? '' : '<video class="pastor-bg" muted loop playsinline autoplay preload="metadata" poster="assets/video/concert-crowd-poster.webp" aria-hidden="true"><source src="assets/video/concert-crowd.mp4" type="video/mp4"></video><span class="pastor-wash" aria-hidden="true"></span>'}
+        ${(window.FaithFilm && window.FaithFilm.reduced) ? '' : '<video class="pastor-bg" muted loop playsinline autoplay preload="metadata" poster="https://storage.googleapis.com/faith-films/assets/video/concert-crowd-poster.webp" aria-hidden="true"><source src="https://storage.googleapis.com/faith-films/assets/video/concert-crowd.mp4" type="video/mp4"></video><span class="pastor-wash" aria-hidden="true"></span>'}
         <p class="kicker">Meet the Pastor</p>
         <h2>Pastor Jeremy <span class="g">“Chico” Mills</span></h2>
         <p><b>Founder &amp; Pastor of 16:3 Faith</b> — and a USAF veteran who believes the church should sound like the future and feel like family. No suit, no tie, no distance: just the Word, the music, and a house where everybody can walk in as they are.</p>

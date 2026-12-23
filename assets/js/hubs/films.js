@@ -329,7 +329,7 @@ function jumboHtml(f) {
   </a>`;
 }
 /* SAVE THE 1 — the statement section. Founder-review copy (see MANIFEST). */
-const ONE_ART = 'assets/img/films/save-the-1-key-art.webp';
+const ONE_ART = 'https://storage.googleapis.com/faith-films/assets/img/films/save-the-1-key-art.webp';
 function oneHtml() {
   return `<section class="fl-one" aria-label="Save the 1">
     <div class="fl-one-art">
@@ -388,7 +388,7 @@ const SCENE_ART = {
 function sceneArtHtml(f) {
   const art = SCENE_ART[f.slug];
   if (!art) return '';
-  return `<figure class="fl-artband"><img src="assets/img/people/${art}" alt="Scene painting — ${esc(f.title)}" loading="lazy" width="1600" height="1067"></figure>`;
+  return `<figure class="fl-artband"><img src="https://storage.googleapis.com/faith-films/assets/img/people/${art}" alt="Scene painting — ${esc(f.title)}" loading="lazy" width="1600" height="1067"></figure>`;
 }
 /* Preview eligibility — filled ONLY from preview-reconciliation.json.
    Reconciliation result on the current catalog: EMPTY. All 15 hosted
@@ -459,7 +459,7 @@ const PREMIERES = [
     catalog: '163FR-084',
     albumTitle: 'War With These Strings',
     albumSlug: 'war-with-these-strings',
-    cover: 'assets/img/label/war-with-these-strings-cover.webp',
+    cover: 'https://storage.googleapis.com/faith-films/assets/img/label/war-with-these-strings-cover.webp',
     scripture: 'Proverbs 16:3',
     runtime: '3:57',
     video: 'https://storage.googleapis.com/faith-films/gideon-vale-war-with-these-strings-music-video.mp4',

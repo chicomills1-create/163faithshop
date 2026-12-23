@@ -245,7 +245,7 @@ const STYLE = `<style>
    layer (their dead space is minimal). Same system as the Listen
    pilot (.lsn-atmo), geared to this hub's own art. */
 .gv-atmo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#050505}
-.gv-atmo::before{content:"";position:absolute;inset:-48px;background:url('assets/img/give/give-header.webp') center 40%/cover no-repeat;opacity:.28;filter:blur(9px) brightness(.7) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);animation:gvAtmoDrift 90s ease-in-out infinite alternate}
+.gv-atmo::before{content:"";position:absolute;inset:-48px;background:url('https://storage.googleapis.com/faith-films/assets/img/give/give-header.webp') center 40%/cover no-repeat;opacity:.28;filter:blur(9px) brightness(.7) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);animation:gvAtmoDrift 90s ease-in-out infinite alternate}
 @keyframes gvAtmoDrift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,1%,0)}}
 @media(max-width:768px){.gv-atmo::before{opacity:.08;animation:none}}
 @media(prefers-reduced-motion:reduce){.gv-atmo::before{animation:none}}</style>`;
@@ -477,7 +477,7 @@ function showDoors(root) {
   S.view = 'doors'; S.error = null;
   mount(root, `
     <div class="gv-atmo" aria-hidden="true"></div>
-    ${window.FaithFilm ? window.FaithFilm.slotHtml({ src: 'assets/video/film-give.mp4', poster: 'assets/img/give/give-header.webp', title: 'Open hands. Open doors.', note: 'Give film · the full 105 seconds' }) : ''}
+    ${window.FaithFilm ? window.FaithFilm.slotHtml({ src: 'https://storage.googleapis.com/faith-films/assets/video/film-give.mp4', poster: 'https://storage.googleapis.com/faith-films/assets/img/give/give-header.webp', title: 'Open hands. Open doors.', note: 'Give film · the full 105 seconds' }) : ''}
     <div class="gv-topline"><span><b>16:3</b> Faith / The Giving Sessions <i>///</i> Vol. 0163</span><span>Church is what we build together <i>✦</i> Sow it forward</span></div>
     <section class="gv-hero reveal">
       <div>
@@ -487,7 +487,7 @@ function showDoors(root) {
         <div class="gv-herobtns"><button type="button" class="gv-goldbtn" data-act="to-offering">Sow Into the Mission <span>&nearr;</span></button><button type="button" class="gv-underlink" data-act="to-mission">See the Mission <span>&rarr;</span></button></div>
         <p class="gv-herfoot"><i></i>REAL PEOPLE. REAL NEEDS. A HOUSE WITH OPEN DOORS.</p>
       </div>
-      <div class="gv-artwrap"><img src="assets/img/give/give-header.webp" alt="Open hands giving and receiving in warm golden light over a harvest table"><div class="gv-stamp">16:3 / VOL. 001<br>LOVE IN ACTION</div><div class="gv-scratch">GIVE / LIVE THE WORD</div></div>
+      <div class="gv-artwrap"><img src="https://storage.googleapis.com/faith-films/assets/img/give/give-header.webp" alt="Open hands giving and receiving in warm golden light over a harvest table"><div class="gv-stamp">16:3 / VOL. 001<br>LOVE IN ACTION</div><div class="gv-scratch">GIVE / LIVE THE WORD</div></div>
     </section>
     <div class="gv-tape"><span>Give With Purpose</span><strong>✦</strong><span>Love Is the Whole Point</span><strong>✦</strong><span>No One Left at the Door</span></div>
     ${statusLineHTML()}

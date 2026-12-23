@@ -36,14 +36,14 @@
    function-for-function. Labeled wherever it speaks. No backend faked.
 
    MANIFESTO 404 CURE (2026-11-27): the manifesto band's atmosphere art
-   (assets/img/shop/manifesto.webp) 404s on the live host. Diagnosis from
+   (https://storage.googleapis.com/faith-films/assets/img/shop/manifesto.webp) 404s on the live host. Diagnosis from
    the mirror: the file is PRESENT and valid in both mirror trees
    (web/assets/img/shop/ and web/dist/assets/img/shop/ — byte-identical,
    31,116 B, WebP 1100x471, md5 1c0036e265a4031cf77302199fe4b59a) and is
    referenced exactly once, by this module's manifesto section. The code
    reference was never wrong; the asset never reached the live deploy.
    Cure = (1) the asset ships inside the shop-rebuild packet so the
-   landing push carries it to assets/img/shop/manifesto.webp, and
+   landing push carries it to https://storage.googleapis.com/faith-films/assets/img/shop/manifesto.webp, and
    (2) the <img> is hardened below (intrinsic size, async decode,
    self-removal on error) so a missing asset can never again leave a
    broken-image band — the verse and the type carry the section alone,
@@ -70,10 +70,10 @@ const CONTACT = 'shop@163faithshop.com';
    line, and the same exact Amazon doors. The Shop framing (kicker,
    headline, intro) and the honesty note under the cards are unchanged. */
 const BOOKS = [
-  { vol: 'Volume One', band: 'VOLUME ONE · JANUARY – JUNE', cover: 'assets/img/books/volume-one.webp', num: '01 / 02', months: 'January — June', facts: 'Days 1–181 · Paperback · 6×9 · 559 pages', price: 19.99,
+  { vol: 'Volume One', band: 'VOLUME ONE · JANUARY – JUNE', cover: 'https://storage.googleapis.com/faith-films/assets/img/books/volume-one.webp', num: '01 / 02', months: 'January — June', facts: 'Days 1–181 · Paperback · 6×9 · 559 pages', price: 19.99,
     blurb: 'The first half of the year. From the cold start of January to the long light of June — a daily return to putting God first, one verse at a time.',
     url: 'https://www.amazon.com/dp/B0H41J8C8G?tag=kairobot143-20' },
-  { vol: 'Volume Two', band: 'VOLUME TWO · JULY – DECEMBER', cover: 'assets/img/books/volume-two.webp', num: '02 / 02', months: 'July — December', facts: 'Days 182–365 · Paperback · 6×9 · 568 pages', price: 19.99,
+  { vol: 'Volume Two', band: 'VOLUME TWO · JULY – DECEMBER', cover: 'https://storage.googleapis.com/faith-films/assets/img/books/volume-two.webp', num: '02 / 02', months: 'July — December', facts: 'Days 182–365 · Paperback · 6×9 · 568 pages', price: 19.99,
     blurb: 'The back half of the year, all the way to the last day. The same honest rhythm — verse, reflection, prayer, and one line to carry with you.',
     url: 'https://www.amazon.com/dp/B0H3NV2JLH?tag=kairobot143-20' },
 ];
@@ -319,7 +319,7 @@ function injectCss() {
    layer (their dead space is minimal). Same system as the house's first atmosphere
    pilot (.lsn-atmo), geared to this hub's own art. */
 .sh-atmo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#050505}
-.sh-atmo::before{content:"";position:absolute;inset:-48px;background:url('assets/video/film-shop-poster.webp') center 40%/cover no-repeat;opacity:.14;filter:blur(9px) brightness(.55) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);animation:shAtmoDrift 90s ease-in-out infinite alternate}
+.sh-atmo::before{content:"";position:absolute;inset:-48px;background:url('https://storage.googleapis.com/faith-films/assets/video/film-shop-poster.webp') center 40%/cover no-repeat;opacity:.14;filter:blur(9px) brightness(.55) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);animation:shAtmoDrift 90s ease-in-out infinite alternate}
 @keyframes shAtmoDrift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,1%,0)}}
 @media(max-width:768px){.sh-atmo::before{opacity:.06;animation:none}}
 @media(prefers-reduced-motion:reduce){.sh-atmo::before{animation:none}}
@@ -340,7 +340,7 @@ export function render(root) {
     .map((t) => `<span>${t}</span><i aria-hidden="true">✦</i>`).join('');
   root.innerHTML = `
     <div class="sh-atmo" aria-hidden="true"></div>
-    ${window.FaithFilm ? window.FaithFilm.slotHtml({ src: 'assets/video/film-shop.mp4', poster: 'assets/video/film-shop-poster.webp', title: 'The line, in motion.', note: 'Shop film · the full 107 seconds' }) : ''}
+    ${window.FaithFilm ? window.FaithFilm.slotHtml({ src: 'https://storage.googleapis.com/faith-films/assets/video/film-shop.mp4', poster: 'https://storage.googleapis.com/faith-films/assets/video/film-shop-poster.webp', title: 'The line, in motion.', note: 'Shop film · the full 107 seconds' }) : ''}
     <div class="sr-announce"><span class="l">Proverbs 16:3 — Commit the Work.</span><span class="c">Not just a brand. A way to walk.</span><span class="r">Est. in Faith ✦</span></div>
     <div class="sr-ticker" aria-label="Brand phrases"><div class="sr-ticker-track" aria-hidden="true">${tickerSet}${tickerSet}</div></div>
     <section class="sr-hero">
@@ -366,7 +366,7 @@ export function render(root) {
       <div class="sr-kicker"><span class="no">[ 02 ]</span><span>God Over Everything</span><span class="hair"></span><span class="tag">The Pastor's Book</span></div>
       <div class="sr-sechead"><div><div class="sr-micro">16:3 Faith Presents · The One Book</div><h2>GOD OVER<br><span class="g">EVERYTHING.</span></h2></div><p>A 365-Day Devotional by Pastor Jeremy “Chico” Mills — one verse, one honest reflection, one prayer, every day for a year. Both paperback volumes, on Amazon.</p></div>
       <div class="shop-goe">
-        <div class="shop-goe-heroart"><div class="shop-goe-halo" aria-hidden="true"></div><img src="assets/img/books/hero-books.webp" alt="Two black-and-gold God Over Everything devotional books, Volume One and Volume Two" width="557" height="437"><span class="shop-goe-artnote" aria-hidden="true">A year of putting God first.</span></div>
+        <div class="shop-goe-heroart"><div class="shop-goe-halo" aria-hidden="true"></div><img src="https://storage.googleapis.com/faith-films/assets/img/books/hero-books.webp" alt="Two black-and-gold God Over Everything devotional books, Volume One and Volume Two" width="557" height="437"><span class="shop-goe-artnote" aria-hidden="true">A year of putting God first.</span></div>
         <div class="shop-goe-grid">${BOOKS.map(bookCardHTML).join('')}</div>
         <p class="shop-goe-rating"><span class="shop-goe-stars" aria-hidden="true">★★★★★</span>Rated 5.0 on Amazon</p>
       </div>
@@ -377,7 +377,7 @@ export function render(root) {
       <div data-sh="tiles"><p class="sh-note">Loading the line…</p></div>
     </section>
     <section class="sr-manifesto" data-sr="story">
-      <img class="sr-manifesto-art" src="assets/img/shop/manifesto.webp" width="1100" height="471" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">
+      <img class="sr-manifesto-art" src="https://storage.googleapis.com/faith-films/assets/img/shop/manifesto.webp" width="1100" height="471" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">
       <div class="sr-kicker" style="margin-top:0"><span class="no">[ 04 ]</span><span>The Reason</span><span class="hair"></span></div>
       <p class="sh-note" style="letter-spacing:.24em;text-transform:uppercase">The verse that started it all</p>
       <h2>COMMIT<br>THE WORK<span class="g">.</span></h2>

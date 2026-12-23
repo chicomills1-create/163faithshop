@@ -354,7 +354,7 @@ const STYLE = `<style>
    under prefers-reduced-motion; phones get a fainter, still layer
    (their dead space is minimal). */
 .lsn-atmo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#050505;-webkit-mask-image:radial-gradient(ellipse 92% 80% at 50% 44%,transparent 30%,rgba(0,0,0,.95) 52%,rgba(0,0,0,.55) 80%,transparent 97%);mask-image:radial-gradient(ellipse 92% 80% at 50% 44%,transparent 30%,rgba(0,0,0,.95) 52%,rgba(0,0,0,.55) 80%,transparent 97%)}
-.lsn-atmo::before,.lsn-atmo::after{content:"";position:absolute;top:-320px;bottom:-320px;width:calc(50% + 240px);background:url('assets/video/concert-crowd-poster.webp') 100% 50%/cover no-repeat;opacity:.16;filter:blur(10px) brightness(1.7) saturate(1.05)}
+.lsn-atmo::before,.lsn-atmo::after{content:"";position:absolute;top:-320px;bottom:-320px;width:calc(50% + 240px);background:url('https://storage.googleapis.com/faith-films/assets/video/concert-crowd-poster.webp') 100% 50%/cover no-repeat;opacity:.16;filter:blur(10px) brightness(1.7) saturate(1.05)}
 .lsn-atmo::before{left:50%;animation:lsnAtmoDrift 90s ease-in-out infinite alternate}
 .lsn-atmo::after{right:50%;transform:scaleX(-1);animation:lsnAtmoDriftM 90s ease-in-out infinite alternate}
 @keyframes lsnAtmoDrift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,1%,0)}}
@@ -476,7 +476,7 @@ const doorPlayableSum = (doorId) => laneArtists(doorId).reduce((s, a) => s + row
 /* Lane films (LANE HERO FILMS 2026-11-23): wired by DATA, not code.
    listen-lanes.json may carry a per-lane film path — films.<doorId>,
    or a `film` field on a per-lane object at doors.<doorId> — e.g.
-   assets/video/lanes/lane-hiphop.mp4. Absent or misshapen = null =
+   https://storage.googleapis.com/faith-films/assets/video/lanes/lane-hiphop.mp4. Absent or misshapen = null =
    the lane's cinematic art hero carries the room at the same size.
    Films drop in lane by lane as data+asset pushes; this file never
    needs an edit for one to land. Fail-soft by construction. */
@@ -874,7 +874,7 @@ export function render(root, { player }) {
         </div>
         <div class="lsn-visual" aria-hidden="true">
           <div class="lsn-ring"></div>
-          <div class="lsn-frame" data-hubfilm>${(window.FaithFilm && window.FaithFilm.reduced) ? '<img class="lsn-tape" src="assets/img/listen/sanctuary.webp" alt="">' : '<video class="lsn-tape" muted loop playsinline autoplay preload="metadata" poster="assets/img/listen/sanctuary.webp" aria-hidden="true"><source src="assets/video/film-listen.mp4" type="video/mp4"></video>'}<div class="lsn-ribbon">THE SOUNDTRACK TO THE WALK</div><div class="lsn-stamp">ALL<br>PRAISE.</div></div>
+          <div class="lsn-frame" data-hubfilm>${(window.FaithFilm && window.FaithFilm.reduced) ? '<img class="lsn-tape" src="https://storage.googleapis.com/faith-films/assets/img/listen/sanctuary.webp" alt="">' : '<video class="lsn-tape" muted loop playsinline autoplay preload="metadata" poster="https://storage.googleapis.com/faith-films/assets/img/listen/sanctuary.webp" aria-hidden="true"><source src="https://storage.googleapis.com/faith-films/assets/video/film-listen.mp4" type="video/mp4"></video>'}<div class="lsn-ribbon">THE SOUNDTRACK TO THE WALK</div><div class="lsn-stamp">ALL<br>PRAISE.</div></div>
           <div class="lsn-corner">✦ SELECTED BY THE HOUSE / 16:3</div>
         </div>
       </section>
@@ -888,7 +888,7 @@ export function render(root, { player }) {
       <section class="lsn-sec lsn-housevoice" aria-labelledby="lsn-hv-head">
         <div class="lsn-sechead"><div><span class="lsn-eyebrow">The House Label</span><h2 id="lsn-hv-head">16:3 Faith's <em>own voice.</em></h2><p>The label's founding act — made in this house, for this house.</p></div><span class="lsn-side">16:3 Faith Records</span></div>
         <div class="hv-card">
-          <img loading="lazy" src="assets/img/label/malachi-amara-duo-cover-163.webp" alt="" onerror="this.remove()">
+          <img loading="lazy" src="https://storage.googleapis.com/faith-films/assets/img/label/malachi-amara-duo-cover-163.webp" alt="" onerror="this.remove()">
           <div class="hv-main"><b>Malachi &amp; Amara Grace</b><p>His verses, her voice, one anthem: “16:3 (God So Loved)” — the first release on 16:3 Faith Records (163FR-001).</p><span class="hv-chip">Signed to 16:3 Faith Records</span></div>
           <div class="hv-links"><button type="button" class="lsn-goldbtn" data-artist="malachi-amara">Open the duo <span>↗</span></button><a class="lsn-underlink" href="#/records">Visit the label <span>→</span></a></div>
       </div>
@@ -898,7 +898,7 @@ export function render(root, { player }) {
         <div class="lsn-sechead"><div><span class="lsn-eyebrow">02 / Find Your Frequency</span><h2 id="lsn-lane-head">Pick a <em>lane.</em></h2><p>Different sounds. Same foundation.</p></div><span class="lsn-side">${idx.artists.length} artists on the roster</span></div>
         <div class="lsn-crates">${idx.doors.map((d) => { const n = laneArtists(d.id).length; return `
           <button type="button" class="lsn-lane" data-door="${esc(d.id)}">
-            <img loading="lazy" src="assets/img/lanes/lane-${esc(d.id)}.webp" alt="" onerror="this.remove()">
+            <img loading="lazy" src="https://storage.googleapis.com/faith-films/assets/img/lanes/lane-${esc(d.id)}.webp" alt="" onerror="this.remove()">
             <span class="lsn-laneveil"></span>
             <span class="lsn-lanemeta"><strong>${esc(d.label)}</strong><small${n ? '' : ' class="gathering"'}>${n ? `${n} artist${n === 1 ? '' : 's'}` : 'Shelf gathering'}</small></span>
           </button>`; }).join('')}</div>
@@ -1023,7 +1023,7 @@ export function render(root, { player }) {
         </div>`;
     const hero = film
       ? `<div class="lsn-roomhero" data-hubfilm>
-        <video muted loop playsinline autoplay preload="metadata" poster="assets/img/lanes/lane-${esc(doorId)}.webp" aria-hidden="true"><source src="${esc(film)}" type="video/mp4"></video>
+        <video muted loop playsinline autoplay preload="metadata" poster="https://storage.googleapis.com/faith-films/assets/img/lanes/lane-${esc(doorId)}.webp" aria-hidden="true"><source src="${esc(film)}" type="video/mp4"></video>
         <span class="lsn-roomveil"></span>${roomTitle}
       </div>`
       : `<div class="lsn-roomhead">${roomTitle}

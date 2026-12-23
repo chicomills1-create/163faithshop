@@ -27,7 +27,7 @@
    own page, with an awesome background also."): the page had the
    page; what it sat on was flat black. This destination page carries
    a real scene, not the 10–16% flank haze rolling out to the hubs:
-   the house's sanctuary crowd (assets/img/listen/sanctuary.webp —
+   the house's sanctuary crowd (https://storage.googleapis.com/faith-films/assets/img/listen/sanctuary.webp —
    the black-and-gold congregation of the Listen hero and the Now
    Playing crowd stage) as a dimmed film backdrop at roughly half
    presence, under a deep radial well that keeps the text column —
@@ -109,7 +109,7 @@ export function render(root, ctx) {
   const bg = document.createElement('div');
   bg.className = mode === 'join' ? 'si-bg si-join' : 'si-bg';
   bg.setAttribute('aria-hidden', 'true');
-  bg.innerHTML = '<img src="assets/img/listen/sanctuary.webp" alt="" fetchpriority="low"><div class="si-scrim"></div>';
+  bg.innerHTML = '<img src="https://storage.googleapis.com/faith-films/assets/img/listen/sanctuary.webp" alt="" fetchpriority="low"><div class="si-scrim"></div>';
   root.appendChild(bg);
   const view = document.createElement('div');
   view.className = 'si-wrap';

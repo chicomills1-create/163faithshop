@@ -1570,12 +1570,12 @@ function frame(mainHtml) {
    hands / dawn art only: never a person, never a stand-in for a real
    photo, cover, or product shot. Assigned deterministically per member. */
 const AI_COVERS = [
-  'assets/img/community/covers/cover-rivers.webp',
-  'assets/img/community/covers/cover-dove.webp',
-  'assets/img/community/covers/cover-olive.webp',
-  'assets/img/community/covers/cover-glass.webp',
-  'assets/img/community/covers/cover-hands.webp',
-  'assets/img/community/covers/cover-dawn.webp',
+  'https://storage.googleapis.com/faith-films/assets/img/community/covers/cover-rivers.webp',
+  'https://storage.googleapis.com/faith-films/assets/img/community/covers/cover-dove.webp',
+  'https://storage.googleapis.com/faith-films/assets/img/community/covers/cover-olive.webp',
+  'https://storage.googleapis.com/faith-films/assets/img/community/covers/cover-glass.webp',
+  'https://storage.googleapis.com/faith-films/assets/img/community/covers/cover-hands.webp',
+  'https://storage.googleapis.com/faith-films/assets/img/community/covers/cover-dawn.webp',
 ];
 const aiCoverFor = (key) => { let h = 0; for (const c of String(key || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return AI_COVERS[h % AI_COVERS.length]; };
 
@@ -1584,13 +1584,13 @@ const aiCoverFor = (key) => { let h = 0; for (const c of String(key || '')) h = 
    (consult ruling (b)), keyed by the group's real name. A group with
    no mapped art keeps its monogram — art never invents a group. */
 const GROUP_ART = {
-  'Women of Faith': 'assets/img/community/groups/group-women.webp',
-  'Men of Faith': 'assets/img/community/groups/group-men.webp',
-  'Testimonies & Encouragement': 'assets/img/community/groups/group-testimonies.webp',
-  'New to the Faith': 'assets/img/community/groups/group-new.webp',
-  'Worship & New Music': 'assets/img/community/groups/group-worship.webp',
-  'Bible Study & Discussion': 'assets/img/community/groups/group-bible.webp',
-  'Prayer Warriors': 'assets/img/community/groups/group-prayer.webp',
+  'Women of Faith': 'https://storage.googleapis.com/faith-films/assets/img/community/groups/group-women.webp',
+  'Men of Faith': 'https://storage.googleapis.com/faith-films/assets/img/community/groups/group-men.webp',
+  'Testimonies & Encouragement': 'https://storage.googleapis.com/faith-films/assets/img/community/groups/group-testimonies.webp',
+  'New to the Faith': 'https://storage.googleapis.com/faith-films/assets/img/community/groups/group-new.webp',
+  'Worship & New Music': 'https://storage.googleapis.com/faith-films/assets/img/community/groups/group-worship.webp',
+  'Bible Study & Discussion': 'https://storage.googleapis.com/faith-films/assets/img/community/groups/group-bible.webp',
+  'Prayer Warriors': 'https://storage.googleapis.com/faith-films/assets/img/community/groups/group-prayer.webp',
 };
 
 /* P1-AI-1 themes: the most repeated content words (4+ letters, function
@@ -1684,7 +1684,7 @@ function beatReduced() {
 }
 function beatHtml() {
   if (S.beatGone || beatReduced()) return '';
-  return `<div class="bk-beat" data-beat role="img" aria-label="Jesus carrying the cross"><img src="assets/img/community/scene-jesus-cross.webp" alt=""><span class="bk-beatcap">JESUS, CARRYING THE CROSS</span><span class="bk-beathint">TAP OR SCROLL TO ENTER</span></div>`;
+  return `<div class="bk-beat" data-beat role="img" aria-label="Jesus carrying the cross"><img src="https://storage.googleapis.com/faith-films/assets/img/community/scene-jesus-cross.webp" alt=""><span class="bk-beatcap">JESUS, CARRYING THE CROSS</span><span class="bk-beathint">TAP OR SCROLL TO ENTER</span></div>`;
 }
 let beatTimer = null;
 function dismissBeat() {
@@ -1705,7 +1705,7 @@ function armBeat() {
   beatTimer = setTimeout(dismissBeat, 3400);
 }
 function lobbyHtml() {
-  const film = window.FaithFilm ? window.FaithFilm.slotHtml({ src: 'assets/video/film-community.mp4', poster: 'assets/img/community/scene-jesus-cross.webp', title: 'The family, moving.', note: 'Community film · first movement' }) : '';
+  const film = window.FaithFilm ? window.FaithFilm.slotHtml({ src: 'https://storage.googleapis.com/faith-films/assets/video/film-community.mp4', poster: 'https://storage.googleapis.com/faith-films/assets/img/community/scene-jesus-cross.webp', title: 'The family, moving.', note: 'Community film · first movement' }) : '';
   const member = isSignedIn();
   let cu = null; try { cu = window.Clerk?.user || null; } catch { /* guest chrome */ }
   const prof = member
@@ -2464,11 +2464,11 @@ const SCENES = {
 };
 function sceneBreakHtml(sceneKey) {
   const [img, cap] = SCENES[sceneKey || S.feedFilter] || SCENES.all;
-  return `<figure class="bk-scenebreak"><img src="assets/img/community/${img}.webp" alt="" loading="lazy"><figcaption>${cap}</figcaption></figure>`;
+  return `<figure class="bk-scenebreak"><img src="https://storage.googleapis.com/faith-films/assets/img/community/${img}.webp" alt="" loading="lazy"><figcaption>${cap}</figcaption></figure>`;
 }
 /* The right rail's Pentecost identity card. */
 function sceneCardHtml() {
-  return `<section class="panel bk-sidecard bk-scenecard" data-scenecard><img src="assets/img/community/scene-pentecost.webp" alt="" loading="lazy"><div class="bk-scenebody"><span class="eyebrow">THE FIRST COMMUNITY</span><p>Pentecost — where the family began. <b style="color:#cbb26a">Acts 2.</b></p></div></section>`;
+  return `<section class="panel bk-sidecard bk-scenecard" data-scenecard><img src="https://storage.googleapis.com/faith-films/assets/img/community/scene-pentecost.webp" alt="" loading="lazy"><div class="bk-scenebody"><span class="eyebrow">THE FIRST COMMUNITY</span><p>Pentecost — where the family began. <b style="color:#cbb26a">Acts 2.</b></p></div></section>`;
 }
 /* R-6 FOLD B (2026-11-23, founder): the wall's end state — rendered
    only when the wall is truly exhausted, at the true end. */
