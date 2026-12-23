@@ -2,9 +2,16 @@
 // Wrapper filing packet (2026-11-29): minimal app-shell SW for TWA quality
 // criteria + Apple 4.2 pre-cure. Same-origin GETs only; API and media hosts
 // are never intercepted. Navigations are network-first with the cached shell
-// as offline fallback; static assets are stale-while-revalidate so site
-// updates land on the next load, never pinned stale.
-const VERSION = 'faith-shell-v2';
+// as offline fallback; images/fonts are stale-while-revalidate.
+// CACHE CURE (2026-12-22, v3): app code (JS/CSS) is NETWORK-FIRST — v2
+// served it stale-while-revalidate, and because hub/shell URLs only change
+// when build-stamp.json is bumped, any deploy that skipped the stamp left
+// phones executing the previous build (founder's phone showed the old
+// Label design hours after the new records.js was live). Network-first
+// makes code propagate on the next load regardless of stamp discipline;
+// the cache remains only as the offline fallback. The VERSION bump purges
+// every v2 cache entry on activate.
+const VERSION = 'faith-shell-v3';
 const SHELL = [
   '/',
   '/index.html',
@@ -48,7 +55,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (/\.(?:css|js|png|jpg|jpeg|webp|svg|ico|woff2?)$/.test(url.pathname)) {
+  if (/\.(?:css|js)$/.test(url.pathname)) {
+    // App code: network-first. Fresh bytes win whenever the phone is
+    // online; the cached copy is only the offline fallback, and a
+    // successful fetch refreshes it for that fallback.
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(VERSION).then((cache) => cache.put(req, copy));
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  if (/\.(?:png|jpg|jpeg|webp|svg|ico|woff2?)$/.test(url.pathname)) {
     event.respondWith(
       caches.match(req).then((hit) => {
         const network = fetch(req)
