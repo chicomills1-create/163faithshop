@@ -1,0 +1,1 @@
+{"dependencies":{"@capacitor/core":"^7.0.0","@capacitor/ios":"^7.0.0"},"description":"16:3 Faith iOS wrapper shell (Capacitor) — carries the live PWA at https://163faith.com","devDependencies":{"@capacitor/assets":"^3.0.5","@capacitor/cli":"^7.0.0"},"name":"faith-ios-shell","private":true,"scripts":{"sync":"cap sync ios"},"version":"1.0.0"}

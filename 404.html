@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>16:3 Faith</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var map = {
+    '/music': '/#/listen',
+    '/listen': '/#/listen',
+    '/watch': '/#/watch',
+    '/movies': '/#/watch',
+    '/videos': '/#/watch',
+    '/bible': '/#/read',
+    '/read': '/#/read',
+    '/blog': '/#/read',
+    '/prayer-room': '/#/pray',
+    '/prayer': '/#/pray',
+    '/pray': '/#/pray',
+    '/community': '/#/community',
+    '/community/groups': '/#/community',
+    '/groups': '/#/community',
+    '/sanctuary': '/#/listen',
+    '/give': '/#/give',
+    '/offering': '/#/give',
+    '/shop': '/#/shop',
+    '/store': '/#/shop',
+    '/collection': '/#/shop'
+  };
+  var path = window.location.pathname.replace(/\/+$/, '') || '/';
+  var target = map[path.toLowerCase()] || '/';
+  window.location.replace(target);
+})();
+</script>
+</head>
+<body></body>
+</html>

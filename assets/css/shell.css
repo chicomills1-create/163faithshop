@@ -1,0 +1,580 @@
+/* 16:3 Faith — fresh build shell design system.
+   Tokens lifted verbatim from the shop page (163faithshop.com), the visual
+   source of truth per SPEC §1.2. Gold on black, Georgia serif + system sans. */
+:root{
+  --black:#050505; --coal:#0d0d0d; --panel:#121212; --line:#26221a;
+  --gold:#d4af37; --gold-hi:#f3d27a; --gold-dim:#9a7f2c; --bone:#efe9dc; --mute:#a89f8d;
+  --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --topbar-h:58px; --bottombar-h:62px; --player-h:96px; --guide-gap:16px; --guide-btn-h:56px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--bone);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-top:var(--topbar-h);padding-bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + var(--guide-gap) + var(--guide-btn-h) + 12px)}
+/* the dock's height is reserved only while a track is loaded (player-on),
+   so the hidden idle bar leaves no empty gap at the foot of the page */
+body.player-on{padding-bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + 8px + var(--player-h) + var(--guide-gap) + var(--guide-btn-h) + 12px)}
+a{color:var(--gold);text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:var(--sans);cursor:pointer}
+
+/* ---------- TOP BAR ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--topbar-h);display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 20px;background:linear-gradient(180deg,rgba(0,0,0,.94),rgba(0,0,0,.82));backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--serif);font-size:19px;letter-spacing:.14em;color:var(--bone);white-space:nowrap}
+.wordmark b{color:var(--gold);font-weight:700}
+.topnav{display:flex;gap:20px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase}
+.topnav a{color:var(--bone);padding:6px 2px;border-bottom:2px solid transparent}
+.topnav a:hover{color:var(--gold-hi)}
+.topnav a.on{color:var(--gold);border-bottom-color:var(--gold)}
+.account{display:flex;gap:8px}
+.acct-btn{background:none;border:1px solid var(--gold-dim);color:var(--gold);border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.acct-btn:hover{border-color:var(--gold);color:var(--gold-hi)}
+.acct-btn.gold{background:linear-gradient(120deg,var(--gold-dim),var(--gold) 45%,var(--gold-hi));color:#141005;font-weight:700;border:none}
+
+/* ---------- ACCOUNT / AUTH (F-CLERK, 2026-11-22) ---------- */
+.acct-member{display:flex;align-items:center;gap:9px}
+.acct-member[hidden]{display:none}
+.acct-avatar{width:29px;height:29px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-dim)}
+.acct-initials{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6b4c21,#2c1b13);color:#f6dda1;font-family:var(--serif);font-weight:700;font-size:12px;border:1px solid var(--gold-dim)}
+.acct-name{font-size:13px;color:var(--bone);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.acct-name{display:none}}
+#auth-overlay,#terms-overlay{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px}
+#auth-overlay[hidden],#terms-overlay[hidden]{display:none}
+.auth-scrim{position:absolute;inset:0;background:rgba(0,0,0,.76);backdrop-filter:blur(4px)}
+.auth-card{position:relative;width:100%;max-width:404px;max-height:92vh;overflow-y:auto;background:var(--coal);border:1px solid var(--gold-dim);border-radius:18px;padding:26px 24px 22px;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.auth-brand{font-family:var(--serif);font-size:17px;letter-spacing:.14em;color:var(--bone);text-align:center;margin-bottom:16px}
+.auth-brand b{color:var(--gold)}
+.auth-x{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--mute);font-size:16px;padding:6px}
+.auth-x:hover{color:var(--gold-hi)}
+.auth-note{margin-top:14px;font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
+.auth-note b{color:var(--gold-hi)}
+.auth-switch{background:none;border:none;color:var(--gold);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0}
+.auth-switch:hover{color:var(--gold-hi)}
+.terms-h{font-family:var(--serif);font-size:23px;color:var(--bone);margin-bottom:10px}
+.terms-h span{color:var(--gold)}
+.terms-p{font-size:13.5px;line-height:1.6;color:var(--bone)}
+.terms-list{margin:12px 0 4px 18px;font-size:13px;line-height:1.65;color:var(--mute)}
+.terms-list li{margin-bottom:6px}
+.terms-status{margin-top:12px;font-size:13px;line-height:1.55;color:var(--gold-hi)}
+.terms-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:860px){.topnav{display:none}}
+
+/* ---------- BOTTOM BAR (mobile) ---------- */
+.bottombar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;height:var(--bottombar-h);
+  background:rgba(5,5,5,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.bottombar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--mute);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
+.bottombar a .bn-ico{font-size:17px;line-height:1;color:var(--gold-dim)}
+.bottombar a.on{color:var(--gold-hi)}
+.bottombar a.on .bn-ico{color:var(--gold)}
+@media(max-width:860px){.bottombar{display:flex}}
+
+/* ---------- PERSISTENT PLAYER ---------- */
+#player{position:fixed;left:10px;right:10px;bottom:calc(var(--bottombar-h) + 8px);z-index:59;height:var(--player-h);
+  display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:16px;
+  background:linear-gradient(160deg,#171204,#0a0a0a 60%);border:1px solid var(--gold-dim);box-shadow:0 10px 34px rgba(0,0,0,.65)}
+#player[hidden]{display:none!important}
+@media(min-width:861px){#player{bottom:14px;left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100vw - 40px))}body{padding-bottom:calc(20px + var(--guide-gap) + var(--guide-btn-h) + 12px)}body.player-on{padding-bottom:calc(14px + var(--player-h) + var(--guide-gap) + var(--guide-btn-h) + 12px)}}
+.player-cover{position:relative;width:46px;height:46px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:#000;border:1px solid var(--line);font-family:var(--serif);color:var(--gold);font-size:14px}
+.player-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.player-meta{flex:1;min-width:0}
+.player-title{font-size:14.5px;font-weight:600;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-sub{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-controls{display:flex;gap:6px}
+.player-controls button{background:none;border:none;color:var(--gold-hi);font-size:19px;width:38px;height:38px;border-radius:50%}
+.player-controls button:hover{background:rgba(212,175,55,.12)}
+#btn-play{border:1px solid var(--gold-dim)}
+
+/* ---------- HUB ROOT / SHARED ---------- */
+#hub-root{max-width:1100px;margin:0 auto;padding:26px 20px 10px;outline:none}
+#hub-root.hub-wide{max-width:1560px}
+.kicker{font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,7.5vw,64px);line-height:1.02;color:var(--bone)}
+h1 .g{background:linear-gradient(100deg,var(--gold-dim),var(--gold-hi) 35%,var(--gold) 60%,var(--gold-hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--serif);font-size:clamp(24px,4.6vw,36px);color:var(--bone)}
+h2 .g{color:var(--gold)}
+.lede{margin-top:12px;font-size:16px;line-height:1.55;color:var(--mute);max-width:640px}
+.hub-search{display:flex;gap:10px;margin:22px 0 6px}
+.hub-search input{flex:1;background:#000;border:1px solid var(--gold-dim);border-radius:999px;color:var(--bone);padding:13px 20px;font-size:16px;outline:none}
+.hub-search input:focus{border-color:var(--gold)}
+.placeholder-note{border:1px dashed var(--gold-dim);border-radius:14px;padding:16px 18px;color:var(--mute);font-size:14px;line-height:1.55;margin-top:20px}
+.placeholder-note b{color:var(--gold-hi)}
+
+/* ---------- HOME: HUB SELECTOR ---------- */
+.counters{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 4px}
+.counter{border:1px solid var(--line);background:var(--coal);border-radius:14px;padding:12px 16px;min-width:104px}
+.counter b{display:block;font-family:var(--serif);font-size:22px;color:var(--gold-hi)}
+.counter span{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+/* ---------- HOME: HERO — "THE MOVEMENT" (ChatGPT art direction; founder
+   visual ruling 2026-11-19: photographic, AI-intense, urban mixtape church.
+   Type is clean HTML over the photo — never baked in; the only overlay is
+   the dark legibility gradient, never a gold gradient.) ---------- */
+.hero{position:relative;border:1px solid rgba(212,175,55,.35);border-radius:20px;overflow:hidden;background:#000;
+  height:min(44vh,440px);min-height:300px}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.42),rgba(5,5,5,0) 32%,rgba(5,5,5,0) 48%,rgba(5,5,5,.88))}
+.hero-type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px}
+.hero-mark{font-family:var(--serif);font-size:14px;letter-spacing:.34em;color:var(--bone);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.hero-mark b{color:var(--gold)}
+.hero-head{font-size:clamp(32px,7.6vw,56px);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.hero-head .gold{color:var(--gold)}
+.hero-line{margin-top:8px;font-size:15.5px;color:var(--bone)}
+@media(min-width:861px){.hero{height:min(54vh,520px)}.hero-type{padding:26px 30px}}
+
+/* ---------- HOME: PHOTO TILES — full-bleed photo cards, 4:5, numbered.
+   The flat gold-gradient + glyph-icon tile design is deleted entirely.
+   Thin antique-gold hairline border; hub name in bold white over a dark
+   bottom gradient; subtle gold glow on hover/active. SHOP runs full-width
+   (16:9) as the commercial destination. ---------- */
+.hubgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media(min-width:861px){.hubgrid{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}}
+.tile{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;overflow:hidden;text-align:left;color:var(--bone);
+  background:#000;border:1px solid rgba(212,175,55,.35);border-radius:16px;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.tile:hover,.tile:active{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 18px rgba(212,175,55,.22)}
+.tile .tile-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .tile-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.25),rgba(5,5,5,0) 34%,rgba(5,5,5,0) 50%,rgba(5,5,5,.88))}
+.tile .tile-num{position:absolute;top:12px;left:14px;font-family:var(--serif);font-size:14px;letter-spacing:.18em;color:var(--gold-hi);text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.tile .tile-name{position:absolute;left:14px;right:14px;bottom:13px}
+.tile h3{font-family:var(--serif);font-size:21px;letter-spacing:.04em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.tile p{font-size:12.5px;color:rgba(239,233,220,.85);margin-top:3px;line-height:1.45}
+.tile.wide{grid-column:1/-1;aspect-ratio:16/9}
+@media(max-width:400px){.tile h3{font-size:18px}}
+
+/* ---------- MEET THE PASTOR (home face, row MTP) ---------- */
+.pastor{margin-top:38px;border:1px solid var(--gold-dim);border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#141105,#0a0a0a 55%);display:grid;grid-template-columns:1fr}
+@media(min-width:760px){.pastor{grid-template-columns:300px 1fr}}
+.pastor-photo{background:#000;min-height:280px;position:relative}
+.pastor-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;position:absolute;inset:0}
+.pastor-photo .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:64px;color:var(--gold-dim)}
+.pastor-body{padding:26px 28px}
+.pastor-body h2{margin-bottom:8px}
+.pastor-body p{color:var(--mute);line-height:1.6;font-size:15px;margin-top:8px}
+.pastor-body p b{color:var(--bone)}
+.pastor-sign{margin-top:16px;font-family:var(--serif);color:var(--gold-hi);font-size:18px}
+
+/* ---------- HUB CONTENT SCAFFOLD ---------- */
+.shelf{margin-top:26px}
+.shelf h3{font-family:var(--serif);font-size:20px;color:var(--bone);margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.skel{border:1px solid var(--line);border-radius:14px;background:var(--coal);padding:14px;min-height:104px}
+.skel .skel-art{height:52px;border-radius:9px;background:linear-gradient(140deg,rgba(212,175,55,.22),rgba(212,175,55,.04));margin-bottom:10px}
+.skel b{font-size:13.5px;display:block;color:var(--bone)}
+.skel span{font-size:12px;color:var(--mute)}
+.btn-gold{background:linear-gradient(120deg,var(--gold-dim),var(--gold) 45%,var(--gold-hi));color:#141005;border:none;border-radius:999px;
+  padding:13px 26px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.btn-ghost{background:rgba(0,0,0,.35);color:var(--gold-hi);border:1px solid var(--gold-dim);border-radius:999px;padding:13px 26px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- PLAYER SEEK + YT HOLDER (PLAYER LAW wiring) ---------- */
+.player-seekrow{display:flex;align-items:center;gap:8px;margin-top:5px}
+.player-seekrow span{font-size:10.5px;color:var(--mute);min-width:30px;font-variant-numeric:tabular-nums}
+.player-seekrow span:last-child{text-align:right}
+#player-seek{flex:1;accent-color:var(--gold);height:14px;cursor:pointer;background:transparent}
+#btn-close{font-size:13px;color:var(--mute)}
+#yt-holder{position:fixed;left:-4px;top:-4px;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
+
+/* ---------- PLAYER PARITY (Kairo spec, 2026-11-19) ----------
+   G-04: controls render only when they can act — [hidden] always wins.
+   G-07: provenance chip on the bar face. G-05: buffering ring on the
+   play control only. G-09: a seek row with no known duration is static. */
+#player [hidden],#stage [hidden],#nowplaying [hidden]{display:none!important}
+.player-cover{cursor:pointer;font-family:var(--serif);padding:0}
+.player-cover:disabled{cursor:default}
+.player-title-row{display:flex;align-items:center;gap:8px;min-width:0}
+.player-title{background:none;border:none;padding:0;text-align:left;flex:0 1 auto;min-width:0;
+  font-size:14.5px;font-weight:600;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-title:disabled{cursor:default}
+.prov-chip{flex:none;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);
+  border:1px solid var(--gold-dim);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.player-controls button{position:relative}
+#player-seek:disabled,.stage-seekrow input:disabled{cursor:default;opacity:.45}
+#btn-play.buffering,#btn-play2.buffering{color:transparent}
+#btn-play.buffering::after,#btn-play2.buffering::after{content:'';position:absolute;inset:6px;border-radius:50%;
+  border:2px solid rgba(212,175,55,.25);border-top-color:var(--gold);animation:pspin .8s linear infinite}
+@keyframes pspin{to{transform:rotate(360deg)}}
+
+/* ---------- STAGE — expanded now-playing (G-01/G-02/G-03/G-06) ----------
+   Gold on black (D-7). The cover is the track's exact album cover at
+   hero scale; the transport is Faith's own; no video surface exists. */
+#stage{position:fixed;inset:0;z-index:70}
+.stage-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(3px)}
+.stage-plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));
+  max-height:calc(100vh - 24px);overflow-y:auto;text-align:center;padding:28px 24px 22px;border-radius:22px;
+  background:linear-gradient(170deg,#171204,#0a0a0a 55%);border:1px solid var(--gold-dim);box-shadow:0 24px 60px rgba(0,0,0,.85)}
+@media(max-width:860px){.stage-plate{left:8px;right:8px;top:auto;bottom:8px;transform:none;width:auto;max-height:calc(100vh - 70px)}}
+body.stage-open{overflow:hidden}
+.stage-collapse{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--gold-hi);
+  font-size:20px;width:38px;height:38px;border-radius:50%;z-index:1}
+.stage-collapse:hover{background:rgba(212,175,55,.12)}
+.stage-cover{position:relative;width:min(300px,66vw);aspect-ratio:1;margin:4px auto 16px;border-radius:16px;overflow:hidden;
+  background:#000;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);color:var(--gold);font-size:34px}
+.stage-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage-title{font-family:var(--serif);font-size:24px;line-height:1.2;color:var(--bone)}
+.stage-sub{margin-top:5px;font-size:14px;color:var(--mute)}
+.stage-prov{margin-top:9px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.stage-ended{margin-top:14px;border:1px dashed var(--gold-dim);border-radius:14px;padding:12px 14px;color:var(--bone);font-size:14px}
+.stage-ended .btn-gold{margin-left:10px;padding:9px 18px;font-size:11.5px}
+.stage-seekrow{margin-top:18px}
+.stage-seekrow input{flex:1;accent-color:var(--gold);height:14px;cursor:pointer;background:transparent}
+.stage-controls{justify-content:center;margin-top:12px;gap:10px}
+.stage-controls button{width:48px;height:48px;font-size:23px}
+#btn-play2{width:58px;height:58px;border:1px solid var(--gold-dim);font-size:24px}
+/* REPEAT (founder directive 2026-12-10): one rule set paints
+   the mode on all three repeat faces (dock / Stage / Now
+   Playing). Off = dim, no badge; all = gold ↻; one = gold ↻
+   with the ¹ badge shown. The mode rides the button as
+   data-repeat, set by Player.syncRepeat(). */
+#btn-bar-repeat{font-size:17px;opacity:.45}
+#btn-repeat{font-size:21px;opacity:.45}
+#btn-np-repeat{font-size:20px;opacity:.45}
+#btn-bar-repeat .rep-one,#btn-repeat .rep-one,#btn-np-repeat .rep-one{font-size:11px;margin-left:1px;display:none}
+#btn-bar-repeat[data-repeat="one"] .rep-one,#btn-repeat[data-repeat="one"] .rep-one,#btn-np-repeat[data-repeat="one"] .rep-one{display:inline}
+#btn-bar-repeat.on,#btn-repeat.on,#btn-np-repeat.on{opacity:1;background:rgba(212,175,55,.16);color:var(--gold-hi)}
+/* ---------- NOW PLAYING PAGE (founder directive 2026-11-19) ----------
+   The dedicated player page, Kairo's separate-page effect in Faith's
+   grammar: a cinematic concert-crowd film lives behind everything,
+   dimmed + softened; the song's exact cover is the face; the card is
+   dark glass so every control stays readable over moving light. */
+#nowplaying{position:fixed;inset:0;z-index:80;background:#050505;overflow:hidden}
+body.np-open{overflow:hidden}
+.np-scene{position:absolute;inset:0;z-index:0}
+.np-poster{position:absolute;inset:0;background:url('../video/concert-crowd-poster.webp') center/cover no-repeat #050505}
+#np-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;
+  filter:brightness(.62) saturate(.94)}
+#nowplaying.film-on #np-film{opacity:1}
+.np-dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.58),rgba(0,0,0,.34) 42%,rgba(0,0,0,.78));
+  backdrop-filter:blur(2px)}
+.np-inner{position:relative;z-index:1;height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;
+  padding:0 12px calc(30px + env(safe-area-inset-bottom))}
+.np-head{width:100%;max-width:920px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:16px 6px 0}
+.np-back{justify-self:start;background:rgba(8,8,8,.55);border:1px solid var(--gold-dim);color:var(--bone);
+  border-radius:999px;padding:8px 16px;font-size:12.5px;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px)}
+.np-back:hover{border-color:var(--gold);color:var(--gold-hi)}
+.np-brand{font-family:var(--serif);font-size:14px;letter-spacing:.32em;color:var(--gold);text-align:center;white-space:nowrap}
+.np-now{justify-self:end;font-size:10.5px;letter-spacing:.26em;color:var(--gold-hi);opacity:.85;white-space:nowrap}
+@media(max-width:640px){.np-brand{font-size:11px;letter-spacing:.22em}.np-now{font-size:9px;letter-spacing:.18em}.np-back{font-size:11.5px;padding:7px 12px}}
+.np-cover{position:relative;width:min(320px,74vw);aspect-ratio:1;flex:none;margin:26px auto 18px;border-radius:16px;overflow:hidden;
+  background:#000;border:1px solid var(--gold-dim);box-shadow:0 26px 64px rgba(0,0,0,.85);
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--gold);font-size:34px}
+.np-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* NOW-PLAYING STAGE -- artist cinematic (now-playing-stage packet):
+   the artist's muted loop fills the stage over the still; its poster
+   IS the still, so the load is invisible and a refused or failed
+   load changes nothing on screen. has-cine stands the crowd
+   ambience film down -- one moving image on the page at a time. */
+.np-cover video.np-cine{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#nowplaying.has-cine #np-film{display:none}
+.np-video{position:relative;width:min(560px,calc(100vw - 24px));aspect-ratio:16/9;flex:none;margin:26px auto 18px;border-radius:16px;overflow:hidden;background:#000}
+.np-video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+#nowplaying.has-video #np-film{display:none}
+#nowplaying.has-video .np-poster{opacity:.35}
+.np-card{width:min(560px,calc(100vw - 24px));flex:none;background:rgba(11,9,5,.74);border:1px solid var(--gold-dim);
+  border-radius:20px;padding:20px 22px 18px;backdrop-filter:blur(12px);text-align:center;box-shadow:0 26px 64px rgba(0,0,0,.88)}
+.np-prov{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.np-title{font-family:var(--serif);font-size:23px;line-height:1.25;color:var(--bone);margin-top:7px}
+.np-sub{margin-top:4px;font-size:13.5px;color:var(--mute)}
+.np-ended{margin-top:14px;border:1px dashed var(--gold-dim);border-radius:14px;padding:12px 14px;color:var(--bone);font-size:14px}
+.np-ended .btn-gold{margin-left:10px;padding:9px 18px;font-size:11.5px}
+.np-seekrow{margin-top:16px}
+.np-seekrow input{flex:1;accent-color:var(--gold);height:14px;cursor:pointer;background:transparent}
+.np-seekrow input:disabled{cursor:default;opacity:.45}
+#btn-np-play{position:relative;flex:none;width:47px;height:47px;border-radius:50%;border:1px solid var(--gold-dim);
+  background:rgba(212,175,55,.12);color:var(--gold-hi);font-size:19px;cursor:pointer}
+#btn-np-play.buffering{color:transparent}
+#btn-np-play.buffering::after{content:'';position:absolute;inset:9px;border-radius:50%;
+  border:2px solid rgba(212,175,55,.25);border-top-color:var(--gold);animation:pspin .8s linear infinite}
+.np-transport{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px}
+.np-transport button{width:46px;height:46px;border-radius:50%;background:none;border:none;color:var(--bone);font-size:20px;cursor:pointer}
+.np-transport button:hover{background:rgba(212,175,55,.12)}
+.np-transport .skip-n{font-size:10px;margin-left:1px}
+.np-volume{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:300px;color:var(--gold)}
+#np-volume{flex:1;accent-color:var(--gold);height:14px;cursor:pointer;background:transparent}
+.np-queue-toggle{margin-top:16px;background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);
+  border-radius:999px;padding:8px 18px;font-size:12.5px;cursor:pointer}
+.np-queue-toggle:hover{border-color:var(--gold)}
+.np-queue{margin-top:14px;text-align:left}
+.np-queue .trows{margin-top:0}
+.np-queue .trow{background:rgba(22,18,10,.88)}
+#np-queue-rows{max-height:300px;overflow-y:auto}
+/* LYRICS panel (founder directive 2026-12-10): the toggle mirrors the
+   queue toggle's gold pill; the panel is a dark card under it and the
+   words scroll inside it — pre-wrap keeps the sheet's own line breaks
+   and section headings exactly as written. */
+.np-lyrics-toggle{margin-top:16px;background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);
+  border-radius:999px;padding:8px 18px;font-size:12.5px;cursor:pointer}
+.np-lyrics-toggle:hover{border-color:var(--gold)}
+.np-lyrics{margin-top:14px;text-align:left;border:1px solid var(--line);border-radius:14px;
+  background:rgba(22,18,10,.88)}
+.np-lyrics-body{max-height:320px;overflow-y:auto;padding:16px 18px;white-space:pre-wrap;
+  font-size:14.5px;line-height:1.7;color:var(--bone)}
+
+.stage-queue{margin-top:22px;text-align:left}
+.stage-queue h3{font-family:var(--serif);font-size:16.5px;color:var(--bone);margin-bottom:10px}
+.stage-queue-rows{max-height:290px;overflow-y:auto;margin-top:0}
+.trow .tsub{color:var(--mute);font-size:12px;white-space:nowrap}
+.trow .tnow{color:var(--gold);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+
+/* ---------- LISTEN (Sanctuary v1) ---------- */
+.shelf-count{font-family:var(--sans);font-size:12px;color:var(--mute);letter-spacing:.08em}
+.door-card{text-align:left;width:100%;font-family:var(--sans)}
+.door-card:hover{border-color:var(--gold-dim)}
+.acard{border:1px solid var(--line);border-radius:14px;background:var(--coal);padding:12px;text-align:left;color:var(--bone);display:flex;flex-direction:column;gap:4px;width:100%}
+.acard:hover{border-color:var(--gold-dim)}
+.acard-art{position:relative;height:110px;border-radius:9px;background:linear-gradient(140deg,rgba(212,175,55,.22),rgba(212,175,55,.04));margin-bottom:8px;overflow:hidden;display:block}
+.acard-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.acard-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:30px;color:var(--gold-dim)}
+.acard-art.noart img{display:none}
+.acard b{font-size:14px;color:var(--bone);line-height:1.25}
+.acard-meta{font-size:11.5px;color:var(--mute);line-height:1.4}
+.artist-head{display:flex;gap:18px;align-items:center;margin-top:18px}
+.artist-head .acard-art.big{width:110px;height:110px;flex:none;margin:0}
+.back-btn{margin-top:14px;padding:9px 18px;font-size:11.5px}
+.trows{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.trow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;background:var(--coal);border:none;border-bottom:1px solid var(--line);color:var(--bone);text-align:left;font-size:14px}
+.trow:last-child{border-bottom:none}
+button.trow:hover{background:#181510}
+.trow.static{cursor:default}
+.trow .tnum{color:var(--mute);font-size:12px;min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
+.trow .ttitle{flex:1;line-height:1.35}
+.trow .tdur{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.trow .tplay{color:var(--gold);font-size:12px;opacity:0}
+button.trow:hover .tplay,.trow.playing .tplay{opacity:1}
+.trow.playing{background:#1d1807}
+.trow.playing .ttitle{color:var(--gold-hi)}
+.trows.mini{margin-top:10px;border-radius:10px}
+.trows.mini .trow{padding:8px 12px;font-size:13px;background:transparent}
+.rel-list{display:flex;flex-direction:column;gap:18px}
+.rel-card{border:1px solid var(--line);border-radius:14px;background:var(--coal);padding:14px}
+.rel-head{display:flex;gap:14px;align-items:center}
+.rel-head img{width:64px;height:64px;border-radius:9px;object-fit:cover;flex:none}
+.rel-head b{display:block;font-size:15.5px;color:var(--bone);line-height:1.3}
+.rel-head span{font-size:12px;color:var(--mute)}
+
+/* ===== FAITH ANSWERS — site-wide AI answer bar (amp-up P1-AI-2) ===== */
+#faith-answers{max-width:1460px;margin:10px auto 0;padding:0 14px}
+#fa-form{display:flex;align-items:center;gap:10px;background:#141310;border:1px solid #55482b;border-radius:999px;padding:7px 8px 7px 16px}
+.fa-label{font-size:9.5px;letter-spacing:1.8px;color:var(--gold);font-weight:900;white-space:nowrap}
+.fa-label em{display:block;font-style:normal;letter-spacing:1.2px;color:#9b907a;font-size:8px;margin-top:2px}
+#fa-input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--bone);font-size:13.5px}
+#fa-input::placeholder{color:#8a8474}
+.fa-btn{border:0;background:var(--gold);color:#171207;border-radius:999px;padding:9px 18px;font-weight:900;font-size:11px;letter-spacing:.6px;cursor:pointer}
+#fa-panel{margin-top:8px;background:#191712;border:1px solid #55482b;border-radius:12px;padding:14px 17px}
+.fa-a{font-size:13.5px;line-height:1.65;color:#e9dfc4}
+.fa-a b{color:var(--gold)}
+.fa-thinking{color:#9b907a}
+.fa-go{margin-top:11px;border:1px solid #765921;background:transparent;border-radius:5px;padding:9px 14px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.5px;cursor:pointer}
+.fa-go:hover{background:#312411}
+@media(max-width:640px){#fa-form{padding-left:12px}.fa-btn{padding:9px 13px}}
+
+/* ===== AMP-UP PHASE 2B (2026-11-22) — shared systems =====
+   GOLD FRAME (founder law 17:57: "videos, posts... make them pop!
+   like gold framing! WE ARE NOT BORING FACEBOOK! BUT 16:3 FAITH!"):
+   the house treatment for film slots, video/loop surfaces and post
+   cards — a real gold border, a warm outer glow, an inset top light,
+   and a hover/active pop (lift + glow intensifies). Transform/opacity
+   only; the glow is box-shadow, which does not trigger layout. */
+.gold-frame{border:1px solid rgba(212,175,55,.6)!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.65),0 0 22px rgba(212,175,55,.16),inset 0 1px 0 rgba(243,210,122,.28),0 18px 42px rgba(0,0,0,.55);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.gold-frame:hover,.gold-frame:active{border-color:var(--gold)!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.65),0 0 34px rgba(212,175,55,.34),inset 0 1px 0 rgba(243,210,122,.4),0 22px 48px rgba(0,0,0,.6)}
+a.gold-frame:hover,button.gold-frame:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion: reduce){.gold-frame{transition:none}a.gold-frame:hover,button.gold-frame:hover{transform:none}}
+
+/* Glow sweep — a slow gold sheen that travels across a surface (hero
+   loops, tiles, showcase). Pure transform/opacity; killed under
+   reduced motion. Pointer-transparent, aria-hidden by construction. */
+.glow-sweep{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.glow-sweep::after{content:'';position:absolute;top:-20%;bottom:-20%;left:-35%;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(243,210,122,.14) 45%,rgba(243,210,122,.26) 50%,rgba(243,210,122,.14) 55%,transparent);
+  transform:translateX(0) skewX(-8deg);animation:glowsweep 7.5s ease-in-out infinite alternate}
+@keyframes glowsweep{from{transform:translateX(0) skewX(-8deg)}to{transform:translateX(330%) skewX(-8deg)}}
+@media (prefers-reduced-motion: reduce){.glow-sweep::after{animation:none;opacity:0}}
+
+/* HUB FILM SLOT (CP-F1) — one cinematic film at the top of every hub:
+   16:9, gold-framed, muted autoplay loop, poster first paint, pauses
+   off-screen (shell.js FaithFilm.wire), reduced motion = the poster
+   as a still frame. The caption chip names the presentation — the
+   film is atmosphere; the hub's real content lives below it. */
+.hubfilm{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;max-height:430px;margin-bottom:22px}
+.hubfilm video,.hubfilm img.hubfilm-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hubfilm-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.34),rgba(5,5,5,0) 34%,rgba(5,5,5,0) 55%,rgba(5,5,5,.82));pointer-events:none}
+.hubfilm-cap{position:absolute;left:16px;bottom:13px;right:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
+.hubfilm-brand{font-size:10px;letter-spacing:.3em;color:var(--gold-hi);text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.hubfilm-title{font-family:var(--serif);font-size:clamp(17px,3.4vw,24px);color:#fff;line-height:1.15;margin-top:4px;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.hubfilm-note{flex:none;font-size:9.5px;letter-spacing:.18em;color:rgba(239,233,220,.85);text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+@media(max-width:560px){.hubfilm-note{display:none}}
+
+/* Face-wide entrance reveals (CP5) — the Phase 2A motion language,
+   shared: sections rise in once as they enter the viewport. The
+   .motion wrapper class is set by each hub only when the visitor
+   has not asked for reduced motion. */
+.motion .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.motion .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.motion .reveal{opacity:1;transform:none;transition:none}}
+
+/* Per-hub AI presence (CP4) — one labeled shelf/section per hub, with
+   a small Powered-by-AI tag (consult ruling (d): label the shelf,
+   never every card). */
+.ai-tag{display:inline-block;font-size:9px;letter-spacing:.22em;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:999px;padding:3px 9px;text-transform:uppercase;white-space:nowrap}
+.ai-shelf{margin-top:26px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#141105,#0a0a0a 60%);padding:18px 20px}
+.ai-shelf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ai-shelf-title{font-size:11.5px;letter-spacing:.3em;color:var(--gold-hi);text-transform:uppercase}
+.ai-shelf p{font-size:14.5px;line-height:1.6;color:var(--bone)}
+.ai-shelf p b{color:var(--gold-hi)}
+.ai-shelf .ai-doors{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ai-shelf .ai-doors button{background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);border-radius:999px;
+  padding:8px 15px;font-size:12px;letter-spacing:.08em;cursor:pointer}
+.ai-shelf .ai-doors button:hover{border-color:var(--gold);background:rgba(212,175,55,.08)}
+
+/* FAITHGUIDE — the persistent AI host (CP4, consult ruling (c)): a
+   quiet gold button, bottom-right; its panel carries FAQs, door
+   shortcuts, feature notes and the pastoral routing line. It is NOT
+   a route into Faith Answers. Dismissal of the greeting bubble is
+   remembered (localStorage) — the button itself always stays. */
+#faithguide{position:fixed;right:16px;bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + var(--guide-gap));z-index:65;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media(min-width:861px){#faithguide{bottom:20px}}
+#fg-btn{display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#241a05,#171204);border:1px solid var(--gold);
+  color:var(--gold-hi);border-radius:999px;padding:11px 18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 18px rgba(212,175,55,.22);cursor:pointer}
+#fg-btn:hover{box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 28px rgba(212,175,55,.4)}
+#fg-btn .fg-spark{color:var(--gold);font-size:14px}
+@media(max-width:860px){
+  #fg-btn{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;font-size:0}
+  #fg-btn .fg-spark{font-size:17px}
+}
+.fg-bubble{max-width:250px;background:var(--coal);border:1px solid var(--gold-dim);border-radius:14px;padding:12px 14px;
+  font-size:13px;line-height:1.5;color:var(--bone);box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.fg-bubble b{color:var(--gold-hi)}
+.fg-bubble button{display:block;margin-top:8px;background:none;border:none;color:var(--gold);font-size:11.5px;
+  letter-spacing:.1em;text-transform:uppercase;padding:0;cursor:pointer}
+#fg-panel{width:min(330px,calc(100vw - 32px));max-height:min(70vh,560px);overflow-y:auto;background:var(--coal);
+  border:1px solid var(--gold-dim);border-radius:18px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#fg-panel[hidden],.fg-bubble[hidden]{display:none}
+#fg-panel h3{font-family:var(--serif);font-size:19px;color:var(--bone)}
+#fg-panel h3 span{color:var(--gold)}
+#fg-panel .fg-sub{font-size:10px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin-top:3px}
+#fg-panel p{font-size:13.5px;line-height:1.6;color:var(--mute);margin-top:10px}
+#fg-panel p b{color:var(--bone)}
+#fg-panel .fg-q{font-size:13.5px;color:var(--gold-hi);margin-top:14px;font-weight:700}
+#fg-panel .fg-doors{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#fg-panel .fg-doors button{background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);border-radius:999px;
+  padding:7px 13px;font-size:11.5px;letter-spacing:.06em;cursor:pointer}
+#fg-panel .fg-doors button:hover{border-color:var(--gold)}
+#fg-panel .fg-close{margin-top:16px;width:100%;background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);
+  border-radius:999px;padding:10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+body.player-on #faithguide{bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + 8px + var(--player-h) + var(--guide-gap))}
+@media(min-width:861px){body.player-on #faithguide{bottom:calc(var(--player-h) + 14px + var(--guide-gap))}}
+
+/* ---------- PAGE-TURN SHELL (founder directive 2026-11-23 19:12 MST:
+   "switching between hubs, like a book. it goes from page to page like
+   the bible") — the whole site is ONE BOOK, the hubs its chapters.
+   A gold-edged page plane sweeps the viewport on hub-to-hub switches,
+   carrying the destination's chapter title at the cover point. The
+   plane is a shell overlay ONLY (shell.js PageTurn): the hub render
+   path is untouched, the swap lands underneath the covered moment,
+   and the plane is pointer-events:none at all times — it can never
+   trap a tap. z-index 75: above hub/nav/player/stage, below the Now
+   Playing page (80) and auth (120) — with Now Playing open, switches
+   happen behind it and no turn shows. Transform/opacity only. */
+#pt-wrap{position:fixed;inset:0;z-index:75;pointer-events:none;overflow:hidden;perspective:1300px}
+.pt-plane{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(102deg,#070604,#14110a 38%,#100e08 55%,#0a0906 78%,#060505);
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.16),inset 0 0 120px rgba(0,0,0,.55);
+  will-change:transform;animation-duration:560ms;animation-timing-function:cubic-bezier(.32,.02,.24,1);animation-fill-mode:forwards}
+.pt-plane::before{content:'';position:absolute;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold) 45%,var(--gold-dim));
+  box-shadow:0 0 18px rgba(212,175,55,.55),0 0 46px rgba(212,175,55,.25)}
+.pt-plane::after{content:'';position:absolute;top:0;bottom:0;width:22vw;max-width:300px;
+  background:linear-gradient(90deg,rgba(0,0,0,.5),transparent)}
+.pt-plane.pt-fwd::before{left:0}
+.pt-plane.pt-fwd::after{right:0;transform:scaleX(-1)}
+.pt-plane.pt-back::before{right:0}
+.pt-plane.pt-back::after{left:0}
+.pt-plane.pt-fwd{animation-name:pt-turn-fwd}
+.pt-plane.pt-back{animation-name:pt-turn-back}
+@keyframes pt-turn-fwd{0%{transform:translateX(103%) rotateY(9deg)}42%{transform:translateX(0) rotateY(0)}58%{transform:translateX(0) rotateY(0)}100%{transform:translateX(-103%) rotateY(-9deg)}}
+@keyframes pt-turn-back{0%{transform:translateX(-103%) rotateY(-9deg)}42%{transform:translateX(0) rotateY(0)}58%{transform:translateX(0) rotateY(0)}100%{transform:translateX(103%) rotateY(9deg)}}
+.pt-chapter{text-align:center;animation:pt-title 560ms ease forwards;padding:0 24px}
+.pt-kicker{font-size:10px;letter-spacing:.42em;text-indent:.42em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.pt-title{font-family:var(--serif);font-size:clamp(34px,9vw,62px);letter-spacing:.3em;text-indent:.3em;color:var(--gold-hi);
+  text-transform:uppercase;line-height:1.1;text-shadow:0 2px 26px rgba(212,175,55,.25)}
+.pt-rule{width:64px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+@keyframes pt-title{0%{opacity:0;transform:translateY(10px)}30%{opacity:0}45%{opacity:1;transform:none}62%{opacity:1}84%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.pt-plane,.pt-chapter{animation:none}}
+/* ===== READ POLISH P-S1 — the AI shelf, re-skinned (POLISH-PACKET 1.6) ===== */
+#faith-read-app .ai-shelf{border:1px solid var(--gold-dim);border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(212,175,55,.13),transparent 55%),var(--coal);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 46px rgba(212,175,55,.10);animation:fr-shelf-glow 5s ease-in-out infinite alternate}
+#faith-read-app .ai-shelf .ai-tag{background:linear-gradient(120deg,var(--gold-dim),var(--gold) 45%,var(--gold-hi));color:#141005;font-weight:700}
+@keyframes fr-shelf-glow{from{box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 34px rgba(212,175,55,.07)}to{box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 52px rgba(212,175,55,.14)}}
+@media(prefers-reduced-motion:reduce){#faith-read-app .ai-shelf{animation:none}}
+
+/* =====================================================================
+   PLAYER + GUIDE FIX (founder defects, 2026-12-19 — packet player-fab-fix)
+   Two phone-only cures (<=860px, where both defects live). Desktop rules
+   above are untouched. This block is APPENDED at EOF: it modifies zero
+   existing lines, and wins its cascade ties by source order.
+
+   DEFECT 1 — the mini-player hid the song name ("The Sound o…").
+   The bar's side-by-side geometry leaves the meta column ~58-100px:
+   cover (46) + five 38px transport buttons (214) + gaps inside a 342px
+   inner width. No font trick fixes that; the bar must stack. On phone
+   the transport moves to its own full-width row under the meta, the
+   provenance chip leaves the title row and rides as a badge straddling
+   the bar's top-right border (out of every text flow), and the title
+   gets the meta's full ~284px, wrapping to at most two lines at full
+   size — the catalog's longest face string (64 chars, the album-queue
+   composite) fits two lines; the longest track title (47) fits easily.
+   --player-h grows 96 -> 134 on phone only; every offset that derives
+   from it (body padding, guide dock) follows the token.
+
+   DEFECT 2 — the floating gold guide circle (✦) covered page content.
+   It was position:fixed above the bottom bar; the body padding only
+   ever protected the FOOT of a page, so mid-scroll the circle floated
+   over whatever passed beneath it (credits text, album cards). On
+   phone the button now DOCKS inside the bottom bar's own band — the
+   one strip of the screen that is always chrome, never content: the
+   bar reserves a 54px lane at its right end (padding-right) and the
+   button (44px) sits centered in the 62px band. It no longer moves
+   when the player opens, and the dead guide reservation comes out of
+   the body padding, so page feet end at the bar, not 84px past it.
+   Same button, same ✦, same panel — it just lives in the bar now.
+   ===================================================================== */
+@media(max-width:860px){
+  :root{--player-h:134px}
+
+  /* --- Defect 1: stacked mini-player, full song name --- */
+  #player{flex-wrap:wrap;align-content:center;row-gap:6px}
+  .player-cover{order:1}
+  .player-meta{order:2;flex:1 1 0;min-width:0}
+  .player-title{white-space:normal;text-overflow:clip;line-height:1.28;max-height:2.56em;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  #player .prov-chip{position:absolute;top:-9px;right:14px;background:#0d0d0d;z-index:2}
+  .player-controls{order:3;flex:1 1 100%;justify-content:flex-end}
+
+  /* --- Defect 2: guide button docked in the bottom bar --- */
+  .bottombar{padding-right:54px}
+  #faithguide{right:5px;bottom:9px}
+  body.player-on #faithguide{bottom:9px}
+  body{padding-bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px))}
+  body.player-on{padding-bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + 8px + var(--player-h))}
+}
+
+/* ===== CURE BUILD (2026-12-20) — shell footer + account-chrome affordance.
+   Appended block, same pattern as the Door-1 FAB fix: the footer is
+   injected by shell.js (Privacy beside Community Rules, per the
+   verdict) and the signed-in name/initials/avatar open Settings. */
+.house-footer{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center;padding:26px 18px 30px;border-top:1px solid #2a2519;color:#a89f8d;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.house-footer .hf-brand{color:#d4af37;font-weight:900;letter-spacing:2px}
+.house-footer a{color:#a89f8d;text-decoration:none}
+.house-footer a:hover{color:#d4af37}
+.house-footer .hf-rules{background:none;border:0;color:#a89f8d;font:inherit;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;padding:0}
+.house-footer .hf-rules:hover{color:#d4af37}
+@media(max-width:860px){.house-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
+#acct-member .acct-name{cursor:pointer}
+#acct-member .acct-name:hover{color:#d4af37}
+#acct-member .acct-initials{cursor:pointer}
+#acct-member .acct-avatar{cursor:pointer}
