@@ -2465,43 +2465,187 @@ const Auth = {
      input never mounts, a shape an any-content test would pass while the
      sign-in stays unusable. The subtree (light DOM plus every shadow root
      it contains) counts as painted only when it holds a form control. */
-  _mountHasControl(root) {
+  /* REFINEMENT (2026-12-24, joint-review principles A–C): the watchdog
+     judges a USABLE form — a form control that is rendered visible and
+     enabled. A disabled or invisible input is not a sign-in anyone can
+     use, so mere DOM existence no longer stands the watchdog down. The
+     subtree walk (light DOM plus every shadow root it contains) is
+     shared by all the mount tests below. */
+  _mountEls(root) {
+    const out = [];
     const stack = [root];
     while (stack.length) {
       const scope = stack.pop();
       if (!scope) continue;
-      if (typeof scope.querySelector === 'function' && scope.querySelector('input, select, textarea')) return true;
       if (scope.shadowRoot) stack.push(scope.shadowRoot);
       if (typeof scope.querySelectorAll === 'function') {
-        scope.querySelectorAll('*').forEach((el) => { if (el.shadowRoot) stack.push(el.shadowRoot); });
+        scope.querySelectorAll('*').forEach((el) => { out.push(el); if (el.shadowRoot) stack.push(el.shadowRoot); });
       }
     }
+    return out;
+  },
+
+  _mountVisible(el) {
+    if (!el || el.hidden === true) return false;
+    const st = el.style || {};
+    if (st.display === 'none' || st.visibility === 'hidden' || st.visibility === 'collapse') return false;
+    try { if (typeof el.getAttribute === 'function' && el.getAttribute('aria-hidden') === 'true') return false; } catch { /* noop */ }
+    try {
+      const cs = window.getComputedStyle && window.getComputedStyle(el);
+      if (cs && (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse')) return false;
+    } catch { /* noop */ }
+    try { if (typeof el.getClientRects === 'function' && el.getClientRects().length === 0) return false; } catch { /* noop */ }
+    return true;
+  },
+
+  _mountHasControl(root) {
+    return this._mountEls(root).some((el) => {
+      const tag = (el.tagName || '').toLowerCase();
+      if (tag !== 'input' && tag !== 'select' && tag !== 'textarea') return false;
+      if (el.disabled) return false;
+      if (tag === 'input' && String(el.type || '').toLowerCase() === 'hidden') return false;
+      return this._mountVisible(el);
+    });
+  },
+
+  /* A working auth method: a visible, enabled button or link a member
+     can actually take (the Google-button-only shape is the known case).
+     The house's own retry buttons never count — they are recovery
+     furniture, not an auth method. */
+  _mountHasWorkingMethod(root) {
+    return this._mountEls(root).some((el) => {
+      const tag = (el.tagName || '').toLowerCase();
+      const role = typeof el.getAttribute === 'function' ? el.getAttribute('role') : null;
+      if (tag !== 'button' && tag !== 'a' && role !== 'button') return false;
+      if (el.disabled) return false;
+      let n = el;
+      while (n && n !== root) {
+        const cls = String(n.className || '');
+        if (cls.includes('si-retry') || cls.includes('si-degraded-note')) return false;
+        n = n.parentElement;
+      }
+      return this._mountVisible(el);
+    });
+  },
+
+  /* Principle A — a step is progressing, so the watchdog suspends
+     instead of judging. Every signal is live and self-clearing; none
+     is a latch that can suspend the watchdog forever:
+     - Clerk's own flow resource has moved past the identifier step
+       (first/second factor, new password, protect check), or a
+       verification carries an external (OAuth) redirect;
+     - a visible frame is painted in the mount (CAPTCHA widget, OAuth
+       surface), or the mount reports itself busy (aria-busy, a
+       progress indicator);
+     - the member has engaged a control in the mount AND focus is
+       currently away from the document (an OAuth popup or a passkey
+       dialog holds it) — when the popup/dialog closes, focus returns
+       and this signal clears on its own. */
+  _mountStepInProgress(node) {
+    try {
+      const C = window.Clerk;
+      const flows = C && C.client ? [C.client.signIn, C.client.signUp] : [];
+      for (const f of flows) {
+        if (!f) continue;
+        if (f.status && f.status !== 'needs_identifier') return true;
+        const vv = f.firstFactorVerification || f.secondFactorVerification;
+        if (vv && (vv.externalVerificationRedirectURL || vv.status === 'verified' || vv.status === 'transferable')) return true;
+      }
+    } catch { /* a Clerk state hiccup reads as no signal, never as a stall */ }
+    const els = this._mountEls(node);
+    if (els.some((el) => (el.tagName || '').toLowerCase() === 'iframe' && this._mountVisible(el))) return true;
+    if (els.some((el) => typeof el.getAttribute === 'function'
+      && (el.getAttribute('aria-busy') === 'true' || el.getAttribute('role') === 'progressbar')
+      && this._mountVisible(el))) return true;
+    if (node._siFlowEngaged && typeof document.hasFocus === 'function' && !document.hasFocus()) return true;
     return false;
   },
 
+  /* Engagement is recorded from real member input inside the mount
+     (installed once per node, capture phase, before Clerk's own
+     handlers run). It only ever feeds the focus-away signal above. */
+  _watchMountEngagement(node) {
+    if (!node || node._siFlowListen || typeof node.addEventListener !== 'function') return;
+    node._siFlowListen = true;
+    const mark = (e) => {
+      let el = e && e.target;
+      while (el && el !== node) {
+        const tag = (el.tagName || '').toLowerCase();
+        const role = typeof el.getAttribute === 'function' ? el.getAttribute('role') : null;
+        if (tag === 'button' || tag === 'a' || tag === 'input' || tag === 'select' || tag === 'textarea' || role === 'button') { node._siFlowEngaged = true; return; }
+        el = el.parentElement;
+      }
+    };
+    node.addEventListener('pointerdown', mark, true);
+    node.addEventListener('click', mark, true);
+    node.addEventListener('keydown', mark, true);
+  },
+
+  /* Principle B — degraded is not dead. When a working auth method
+     painted but the form never completed, the recovery note is added
+     ALONGSIDE the mount (a sibling in the card, or inside the mount
+     container when there is no parent to hold it) and the working
+     method is left exactly where it was: no remount, no clearing, no
+     replacement. Try again is the member's own tap — it starts a
+     fresh attempt through mountIntoPage, as the fail-soft note's
+     retry always has. */
+  _degradedNote(node, kind) {
+    const host = node.parentElement || node;
+    if (host.querySelector && host.querySelector('.si-degraded-note')) return;
+    const note = document.createElement('p');
+    note.className = 'si-note si-degraded-note';
+    note.innerHTML = '<b>Part of sign-in did not finish loading.</b><br>What is on the card still works — you can keep going with it, or reload the whole desk. <button type="button" class="si-retry">Try again</button>';
+    note.querySelector('.si-retry')?.addEventListener('click', () => this.mountIntoPage(node, kind));
+    host.appendChild(note);
+  },
+
+  /* Principles A + C — the watchdog clock starts where it always has
+     (armed immediately after the mount call, which mountIntoPage only
+     reaches once Clerk is loaded), but it now counts FOREGROUND time
+     only: 250 ms ticks accumulate solely while the document is
+     visible, so a backgrounded tab cannot burn the window. Guards are
+     re-checked on every tick, and an authenticated transition disarms
+     the watchdog outright — once a session exists it takes no action
+     of any kind. The recovery budget is unchanged and shared with the
+     route-head strip (principle D): exactly one automatic remount per
+     failed attempt, carried by the remounted flag; suspension for a
+     progressing step re-arms WITHOUT consuming it, and nothing in
+     this flow ever reloads the page. */
   _armMountWatchdog(node, kind, seq, remounted = false) {
-    setTimeout(() => {
-      if (!node.isConnected || (node._siSeq || 0) !== seq) return;
-      if (!/^\/(signin|join)(\/|$)/.test(location.hash.replace(/^#/, ''))) return;
-      if (this.signedIn()) return;
+    this._watchMountEngagement(node);
+    const WINDOW_MS = 6500;
+    const TICK_MS = 250;
+    let elapsed = 0;
+    const stop = () => { if (typeof clearInterval === 'function') clearInterval(timer); };
+    const tick = () => {
+      if (!node.isConnected || (node._siSeq || 0) !== seq) { stop(); return; }
+      if (!/^\/(signin|join)(\/|$)/.test(location.hash.replace(/^#/, ''))) { stop(); return; }
+      if (this.signedIn()) { stop(); return; }
+      const hidden = (typeof document !== 'undefined')
+        && (document.hidden === true || document.visibilityState === 'hidden');
+      if (hidden) return;
+      elapsed += TICK_MS;
+      if (elapsed < WINDOW_MS) return;
+      stop();
       if (this._mountHasControl(node)) return;
+      if (this._mountStepInProgress(node)) { this._armMountWatchdog(node, kind, seq, remounted); return; }
+      if (this._mountHasWorkingMethod(node)) { this._degradedNote(node, kind); return; }
       if (!remounted) {
-        /* One clean remount: _mountPage unmounts any prior component and
-           clears the node before mounting again. If that mount paints a
-           form control, the second watchdog stands down; if it also
-           stalls, the note fires. */
+        /* One clean remount: _mountPage unmounts any prior component
+           and clears the node before mounting again. The re-armed
+           watchdog judges the new mount on its own foreground
+           window; a usable form stands it down silently. */
         this._mountPage(node, kind);
         if (!node.isConnected || (node._siSeq || 0) !== seq) return;
         if (!/^\/(signin|join)(\/|$)/.test(location.hash.replace(/^#/, ''))) return;
         if (this.signedIn()) return;
-        if (this._mountHasControl(node)) return;
         this._armMountWatchdog(node, kind, seq, true);
         return;
       }
       this._pageNote(node, kind);
-    }, 6500);
+    };
+    const timer = setInterval(tick, TICK_MS);
   },
-
 
   _pageNote(node, kind) {
     node.innerHTML = '<p class="si-note"><b>Sign-in couldn\'t load from this network.</b><br>The whole house stays open to read — nothing here is locked. <button type="button" class="si-retry">Try again</button></p>';
