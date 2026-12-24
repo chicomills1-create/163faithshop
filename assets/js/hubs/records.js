@@ -26273,6 +26273,14 @@ body.player-on .rec{padding-bottom:calc(var(--player-h,96px) + 84px)}
 .rec-shelf-card:hover .rec-face-art img{transform:scale(1.05)}
 .rec-shelf-card .rec-face-art video.rec-living-film{height:100%}
 @media (prefers-reduced-motion: reduce){.rec-shelf-card .rec-face-art img{transition:none}.rec-shelf-card:hover .rec-face-art img{transform:none}}
+/* ——— SHELF TIERS + GOLD + STATUS (founder orders 2026-12-24) ———
+   Gold = full album: a tier-1 shelf card (a principal Original
+   whose every track plays) carries the gold frame — the same
+   gold-dim the album cards wear, one meaning everywhere on the
+   page. The status line sits in the AF-3 face-card slot (the
+   .rec-face-on seat, under the one-liner) in gold-dim caps. */
+.rec-shelf-card.rec-face-gold{border-color:var(--gold-dim)}
+.rec-face-status{color:var(--gold-dim);font-size:10.5px;font-weight:700;letter-spacing:.16em;line-height:1.5;margin:6px 12px 12px}
 `;
 
 /* ================= STRUCTURE ================= */
@@ -28451,9 +28459,18 @@ function wallCountLine(g) {
   return parts.concat(wallFamilyLineParts(g.lead)).join(' \u00b7 ');
 }
 
-function wallArtistCardHtml(g) {
+/* COLLECTIONS FORKS (founder orders 2026-12-24): the wall's
+   compilation cards, minus every Play control — no data-nr-play,
+   no Play button, no remix-play note. Everything else is the
+   landed card: cover, NEW tag, count line, and the open action;
+   the click opens the album page through wireAlbumNav, as
+   before. The artist fork covers a single-principal family
+   ever filed under Collections. (The genre rows no longer
+   render album cards at all — their shelves carry the row —
+   so wallArtistCardHtml/wallFamilyCardHtml had no other
+   consumer and are removed with this packet.) */
+function wallCollectionArtistCardHtml(g) {
   const a = g.lead.unit.album;
-  const target = nrPlayTarget(g.lead.unit);
   const name = wallArtistName(g);
   const line = wallCountLine(g);
   return `
@@ -28465,18 +28482,15 @@ function wallArtistCardHtml(g) {
       <div class="t">${esc(a.name || a.title)}</div>
       <div class="a">${esc(a.hubLine)}</div>
       ${line ? `<div class="rec-wall-count">${esc(line)}</div>` : ''}
-      ${target && target.viaRemix ? '<span class="rec-nr-note">Original not yet playable — Play queues The Remix</span>' : ''}
       <div class="rec-alb-card-actions">
-        ${target ? `<button type="button" class="rec-playbtn" data-nr-play="${esc(target.album.slug)}">\u25b6 Play${target.viaRemix ? ' The Remix' : ''}</button>` : ''}
-        <span class="rec-alb-open">Explore albums <span>\u2192</span></span>
+        <span class="rec-alb-open">Explore albums <span>→</span></span>
       </div>
     </div>
   </article>`;
 }
 
-function wallFamilyCardHtml(card) {
+function wallCollectionCardHtml(card) {
   const a = card.fam.unit.album;
-  const target = nrPlayTarget(card.fam.unit);
   const line = wallFamilyLineParts(card.fam).join(' \u00b7 ');
   return `
   <article class="rec-wall-card reveal" data-album-page="${esc(a.slug)}" data-wall-family="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.title)} — its page">
@@ -28486,9 +28500,7 @@ function wallFamilyCardHtml(card) {
       <div class="a">${esc(a.hubLine)}</div>
       ${wallIsNewDate(nrFamilyDate(card.fam.meta)) ? '<span class="rec-new-chip">NEW</span>' : ''}
       ${line ? `<div class="rec-wall-count">${esc(line)}</div>` : ''}
-      ${target && target.viaRemix ? '<span class="rec-nr-note">Original not yet playable — Play queues The Remix</span>' : ''}
       <div class="rec-alb-card-actions">
-        ${target ? `<button type="button" class="rec-playbtn" data-nr-play="${esc(target.album.slug)}">\u25b6 Play${target.viaRemix ? ' The Remix' : ''}</button>` : ''}
         <span class="rec-alb-open">${esc(a.hubAction)}</span>
       </div>
     </div>
@@ -28504,8 +28516,9 @@ function wallFamilyCardHtml(card) {
    between the row header and the album grid, the row's sound gets
    its wall of fame — every act whose home sound (or cross-listing)
    is that row's genre, as a face card: portrait (Packet-3 spec),
-   name plate, and the §7.6 one-liner (CARD_LINE). Nothing else on
-   the card — no album counts, no catalog strings.
+   name plate, and the §7.6 one-liner (CARD_LINE), plus — since
+   the founder orders of 2026-12-24 — the tier status line
+   (shelfTierOf). No album counts, no catalog strings on the card.
 
    Membership comes from AF-1's table (SOUND_ACTS via soundActs,
    the §2f derivation — 164/164 coverage), NOT from album data:
@@ -28519,8 +28532,9 @@ function wallFamilyCardHtml(card) {
    stays out of scope (spec §3), as do metal-hardcore,
    indie-acoustic and genreless.
 
-   Order (spec §3): playable first (an act holding a playable
-   flagship), then A–Z. A cross-listed act (SOUND_SECONDARY) is a
+   Order (spec §3, as amended by the founder orders of
+   2026-12-24): by shelf tier — full album first, then playable
+   music, then the rest (shelfTierOf) — then A–Z. A cross-listed act (SOUND_SECONDARY) is a
    real membership but not a resident: it renders under "Also in
    this sound", the landed distinction, in the same card spec.
    The shelf header carries the row's tagline (the same landed
@@ -28550,8 +28564,50 @@ const ROW_SOUNDS = {
   collections: [],
 };
 
+/* SHELF TIERS + STATUS (founder orders 2026-12-24): each shelf
+   card's tier is derived from the same play truth the rest of
+   the label reads — principalAlbumsOf + albumRows for the full
+   album, flagshipOf for any playable music of their own,
+   heardOnIndex for a playable guest spot.
+   Tier 1: a principal Original whose every row is playable —
+   a full album you can play through; its card carries the
+   gold frame and reads LATEST RELEASE · <the album>.
+   Tier 2: playable music but no full album — LATEST RELEASE ·
+   <the flagship> when the music is their own, HEARD ON ·
+   <host album> — <principal billing> when it is a guest spot
+   (the host the artist page's HEARD ON section leads with —
+   its group order: playable first, then catalog; every edge
+   here is playable, so catalog order decides). Tier 3: no
+   playable music yet — no status line.
+   Album names are the frames' own name field (the album
+   page's H1 form); the title field carries the billing
+   suffix, and HEARD ON appends the billing itself. */
+function shelfTierOf(page) {
+  const full = principalAlbumsOf(page.slug).filter((a) => {
+    const rows = albumRows(a);
+    return rows.length >= 1 && rows.every(({ rel }) => rel && rel.state === 'playable' && rel.src);
+  });
+  if (full.length) {
+    const latest = full[full.length - 1];
+    return { tier: 1, status: `LATEST RELEASE \u00b7 ${latest.name || latest.title}` };
+  }
+  const flag = flagshipOf(page);
+  if (flag) return { tier: 2, status: `LATEST RELEASE \u00b7 ${flag.title}` };
+  const edges = (heardOnIndex().get(page.slug) || []).filter((e) => e.playable);
+  if (edges.length) {
+    const hosts = new Map();
+    for (const e of edges) if (!hosts.has(e.album.slug)) hosts.set(e.album.slug, e.album);
+    const host = [...hosts.values()].sort((x, y) => { const kx = albumCatalogKey(x), ky = albumCatalogKey(y); return kx === ky ? 0 : (kx < ky ? -1 : 1); })[0];
+    const principals = ALBUM_PRINCIPALS[host.slug] || [];
+    const nameOf = (slug) => { const a = (pagesDoc.artists || []).find((x) => x.slug === slug); return a ? a.name : slug; };
+    const billing = principals.length ? principals.map(nameOf).join(' & ') : '16:3 Faith Records';
+    return { tier: 2, status: `HEARD ON \u00b7 ${host.name || host.title} \u2014 ${billing}` };
+  }
+  return { tier: 3, status: '' };
+}
+
 /* The row's shelf membership: main residents + cross-listings,
-   each playable-first then A–Z. Derived from AF-1's table alone. */
+   each by shelf tier then A–Z. Derived from AF-1's table alone. */
 function shelfMembersOf(rowKey) {
   const sounds = ROW_SOUNDS[rowKey] || [];
   const seen = new Set();
@@ -28569,20 +28625,24 @@ function shelfMembersOf(rowKey) {
       (secondary.has(s) ? cross : main).push(page);
     }
   }
+  const tiers = new Map();
+  for (const p of [...main, ...cross]) tiers.set(p.slug, shelfTierOf(p).tier);
   const order = (arr) => arr.sort((x, y) =>
-    ((flagshipOf(y) ? 1 : 0) - (flagshipOf(x) ? 1 : 0)) || x.name.localeCompare(y.name));
+    (tiers.get(x.slug) - tiers.get(y.slug)) || x.name.localeCompare(y.name));
   return { main: order(main), cross: order(cross) };
 }
 
 /* The shelf card: AF-3's face card (Packet-3 artist spec) plus the
    living hook — the one card family the pilot's scope lock names. */
 function shelfCardHtml(page) {
+  const t = shelfTierOf(page);
   return `
-    <article class="rec-face-card rec-shelf-card${frameClass(page)}" data-artist-page="${esc(page.slug)}"${livingHookOf(page)} role="link" tabindex="0" aria-label="Open ${esc(page.name)} — their page">
-      <div class="rec-face-art"><img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)} onerror="this.remove()">
+    <article class="rec-face-card rec-shelf-card${frameClass(page)}${t.tier === 1 ? ' rec-face-gold' : ''}" data-artist-page="${esc(page.slug)}"${livingHookOf(page)} role="link" tabindex="0" aria-label="Open ${esc(page.name)} — their page">
+      <div class="rec-face-art"><img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)}" onerror="this.remove()">
         <div class="rec-face-plate"><span class="rec-face-name">${esc(page.name)}</span></div>
       </div>
-      <p class="rec-face-line">${esc(cardLineOf(page))}</p>
+      <p class="rec-face-line">${esc(cardLineOf(page))}</p>${t.status ? `
+      <p class="rec-face-status">${esc(t.status)}</p>` : ''}
     </article>`;
 }
 
@@ -28610,34 +28670,53 @@ function genreShelfHtml(r) {
       </div>`;
 }
 
-/* The wall itself: genre rows in RELEASE_ROWS order (the New
-   Releases taxonomy), artists alphabetical inside each row, a
-   row with no cards rendering nothing at all. Card navigation
-   rides the house wiring — data-artist-page (wirePageNav) for
-   artist cards, data-album-page (wireAlbumNav) for family cards,
-   data-nr-play (wireNewReleases) for every Play — and wireWall
-   below adds only the disclosure + return-state behavior. */
+/* The wall itself (founder orders 2026-12-24): genre rows in
+   RELEASE_ROWS order carry ARTIST CARDS ONLY — the genre shelf
+   is each row's card set; a tap opens the artist's page, where
+   their info and music live, and the album opens and plays
+   from there. No card in this section carries a Play button.
+   The one exception is Label Collections: a compilation has
+   no single artist page, so its album cards stay — rendered
+   play-free by the Collections forks above (a tap opens the
+   compilation's album page). The row header carries ONE count
+   per row: the shelf's artist count for genre rows (the same
+   number the shelf pill prints), the grid's own count for
+   Collections. Card navigation rides the house wiring —
+   data-artist-page (wirePageNav) for artist cards,
+   data-album-page (wireAlbumNav) for collection cards — and
+   wireWall below adds only the disclosure + return-state
+   behavior. */
 function albumCardsHtml() {
   const cards = wallCards();
   return RELEASE_ROWS.map((r) => {
-    const mine = cards.filter((c) => c.row === r.key);
-    if (!mine.length) return '';
-    const named = mine.map((c) => ({ c, name: c.type === 'artist' ? wallArtistName(c) : c.fam.unit.album.title }));
-    named.sort((x, y) => {
-      const a = x.name.toLowerCase();
-      const b = y.name.toLowerCase();
-      return a < b ? -1 : a > b ? 1 : 0;
-    });
-    const nArt = mine.filter((c) => c.type === 'artist').length;
-    const nAlb = mine.length - nArt;
-    const noun = [nArt ? `${nArt} ARTIST${nArt === 1 ? '' : 'S'}` : '', nAlb ? `${nAlb} ALBUM${nAlb === 1 ? '' : 'S'}` : ''].filter(Boolean).join(' \u00b7 ');
-    return `
+    if (!(ROW_SOUNDS[r.key] || []).length) {
+      const mine = cards.filter((c) => c.row === r.key);
+      if (!mine.length) return '';
+      const named = mine.map((c) => ({ c, name: c.type === 'artist' ? wallArtistName(c) : c.fam.unit.album.title }));
+      named.sort((x, y) => {
+        const a = x.name.toLowerCase();
+        const b = y.name.toLowerCase();
+        return a < b ? -1 : a > b ? 1 : 0;
+      });
+      const nArt = mine.filter((c) => c.type === 'artist').length;
+      const nAlb = mine.length - nArt;
+      const noun = [nArt ? `${nArt} ARTIST${nArt === 1 ? '' : 'S'}` : '', nAlb ? `${nAlb} ALBUM${nAlb === 1 ? '' : 'S'}` : ''].filter(Boolean).join(' \u00b7 ');
+      return `
     <div class="rec-wall-row" id="rec-row-${esc(r.key)}" data-wall-row="${esc(r.key)}" data-count="${mine.length}">
       <div class="rec-nr-rowhead"><span class="no">${esc(r.no)}</span><h3>${esc(r.label)}</h3><span class="ct">${noun}</span></div>
-      ${genreShelfHtml(r)}
-      <div class="rec-wall-grid">${named.map((x) => (x.c.type === 'artist' ? wallArtistCardHtml(x.c) : wallFamilyCardHtml(x.c))).join('')}
+      <div class="rec-wall-grid">${named.map((x) => (x.c.type === 'artist' ? wallCollectionArtistCardHtml(x.c) : wallCollectionCardHtml(x.c))).join('')}
       </div>
       ${mine.length > WALL_LIMIT_MIN ? `<button type="button" class="rec-wall-toggle" data-wall-toggle="${esc(r.key)}" data-wall-more="View all ${noun.toLowerCase()} \u2192" aria-expanded="false">View all ${noun.toLowerCase()} <span>\u2192</span></button>` : ''}
+    </div>`;
+    }
+    const { main, cross } = shelfMembersOf(r.key);
+    const total = main.length + cross.length;
+    if (!total) return '';
+    const noun = `${total} ARTIST${total === 1 ? '' : 'S'}`;
+    return `
+    <div class="rec-wall-row" id="rec-row-${esc(r.key)}" data-wall-row="${esc(r.key)}" data-count="${total}">
+      <div class="rec-nr-rowhead"><span class="no">${esc(r.no)}</span><h3>${esc(r.label)}</h3><span class="ct">${noun}</span></div>
+      ${genreShelfHtml(r)}
     </div>`;
   }).join('');
 }
@@ -31077,7 +31156,7 @@ async function renderHub(root, { player } = {}) {
     ${producersSectionHtml()}
     ${rosterHtml()}
     ${bySoundHtml()}
-    <div class="rec-sechead rec-giant-head reveal" id="rec-albums"><span class="no">05 / All Releases</span><h2 class="rec-giant">ALL <span class="gold">RELEASES.</span></h2><p class="rec-pressplay">Press play \u2014 or open the album.</p><p>Every album in the house, filed by sound \u2014 full albums and albums still in the studio, together. The newest carry the NEW tag, right inside their row.</p></div>
+    <div class="rec-sechead rec-giant-head reveal" id="rec-albums"><span class="no">05 / All Releases</span><h2 class="rec-giant">ALL <span class="gold">RELEASES.</span></h2><p class="rec-pressplay">Open an artist \u2014 their albums live on their page.</p><p>Every artist in the house, filed by sound \u2014 full albums first, framed in gold.</p></div>
     ${albumCardsHtml()}
       ${breakHtml()}
     <div class="rec-sechead reveal" id="rec-story"><span class="no">06 / The Story</span><h2>Why a<em> label?</em></h2></div>
