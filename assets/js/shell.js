@@ -2194,6 +2194,17 @@ async function navigate(name) {
   if (name === 'listen') name = 'records';
   if (name === 'account') { /* the account desk IS Settings — the guessed #/account URL rendered a blank main area; land on the real page */ history.replaceState(null, '', '#/settings'); name = 'settings'; }
   if (name === 'watch') { /* retired door — every old link lands on the house Films section */ const rest = window.location.hash.slice('#/watch'.length); history.replaceState(null, '', '#/films' + (rest && rest.startsWith('/') ? rest : '')); name = 'films'; } if (![...HUB_ORDER, 'home', 'people', 'pastor', 'signin', 'join', 'records', 'settings', 'privacy', 'moderation'].includes(name)) name = 'home';
+  /* CLERK LOOP CURE (2026-12-24): Clerk's sign-in URL builder deposits
+     redirect_url=<the entire current href> inside the fragment, where no
+     reader consumes it; every failed pass wraps the href again. Strip the
+     in-fragment query once, here at the route head — before loadHub, render
+     or any Clerk mount — so a mount always starts from the clean route and
+     later wraps stay at depth <= 1. Only the '?' portion is removed: the
+     route and any fragment path segments are preserved, and no other
+     route's hash is touched. */
+  if ((name === 'signin' || name === 'join') && routeFromHash() === name && window.location.hash.includes('?')) {
+    history.replaceState(null, '', window.location.hash.split('?')[0]);
+  }
   root.classList.remove('hub-wide');
   const from = currentHub;
   /* The account page is a desk, not a chapter: no page-turn plane. */
@@ -2430,8 +2441,8 @@ const Auth = {
     node.innerHTML = '';
     this._pageNode = node;
     try {
-      if (kind === 'join' && typeof C.mountSignUp === 'function') C.mountSignUp(node, { appearance: this.appearance });
-      else if (typeof C.mountSignIn === 'function') C.mountSignIn(node, { appearance: this.appearance });
+      if (kind === 'join' && typeof C.mountSignUp === 'function') C.mountSignUp(node, { appearance: this.appearance, fallbackRedirectUrl: 'https://www.163faith.com/#/home' });
+      else if (typeof C.mountSignIn === 'function') C.mountSignIn(node, { appearance: this.appearance, fallbackRedirectUrl: 'https://www.163faith.com/#/home' });
       else { this._pageNote(node, kind); return; }
     } catch (err) {
       /* never swallow silently — the hidden throw behind a silent note
@@ -2447,14 +2458,46 @@ const Auth = {
      the honest note takes the card instead of an empty gold frame.
      If Clerk's own runtime navigates to the hosted pages (its working
      path), the document unloads and this timer dies with it. */
-  _armMountWatchdog(node, kind, seq) {
+  /* Form-control test for the mount watchdog (strengthened 2026-12-24 on
+     the Kairo seat's parallel trace, chair-ruled): a Clerk root element by
+     itself is not a render, and neither is a partial mount — the Kairo
+     sentinel has repeatedly seen the Google button paint while the email
+     input never mounts, a shape an any-content test would pass while the
+     sign-in stays unusable. The subtree (light DOM plus every shadow root
+     it contains) counts as painted only when it holds a form control. */
+  _mountHasControl(root) {
+    const stack = [root];
+    while (stack.length) {
+      const scope = stack.pop();
+      if (!scope) continue;
+      if (typeof scope.querySelector === 'function' && scope.querySelector('input, select, textarea')) return true;
+      if (scope.shadowRoot) stack.push(scope.shadowRoot);
+      if (typeof scope.querySelectorAll === 'function') {
+        scope.querySelectorAll('*').forEach((el) => { if (el.shadowRoot) stack.push(el.shadowRoot); });
+      }
+    }
+    return false;
+  },
+
+  _armMountWatchdog(node, kind, seq, remounted = false) {
     setTimeout(() => {
       if (!node.isConnected || (node._siSeq || 0) !== seq) return;
       if (!/^\/(signin|join)(\/|$)/.test(location.hash.replace(/^#/, ''))) return;
       if (this.signedIn()) return;
-      if (node.childElementCount > 0) return;
-      if (node.shadowRoot && node.shadowRoot.childElementCount > 0) return;
-      if (node.textContent.trim() !== '') return;
+      if (this._mountHasControl(node)) return;
+      if (!remounted) {
+        /* One clean remount: _mountPage unmounts any prior component and
+           clears the node before mounting again. If that mount paints a
+           form control, the second watchdog stands down; if it also
+           stalls, the note fires. */
+        this._mountPage(node, kind);
+        if (!node.isConnected || (node._siSeq || 0) !== seq) return;
+        if (!/^\/(signin|join)(\/|$)/.test(location.hash.replace(/^#/, ''))) return;
+        if (this.signedIn()) return;
+        if (this._mountHasControl(node)) return;
+        this._armMountWatchdog(node, kind, seq, true);
+        return;
+      }
       this._pageNote(node, kind);
     }, 6500);
   },
