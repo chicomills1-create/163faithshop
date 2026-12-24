@@ -26220,7 +26220,7 @@ body.player-on .rec{padding-bottom:calc(var(--player-h,96px) + 84px)}
 @media (prefers-reduced-motion: reduce){.rec-films-card{transition:none}.rec-films-card:hover{transform:none}}
 
 /* ——— ARTIST-FIRST AF-3 (2026-12-23) ———
-   Album bottoms = faces: THE FACES ON THIS RECORD. Face cards
+   Album bottoms = faces: THE GUESTS. Face cards
    carry the Packet 3 artist treatment (4/5, r16, photo-fill on
    the per-artist focus, gradient name plate) + the §7.6
    one-liner under the plate; Packet 1 motion (.25s lift,
@@ -26281,6 +26281,17 @@ body.player-on .rec{padding-bottom:calc(var(--player-h,96px) + 84px)}
    .rec-face-on seat, under the one-liner) in gold-dim caps. */
 .rec-shelf-card.rec-face-gold{border-color:var(--gold-dim)}
 .rec-face-status{color:var(--gold-dim);font-size:10.5px;font-weight:700;letter-spacing:.16em;line-height:1.5;margin:6px 12px 12px}
+/* ——— GUEST PROMO G1 (founder 2026-12-24) ———
+   The guests, at Kairo's size: the album faces grids take the
+   AF-4 shelf geometry — 2 across at phone width, 4 across from
+   820px, the same 14px gap — so a guest card on an album page
+   renders the same size as a face card on the wall. The AF-3B
+   .n1/.n2 caps keep their higher-specificity rules untouched:
+   a row the playable bar leaves with one or two cards keeps the
+   house cap and never stretches. Additions only; the AF-3 base
+   grid rule above is not edited. */
+.rec-faces-grid{grid-template-columns:repeat(2,1fr)}
+@media(min-width:820px){.rec-faces-grid{grid-template-columns:repeat(4,1fr)}}
 `;
 
 /* ================= STRUCTURE ================= */
@@ -27536,7 +27547,7 @@ function filmsHtml(page) {
    (spec fresh-build/artist-first/SPEC.md §3 Surface 2 + §4 AF-3;
    the card one-liner per the settled rule, §7.6.)
 
-   THE FACES ON THIS RECORD: one new section on the album page,
+   THE GUESTS: one new section on the album page,
    between the credits and the footer — faces, not albums, are the
    onward path, so the page no longer dead-ends at the credits.
    Row 1 = the album's own guests, parsed from the ORIGINAL
@@ -27767,7 +27778,7 @@ function compilationFacesOf(album) {
    — albums and singles/features count; a finished album is not
    required. Clean composition, same order: "just make sure it
    looks clean.")
-   THE FACES ON THIS RECORD now cards only the faces whose music
+   THE GUESTS now cards only the faces whose music
    plays: row 1 keeps a guest whose appearance on THIS record
    plays, or who holds playable music of their own; row 2 keeps
    only acts with a playable principal release. Playability is the
@@ -27840,7 +27851,7 @@ function albumFacesHtml(album) {
   const grid2Cls = fewGridCls(row2.length + 1);
   return `
     <section class="rec-faces reveal" aria-label="The faces on this record">
-      <div class="rec-sechead reveal"><span class="no">The Faces</span><h2>THE FACES ON THIS <em>RECORD.</em></h2></div>
+      <div class="rec-sechead reveal"><span class="no">FEATURED ON THIS ALBUM</span><h2>THE <em>GUESTS</em></h2></div>
       ${row1Html ? `<div class="rec-faces-grid${grid1Cls}">${row1Html}${row2Html ? '' : indexCard}
       </div>` : ''}
       ${row2Html ? `<p class="rec-faces-rowlabel">Same genre — more faces</p>
