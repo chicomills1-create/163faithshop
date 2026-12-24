@@ -27418,6 +27418,29 @@ function leadOnIndex() {
 function leadPlayable(slug) {
   return (leadOnIndex().get(slug) || []).some((e) => e.playable);
 }
+
+/* WALL RULE v2 (founder order 2026-12-24 14:16 MST): "We only
+   show artists with their own music... not guest appearing, but
+   music we have downloaded for them, and is on site as downloaded
+   music." ownPlayable is the act's OWN playable music, read from
+   the module's own seams: flagshipOf (a playable release of their
+   own, or a playable row on a principal album — the artist page's
+   play truth), widened by the two seats flagship's read does not
+   walk — a playable alt take on a principal frame, and a playable
+   'additional' bay row on a principal frame. A guest spot on
+   someone else's record is NOT own music (heardOnIndex is not
+   consulted here); row leadership on the house compilations is
+   the separate leadPlayable truth beside it. */
+function ownPlayable(page) {
+  if (flagshipOf(page)) return true;
+  for (const a of principalAlbumsOf(page.slug)) {
+    if (albumRows(a).some(({ rel, alt }) => (rel && rel.state === 'playable' && rel.src) || (alt && alt.state === 'playable' && alt.src))) return true;
+    for (const s of ['lead', 'additional']) {
+      if (frameBayRows(a, s).some((r) => r.state === 'playable' && r.src)) return true;
+    }
+  }
+  return false;
+}
 function heardRowHtml(t) {
   const rel = t.rel;
   const label = `${rel.title} — ${rel.artistName}`;
@@ -28682,14 +28705,18 @@ function shelfMembersOf(rowKey) {
   for (const p of [...main, ...cross]) tiers.set(p.slug, shelfTierOf(p).tier);
   const order = (arr) => arr.sort((x, y) =>
     (tiers.get(x.slug) - tiers.get(y.slug)) || x.name.localeCompare(y.name));
-  /* WALL PLAYABLE CURE (founder order 2026-12-24): the shelf
-     cards only artists whose music plays on this site — tiers
-     1-2 (a full album, own playable music, or a playable guest
-     spot), or a playable row led under their own billing
-     (leadPlayable — the compilations' singers). The bar is
-     derived, never listed: an act rejoins the shelf on its own
-     the day its music lands. */
-  const keeps = (p) => tiers.get(p.slug) !== 3 || leadPlayable(p.slug);
+  /* WALL RULE v2 (founder order 2026-12-24 14:16 MST): the
+     shelf cards only artists with their OWN music on the site —
+     ownPlayable (their own downloaded playable music), or a
+     playable row led under their own billing (leadPlayable —
+     the compilations' singers, whose led track is their own
+     song). A playable guest spot on someone else's record no
+     longer cards an act by itself (it did under the 13:06
+     playable cure, whose tiers 1-2 test this replaces). Albums
+     first stands: the tier order below is untouched. The bar
+     is derived, never listed: an act rejoins the shelf on its
+     own the day its own music lands. */
+  const keeps = (p) => ownPlayable(p) || leadPlayable(p.slug);
   return { main: order(main.filter(keeps)), cross: order(cross.filter(keeps)) };
 }
 
