@@ -479,7 +479,12 @@ const S = {
 };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+/* DAILY REVIEW 2026-12-24: markdown-lite — **bold** in post bodies rendered
+   as literal asterisks (no markdown handling existed anywhere in this
+   module). mdLite runs on the ESCAPED string, before linkify adds any tags,
+   so it can never inject markup: the character class cannot cross a '<'. */
+const mdLite = (s) => s.replace(/\*\*([^*<]+)\*\*/g, '<strong>$1</strong>');
+const linkify = (s) => mdLite(esc(s)).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
 const initials = (name) => {
   const w = String(name || '?').replace(/[^A-Za-z0-9: ]/g, '').split(/\s+/).filter(Boolean);
   if (/16:3/.test(name || '')) return '16:3';
@@ -1639,7 +1644,7 @@ function latestTestCardHtml() {
    circle opens the Directory. The Groups view itself is retired. */
 function suggestedGroupsCardHtml() {
   return `<section class="panel bk-sidecard"><div class="phead"><span class="eyebrow">FIND YOUR ROOM</span><span class="x">✦</span></div>
-      ${S.groups.slice(0, 4).map((g) => { const room = GROUP_TO_ROOM[g.slug]; return `<button type="button" class="bk-mini" ${room ? `data-view="room" data-room="${room}"` : 'data-view="members"'}><span class="bk-gcover">${esc(initials(g.name))}</span><span class="mi"><strong>${esc(g.name)}</strong><small>${g.memberCount} member${g.memberCount === 1 ? '' : 's'} · ${g.isPublic === false ? 'Private' : 'Public'} group</small></span><span class="plus">+</span></button>`; }).join('')}
+      ${S.groups.slice(0, 4).map((g) => { const room = GROUP_TO_ROOM[g.slug]; return `<button type="button" class="bk-mini" ${room ? `data-view="room" data-room="${room}"` : 'data-view="members"'}><span class="bk-gcover">${esc(initials(g.name))}</span><span class="mi"><strong>${esc(g.name)}</strong><small>${room ? 'Room · tap to enter' : 'Opens the member directory'}</small></span><span class="plus">↗</span></button>`; }).join('')}
       <button type="button" class="bk-textlink" data-view="members">OPEN THE DIRECTORY ↗</button></section>`;
 }
 /* P1-9: phone shortcut strip — the hub's doors as a horizontal strip
@@ -2299,7 +2304,7 @@ function postCard(p, inProfile = false) {
     : p.type === 'prayer' ? `<span class="bk-tag">✛ PRAYER REQUEST${p.isAnswered ? ' · ANSWERED ✓' : ''}</span>`
     : p.isPinned ? '<span class="bk-tag pin">PINNED</span>' : '';
   const long = p.body.length > 420;
-  const body = long && !inProfile ? esc(p.body.slice(0, 420)).trimEnd() + '…' : linkify(p.body);
+  const body = long && !inProfile ? mdLite(esc(p.body.slice(0, 420)).trimEnd()) + '…' : linkify(p.body);
   const media = (p.media || []).map((m) => m?.url ? `<img class="bk-postimg" src="${esc(m.url)}" alt="" loading="lazy">` : '').join('');
   /* B-4: on a prayer post the strip is the praying response at
      poster size — the count is the post's real prayerCount and the

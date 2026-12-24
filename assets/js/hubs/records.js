@@ -28379,7 +28379,15 @@ function wallStateLine(album) {
 function wallFamilyLineParts(fam) {
   const parts = [];
   if (!fam.unit.album.groupVersions) parts.push(fam.unit.remix ? 'ORIGINAL + REMIX' : 'ORIGINAL');
-  const state = wallStateLine(fam.unit.album) || (fam.unit.remix ? wallStateLine(fam.unit.remix) : '');
+  /* DAILY REVIEW 2026-12-24: the state line describes the album this card
+     plays — the Original. The Remix frame's building line used to leak in
+     as a fallback, so a COMPLETE Original (Bartholomew: 15 tracks live)
+     advertised "ALBUM IN PROGRESS · 0 OF 10 AVAILABLE" from its unfinished
+     remix. The remix line now speaks only when the Original itself has no
+     playable rows yet — the one case where the family's playable state
+     really is the remix's. */
+  const origPlayable = albumRows(fam.unit.album).some(({ rel }) => rel.state === 'playable' && rel.src);
+  const state = wallStateLine(fam.unit.album) || (fam.unit.remix && !origPlayable ? wallStateLine(fam.unit.remix) : '');
   if (state) parts.push(state);
   return parts;
 }
