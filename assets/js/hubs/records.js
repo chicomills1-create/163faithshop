@@ -27366,6 +27366,47 @@ function heardOnIndex() {
   _heardIndex = byGuest;
   return byGuest;
 }
+
+/* WALL PLAYABLE CURE (founder order 2026-12-24, via the Kairo
+   seat): the genre shelves card only artists whose music plays
+   on this site. Tiers 1-2 already read own music (flagshipOf)
+   and guest spots (heardOnIndex); row leadership completes the
+   truth — the house compilations bill their singers as row
+   artists, not ft. credits, so a playable row led under an act's
+   own billing is their music playing (the same truth
+   billedAppearancePlayable reads for the album bottoms). The
+   lead index is built once, from the same seams heardOnIndex
+   uses (albumRows + the name map + the guest resolver), remix
+   frames excluded — a remix route resolves to its Original, so
+   a remix-only credit plays nowhere of its own. */
+let _leadIndex = null;
+function leadOnIndex() {
+  if (_leadIndex) return _leadIndex;
+  const byLeader = new Map();
+  if (!pagesDoc) { _leadIndex = byLeader; return byLeader; }
+  const nameMap = new Map();
+  for (const a of pagesDoc.artists) nameMap.set(a.name.toLowerCase(), a.slug);
+  for (const album of ALBUMS) {
+    if (hugeIsRemixAlbum(album)) continue;
+    const principals = ALBUM_PRINCIPALS[album.slug] || [];
+    for (const { rel } of albumRows(album)) {
+      const billed = String(rel.artistName || '').trim();
+      if (!billed) continue;
+      const whole = nameMap.get(billed.toLowerCase());
+      const slugs = whole ? [whole] : resolveGuestSlugs(billed, nameMap);
+      for (const slug of slugs) {
+        if (principals.includes(slug)) continue;
+        if (!byLeader.has(slug)) byLeader.set(slug, []);
+        byLeader.get(slug).push({ album, rel, playable: !!(rel.state === 'playable' && rel.src) });
+      }
+    }
+  }
+  _leadIndex = byLeader;
+  return byLeader;
+}
+function leadPlayable(slug) {
+  return (leadOnIndex().get(slug) || []).some((e) => e.playable);
+}
 function heardRowHtml(t) {
   const rel = t.rel;
   const label = `${rel.title} — ${rel.artistName}`;
@@ -28607,7 +28648,8 @@ function shelfTierOf(page) {
 }
 
 /* The row's shelf membership: main residents + cross-listings,
-   each by shelf tier then A–Z. Derived from AF-1's table alone. */
+   each by shelf tier then A–Z. Derived from AF-1's table alone,
+   then held to the wall's playable bar (the cure in the body). */
 function shelfMembersOf(rowKey) {
   const sounds = ROW_SOUNDS[rowKey] || [];
   const seen = new Set();
@@ -28629,7 +28671,15 @@ function shelfMembersOf(rowKey) {
   for (const p of [...main, ...cross]) tiers.set(p.slug, shelfTierOf(p).tier);
   const order = (arr) => arr.sort((x, y) =>
     (tiers.get(x.slug) - tiers.get(y.slug)) || x.name.localeCompare(y.name));
-  return { main: order(main), cross: order(cross) };
+  /* WALL PLAYABLE CURE (founder order 2026-12-24): the shelf
+     cards only artists whose music plays on this site — tiers
+     1-2 (a full album, own playable music, or a playable guest
+     spot), or a playable row led under their own billing
+     (leadPlayable — the compilations' singers). The bar is
+     derived, never listed: an act rejoins the shelf on its own
+     the day its music lands. */
+  const keeps = (p) => tiers.get(p.slug) !== 3 || leadPlayable(p.slug);
+  return { main: order(main.filter(keeps)), cross: order(cross.filter(keeps)) };
 }
 
 /* The shelf card: AF-3's face card (Packet-3 artist spec) plus the
