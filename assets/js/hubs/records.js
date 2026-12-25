@@ -25337,7 +25337,7 @@ const RELEASE_ROWS = [
    listings, here as everywhere. */
 const ALBUM_RELEASE_META = {
   'the-one': { row: 'collections', familyId: 'the-one', editions: { original: { siteReleasedAt: '2026-12-06' } } },
-  '163-faith-christmas': { row: 'worship', familyId: '163-faith-christmas', editions: { original: { siteReleasedAt: null } } }, /* UNCONFIRMED: site-landing payload built 2026-12-06, EP standing on the site by 2026-12-12; the landing record carries no commit date — catalog-only until established */
+  '163-faith-christmas': { row: 'collections', familyId: '163-faith-christmas', editions: { original: { siteReleasedAt: '2026-12-06' } } }, /* FOUNDER ORDER 2026-12-24 (album must surface): row moved worship -> collections so the EP takes its Label Collections fork, and the date is set from the payload-built record — site-landing payload built 2026-12-06, EP standing on the site by 2026-12-12; the sibling house record 'the-one' carries 2026-12-06. As first filed (row 'worship', date null) the entry never entered New Releases (null date) and never took a Collections fork (row-gated); landing #34 (c7ec3593) then removed the genre album grids that carried its last card. */
   'war-with-these-strings': { row: 'rap', familyId: 'war-with-these-strings', editions: { original: { siteReleasedAt: null } } }, /* UNCONFIRMED: in the landing chain 2026-12-11 not yet live; album page playing in full 2026-12-13 — no landing date in the record — catalog-only until established */
   'sing-o-heavens': { row: 'worship', familyId: 'sing-o-heavens', editions: { original: { siteReleasedAt: '2026-12-13' } } },
   'the-one-volume-2': { row: 'collections', familyId: 'the-one-volume-2', editions: { original: { siteReleasedAt: '2026-12-13' } } },
