@@ -2305,7 +2305,7 @@ function postCard(p, inProfile = false) {
     : p.isPinned ? '<span class="bk-tag pin">PINNED</span>' : '';
   const long = p.body.length > 420;
   const body = long && !inProfile ? mdLite(esc(p.body.slice(0, 420)).trimEnd()) + '…' : linkify(p.body);
-  const media = (p.media || []).map((m) => m?.url ? `<img class="bk-postimg" src="${esc(m.url)}" alt="" loading="lazy">` : '').join('');
+  const media = (p.media || []).map((m) => m?.url ? `<img class="bk-postimg" src="${esc(m.url)}" alt="" loading="lazy" onerror="this.remove()">` : '').join('');
   /* B-4: on a prayer post the strip is the praying response at
      poster size — the count is the post's real prayerCount and the
      tap remains memberReact('amen') on the prayer post, exactly as
@@ -2605,7 +2605,7 @@ async function viewProfile(id) {
   const first = carried[0];
   const baked = (S.bakedMembers || []).find((m) => m.id === id);
   const name0 = first?.authorName || baked?.name || 'Member';
-  S.root.querySelector('.bk-main').innerHTML = `<button type="button" class="bk-back" data-profback>← THE SANCTUARY</button>
+  S.root.querySelector('.bk-main').innerHTML = `<button type="button" class="bk-back" data-profback>← COMMUNITY</button>
     <div data-prof><div class="bk-ctx"><h3>${esc(name0)}</h3><p>Loading the full profile…</p></div></div>`;
   S.root.querySelector('[data-profback]')?.addEventListener('click', () => { location.hash = '#/community'; });
   let prof = S.profileCache.get(id) || null;
@@ -2641,7 +2641,8 @@ async function viewProfile(id) {
   const theirTestAll = posts.filter((p) => p.type === 'testimony');
   const theirPrayersAll = uniqPosts([...posts.filter((p) => p.type === 'prayer'), ...S.wallPosts.filter((p) => ids.has(p.authorId))]);
   const prayingTotalAll = theirPrayersAll.reduce((a, p) => a + (p.prayerCount || 0), 0);
-  const countsLine = `<div class="bk-profcountsline"><b>${posts.length}</b> post${posts.length === 1 ? '' : 's'} · <b>${theirTestAll.length}</b> testimon${theirTestAll.length === 1 ? 'y' : 'ies'} · <b>${prayingTotalAll}</b> prayers lifted</div>`;
+  const headerPosts = posts.filter((p) => p.type !== 'testimony' && p.type !== 'prayer').length;
+  const countsLine = `<div class="bk-profcountsline"><b>${headerPosts}</b> post${headerPosts === 1 ? '' : 's'} · <b>${theirTestAll.length}</b> testimon${theirTestAll.length === 1 ? 'y' : 'ies'} · <b>${prayingTotalAll}</b> prayers lifted</div>`;
   const headerHtml = (coverUrl, avatarUrl, verified, metaLine) => {
     const cov = coverUrl || aiCoverFor(id);
     return `<div class="bk-profhero"><div class="bk-profcover"><span class="bk-profcovimg" style="background-image:url('${esc(cov)}')"></span><span class="bk-profgrad"></span><span class="bk-profglow"></span>${coverUrl ? '' : '<span class="bk-profcovnote">AI COVER ART · 16:3 FAITH</span>'}</div><div class="bk-profbody">
@@ -2699,7 +2700,7 @@ async function viewProfile(id) {
   ${connections.length
     ? `<div class="bk-friends">${connections.map((c) => `<button type="button" class="bk-friend" data-profile="${esc(c.id)}">${avatarHtml(c.name, c.avatar, c.id === HOUSE_ID)}<strong>${esc(c.name)}</strong><small>Shares ${esc(c.circle)}</small></button>`).join('')}</div>`
     : '<div class="bk-ctx"><p>No connections yet — the family is still finding them.</p></div>'}
-  ${photos.length ? `<h3 class="bk-secttl">Their <em>photos</em></h3><div class="bk-photos">${photos.map((u) => `<img src="${esc(u)}" alt="Photo from this member's own post" loading="lazy">`).join('')}</div>` : ''}
+  ${photos.length ? `<h3 class="bk-secttl">Their <em>photos</em></h3><div class="bk-photos">${photos.map((u) => `<img src="${esc(u)}" alt="Photo from this member's own post" loading="lazy" onerror="this.remove()">`).join('')}</div>` : ''}
   <h3 class="bk-secttl">Their <em>circles</em></h3>
   ${theirGroups.length
     ? theirGroups.map((g) => `<button type="button" class="bk-mini" data-grouplink="${esc(g.id)}" style="border:1px solid #353027;border-radius:10px;padding:10px 12px;margin-bottom:8px;width:100%"><span class="bk-gcover">${esc(initials(g.name))}</span><span class="mi"><strong>${esc(g.name)}</strong><small>${g.memberCount} member${g.memberCount === 1 ? '' : 's'} · posting here from this member's wall</small></span></button>`).join('')
@@ -2731,7 +2732,7 @@ function renderStory(v) {
   [...(S.root?.querySelectorAll('.bk-ring') || [])].find((r) => r.dataset.ring === p.authorId)?.classList.add('viewed');
   v.elapsed = 0;
   const kind = p.type === 'testimony' ? '✦ TESTIMONY' : p.type === 'prayer' ? '✛ PRAYER REQUEST' : '✎ POST';
-  const media = (p.media || []).map((m) => m?.url ? `<img class="bk-postimg" src="${esc(m.url)}" alt="" loading="lazy">` : '').join('');
+  const media = (p.media || []).map((m) => m?.url ? `<img class="bk-postimg" src="${esc(m.url)}" alt="" loading="lazy" onerror="this.remove()">` : '').join('');
   v.el.innerHTML = `
     <div class="bk-vsegs">${v.set.map((_, i) => `<span class="bk-vseg${i < v.idx ? ' done' : ''}"><i></i></span>`).join('')}</div>
     <div class="bk-vhead">${avatarHtml(p.authorName, p.authorAvatar, p.authorId === HOUSE_ID)}<span><b>${esc(p.authorName)}</b><small>${relTime(p.createdAt)}${p.authorLocation ? ' · ' + esc(p.authorLocation) : ''}</small></span>
