@@ -1793,8 +1793,6 @@ window.FaithMotion = {
       <p>Proverbs 16:3 — “Commit thy works unto the LORD, and thy thoughts shall be established.” It's the verse this whole house is built on.</p>
       <p class="fg-q">Who leads the house?</p>
       <p>Pastor Jeremy “Chico” Mills — founder and pastor of 16:3 Faith, and a USAF veteran. You'll find him on the home page, under Meet the Pastor.</p>
-      <p class="fg-q">Need a person, not a program?</p>
-      <p>For personalized guidance, please contact our pastoral team — a person, not a program, will walk with you. The Prayer Room is open day and night. If you are in crisis, call or text<b> 988</b> — the Suicide and Crisis Lifeline (US), free, 24/7.</p>
       <button type="button" class="fg-close" data-fg-close>Close</button>
     </section>
     <button type="button" id="fg-btn" data-fg-btn aria-haspopup="dialog"><span class="fg-spark">✦</span>FaithGuide</button>`;

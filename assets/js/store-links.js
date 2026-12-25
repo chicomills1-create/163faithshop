@@ -4,7 +4,7 @@
  * listing is live. Flip exactly one boolean below for the approved store.
  * Do not edit a URL, badge, mount point, or style to activate a store.
  */
-const STORE_LINKS = { play: false, apple: false };
+const STORE_LINKS = { play: true, apple: false };
 
 const STORE_LINK_DATA = {
   play: {
