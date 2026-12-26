@@ -123,12 +123,30 @@ function refreshVoices() {
   catch { frVoices = []; }
   return frVoices;
 }
+/* Voice ranking (founder ear report 2026-12-25 — "the voice on the bible
+   is terrible"): the old picker took the platform DEFAULT English voice,
+   which on Android is usually the robotic compact voice even when a far
+   better voice is installed. Rank what the device actually offers:
+   known natural voices first, robotic/compact engines last, and never
+   let a flagged-bad engine win just because it is the default. */
+const VOICE_GOOD = [/google us english/i, /google uk english female/i, /google uk english male/i, /google english/i, /microsoft (aria|jenny|guy|davis|amber)/i, /samantha/i, /\balex\b/i, /daniel/i, /karen/i, /moira/i, /natural/i, /neural/i, /premium/i, /enhanced/i];
+const VOICE_BAD = [/pico/i, /espeak/i, /compact/i, /eloquence/i, /festival/i, /flite/i, /robot/i];
+function voiceScore(v) {
+  if (!v || !/^en/i.test(v.lang || '')) return -1;
+  const name = v.name || '';
+  let s = 0;
+  if (/^en[-_]US/i.test(v.lang)) s += 40; else if (/^en[-_]GB/i.test(v.lang)) s += 30; else if (/^en[-_]/i.test(v.lang)) s += 20; else s += 10;
+  VOICE_GOOD.forEach((re, i) => { if (re.test(name)) s += 100 - i * 4; });
+  if (VOICE_BAD.some((re) => re.test(name))) s -= 120;
+  if (v.default) s += 5;
+  if (v.localService === false) s += 8; /* network voices are usually the natural ones */
+  return s;
+}
 function pickVoice() {
   if (!frVoices.length) refreshVoices();
-  return frVoices.find((v) => v && v.default && /^en/i.test(v.lang || ''))
-    || frVoices.find((v) => v && /^en[-_]/i.test(v.lang || ''))
-    || frVoices.find((v) => v && /^en/i.test(v.lang || ''))
-    || null;
+  let best = null, bestScore = -1;
+  frVoices.forEach((v) => { const s = voiceScore(v); if (s > bestScore) { bestScore = s; best = v; } });
+  return best;
 }
 /* stopSpeech is the narration kill switch. The session is invalidated
    BEFORE synthesis is cancelled, so the 'canceled'/'interrupted'
