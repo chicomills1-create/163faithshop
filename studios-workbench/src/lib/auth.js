@@ -5,6 +5,9 @@
 // adapter via AUTH_PROVIDER; routes and UI do not change.
 // FAITH TWIN NOTE: the instance here is Faith's own Clerk
 // (clerk.163faith.com — the same instance the 163faith.com shell uses).
+// FAITH PORT (staged 2026-12-27, Director takeover crew): this file is
+// the Kairo twin's round-2 server-side flow with only the instance
+// adaptations (FAPI default, migration note, origin evidence) changed.
 //
 // Flow: browser runs ClerkJS against the instance FAPI → email code →
 // session JWT → POST /api/auth/clerk → this adapter verifies the JWT
@@ -76,6 +79,158 @@ export function readSession(req) {
   const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
   if (payload.exp < Date.now()) return null;
   return payload;
+}
+
+// ---------------------------------------------------------------------------
+// SERVER-SIDE EMAIL-CODE FLOW (round 2, 2026-12-27 — replaces browser
+// ClerkJS on the gate's critical path).
+//
+// Why: this Clerk instance is PRODUCTION and domain-locked. FAPI rejects
+// every request whose Origin is not the instance domain (163faith.com)
+// with 400 `origin_invalid` — proven on the Kairo twin's instance in a
+// real browser (Clerk.loaded stuck false, /v1/client + /v1/environment
+// both 400, console: "Production Keys are only allowed for domain
+// \"app.kairobot.ai\"") and for THIS instance by the round-2 crew's
+// control check: clerk.163faith.com /v1/client with Origin
+// faith-studios-workbench.onrender.com → the same 400 origin_invalid;
+// with Origin https://www.163faith.com → 200 (Kairo workbench
+// BUILD-RECORD, round-2 addendum). The workbench is served from
+// onrender.com, so browser ClerkJS can NEVER initialize here, no
+// matter how the calls are sequenced. Server-side requests carry no
+// Origin, FAPI answers, and the whole flow was prototype-proven from
+// this estate before this code was written (prime GET /v1/client →
+// POST /v1/client/sign_ins sets the `__client` cookie →
+// attempt_first_factor reaches real verification → sessions/:id/tokens
+// yields the JWT the existing exchange already consumes).
+//
+// The browser now talks only to this server:
+//   POST /api/auth/email/start  {email} → server creates the FAPI
+//     sign-in (Clerk emails the code; code lifetime is Clerk's, ~10 min)
+//     and binds the FAPI cookie jar to a flow record behind an
+//     HMAC-signed httpOnly cookie.
+//   POST /api/auth/email/verify {code}  → server attempts the factor,
+//     mints the session JWT, and runs the SAME verify + allowlist +
+//     wb_session issuance as the /api/auth/clerk exchange.
+// Security posture preserved: allowlist checked before any code is
+// sent and again at issuance; per-IP and per-email start rate limits;
+// per-flow verify-attempt cap; flows expire with the code.
+
+const FAPI_VERSION_Q = '__clerk_api_version=2025-11-10&_clerk_js_version=5.128.3';
+export const EMAIL_FLOW_TTL_MS = 10 * 60 * 1000; // matches Clerk's code lifetime (expire_at in the create response)
+export const EMAIL_FLOW_MAX_ATTEMPTS = 5;
+
+export class ClerkFlowError extends Error {
+  constructor(message, { clerkCode = null, status = 0 } = {}) {
+    super(message);
+    this.name = 'ClerkFlowError';
+    this.clerkCode = clerkCode;
+    this.status = status;
+  }
+}
+
+export class FapiJar {
+  constructor() { this.map = new Map(); }
+  absorb(res) {
+    const cookies = typeof res.headers?.getSetCookie === 'function' ? res.headers.getSetCookie() : [];
+    for (const c of cookies) {
+      const [pair] = String(c).split(';');
+      const i = pair.indexOf('=');
+      if (i > 0) this.map.set(pair.slice(0, i).trim(), pair.slice(i + 1).trim());
+    }
+  }
+  header() { return [...this.map.entries()].map(([k, v]) => `${k}=${v}`).join('; '); }
+  get size() { return this.map.size; }
+}
+
+async function fapiRequest(jar, method, path, fields, fetchImpl) {
+  const doFetch = fetchImpl || globalThis.fetch;
+  const res = await doFetch(`${FAPI()}${path}?${FAPI_VERSION_Q}`, {
+    method,
+    headers: {
+      'content-type': 'application/x-www-form-urlencoded',
+      ...(jar && jar.size ? { cookie: jar.header() } : {}),
+    },
+    body: fields ? new URLSearchParams(fields).toString() : undefined,
+    redirect: 'manual',
+  });
+  if (jar) jar.absorb(res);
+  const text = await res.text();
+  let body;
+  try { body = JSON.parse(text); } catch { body = null; }
+  if (!body) throw new ClerkFlowError(`Clerk sign-in service returned an unreadable response (${res.status}).`, { status: res.status });
+  if (res.status >= 400) {
+    const e0 = body.errors?.[0] || {};
+    throw new ClerkFlowError(e0.long_message || e0.message || `Clerk sign-in failed (${res.status}).`, { clerkCode: e0.code || null, status: res.status });
+  }
+  return body;
+}
+
+// Creates the FAPI sign-in and has Clerk email the code. The priming
+// GET /v1/client matters: the create response only sets the `__client`
+// cookie (which the attempt call requires) when a client exists first —
+// without it the attempt dies 401 `signed_out` (prototype-proven).
+export async function startEmailCode(email, fetchImpl) {
+  const jar = new FapiJar();
+  await fapiRequest(jar, 'GET', '/v1/client', null, fetchImpl);
+  const body = await fapiRequest(jar, 'POST', '/v1/client/sign_ins', { identifier: email, strategy: 'email_code' }, fetchImpl);
+  const signIn = body.response;
+  if (!signIn?.id) throw new ClerkFlowError('Clerk did not create a sign-in attempt.');
+  return { signInId: signIn.id, jar, expireAt: signIn.first_factor_verification?.expire_at || null };
+}
+
+export async function attemptEmailCode(flow, code, fetchImpl) {
+  const body = await fapiRequest(flow.jar, 'POST', `/v1/client/sign_ins/${flow.signInId}/attempt_first_factor`, { strategy: 'email_code', code }, fetchImpl);
+  const signIn = body.response || {};
+  if (signIn.status === 'complete' && signIn.created_session_id) return { sessionId: signIn.created_session_id };
+  return { sessionId: null, status: signIn.status || 'unknown' };
+}
+
+export async function fetchSessionToken(flow, sessionId, fetchImpl) {
+  const body = await fapiRequest(flow.jar, 'POST', `/v1/client/sessions/${sessionId}/tokens`, {}, fetchImpl);
+  const jwt = body.jwt || body.response?.jwt;
+  if (!jwt) throw new ClerkFlowError('Clerk did not return a session token.');
+  return jwt;
+}
+
+// Flow records (in-memory; a restart simply asks for a fresh code).
+const emailFlows = new Map();
+export function putEmailFlow(id, flow) { emailFlows.set(id, flow); }
+export function getEmailFlow(id, now = Date.now()) {
+  const f = emailFlows.get(id);
+  if (!f) return null;
+  if (now > f.expiresAtMs) { emailFlows.delete(id); return null; }
+  return f;
+}
+export function deleteEmailFlow(id) { emailFlows.delete(id); }
+
+// Minimal sliding-window rate limiter. Returns true when the hit puts
+// the key OVER its allowance for the window.
+const rlBuckets = new Map();
+export function rateLimitHit(key, max, windowMs, now = Date.now()) {
+  const arr = (rlBuckets.get(key) || []).filter((t) => now - t < windowMs);
+  arr.push(now);
+  rlBuckets.set(key, arr);
+  return arr.length > max;
+}
+
+// The flow cookie carries only an HMAC-signed opaque id — the FAPI jar
+// and sign-in id never leave the server.
+export function issueFlowCookie(id) {
+  const mac = createHmac('sha256', sessionSecret()).update(`flow:${id}`).digest('base64url');
+  return `wb_flow=${id}.${mac}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${Math.floor(EMAIL_FLOW_TTL_MS / 1000)}${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`;
+}
+export function clearFlowCookie() {
+  return `wb_flow=; HttpOnly; Path=/; Max-Age=0${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`;
+}
+export function readFlowId(req) {
+  const cookie = req.headers.cookie || '';
+  const m = /(?:^|;\s*)wb_flow=([^;]+)/.exec(cookie);
+  if (!m) return null;
+  const [id, mac] = m[1].split('.');
+  if (!id || !mac) return null;
+  const expect = createHmac('sha256', sessionSecret()).update(`flow:${id}`).digest('base64url');
+  if (mac.length !== expect.length || !timingSafeEqual(Buffer.from(mac), Buffer.from(expect))) return null;
+  return id;
 }
 
 export const authConfig = () => ({

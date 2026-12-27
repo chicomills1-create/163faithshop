@@ -17,7 +17,8 @@ import { designateKeeper, rejectTake, vetoTake, currentKeeper } from './lib/keep
 import { compileJobs, compileBatch, renderBriefMarkdown } from './lib/compiler.js';
 import { FAILURE_VOCAB } from './lib/vocab.js';
 import { Transport } from './lib/transport.js';
-import { authConfig, verifyClerkJwt, clerkUserEmail, allowlist, issueSessionCookie, readSession } from './lib/auth.js';
+import { randomUUID } from 'node:crypto';
+import { authConfig, verifyClerkJwt, clerkUserEmail, allowlist, issueSessionCookie, readSession, startEmailCode, attemptEmailCode, fetchSessionToken, putEmailFlow, getEmailFlow, deleteEmailFlow, rateLimitHit, issueFlowCookie, clearFlowCookie, readFlowId, EMAIL_FLOW_TTL_MS, EMAIL_FLOW_MAX_ATTEMPTS, ClerkFlowError } from './lib/auth.js';
 
 const WB = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Render sets PORT and expects 0.0.0.0; local dev defaults to loopback.
@@ -117,6 +118,66 @@ const server = createServer(async (req, res) => {
       }
       res.setHeader('set-cookie', issueSessionCookie({ id: payload.sub, email }));
       return json(res, 200, { ok: true, email });
+    }
+    // Server-side email-code flow (round 2, FAITH PORT staged
+    // 2026-12-27): the browser never talks to Clerk — this server runs
+    // the FAPI flow itself (see lib/auth.js for the origin-lock
+    // evidence). Same allowlist, same session issuance as the exchange
+    // above. Identical to the Kairo twin's round-2 routes.
+    if (p === '/api/auth/email/start' && req.method === 'POST') {
+      if (authConfig().provider !== 'clerk-email-code') return json(res, 400, { error: 'email sign-in is not configured on this host' });
+      const { email: rawEmail } = await bodyJson(req);
+      const email = String(rawEmail || '').trim().toLowerCase();
+      const ip = req.socket?.remoteAddress || 'unknown';
+      if (rateLimitHit(`start:ip:${ip}`, 15, EMAIL_FLOW_TTL_MS) || (email && rateLimitHit(`start:email:${email}`, 5, EMAIL_FLOW_TTL_MS))) {
+        return json(res, 429, { error: 'Too many code requests — wait a few minutes, then try again.' });
+      }
+      if (!email || !allowlist().includes(email)) return json(res, 403, { error: 'not on the ops allowlist' });
+      try {
+        const started = await startEmailCode(email);
+        const flowId = randomUUID();
+        putEmailFlow(flowId, {
+          email, signInId: started.signInId, jar: started.jar, attempts: 0,
+          expiresAtMs: Math.min(Date.now() + EMAIL_FLOW_TTL_MS, started.expireAt || Infinity),
+        });
+        res.setHeader('set-cookie', issueFlowCookie(flowId));
+        return json(res, 200, { ok: true });
+      } catch (e) {
+        return json(res, 400, { error: e.message, code: e instanceof ClerkFlowError ? e.clerkCode : null });
+      }
+    }
+    if (p === '/api/auth/email/verify' && req.method === 'POST') {
+      const flowId = readFlowId(req);
+      const flow = flowId ? getEmailFlow(flowId) : null;
+      if (!flow) {
+        res.setHeader('set-cookie', clearFlowCookie());
+        return json(res, 400, { error: 'That code has expired — request a new one.', code: 'FLOW_EXPIRED' });
+      }
+      const { code } = await bodyJson(req);
+      const digits = String(code || '').trim();
+      if (!/^\d{6}$/.test(digits)) return json(res, 400, { error: 'Enter the 6-digit code from the email.' });
+      if (flow.attempts >= EMAIL_FLOW_MAX_ATTEMPTS) {
+        deleteEmailFlow(flowId);
+        res.setHeader('set-cookie', clearFlowCookie());
+        return json(res, 429, { error: 'Too many incorrect codes — request a new one.', code: 'FLOW_EXPIRED' });
+      }
+      try {
+        const out = await attemptEmailCode(flow, digits);
+        if (!out.sessionId) return json(res, 400, { error: `Sign-in not complete (status: ${out.status}).` });
+        const token = await fetchSessionToken(flow, out.sessionId);
+        const payload = await verifyClerkJwt(token);
+        const email = await clerkUserEmail(payload.sub);
+        if (!email || !allowlist().includes(email.toLowerCase())) return json(res, 403, { error: 'not on the ops allowlist' });
+        deleteEmailFlow(flowId);
+        res.setHeader('set-cookie', [clearFlowCookie(), issueSessionCookie({ id: payload.sub, email })]);
+        return json(res, 200, { ok: true, email });
+      } catch (e) {
+        if (e instanceof ClerkFlowError && e.clerkCode === 'form_code_incorrect') {
+          flow.attempts += 1;
+          return json(res, 401, { error: 'Incorrect code — check the newest email and try again.', code: e.clerkCode });
+        }
+        return json(res, 400, { error: e.message, code: e instanceof ClerkFlowError ? e.clerkCode : null });
+      }
     }
     if (p === '/api/auth/logout' && req.method === 'POST') {
       res.setHeader('set-cookie', 'wb_session=; HttpOnly; Path=/; Max-Age=0');

@@ -1,44 +1,62 @@
-// Gate: Clerk EMAIL-CODE only (the Clerk Google OAuth leg is broken and
-// is never offered here). Loads ClerkJS from the instance FAPI, runs the
-// email-code first factor, exchanges the session JWT for our httpOnly
-// ops cookie via /api/auth/clerk (server verifies JWKS + allowlist).
+// Gate: Clerk EMAIL-CODE only — SERVER-SIDE flow (round 2, 2026-12-27).
+//
+// Round 1 loaded ClerkJS in the browser and waited for Clerk.client.
+// That can never work here, and the reason is not sequencing: this
+// Clerk instance is production and domain-locked — FAPI answers any
+// request from an Origin outside the instance domain (163faith.com)
+// with 400 `origin_invalid` (control check on this instance:
+// /v1/client with Origin faith-studios-workbench.onrender.com → 400
+// origin_invalid; Origin https://www.163faith.com → 200; the full
+// real-browser proof on the identically-locked Kairo instance is in
+// the Kairo workbench BUILD-RECORD, round-2 addendum).
+// The workbench is served from onrender.com, outside that domain, so
+// no browser-side ClerkJS flow can initialize against this instance.
+// FAITH PORT (staged 2026-12-27): code identical to the Kairo twin's
+// round-2 gate; only this comment's instance facts differ.
+//
+// The browser now talks only to this server. The server runs the FAPI
+// email-code flow itself (server requests carry no Origin; FAPI
+// answers), Clerk emails the code, the server verifies it and issues
+// the same httpOnly ops session the app already consumes. This file
+// loads no ClerkJS and no third-party script at all.
 (async () => {
   const cfg = await (await fetch('/api/config')).json();
   const me = await fetch('/api/me');
   if (me.ok) { document.getElementById('gate').style.display = 'none'; return; }
   if (cfg.provider !== 'clerk-email-code') { document.getElementById('gate').style.display = 'none'; return; }
-  const script = document.createElement('script');
-  script.src = `${cfg.clerk_fapi_host}/npm/@clerk/clerk-js@5/dist/clerk.browser.js`;
-  script.dataset.clerkPublishableKey = cfg.clerk_publishable_key;
-  script.crossOrigin = 'anonymous';
-  document.head.appendChild(script);
-  await new Promise((r) => { script.onload = r; });
-  const Clerk = window.Clerk;
-  await Clerk.load();
-  if (Clerk.user) { await exchange(); return; }
   const form = document.getElementById('gate-form');
   const msg = document.getElementById('gate-msg');
-  let signInAttempt = null;
+  const NET_FAIL_MSG = 'Could not reach the sign-in service. Check your connection, then try again.';
+  let codeSent = false;
   form.onsubmit = async (e) => {
     e.preventDefault();
     const email = document.getElementById('gate-email').value.trim();
     const code = document.getElementById('gate-code').value.trim();
     try {
-      if (!signInAttempt) {
-        signInAttempt = await Clerk.client.signIn.create({ identifier: email, strategy: 'email_code' });
+      if (!codeSent) {
+        const r = await fetch('/api/auth/email/start', {
+          method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) { msg.textContent = j.error || 'Could not send the code. Try again.'; return; }
+        codeSent = true;
         document.getElementById('gate-code-row').style.display = 'block';
         msg.textContent = `Code sent to ${email}. Enter it above — ops allowlist only.`;
         return;
       }
-      const res = await signInAttempt.attemptFirstFactor({ strategy: 'email_code', code });
-      if (res.status === 'complete') { await Clerk.setActive({ session: res.createdSessionId }); await exchange(); }
-      else msg.textContent = `Sign-in not complete (status: ${res.status}).`;
-    } catch (err) { msg.textContent = err.errors?.[0]?.message || err.message; }
+      const r = await fetch('/api/auth/email/verify', {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { location.reload(); return; }
+      if (j.code === 'FLOW_EXPIRED') {
+        codeSent = false;
+        document.getElementById('gate-code-row').style.display = 'none';
+        document.getElementById('gate-code').value = '';
+      }
+      msg.textContent = j.error || 'Sign-in failed. Try again.';
+    } catch (err) {
+      msg.textContent = NET_FAIL_MSG;
+    }
   };
-  async function exchange() {
-    const token = await Clerk.session.getToken();
-    const r = await fetch('/api/auth/clerk', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) });
-    if (r.ok) location.reload();
-    else { const j = await r.json().catch(() => ({})); msg.textContent = j.error || 'Gate rejected the session.'; }
-  }
 })();
