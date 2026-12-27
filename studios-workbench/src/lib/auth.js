@@ -15,7 +15,7 @@
 // the Clerk Backend API, checks the ops ALLOWLIST, and issues our own
 // httpOnly session cookie (HMAC-signed). No Clerk secret ever reaches
 // the browser; no cloud credentials ever reach the browser (R7).
-import { createVerify, createPublicKey, createHmac, timingSafeEqual } from 'node:crypto';
+import { createVerify, createPublicKey, createHmac, createHash, timingSafeEqual } from 'node:crypto';
 
 const FAPI = () => (process.env.CLERK_FAPI_HOST || 'https://clerk.163faith.com').replace(/\/$/, '');
 let jwksCache = { at: 0, keys: [] };
@@ -107,10 +107,51 @@ export function readSession(req) {
   const [body, mac] = m[1].split('.');
   if (!body || !mac) return null;
   const expect = createHmac('sha256', sessionSecret()).update(body).digest('base64url');
-  if (!timingSafeEqual(Buffer.from(mac), Buffer.from(expect))) return null;
+  if (mac.length !== expect.length || !timingSafeEqual(Buffer.from(mac), Buffer.from(expect))) return null;
+  if (isSessionRevoked(body)) return null;
   const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
   if (payload.exp < Date.now()) return null;
   return payload;
+}
+
+// Server-side session revocation — what makes logout real. wb_session
+// is a stateless HMAC token, so clearing the browser's cookie alone
+// leaves a retained token value fully valid until its 12 h expiry.
+// Logout therefore records the token body's digest in this denylist;
+// readSession rejects a revoked token even though its signature and
+// expiry still check out. Only a token carrying OUR valid HMAC can be
+// revoked (a forged value cannot stuff the list). The list is
+// in-memory — the same posture as the email-flow store below: a
+// service restart clears it, after which a revoked token would verify
+// again until its own expiry. Entries purge at the token's exp.
+// (Ported from the Kairo twin's cure, commit d40b848b, 2026-12-27 —
+// the founder-ordered template for the Faith battery's sign-out leg.)
+const revokedSessions = new Map(); // sha256(token body) -> exp (ms)
+const sessionDigest = (body) => createHash('sha256').update(body).digest('hex');
+function purgeRevoked(now = Date.now()) {
+  for (const [k, exp] of revokedSessions) if (exp <= now) revokedSessions.delete(k);
+}
+export function isSessionRevoked(body) {
+  purgeRevoked();
+  return revokedSessions.has(sessionDigest(body));
+}
+export function revokeSession(req) {
+  const cookie = req.headers.cookie || '';
+  const m = /(?:^|;\s*)wb_session=([^;]+)/.exec(cookie);
+  if (!m) return false;
+  const [body, mac] = m[1].split('.');
+  if (!body || !mac) return false;
+  const expect = createHmac('sha256', sessionSecret()).update(body).digest('base64url');
+  if (mac.length !== expect.length || !timingSafeEqual(Buffer.from(mac), Buffer.from(expect))) return false;
+  let exp = Date.now() + 12 * 3600 * 1000;
+  try { exp = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')).exp || exp; } catch { /* keep default horizon */ }
+  if (exp <= Date.now()) return false; // already dead on its own
+  purgeRevoked();
+  revokedSessions.set(sessionDigest(body), exp);
+  return true;
+}
+export function clearSessionCookie() {
+  return `wb_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`;
 }
 
 // ---------------------------------------------------------------------------

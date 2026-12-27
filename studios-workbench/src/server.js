@@ -18,7 +18,7 @@ import { compileJobs, compileBatch, renderBriefMarkdown } from './lib/compiler.j
 import { FAILURE_VOCAB } from './lib/vocab.js';
 import { Transport } from './lib/transport.js';
 import { randomUUID } from 'node:crypto';
-import { authConfig, verifyClerkJwt, clerkUserEmail, allowlist, issueSessionCookie, readSession, startEmailCode, attemptEmailCode, fetchSessionToken, putEmailFlow, getEmailFlow, deleteEmailFlow, rateLimitHit, issueFlowCookie, clearFlowCookie, readFlowId, EMAIL_FLOW_TTL_MS, EMAIL_FLOW_MAX_ATTEMPTS, ClerkFlowError } from './lib/auth.js';
+import { authConfig, verifyClerkJwt, clerkUserEmail, allowlist, issueSessionCookie, readSession, revokeSession, clearSessionCookie, startEmailCode, attemptEmailCode, fetchSessionToken, putEmailFlow, getEmailFlow, deleteEmailFlow, rateLimitHit, issueFlowCookie, clearFlowCookie, readFlowId, EMAIL_FLOW_TTL_MS, EMAIL_FLOW_MAX_ATTEMPTS, ClerkFlowError } from './lib/auth.js';
 
 const WB = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Render sets PORT and expects 0.0.0.0; local dev defaults to loopback.
@@ -180,8 +180,11 @@ const server = createServer(async (req, res) => {
       }
     }
     if (p === '/api/auth/logout' && req.method === 'POST') {
-      res.setHeader('set-cookie', 'wb_session=; HttpOnly; Path=/; Max-Age=0');
-      return json(res, 200, { ok: true });
+      // Server-side invalidation FIRST (the presented credential is
+      // dead from this moment, on every route), then clear the cookie.
+      const revoked = revokeSession(req);
+      res.setHeader('set-cookie', clearSessionCookie());
+      return json(res, 200, { ok: true, revoked });
     }
     if ((p.startsWith('/api/') || p.startsWith('/media/')) && p !== '/api/me') {
       if (!authed(req)) return json(res, 401, { error: 'sign-in required (Clerk email-code gate)' });
