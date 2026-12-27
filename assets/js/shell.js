@@ -2323,6 +2323,19 @@ async function navigate(name) {
      route and any fragment path segments are preserved, and no other
      route's hash is touched. */
   if ((name === 'signin' || name === 'join') && routeFromHash() === name && window.location.hash.includes('?')) {
+    /* MOUNT-LOOP CURE (2026-12-27): Clerk's component deposits that
+       redirect_url param in the fragment as part of its mount, and the
+       hashchange lands back here. When we are ALREADY on this account
+       page, that deposit is Clerk's own route state — leave the URL
+       exactly as Clerk wrote it and do not re-render: re-rendering
+       detaches the very node Clerk is mounting into, and every remount
+       re-deposits the param (the mount dies mid-init forever and the
+       card stays an empty gold frame — proven live 2026-12-27), and
+       stripping the param out from under the component starves its
+       router of the route it just navigated to. Arrivals from any
+       OTHER page still get the strip below, so a wrapped URL pasted
+       or carried in is cleaned on entry as before. */
+    if (currentHub === name) return;
     history.replaceState(null, '', window.location.hash.split('?')[0]);
   }
   root.classList.remove('hub-wide');
@@ -2918,6 +2931,22 @@ const Auth = {
         this.onAuthChange();
         this.pendingIntent = null;
         this._settleReady(null);
+        /* FAIL-SOFT RECOVERY (2026-12-27): a slow Clerk arrival can land
+           AFTER this load's own 25s guard already settled the account
+           page's waiter with an error — the fail-soft note is then the
+           end of that mount ask, and nothing ever asks again: the card
+           sits on the note forever with Clerk ready (proven live
+           2026-12-27: note at +37s, ready at +53s, no mount followed).
+           If we are still on an account page whose mount node never
+           received the component, ask once more now that Clerk is here. */
+        if (currentHub === 'signin' || currentHub === 'join') {
+          const liveNode = document.querySelector('.si-mount');
+          if (liveNode && liveNode.isConnected
+              && !(this._pageNode && this._pageNode.isConnected)
+              && (liveNode.querySelector('.si-note') || liveNode.querySelector('.si-wait'))) {
+            this.mountIntoPage(liveNode, currentHub);
+          }
+        }
       } catch { fail(); }
     })();
     setTimeout(fail, 25000);
