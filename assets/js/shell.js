@@ -102,6 +102,9 @@ const Player = {
   npEl: $('nowplaying'),
   npCoverEl: $('np-cover'),
   npTitleEl: $('np-title'),
+  npLibBtn: null,
+  npShuffleBtn: null,
+  barLibBtn: null,
   npSubEl: $('np-sub'),
   npProvEl: $('np-prov'),
    npImprintEl: $('np-imprint'),
@@ -135,6 +138,7 @@ const Player = {
   ytPending: null,       // videoId requested before the API was ready
   seeking: false,
   repeatMode: 'off',     // REPEAT ADDENDUM: 'off' | 'all' | 'one' (supersedes the G-03 boolean)
+  shuffle: false,        // KAIRO-PARITY (2026-12-26): queue advance may shuffle; the NP face carries the toggle
   WD_STALL_MS: 12000,    // ADVANCE CURE v2: frozen-position window (monotonic ms) before a stall is declared
   WD_SEEK_MAX_MS: 5000,  // ADVANCE CURE v2 (G4): a seek may suspend the watchdog at most this long
   WD_PRELOAD: false,     // ADVANCE CURE v2 (G7): preload is an INDEPENDENT leg — ships OFF; the watchdog lands first, preload is enabled later by flipping this one field
@@ -216,6 +220,7 @@ const Player = {
        poster is the best still, so the element is invisible until
        it moves; a load error hides it and the still chain stands. */
     this.npTitleEl.textContent = title;
+    this.syncLibHeart(track);
     this.npSubEl.textContent = track.sub || '';
     this.npCoverEl.innerHTML = stillHtml + (track.cine
       ? `<video class="np-cine" muted loop playsinline preload="none" poster="${track.cover || track.artistArt || ''}" aria-hidden="true" onerror="this.removeAttribute('src');this.style.display='none';"></video>`
@@ -525,7 +530,7 @@ const Player = {
     if (!show) { this.stageQueueRowsEl.innerHTML = ''; return; }
     const from = this.queueLabel || (this.current && this.current.sub) || '';
     const nextT = this.qIndex + 1 < this.queue.length ? this.queue[this.qIndex + 1] : null;
-    this.stageQueueLabelEl.hidden = !nextT; this.stageQueueLabelEl.textContent = nextT ? `Up next: ${nextT.title}` : (from ? `Up next — from ${from}` : 'Up next');
+    this.stageQueueLabelEl.hidden = !(nextT || this.queueLabel); this.stageQueueLabelEl.textContent = this.queueLabel ? `Up next — from ${this.queueLabel}` : 'Up next';
     this.stageQueueRowsEl.innerHTML = '';
     for (let i = this.qIndex; i < this.queue.length; i++) {
       const t = this.queue[i];
@@ -542,6 +547,11 @@ const Player = {
         const sb = document.createElement('span');
         sb.className = 'tsub'; sb.textContent = t.sub;
         row.append(sb);
+      }
+      if (t.dur) {
+        const du = document.createElement('span');
+        du.className = 'tdur'; du.textContent = t.dur;
+        row.append(du);
       }
       if (i === this.qIndex) {
         const now = document.createElement('span');
@@ -620,7 +630,7 @@ const Player = {
     const from = this.queueLabel || (this.current && this.current.sub) || '';
     const nextT = hasQ && this.qIndex + 1 < this.queue.length ? this.queue[this.qIndex + 1] : null;
     this.npQueueToggleEl.hidden = !hasQ || !nextT;
-    this.npQueueToggleEl.textContent = nextT ? `Up next: ${nextT.title}` : (from ? `Up next — from ${from}` : 'Up next');
+    this.npQueueToggleEl.textContent = this.queueLabel ? `Up next — from ${this.queueLabel}` : 'Up next';
     this.npQueueToggleEl.setAttribute('aria-expanded', String(this.npQueueOpen));
     const show = this.npOpen && this.npQueueOpen && hasQ;
     this.npQueueEl.hidden = !show;
@@ -641,6 +651,11 @@ const Player = {
         const sb = document.createElement('span');
         sb.className = 'tsub'; sb.textContent = t.sub;
         row.append(sb);
+      }
+      if (t.dur) {
+        const du = document.createElement('span');
+        du.className = 'tdur'; du.textContent = t.dur;
+        row.append(du);
       }
       if (i === this.qIndex) {
         const now = document.createElement('span');
@@ -710,13 +725,106 @@ const Player = {
     this.yt.loadVideoById(videoId);
   },
 
+  /* KAIRO-PARITY (2026-12-26): the player's own library + shuffle
+     chrome. The NP heart, the mini-bar heart and the NP shuffle
+     button are created HERE, lazily (index.html is untouched), and
+     styled by the #kairo-parity-style block this code injects. The
+     hearts mean nothing in the shell: window.__faithLibNp —
+     registered by the Records module — resolves the current track
+     to a recording and paints both buttons; with no bridge, or a
+     track no rule keys, the hearts stay hidden. A heart click only
+     calls bridge.openCurrent(); it never touches playback. */
+  syncLibHeart(track) {
+    this._ensureParityChrome();
+    const bridge = window.__faithLibNp || null;
+    if (bridge && bridge.sync) { bridge.sync(track || null); return; }
+    if (this.npLibBtn) this.npLibBtn.hidden = true;
+    if (this.barLibBtn) this.barLibBtn.hidden = true;
+  },
+  _ensureParityChrome() {
+    if (!this.npLibBtn && this.npTitleEl && this.npTitleEl.insertAdjacentElement) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'np-lib-heart'; b.hidden = true;
+      b.setAttribute('aria-label', 'Save to your library');
+      b.textContent = '\u2661';
+      b.addEventListener('click', () => { const br = window.__faithLibNp; if (br && br.openCurrent) br.openCurrent(); });
+      this.npTitleEl.insertAdjacentElement('afterend', b);
+      this.npLibBtn = b;
+    }
+    if (!this.barLibBtn && this.barRepeatBtn && this.barRepeatBtn.insertAdjacentElement) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'bar-lib-heart'; b.hidden = true;
+      b.setAttribute('aria-label', 'Save to your library');
+      b.textContent = '\u2661';
+      b.addEventListener('click', () => { const br = window.__faithLibNp; if (br && br.openCurrent) br.openCurrent(); });
+      this.barRepeatBtn.insertAdjacentElement('afterend', b);
+      this.barLibBtn = b;
+    }
+    if (!this.npShuffleBtn) {
+      const anchor = document.getElementById('btn-np-back10');
+      if (anchor && anchor.insertAdjacentElement) {
+        const s = document.createElement('button');
+        s.type = 'button'; s.id = 'np-shuffle';
+        s.setAttribute('aria-label', 'Shuffle off. Tap to turn shuffle on');
+        s.setAttribute('aria-pressed', 'false');
+        s.textContent = '\u2928';
+        s.addEventListener('click', () => this.cycleShuffle());
+        anchor.insertAdjacentElement('beforebegin', s);
+        this.npShuffleBtn = s;
+      }
+    }
+    if (!this.npInhouseEl && this.npSubEl && this.npSubEl.insertAdjacentElement) {
+      const d = document.createElement('div');
+      d.id = 'np-inhouse';
+      d.textContent = 'Built in-house';
+      this.npSubEl.insertAdjacentElement('afterend', d);
+      this.npInhouseEl = d;
+    }
+    if (!document.getElementById('kairo-parity-style')) {
+      const st = document.createElement('style');
+      st.id = 'kairo-parity-style';
+      st.textContent = [
+        '#np-lib-heart{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;margin-top:10px;background:none;border:1px solid rgba(212,175,55,.55);border-radius:999px;color:#d4af37;font-size:19px;line-height:1;cursor:pointer}',
+        '#np-lib-heart.is-saved{background:#d4af37;border-color:#d4af37;color:#0a0a0a}',
+        '#np-lib-heart[hidden]{display:none}',
+        '#bar-lib-heart{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-width:38px;min-height:38px;background:none;border:1px solid rgba(212,175,55,.55);border-radius:999px;color:#d4af37;font-size:16px;line-height:1;cursor:pointer}',
+        '#bar-lib-heart.is-saved{background:#d4af37;border-color:#d4af37;color:#0a0a0a}',
+        '#bar-lib-heart[hidden]{display:none}',
+        '#np-shuffle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;background:none;border:1px solid rgba(212,175,55,.55);border-radius:999px;color:#f3e9cf;font-size:17px;line-height:1;cursor:pointer}',
+        '#np-shuffle.on{background:#d4af37;border-color:#d4af37;color:#0a0a0a}',
+        '#np-inhouse{margin-top:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(212,175,55,.75)}',
+        '.trow .tdur{opacity:.55;font-size:12px;white-space:nowrap}'
+      ].join('\n');
+      document.head.appendChild(st);
+    }
+  },
+  cycleShuffle() {
+    this.shuffle = !this.shuffle;
+    this.syncShuffle();
+    this.emit();
+  },
+  syncShuffle() {
+    const b = this.npShuffleBtn;
+    if (!b) return;
+    b.classList.toggle('on', this.shuffle);
+    b.setAttribute('aria-pressed', String(this.shuffle));
+    b.setAttribute('aria-label', this.shuffle ? 'Shuffle on. Tap to turn shuffle off' : 'Shuffle off. Tap to turn shuffle on');
+  },
+  shuffledNextIndex() {
+    if (!this.shuffle || this.qIndex < 0 || this.queue.length < 2) return -1;
+    let n = this.qIndex;
+    while (n === this.qIndex) n = Math.floor(Math.random() * this.queue.length);
+    return n;
+  },
+
   /* ---------- transport ---------- */
   play(track) {  // direct-file track (audio engine — or the video engine when the track carries a video)
     if (!track || !track.src) return;
     if (track.video && this.videoEl) {
       this.queue = []; this.qIndex = -1;
       this._loadVideo(track);
-      this.openNowPlaying(track.sub || 'Listen');
+      /* KAIRO-PARITY (2026-12-26): no auto-open — the film waits
+         in Now Showing; the mini player runs the song. */
       return;
     }
     if (this.yt && this.ytReady) this.yt.stopVideo();
@@ -748,7 +856,8 @@ const Player = {
     const ppGen = this._wdGen;
     const pp = this.audio.play();
     if (pp && pp.catch) pp.catch((e) => this._wdPlayRejected(e, ppGen));
-    this.openNowPlaying(track.sub || 'Listen');
+    /* KAIRO-PARITY (2026-12-26): a pick runs in the mini player —
+       Now Showing opens only on deliberate open. */
   },
   playQueue(tracks, index = 0, label = '') {
     if (!tracks || !tracks.length) return;
@@ -756,9 +865,10 @@ const Player = {
     this._wdReleasePreload(); // ADVANCE CURE v2 (G6): the queue was replaced — the warmed track belongs to the old queue
     this.queueLabel = label || '';
     this.playAt(index);
-    /* Founder directive: picking a song opens the Now Playing page,
-       labeled with the list it was picked from. */
-    this.openNowPlaying(label);
+    /* KAIRO-PARITY (2026-12-26): picking a song runs in the mini
+       player, labeled with the list it was picked from — Now
+       Showing opens only on deliberate open. (Supersedes the
+       2026-11-19 directive that auto-opened Now Playing.) */
   },
   playAt(i) {
     if (i < 0 || i >= this.queue.length) return;
@@ -846,6 +956,8 @@ const Player = {
      natural track end (onEnded), never on a Next tap. Under
      repeat-all, Next at the queue's end wraps to track one. */
   next() {
+    const sNext = this.shuffledNextIndex();
+    if (sNext >= 0) { this.playAt(sNext); return; }
     if (this.qIndex + 1 < this.queue.length) { this.playAt(this.qIndex + 1); return; }
     if (this.repeatMode === 'all' && this.queue.length > 0) this.playAt(0);
   },
@@ -886,6 +998,8 @@ const Player = {
   onEnded() {
     this.setBuffering(false);
     if (this.repeatMode === 'one' && this.current) { this.replay(); return; }
+    const sEnd = this.shuffledNextIndex();
+    if (sEnd >= 0) { this.playAt(sEnd); return; }
     if (this.qIndex + 1 < this.queue.length) { this.playAt(this.qIndex + 1); return; }
     if (this.repeatMode === 'all' && this.current) {
       if (this.queue.length > 0) { this.playAt(0); return; }
@@ -1424,6 +1538,8 @@ const Player = {
     this.stageSubEl.textContent = '';
     this.stageCoverEl.innerHTML = '<span>16:3</span>';
     this.npTitleEl.textContent = 'Nothing playing';
+    this.syncLibHeart(null);
+    this.shuffle = false; this.syncShuffle();
     this.npSubEl.textContent = '';
     this.npCoverEl.innerHTML = '<span>16:3</span>';
     this.provEl.hidden = true;
@@ -1637,6 +1753,12 @@ $('btn-replay').addEventListener('click', () => Player.replay());
 $('player-cover').addEventListener('click', () => Player.openStage());
 $('player-title').addEventListener('click', () => Player.openStage());
 $('btn-stage-collapse').addEventListener('click', () => Player.closeStage());
+/* KAIRO-PARITY (2026-12-26): NOW SHOWING opens only on deliberate
+   open — from the Stage, a tap on the cover or the title. */
+const kpStageCover = $('stage-cover');
+if (kpStageCover) kpStageCover.addEventListener('click', () => Player.openNowPlaying(Player.queueLabel));
+const kpStageTitle = $('stage-title');
+if (kpStageTitle) kpStageTitle.addEventListener('click', () => Player.openNowPlaying(Player.queueLabel));
 $('stage-backdrop').addEventListener('click', () => Player.closeStage());
 /* Now Playing page controls — same engine, same transport functions. */
 $('btn-np-play').addEventListener('click', () => Player.toggle());
