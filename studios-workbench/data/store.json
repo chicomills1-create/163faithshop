@@ -1,0 +1,1719 @@
+{
+ "version": 1,
+ "artists": [
+  {
+   "slug": "alondra-solana",
+   "name": "Alondra Solana",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "bartholomew-quarshie",
+   "name": "Bartholomew Quarshie",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "emmanuel-darko",
+   "name": "Emmanuel Darko",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "gideon-vale",
+   "name": "Gideon Vale",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "jubal-banks",
+   "name": "Jubal Banks",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "june-abernathy",
+   "name": "June Abernathy",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "levi-hart",
+   "name": "Levi Hart",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "micah-sterling",
+   "name": "Micah Sterling",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "miriam-shiloh",
+   "name": "Miriam Shiloh",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "of-the-heavens",
+   "name": "Of The Heavens",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "rebekah-acheampong",
+   "name": "Rebekah Acheampong",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "silas-reed",
+   "name": "Silas Reed",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "titus-oyelaran",
+   "name": "Titus Oyelaran",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "zipporah-nwankwo",
+   "name": "Zipporah Nwankwo",
+   "label": "16:3 Faith Records",
+   "tier": 1,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "abigail-tembo",
+   "name": "Abigail Tembo",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "adaeze-okafor",
+   "name": "Adaeze Okafor",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "amara-grace",
+   "name": "Amara Grace",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "anouk-de-vries",
+   "name": "Anouk De Vries",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "asa-lindqvist",
+   "name": "Asa Lindqvist",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "august-moreau",
+   "name": "August Moreau",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "bars-and-benediction",
+   "name": "Bars & Benediction",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "baruch-kimaro",
+   "name": "Baruch Kimaro",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "beau-daisy-larkin",
+   "name": "Beau & Daisy Larkin",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "billie-renaud",
+   "name": "Billie Renaud",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "bongani-nkosi",
+   "name": "Bongani Nkosi",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "camila-serrano",
+   "name": "Camila Serrano",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "caspian-holt",
+   "name": "Caspian Holt",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "celestine-ward",
+   "name": "Celestine Ward",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "choir-of-the-open-door",
+   "name": "Choir of the Open Door",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "colton-briggs",
+   "name": "Colton Briggs",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "cornerstone-collective",
+   "name": "Cornerstone Collective",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "delia-falana",
+   "name": "Delia Falana",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "diego-salcedo",
+   "name": "Diego Salcedo",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "eben-leah-sorensen",
+   "name": "Eben & Leah Sorensen",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "elias-thorne",
+   "name": "Elias Thorne",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "elisheva-rahal",
+   "name": "Elisheva Rahal",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "ember-choir",
+   "name": "Ember Choir",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "emil-verhoeven",
+   "name": "Emil Verhoeven",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "esperanza-quintero",
+   "name": "Esperanza Quintero",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "evangeline-boateng",
+   "name": "Evangeline Boateng",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "ezra-the-scribe",
+   "name": "Ezra the Scribe",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "freya-nilsen",
+   "name": "Freya Nilsen",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "funmi-balogun",
+   "name": "Funmi Balogun",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "grady-holcomb",
+   "name": "Grady Holcomb",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "hank-sorrell",
+   "name": "Hank Sorrell",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "hezekiah-frimpong",
+   "name": "Hezekiah Frimpong",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "hosea-lindgren",
+   "name": "Hosea Lindgren",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "imani-rose",
+   "name": "Imani Rose",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "ingrid-halvorsen",
+   "name": "Ingrid Halvorsen",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "isabela-quintana",
+   "name": "Isabela Quintana",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "jamal-adebowale",
+   "name": "Jamal Adebowale",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "jonah-pierce",
+   "name": "Jonah Pierce",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "juniper-faye",
+   "name": "Juniper Faye",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "keziah-lawson",
+   "name": "Keziah Lawson",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "khadijah-jalloh",
+   "name": "Khadijah Jalloh",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "kwame-asante",
+   "name": "Kwame Asante",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "leo-mia-andersen",
+   "name": "Leo & Mia Andersen",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "luka-petrov",
+   "name": "Luka Petrov",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "mahalia-farrow",
+   "name": "Mahalia Farrow",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "malachi",
+   "name": "Malachi",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "malik-turner",
+   "name": "Malik Turner",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "marcel-yvette-fofana",
+   "name": "Marcel & Yvette Fofana",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "marco-elena-villalobos",
+   "name": "Marco & Elena Villalobos",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "marisol-vega",
+   "name": "Marisol Vega",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "miles-okonkwo",
+   "name": "Miles Okonkwo",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "MASTER-LOCATE"
+  },
+  {
+   "slug": "multitude",
+   "name": "Multitude",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "naphtali-chirwa",
+   "name": "Naphtali Chirwa",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "nehemiah-agyeman",
+   "name": "Nehemiah Agyeman",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "nia-sissoko",
+   "name": "Nia Sissoko",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "noor-el-amin",
+   "name": "Noor El-Amin",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "nova-reign",
+   "name": "Nova Reign",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "obadiah-grant",
+   "name": "Obadiah Grant",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "obed-ncube",
+   "name": "Obed Ncube",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "MASTER-LOCATE"
+  },
+  {
+   "slug": "odell-harrington",
+   "name": "Odell Harrington",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "MASTER-LOCATE"
+  },
+  {
+   "slug": "omari-zoe-bakker",
+   "name": "Omari & Zoe Bakker",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "one-accord",
+   "name": "One Accord",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "phoebe-marchand",
+   "name": "Phoebe Marchand",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "prudence-nyarko",
+   "name": "Prudence Nyarko",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "rafael-cabrera",
+   "name": "Rafael Cabrera",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "remy-solene-fabre",
+   "name": "Remy & Solene Fabre",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "rosario-campos",
+   "name": "Rosario Campos",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "sable-iwu",
+   "name": "Sable Iwu",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "sadie-lark",
+   "name": "Sadie Lark",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "shania-coleman",
+   "name": "Shania Coleman",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "sipho-dlamini",
+   "name": "Sipho Dlamini",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "solomon-adeleke",
+   "name": "Solomon Adeleke",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "sounds-of-deliverance",
+   "name": "Sounds of Deliverance",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "thaddeus-onyema",
+   "name": "Thaddeus Onyema",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "the-adebayo-family",
+   "name": "The Adebayo Family",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "the-antioch-choir",
+   "name": "The Antioch Choir",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "the-brightwell-family",
+   "name": "The Brightwell Family",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "the-ebenezer-four",
+   "name": "The Ebenezer Four",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "the-glass-cathedral",
+   "name": "The Glass Cathedral",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "the-goshen-choir",
+   "name": "The Goshen Choir",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "the-kamau-family",
+   "name": "The Kamau Family",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "the-kwarteng-sisters",
+   "name": "The Kwarteng Sisters",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "the-meridian-sound",
+   "name": "The Meridian Sound",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "the-mwamba-sisters",
+   "name": "The Mwamba Sisters",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "the-mwangi-family",
+   "name": "The Mwangi Family",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "the-riverbend-choir",
+   "name": "The Riverbend Choir",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "the-seventh-bell",
+   "name": "The Seventh Bell",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "the-static-bloom",
+   "name": "The Static Bloom",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "tirzah-ben-david",
+   "name": "Tirzah Ben-David",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "triumphant-voices",
+   "name": "Triumphant Voices",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "vesper-gold",
+   "name": "Vesper Gold",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "wade-tillman",
+   "name": "Wade Tillman",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "yaw-darkwa",
+   "name": "Yaw Darkwa",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "yesenia-robles",
+   "name": "Yesenia Robles",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "zainab-bello",
+   "name": "Zainab Bello",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "zaire-cole",
+   "name": "Zaire Cole",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "TRACK-TBD"
+  },
+  {
+   "slug": "zuri-njoroge",
+   "name": "Zuri Njoroge",
+   "label": "16:3 Faith Records",
+   "tier": 2,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED (master ready)"
+  },
+  {
+   "slug": "aurora-gold",
+   "name": "Aurora Gold",
+   "label": "16:3 Faith Records",
+   "tier": 3,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "MASTER-LOCATE"
+  },
+  {
+   "slug": "althea-simmons",
+   "name": "Althea Simmons",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "alva-ellery",
+   "name": "Alva Ellery",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "ambrose-keller",
+   "name": "Ambrose Keller",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "anaiah-owusu",
+   "name": "Anaiah Owusu",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "andres-paula-leon",
+   "name": "Andrés & Paula León",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "aria-monroe",
+   "name": "Aria Monroe",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "asher-blake",
+   "name": "Asher Blake",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "barnabas-wells",
+   "name": "Barnabas Wells",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "caleb-hale",
+   "name": "Caleb Hale",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "chloe-bennett",
+   "name": "Chloe Bennett",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "clara-jude",
+   "name": "Clara & Jude Winslow",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "cornelius-boone",
+   "name": "Cornelius Boone",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "cyrus-delacroix",
+   "name": "Cyrus Delacroix",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "dario-mendoza",
+   "name": "Dario Mendoza",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "darius-osei",
+   "name": "Darius Osei",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "desta-rowe",
+   "name": "Desta Rowe",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "dinah-reyes",
+   "name": "Dinah Reyes",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "efua-mensah",
+   "name": "Efua Mensah",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "ethan-alden",
+   "name": "Ethan Alden",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "ezekiel-ford",
+   "name": "Ezekiel Ford",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "hadassah-wynn",
+   "name": "Hadassah Wynn",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "hannah-whitfield",
+   "name": "Hannah Whitfield",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "harbor-lights",
+   "name": "Harbor Lights",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "hollis-truett",
+   "name": "Hollis Truett",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "iona-marlowe",
+   "name": "Iona Marlowe",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "ivy-callahan",
+   "name": "Ivy Callahan",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "jabari-sarpong",
+   "name": "Jabari Sarpong",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "josiah-renn",
+   "name": "Josiah Renn",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "judah-cross",
+   "name": "Judah Cross",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "julian-ashe",
+   "name": "Julian Ashe",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "kingdom-sound",
+   "name": "Kingdom Sound",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "lorene-calloway",
+   "name": "Lorene Calloway",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "lucia-herrera",
+   "name": "Lucia Herrera",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "malachi-amara",
+   "name": "Malachi & Amara Grace",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "mara-naomi",
+   "name": "Mara & Naomi",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "mateo-delgado",
+   "name": "Mateo Delgado",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "naledi-khumalo",
+   "name": "Naledi Khumalo",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "noelle-sandoval",
+   "name": "Noelle Sandoval",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "odessa-merritt",
+   "name": "Odessa Merritt",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "otis-beaumont",
+   "name": "Otis Beaumont",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "owen-beckett",
+   "name": "Owen Beckett",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "priscilla-aquila",
+   "name": "Priscilla & Aquila",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "ruth-selene",
+   "name": "Ruth Selene",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "samuel-whitaker",
+   "name": "Samuel Whitaker",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "sander-liv-strand",
+   "name": "Sander & Liv Strand",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "selah-brooks",
+   "name": "Selah Brooks",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "seth-rowan",
+   "name": "Seth Rowan",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "sora-kim",
+   "name": "Sora Kim",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "soren-beck",
+   "name": "Soren Beck",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "talitha-grey",
+   "name": "Talitha Grey",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "the-holloway-family",
+   "name": "The Holloway Family",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "the-hosanna-choir",
+   "name": "The Hosanna Choir",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "the-siloam-choir",
+   "name": "The Siloam Choir",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "the-solano-family",
+   "name": "The Solano Family",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "the-upper-room-choir",
+   "name": "The Upper Room Choir",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "the-wellspring-band",
+   "name": "The Wellspring Band",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "theo-marchetti",
+   "name": "Theo Marchetti",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "tobias-kane",
+   "name": "Tobias Kane",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "tobin-ashford",
+   "name": "Tobin Ashford",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "tunde-adeyemi",
+   "name": "Tunde Adeyemi",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "valentina-rojas",
+   "name": "Valentina Rojas",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "verna-stovall",
+   "name": "Verna Stovall",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "wren-ellison",
+   "name": "Wren Ellison",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "wyatt-pruitt",
+   "name": "Wyatt Pruitt",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  },
+  {
+   "slug": "zola-kingsley",
+   "name": "Zola Kingsley",
+   "label": "16:3 Faith Records",
+   "tier": 4,
+   "genre_identity": null,
+   "modes": [],
+   "dossier_status": "QUEUED-NO-CATALOG"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "trk_oil-and-wine",
+   "brief_id": "KS-PILOT-10",
+   "title": "Oil and Wine",
+   "artist": "Miriam Shiloh",
+   "artist_slug": "miriam-shiloh",
+   "label": "16:3 Faith Records",
+   "genre_class": "faith worship/gospel",
+   "key": "C major",
+   "bpm": 72,
+   "bars": 60,
+   "duration_s": 260,
+   "style_tags": "worship ballad, piano and strings, female worship vocal, choir swells",
+   "guest_artist": null,
+   "state": "brief_ready",
+   "current_keeper_take_id": null,
+   "workspace": "research",
+   "lyrics_version": "v1",
+   "lyrics": "[Verse 1]\nYou found me in the valley where the rivers don't run,\nWith my hands empty and my songs undone.\nYou didn't wait for me to climb to where You are —\nYou came down with oil and wine for a heart still scarred.\n\n[Pre-Chorus]\nSo let the healing take its time,\nYour mercy pours like oil and wine…\n\n[Chorus]\nPour the oil, pour the wine,\nOver every wound of mine.\nWhat the roadside left behind,\nHeaven carried, Heaven binds.\nI was broken by the way —\nLove refused to walk away.\nPour the oil, pour the wine,\nI am Yours and You are mine.\n\n[Verse 2]\nThere's a table in the story where the stranger becomes guest,\nWhere the ones who passed me by are not the ones who blessed.\nYou paid what I could never pay, stayed longer than the pain —\nNow the road that almost ended me is where I sing again.\n\n[Pre-Chorus] (repeat)\n[Chorus] (repeat)\n\n[Bridge — choir swells under a simple refrain]\nGoodness is pursuing me, mercy never late —\nLove has never once arrived a moment past its date.\n(Refrain, choir) Pour it, pour it, pour it over me…\n\n[Final Chorus] (repeat, full choir)\n[Outro — voice and piano alone] I am Yours… and You are mine.",
+   "note": "Faith pilot brief in the shared Studio bake-off (Research workspace, R2/R6). Takes land in pilot/results/ and ingest through the canonical contract — see scripts/ingest-results.mjs."
+  },
+  {
+   "id": "trk_heaven-has-a-harmony",
+   "brief_id": "KS-PILOT-11",
+   "title": "Heaven Has a Harmony",
+   "artist": "Of The Heavens",
+   "artist_slug": "of-the-heavens",
+   "label": "16:3 Faith Records",
+   "genre_class": "faith worship/gospel",
+   "key": "G major",
+   "bpm": 76,
+   "bars": 52,
+   "duration_s": 255,
+   "style_tags": "worship duet, sister harmonies, male guest vocal, piano, strings, choir",
+   "guest_artist": "Micah Sterling",
+   "state": "brief_ready",
+   "current_keeper_take_id": null,
+   "workspace": "research",
+   "lyrics_version": "v1",
+   "lyrics": "[Verse 1 — Of The Heavens, duo in harmony]\nWe were singing in the kitchen when the evening turned to gold,\nTwo small voices and a promise that the heavens hold.\nEvery note our mother hummed found a home in harmony —\nWhat began around the table now belongs to eternity.\n\n[Chorus — Of The Heavens, full duo]\nHeaven has a harmony, and it's calling us by name,\nEvery voice that ever worshipped sings a part of the same refrain.\nWhen the sisters lift the melody and the heavens bend to hear —\nHeaven has a harmony, and the King is drawing near.\n\n[Verse 2 — Micah Sterling, SUNG guest]\nI was singing in the valley where the answers wouldn't come,\nWith a guitar full of questions and a heart half-numb.\nThen I heard the sound of sisters like a river through the stone —\nAnd I knew the song of heaven had a part to call my own.\n\n[Chorus — all voices, duo lead, Micah answering the line-ends]\n\n[Bridge — planned counter-lines, on the bar map]\n(Duo) We will sing what the angels sing —\n(Micah) Let my voice be an offering.\n(Duo) Every daughter, every son —\n(Micah) 'Til the many sound as one.\n(All) 'Til the many sound as one.\n\n[Final Chorus — all voices, choir stack under]\n[Outro — duo alone, first two lines of verse 1 reprised softly]",
+   "note": "Faith pilot brief in the shared Studio bake-off (Research workspace, R2/R6). Takes land in pilot/results/ and ingest through the canonical contract — see scripts/ingest-results.mjs."
+  },
+  {
+   "id": "trk_armor-check",
+   "brief_id": "KS-PILOT-12",
+   "title": "Armor Check",
+   "artist": "Gideon Vale",
+   "artist_slug": "gideon-vale",
+   "label": "16:3 Faith Records",
+   "genre_class": "faith worship/gospel",
+   "key": "E minor",
+   "bpm": 90,
+   "bars": 64,
+   "duration_s": 210,
+   "style_tags": "faith rap, CHH, marching drums, male rap vocal, congregational hook",
+   "guest_artist": null,
+   "state": "brief_ready",
+   "current_keeper_take_id": null,
+   "workspace": "research",
+   "lyrics_version": "v1",
+   "lyrics": "[Intro — spoken]\nBefore I step out the door — armor check.\n\n[Verse 1]\nBoots laced with peace when the pavement's at war,\nBelt of the truth and I tighten it more.\nBreastplate sitting where the arrows aim first —\nI've been hit where it counts and I never dispersed.\nShield up in faith when the fire gets verbal,\nHelmet on straight, keep my mind on the eternal.\nSword in my hand is the Word that I speak —\nI don't swing it in anger, I swing it in peace.\n\n[Hook — congregational, shouted in unison]\nArmor check! (Helmet on, heart right)\nArmor check! (Shield up, stand tight)\nFrom the morning 'til the dead of night —\nI don't leave home without the light.\nArmor check! (Boots laced, belt true)\nArmor check! (Every piece renewed)\nHead to toe, I'm covered through —\nArmor check, how 'bout you?\n\n[Verse 2]\nI've seen giants fall to a shepherd with a sling,\nSeen a valley full of bones learn how to sing.\nI don't fear the report of the ten who came scared —\nI'm the one with the cluster, saying grace is prepared.\nMarch through the furnace like the fourth man's near,\nMarch through the lion's den, Daniel was here.\nMy uniform's mercy, my orders are love —\nI enlist every morning with the Captain above.\n\n[Hook] (repeat)\n\n[Bridge — half-time, spoken cadence]\nPiece by piece, I put it on in prayer —\nNot 'cause I'm fearless, but 'cause I'm prepared.\n\n[Final Hook] (repeat, full unison)\n[Outro — spoken] Armor check. Complete.",
+   "note": "Faith pilot brief in the shared Studio bake-off (Research workspace, R2/R6). Takes land in pilot/results/ and ingest through the canonical contract — see scripts/ingest-results.mjs."
+  },
+  {
+   "id": "trk_mason-jar-sky",
+   "brief_id": "KS-PILOT-15",
+   "title": "Mason Jar Sky",
+   "artist": "June Abernathy",
+   "artist_slug": "june-abernathy",
+   "label": "16:3 Faith Records",
+   "genre_class": "country/folk",
+   "key": "D major",
+   "bpm": 88,
+   "bars": 48,
+   "duration_s": 215,
+   "style_tags": "country folk, acoustic guitar, female vocal, small-town faith warmth",
+   "guest_artist": null,
+   "state": "brief_ready",
+   "current_keeper_take_id": null,
+   "workspace": "research",
+   "lyrics_version": "v1",
+   "lyrics": "[Verse 1]\nWe caught the lightning in a mason jar,\nMe and my brother 'neath a sky full of stars.\nGrandpa said, \"Children, that's a lantern from God —\nProof that the smallest light is stronger than the fog.\"\nWe set it on the porch rail and we watched it glow,\nLearning how to hold wonder and how to let it go.\n\n[Chorus]\nMason jar sky, shine on me,\nTeach my heart what it's meant to be.\nIf I can carry just a spark of the light I saw —\nI'll be a lantern in the dark for the ones who call.\nMason jar sky, wide and free,\nAll of Heaven's glory in the little things.\n\n[Verse 2]\nNow I'm the one on the porch with the jar in hand,\nAnd my daughter's asking questions I can barely stand.\n\"Does God still do the wonders that He did back when?\"\nI open up the lid and watch her catch them again.\nFaith ain't always thunder, faith ain't always flame —\nSometimes it's a firefly whispering your name.\n\n[Chorus] (repeat)\n\n[Bridge — acoustic break]\nTell the children where the light comes from,\nTell them every jar can hold a sun…\n\n[Final Chorus] (repeat)\n[Outro — single guitar, voice soft] Mason jar sky… shine on me.",
+   "note": "Faith pilot brief in the shared Studio bake-off (Research workspace, R2/R6). Takes land in pilot/results/ and ingest through the canonical contract — see scripts/ingest-results.mjs."
+  }
+ ],
+ "takes": [],
+ "decisions": [],
+ "jobs": [],
+ "queue_history": {
+  "total": 87,
+  "by_brief": {
+   "KS-PILOT-10": 12,
+   "KS-PILOT-11": 51,
+   "KS-PILOT-12": 12,
+   "KS-PILOT-15": 12
+  },
+  "by_model": {
+   "ace-step-1.5": 29,
+   "heartmula": 29,
+   "yue-v1": 29
+  },
+  "by_stage": {
+   "full_render": 36,
+   "assembly": 3,
+   "guest_vocal": 12,
+   "harmony": 12,
+   "instrumental": 12,
+   "lead_vocal": 12
+  },
+  "note": "Research workspace (verdict R2): Faith's slice of the shared 411-job bake-off registry — the four Faith pilot briefs. Isolated budget, lower priority than production; the registry itself is protected (R6) and shared with the Kairo twin."
+ },
+ "events": [
+  {
+   "kind": "seed",
+   "payload": {
+    "note": "Seeded: 177 Faith census artists, 4 Faith pilot tracks, 87 Faith research jobs, 0 takes ingested."
+   },
+   "at": "2026-12-27T04:18:05.275Z"
+  }
+ ]
+}

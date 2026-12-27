@@ -1,0 +1,29 @@
+# Render blueprint — 16:3 FAITH STUDIOS Workbench (studios.163faith.com)
+# Faith twin of the KAIRO STUDIOS Workbench spec — same shape, Faith
+# service/branch/instance. NOT YET CREATED: this file is the spec the
+# chair lands from (see ../LANDING-BRIEF.md). Plan: Starter web service,
+# $7/mo — REQUIRES A FOUNDER HEADS-UP before creation (standing rule: the
+# Kairo twin's $7/mo was heads-up'd 2026-12-26; this is a second service).
+services:
+  - type: web
+    name: faith-studios-workbench
+    env: node
+    plan: starter
+    region: oregon
+    branch: studios-workbench
+    rootDir: studios-workbench
+    buildCommand: npm install
+    startCommand: node src/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: WORKBENCH_HOST
+        value: 0.0.0.0
+      - key: CLERK_FAPI_HOST
+        value: https://clerk.163faith.com
+      - key: WORKBENCH_ALLOWLIST
+        value: chicomills1@gmail.com,info@apexgrideng.com
+      # Secrets are set via the Render API/env only — never in this file:
+      # CLERK_PUBLISHABLE_KEY · CLERK_SECRET_KEY · WORKBENCH_SESSION_SECRET
+      # (Faith instance keys — from the 163faith Clerk instance, NOT the
+      #  Kairo instance's keys.)

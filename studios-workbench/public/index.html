@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>16:3 FAITH STUDIOS — Workbench</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="gate-banner">OPS ONLY — CLERK EMAIL-CODE GATE · ops allowlist · interim posture · migrates to the house Identity ops pool after the Dec 28–29 canary · not a public surface</div>
+<div id="gate" style="position:fixed;inset:0;background:#070604;z-index:50;display:flex;align-items:center;justify-content:center">
+  <form id="gate-form" style="background:#14100a;border:1px solid #3a2f16;border-radius:14px;padding:28px;width:min(380px,92vw)">
+    <div style="letter-spacing:.28em;color:#b3a284;font-size:11px">16:3 FAITH RECORDS</div>
+    <div style="font-size:24px;font-weight:800;margin:4px 0 2px">FAITH STUDIOS</div>
+    <p style="color:#b3a284;font-size:13px">Ops sign-in — email code only.</p>
+    <input id="gate-email" type="email" required placeholder="you@label…" style="width:100%;padding:10px;border-radius:8px;border:1px solid #3a2f16;background:#1d180e;color:#f5ecd7;margin-bottom:10px">
+    <div id="gate-code-row" style="display:none"><input id="gate-code" inputmode="numeric" placeholder="6-digit code" style="width:100%;padding:10px;border-radius:8px;border:1px solid #3a2f16;background:#1d180e;color:#f5ecd7;margin-bottom:10px"></div>
+    <button type="submit" style="width:100%;background:#d9a441;color:#14100a;font-weight:700;border:0;border-radius:8px;padding:11px;cursor:pointer">Email me a code</button>
+    <p id="gate-msg" style="color:#d9a441;font-size:13px;min-height:18px"></p>
+    <p style="color:#b3a284;font-size:11px;margin:10px 0 0">16:3 Faith Records — Founder &amp; Owner Jeremy &ldquo;Chico&rdquo; Mills · Proverbs 16:3</p>
+  </form>
+</div>
+<script src="/gate.js"></script>
+<div id="shell">
+  <aside id="sidebar">
+    <div class="brand">16:3 FAITH RECORDS</div>
+    <div class="brand-name">FAITH STUDIOS</div>
+    <div class="brand-sub">Workbench · We build our own</div>
+    <div class="brand-verse">&ldquo;Commit thy works unto the LORD, and thy thoughts shall be established.&rdquo; — Proverbs 16:3</div>
+    <nav>
+      <button data-view="today" class="nav active">⌂&nbsp; Today at Faith Studios</button>
+      <button data-view="create" class="nav">＋&nbsp; Create</button>
+      <button data-view="queue" class="nav">▤&nbsp; Queue</button>
+      <button data-view="review" class="nav">♪&nbsp; Listen &amp; Decide <span id="review-badge" class="badge"></span></button>
+      <button data-view="library" class="nav">▦&nbsp; Library</button>
+    </nav>
+    <div class="side-foot">
+      <label>Label
+        <select id="label-switch">
+          <option value="16:3 Faith Records" selected>16:3 Faith Records</option>
+        </select>
+      </label>
+      <div class="posture">16:3 Faith Records — Founder &amp; Owner Jeremy &ldquo;Chico&rdquo; Mills<br>Signed in: ops (dev gate)<br>Keeper authority: named reviewer<br>Cinema seam: designated only</div>
+    </div>
+  </aside>
+  <main id="content">
+    <section id="view-today" class="view"></section>
+    <section id="view-create" class="view hidden"></section>
+    <section id="view-queue" class="view hidden"></section>
+    <section id="view-review" class="view hidden"></section>
+    <section id="view-library" class="view hidden"></section>
+  </main>
+</div>
+<footer id="playerbar">
+  <div class="p-info"><div id="p-title">Nothing playing</div><div id="p-sub">Pick a take in Listen &amp; Decide</div></div>
+  <div class="p-controls">
+    <button id="p-prev" title="Previous">⏮</button>
+    <button id="p-play" title="Play/Pause">▶</button>
+    <button id="p-next" title="Next">⏭</button>
+  </div>
+  <div class="p-progress"><span id="p-cur">0:00</span><input id="p-seek" type="range" min="0" max="1000" value="0"><span id="p-dur">0:00</span></div>
+  <div id="p-state" class="p-state">idle</div>
+  <audio id="player" preload="metadata"></audio>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
