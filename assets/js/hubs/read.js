@@ -2031,7 +2031,7 @@ async function fillRdAi(root) {
     if (!e || !box.isConnected) return;
     box.innerHTML = `<section class="ai-shelf" aria-label="Read AI Insights">
       <div class="ai-shelf-head"><span class="ai-shelf-title">✦ FaithGuide · Read AI Insights</span><span class="ai-tag">Powered by AI</span></div>
-      <p>Today's word is <b>${esc(e.title)}</b> — <b>${esc(e.reference)} (KJV)</b>. It stands in a daily archive of <b>${entries.length} entries</b>, published day by day since April 20, 2026 — one verse, one thought, one way to carry it forward.</p>
+      <p>Today's word is <b>${esc(e.title)}</b> — <b>${esc(e.reference)} (KJV)</b>. It stands in a daily archive of <b>${entries.filter((x) => x.date <= iso).length} entries</b>, published day by day since April 20, 2026 — one verse, one thought, one way to carry it forward.</p>
       <div class="ai-doors"><button type="button" data-rdgo="word">Read today's word ↗</button><button type="button" data-rdgo="devotionals">The devotional archive ↗</button></div>
     </section>`;
     box.querySelectorAll('[data-rdgo]').forEach((b) => b.addEventListener('click', () => {
