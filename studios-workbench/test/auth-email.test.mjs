@@ -105,6 +105,102 @@ test('auth-email: flow store honors expiry and delete', () => {
   assert.equal(getEmailFlow('never-existed'), null);
 });
 
+// ---------------------------------------------------------------------------
+// Issuer regression suite (2026-12-27 diagnosis): the Faith instance is
+// proxied — its discovery document declares issuer
+// `https://163faith.com/api/__clerk`, NOT the FAPI host. The pre-cure
+// check `iss === FAPI()` rejected every genuine Faith token with
+// 'wrong token issuer' AFTER signature + expiry had passed (Render
+// logs: every correct-code POST /api/auth/email/verify → 400). These
+// tests pin the cure: the expected issuer comes from the instance's own
+// openid-configuration, exact-match; any other instance's token still
+// fails; a discovery outage falls back to the FAPI host (fail-closed).
+import { generateKeyPairSync, createSign } from 'node:crypto';
+
+const ISSUER_ENV = 'https://clerk.163faith.com';
+const DECLARED_ISSUER = 'https://163faith.com/api/__clerk';
+const OTHER_INSTANCE_ISSUER = 'https://clerk.app.kairobot.ai';
+
+function issuerHarness({ configFails = false } = {}) {
+  const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const jwk = publicKey.export({ format: 'jwk' });
+  jwk.kid = 'issuer-test-kid';
+  jwk.alg = 'RS256';
+  jwk.use = 'sig';
+  const fetchImpl = async (url) => {
+    const u = new URL(url);
+    if (u.pathname === '/.well-known/jwks.json') {
+      return new Response(JSON.stringify({ keys: [jwk] }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    if (u.pathname === '/.well-known/openid-configuration') {
+      if (configFails) throw new Error('discovery unavailable');
+      return new Response(JSON.stringify({ issuer: DECLARED_ISSUER }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    throw new Error(`stub: unexpected ${u.pathname}`);
+  };
+  const sign = (payload) => {
+    const h = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT', kid: 'issuer-test-kid' })).toString('base64url');
+    const p = Buffer.from(JSON.stringify(payload)).toString('base64url');
+    const signer = createSign('RSA-SHA256');
+    signer.update(`${h}.${p}`);
+    return `${h}.${p}.${signer.sign(privateKey).toString('base64url')}`;
+  };
+  const base = { sub: 'user_test', sid: 'sess_test', exp: Math.floor(Date.now() / 1000) + 600 };
+  return { fetchImpl, sign, base };
+}
+
+test('auth-issuer: a token carrying the instance-DECLARED (proxied) issuer verifies', async () => {
+  process.env.CLERK_FAPI_HOST = ISSUER_ENV;
+  const auth = await import('../src/lib/auth.js?issuer-suite');
+  const { fetchImpl, sign, base } = issuerHarness();
+  const payload = await auth.verifyClerkJwt(sign({ ...base, iss: DECLARED_ISSUER }), fetchImpl);
+  assert.equal(payload.sub, 'user_test');
+  assert.equal(await auth.expectedIssuer(fetchImpl), DECLARED_ISSUER);
+});
+
+test('auth-issuer: a token from ANOTHER instance (cross-instance) still fails the issuer check', async () => {
+  process.env.CLERK_FAPI_HOST = ISSUER_ENV;
+  const auth = await import('../src/lib/auth.js?issuer-suite-2');
+  const { fetchImpl, sign, base } = issuerHarness();
+  await assert.rejects(
+    () => auth.verifyClerkJwt(sign({ ...base, iss: OTHER_INSTANCE_ISSUER }), fetchImpl),
+    /wrong token issuer/,
+  );
+});
+
+test('auth-issuer: the bare FAPI host is NOT accepted when the instance declares a different issuer (strictness preserved)', async () => {
+  process.env.CLERK_FAPI_HOST = ISSUER_ENV;
+  const auth = await import('../src/lib/auth.js?issuer-suite-3');
+  const { fetchImpl, sign, base } = issuerHarness();
+  await assert.rejects(
+    () => auth.verifyClerkJwt(sign({ ...base, iss: ISSUER_ENV }), fetchImpl),
+    /wrong token issuer/,
+  );
+});
+
+test('auth-issuer: a bad signature still fails before the issuer check', async () => {
+  process.env.CLERK_FAPI_HOST = ISSUER_ENV;
+  const auth = await import('../src/lib/auth.js?issuer-suite');
+  const { fetchImpl, sign, base } = issuerHarness();
+  const [h, p] = sign({ ...base, iss: DECLARED_ISSUER }).split('.');
+  await assert.rejects(
+    () => auth.verifyClerkJwt(`${h}.${p}.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`, fetchImpl),
+    /bad token signature/,
+  );
+});
+
+test('auth-issuer: discovery outage falls back to the FAPI-host expectation (fail-closed, never weaker)', async () => {
+  process.env.CLERK_FAPI_HOST = ISSUER_ENV;
+  const auth = await import('../src/lib/auth.js?issuer-fallback');
+  const { fetchImpl, sign, base } = issuerHarness({ configFails: true });
+  const ok = await auth.verifyClerkJwt(sign({ ...base, iss: ISSUER_ENV }), fetchImpl);
+  assert.equal(ok.sub, 'user_test');
+  await assert.rejects(
+    () => auth.verifyClerkJwt(sign({ ...base, iss: DECLARED_ISSUER }), fetchImpl),
+    /wrong token issuer/,
+  );
+});
+
 test('auth-email: rate limiter allows up to max, then reports over-limit', () => {
   const key = `test:${Math.random()}`;
   const now = Date.now();

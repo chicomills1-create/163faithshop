@@ -20,21 +20,53 @@ import { createVerify, createPublicKey, createHmac, timingSafeEqual } from 'node
 const FAPI = () => (process.env.CLERK_FAPI_HOST || 'https://clerk.163faith.com').replace(/\/$/, '');
 let jwksCache = { at: 0, keys: [] };
 
-async function fetchJwks() {
+async function fetchJwks(fetchImpl) {
   if (Date.now() - jwksCache.at < 10 * 60 * 1000 && jwksCache.keys.length) return jwksCache.keys;
-  const r = await fetch(`${FAPI()}/.well-known/jwks.json`);
+  const doFetch = fetchImpl || globalThis.fetch;
+  const r = await doFetch(`${FAPI()}/.well-known/jwks.json`);
   if (!r.ok) throw new Error(`JWKS fetch failed: ${r.status}`);
   const body = await r.json();
   jwksCache = { at: Date.now(), keys: body.keys || [] };
   return jwksCache.keys;
 }
 
-export async function verifyClerkJwt(token) {
+// The token issuer is whatever THIS instance declares in its own OIDC
+// discovery document — NOT assumed to equal the FAPI host. The Faith
+// instance is proxied through the site domain: clerk.163faith.com's
+// openid-configuration declares issuer `https://163faith.com/api/__clerk`,
+// and its session JWTs carry exactly that iss. The pre-cure check
+// (`iss === FAPI()`) therefore rejected every genuine Faith token with
+// 'wrong token issuer' (diagnosed 2026-12-27: signature + expiry passed,
+// the iss comparison was the sole failure; Render logs show every
+// correct-code POST /api/auth/email/verify → 400 via this throw, while
+// the Kairo instance — whose declared issuer DOES equal its FAPI host —
+// passed unchanged). The check stays exact-match at full strength: a
+// token from any other instance still fails. If the discovery document
+// cannot be fetched, the expectation falls back to the FAPI host —
+// today's behavior, fail-closed, never weaker.
+let issuerCache = { at: 0, issuer: null };
+export async function expectedIssuer(fetchImpl) {
+  if (Date.now() - issuerCache.at < 10 * 60 * 1000 && issuerCache.issuer) return issuerCache.issuer;
+  try {
+    const doFetch = fetchImpl || globalThis.fetch;
+    const r = await doFetch(`${FAPI()}/.well-known/openid-configuration`);
+    if (r.ok) {
+      const body = await r.json();
+      if (body && typeof body.issuer === 'string' && body.issuer) {
+        issuerCache = { at: Date.now(), issuer: body.issuer.replace(/\/$/, '') };
+        return issuerCache.issuer;
+      }
+    }
+  } catch { /* fail closed to the FAPI-host expectation below */ }
+  return FAPI();
+}
+
+export async function verifyClerkJwt(token, fetchImpl) {
   const [h, p, sig] = String(token).split('.');
   if (!h || !p || !sig) throw new Error('malformed session token');
   const header = JSON.parse(Buffer.from(h, 'base64url').toString('utf8'));
   const payload = JSON.parse(Buffer.from(p, 'base64url').toString('utf8'));
-  const keys = await fetchJwks();
+  const keys = await fetchJwks(fetchImpl);
   const jwk = keys.find((k) => k.kid === header.kid);
   if (!jwk) throw new Error('unknown signing key');
   const key = createPublicKey({ key: jwk, format: 'jwk' });
@@ -42,7 +74,7 @@ export async function verifyClerkJwt(token) {
   verifier.update(`${h}.${p}`);
   if (!verifier.verify(key, Buffer.from(sig, 'base64url'))) throw new Error('bad token signature');
   if (payload.exp && payload.exp * 1000 < Date.now()) throw new Error('token expired');
-  if (payload.iss && payload.iss !== FAPI()) throw new Error('wrong token issuer');
+  if (payload.iss && payload.iss !== (await expectedIssuer(fetchImpl))) throw new Error('wrong token issuer');
   return payload; // { sub: user_id, sid: session_id, ... }
 }
 
