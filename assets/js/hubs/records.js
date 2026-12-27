@@ -26167,6 +26167,111 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 .rec-pl-row.rec-pl-off{cursor:default}
 .rec-pl-row.rec-pl-off:hover{background:none}
 @media(max-width:480px){.rec-pl-row{gap:10px;padding:12px 6px}.rec-pl-t{font-size:14.5px}}
+/* ——— THE LIBRARY (kairo-parity packet) ——— */
+/* ——— The Library (founder spec 2026-12-19): hearts, the SAVE TO LIBRARY picker, the library page, the hub door ——— */
+.rec-lib-heart{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;background:none;color:var(--bone);border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.rec-lib-heart .rec-lib-ic{font-size:14px;line-height:1;color:var(--gold-hi)}
+.rec-lib-heart:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rec-lib-heart.is-saved{background:var(--gold);border-color:var(--gold);color:#0a0a0a}
+.rec-lib-heart.is-saved .rec-lib-ic{color:#0a0a0a}
+.rec-lib-heart:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rec-pl-row .rec-lib-heart{margin-left:2px}
+.rec-lib-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:1200}
+.rec-lib-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(520px,100%);max-height:82vh;overflow:auto;background:linear-gradient(170deg,#171106,#070707 75%);border:1px solid var(--gold-dim);border-bottom:none;border-radius:22px 22px 0 0;padding:20px 20px calc(18px + env(safe-area-inset-bottom));z-index:1201;color:var(--bone)}
+@media(min-width:760px){.rec-lib-sheet{bottom:auto;top:50%;transform:translate(-50%,-50%);border-bottom:1px solid var(--gold-dim);border-radius:22px}}
+.rec-lib-sheet-head{position:relative;padding-right:48px}
+.rec-lib-sheet-k{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.rec-lib-sheet-head h3{font-family:var(--serif);font-size:22px;line-height:1.25;color:var(--bone);margin:6px 0 4px}
+.rec-lib-sheet-x{position:absolute;top:-4px;right:-6px;width:44px;height:44px;background:none;border:none;color:var(--mute);font-size:17px;cursor:pointer}
+.rec-lib-sheet-x:hover{color:var(--gold-hi)}
+.rec-lib-pick-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.rec-lib-pick-row{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;background:none;border:1px solid var(--line);border-radius:14px;color:var(--bone);font-size:14.5px;cursor:pointer;text-align:left;width:100%}
+.rec-lib-pick-row:hover{border-color:var(--gold)}
+.rec-lib-pick-row.is-on{border-color:var(--gold);background:rgba(212,175,55,.08)}
+.rec-lib-pick-box{flex:none;width:22px;height:22px;border:1px solid var(--gold-dim);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#0a0a0a;font-size:13px;font-weight:900}
+.rec-lib-pick-row.is-on .rec-lib-pick-box{background:var(--gold);border-color:var(--gold)}
+.rec-lib-pick-name{flex:1;min-width:0;font-weight:700}
+.rec-lib-pick-sys{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);border:1px solid var(--gold-dim);border-radius:999px;padding:2px 7px;vertical-align:2px}
+.rec-lib-pick-ct{flex:none;color:var(--mute);font-size:12px}
+.rec-lib-newlist{margin-top:10px;width:100%;min-height:48px;background:none;border:1px dashed var(--gold-dim);border-radius:14px;color:var(--gold-hi);font-size:14px;font-weight:700;cursor:pointer}
+.rec-lib-newlist:hover{border-color:var(--gold)}
+.rec-lib-create{margin-top:12px}
+.rec-lib-create input{width:100%;min-height:48px;background:#0a0a0a;border:1px solid var(--line);border-radius:12px;color:var(--bone);font-size:15px;padding:10px 14px}
+.rec-lib-create input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rec-lib-create-row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.rec-lib-err{color:#ff9d8a;font-size:13.5px;font-weight:700;line-height:1.55;margin-top:12px}
+.rec-lib-tempnote{color:var(--gold-hi);font-size:13.5px;font-weight:700;line-height:1.55;margin-top:12px;border:1px solid var(--gold-dim);border-radius:12px;padding:10px 14px}
+.rec-lib-sheet-foot{display:flex;gap:10px;margin-top:16px}
+.rec-lib-sheet-foot .rec-lib-btn{flex:1;justify-content:center;min-height:48px}
+.rec-lib-open{display:block;margin:14px auto 0;background:none;border:none;color:var(--gold-hi);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;min-height:44px}
+.rec-lib-btn{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;background:none;color:var(--bone);border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.rec-lib-btn:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rec-lib-btn.gold{background:var(--gold);border-color:var(--gold);color:#0a0a0a}
+.rec-lib-btn.gold:hover{color:#0a0a0a}
+.rec-lib-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rec-lib-head{position:relative;border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;margin-top:16px;background:radial-gradient(ellipse at 50% -10%,rgba(212,175,55,.14),rgba(5,5,5,0) 55%),linear-gradient(170deg,#171106,#070707 70%);padding:36px 22px 30px;text-align:center}
+.rec-lib-head h1{font-family:var(--loud);text-transform:uppercase;font-size:clamp(40px,9vw,64px);line-height:.9;color:var(--bone);margin:10px 0 8px}
+.rec-lib-head h1 em{color:var(--gold);font-style:normal}
+.rec-lib-frame{color:var(--mute);font-size:14.5px;line-height:1.6;max-width:52ch;margin:10px auto 0}
+.rec-lib-quiet{color:var(--mute);font-size:12.5px;line-height:1.55;max-width:52ch;margin:8px auto 0;opacity:.75}
+.rec-lib-notice{color:var(--gold-hi);font-size:13.5px;font-weight:700;line-height:1.55;max-width:52ch;margin:14px auto 0}
+.rec-lib-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+@media(max-width:340px){.rec-lib-grid{grid-template-columns:1fr}}
+.rec-lib-card{border:1px solid var(--gold-dim);border-radius:22px;overflow:hidden;background:linear-gradient(170deg,#171106,#070707 75%);cursor:pointer;display:flex;flex-direction:column}
+.rec-lib-card:hover{border-color:var(--gold)}
+.rec-lib-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.rec-lib-card-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.rec-lib-card-t{font-family:var(--loud);text-transform:uppercase;font-size:19px;line-height:1;color:var(--bone)}
+.rec-lib-card-ct{color:var(--mute);font-size:12.5px}
+.rec-lib-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.rec-lib-card-new{align-items:center;justify-content:center;text-align:center;border-style:dashed;cursor:pointer}
+.rec-lib-card-new .rec-lib-card-body{align-items:center;justify-content:center;width:100%}
+.rec-lib-card-plus{font-size:34px;color:var(--gold);line-height:1}
+.rec-lib-manage-row{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.rec-lib-listbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.rec-lib-playall{justify-content:center}
+.rec-lib-runtime{color:var(--mute);font-size:12.5px;font-weight:700;letter-spacing:.06em}
+.rec-lib-remove{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;background:none;color:var(--mute);border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.rec-lib-remove:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rec-lib-move{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;min-height:40px;padding:0;background:none;color:var(--gold-hi);border:1px solid var(--line);border-radius:999px;font-size:12px;cursor:pointer}
+.rec-lib-move:hover{border-color:var(--gold)}
+.rec-lib-move[disabled]{opacity:.25;cursor:default}
+.rec-lib-move[disabled]:hover{border-color:var(--line)}
+.rec-lib-notyet{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.18em;color:var(--gold-hi);border:1px dashed var(--gold-dim);border-radius:999px;padding:4px 9px;white-space:nowrap;text-transform:uppercase}
+.rec-lib-empty{border:1px solid var(--gold-dim);border-radius:22px;background:linear-gradient(170deg,#171106,#070707 70%);padding:40px 22px;text-align:center;margin-top:26px}
+.rec-lib-empty h2{font-family:var(--serif);font-size:clamp(23px,5vw,30px);color:var(--bone);margin:0 0 10px}
+.rec-lib-empty p{color:var(--mute);font-size:14.5px;line-height:1.65;max-width:46ch;margin:0 auto 20px}
+.rec-lib-unavail{border:1px solid var(--gold-dim);border-radius:22px;background:linear-gradient(170deg,#171106,#070707 70%);padding:22px;text-align:center;margin-top:26px}
+.rec-lib-unavail p{color:var(--mute);font-size:14px;line-height:1.6;max-width:52ch;margin:0 auto 14px}
+.rec-lib-confirm-q{color:var(--gold-hi);font-size:14px;font-weight:700;line-height:1.6;margin:0 auto 12px;max-width:52ch;text-align:center}
+.rec-lib-confirm-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rec-lib-danger{text-align:center;margin-top:26px}
+.rec-lib-danger .rec-lib-btn{margin:0 4px}
+.rec-lib-rename{max-width:520px;margin:18px auto 0}
+.rec-lib-door{display:flex;align-items:center;gap:16px;border:1px solid var(--gold-dim);border-radius:22px;background:radial-gradient(ellipse at 0% 0%,rgba(212,175,55,.13),rgba(5,5,5,0) 60%),linear-gradient(170deg,#171106,#070707 75%);padding:20px 22px;margin-top:26px;text-decoration:none;color:var(--bone)}
+.rec-lib-door:hover{border-color:var(--gold)}
+.rec-lib-door .rec-lib-door-mark{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold)}
+.rec-lib-door .rec-lib-door-t{font-family:var(--loud);text-transform:uppercase;font-size:clamp(22px,5.4vw,32px);line-height:.95;color:var(--bone)}
+.rec-lib-door .rec-lib-door-t em{color:var(--gold);font-style:normal}
+.rec-lib-door .rec-lib-door-sub{display:block;color:var(--mute);font-size:13.5px;line-height:1.5;margin-top:5px}
+.rec-lib-door .rec-lib-door-go{flex:none;margin-left:auto;color:var(--gold-hi);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:860px){.rec-lib-page{padding-bottom:calc(var(--bottombar-h,76px) + 84px)}}
+@media(max-width:480px){.rec-lib-door{gap:12px;padding:16px}.rec-lib-door .rec-lib-door-go{display:none}.rec-lib-move{width:44px;min-height:44px}.rec-lib-remove{min-height:44px}.rec-lib-heart{min-height:44px}}
+/* ——— Now Playing heart (shell element, styled here: the records CSS is the one style sheet that knows the library; the shell surgery keeps the button hidden until this module registers its bridge) ——— */
+#np-lib-heart{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;background:none;border:1px solid var(--line,#3a3a3a);border-radius:999px;color:var(--gold,#d4af37);font-size:19px;line-height:1;cursor:pointer;vertical-align:middle}
+#np-lib-heart:hover{border-color:var(--gold,#d4af37)}
+#np-lib-heart.is-saved{background:var(--gold,#d4af37);border-color:var(--gold,#d4af37);color:#0a0a0a}
+#np-lib-heart[hidden]{display:none}
+#np-lib-heart:focus-visible{outline:2px solid var(--gold,#d4af37);outline-offset:2px}
+
+/* ——— Mini-bar heart (shell element; the shell also injects its
+   own base styles — these are the same values in the records
+   sheet's gold) ——— */
+#bar-lib-heart{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-width:38px;min-height:38px;background:none;border:1px solid var(--line,#3a3a3a);border-radius:999px;color:var(--gold,#d4af37);font-size:16px;line-height:1;cursor:pointer}
+#bar-lib-heart:hover{border-color:var(--gold,#d4af37)}
+#bar-lib-heart.is-saved{background:var(--gold,#d4af37);border-color:var(--gold,#d4af37);color:#0a0a0a}
+#bar-lib-heart[hidden]{display:none}
+#bar-lib-heart:focus-visible{outline:2px solid var(--gold,#d4af37);outline-offset:2px}
 
 /* ——— PARITY P2 · HERO SCALE (2026-12-22) ——— */
 .rec-collage{border:0;border-radius:0;margin-inline:calc(50% - 50vw)}
@@ -27011,10 +27116,10 @@ function submitHtml() {
    imprint), the portrait hero, the releases sequenced as the core,
    the story below, and a closing rail of fellow acts. */
 
-function apReleaseHtml(rel) {
+function apReleaseHtml(rel, page) {
   const playable = !!(rel.play && rel.play.state === 'playable' && rel.play.src);
   const state = playable
-    ? `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.play.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.billing)}"${rel.play.video ? ` data-play-video="${esc(rel.play.video)}"` : ''}>▶ Play</button>`
+    ? `<button type="button" class="rec-playbtn" data-play-src="${esc(rel.play.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.billing)}"${rel.play.video ? ` data-play-video="${esc(rel.play.video)}"` : ''}>▶ Play</button> ${libHeartHtml(libKeyForRow(page, rel), rel.title)}`
     : `<span class="rec-notplay"><span class="dot"></span>Not yet playable</span>
     <p class="rec-notplay-note">${esc(rel.note || 'On paper in the 163FR catalog. A record plays here the moment its master is live on this site — the founder hears every master first.')}</p>`;
   return `
@@ -27458,6 +27563,7 @@ function heardRowHtml(t) {
     <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
     ${rel.video ? `<span class="rec-pl-video" title="This song has a music video">\u25b6 VIDEO</span>` : ''}
     ${t.dur ? `<span class="rec-pl-dur">${esc(t.dur)}</span>` : ''}
+    ${libHeartHtml(libKeyFor(rel), label)}
   </div>`;
 }
 function heardOnHtml(page) {
@@ -27929,7 +28035,7 @@ function artistPageHtml(page) {
     ${myAlbums.map(albumCardHtml).join('')}` : '';
   const recordsSection = shownReleases.length ? `
     <div class="rec-sechead reveal"><span class="no">The Records</span><h2>The<em> records.</em></h2><p>Filed in order, states stated plainly — a record plays here when its master is live, and not a moment before.</p></div>
-    <div>${shownReleases.map(apReleaseHtml).join('')}</div>` : '';
+    <div>${shownReleases.map((r) => apReleaseHtml(r, page)).join('')}</div>` : '';
   return `
     <button type="button" class="rec-back" data-back>← The Label</button>
     <section class="rec-ap-hero reveal" aria-label="${esc(page.name)}">
@@ -28149,6 +28255,7 @@ function bayRowHtml(album, rel, marker) {
     <span class="rec-pl-no rec-pl-bayno">${esc(marker)}</span>
     <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
     ${rel.duration ? `<span class="rec-pl-dur">${esc(rel.duration)}</span>` : ''}
+    ${libHeartHtml(libKeyForState({ src: rel.src, video: null, title: rel.title }), label)}
   </div>`;
 }
 
@@ -28190,6 +28297,7 @@ function albumTrackHtml(album, row, i) {
   const altBtn = row.alt && row.alt.state === 'playable' && row.alt.src
     ? `<button type="button" class="rec-alb-altbtn rec-pl-v2" data-play-src="${esc(row.alt.src)}" data-play-title="${esc(row.alt.title)}" data-play-sub="${esc(row.alt.artistName)}"${row.alt.video ? ` data-play-video="${esc(row.alt.video)}"` : ''}>\u25b6 V2${altDur}</button>`
     : '';
+  const altSave = row.alt && row.alt.state === 'playable' && row.alt.src ? libHeartHtml(libKeyFor(row.alt), `${row.alt.title} \u2014 ${row.alt.artistName}`) : '';
   /* MUSIC VIDEO marker (2026-12-08): a small gold chip, shown only
      when this song carries a video on either take — no marker, no
      clutter, for every audio-only row. */
@@ -28209,8 +28317,10 @@ function albumTrackHtml(album, row, i) {
     <span class="rec-pl-no">${i + 1}</span>
     <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
     ${altBtn}
+    ${altSave}
     ${videoMark}
     ${dur ? `<span class="rec-pl-dur">${esc(dur)}</span>` : ''}
+    ${libHeartHtml(libKeyFor(rel), label)}
   </div>`;
 }
 
@@ -28281,11 +28391,11 @@ function albumQueue(album) {
     indexBySrc[slot.src] = tracks.length;
     tracks.push({ title: `${slot.title} \u2014 ${slot.artistName}`, sub: albumTitle, src: slot.src, cover: album.cover, video: null });
   });
-  albumRows(album).forEach(({ rel }) => {
+  albumRows(album).forEach(({ rel }, qi) => {
     if (rel.state === 'playable' && rel.src) {
       indexBySrc[rel.src] = tracks.length;
       const rowStage = stageOfName(rel.artistName);
-      tracks.push({ title: `${rel.title} \u2014 ${rel.artistName}`, sub: albumTitle, src: rel.src, cover: album.cover, artistArt: rel.art || rowStage.artistArt, cine: rowStage.cine, cineFocus: rowStage.cineFocus, video: rel.video || null });
+      tracks.push({ title: `${rel.title} \u2014 ${rel.artistName}`, sub: albumTitle, src: rel.src, dur: (album.durations && album.durations[qi]) || null, cover: album.cover, artistArt: rel.art || rowStage.artistArt, cine: rowStage.cine, cineFocus: rowStage.cineFocus, video: rel.video || null });
     }
   });
   return { tracks, indexBySrc };
@@ -29065,6 +29175,7 @@ function nrDebutCardHtml(artist, rel) {
       <span class="rec-nr-chip">Debut single</span>
       <div class="rec-alb-card-actions">
         <button type="button" class="rec-playbtn" data-play-src="${esc(rel.play.src)}" data-play-title="${esc(rel.title)}" data-play-sub="${esc(rel.billing || artist.name)}">▶ Play</button>
+        ${libHeartHtml(libKeyForRow(artist, rel), `${rel.title} \u2014 ${rel.billing || artist.name}`)}
         <span class="rec-alb-open">Their page <span>↗</span></span>
       </div>
     </div>
@@ -30266,6 +30377,1564 @@ function producerBreakdownHtml(p) {
   return `<div class="rec-pbd"><p class="rec-pbd-label">Their artists — by genre</p>${rows}${collapse}</div>`;
 }
 
+/* ============================================================
+   THE LIBRARY — kairo-parity packet (2026-12-26), adapted from
+   the Dec-19 music-library packet's surgery/lib-module.js with
+   exactly two adaptations: libTrackFor tracks carry `dur`
+   (UP NEXT durations), and libSyncNpHeart syncs BOTH player
+   hearts (Now Playing + mini bar). Everything else is the
+   verdict-bound Dec-19 module: the union identity registry,
+   the picker, Liked Songs, Recently Played, the store laws.
+   ============================================================ */
+
+/* ================= THE LIBRARY =================
+   The listener's own music library for the label (founder spec
+   2026-12-19, ordered for BOTH Kairo and Faith on one behavioural
+   spec; Faith verdict GO WITH REQUIRED CHANGES the same day —
+   DESIGN.md in this packet carries both verdicts in full).
+
+   A heart beside every song; the heart opens the SAVE TO LIBRARY
+   picker; the library holds MULTIPLE lists; a song plays from a
+   list through the house player exactly as it plays from its
+   album — artist video in the box included — because a list play
+   IS an album-queue-shaped playQueue call (§ PLAYER below).
+
+   No sign-in, ever (verdict A §1): the library lives in the
+   visitor's own browser (localStorage, key faith.library.v1) and
+   holds ONLY stable recording references —
+   { recordingId, version, addedAt } — resolved against the live
+   catalog at render. Never an audio URL in storage: a hosting
+   migration can move every file and the library still resolves.
+
+   IDENTITY (verdict A §2 + Faith verdict §1): a song is an EXACT
+   RECORDING — recording + version. The identity core is the My
+   Playlist packet's proven keying (MP-2), adopted in substance:
+   the parent album's designated role speaks first (main = 'v2',
+   remix = 'v1' — V2 is the album/main version, V1 the remix),
+   file suffixes are NEVER consulted (the Christmas EP's run the
+   other way, and it keys correctly), a catalog group keyed by
+   kind keeps its songs distinct, and anything no rule keys
+   uniquely gets NO heart (fail-closed).
+
+   THE SRC-BRIDGE (Faith verdict §1 — REQUIRED WITH GUARDS): one
+   recording is sometimes filed more than once — on two albums,
+   or in RELEASES and on an artist page, or (the Wave D singles)
+   only in pagesDoc at all. Filings that share one src AND one
+   designated role AND one normalised base title are ONE
+   recording: they share the canonical key of the first-filed
+   member, persisted as the recordingId — an identifier, never
+   the URL — and every other filing resolves as a verified
+   alias. A src shared across DIFFERENT roles stays two
+   recordings (version is identity); a src shared across
+   different base titles is flagged AMBIGUOUS by the census and
+   never merged. The bridge census runs in this packet's
+   harness at every re-pin (libIdentityCensus below is the
+   runtime twin of that census).
+
+   pagesDoc-NATIVE IDENTITY: a playable artist-page row that no
+   RELEASES filing claims (the Wave D singles, the Batch 8
+   debuts) is a recording in its own right: keyed by its catalog
+   id with the version taken from the row's own title role
+   (a clean main/remix pair keys v2/v1), or — catalog-less — by
+   its page + title slot. Same-src rows on several artist pages
+   merge through the same bridge; src-less rows never merge.
+
+   NO PRUNING (the My Playlist verdict's law, carried over): a
+   read NEVER deletes a saved reference. An unresolvable
+   reference is kept and reported unavailable; only the visitor
+   removes saves. A verified-alias resolve UPDATES the stored
+   reference to the canonical key — an update, never a loss. */
+const LIB_KEY = 'faith.library.v1';
+const LIB_OLD_KEY = 'faith.myplaylist.v1';
+const LIB_SYSTEM_ID = 'liked';
+const LIB_SYSTEM_NAME = 'Liked Songs';
+const LIB_RECENT_CAP = 50;
+
+/* ---------- identity: the My Playlist core (MP-2), adopted ---------- */
+
+/* The album a RELEASES entry is filed on, by kind prefix (the
+   same derivation albumRows uses), or null for singles. */
+function libAlbumOf(rel) {
+  if (!rel || !rel.kind) return null;
+  return ALBUMS.find((a) => rel.kind.startsWith(a.kindPrefix)) || null;
+}
+
+/* An album's designated role: the house files companion albums
+   in pairs — the Original and "— The Remix". The designation
+   lives in the album's title and slug, never in a file name. */
+function libAlbumIsRemix(album) {
+  if (!album) return false;
+  return /\u2014 The Remix/.test(album.title || '') || /-remix$/.test(album.slug || '');
+}
+
+/* The designated role of one RELEASES entry: 'remix' or 'main'.
+   The parent album's designation speaks FIRST (the companion
+   Remix albums retain the original song titles); the entry's
+   own "(Remix)" title role designates a remix take grouped on a
+   single album (the Christmas EP form). */
+function libRoleOf(rel) {
+  const album = libAlbumOf(rel);
+  if (album && libAlbumIsRemix(album)) return 'remix';
+  if (/\(Remix\)\s*$/.test(rel.title || '')) return 'remix';
+  return 'main';
+}
+
+/* The version of one RELEASES entry within its catalog group.
+   null = unversioned. Rules (MP-2, verbatim in substance):
+   one recording filed on several albums under one catalog id
+   (163FR-037) is ONE recording ({ id, null } everywhere); a
+   clean two-recording main/remix split keys v2/v1; anything
+   larger or unsplit keys 'k:' + kind — the catalog's own stable
+   slot, untouched by reordering or a title correction. */
+function libVerOf(rel) {
+  if (!rel.catalog) return null;
+  const sibs = RELEASES.filter((r) => r.catalog === rel.catalog);
+  if (sibs.length < 2) return null;
+  if (rel.src && sibs.every((r) => r.src === rel.src)) return null;
+  /* Versions resolve over distinct MASTERS, not filings: a main
+     master re-filed on a second album (the All Stars filings —
+     163FR-085/089/385) is still the one main take. Exactly one
+     main master + exactly one remix master, on different files,
+     keys v2/v1 however many albums file them; anything more
+     tangled keys by kind, per filing, and never collides. */
+  const mains = sibs.filter((r) => libRoleOf(r) === 'main');
+  const remixes = sibs.filter((r) => libRoleOf(r) === 'remix');
+  const mainSrcs = new Set(mains.map((r) => r.src));
+  const remixSrcs = new Set(remixes.map((r) => r.src));
+  if (mainSrcs.size === 1 && remixSrcs.size === 1 && [...mainSrcs][0] !== [...remixSrcs][0]) return libRoleOf(rel) === 'remix' ? 'v1' : 'v2';
+  return 'k:' + (rel.kind || '');
+}
+
+/* The NATURAL key of one RELEASES entry (before the bridge), or
+   null when no rule keys it uniquely (fail-closed). */
+function libNaturalKeyFor(rel) {
+  if (!rel) return null;
+  if (rel.catalog) return { id: rel.catalog, ver: libVerOf(rel) };
+  const group = RELEASES.filter((r) => !r.catalog);
+  const sameKind = group.filter((r) => r.kind === rel.kind);
+  if (sameKind.length === 1) return { id: 'k:' + rel.kind, ver: null };
+  const sameFull = sameKind.filter((r) => r.title === rel.title && r.artistName === rel.artistName);
+  if (sameFull.length === 1) return { id: 'k:' + rel.kind, ver: rel.title + ' \u2014 ' + rel.artistName };
+  return null;
+}
+
+/* A pagesDoc row's designated role: its own title speaks (the
+   "(Remix)" suffix), exactly as a grouped take's does. */
+function libRowRole(row) {
+  return /\(Remix\)\s*$/.test((row && row.title) || '') ? 'remix' : 'main';
+}
+
+/* The base title for bridge grouping: the title with its
+   "(Remix)" role marker and any " ft. …" credit removed —
+   credits are billing, not identity ("Where Two Agree" and
+   "Where Two Agree ft. Amara Grace" are one base title). */
+function libBaseTitle(title) {
+  return String(title || '')
+    .replace(/\s*\(Remix\)\s*$/, '')
+    .replace(/\s+ft\.\s+.*$/, '')
+    .trim()
+    .toLowerCase();
+}
+
+function libSig(key) { return key ? key.id + '|' + (key.ver || '') : ''; }
+function libKeysEqual(a, b) { return !!a && !!b && a.id === b.id && (a.ver || null) === (b.ver || null); }
+
+/* ---------- the recording registry ----------
+   Built lazily over RELEASES + pagesDoc and cached against the
+   pagesDoc reference (the doc loads once per session; a new
+   reference rebuilds). A recording:
+   { key, title, artistName, src, video, art, coverArt, playable,
+     unlisted, rel, page, row }
+   rel is the representative RELEASES filing when the recording
+   lives in RELEASES; page/row the representative pagesDoc row
+   when it lives only there (or as a playback fallback). Every
+   pagesDoc row that keys is also in rowKeys (row object -> its
+   canonical key), so a surface renderer keys the exact row it
+   rendered — never a guess from its text. */
+let libRegCache = null;
+let libRegDoc = undefined;
+
+function libRegistry() {
+  if (libRegCache && libRegDoc === pagesDoc) return libRegCache;
+  const byKey = new Map();      /* canonical sig -> recording */
+  const aliasTo = new Map();    /* a member filing's natural sig -> canonical sig */
+  const bySrcRole = new Map();  /* src -> Map(role -> canonical sig) */
+  const byVideo = new Map();    /* music-video file -> canonical sig */
+  const rowKeys = new WeakMap();/* pagesDoc row object -> canonical key */
+  const bridged = [];           /* census: groups the bridge merged */
+  const ambiguous = [];         /* census: src groups refused (base-title split) */
+  const roleSplit = [];         /* census: src groups kept apart by role */
+  const relabelled = [];        /* census: pagesDoc rows whose src the catalog files under the other role */
+  const shadowed = [];          /* census: native rows kind-keyed because their plain key was taken */
+  const unkeyed = [];           /* census: entries no rule keys (no heart) */
+
+  const noteSrc = (src, role, sig) => {
+    if (!src) return;
+    if (!bySrcRole.has(src)) bySrcRole.set(src, new Map());
+    const m = bySrcRole.get(src);
+    if (!m.has(role)) m.set(role, sig);
+  };
+
+  /* — RELEASES pass: natural keys, then the bridge unions
+     filings that share (src, role, base title). — */
+  const parent = RELEASES.map((_, i) => i);
+  const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+  const union = (a, b) => { const ra = find(a), rb = find(b); if (ra !== rb) parent[Math.max(ra, rb)] = Math.min(ra, rb); };
+  const srcGroups = new Map();
+  RELEASES.forEach((rel, i) => {
+    if (!rel.src) return;
+    const gk = rel.src + '|' + libRoleOf(rel);
+    if (!srcGroups.has(gk)) srcGroups.set(gk, []);
+    srcGroups.get(gk).push(i);
+  });
+  for (const [gk, idxs] of srcGroups) {
+    if (idxs.length < 2) continue;
+    const titles = new Set(idxs.map((i) => libBaseTitle(RELEASES[i].title)));
+    const src = gk.slice(0, gk.lastIndexOf('|'));
+    const role = gk.slice(gk.lastIndexOf('|') + 1);
+    if (titles.size > 1) { ambiguous.push({ src, role, filings: idxs.map((i) => RELEASES[i].title) }); continue; }
+    idxs.forEach((i) => union(idxs[0], i));
+    bridged.push({ src, role, filings: idxs.map((i) => ({ title: RELEASES[i].title, kind: RELEASES[i].kind, catalog: RELEASES[i].catalog })) });
+  }
+  /* src groups the bridge deliberately did NOT merge: one src
+     filed under both roles is two recordings (version law). */
+  const srcRoles = new Map();
+  RELEASES.forEach((rel) => { if (!rel.src) return; if (!srcRoles.has(rel.src)) srcRoles.set(rel.src, new Set()); srcRoles.get(rel.src).add(libRoleOf(rel)); });
+  for (const [src, roles] of srcRoles) if (roles.size > 1) roleSplit.push({ src, roles: [...roles] });
+
+  const classes = new Map(); /* union-find root -> [member indexes] */
+  RELEASES.forEach((rel, i) => {
+    const r = find(i);
+    if (!classes.has(r)) classes.set(r, []);
+    classes.get(r).push(i);
+  });
+  for (const members of classes.values()) {
+    const rels = members.map((i) => RELEASES[i]);
+    const rep = rels.find((r) => r.state === 'playable' && r.src) || rels[0];
+    const natural = libNaturalKeyFor(rep);
+    if (!natural) { rels.forEach((r) => { if (r.state === 'playable' && r.src) unkeyed.push({ title: r.title, kind: r.kind, catalog: r.catalog, where: 'releases' }); }); continue; }
+    const key = { id: natural.id, ver: natural.ver || null };
+    const sig = libSig(key);
+    const album = libAlbumOf(rep);
+    const rec = {
+      key, title: rep.title, artistName: rep.artistName, src: rep.src || null,
+      video: rep.video || null, art: rep.art || null,
+      coverArt: (album && album.cover) || rep.art || null,
+      playable: !!(rep.state === 'playable' && rep.src),
+      unlisted: !!(album && album.hideFromListings),
+      rel: rep, page: null, row: null,
+    };
+    /* Two classes can share one canonical sig (163FR-037: one
+       master filed under both roles keys { id, null } for every
+       filing) — the first-filed class's recording stands; the
+       later class only adds its aliases. */
+    if (!byKey.has(sig)) byKey.set(sig, rec);
+    rels.forEach((r) => {
+      const nk = libNaturalKeyFor(r);
+      if (nk) aliasTo.set(libSig(nk), sig);
+      noteSrc(r.src, libRoleOf(r), sig);
+      if (r.video) byVideo.set(r.video, sig);
+    });
+  }
+
+  /* — pagesDoc pass: a row first tries to claim a RELEASES
+     recording by (src, role); a row whose src exists in RELEASES
+     only under the OTHER role is refused (fail-closed — the take
+     on the page is not the take in the catalog). The rest key
+     natively: rows sharing one src are one recording across
+     pages; src-less rows never merge. — */
+  if (pagesDoc && Array.isArray(pagesDoc.artists)) {
+    const nativeClasses = new Map(); /* group id -> { rows: [{page, row}], src, role } */
+    pagesDoc.artists.forEach((page) => {
+      (page.releases || []).forEach((row) => {
+        const role = libRowRole(row);
+        const src = row.play && row.play.src ? row.play.src : null;
+        if (src && bySrcRole.has(src)) {
+          const m = bySrcRole.get(src);
+          let sig = m.get(role);
+          if (!sig) {
+            /* The row's own title role names a take the catalog
+               files under the OTHER role — the reversed-filing
+               convention (the artist singles were filed v1-main
+               before the house version law; the albums carry the
+               same two recordings v2-main). The src IS the
+               recording, and the recording's identity is the
+               catalog's: when the src names exactly ONE canonical
+               recording, the row claims THAT key — its heart
+               agrees with the album surfaces, never with its own
+               label. The census flags every such row (relabelled)
+               for the data lane. More than one candidate stays
+               fail-closed. */
+            const sigs = new Set(m.values());
+            if (sigs.size === 1) {
+              sig = [...sigs][0];
+              relabelled.push({ title: row.title, catalog: row.catalog, page: page.slug, src, rowRole: role, key: sig });
+            }
+          }
+          if (sig) {
+            const rec = byKey.get(sig);
+            if (rec) {
+              if (!rec.row) { rec.page = page; rec.row = row; }
+              rowKeys.set(row, rec.key);
+            }
+            return;
+          }
+          unkeyed.push({ title: row.title, kind: row.kind, catalog: row.catalog, where: 'pages-role-mismatch', page: page.slug });
+          return;
+        }
+        const gk = src ? 'src|' + src + '|' + role : 'solo|' + page.slug + '|' + role + '|' + (row.catalog || '') + '|' + row.title;
+        if (!nativeClasses.has(gk)) nativeClasses.set(gk, { rows: [], src, role });
+        nativeClasses.get(gk).rows.push({ page, row });
+      });
+    });
+    /* native families: classes sharing a catalog id version
+       against each other (a clean main/remix pair keys v2/v1). */
+    const nativeByCatalog = new Map();
+    for (const cls of nativeClasses.values()) {
+      const cat = cls.rows[0].row.catalog || null;
+      if (cat) {
+        if (!nativeByCatalog.has(cat)) nativeByCatalog.set(cat, []);
+        nativeByCatalog.get(cat).push(cls);
+      }
+    }
+    for (const cls of nativeClasses.values()) {
+      const first = cls.rows[0];
+      const cat = first.row.catalog || null;
+      let key = null;
+      if (cat) {
+        const fam = nativeByCatalog.get(cat) || [];
+        if (fam.length === 2 && fam[0].role !== fam[1].role) key = { id: cat, ver: cls.role === 'remix' ? 'v1' : 'v2' };
+        else if (fam.length === 1) key = { id: cat, ver: null };
+        else key = { id: cat, ver: 'k:' + first.page.slug + ' \u00b7 ' + first.row.title };
+      } else {
+        key = { id: 'p:' + first.page.slug + ' \u00b7 ' + first.row.title, ver: null };
+      }
+      let sig = libSig(key);
+      if (byKey.has(sig)) {
+        /* The plain native key is already a DIFFERENT recording
+           (a catalog id the two catalogs file differently — the
+           Hard Cut takes under 163FR-087, the Wave D singles
+           under ids RELEASES also uses). A native key never
+           SHADOWS an existing recording: the row falls to the
+           kind form — its own page + title slot under the same
+           catalog id — and the census flags it for human eyes. */
+        const altKey = { id: key.id, ver: 'k:' + first.page.slug + ' \u00b7 ' + first.row.title };
+        if (!byKey.has(libSig(altKey))) {
+          shadowed.push({ title: first.row.title, catalog: cat, page: first.page.slug, key: libSig(altKey) });
+          key = altKey;
+          sig = libSig(key);
+        }
+      }
+      if (byKey.has(sig)) {
+        cls.rows.forEach(({ page, row }) => unkeyed.push({ title: row.title, kind: row.kind, catalog: row.catalog, where: 'pages-key-shadowed', page: page.slug }));
+        continue;
+      }
+      const repRow = cls.rows.find(({ row }) => row.play && row.play.state === 'playable' && row.play.src) || first;
+      const rec = {
+        key, title: repRow.row.title, artistName: repRow.row.billing || repRow.page.name,
+        src: repRow.row.play && repRow.row.play.src ? repRow.row.play.src : null,
+        video: repRow.row.play && repRow.row.play.video ? repRow.row.play.video : null,
+        art: repRow.row.art || repRow.page.portrait || null,
+        coverArt: repRow.row.art || repRow.page.portrait || null,
+        playable: !!(repRow.row.play && repRow.row.play.state === 'playable' && repRow.row.play.src),
+        unlisted: false,
+        rel: null, page: repRow.page, row: repRow.row,
+      };
+      byKey.set(sig, rec);
+      cls.rows.forEach(({ row }) => {
+        rowKeys.set(row, key);
+        noteSrc(row.play && row.play.src, libRowRole(row), sig);
+        if (row.play && row.play.video) byVideo.set(row.play.video, sig);
+      });
+      if (cls.rows.length > 1) bridged.push({ src: cls.src, role: cls.role, filings: cls.rows.map(({ page, row }) => ({ title: row.title, kind: row.kind, catalog: row.catalog, page: page.slug })) });
+    }
+  }
+
+  libRegCache = { byKey, aliasTo, bySrcRole, byVideo, rowKeys, bridged, ambiguous, roleSplit, relabelled, shadowed, unkeyed };
+  libRegDoc = pagesDoc;
+  return libRegCache;
+}
+
+/* The canonical key for one RELEASES entry, or null (no heart). */
+function libKeyFor(rel) {
+  const nk = libNaturalKeyFor(rel);
+  if (!nk) return null;
+  const reg = libRegistry();
+  const sig = reg.aliasTo.get(libSig(nk)) || libSig(nk);
+  const rec = reg.byKey.get(sig);
+  return rec ? rec.key : nk;
+}
+
+/* The canonical key for one pagesDoc row on an artist page, or
+   null (fail-closed — no heart). Exact by construction: the
+   registry keyed the very row objects it was built from. */
+function libKeyForRow(page, row) {
+  if (!page || !row) return null;
+  const reg = libRegistry();
+  return reg.rowKeys.get(row) || null;
+}
+
+/* Resolve a stored reference to its recording, directly or
+   through a verified alias. Returns { rec, alias } or null. */
+function libResolveEntry(key) {
+  if (!key) return null;
+  const reg = libRegistry();
+  const sig = libSig(key);
+  if (reg.byKey.has(sig)) return { rec: reg.byKey.get(sig), alias: false };
+  const canon = reg.aliasTo.get(sig);
+  if (canon && reg.byKey.has(canon)) return { rec: reg.byKey.get(canon), alias: true };
+  return null;
+}
+
+function libResolve(key) {
+  const hit = libResolveEntry(key);
+  return hit ? hit.rec : null;
+}
+
+/* Resolve a Now Playing state ({ src, video, title }) to a
+   recording key: the src names the recording (several role
+   classes on one src disambiguate by the title's own role
+   marker); a music-video file names it when no src rides.
+   Anything ambiguous resolves to NO key — no heart, no history
+   entry (fail-closed, Faith verdict §7). */
+function libKeyForState(state) {
+  if (!state) return null;
+  const reg = libRegistry();
+  if (state.src && reg.bySrcRole.has(state.src)) {
+    const m = reg.bySrcRole.get(state.src);
+    const distinct = new Set(m.values());
+    if (distinct.size === 1) { const rec = reg.byKey.get([...distinct][0]); return rec ? rec.key : null; }
+    const role = /\(Remix\)/.test(state.title || '') ? 'remix' : 'main';
+    const sig = m.get(role);
+    const rec = sig ? reg.byKey.get(sig) : null;
+    return rec ? rec.key : null;
+  }
+  if (state.video && reg.byVideo.has(state.video)) {
+    const rec = reg.byKey.get(reg.byVideo.get(state.video));
+    return rec ? rec.key : null;
+  }
+  return null;
+}
+
+/* The registry census — the runtime twin of the packet
+   harness's identity census (bridged groups, refusals,
+   unkeyed). Console-visible at the door; asserted in tests. */
+function libIdentityCensus() {
+  const reg = libRegistry();
+  let keyedPlayable = 0;
+  RELEASES.forEach((rel) => { if (rel.state === 'playable' && rel.src && libKeyFor(rel)) keyedPlayable++; });
+  let rowsPlayable = 0, rowsKeyed = 0;
+  if (pagesDoc && Array.isArray(pagesDoc.artists)) pagesDoc.artists.forEach((page) => (page.releases || []).forEach((row) => {
+    if (row.play && row.play.state === 'playable' && row.play.src) { rowsPlayable++; if (libKeyForRow(page, row)) rowsKeyed++; }
+  }));
+  return {
+    recordings: reg.byKey.size,
+    releasesPlayable: RELEASES.filter((r) => r.state === 'playable' && r.src).length,
+    releasesKeyed: keyedPlayable,
+    rowsPlayable, rowsKeyed,
+    bridged: reg.bridged, ambiguous: reg.ambiguous, roleSplit: reg.roleSplit, relabelled: reg.relabelled, shadowed: reg.shadowed, unkeyed: reg.unkeyed,
+  };
+}
+
+/* ---------- the store (verdict A §1) ----------
+   One document under faith.library.v1:
+   { schemaVersion: 1,
+     playlists: [{ id, name, system?, tracks: [{ recordingId, version, addedAt }] }],
+     recentlyPlayed: [{ recordingId, version, playedAt }] }
+   The discipline is the My Playlist verdict's, unchanged:
+   reads never write; a failed write flips the session to
+   memory mode and the surfaces say the library is temporary;
+   an unreadable or newer-format stored doc is preserved
+   byte-for-byte, never overwritten; every mutation re-reads
+   first (multi-tab safe); a `storage` listener refreshes other
+   tabs in place. Storage exhaustion preserves the previously
+   saved data and fails honestly (Faith verdict §4). */
+let libMem = null;            /* the session working copy whenever durable storage is unavailable or untrusted */
+let libMemMode = false;       /* true once this session has fallen back to memory (the test is an actual write, never a private-mode sniff) */
+let libStoreUnreadable = false; /* a stored doc exists but cannot be trusted: NEVER overwritten */
+let libMigratedPending = false; /* the working copy carries a faith.myplaylist.v1 adoption not yet durably written */
+let libListCounter = 0;
+
+function libSystemList() { return { id: LIB_SYSTEM_ID, name: LIB_SYSTEM_NAME, system: true, tracks: [] }; }
+function libEmptyDoc() { return { schemaVersion: 1, playlists: [libSystemList()], recentlyPlayed: [] }; }
+
+function libSanitizeDoc(raw) {
+  if (!raw || raw.schemaVersion !== 1 || !Array.isArray(raw.playlists)) return null;
+  const doc = { schemaVersion: 1, playlists: [], recentlyPlayed: [] };
+  const seenLists = new Set();
+  raw.playlists.forEach((pl) => {
+    if (!pl || typeof pl.id !== 'string' || !pl.id || typeof pl.name !== 'string') return;
+    if (seenLists.has(pl.id)) return;
+    seenLists.add(pl.id);
+    const seenTracks = new Set();
+    const tracks = [];
+    (Array.isArray(pl.tracks) ? pl.tracks : []).forEach((t) => {
+      if (!t || typeof t.recordingId !== 'string' || !t.recordingId) return;
+      const version = typeof t.version === 'string' && t.version ? t.version : null;
+      const sig = t.recordingId + '|' + (version || '');
+      if (seenTracks.has(sig)) return; /* duplicate recording within a list: first wins */
+      seenTracks.add(sig);
+      tracks.push({ recordingId: t.recordingId, version, addedAt: typeof t.addedAt === 'number' ? t.addedAt : 0 });
+    });
+    const out = { id: pl.id, name: pl.name, tracks };
+    if (pl.system || pl.id === LIB_SYSTEM_ID) { out.system = true; out.name = LIB_SYSTEM_NAME; }
+    doc.playlists.push(out);
+  });
+  const sys = doc.playlists.find((p) => p.id === LIB_SYSTEM_ID) || libSystemList();
+  doc.playlists = [sys, ...doc.playlists.filter((p) => p.id !== LIB_SYSTEM_ID)];
+  const seenRecent = new Set();
+  doc.recentlyPlayed = [];
+  (Array.isArray(raw.recentlyPlayed) ? raw.recentlyPlayed : []).forEach((t) => {
+    if (!t || typeof t.recordingId !== 'string' || !t.recordingId) return;
+    const version = typeof t.version === 'string' && t.version ? t.version : null;
+    const sig = t.recordingId + '|' + (version || '');
+    if (seenRecent.has(sig)) return;
+    seenRecent.add(sig);
+    doc.recentlyPlayed.push({ recordingId: t.recordingId, version, playedAt: typeof t.playedAt === 'number' ? t.playedAt : 0 });
+  });
+  doc.recentlyPlayed = doc.recentlyPlayed.slice(0, LIB_RECENT_CAP);
+  return doc;
+}
+
+/* The faith.myplaylist.v1 adoption (the My Playlist packet
+   never landed, so no visitor holds the old key yet — the path
+   is specified and built anyway, per the packet's own law):
+   old items become a listener list named "My Playlist", order
+   and versions and timestamps preserved. Liked Songs is NOT
+   the target: its saves are intentional picks under the new
+   spec, and an adopted save was never picked into it. The old
+   key is left untouched until the new doc has been written AND
+   re-read verified; then it is retired, best-effort. */
+function libAdoptOldDoc() {
+  let raw = null;
+  try { raw = window.localStorage.getItem(LIB_OLD_KEY); } catch { return null; }
+  if (raw == null) return null;
+  let old = null;
+  try { old = JSON.parse(raw); } catch { return null; }
+  if (!old || old.v !== 1 || !Array.isArray(old.items) || !old.items.length) return null;
+  const doc = libEmptyDoc();
+  const seen = new Set();
+  const tracks = [];
+  old.items.forEach((it) => {
+    if (!it || typeof it.id !== 'string' || !it.id) return;
+    const version = typeof it.ver === 'string' && it.ver ? it.ver : null;
+    const sig = it.id + '|' + (version || '');
+    if (seen.has(sig)) return;
+    seen.add(sig);
+    tracks.push({ recordingId: it.id, version, addedAt: typeof it.savedAt === 'number' ? it.savedAt : 0 });
+  });
+  if (!tracks.length) return null;
+  doc.playlists.push({ id: 'l-migrated', name: 'My Playlist', tracks });
+  return doc;
+}
+
+/* Read the stored doc into a sanitized working copy. In healthy
+   mode every read goes back to localStorage, so two tabs — and
+   a change in another tab — are seen as they happen. */
+function libStoreRead() {
+  if (libMemMode) return libMem || libEmptyDoc();
+  let raw = null;
+  try { raw = window.localStorage.getItem(LIB_KEY); } catch { libMemMode = true; libMem = libAdoptOldDoc() || libEmptyDoc(); libMigratedPending = !!libMem.playlists.some((p) => p.id === 'l-migrated'); return libMem; }
+  if (raw == null) {
+    const adopted = libAdoptOldDoc();
+    if (adopted) { libMigratedPending = true; return adopted; }
+    return libEmptyDoc();
+  }
+  let doc = null;
+  try { doc = libSanitizeDoc(JSON.parse(raw)); } catch { doc = null; }
+  if (!doc) {
+    /* Unreadable or newer-format: preserve the stored bytes
+       exactly as they are and work in memory for this visit. */
+    libStoreUnreadable = true;
+    libMemMode = true;
+    libMem = libEmptyDoc();
+    return libMem;
+  }
+  return doc;
+}
+
+/* Persist a working doc. Returns true only when the write
+   reached localStorage AND (on a migration write) the re-read
+   verified it. A failed write flips the session to memory
+   mode — the library keeps working for the visit and every
+   surface says it is temporary; the previously stored bytes
+   are never touched by a failed write. */
+function libStoreWrite(doc) {
+  libMem = doc;
+  if (libMemMode) return false;
+  try {
+    window.localStorage.setItem(LIB_KEY, JSON.stringify(doc));
+  } catch { libMemMode = true; return false; }
+  if (libMigratedPending) {
+    let verified = false;
+    try {
+      const back = window.localStorage.getItem(LIB_KEY);
+      verified = !!back && libSanitizeDoc(JSON.parse(back)) !== null;
+    } catch { verified = false; }
+    if (verified) {
+      libMigratedPending = false;
+      try { window.localStorage.removeItem(LIB_OLD_KEY); } catch { /* best-effort retirement */ }
+    }
+  }
+  return true;
+}
+
+/* True when this session's library is not durably stored — the
+   disclosure lines key on it. */
+function libIsTemporary() { return libMemMode; }
+
+/* ---------- list operations ---------- */
+
+function libLists(doc) { return (doc || libStoreRead()).playlists; }
+function libListById(doc, id) { return libLists(doc).find((p) => p.id === id) || null; }
+
+/* List-name law (Faith verdict §4): trimmed, ≤ 60 characters,
+   duplicate names REJECTED (trim + case-normalised), system
+   names reserved. No cap on lists or on songs per list. */
+function libValidateListName(name, doc, excludeId) {
+  const n = String(name || '').trim();
+  if (!n) return { ok: false, error: 'Give the list a name.' };
+  if (n.length > 60) return { ok: false, error: 'Names run to 60 characters.' };
+  const norm = n.toLowerCase();
+  if (norm === LIB_SYSTEM_NAME.toLowerCase()) return { ok: false, error: 'That name belongs to Liked Songs.' };
+  const dup = libLists(doc).some((p) => p.id !== excludeId && p.name.trim().toLowerCase() === norm);
+  if (dup) return { ok: false, error: 'You already have a list with that name.' };
+  return { ok: true, name: n };
+}
+
+function libNewListId() {
+  libListCounter += 1;
+  return 'l-' + Date.now() + '-' + libListCounter;
+}
+
+/* Create a list inside a working doc (no write). Returns the
+   list, or null when the name fails validation. */
+function libCreateListInDoc(doc, name) {
+  const v = libValidateListName(name, doc, null);
+  if (!v.ok) return null;
+  const list = { id: libNewListId(), name: v.name, tracks: [] };
+  doc.playlists.push(list);
+  return list;
+}
+
+function libIsSavedAnywhere(key, doc) {
+  if (!key) return false;
+  return libLists(doc).some((p) => p.tracks.some((t) => t.recordingId === key.id && (t.version || null) === (key.ver || null)));
+}
+
+function libListsFor(key, doc) {
+  if (!key) return [];
+  return libLists(doc).filter((p) => p.tracks.some((t) => t.recordingId === key.id && (t.version || null) === (key.ver || null)));
+}
+
+/* Set one recording's membership in one list, in a working doc.
+   Adding is idempotent (a duplicate within a list is refused by
+   construction); removing touches that list only. Returns true
+   when the doc changed. */
+function libSetMembershipInDoc(doc, key, listId, on) {
+  const list = libListById(doc, listId);
+  if (!list || !key) return false;
+  const at = list.tracks.findIndex((t) => t.recordingId === key.id && (t.version || null) === (key.ver || null));
+  if (on && at < 0) { list.tracks.push({ recordingId: key.id, version: key.ver || null, addedAt: Date.now() }); return true; }
+  if (!on && at >= 0) { list.tracks.splice(at, 1); return true; }
+  return false;
+}
+
+function libSavedTotals(doc) {
+  const lists = libLists(doc);
+  return { songs: lists.reduce((n, p) => n + p.tracks.length, 0), lists: lists.length };
+}
+
+/* Resolve every list in a working doc: per list, the resolved
+   recordings in saved order and the references that cannot
+   currently resolve (KEPT, reported — never pruned). A
+   verified-alias resolve updates the stored reference to the
+   canonical key; the caller writes the doc back when
+   `migrated` is set (the one write a read may cause — an
+   update, never a loss). */
+function libResolveDoc(doc) {
+  const out = new Map();
+  let migrated = false;
+  doc.playlists.forEach((list) => {
+    const resolved = [];
+    const unavailable = [];
+    list.tracks.forEach((t) => {
+      const key = { id: t.recordingId, ver: t.version || null };
+      const hit = libResolveEntry(key);
+      if (!hit) { unavailable.push(key); return; }
+      if (hit.alias && !libKeysEqual(hit.rec.key, key)) { t.recordingId = hit.rec.key.id; t.version = hit.rec.key.ver || null; migrated = true; }
+      resolved.push({ key: hit.rec.key, rec: hit.rec });
+    });
+    out.set(list.id, { list, resolved, unavailable });
+  });
+  return { byList: out, migrated };
+}
+
+function libResolveList(listId) {
+  const doc = libStoreRead();
+  const r = libResolveDoc(doc);
+  if (r.migrated) libStoreWrite(doc);
+  return r.byList.get(listId) || null;
+}
+
+/* Recently Played (verdict A §6 — IN v1): distinct recordings,
+   most recent first, capped at 50, clearable. The dedication's
+   recordings are EXCLUDED by the caller (the privacy guard,
+   Faith verdict §8): unlisted material earns no automatic
+   history entry. */
+function libRecordPlay(key) {
+  if (!key) return;
+  const rec = libResolve(key);
+  if (!rec || rec.unlisted) return;
+  const doc = libStoreRead();
+  const sig = libSig(key);
+  doc.recentlyPlayed = doc.recentlyPlayed.filter((t) => (t.recordingId + '|' + (t.version || '')) !== sig);
+  doc.recentlyPlayed.unshift({ recordingId: key.id, version: key.ver || null, playedAt: Date.now() });
+  doc.recentlyPlayed = doc.recentlyPlayed.slice(0, LIB_RECENT_CAP);
+  libStoreWrite(doc);
+}
+
+function libRecentResolved(doc) {
+  const d = doc || libStoreRead();
+  return d.recentlyPlayed
+    .map((t) => ({ key: { id: t.recordingId, ver: t.version || null }, rec: libResolve({ id: t.recordingId, ver: t.version || null }) }))
+    .filter((o) => !!o.rec);
+}
+
+/* ---------- playback (the house player, untouched) ----------
+   A list play is built EXACTLY as an album play is: tracks in
+   the landed albumQueue shape, handed to
+   player.playQueue(tracks, index, label) with the LIST'S OWN
+   NAME as the label. The artist cinematic rides the same stage
+   resolution (stageOfName for RELEASES recordings, cineOfPage
+   for pagesDoc recordings), a music video rides `video` — so
+   the artist video plays in the box from a list exactly as it
+   plays from the album, through the identical shell gates. The
+   queue is a SNAPSHOT: editing a list mid-playback never
+   mutates the live queue, and removing a song that is in the
+   snapshot leaves it playing (its page notice says so). */
+let libActiveQueueSrcs = null;
+let libActiveQueueLabel = '';
+
+function libTrackFor(rec, label) {
+  if (rec.rel) {
+    const st = stageOfName(rec.rel.artistName);
+    return { title: `${rec.rel.title} \u2014 ${rec.rel.artistName}`, sub: label, src: rec.rel.src, dur: libDurationOf(rec), cover: rec.rel.art || null, artistArt: rec.rel.art || st.artistArt, cine: st.cine, cineFocus: st.cineFocus, video: rec.rel.video || null };
+  }
+  const st = cineOfPage(rec.page);
+  return { title: `${rec.title} \u2014 ${rec.artistName}`, sub: label, src: rec.src, dur: libDurationOf(rec), cover: rec.row ? (rec.row.art || null) : null, artistArt: rec.page ? (rec.page.portrait || null) : null, cine: st.cine, cineFocus: st.cineFocus, video: rec.video || null };
+}
+
+/* Play a resolved recording list from an index (Play All passes
+   0; a row tap passes its own playable position; the queue runs
+   from that song onward). Unplayable recordings are skipped —
+   the playable songs around them keep their relative order. */
+function libPlayFrom(player, resolved, startIndex, label) {
+  if (!player) return false;
+  const playable = resolved.filter((o) => o.rec.playable);
+  if (!playable.length) return false;
+  const tracks = playable.map((o) => libTrackFor(o.rec, label));
+  const from = Math.max(0, Math.min(startIndex || 0, tracks.length - 1));
+  const queue = tracks.slice(from);
+  libActiveQueueSrcs = queue.map((t) => t.src);
+  libActiveQueueLabel = label;
+  if (player.playQueue && queue.length) { player.playQueue(queue, 0, label); return true; }
+  const t = queue[0];
+  player.play({ title: t.title, sub: t.sub, src: t.src, cover: t.cover, artistArt: t.artistArt, cine: t.cine, cineFocus: t.cineFocus, video: t.video });
+  return true;
+}
+
+/* The notice an edit earns while a library snapshot is live:
+   removing a song that is IN the snapshot earns the
+   keep-playing line; any other edit earns the updated-order
+   line. No snapshot, no notice. */
+function libEditNotice(removedRec) {
+  if (!libActiveQueueSrcs) return '';
+  if (removedRec && removedRec.src && libActiveQueueSrcs.includes(removedRec.src)) return `Removed from ${libActiveQueueLabel}. This song will keep playing.`;
+  return 'Library updated. Play again to use the new order.';
+}
+
+/* A recording's duration, when the house knows it: RELEASES
+   durations live on the ALBUMS entries (indexed by album row);
+   pagesDoc rows carry their own. */
+function libDurationOf(rec) {
+  if (!rec) return '';
+  if (rec.row && rec.row.duration) return rec.row.duration;
+  if (!rec.rel) return '';
+  for (const album of ALBUMS) {
+    const rows = albumRows(album);
+    const i = rows.findIndex((row) => row.rel === rec.rel || (row.alt && row.alt === rec.rel));
+    if (i >= 0) {
+      const d = rows[i].alt === rec.rel ? (album.altDurations && album.altDurations[i]) : (album.durations && album.durations[i]);
+      return d || '';
+    }
+  }
+  return '';
+}
+
+function libParseDuration(d) {
+  const m = /^(\d+):(\d{2})(?::(\d{2}))?$/.exec(String(d || '').trim());
+  if (!m) return null;
+  return m[3] !== undefined ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) : (+m[1]) * 60 + (+m[2]);
+}
+
+function libFmtDuration(totalSecs) {
+  const h = Math.floor(totalSecs / 3600);
+  const m = Math.floor((totalSecs % 3600) / 60);
+  const s = totalSecs % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return h ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+}
+
+/* ---------- the heart ----------
+   A designed gold mark: outline when the song is saved nowhere,
+   filled gold when it is in at least one list. The button
+   carries the recording key + its spoken label in data
+   attributes so the in-place refresh rebuilds the identical
+   control. The heart NEVER plays and NEVER navigates: one
+   capture-phase delegated listener (below) consumes the tap
+   before any row or card handler and opens the picker. */
+function libHeartLabel(key, label) {
+  let spoken = label || '';
+  if (key && key.ver === 'v1' && spoken && !/\(Remix\)\s*$/.test(spoken)) spoken += ' (Remix)';
+  return spoken;
+}
+
+function libHeartHtml(key, label) {
+  if (!key) return '';
+  const saved = libIsSavedAnywhere(key);
+  const spoken = libHeartLabel(key, label);
+  const name = spoken ? ` ${spoken} ` : ' this song ';
+  const aria = saved ? `${spoken || 'This song'} is in your library — change lists` : `Save${name}to your library`;
+  return `<button type="button" class="rec-lib-heart${saved ? ' is-saved' : ''}" data-lib-heart="${esc(key.id)}" data-lib-ver="${esc(key.ver || '')}" data-lib-label="${esc(spoken)}" aria-pressed="${saved}" aria-label="${esc(aria)}"><span class="rec-lib-ic">${saved ? '\u2665' : '\u2661'}</span><span class="rec-lib-tx">${saved ? 'Saved' : 'Save'}</span></button>`;
+}
+
+/* Refresh every heart in place after any mutation (this tab or
+   another): each button is replaced with fresh markup built
+   from the same key + label, keyboard focus stays on the
+   control that was used, the hub door's live line updates, the
+   Now Playing heart re-reads its state, and the library page
+   repaints when it is the mounted view. */
+function libRefreshHearts(scope) {
+  (scope || document).querySelectorAll('[data-lib-heart]').forEach((old) => {
+    const key = { id: old.dataset.libHeart, ver: old.dataset.libVer || null };
+    const tmp = document.createElement('div');
+    tmp.innerHTML = libHeartHtml(key, old.dataset.libLabel || '');
+    const fresh = tmp.firstElementChild;
+    if (!fresh) return;
+    const hadFocus = document.activeElement === old;
+    old.replaceWith(fresh);
+    if (hadFocus) fresh.focus();
+  });
+  const totals = libSavedTotals();
+  document.querySelectorAll('[data-lib-door-sub]').forEach((el) => { el.innerHTML = libDoorSubHtml(totals); });
+  libSyncNpHeart();
+  if (libPageRoot && libPageRoot.isConnected) renderLibrary(libPageRoot, { player: libPagePlayer }, libPageSub);
+}
+
+/* ---------- the picker (SAVE TO LIBRARY) ----------
+   Tap a heart and the sheet names the song and lists every
+   list with its membership for THIS recording. Checks STAGE
+   changes; DONE applies them in one write; CANCEL preserves
+   membership exactly as it was. "+ New list" stages a creation
+   that files the song on Done (unstaging it drops the
+   creation). The picker BINDS the recording it was opened for:
+   playback may auto-advance behind it — the staged key never
+   moves (Faith verdict §7). Closing never plays, never
+   navigates. */
+let libPickerCtx = null;
+
+function libOpenPicker(key, label) {
+  if (!key) return false;
+  const doc = libStoreRead();
+  const staged = new Map();
+  doc.playlists.forEach((p) => staged.set(p.id, p.tracks.some((t) => t.recordingId === key.id && (t.version || null) === (key.ver || null))));
+  libPickerCtx = { key: { id: key.id, ver: key.ver || null }, label: libHeartLabel(key, label), staged, created: [], err: '', failWarned: false, createOpen: false };
+  libRenderPicker();
+  return true;
+}
+
+function libPickerKey() { return libPickerCtx ? libPickerCtx.key : null; }
+
+function libPickerToggle(listId) {
+  if (!libPickerCtx) return;
+  if (libPickerCtx.created.some((c) => c.tempId === listId)) {
+    libPickerCtx.created = libPickerCtx.created.filter((c) => c.tempId !== listId);
+    libPickerCtx.staged.delete(listId);
+  } else {
+    libPickerCtx.staged.set(listId, !libPickerCtx.staged.get(listId));
+  }
+  libPickerCtx.err = '';
+  libRenderPicker();
+}
+
+/* Stage a new list from the picker: validated like any creation
+   (trim, ≤60, duplicate names rejected against stored AND
+   staged names, system name reserved). The list itself — and
+   the song's membership in it — lands only on Done. */
+function libPickerCreate(name) {
+  if (!libPickerCtx) return false;
+  const doc = libStoreRead();
+  const v = libValidateListName(name, doc, null);
+  if (!v.ok) { libPickerCtx.err = v.error; libRenderPicker(); return false; }
+  const norm = v.name.toLowerCase();
+  if (libPickerCtx.created.some((c) => c.name.toLowerCase() === norm)) { libPickerCtx.err = 'You already have a list with that name.'; libRenderPicker(); return false; }
+  const tempId = 'new-' + (libPickerCtx.created.length + 1) + '-' + Date.now();
+  libPickerCtx.created.push({ tempId, name: v.name });
+  libPickerCtx.staged.set(tempId, true);
+  libPickerCtx.err = '';
+  libPickerCtx.createOpen = false;
+  libRenderPicker();
+  return true;
+}
+
+/* Apply the staged state in ONE store write. Returns true when
+   the result is durable. When the write cannot land and the
+   session was not already temporary, the sheet stays open once
+   with the honest failure line — a save is never confirmed
+   when persistence failed (verdict A §1); a second Done keeps
+   the library for this visit, disclosed as temporary. */
+function libPickerDone() {
+  if (!libPickerCtx) return false;
+  const ctx = libPickerCtx;
+  const doc = libStoreRead();
+  ctx.created.forEach((c) => {
+    const list = libCreateListInDoc(doc, c.name);
+    if (list) libSetMembershipInDoc(doc, ctx.key, list.id, true);
+  });
+  ctx.staged.forEach((on, listId) => {
+    if (ctx.created.some((c) => c.tempId === listId)) return;
+    libSetMembershipInDoc(doc, ctx.key, listId, !!on);
+  });
+  const wasTemporary = libIsTemporary();
+  const ok = libStoreWrite(doc);
+  if (!ok && !wasTemporary && !ctx.failWarned) {
+    ctx.failWarned = true;
+    ctx.err = 'This browser would not save. Tap Done again to keep your library for this visit only — it may disappear when you leave.';
+    libRenderPicker();
+    return false;
+  }
+  libPickerCtx = null;
+  libClosePickerDom();
+  libRefreshHearts(document);
+  return ok;
+}
+
+function libPickerCancel() {
+  libPickerCtx = null;
+  libClosePickerDom();
+}
+
+function libPickerRowsHtml() {
+  const ctx = libPickerCtx;
+  const doc = libStoreRead();
+  const rows = doc.playlists.map((p) => {
+    const on = !!ctx.staged.get(p.id);
+    return `<button type="button" class="rec-lib-pick-row${on ? ' is-on' : ''}" data-lib-pick="${esc(p.id)}" aria-pressed="${on}"><span class="rec-lib-pick-box">${on ? '\u2713' : ''}</span><span class="rec-lib-pick-name">${esc(p.name)}${p.system ? ' <span class="rec-lib-pick-sys">Permanent</span>' : ''}</span><span class="rec-lib-pick-ct">${p.tracks.length} song${p.tracks.length === 1 ? '' : 's'}</span></button>`;
+  });
+  ctx.created.forEach((c) => {
+    rows.push(`<button type="button" class="rec-lib-pick-row is-on" data-lib-pick="${esc(c.tempId)}" aria-pressed="true"><span class="rec-lib-pick-box">\u2713</span><span class="rec-lib-pick-name">${esc(c.name)} <span class="rec-lib-pick-sys">New list</span></span><span class="rec-lib-pick-ct">starts with this song</span></button>`);
+  });
+  return rows.join('');
+}
+
+function libPickerHtml() {
+  const ctx = libPickerCtx;
+  if (!ctx) return '';
+  return `
+  <div class="rec-lib-backdrop" data-lib-pick-close></div>
+  <div class="rec-lib-sheet" role="dialog" aria-modal="true" aria-label="Save to library">
+    <div class="rec-lib-sheet-head">
+      <p class="rec-lib-sheet-k">Save to library</p>
+      <h3>${esc(ctx.label || 'This song')}</h3>
+      <button type="button" class="rec-lib-sheet-x" data-lib-pick-close aria-label="Close">\u2715</button>
+    </div>
+    <div class="rec-lib-pick-list">${libPickerRowsHtml()}</div>
+    ${ctx.createOpen
+      ? `<form class="rec-lib-create" data-lib-create-form><input type="text" name="lib-new-name" maxlength="60" placeholder="Name the list\u2026" aria-label="Name the new list" autocomplete="off"><div class="rec-lib-create-row"><button type="submit" class="rec-lib-btn gold">Create list</button><button type="button" class="rec-lib-btn" data-lib-create-cancel>Back</button></div></form>`
+      : `<button type="button" class="rec-lib-newlist" data-lib-create-open>\uff0b New list</button>`}
+    ${ctx.err ? `<p class="rec-lib-err" role="alert">${esc(ctx.err)}</p>` : ''}
+    ${libIsTemporary() ? '<p class="rec-lib-tempnote">Your library is temporary. Songs saved during this visit may disappear when you leave.</p>' : ''}
+    <div class="rec-lib-sheet-foot">
+      <button type="button" class="rec-lib-btn" data-lib-pick-cancel>Cancel</button>
+      <button type="button" class="rec-lib-btn gold" data-lib-pick-done>Done</button>
+    </div>
+    <button type="button" class="rec-lib-open" data-lib-open-library>Open my library \u2197</button>
+  </div>`;
+}
+
+function libPickerMount() {
+  let mount = document.getElementById('rec-lib-picker');
+  if (!mount) {
+    mount = document.createElement('div');
+    mount.id = 'rec-lib-picker';
+    document.body.appendChild(mount);
+  }
+  return mount;
+}
+
+function libRenderPicker() {
+  const mount = libPickerMount();
+  mount.innerHTML = libPickerHtml();
+  if (typeof mount.querySelectorAll !== 'function') return;
+  mount.querySelectorAll('[data-lib-pick]').forEach((btn) => btn.addEventListener('click', () => libPickerToggle(btn.dataset.libPick)));
+  mount.querySelectorAll('[data-lib-pick-close]').forEach((el) => el.addEventListener('click', () => libPickerCancel()));
+  const done = mount.querySelector('[data-lib-pick-done]');
+  if (done) done.addEventListener('click', () => libPickerDone());
+  const cancel = mount.querySelector('[data-lib-pick-cancel]');
+  if (cancel) cancel.addEventListener('click', () => libPickerCancel());
+  const openCreate = mount.querySelector('[data-lib-create-open]');
+  if (openCreate) openCreate.addEventListener('click', () => { if (libPickerCtx) { libPickerCtx.createOpen = true; libRenderPicker(); const inp = mount.querySelector('input[name="lib-new-name"]'); if (inp) inp.focus(); } });
+  const createCancel = mount.querySelector('[data-lib-create-cancel]');
+  if (createCancel) createCancel.addEventListener('click', () => { if (libPickerCtx) { libPickerCtx.createOpen = false; libPickerCtx.err = ''; libRenderPicker(); } });
+  const form = mount.querySelector('[data-lib-create-form]');
+  if (form) form.addEventListener('submit', (e) => { e.preventDefault(); const inp = form.querySelector('input[name="lib-new-name"]'); libPickerCreate(inp ? inp.value : ''); });
+  const openLib = mount.querySelector('[data-lib-open-library]');
+  if (openLib) openLib.addEventListener('click', () => { libPickerCancel(); location.hash = '#/records/library'; });
+}
+
+function libClosePickerDom() {
+  const mount = document.getElementById('rec-lib-picker');
+  if (mount) mount.innerHTML = '';
+}
+
+/* ---------- the Now Playing heart (Faith verdict §7) ----------
+   The button itself is the shell's (one element beside the NP
+   title, created by the shell surgery in this packet's
+   shell-surgery.md); EVERYTHING it means lives here. The shell
+   calls window.__faithLibNp.sync(track) from setFace — the
+   player's single load funnel — and .openCurrent() from the
+   button's click. State rules: immediately beside the title,
+   outside the cinematic frame; outline = saved nowhere, filled
+   gold = in at least one list; the state re-reads on every
+   track advance; an unresolved recording shows NO heart; the
+   picker it opens binds the recording resolved at tap time,
+   so an auto-advance behind an open picker can never move the
+   save. When this module has not loaded (no records surface
+   visited yet) the bridge is absent and the shell keeps the
+   button hidden. */
+let libNpKey = null;
+let libNpRecLabel = '';
+let libLastNpSig = '';
+
+function libNpSyncTrack(track) {
+  libNpKey = track ? libKeyForState({ src: track.src || null, video: track.video || null, title: track.title || '' }) : null;
+  const rec = libNpKey ? libResolve(libNpKey) : null;
+  libNpRecLabel = rec ? `${rec.title} \u2014 ${rec.artistName}` : '';
+  libSyncNpHeart();
+  return libNpKey;
+}
+
+function libNpOpenCurrent() {
+  if (libNpKey) libOpenPicker(libNpKey, libNpRecLabel);
+}
+
+function libSyncNpHeart() {
+  if (typeof document.getElementById !== 'function') return;
+  /* KAIRO-PARITY adaptation (2026-12-26): BOTH player hearts ride
+     this sync — the Now Playing heart and the mini-bar heart
+     (2026-12-26 verdict (e)). The shell creates both buttons; this
+     module owns everything they mean. */
+  ['np-lib-heart', 'bar-lib-heart'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    if (!libNpKey) { btn.hidden = true; return; }
+    const saved = libIsSavedAnywhere(libNpKey);
+    btn.hidden = false;
+    if (btn.classList) btn.classList.toggle('is-saved', saved);
+    btn.setAttribute('aria-pressed', String(saved));
+    btn.setAttribute('aria-label', saved ? `${libNpRecLabel} is in your library \u2014 change lists` : `Save ${libNpRecLabel} to your library`);
+    btn.textContent = saved ? '\u2665' : '\u2661';
+  });
+}
+/* The shell's state event (faithplayer, emitted by setFace and
+   close): a track CHANGE records Recently Played — through
+   libRecordPlay, which itself refuses unlisted recordings
+   (the dedication guard) — and keeps the NP heart honest.
+   Repeat-one and transport emits re-report the same signature
+   and change nothing. */
+function libOnPlayerState(detail) {
+  if (!detail) return;
+  libNpSyncTrack({ src: detail.src || null, video: detail.video || null, title: detail.title || '' });
+  const key = libNpKey;
+  const sig = key ? libSig(key) : '';
+  if (sig === libLastNpSig) return;
+  libLastNpSig = sig;
+  if (key) libRecordPlay(key);
+}
+
+/* ---------- the Library page ----------
+   #/records/library — home is a CARD GRID in the house card
+   language (Faith verdict §2): Liked Songs, Recently Played
+   (when populated), Your Playlists, + NEW PLAYLIST prominent
+   throughout. Two cards across at 390px where spacing permits.
+   A playlist opens into the familiar album-style tracklist.
+   Playlist cards wear the first saved song's album cover
+   (fallbacks: artist portrait, then the label seal), the name,
+   the derived song count, a Play button and a management
+   menu. */
+let libPageRoot = null;
+let libPagePlayer = null;
+let libPageSub = null;
+let libNotice = '';
+let libArm = null;          /* { kind: 'delete'|'empty'|'clear-recent'|'remove-unavail', id } — two-tap confirmations, the house pattern */
+let libManageOpen = null;   /* home card id whose management row is open */
+let libRenameOpen = null;   /* list id being renamed in its view */
+let libCreateOpen = false;  /* the home new-list form is open */
+
+function libHeadHtml(titleHtml, frameLine) {
+  return `
+    <button type="button" class="rec-back" data-back>\u2190 The Label</button>
+    <section class="rec-lib-head reveal" aria-label="My Library">
+      <p class="rec-imprint">${esc(LABEL.imprint)}</p>
+      <h1>${titleHtml}</h1>
+      <p class="rec-lib-frame">${esc(frameLine)}</p>
+      <p class="rec-lib-quiet">Your library is saved in this browser on this device. No sign-in required. Anyone using this browser profile can see your library. Clearing browser data may remove your saved songs.</p>
+      ${libIsTemporary() ? '<p class="rec-lib-tempnote">Your library is temporary. Songs saved during this visit may disappear when you leave.</p>' : ''}
+      ${libNotice ? `<p class="rec-lib-notice" role="status">${esc(libNotice)}</p>` : ''}
+    </section>`;
+}
+
+function libFootHtml() {
+  return `<footer class="rec-foot"><span class="lab">${esc(LABEL.footerLine)}</span><span>${LABEL.credits.map(esc).join(' \u00b7 ')}</span><span class="rec-inhouse">Built in-house \u2014 this site, this player, this library. Our own music engine is being built the same way.</span></footer>`;
+}
+
+function libCardCover(rec) {
+  if (!rec) return LABEL.seal;
+  return rec.coverArt || rec.art || (rec.page ? rec.page.portrait : null) || LABEL.seal;
+}
+
+function libPlaylistCardHtml(list, resolvedInfo) {
+  const first = resolvedInfo && resolvedInfo.resolved.length ? resolvedInfo.resolved[0].rec : null;
+  const playableCount = resolvedInfo ? resolvedInfo.resolved.filter((o) => o.rec.playable).length : 0;
+  const manage = libManageOpen === list.id ? `
+    <div class="rec-lib-manage-row">
+      ${list.system ? '' : `<button type="button" class="rec-lib-btn" data-lib-act="rename" data-lib-id="${esc(list.id)}">Rename</button>`}
+      ${list.system
+        ? `<button type="button" class="rec-lib-btn" data-lib-act="empty" data-lib-id="${esc(list.id)}">Empty list</button>`
+        : `<button type="button" class="rec-lib-btn" data-lib-act="delete" data-lib-id="${esc(list.id)}">Delete list</button>`}
+    </div>` : '';
+  return `
+  <article class="rec-lib-card reveal" data-lib-open="${esc(list.id)}" role="link" tabindex="0" aria-label="Open ${esc(list.name)}">
+    <img loading="lazy" src="${esc(libCardCover(first))}" alt="" onerror="this.remove()">
+    <div class="rec-lib-card-body">
+      <div class="rec-lib-card-t">${esc(list.name)}${list.system ? ' <span class="rec-lib-pick-sys">Permanent</span>' : ''}</div>
+      <div class="rec-lib-card-ct">${list.tracks.length} song${list.tracks.length === 1 ? '' : 's'}</div>
+      <div class="rec-lib-card-actions">
+        ${playableCount ? `<button type="button" class="rec-playbtn" data-lib-play-card="${esc(list.id)}">\u25b6 Play</button>` : ''}
+        <button type="button" class="rec-lib-btn" data-lib-manage="${esc(list.id)}" aria-label="Manage ${esc(list.name)}">Manage</button>
+      </div>
+      ${manage}
+    </div>
+  </article>`;
+}
+
+function libRecentCardHtml(recent) {
+  if (!recent.length) return '';
+  const first = recent[0].rec;
+  return `
+  <article class="rec-lib-card reveal" data-lib-open="recent" role="link" tabindex="0" aria-label="Open Recently Played">
+    <img loading="lazy" src="${esc(libCardCover(first))}" alt="" onerror="this.remove()">
+    <div class="rec-lib-card-body">
+      <div class="rec-lib-card-t">Recently Played</div>
+      <div class="rec-lib-card-ct">${recent.length} recording${recent.length === 1 ? '' : 's'}</div>
+      <div class="rec-lib-card-actions">
+        <button type="button" class="rec-playbtn" data-lib-play-card="recent">\u25b6 Play</button>
+        <button type="button" class="rec-lib-btn" data-lib-manage="recent" aria-label="Manage Recently Played">Manage</button>
+      </div>
+      ${libManageOpen === 'recent' ? `<div class="rec-lib-manage-row"><button type="button" class="rec-lib-btn" data-lib-act="clear-recent">Clear history</button></div>` : ''}
+    </div>
+  </article>`;
+}
+
+function libLibraryHomeHtml() {
+  const doc = libStoreRead();
+  const r = libResolveDoc(doc);
+  if (r.migrated) libStoreWrite(doc);
+  const recent = libRecentResolved(doc);
+  const lists = doc.playlists;
+  const totals = libSavedTotals(doc);
+  const head = libHeadHtml('My <em>Library</em>', totals.songs
+    ? 'Every song you have hearted, in lists you name — press play on a list and it runs straight through, videos and all.'
+    : 'Tap the heart on any song and it waits for you here, in lists you name.');
+  const createCard = libCreateOpen ? `
+  <article class="rec-lib-card rec-lib-card-new reveal">
+    <div class="rec-lib-card-body">
+      <div class="rec-lib-card-t">Name the list</div>
+      <form class="rec-lib-create" data-lib-create-form><input type="text" name="lib-new-name" maxlength="60" placeholder="Sunday Morning\u2026" aria-label="Name the new list" autocomplete="off"><div class="rec-lib-create-row"><button type="submit" class="rec-lib-btn gold">Create list</button><button type="button" class="rec-lib-btn" data-lib-create-cancel>Cancel</button></div></form>
+    </div>
+  </article>` : `
+  <article class="rec-lib-card rec-lib-card-new reveal" data-lib-create-card role="button" tabindex="0" aria-label="Create a new playlist">
+    <div class="rec-lib-card-body">
+      <div class="rec-lib-card-plus">\uff0b</div>
+      <div class="rec-lib-card-t">New Playlist</div>
+      <div class="rec-lib-card-ct">A list of your own</div>
+    </div>
+  </article>`;
+  return `${head}
+    <div class="rec-lib-grid">
+      ${lists.filter((p) => p.system).map((p) => libPlaylistCardHtml(p, r.byList.get(p.id))).join('')}
+      ${libRecentCardHtml(recent)}
+      ${lists.filter((p) => !p.system).map((p) => libPlaylistCardHtml(p, r.byList.get(p.id))).join('')}
+      ${createCard}
+    </div>
+    ${libFootHtml()}`;
+}
+
+/* One list's rows (also Recently Played's, with recent=true:
+   a log — hearts and play, no reorder, no remove). */
+function libRowsHtml(entries, opts) {
+  let p = -1;
+  return entries.map((o, i) => {
+    const rec = o.rec;
+    const label = `${rec.title} \u2014 ${rec.artistName}`;
+    const dur = libDurationOf(rec);
+    const heart = libHeartHtml(o.key, label);
+    if (!rec.playable) {
+      return `
+  <div class="rec-pl-row rec-pl-off reveal">
+    <span class="rec-pl-no">${i + 1}</span>
+    <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
+    <span class="rec-lib-notyet">Not yet playable</span>
+    ${dur ? `<span class="rec-pl-dur">${esc(dur)}</span>` : ''}
+    ${opts.recent ? '' : `<button type="button" class="rec-lib-remove" data-lib-remove="${i}" aria-label="Remove ${esc(label)} from this list">Remove</button>`}
+    ${heart}
+  </div>`;
+    }
+    p += 1;
+    const moves = opts.recent ? '' : `<button type="button" class="rec-lib-move" data-lib-move="up" data-lib-move-idx="${i}" ${i === 0 ? 'disabled ' : ''}aria-label="Move ${esc(label)} up">\u25b2</button><button type="button" class="rec-lib-move" data-lib-move="down" data-lib-move-idx="${i}" ${i === entries.length - 1 ? 'disabled ' : ''}aria-label="Move ${esc(label)} down">\u25bc</button>`;
+    return `
+  <div class="rec-pl-row reveal" role="button" tabindex="0" data-lib-row="${p}" aria-label="Play ${esc(label)}">
+    <span class="rec-pl-no">${i + 1}</span>
+    <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
+    ${rec.video ? `<span class="rec-pl-video" title="This song has a music video">\u25b6 VIDEO</span>` : ''}
+    ${dur ? `<span class="rec-pl-dur">${esc(dur)}</span>` : ''}
+    ${moves}
+    ${opts.recent ? '' : `<button type="button" class="rec-lib-remove" data-lib-remove="${i}" aria-label="Remove ${esc(label)} from this list">Remove</button>`}
+    ${heart}
+  </div>`;
+  }).join('');
+}
+
+function libListHtml(listId) {
+  const doc = libStoreRead();
+  const list = libListById(doc, listId);
+  if (!list) return libLibraryHomeHtml();
+  const info = libResolveList(listId);
+  const resolved = info ? info.resolved : [];
+  const unavailable = info ? info.unavailable : [];
+  const playableCount = resolved.filter((o) => o.rec.playable).length;
+  let totalSecs = 0, anyDuration = false;
+  resolved.forEach((o) => { if (!o.rec.playable) return; const s = libParseDuration(libDurationOf(o.rec)); if (s != null) { totalSecs += s; anyDuration = true; } });
+  const renameForm = !list.system && libRenameOpen === list.id ? `
+    <form class="rec-lib-create rec-lib-rename" data-lib-rename-form><input type="text" name="lib-rename" maxlength="60" value="${esc(list.name)}" aria-label="Rename this list" autocomplete="off"><div class="rec-lib-create-row"><button type="submit" class="rec-lib-btn gold">Save name</button><button type="button" class="rec-lib-btn" data-lib-rename-cancel>Cancel</button></div></form>` : '';
+  const danger = list.system
+    ? (libArm && libArm.kind === 'empty' && libArm.id === list.id
+      ? `<div class="rec-lib-danger"><p class="rec-lib-confirm-q">Empty Liked Songs? Every song leaves the list. This cannot be undone.</p><div class="rec-lib-confirm-row"><button type="button" class="rec-lib-btn" data-lib-empty-yes>Empty the list</button><button type="button" class="rec-lib-btn" data-lib-danger-no>Keep my songs</button></div></div>`
+      : `<div class="rec-lib-danger"><button type="button" class="rec-lib-btn" data-lib-empty>Empty Liked Songs</button></div>`)
+    : (libArm && libArm.kind === 'delete' && libArm.id === list.id
+      ? `<div class="rec-lib-danger"><p class="rec-lib-confirm-q">Delete ${esc(list.name)}? Its songs stay in your other lists. This cannot be undone.</p><div class="rec-lib-confirm-row"><button type="button" class="rec-lib-btn" data-lib-delete-yes>Delete the list</button><button type="button" class="rec-lib-btn" data-lib-danger-no>Keep the list</button></div></div>`
+      : `<div class="rec-lib-danger"><button type="button" class="rec-lib-btn" data-lib-rename-open>Rename list</button><button type="button" class="rec-lib-btn" data-lib-delete>Delete list</button></div>`);
+  const n = unavailable.length;
+  const unavail = n ? `
+    <div class="rec-lib-unavail">
+      <p>${n} saved song${n === 1 ? ' is' : 's are'} currently unavailable. We&rsquo;ll keep them saved in case they return.</p>
+      ${libArm && libArm.kind === 'remove-unavail' && libArm.id === list.id
+        ? `<p class="rec-lib-confirm-q">Remove ${n === 1 ? 'this unavailable song' : `these ${n} unavailable songs`}? This cannot be undone.</p><div class="rec-lib-confirm-row"><button type="button" class="rec-lib-btn" data-lib-unavail-yes>Remove unavailable songs</button><button type="button" class="rec-lib-btn" data-lib-danger-no>Keep them saved</button></div>`
+        : `<button type="button" class="rec-lib-btn" data-lib-unavail>Remove unavailable songs</button>`}
+    </div>` : '';
+  const head = libHeadHtml(esc(list.name), list.system
+    ? 'The permanent list — every pick here was intentional. It cannot be renamed or deleted; songs can always leave.'
+    : 'One of your lists — press play and it runs straight through, videos and all.');
+  return `${head}
+    <div class="rec-lib-listbar">
+      <button type="button" class="rec-lib-btn" data-lib-back-lists>\u2190 All lists</button>
+      ${playableCount ? `<button type="button" class="rec-playbtn rec-lib-playall" data-lib-playall>\u25b6 Play all \u00b7 ${playableCount} song${playableCount === 1 ? '' : 's'}</button>` : ''}
+      ${anyDuration ? `<span class="rec-lib-runtime">Total time \u00b7 ${libFmtDuration(totalSecs)}</span>` : ''}
+    </div>
+    ${renameForm}
+    ${resolved.length ? `<div class="rec-pl-list">${libRowsHtml(resolved, {})}</div>` : `<div class="rec-lib-empty reveal"><h2>Nothing in this list yet.</h2><p>Tap the heart on any song and pick this list — it will wait for you here.</p><a class="rec-btn gold" href="#/records">Explore the Label <span>\u2192</span></a></div>`}
+    ${unavail}
+    ${resolved.length || n ? danger : ''}
+    ${libFootHtml()}`;
+}
+
+function libRecentHtml() {
+  const doc = libStoreRead();
+  const recent = libRecentResolved(doc);
+  const head = libHeadHtml('Recently <em>Played</em>', 'The recordings this browser has played lately — newest first. Yours alone: it lives on this device and nowhere else.');
+  if (!recent.length) {
+    return `${head}
+    <div class="rec-lib-listbar"><button type="button" class="rec-lib-btn" data-lib-back-lists>\u2190 All lists</button></div>
+    <div class="rec-lib-empty reveal"><h2>Nothing played yet.</h2><p>Press play on any song on the Label and it will be remembered here.</p><a class="rec-btn gold" href="#/records">Explore the Label <span>\u2192</span></a></div>
+    ${libFootHtml()}`;
+  }
+  const clear = libArm && libArm.kind === 'clear-recent'
+    ? `<div class="rec-lib-danger"><p class="rec-lib-confirm-q">Clear your Recently Played? This cannot be undone.</p><div class="rec-lib-confirm-row"><button type="button" class="rec-lib-btn" data-lib-clear-recent-yes>Clear history</button><button type="button" class="rec-lib-btn" data-lib-danger-no>Keep it</button></div></div>`
+    : `<div class="rec-lib-danger"><button type="button" class="rec-lib-btn" data-lib-clear-recent>Clear history</button></div>`;
+  return `${head}
+    <div class="rec-lib-listbar">
+      <button type="button" class="rec-lib-btn" data-lib-back-lists>\u2190 All lists</button>
+      <button type="button" class="rec-playbtn rec-lib-playall" data-lib-play-recent>\u25b6 Play</button>
+    </div>
+    <div class="rec-pl-list">${libRowsHtml(recent, { recent: true })}</div>
+    ${clear}
+    ${libFootHtml()}`;
+}
+
+function libLibraryHtml(sub) {
+  if (sub === 'recent') return libRecentHtml();
+  if (sub) return libListHtml(sub);
+  return libLibraryHomeHtml();
+}
+
+function renderLibrary(root, { player } = {}, sub) {
+  document.title = sub === 'recent' ? 'Recently Played — My Library — 163 Faith' : 'My Library — The Label — 163 Faith';
+  root.classList.add('rec');
+  root.classList.add('rec-lib-page');
+  libPageRoot = root;
+  libPagePlayer = player || null;
+  libPageSub = sub || null;
+  root.innerHTML = libLibraryHtml(sub);
+  libNotice = '';
+  const rerender = () => renderLibrary(root, { player }, libPageSub);
+  const back = root.querySelector('[data-back]');
+  if (back) back.addEventListener('click', () => { location.hash = '#/records'; });
+  root.querySelectorAll('[data-lib-back-lists]').forEach((btn) => btn.addEventListener('click', () => { location.hash = '#/records/library'; }));
+  /* Home cards: the card opens its list; its buttons are their own. */
+  root.querySelectorAll('[data-lib-open]').forEach((card) => {
+    const go = () => { location.hash = '#/records/library/' + card.dataset.libOpen; };
+    card.addEventListener('click', (e) => { if (e.target.closest('button')) return; go(); });
+    card.addEventListener('keydown', (e) => { if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(); } });
+  });
+  root.querySelectorAll('[data-lib-play-card]').forEach((btn) => btn.addEventListener('click', () => {
+    const id = btn.dataset.libPlayCard;
+    if (id === 'recent') { libPlayFrom(player, libRecentResolved(), 0, 'Recently Played'); return; }
+    const info = libResolveList(id);
+    if (info) libPlayFrom(player, info.resolved, 0, info.list.name);
+  }));
+  root.querySelectorAll('[data-lib-manage]').forEach((btn) => btn.addEventListener('click', () => {
+    libManageOpen = libManageOpen === btn.dataset.libManage ? null : btn.dataset.libManage;
+    libArm = null;
+    rerender();
+  }));
+  root.querySelectorAll('[data-lib-act]').forEach((btn) => btn.addEventListener('click', () => {
+    const id = btn.dataset.libId;
+    libManageOpen = null;
+    if (btn.dataset.libAct === 'rename') { libRenameOpen = id; location.hash = '#/records/library/' + id; if (libPageSub === id) rerender(); return; }
+    if (btn.dataset.libAct === 'delete') { libArm = { kind: 'delete', id }; location.hash = '#/records/library/' + id; if (libPageSub === id) rerender(); return; }
+    if (btn.dataset.libAct === 'empty') { libArm = { kind: 'empty', id }; location.hash = '#/records/library/' + id; if (libPageSub === id) rerender(); return; }
+    if (btn.dataset.libAct === 'clear-recent') { libArm = { kind: 'clear-recent', id: 'recent' }; location.hash = '#/records/library/recent'; if (libPageSub === 'recent') rerender(); return; }
+  }));
+  /* Home new-list form. */
+  const createCard = root.querySelector('[data-lib-create-card]');
+  if (createCard) {
+    const open = () => { libCreateOpen = true; rerender(); const inp = root.querySelector('input[name="lib-new-name"]'); if (inp) inp.focus(); };
+    createCard.addEventListener('click', open);
+    createCard.addEventListener('keydown', (e) => { if (e.target === createCard && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } });
+  }
+  const createCancel = root.querySelector('[data-lib-create-cancel]');
+  if (createCancel) createCancel.addEventListener('click', () => { libCreateOpen = false; rerender(); });
+  const createForm = root.querySelector('[data-lib-create-form]');
+  if (createForm) createForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = createForm.querySelector('input[name="lib-new-name"]');
+    const doc = libStoreRead();
+    const list = libCreateListInDoc(doc, inp ? inp.value : '');
+    if (!list) { libNotice = 'That name will not work — give the list a fresh name (60 characters at most, and not one you already use).'; rerender(); return; }
+    libStoreWrite(doc);
+    libCreateOpen = false;
+    location.hash = '#/records/library/' + list.id;
+  });
+  /* List view: play, reorder, remove, rename, danger zone. */
+  const playAll = root.querySelector('[data-lib-playall]');
+  if (playAll) playAll.addEventListener('click', () => { libArm = null; const info = libResolveList(libPageSub); if (info) libPlayFrom(player, info.resolved, 0, info.list.name); });
+  const playRecent = root.querySelector('[data-lib-play-recent]');
+  if (playRecent) playRecent.addEventListener('click', () => { libPlayFrom(player, libRecentResolved(), 0, 'Recently Played'); });
+  root.querySelectorAll('[data-lib-row]').forEach((rowEl) => {
+    const playRow = () => {
+      if (libPageSub === 'recent') { libPlayFrom(player, libRecentResolved(), Number(rowEl.dataset.libRow), 'Recently Played'); return; }
+      const info = libResolveList(libPageSub);
+      if (info) libPlayFrom(player, info.resolved, Number(rowEl.dataset.libRow), info.list.name);
+    };
+    rowEl.addEventListener('click', (e) => { if (e.target.closest('button')) return; playRow(); });
+    rowEl.addEventListener('keydown', (e) => { if (e.target === rowEl && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); playRow(); } });
+  });
+  root.querySelectorAll('[data-lib-remove]').forEach((btn) => btn.addEventListener('click', () => {
+    const info = libResolveList(libPageSub);
+    if (!info) return;
+    const item = info.resolved[Number(btn.dataset.libRemove)];
+    libArm = null;
+    if (item) {
+      const doc = libStoreRead();
+      if (libSetMembershipInDoc(doc, item.key, libPageSub, false)) libStoreWrite(doc);
+      libNotice = libEditNotice(item.rec);
+    }
+    rerender();
+    libRefreshHearts(document);
+  }));
+  root.querySelectorAll('[data-lib-move]').forEach((btn) => btn.addEventListener('click', () => {
+    const info = libResolveList(libPageSub);
+    if (!info) return;
+    const item = info.resolved[Number(btn.dataset.libMoveIdx)];
+    libArm = null;
+    if (!item) { rerender(); return; }
+    const doc = libStoreRead();
+    const list = libListById(doc, libPageSub);
+    if (!list) { rerender(); return; }
+    const at = list.tracks.findIndex((t) => t.recordingId === item.key.id && (t.version || null) === (item.key.ver || null));
+    if (at < 0) { rerender(); return; }
+    const step = btn.dataset.libMove === 'up' ? -1 : 1;
+    let to = at + step;
+    const resolves = (t) => !!libResolveEntry({ id: t.recordingId, ver: t.version || null });
+    while (to >= 0 && to < list.tracks.length && !resolves(list.tracks[to])) to += step;
+    if (to < 0 || to >= list.tracks.length) { rerender(); return; }
+    const it = list.tracks[at];
+    list.tracks.splice(at, 1);
+    list.tracks.splice(to, 0, it);
+    libStoreWrite(doc);
+    libNotice = libEditNotice(null);
+    rerender();
+    const focusBtn = root.querySelector(`[data-lib-move="${btn.dataset.libMove}"][data-lib-move-idx="${to}"]:not([disabled])`) || root.querySelector(`[data-lib-move-idx="${to}"]:not([disabled])`);
+    if (focusBtn) focusBtn.focus();
+  }));
+  const renameOpen = root.querySelector('[data-lib-rename-open]');
+  if (renameOpen) renameOpen.addEventListener('click', () => { libRenameOpen = libPageSub; libArm = null; rerender(); const inp = root.querySelector('input[name="lib-rename"]'); if (inp) { inp.focus(); inp.select(); } });
+  const renameCancel = root.querySelector('[data-lib-rename-cancel]');
+  if (renameCancel) renameCancel.addEventListener('click', () => { libRenameOpen = null; rerender(); });
+  const renameForm = root.querySelector('[data-lib-rename-form]');
+  if (renameForm) renameForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = renameForm.querySelector('input[name="lib-rename"]');
+    const doc = libStoreRead();
+    const list = libListById(doc, libPageSub);
+    if (!list || list.system) { libRenameOpen = null; rerender(); return; }
+    const v = libValidateListName(inp ? inp.value : '', doc, list.id);
+    if (!v.ok) { libNotice = v.error; rerender(); return; }
+    list.name = v.name;
+    libStoreWrite(doc);
+    libRenameOpen = null;
+    rerender();
+  });
+  const armWire = (sel, kind) => { const b = root.querySelector(sel); if (b) b.addEventListener('click', () => { libArm = { kind, id: libPageSub }; rerender(); }); };
+  armWire('[data-lib-delete]', 'delete');
+  armWire('[data-lib-empty]', 'empty');
+  armWire('[data-lib-clear-recent]', 'clear-recent');
+  root.querySelectorAll('[data-lib-danger-no]').forEach((b) => b.addEventListener('click', () => { libArm = null; rerender(); }));
+  const delYes = root.querySelector('[data-lib-delete-yes]');
+  if (delYes) delYes.addEventListener('click', () => {
+    const doc = libStoreRead();
+    doc.playlists = doc.playlists.filter((p) => p.id !== libPageSub || p.system);
+    libStoreWrite(doc);
+    libArm = null;
+    location.hash = '#/records/library';
+  });
+  const emptyYes = root.querySelector('[data-lib-empty-yes]');
+  if (emptyYes) emptyYes.addEventListener('click', () => {
+    const doc = libStoreRead();
+    const list = libListById(doc, libPageSub);
+    if (list) { list.tracks = []; libStoreWrite(doc); }
+    libArm = null;
+    rerender();
+    libRefreshHearts(document);
+  });
+  const clearRecentYes = root.querySelector('[data-lib-clear-recent-yes]');
+  if (clearRecentYes) clearRecentYes.addEventListener('click', () => {
+    const doc = libStoreRead();
+    doc.recentlyPlayed = [];
+    libStoreWrite(doc);
+    libArm = null;
+    rerender();
+  });
+  const unavailBtn = root.querySelector('[data-lib-unavail]');
+  if (unavailBtn) unavailBtn.addEventListener('click', () => {
+    const info = libResolveList(libPageSub);
+    if (info && info.unavailable.length > 1) { libArm = { kind: 'remove-unavail', id: libPageSub }; rerender(); return; }
+    const doc = libStoreRead();
+    const list = libListById(doc, libPageSub);
+    if (list && info) { list.tracks = list.tracks.filter((t) => !!libResolveEntry({ id: t.recordingId, ver: t.version || null })); libStoreWrite(doc); }
+    rerender();
+  });
+  const unavailYes = root.querySelector('[data-lib-unavail-yes]');
+  if (unavailYes) unavailYes.addEventListener('click', () => {
+    const doc = libStoreRead();
+    const list = libListById(doc, libPageSub);
+    if (list) { list.tracks = list.tracks.filter((t) => !!libResolveEntry({ id: t.recordingId, ver: t.version || null })); libStoreWrite(doc); }
+    libArm = null;
+    rerender();
+  });
+  if (window.FaithMotion) window.FaithMotion.armReveals(root);
+  window.__records = {
+    ready: true,
+    view: 'library' + (sub ? ':' + sub : ''),
+    pages: pagesDoc ? pagesDoc.artists.length : 0,
+    acts: ACTS.length,
+    releases: RELEASES.length,
+    genres: GENRES.length,
+  };
+}
+
+/* ---------- the hub door + subnav ----------
+   The door sits with the albums (the My Playlist door's slot,
+   upgraded): a gold heart mark, "My Library", and a live line
+   that counts songs × lists and refreshes in place. The subnav
+   entry stands beside A–Z Index — a first-class door in the
+   Records navigation (verdict A §4), wired in renderHub beside
+   the A–Z wiring. */
+function libDoorSubHtml(totals) {
+  const t = totals || libSavedTotals();
+  return t.songs > 0
+    ? `<span data-lib-count>${t.songs}</span> song${t.songs === 1 ? '' : 's'} in ${t.lists} list${t.lists === 1 ? '' : 's'} \u2014 press play and they run straight through.`
+    : 'Tap the heart on any song \u2014 it waits for you here, in lists you name.';
+}
+
+function libDoorHtml() {
+  return `
+    <a class="rec-lib-door reveal" href="#/records/library" aria-label="Open my library">
+      <span class="rec-lib-door-mark">\u2665</span>
+      <span><span class="rec-lib-door-t">My <em>Library</em></span><span class="rec-lib-door-sub" data-lib-door-sub>${libDoorSubHtml()}</span></span>
+      <span class="rec-lib-door-go">Open \u2197</span>
+    </a>`;
+}
+
+/* ---------- wiring (once) ----------
+   One capture-phase delegated listener owns every heart on
+   every surface: the tap is consumed before row and card
+   handlers alike, so a save never plays and never navigates;
+   keydown is never intercepted (a button's own Enter/Space
+   activation is the tap). The storage listener refreshes this
+   tab when ANOTHER tab changes the library. The faithplayer
+   listener carries Recently Played + the NP heart. render()
+   calls libInit() on every records render; the listeners
+   attach exactly once — no route change can stack them. */
+let libWired = false;
+
+function libInit() {
+  window.__faithLibNp = {
+    sync: libNpSyncTrack,
+    openCurrent: libNpOpenCurrent,
+    isSaved: (key) => libIsSavedAnywhere(key),
+    label: (key) => { const rec = libResolve(key); return rec ? `${rec.title} \u2014 ${rec.artistName}` : ''; },
+  };
+  if (libWired) return;
+  libWired = true;
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-lib-heart]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    libOpenPicker({ id: btn.dataset.libHeart, ver: btn.dataset.libVer || null }, btn.dataset.libLabel || '');
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && libPickerCtx) libPickerCancel();
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key !== LIB_KEY) return;
+    libRefreshHearts(document);
+  });
+  window.addEventListener('faithplayer', (e) => libOnPlayerState(e.detail));
+}
+
 /* ================= THE PRODUCERS =================
    The chairs behind the sound (founder order 2026-12-18; ChatGPT
    verdict GO WITH CHANGES the same day). Rendered from the fetched
@@ -31191,6 +32860,7 @@ function wireArtistSearch(root) {
 
 export async function render(root, { player } = {}) {
   injectCss();
+  libInit();
   window.__records = { ready: false };
   /* Sub-route: the shell routes the first hash segment here; this
      module reads the rest — #/records/<slug> is the act's own page. */
@@ -31211,6 +32881,12 @@ export async function render(root, { player } = {}) {
   /* The A–Z index — #/records/artists. A reserved segment like
      the others; no artist carries the slug. */
   if (slug === 'artists' && !sub) { renderArtistsIndex(root, { player }); return; }
+  /* THE LIBRARY (kairo-parity packet): a reserved segment like
+     artists — no act or album carries the slug (the packet
+     harness census asserts it). my-playlist is the retired
+     single-list route: it lands on the Library home. */
+  if (slug === 'library') { renderLibrary(root, { player }, sub || null); return; }
+  if (slug === 'my-playlist' && !sub) { try { history.replaceState(null, '', '#/records/library'); } catch (e) {} renderLibrary(root, { player }, null); return; }
   const page = slug && pagesDoc ? pagesDoc.artists.find((a) => a.slug === slug) : null;
   if (page) { renderArtistPage(root, { player }, page); return; }
   await renderHub(root, { player });
@@ -31232,6 +32908,7 @@ async function renderHub(root, { player } = {}) {
       <button type="button" data-scrollto="rec-albums">All Releases</button>
       ${producersNavHtml()}
       <button type="button" data-artists-index>A–Z Index ↗</button>
+      <button type="button" data-library>My Library ↗</button>
     </nav>
     ${heroHtml()}
     ${premiereHtml()}
@@ -31246,6 +32923,7 @@ async function renderHub(root, { player } = {}) {
     ${bySoundHtml()}
     <div class="rec-sechead rec-giant-head reveal" id="rec-albums"><span class="no">05 / All Releases</span><h2 class="rec-giant">ALL <span class="gold">RELEASES.</span></h2><p class="rec-pressplay">Open an artist \u2014 their albums live on their page.</p><p>Every artist in the house, filed by sound \u2014 full albums first, framed in gold.</p></div>
     ${albumCardsHtml()}
+      ${libDoorHtml()}
       ${breakHtml()}
     <div class="rec-sechead reveal" id="rec-story"><span class="no">06 / The Story</span><h2>Why a<em> label?</em></h2></div>
     ${storyHtml()}
@@ -31261,6 +32939,7 @@ async function renderHub(root, { player } = {}) {
     if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }));
   root.querySelectorAll('[data-artists-index]').forEach((btn) => btn.addEventListener('click', () => { location.hash = '#/records/artists'; }));
+  root.querySelectorAll('[data-library]').forEach((btn) => btn.addEventListener('click', () => { location.hash = '#/records/library'; }));
 
   /* Artist pages — a card tap opens the act's own page (the hash
      belongs to the router; this is navigation, not scrolling). */
