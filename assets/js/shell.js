@@ -2442,7 +2442,7 @@ const Auth = {
   appearance: {
     variables: {
       colorPrimary: '#d4af37', colorBackground: '#0d0d0d', colorText: '#efe9dc',
-      colorTextSecondary: '#a89f8d', colorInputBackground: '#121212',
+      colorTextSecondary: '#a89f8d', colorMutedForeground: '#a89f8d', colorInputBackground: '#121212',
       colorInputText: '#efe9dc', colorDanger: '#e3472e', borderRadius: '10px',
       fontFamily: "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif",
     },
@@ -2463,6 +2463,16 @@ const Auth = {
       footerActionText: { color: '#a89f8d' },
       footerActionLink: { color: '#d4af37', fontWeight: '700' },
       footer: { background: 'transparent', color: '#a89f8d' },
+      /* CONTRAST CURE 2 (2026-12-27): the field labels and the
+         'Secured by Clerk' line were still faint after cure 1 (rendered
+         proof addendum). The labels carry Clerk UI's formFieldLabel
+         descriptor and take no color from colorText - pin them to the
+         text tone here. The badge line is colored by Clerk UI's
+         $colorMutedForeground token on the branding row's own explicit
+         style - beyond the footer element's reach (cure 1's footer
+         color could not lift it) - and that token is governed by the
+         colorMutedForeground variable pinned in variables above. */
+      formFieldLabel: { color: '#efe9dc' },
     },
   },
 
