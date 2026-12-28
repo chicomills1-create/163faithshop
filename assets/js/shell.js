@@ -2450,7 +2450,19 @@ const Auth = {
       card: { background: 'transparent', boxShadow: 'none', border: 'none', padding: '0' },
       headerTitle: { fontFamily: "Georgia,'Times New Roman',serif", color: '#efe9dc' },
       headerSubtitle: { color: '#a89f8d' },
-      footer: { background: 'transparent' },
+      /* CONTRAST CURE (2026-12-27): the social-button text, the 'or'
+         divider and the footer action lines ignored the colorText /
+         colorTextSecondary variables and rendered dark on the dark card
+         (two-vantage paint proof, 2026-12-27 ~18:07 MST). Pin them to
+         the card palette explicitly: near-white / warm-grey text on the
+         near-black card gradient (#141005 -> #0a0805), gold accents. */
+      socialButtonsBlockButton: { background: 'rgba(239,233,220,.06)', border: '1px solid rgba(212,175,55,.42)', color: '#efe9dc' },
+      socialButtonsBlockButtonText: { color: '#efe9dc' },
+      dividerLine: { background: 'rgba(212,175,55,.35)' },
+      dividerText: { color: '#a89f8d' },
+      footerActionText: { color: '#a89f8d' },
+      footerActionLink: { color: '#d4af37', fontWeight: '700' },
+      footer: { background: 'transparent', color: '#a89f8d' },
     },
   },
 
