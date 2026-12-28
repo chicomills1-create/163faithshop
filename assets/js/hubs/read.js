@@ -1920,7 +1920,7 @@ async function showDevotionals(root, page = 0) {
   mount(root, shellHTML(`
     <div class="rd-bar"><button class="rd-btn" data-act="doors">← Back to the desk</button></div>
     <div class="rd-sechead"><div><p class="rd-pretag">02 / DAILY FUEL</p><h2 class="rd-sech2">FOR THE DAYS<br><em>YOU FEEL EVERYTHING.</em></h2><p class="rd-secsub">Some days you need a sermon. Other days you need three sentences and somebody to understand.</p></div><div class="rd-headart">THE DAILY TAPES <span>✦</span> SERIES 001</div></div>
-    <p class="rd-note" data-testid="dev-count">${list.length} published entries · daily from April 20, 2026 · newest first · page ${page + 1} of ${pages}</p>
+    <p class="rd-note" data-testid="dev-count">${list.length} published entries · daily from April 20, 2026, with select dates pending publication · newest first · page ${page + 1} of ${pages}</p>
     <div class="rd-list">${slice.map((e, i) => `<button class="rd-item" data-entry="${esc(e.id)}"><span class="rd-itemnum">${String(page * per + i + 1).padStart(2, '0')}</span><span class="rd-itemmain"><b>${esc(e.title)}</b><span>${esc(e.date)} · ${esc(e.reference)} · ${esc(e.readTime || '2 min read')}</span></span></button>`).join('')}</div>
     <div class="rd-bar">
       <button class="rd-btn" data-pg="-1" ${page === 0 ? 'disabled' : ''}>← Newer</button>
@@ -2031,7 +2031,7 @@ async function fillRdAi(root) {
     if (!e || !box.isConnected) return;
     box.innerHTML = `<section class="ai-shelf" aria-label="Read AI Insights">
       <div class="ai-shelf-head"><span class="ai-shelf-title">✦ FaithGuide · Read AI Insights</span><span class="ai-tag">Powered by AI</span></div>
-      <p>Today's word is <b>${esc(e.title)}</b> — <b>${esc(e.reference)} (KJV)</b>. It stands in a daily archive of <b>${entries.filter((x) => x.date <= iso).length} entries</b>, published day by day since April 20, 2026 — one verse, one thought, one way to carry it forward.</p>
+      <p>Today's word is <b>${esc(e.title)}</b> — <b>${esc(e.reference)} (KJV)</b>. It stands in a daily archive of <b>${entries.filter((x) => x.date <= iso).length} entries</b>, published since April 20, 2026 (select dates pending publication) — one verse, one thought, one way to carry it forward.</p>
       <div class="ai-doors"><button type="button" data-rdgo="word">Read today's word ↗</button><button type="button" data-rdgo="devotionals">The devotional archive ↗</button></div>
     </section>`;
     box.querySelectorAll('[data-rdgo]').forEach((b) => b.addEventListener('click', () => {
@@ -2046,6 +2046,7 @@ export function render(root) {
   /* #/read/word lands on the Today's Word page itself (Home's Today's
      Word button points here) — not the generic desk face, whose reader
      defaults to Psalms 23 / the saved position. */
-  if (location.hash.startsWith('#/read/word')) showWord(root);
+  if (location.hash.startsWith('#/read/devotionals')) showDevotionals(root);
+  else if (location.hash.startsWith('#/read/word')) showWord(root);
   else showFace(root);
 }

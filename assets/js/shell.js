@@ -2321,6 +2321,7 @@ async function navigate(name) {
      pages; routeFromHash keeps only the first segment) -> records. */
   if (name === 'listen') name = 'records';
   if (name === 'account') { /* the account desk IS Settings — the guessed #/account URL rendered a blank main area; land on the real page */ history.replaceState(null, '', '#/settings'); name = 'settings'; }
+  if (name === 'devotionals') { /* the legacy devotionals URL silently fell back to Home (daily review 2026-12-28) — land on the real Daily Fuel archive */ history.replaceState(null, '', '#/read/devotionals'); name = 'read'; }
   if (name === 'watch') { /* retired door — every old link lands on the house Films section */ const rest = window.location.hash.slice('#/watch'.length); history.replaceState(null, '', '#/films' + (rest && rest.startsWith('/') ? rest : '')); name = 'films'; } if (![...HUB_ORDER, 'home', 'people', 'pastor', 'signin', 'join', 'records', 'settings', 'privacy', 'moderation'].includes(name)) name = 'home';
   /* CLERK LOOP CURE (2026-12-24): Clerk's sign-in URL builder deposits
      redirect_url=<the entire current href> inside the fragment, where no
