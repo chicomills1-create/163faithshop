@@ -2378,7 +2378,15 @@ async function navigate(name) {
 
 function routeFromHash() {
   const m = window.location.hash.match(/^#\/([a-z]+)/);
-  return m ? m[1] : 'home';
+  if (m) return m[1];
+  /* PATH-PIN CURE (2026-12-27): Clerk's component lives on its
+     sign-in PATH — with the path pin it full-navigates the browser
+     to /signin (resp. /join) and paints only there. The rewrite
+     rules serve this same shell at those paths, so when the URL
+     carries the account route in its path instead of its fragment,
+     the pathname IS the route. */
+  const p = window.location.pathname.match(/^\/(signin|join)\/?$/);
+  return p ? p[1] : 'home';
 }
 window.addEventListener('hashchange', () => navigate(routeFromHash()));
 /* A bfcache restore revives the DOM exactly as it was frozen, which can
@@ -2760,7 +2768,7 @@ const Auth = {
     const stop = () => { if (typeof clearInterval === 'function') clearInterval(timer); };
     const tick = () => {
       if (!node.isConnected || (node._siSeq || 0) !== seq) { stop(); return; }
-      if (!/^\/(signin|join)(\/|$)/.test(location.hash.replace(/^#/, ''))) { stop(); return; }
+      if (!(routeFromHash() === 'signin' || routeFromHash() === 'join')) { stop(); return; }
       if (this.signedIn()) { stop(); return; }
       const hidden = (typeof document !== 'undefined')
         && (document.hidden === true || document.visibilityState === 'hidden');
@@ -2778,7 +2786,7 @@ const Auth = {
            window; a usable form stands it down silently. */
         this._mountPage(node, kind);
         if (!node.isConnected || (node._siSeq || 0) !== seq) return;
-        if (!/^\/(signin|join)(\/|$)/.test(location.hash.replace(/^#/, ''))) return;
+        if (!(routeFromHash() === 'signin' || routeFromHash() === 'join')) return;
         if (this.signedIn()) return;
         this._armMountWatchdog(node, kind, seq, true);
         return;
@@ -2931,7 +2939,7 @@ const Auth = {
         if (!window.Clerk) throw new Error('Clerk core did not arrive');
         if (!window.__internal_ClerkUICtor) throw new Error('Clerk UI did not arrive');
         if (typeof window.Clerk.load === 'function' && !window.Clerk.loaded) {
-          await window.Clerk.load({ publishableKey: this.PK, ui: { ClerkUI: window.__internal_ClerkUICtor }, signInUrl: 'https://www.163faith.com/#/signin', signUpUrl: 'https://www.163faith.com/#/join' });
+          await window.Clerk.load({ publishableKey: this.PK, ui: { ClerkUI: window.__internal_ClerkUICtor }, signInUrl: 'https://www.163faith.com/signin', signUpUrl: 'https://www.163faith.com/join' });
         }
         this.state = 'ready';
         this._loading = false;

@@ -93,7 +93,7 @@ function goReturn() {
 
 export function render(root, ctx) {
   const isCurrent = ctx && typeof ctx.isCurrent === 'function' ? ctx.isCurrent : () => true;
-  const mode = /^#\/join/.test(location.hash) ? 'join' : 'signin';
+  const mode = (/^#\/join/.test(location.hash) || /^\/join\/?$/.test(location.pathname)) ? 'join' : 'signin';
   const A = window.FaithAuth;
 
   if (authListener) { window.removeEventListener('faithauth', authListener); authListener = null; }
