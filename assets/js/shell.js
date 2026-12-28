@@ -823,8 +823,16 @@ const Player = {
     if (track.video && this.videoEl) {
       this.queue = []; this.qIndex = -1;
       this._loadVideo(track);
-      /* KAIRO-PARITY (2026-12-26): no auto-open — the film waits
-         in Now Showing; the mini player runs the song. */
+      /* PREMIERE OPEN CURE (founder defect, 2026-12-27): a single-play
+         VIDEO door is a WATCH tap — the premiere disc, WATCH PREMIERE,
+         an album's film disc. Kairo-parity's no-auto-open rule (below,
+         audio branch) governs SONGS, which run in the mini player; a
+         film loaded into the still-closed Now Playing page played
+         where nobody could see it, and the tap read as dead — the
+         founder's own report on the Gideon Vale premiere. Open the
+         house theater so the film is on screen. Queued video tracks
+         (playAt) keep the parity behavior untouched. */
+      this.openNowPlaying();
       return;
     }
     if (this.yt && this.ytReady) this.yt.stopVideo();
