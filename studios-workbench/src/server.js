@@ -15,6 +15,9 @@ import { Store } from './lib/store.js';
 import { ingestTake, sha256File, sha256Buffer } from './lib/contract.js';
 import { designateKeeper, rejectTake, vetoTake, currentKeeper } from './lib/keeper.js';
 import { compileJobs, compileBatch, renderBriefMarkdown } from './lib/compiler.js';
+import { DossierRegistry, CompositionRegistry } from './lib/dossiers.js';
+import { compileInput } from './lib/input-compiler.js';
+import { preflightReport } from './lib/preflight.js';
 import { FAILURE_VOCAB } from './lib/vocab.js';
 import { Transport } from './lib/transport.js';
 import { randomUUID } from 'node:crypto';
@@ -27,6 +30,11 @@ const PORT = Number(process.env.PORT || process.env.WORKBENCH_PORT || 4310);
 const TOKEN = process.env.WORKBENCH_TOKEN || '';
 const store = new Store(join(WB, 'data', 'store.json'));
 if (!existsSync(join(WB, 'data', 'store.json'))) store.save();
+// Slice 2 registries (input compiler + preflight): dossiers and
+// compositions of record, loaded from their own data files — the
+// store's seeded state is never touched by the Slice 2 lane.
+const dossierRegistry = DossierRegistry.load(WB);
+const compositionRegistry = CompositionRegistry.load(WB);
 const transport = new Transport(store.data.transport);
 store.data.transport = transport.state;
 const OUTBOX = join(WB, 'outbox');
@@ -210,6 +218,31 @@ const server = createServer(async (req, res) => {
       const label = url.searchParams.get('label') || '';
       const list = store.data.artists.filter((a) => (!q || a.name.toLowerCase().includes(q) || a.slug.includes(q)) && (!label || a.label === label));
       return json(res, 200, { artists: list.slice(0, 600), total: list.length });
+    }
+    if (p === '/api/dossiers' && req.method === 'GET') {
+      return json(res, 200, { dossiers: dossierRegistry.list(), compositions: compositionRegistry.list() });
+    }
+    if (p === '/api/input/compile' && req.method === 'POST') {
+      // Slice 2: dossier + composition → engine payload. Compile ONLY —
+      // this route queues nothing and fires nothing; production stays
+      // frozen until EARS qualifies and firing is separately authorized.
+      const { brief_id, engine = 'ace-step', seed = null, reference_audio = null } = await bodyJson(req);
+      const track = store.data.tracks.find((x) => x.brief_id === brief_id);
+      if (!track) return json(res, 404, { error: `unknown brief_id: ${brief_id}` });
+      const composition = compositionRegistry.get(brief_id);
+      if (!composition) return json(res, 404, { error: `no composition of record for ${brief_id}`, code: 'COMPOSITION_MISSING' });
+      const dossier = dossierRegistry.get(track.artist_slug);
+      const payload = compileInput({ dossier, composition, engine, seed, reference_audio });
+      store.event('input_compiled', { brief_id, engine, payload_id: payload.payload_id, input_hash: payload.input_hash });
+      store.save();
+      return json(res, 201, { payload });
+    }
+    if (p === '/api/input/preflight' && req.method === 'POST') {
+      // The preflight report is the gate's product: 200 with the full
+      // report; `blocked` carries the verdict (a report is not an error).
+      const { payload, render = null } = await bodyJson(req);
+      const report = preflightReport({ payload, registry: { artists: store.data.artists }, render });
+      return json(res, 200, { report });
     }
     if (p === '/api/jobs/preview' && req.method === 'POST') {
       const brief = await bodyJson(req);

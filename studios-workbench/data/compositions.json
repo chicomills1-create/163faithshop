@@ -1,0 +1,304 @@
+{
+ "schema": "faith-studios/compositions@1",
+ "law": "Compositions of record for the input compiler, parsed from the pilot briefs: authored lyrics WITH their annotations and (repeat) markers intact, plus the arrangement section map. Expanding repeats is the compiler’s job.",
+ "generated_by": "scripts/seed-dossiers.mjs",
+ "compositions": [
+  {
+   "brief_id": "KS-PILOT-10",
+   "title": "Oil and Wine",
+   "artist": "Miriam Shiloh",
+   "artist_slug": "miriam-shiloh",
+   "label": "16:3 Faith Records",
+   "genre_class": "faith worship/gospel",
+   "key": "C major",
+   "bpm": 72,
+   "time_signature": "4/4",
+   "declared_target_s": 260,
+   "guest_artist": null,
+   "lyrics_version": "v1",
+   "instrumental": false,
+   "lyrics": "[Verse 1]\nYou found me in the valley where the rivers don't run,\nWith my hands empty and my songs undone.\nYou didn't wait for me to climb to where You are —\nYou came down with oil and wine for a heart still scarred.\n\n[Pre-Chorus]\nSo let the healing take its time,\nYour mercy pours like oil and wine…\n\n[Chorus]\nPour the oil, pour the wine,\nOver every wound of mine.\nWhat the roadside left behind,\nHeaven carried, Heaven binds.\nI was broken by the way —\nLove refused to walk away.\nPour the oil, pour the wine,\nI am Yours and You are mine.\n\n[Verse 2]\nThere's a table in the story where the stranger becomes guest,\nWhere the ones who passed me by are not the ones who blessed.\nYou paid what I could never pay, stayed longer than the pain —\nNow the road that almost ended me is where I sing again.\n\n[Pre-Chorus] (repeat)\n[Chorus] (repeat)\n\n[Bridge — choir swells under a simple refrain]\nGoodness is pursuing me, mercy never late —\nLove has never once arrived a moment past its date.\n(Refrain, choir) Pour it, pour it, pour it over me…\n\n[Final Chorus] (repeat, full choir)\n[Outro — voice and piano alone] I am Yours… and You are mine.",
+   "sections": [
+    {
+     "name": "Verse 1",
+     "bars": 8,
+     "vocalist": "Miriam Shiloh",
+     "notes": "Piano only, then soft strings",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Pre-chorus",
+     "bars": 4,
+     "vocalist": "Miriam Shiloh",
+     "notes": "Build",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Chorus",
+     "bars": 8,
+     "vocalist": "Miriam Shiloh",
+     "notes": "Full worship arrangement",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Verse 2",
+     "bars": 8,
+     "vocalist": "Miriam Shiloh",
+     "notes": "Strings full",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Pre-chorus",
+     "bars": 4,
+     "vocalist": "Miriam Shiloh",
+     "notes": "—",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Chorus",
+     "bars": 8,
+     "vocalist": "Miriam Shiloh",
+     "notes": "—",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Bridge",
+     "bars": 8,
+     "vocalist": "Miriam Shiloh + choir stack",
+     "notes": "Choir = harmony stem job",
+     "mode": "choir swells under a simple refrain"
+    },
+    {
+     "name": "Final chorus",
+     "bars": 8,
+     "vocalist": "Miriam Shiloh + choir stack",
+     "notes": "Full",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Outro",
+     "bars": 4,
+     "vocalist": "Miriam Shiloh",
+     "notes": "Piano alone",
+     "mode": "voice and piano alone"
+    }
+   ],
+   "source": "pilot/briefs/brief-10.md",
+   "style_tags": "worship ballad, piano and strings, female worship vocal, choir swells"
+  },
+  {
+   "brief_id": "KS-PILOT-11",
+   "title": "Heaven Has a Harmony",
+   "artist": "Of The Heavens",
+   "artist_slug": "of-the-heavens",
+   "label": "16:3 Faith Records",
+   "genre_class": "faith worship/gospel",
+   "key": "G major",
+   "bpm": 76,
+   "time_signature": "4/4",
+   "declared_target_s": 255,
+   "guest_artist": "Micah Sterling",
+   "lyrics_version": "v1",
+   "instrumental": false,
+   "lyrics": "[Verse 1 — Of The Heavens, duo in harmony]\nWe were singing in the kitchen when the evening turned to gold,\nTwo small voices and a promise that the heavens hold.\nEvery note our mother hummed found a home in harmony —\nWhat began around the table now belongs to eternity.\n\n[Chorus — Of The Heavens, full duo]\nHeaven has a harmony, and it's calling us by name,\nEvery voice that ever worshipped sings a part of the same refrain.\nWhen the sisters lift the melody and the heavens bend to hear —\nHeaven has a harmony, and the King is drawing near.\n\n[Verse 2 — Micah Sterling, SUNG guest]\nI was singing in the valley where the answers wouldn't come,\nWith a guitar full of questions and a heart half-numb.\nThen I heard the sound of sisters like a river through the stone —\nAnd I knew the song of heaven had a part to call my own.\n\n[Chorus — all voices, duo lead, Micah answering the line-ends]\n\n[Bridge — planned counter-lines, on the bar map]\n(Duo) We will sing what the angels sing —\n(Micah) Let my voice be an offering.\n(Duo) Every daughter, every son —\n(Micah) 'Til the many sound as one.\n(All) 'Til the many sound as one.\n\n[Final Chorus — all voices, choir stack under]\n[Outro — duo alone, first two lines of verse 1 reprised softly]",
+   "sections": [
+    {
+     "name": "Verse 1",
+     "bars": 8,
+     "vocalist": "Of The Heavens",
+     "notes": "lead_vocal (duo profile)",
+     "mode": "Of The Heavens, duo in harmony"
+    },
+    {
+     "name": "Chorus",
+     "bars": 8,
+     "vocalist": "Of The Heavens",
+     "notes": "lead_vocal",
+     "mode": "Of The Heavens, full duo"
+    },
+    {
+     "name": "Verse 2",
+     "bars": 8,
+     "vocalist": "Micah Sterling",
+     "notes": "guest_vocal",
+     "mode": "Micah Sterling, SUNG guest"
+    },
+    {
+     "name": "Chorus",
+     "bars": 8,
+     "vocalist": "All",
+     "notes": "lead_vocal + guest_vocal",
+     "mode": "Of The Heavens, full duo"
+    },
+    {
+     "name": "Bridge",
+     "bars": 8,
+     "vocalist": "Counter-lines, both",
+     "notes": "lead_vocal + guest_vocal",
+     "mode": "planned counter-lines, on the bar map"
+    },
+    {
+     "name": "Final chorus",
+     "bars": 8,
+     "vocalist": "All + choir stack",
+     "notes": "lead_vocal + guest_vocal + harmony",
+     "mode": "Of The Heavens, full duo"
+    },
+    {
+     "name": "Outro",
+     "bars": 4,
+     "vocalist": "Of The Heavens",
+     "notes": "lead_vocal",
+     "mode": "duo alone, first two lines of verse 1 reprised softly"
+    }
+   ],
+   "source": "pilot/briefs/brief-11.md",
+   "style_tags": "worship duet, sister harmonies, male guest vocal, piano, strings, choir"
+  },
+  {
+   "brief_id": "KS-PILOT-12",
+   "title": "Armor Check",
+   "artist": "Gideon Vale",
+   "artist_slug": "gideon-vale",
+   "label": "16:3 Faith Records",
+   "genre_class": "faith worship/gospel (faith rap)",
+   "key": "E minor",
+   "bpm": 90,
+   "time_signature": "4/4",
+   "declared_target_s": 210,
+   "guest_artist": null,
+   "lyrics_version": "v1",
+   "instrumental": false,
+   "lyrics": "[Intro — spoken]\nBefore I step out the door — armor check.\n\n[Verse 1]\nBoots laced with peace when the pavement's at war,\nBelt of the truth and I tighten it more.\nBreastplate sitting where the arrows aim first —\nI've been hit where it counts and I never dispersed.\nShield up in faith when the fire gets verbal,\nHelmet on straight, keep my mind on the eternal.\nSword in my hand is the Word that I speak —\nI don't swing it in anger, I swing it in peace.\n\n[Hook — congregational, shouted in unison]\nArmor check! (Helmet on, heart right)\nArmor check! (Shield up, stand tight)\nFrom the morning 'til the dead of night —\nI don't leave home without the light.\nArmor check! (Boots laced, belt true)\nArmor check! (Every piece renewed)\nHead to toe, I'm covered through —\nArmor check, how 'bout you?\n\n[Verse 2]\nI've seen giants fall to a shepherd with a sling,\nSeen a valley full of bones learn how to sing.\nI don't fear the report of the ten who came scared —\nI'm the one with the cluster, saying grace is prepared.\nMarch through the furnace like the fourth man's near,\nMarch through the lion's den, Daniel was here.\nMy uniform's mercy, my orders are love —\nI enlist every morning with the Captain above.\n\n[Hook] (repeat)\n\n[Bridge — half-time, spoken cadence]\nPiece by piece, I put it on in prayer —\nNot 'cause I'm fearless, but 'cause I'm prepared.\n\n[Final Hook] (repeat, full unison)\n[Outro — spoken] Armor check. Complete.",
+   "sections": [
+    {
+     "name": "Intro",
+     "bars": 2,
+     "vocalist": "Gideon Vale",
+     "notes": "Snare roll",
+     "mode": "spoken"
+    },
+    {
+     "name": "Verse 1",
+     "bars": 16,
+     "vocalist": "Gideon Vale",
+     "notes": "Marching kit",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Hook",
+     "bars": 8,
+     "vocalist": "Gideon Vale + unison layer",
+     "notes": "Brass stabs",
+     "mode": "congregational, shouted in unison"
+    },
+    {
+     "name": "Verse 2",
+     "bars": 16,
+     "vocalist": "Gideon Vale",
+     "notes": "As verse 1",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Hook",
+     "bars": 8,
+     "vocalist": "Gideon Vale + unison layer",
+     "notes": "—",
+     "mode": "congregational, shouted in unison"
+    },
+    {
+     "name": "Bridge",
+     "bars": 4,
+     "vocalist": "Gideon Vale",
+     "notes": "Half-time",
+     "mode": "half-time, spoken cadence"
+    },
+    {
+     "name": "Final hook",
+     "bars": 8,
+     "vocalist": "Gideon Vale + unison layer",
+     "notes": "Full",
+     "mode": "congregational, shouted in unison"
+    },
+    {
+     "name": "Outro",
+     "bars": 2,
+     "vocalist": "Gideon Vale",
+     "notes": "Single snare hit",
+     "mode": "spoken"
+    }
+   ],
+   "source": "pilot/briefs/brief-12.md",
+   "style_tags": "faith rap, CHH, marching drums, male rap vocal, congregational hook"
+  },
+  {
+   "brief_id": "KS-PILOT-15",
+   "title": "Mason Jar Sky",
+   "artist": "June Abernathy",
+   "artist_slug": "june-abernathy",
+   "label": "16:3 Faith Records",
+   "genre_class": "country/folk",
+   "key": "D major",
+   "bpm": 88,
+   "time_signature": "4/4",
+   "declared_target_s": 215,
+   "guest_artist": null,
+   "lyrics_version": "v1",
+   "instrumental": false,
+   "lyrics": "[Verse 1]\nWe caught the lightning in a mason jar,\nMe and my brother 'neath a sky full of stars.\nGrandpa said, \"Children, that's a lantern from God —\nProof that the smallest light is stronger than the fog.\"\nWe set it on the porch rail and we watched it glow,\nLearning how to hold wonder and how to let it go.\n\n[Chorus]\nMason jar sky, shine on me,\nTeach my heart what it's meant to be.\nIf I can carry just a spark of the light I saw —\nI'll be a lantern in the dark for the ones who call.\nMason jar sky, wide and free,\nAll of Heaven's glory in the little things.\n\n[Verse 2]\nNow I'm the one on the porch with the jar in hand,\nAnd my daughter's asking questions I can barely stand.\n\"Does God still do the wonders that He did back when?\"\nI open up the lid and watch her catch them again.\nFaith ain't always thunder, faith ain't always flame —\nSometimes it's a firefly whispering your name.\n\n[Chorus] (repeat)\n\n[Bridge — acoustic break]\nTell the children where the light comes from,\nTell them every jar can hold a sun…\n\n[Final Chorus] (repeat)\n[Outro — single guitar, voice soft] Mason jar sky… shine on me.",
+   "sections": [
+    {
+     "name": "Verse 1",
+     "bars": 8,
+     "vocalist": "June Abernathy",
+     "notes": "Guitar + mandolin",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Chorus",
+     "bars": 8,
+     "vocalist": "June Abernathy",
+     "notes": "Fiddle enters",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Verse 2",
+     "bars": 8,
+     "vocalist": "June Abernathy",
+     "notes": "Cajon joins",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Chorus",
+     "bars": 8,
+     "vocalist": "June Abernathy",
+     "notes": "Full folk arrangement",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Bridge",
+     "bars": 4,
+     "vocalist": "June Abernathy",
+     "notes": "Guitar alone",
+     "mode": "acoustic break"
+    },
+    {
+     "name": "Final chorus",
+     "bars": 8,
+     "vocalist": "June Abernathy",
+     "notes": "Full",
+     "mode": "as briefed"
+    },
+    {
+     "name": "Outro",
+     "bars": 4,
+     "vocalist": "June Abernathy",
+     "notes": "Guitar tail",
+     "mode": "single guitar, voice soft"
+    }
+   ],
+   "source": "pilot/briefs/brief-15.md",
+   "style_tags": "country folk, acoustic guitar, female vocal, small-town faith warmth"
+  }
+ ]
+}
