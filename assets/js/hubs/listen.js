@@ -104,6 +104,15 @@ const STYLE = `<style>
 /* marquee */
 .lsn-marquee{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #493522;border-bottom:1px solid #493522;padding:15px 0;margin-top:26px;color:#d4ba79;font-size:10px;letter-spacing:1.6px;font-weight:900}
 .lsn-marquee .sep{color:#e93d38}
+.lsn-studio{display:grid;grid-template-columns:.85fr 1.15fr;border:1px solid #4a3a20;border-radius:14px;overflow:hidden;margin-top:26px;background:#0d0b06;text-decoration:none}
+.lsn-studio img{width:100%;height:100%;min-height:230px;object-fit:cover;object-position:center 26%;display:block}
+.lsn-studio .sb{padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.lsn-studio .k{color:var(--gold);font-size:10px;letter-spacing:.3em;font-weight:900;text-transform:uppercase}
+.lsn-studio .t{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,4.6vw,34px);line-height:1.08;color:#fff8ea}
+.lsn-studio .t em{color:var(--gold)}
+.lsn-studio .d{color:#a89f8d;font-size:14.5px;line-height:1.55;max-width:520px}
+.lsn-studio .go{color:var(--gold);font-size:11px;letter-spacing:1.1px;font-weight:900;text-transform:uppercase}
+@media(max-width:760px){.lsn-studio{grid-template-columns:1fr}.lsn-studio img{min-height:0;height:210px}}
 /* feature */
 .lsn-feature{display:grid;grid-template-columns:1.12fr .88fr;gap:15px}
 /* SIDE A 390px CURE (2026-11-28): a rotation row's nowrap track title sets
@@ -879,6 +888,11 @@ export function render(root, { player }) {
         </div>
       </section>
       <div class="lsn-marquee" aria-hidden="true"><span>✦ &nbsp; GOSPEL IN THE SPEAKERS</span><span class="sep">///</span><span>CHURCH IN THE STREETS</span><span class="sep">///</span><span>NO PERFECT PEOPLE REQUIRED</span><span>✦</span></div>
+
+      <a class="lsn-studio reveal" href="/studio">
+        <img loading="lazy" src="https://storage.googleapis.com/faith-films/assets/img/studio/control-room.webp" alt="Inside the Control Room at 16:3 Faith Studios">
+        <span class="sb"><span class="k">16:3 Faith Studios</span><span class="t">Step inside the <em>Sound Rooms.</em></span><span class="d">Five rooms where this music gets made — the Control Room, the Vocal Booth, the Production Floor, the Celebrity Room and the Listening Room.</span><span class="go">Take the tour →</span></span>
+      </a>
 
       <section class="lsn-sec" aria-labelledby="lsn-first-head">
         <div class="lsn-sechead"><div><span class="lsn-eyebrow">01 / Now Spinning</span><h2 id="lsn-first-head">The first <em>listen.</em></h2><p>Put something on while you find your way around.</p></div><span class="lsn-side">Real albums · real covers · full songs</span></div>
