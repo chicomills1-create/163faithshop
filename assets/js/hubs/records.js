@@ -25961,6 +25961,16 @@ const CSS = `
 .rec-chant-track span{font-family:var(--loud);text-transform:uppercase;font-size:clamp(30px,6.4vw,46px);color:var(--bone);padding-right:20px}
 .rec-chant-track i{color:var(--gold);font-style:normal}
 @keyframes rec-marquee{to{transform:translateX(-50%)}}
+/* --- Studios banner (ported from listen.js .lsn-studio): the /studio door on the Records hub home --- */
+.lsn-studio{display:grid;grid-template-columns:.85fr 1.15fr;border:1px solid #4a3a20;border-radius:14px;overflow:hidden;margin-top:26px;background:#0d0b06;text-decoration:none}
+.lsn-studio img{width:100%;height:100%;min-height:230px;object-fit:cover;object-position:center 26%;display:block}
+.lsn-studio .sb{padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.lsn-studio .k{color:var(--gold);font-size:10px;letter-spacing:.3em;font-weight:900;text-transform:uppercase}
+.lsn-studio .t{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,4.6vw,34px);line-height:1.08;color:#fff8ea}
+.lsn-studio .t em{color:var(--gold)}
+.lsn-studio .d{color:#a89f8d;font-size:14.5px;line-height:1.55;max-width:520px}
+.lsn-studio .go{color:var(--gold);font-size:11px;letter-spacing:1.1px;font-weight:900;text-transform:uppercase}
+@media(max-width:760px){.lsn-studio{grid-template-columns:1fr}.lsn-studio img{min-height:0;height:210px}}
 .rec-foot{margin:26px 0 10px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;color:var(--mute);font-size:12.5px;letter-spacing:.06em}
 .rec-foot .lab{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
 .rec-note{margin-top:30px;color:var(--mute);font-size:14.5px;line-height:1.6}
@@ -26855,6 +26865,19 @@ function wireInterior(root, player) {
    catalog's first playable release; MEET THE ARTISTS rides the
    existing [data-scrollto] wiring. No new play wiring, no engine
    change. */
+/* STUDIOS BANNER — the door to /studio ("16:3 Faith Studios" + the
+   five rooms), ported whole from listen.js (markup + .lsn-studio CSS)
+   and re-homed on this hub: since the founder's 2026-12-11 label-only
+   transition, #/listen lands here and listen.js never loads, so the
+   banner lives on the Records hub home — below the hero/premiere
+   block, before the roster wall. */
+function studioBannerHtml() {
+  return `<a class="lsn-studio reveal" href="/studio">
+        <img loading="lazy" src="https://storage.googleapis.com/faith-films/assets/img/studio/control-room.webp" alt="Inside the Control Room at 16:3 Faith Studios">
+        <span class="sb"><span class="k">16:3 Faith Studios</span><span class="t">Step inside the <em>Sound Rooms.</em></span><span class="d">Five rooms where this music gets made \u2014 the Control Room, the Vocal Booth, the Production Floor, the Celebrity Room and the Listening Room.</span><span class="go">Take the tour \u2192</span></span>
+      </a>`;
+}
+
 function heroHtml() {
   const lead = RELEASES.find((r) => r.state === 'playable' && r.src);
   const counts = hugeCounters();
@@ -32919,6 +32942,7 @@ async function renderHub(root, { player } = {}) {
     </nav>
     ${heroHtml()}
     ${premiereHtml()}
+    ${studioBannerHtml()}
     ${starDividerHtml()}
     ${founderBlockHtml()}
     ${starDividerHtml()}
