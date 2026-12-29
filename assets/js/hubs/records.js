@@ -25979,6 +25979,7 @@ const CSS = `
 .rec-ap-cat{margin:20px 0 0}
 .rec-ap-name{font-family:var(--loud);font-size:clamp(38px,9vw,64px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin:10px 0 0;color:var(--bone)}
 .rec-ap-lane{margin:10px 0 0;color:var(--gold-hi);font-size:15px}
+.rec-ap-credit{margin:10px 0 0;color:var(--mute);font-size:13.5px;letter-spacing:.03em}
 .rec-ap-presave{margin:12px 0 0;font-size:13.5px;color:var(--mute)}
 .rec-ap-presave a{color:var(--gold-hi);font-weight:700;letter-spacing:.04em;text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px}
 .rec-ap-presave a:hover{color:var(--gold);border-color:var(--gold)}
@@ -26257,6 +26258,12 @@ video.rec-living-film{position:absolute;top:0;left:0;width:100%;height:150px;obj
 .rec-lib-door .rec-lib-door-go{flex:none;margin-left:auto;color:var(--gold-hi);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 @media(max-width:860px){.rec-lib-page{padding-bottom:calc(var(--bottombar-h,76px) + 84px)}}
 @media(max-width:480px){.rec-lib-door{gap:12px;padding:16px}.rec-lib-door .rec-lib-door-go{display:none}.rec-lib-move{width:44px;min-height:44px}.rec-lib-remove{min-height:44px}.rec-lib-heart{min-height:44px}}
+/* Library rows (parity-walk cure 2026-12-29): the row number never compresses;
+   at phone width a control row wraps — number + title + heart on the first line
+   (the album-row pattern), duration + ▲▼ + Remove on their own line under the
+   title, so the title keeps the flexible space and nothing overlaps. */
+.rec-lib-row .rec-pl-no{flex:none}
+@media(max-width:480px){.rec-lib-ctl{flex-wrap:wrap;row-gap:8px}.rec-lib-ctl .rec-pl-no{order:1}.rec-lib-ctl .rec-pl-main{order:2;flex:1 1 calc(100% - 166px);min-width:0}.rec-lib-ctl .rec-lib-heart{order:3}.rec-lib-ctl .rec-pl-video,.rec-lib-ctl .rec-lib-notyet{order:4}.rec-lib-ctl .rec-pl-dur{order:5;margin-left:36px}.rec-lib-ctl .rec-lib-move{order:6}.rec-lib-ctl .rec-lib-remove{order:7}}
 /* ——— Now Playing heart (shell element, styled here: the records CSS is the one style sheet that knows the library; the shell surgery keeps the button hidden until this module registers its bridge) ——— */
 #np-lib-heart{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;background:none;border:1px solid var(--line,#3a3a3a);border-radius:999px;color:var(--gold,#d4af37);font-size:19px;line-height:1;cursor:pointer;vertical-align:middle}
 #np-lib-heart:hover{border-color:var(--gold,#d4af37)}
@@ -28359,7 +28366,7 @@ function albumPageHtml(album) {
       <div class="rec-ap-art"><img src="${esc(album.cover)}" alt="${esc(album.title)} — the cover" onerror="this.remove()"></div>
       <p class="rec-alb-eyebrow">${esc(album.eyebrow)}</p>
       <h1 class="rec-ap-name">${esc(album.name)}</h1>${album.classification ? `<p class="rec-ap-class">${esc(album.classification)}</p>` : ''}${album.dedicationBlock ? `<div class="rec-ap-dedication">${album.dedicationBlock.map((line) => `<p>${esc(line)}</p>`).join('')}</div>` : ''}${album.billingBlock ? `<div class="rec-ap-billing">${album.billingBlock.map((line) => `<p>${esc(line)}</p>`).join('')}</div>` : ''}
-      <p class="rec-ap-lane">${esc(album.meta)}</p>${stateLine ? `<p class="rec-alb-state">${esc(stateLine)}</p>` : ''}${album.presave ? `<p class="rec-ap-presave"><a href="${esc(album.presave.url)}" target="_blank" rel="noopener noreferrer">Pre-save on your streaming app</a> <span>· Out ${esc(album.presave.release)}</span></p>` : ''}
+      <p class="rec-ap-lane">${esc(album.meta)}</p>${stateLine ? `<p class="rec-alb-state">${esc(stateLine)}</p>` : ''}<p class="rec-ap-credit">Released on 16:3 Faith Records — Founder &amp; Owner Jeremy &quot;Chico&quot; Mills.</p>${album.presave ? `<p class="rec-ap-presave"><a href="${esc(album.presave.url)}" target="_blank" rel="noopener noreferrer">Pre-save on your streaming app</a> <span>· Out ${esc(album.presave.release)}</span></p>` : ''}
       ${first && first.state === 'playable' && first.src ? `<div class="rec-alb-playwrap"><button type="button" class="rec-playbtn rec-alb-playall" data-play-src="${esc(first.src)}" data-play-title="${esc(first.title)}" data-play-sub="${esc(first.artistName)}"${first.video ? ` data-play-video="${esc(first.video)}"` : ''}>\u25b6 ${esc(album.playLabel)}</button></div>` : ''}
     </section>
     ${albumBayHtml(album, 'lead')}
@@ -31592,7 +31599,7 @@ function libRowsHtml(entries, opts) {
     const heart = libHeartHtml(o.key, label);
     if (!rec.playable) {
       return `
-  <div class="rec-pl-row rec-pl-off reveal">
+  <div class="rec-pl-row rec-pl-off rec-lib-row${opts.recent ? '' : ' rec-lib-ctl'} reveal">
     <span class="rec-pl-no">${i + 1}</span>
     <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
     <span class="rec-lib-notyet">Not yet playable</span>
@@ -31604,7 +31611,7 @@ function libRowsHtml(entries, opts) {
     p += 1;
     const moves = opts.recent ? '' : `<button type="button" class="rec-lib-move" data-lib-move="up" data-lib-move-idx="${i}" ${i === 0 ? 'disabled ' : ''}aria-label="Move ${esc(label)} up">\u25b2</button><button type="button" class="rec-lib-move" data-lib-move="down" data-lib-move-idx="${i}" ${i === entries.length - 1 ? 'disabled ' : ''}aria-label="Move ${esc(label)} down">\u25bc</button>`;
     return `
-  <div class="rec-pl-row reveal" role="button" tabindex="0" data-lib-row="${p}" aria-label="Play ${esc(label)}">
+  <div class="rec-pl-row rec-lib-row${opts.recent ? '' : ' rec-lib-ctl'} reveal" role="button" tabindex="0" data-lib-row="${p}" aria-label="Play ${esc(label)}">
     <span class="rec-pl-no">${i + 1}</span>
     <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
     ${rec.video ? `<span class="rec-pl-video" title="This song has a music video">\u25b6 VIDEO</span>` : ''}
