@@ -148,6 +148,14 @@ const Player = {
   _wdEndedGen: -1,       // PLAYTHROUGH CURE (2026-12-21): generation whose track-end the reconcile has already consumed — a late real 'ended' event for the same generation no-ops
   _wdVideoRetriedGen: -1, // PLAYTHROUGH CURE 2 (2026-12-22): generation whose video track already spent its one reload — the next video stall declaration falls back to the track's audio
   _wdResumedGen: -1,      // PLAYTHROUGH CURE 2 (2026-12-22): generation whose healthy paused track already spent its one in-place resume — the next stall declaration takes the error road
+  _wdResumeCount: 0,     // QUEUE CURE (2026-12-28): in-place resumes spent on this generation (budget 3, refilled by fresh progress — a second OS pause mid-song no longer takes the error road)
+  _wdPlayedGen: -1,      // QUEUE CURE (2026-12-28): generation that reached real playback ('playing') — a failure on a generation that never played counts toward the anti-burn hold
+  _wdConsecFails: 0,     // QUEUE CURE (2026-12-28): consecutive queue entries that failed without ever playing
+  _wdNetHold: false,     // QUEUE CURE (2026-12-28): anti-burn hold — the queue waits on the current track instead of skipping through the album while the network is down
+  _wdNetRetryAt: 0,      // QUEUE CURE (2026-12-28): monotonic time of the next anti-burn hold retry
+  _wdBlockedAt: 0,       // QUEUE CURE (2026-12-28): monotonic time the current G8 block began (timed un-park retries)
+  _wdBlockedRetries: 0,  // QUEUE CURE (2026-12-28): timed play() retries spent on the current G8 block
+  _wdGestureArmed: false, // QUEUE CURE (2026-12-28): a one-shot any-gesture resume is armed for a G8 block
   _wdRecoveringGen: -1,  // ADVANCE CURE v2 (G3): generation with a recovery in flight (single-flight lease)
   _wdRecoveryAt: 0,      // ADVANCE CURE v2 (G3): monotonic time the in-flight recovery began
   _wdAttempts: 0,        // ADVANCE CURE v2 (G9): recovery attempts on the current generation
@@ -870,6 +878,8 @@ const Player = {
   playQueue(tracks, index = 0, label = '') {
     if (!tracks || !tracks.length) return;
     this.queue = tracks.slice();
+    this._wdConsecFails = 0;  // QUEUE CURE (2026-12-28): a fresh queue starts with a clean failure streak
+    this._wdNetHold = false;
     this._wdReleasePreload(); // ADVANCE CURE v2 (G6): the queue was replaced — the warmed track belongs to the old queue
     this.queueLabel = label || '';
     this.playAt(index);
@@ -888,6 +898,8 @@ const Player = {
     this._wdLastProgress = performance.now();
     this._wdAttempts = 0;
     this._wdRecoveringGen = -1;
+    this._wdResumeCount = 0;    // QUEUE CURE (2026-12-28): fresh track, fresh in-place resume budget
+    this._wdNetRetryAt = this._wdNow() + 20000; // QUEUE CURE (2026-12-28): a source change always earns a full hold-retry window
     this.seeking = false;       // ADVANCE CURE v2 (G4): seek state never survives a source change
     this._wdSeekSince = 0;
     this._wdWasSeeking = false;
@@ -1244,7 +1256,39 @@ const Player = {
       return;
     }
     /* G1: intent (and the G8 blocked state), not audio.paused. */
-    if (!this._wdIntent || this._wdBlocked) return;
+    if (!this._wdIntent) return;
+    /* QUEUE CURE (2026-12-28) — ANTI-BURN HOLD: while the network
+       is down the queue WAITS on the current track and retries it
+       every 20s, instead of skipping through the whole album
+       (EXP-A rig proof: with the network killed at a track
+       boundary, the pre-cure player burned all 9 remaining tracks
+       in under a second and parked at the ended state). The hold
+       clears the moment any track reaches real playback again. */
+    if (this._wdNetHold) {
+      if (this._wdNow() >= this._wdNetRetryAt) {
+        this._wdNetRetryAt = this._wdNow() + 20000;
+        const ht = this.qIndex >= 0 ? this.queue[this.qIndex] : null;
+        if (ht) ht._retried = false;
+        this._wdLog('net-hold-retry', {});
+        this.playAt(this.qIndex);
+      }
+      return;
+    }
+    if (this._wdBlocked) {
+      /* QUEUE CURE (2026-12-28): a G8 policy block no longer parks
+         the player until the next play decision — retry play()
+         every 30s, up to 3 times (a transient refusal, e.g. an
+         audio-focus grab, heals itself), and a one-shot
+         any-gesture resume is armed in _wdPlayRejected. */
+      if (this._wdNow() - this._wdBlockedAt >= 30000 && this._wdBlockedRetries < 3) {
+        this._wdBlockedRetries++;
+        this._wdBlockedAt = this._wdNow();
+        this._wdLog('blocked-retry', { attempt: this._wdBlockedRetries });
+        const bp = a.play();
+        if (bp && bp.catch) bp.catch((e) => this._wdPlayRejected(e, this._wdGen));
+      }
+      return;
+    }
     const pos = a.currentTime || 0;
     if (this._wdBasePos < 0) { this._wdBasePos = pos; this._wdLastProgress = now; return; }
     if (pos > this._wdBasePos + 0.1) {
@@ -1256,6 +1300,7 @@ const Player = {
       this._wdBasePos = pos;
       this._wdLastProgress = now;
       this._wdProgressGen = this._wdGen;
+      this._wdResumeCount = 0; /* QUEUE CURE (2026-12-28): fresh progress refills the in-place resume budget */
       if (this._wdRecoveringGen === this._wdGen) {
         this._wdRecoveringGen = -1;
         this._wdLog('recovered');
@@ -1300,7 +1345,11 @@ const Player = {
        runs as before. A hang at position 0 or with a starved
        buffer keeps today's reload path untouched. */
     const ra = this.audio;
-    if (ra && ra.paused && !ra.ended && ra.readyState >= 3 && (ra.currentTime || 0) > 0 && this._wdResumedGen !== gen) {
+    /* QUEUE CURE (2026-12-28): the in-place resume budget is 3 per
+       generation (refilled by fresh progress), not one — a second
+       OS pause in the same song no longer restarts or skips it. */
+    if (ra && ra.paused && !ra.ended && ra.readyState >= 3 && (ra.currentTime || 0) > 0 && this._wdResumeCount < 3) {
+      this._wdResumeCount++;
       this._wdResumedGen = gen;
       this._wdLog('resume-first');
       const rp2 = ra.play();
@@ -1322,7 +1371,13 @@ const Player = {
     if (gen !== this._wdGen) return;
     const name = (err && err.name) || 'Error';
     if (name === 'NotAllowedError') {
+      /* QUEUE CURE (2026-12-28): stamp the block ONCE (a retry's own
+         rejection must not reset the un-park budget) and arm the
+         any-gesture resume — the block no longer waits for a tap on
+         the player's own toggle, which a locked screen never gives. */
+      if (!this._wdBlocked) { this._wdBlockedAt = this._wdNow(); this._wdBlockedRetries = 0; }
       this._wdBlocked = true;
+      this._wdArmGestureResume();
       this.setBuffering(false);
       this.setPlayingUI(false);
       const msg = 'Tap play to resume';
@@ -1335,6 +1390,31 @@ const Player = {
     this._wdLog('play-rejected', { rejection: name });
     if (name === 'AbortError') return;
     this.onTrackError();
+  },
+  /* QUEUE CURE (2026-12-28): the G8 gesture resume — the same
+     pattern the cine retry already uses. While a policy block
+     holds the player, the member's next tap ANYWHERE in the app
+     retries the held track; the tap that wakes the phone up for
+     any reason un-parks the album. Armed at most once per block;
+     the retry re-reads the live state before touching the
+     element, so a block that already healed makes it a no-op. */
+  _wdArmGestureResume() {
+    if (this._wdGestureArmed) return;
+    this._wdGestureArmed = true;
+    const resume = () => {
+      this._wdGestureArmed = false;
+      document.removeEventListener('pointerdown', resume, true);
+      document.removeEventListener('touchend', resume, true);
+      document.removeEventListener('keydown', resume, true);
+      if (this._wdBlocked && this._wdIntent && !this.ended && this.engine === 'audio') {
+        this._wdLog('gesture-resume', {});
+        const gp = this.audio.play();
+        if (gp && gp.catch) gp.catch((e) => this._wdPlayRejected(e, this._wdGen));
+      }
+    };
+    document.addEventListener('pointerdown', resume, true);
+    document.addEventListener('touchend', resume, true);
+    document.addEventListener('keydown', resume, true);
   },
   /* G2: returning from suspension (tab visible again, pageshow,
      page-lifecycle resume) — fold any progress made while timers
@@ -1471,11 +1551,46 @@ const Player = {
     const t = this.qIndex >= 0 ? this.queue[this.qIndex] : null;
     if (t && !t._retried && this.engine === 'audio') {
       t._retried = true;
+      /* QUEUE CURE (2026-12-28): a mid-song death keeps its place —
+         capture the position before the reload and restore it when
+         the fresh metadata lands, so the song resumes where it
+         died instead of restarting at 0:00. */
+      const resumePos = this.audio.currentTime || 0;
+      if (resumePos > 3) {
+        const el = this.audio;
+        const restorePos = () => {
+          el.removeEventListener('loadedmetadata', restorePos);
+          try { el.currentTime = resumePos; } catch (e) { /* best effort — a refused seek never blocks the reload */ }
+        };
+        el.addEventListener('loadedmetadata', restorePos);
+      }
       this.audio.load();
       const rp = this.audio.play();
       const rpGen = this._wdGen; // ADVANCE CURE v2 (G3): the reload's rejection is judged against this generation
       if (rp && rp.catch) rp.catch((e) => this._wdPlayRejected(e, rpGen));
       return;
+    }
+    /* QUEUE CURE (2026-12-28) — ANTI-BURN GATE: this failure spent
+       the track's one reload. If the track never reached playback
+       at all, the failure is network-class far more often than a
+       bad file. Three never-played failures in a row — or any one
+       while the browser reports offline — means the NETWORK is
+       down, not the album: hold on this track and let the
+       watchdog retry it (see _wdTick), rather than skipping
+       through the remaining queue into the ended state. A track
+       that DID play and then died keeps the announced skip. */
+    if (this.engine === 'audio' && t && this._wdPlayedGen !== this._wdGen) {
+      this._wdConsecFails++;
+      if (this._wdConsecFails >= 3 || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+        this._wdNetHold = true;
+        this._wdNetRetryAt = this._wdNow() + 20000;
+        this._wdLog('net-hold', { fails: this._wdConsecFails });
+        const holdMsg = 'Connection lost \u2014 holding your place. Playback resumes when the network returns.';
+        this.subEl.textContent = holdMsg;
+        this.stageSubEl.textContent = holdMsg;
+        this.npSubEl.textContent = holdMsg;
+        return;
+      }
     }
     if (this.qIndex + 1 < this.queue.length) {
       const bad = this.current.title || 'That track';
@@ -1719,6 +1834,13 @@ window.addEventListener('pageshow', () => Player._wdRevalidate());
 document.addEventListener('resume', () => Player._wdRevalidate());
 Player.audio.addEventListener('waiting', () => Player.setBuffering(true));
 Player.audio.addEventListener('playing', () => Player.setBuffering(false));
+/* QUEUE CURE (2026-12-28): real playback reached — the never-played
+   failure streak and any anti-burn hold clear; the album is alive. */
+Player.audio.addEventListener('playing', () => {
+  Player._wdPlayedGen = Player._wdGen;
+  Player._wdConsecFails = 0;
+  if (Player._wdNetHold) { Player._wdNetHold = false; Player._wdLog('net-hold-clear', {}); }
+});
 Player.audio.addEventListener('canplay', () => Player.setBuffering(false));
 /* The video engine's element carries the same transport wiring as the
    <audio> element — one face, three engines. */
@@ -1743,6 +1865,14 @@ if (Player.videoEl) {
   Player.videoEl.addEventListener('waiting', () => Player._wdTick());
   Player.videoEl.addEventListener('waiting', () => Player.setBuffering(true));
   Player.videoEl.addEventListener('playing', () => Player.setBuffering(false));
+  /* QUEUE CURE (2026-12-28): the same hold-clear as the audio
+     element's listener — a queue entry retried as video after an
+     audio-side hold must not leave the hold flag stale. */
+  Player.videoEl.addEventListener('playing', () => {
+    Player._wdPlayedGen = Player._wdGen;
+    Player._wdConsecFails = 0;
+    if (Player._wdNetHold) { Player._wdNetHold = false; Player._wdLog('net-hold-clear', {}); }
+  });
   Player.videoEl.addEventListener('canplay', () => Player.setBuffering(false));
 }
 $('btn-play').addEventListener('click', () => Player.toggle());
