@@ -155,6 +155,9 @@ const Player = {
   _wdNetRetryAt: 0,      // QUEUE CURE (2026-12-28): monotonic time of the next anti-burn hold retry
   _wdBlockedAt: 0,       // QUEUE CURE (2026-12-28): monotonic time the current G8 block began (timed un-park retries)
   _wdBlockedRetries: 0,  // QUEUE CURE (2026-12-28): timed play() retries spent on the current G8 block
+  _wdDiedStreak: 0,      // REPEAT CURE (2026-12-29): consecutive tracks that played, then died before meaningful progress — the played-track half of the anti-burn gate (the never-played half is _wdConsecFails)
+  _wdPlayStartPos: 0,    // REPEAT CURE (2026-12-29): playback position when the current track (re)started — the played-then-died streak judges progress from here
+  _wdSkipTimes: [],      // REPEAT CURE (2026-12-29): monotonic times of recent error-funnel skips — the march fuse (>3 skips inside 10s engages the hold)
   _wdGestureArmed: false, // QUEUE CURE (2026-12-28): a one-shot any-gesture resume is armed for a G8 block
   _wdRecoveringGen: -1,  // ADVANCE CURE v2 (G3): generation with a recovery in flight (single-flight lease)
   _wdRecoveryAt: 0,      // ADVANCE CURE v2 (G3): monotonic time the in-flight recovery began
@@ -899,6 +902,8 @@ const Player = {
     this._wdAttempts = 0;
     this._wdRecoveringGen = -1;
     this._wdResumeCount = 0;    // QUEUE CURE (2026-12-28): fresh track, fresh in-place resume budget
+    this._wdPlayStartPos = 0;   // REPEAT CURE (2026-12-29): a fresh track's played-then-died progress is judged from position 0
+    this._wdBlockedRetries = 0; // REPEAT CURE (2026-12-29): a fresh play decision starts a fresh un-park episode — a stale spent budget must not mute the new track's retries
     this._wdNetRetryAt = this._wdNow() + 20000; // QUEUE CURE (2026-12-28): a source change always earns a full hold-retry window
     this.seeking = false;       // ADVANCE CURE v2 (G4): seek state never survives a source change
     this._wdSeekSince = 0;
@@ -1017,7 +1022,15 @@ const Player = {
      (G-06). */
   onEnded() {
     this.setBuffering(false);
-    if (this.repeatMode === 'one' && this.current) { this.replay(); return; }
+    if (this.repeatMode === 'one' && this.current) {
+      /* REPEAT CURE (2026-12-29): a loop that just played
+         end-to-end has re-proven its file — the entry's one
+         reload is re-earned per completed loop, not spent for
+         the whole queue session (investigation RECORD §7.2). */
+      const lt = this.qIndex >= 0 ? this.queue[this.qIndex] : null;
+      if (lt) lt._retried = false;
+      this.replay(); return;
+    }
     const sEnd = this.shuffledNextIndex();
     if (sEnd >= 0) { this.playAt(sEnd); return; }
     if (this.qIndex + 1 < this.queue.length) { this.playAt(this.qIndex + 1); return; }
@@ -1279,8 +1292,15 @@ const Player = {
          the player until the next play decision — retry play()
          every 30s, up to 3 times (a transient refusal, e.g. an
          audio-focus grab, heals itself), and a one-shot
-         any-gesture resume is armed in _wdPlayRejected. */
-      if (this._wdNow() - this._wdBlockedAt >= 30000 && this._wdBlockedRetries < 3) {
+         any-gesture resume is armed in _wdPlayRejected.
+         REPEAT CURE (2026-12-29): the park is no longer permanent
+         after those 3 — the retry falls back to an indefinite
+         60s cadence while intent stays armed, so a block that
+         heals minutes later still un-parks itself with no
+         gesture. A policy block is transient; only the listener
+         (pause / close / natural queue end) disarms it. */
+      const blockedWait = this._wdBlockedRetries < 3 ? 30000 : 60000;
+      if (this._wdNow() - this._wdBlockedAt >= blockedWait) {
         this._wdBlockedRetries++;
         this._wdBlockedAt = this._wdNow();
         this._wdLog('blocked-retry', { attempt: this._wdBlockedRetries });
@@ -1301,6 +1321,10 @@ const Player = {
       this._wdLastProgress = now;
       this._wdProgressGen = this._wdGen;
       this._wdResumeCount = 0; /* QUEUE CURE (2026-12-28): fresh progress refills the in-place resume budget */
+      /* REPEAT CURE (2026-12-29): sustained progress (15s of real
+         advance) — not the bare 'playing' event — is what resets
+         the played-then-died streak. */
+      if (pos - this._wdPlayStartPos >= 15) this._wdDiedStreak = 0;
       if (this._wdRecoveringGen === this._wdGen) {
         this._wdRecoveringGen = -1;
         this._wdLog('recovered');
@@ -1534,6 +1558,21 @@ const Player = {
       this._wdPreloadEl.load();
     }
   },
+  /* REPEAT CURE (2026-12-29): the single door into the anti-burn
+     hold — every conviction class (never-played streak,
+     repeat-one conviction, played-then-died streak, march fuse)
+     enters the same hold the QUEUE CURE built: flag set, retry
+     stamped 20s out, holding face shown. The watchdog's hold
+     leg (in _wdTick) does the retrying. */
+  _wdEnterNetHold(kind, extra) {
+    this._wdNetHold = true;
+    this._wdNetRetryAt = this._wdNow() + 20000;
+    this._wdLog(kind, extra || {});
+    const holdMsg = 'Connection lost \u2014 holding your place. Playback resumes when the network returns.';
+    this.subEl.textContent = holdMsg;
+    this.stageSubEl.textContent = holdMsg;
+    this.npSubEl.textContent = holdMsg;
+  },
   /* ADVANCE CURE 2026-12-12: a track whose file fails to load or
      decode fires 'error', never 'ended' — and until this method
      existed nothing listened, so one bad file killed the whole
@@ -1570,6 +1609,22 @@ const Player = {
       if (rp && rp.catch) rp.catch((e) => this._wdPlayRejected(e, rpGen));
       return;
     }
+    /* REPEAT CURE (2026-12-29) — REPEAT HOLD: repeat-one is an
+       explicit listener choice; the funnel never advances away
+       from the repeated track. A convicted repeated track is
+       HELD, not skipped: its reload is re-earned, the in-place
+       resume budget refilled, and the watchdog retries the same
+       track on the NET HOLD cadence (20s) with the holding
+       face. This branch sits ahead of every skip/ended leg
+       below, for every engine — the video and YouTube funnels
+       share this method, and repeat-one means the same thing
+       on all of them. (Investigation RECORD §7.1) */
+    if (this.repeatMode === 'one' && this.current) {
+      if (t) t._retried = false;
+      this._wdResumeCount = 0;
+      this._wdEnterNetHold('repeat-hold', {});
+      return;
+    }
     /* QUEUE CURE (2026-12-28) — ANTI-BURN GATE: this failure spent
        the track's one reload. If the track never reached playback
        at all, the failure is network-class far more often than a
@@ -1582,15 +1637,35 @@ const Player = {
     if (this.engine === 'audio' && t && this._wdPlayedGen !== this._wdGen) {
       this._wdConsecFails++;
       if (this._wdConsecFails >= 3 || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
-        this._wdNetHold = true;
-        this._wdNetRetryAt = this._wdNow() + 20000;
-        this._wdLog('net-hold', { fails: this._wdConsecFails });
-        const holdMsg = 'Connection lost \u2014 holding your place. Playback resumes when the network returns.';
-        this.subEl.textContent = holdMsg;
-        this.stageSubEl.textContent = holdMsg;
-        this.npSubEl.textContent = holdMsg;
+        this._wdEnterNetHold('net-hold', { fails: this._wdConsecFails });
         return;
       }
+    }
+    /* REPEAT CURE (2026-12-29) — PLAYED-THEN-DIED STREAK +
+       MARCH FUSE (investigation RECORD §7.4/§7.5). What reaches
+       here has spent its reload and is not a never-played
+       failure: the track played (this generation or an earlier
+       one) and died anyway. A death before meaningful progress
+       — under 30s played AND under 25% of the track — counts
+       toward a streak; three in a row engage the same NET HOLD
+       instead of marching the queue into the ended state. And
+       whatever the class, more than 3 skips inside 10s engage
+       the hold outright: the sub-second queue burn is
+       structurally impossible. A hold's retry is playAt() on
+       this same track, so a streak victim is retried in place,
+       not abandoned. */
+    if (this.engine === 'audio' && t) {
+      const aPos = this.audio.currentTime || 0;
+      const aDur = this.audio.duration || 0;
+      const playedSecs = Math.max(0, aPos - this._wdPlayStartPos);
+      if (playedSecs < 30 && !(aDur > 0 && playedSecs >= aDur * 0.25)) {
+        this._wdDiedStreak++;
+        if (this._wdDiedStreak >= 3) { this._wdEnterNetHold('died-hold', { streak: this._wdDiedStreak }); return; }
+      }
+      const skipNow = this._wdNow();
+      this._wdSkipTimes = this._wdSkipTimes.filter((ts) => skipNow - ts < 10000);
+      this._wdSkipTimes.push(skipNow);
+      if (this._wdSkipTimes.length > 3) { this._wdEnterNetHold('march-hold', { skips: this._wdSkipTimes.length }); return; }
     }
     if (this.qIndex + 1 < this.queue.length) {
       const bad = this.current.title || 'That track';
@@ -1839,6 +1914,8 @@ Player.audio.addEventListener('playing', () => Player.setBuffering(false));
 Player.audio.addEventListener('playing', () => {
   Player._wdPlayedGen = Player._wdGen;
   Player._wdConsecFails = 0;
+  Player._wdBlockedRetries = 0; /* REPEAT CURE (2026-12-29): a healed block closes the un-park episode — */
+  Player._wdBlocked = false;    /* the retry budget resets AND the block itself clears: while the flag stood, the watchdog stayed in its blocked branch re-calling play() on a playing element and never resumed stall duty for that track */
   if (Player._wdNetHold) { Player._wdNetHold = false; Player._wdLog('net-hold-clear', {}); }
 });
 Player.audio.addEventListener('canplay', () => Player.setBuffering(false));
@@ -1871,6 +1948,8 @@ if (Player.videoEl) {
   Player.videoEl.addEventListener('playing', () => {
     Player._wdPlayedGen = Player._wdGen;
     Player._wdConsecFails = 0;
+    Player._wdBlockedRetries = 0; /* REPEAT CURE (2026-12-29): parity with the audio listener — */
+    Player._wdBlocked = false;    /* a healed block closes the un-park episode on this engine too */
     if (Player._wdNetHold) { Player._wdNetHold = false; Player._wdLog('net-hold-clear', {}); }
   });
   Player.videoEl.addEventListener('canplay', () => Player.setBuffering(false));
