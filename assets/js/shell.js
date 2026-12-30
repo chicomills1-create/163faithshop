@@ -933,18 +933,15 @@ const Player = {
     this.emit();
   },
   startFilm() {
-    const film = this.npFilmEl;
-    if (!film) return;
-    /* A music video owns the page — no ambience film behind it. */
-    if (this.current && this.current.video) return;
-    /* NOW-PLAYING STAGE: an artist cinematic owns the page's motion --
-       no ambience film behind it (CSS also stands the film down
-       under has-cine). */
-    if (this.current && this.current.cine) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!film.getAttribute('src') && film.dataset.src) film.src = film.dataset.src;
-    const p = film.play();
-    if (p && p.catch) p.catch(() => { /* poster stays — ambience only */ });
+    /* CONVERGENCE (2026-12-30): RETIRED — no film behind the player.
+       The cinematic movie lives only in the playlist player’s
+       cinematic zone (Addendum 5), and the player stands on plain
+       dark ground, exactly as Kairo’s converged player (their
+       ChillBackdrop retirement, spec Q3). The concert-crowd
+       ambience film no longer loads or plays; the element stays
+       in the markup, stood down in CSS, and its pause calls in
+       closeNowPlaying/setFace remain valid no-ops against it. */
+    return;
   },
   /* PLAYER PARITY (2026-12-29): the order the queue list displays —
      the play order. Under shuffle it is the maintained shuffle order;
