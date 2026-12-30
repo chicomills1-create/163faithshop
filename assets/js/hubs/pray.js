@@ -17,15 +17,20 @@
    mouth) — the rail carries real KJV scripture instead.
 
    Data routes (evidence in records/HUB-PRAY-RECORD.md + PRAY-GRAFT record):
-   - Counters — ONE source for every surface in this hub: live
-     GET /api/community/pulse (members / testimonies / prayerRequests /
-     prayersLifted) with baked fallback assets/data/pray/counters.json
-     (refreshed 2026-11-19 from two agreeing live reads: 84 · 21 · 126 · 50 —
-     prayersLifted moved 19 → 21 since the 2026-11-18 census).
+   - Counters — ONE source for every surface in this hub: the hub PRIMES
+     from the baked assets/data/pray/counters.json immediately, then
+     UPGRADES to the live GET /api/community/pulse (members / testimonies /
+     prayerRequests / prayersLifted) when the API answers; the source label
+     travels with the numbers at every stage and on every surface that
+     shows them, the landing doors included (Dec 29 consult, Q2). Baked
+     file refreshed 2026-12-30 from a live pulse read agreeing with the
+     Dec 29 walk: 90 · 28 · 145 · 50 (previous bake: 84 · 21 · 126 · 50,
+     as of 2026-11-19).
    - Wall — GET /api/community/posts?type=prayer&sort=new&limit=10
      &offset=<n>&rankedAt=<ts> → { posts, hasMore, nextOffset }. API-first;
      baked fallback = assets/data/pray/wall-snapshot.json, 8 REAL prayer
-     posts extracted verbatim from 2026-10-21/22 production feed captures,
+     posts extracted verbatim from the 2026-12-30 production feed capture
+     (newest post 2026-12-28; previous bake was the 2026-10-21/22 capture),
      provenance stated on the surface. Nothing fabricated, ever.
    - Posting — POST /api/community/posts { type:"prayer", body, visibility }
      (server CreateSchema, routes-community.ts: auth 401 first, rate limit,
@@ -82,7 +87,8 @@ let journalText = ''; // session-only journal: in-memory, never sent, never stor
 function freshState() {
   return {
     view: 'doors',
-    counters: null, countersSource: '',
+    counters: null, countersSource: '', countersLive: false, countersAsOf: '',
+    countersLoad: null, countersUpgrade: null, countersPatch: null,
     wall: { posts: [], nextOffset: null, hasMore: false, source: '', rankedAt: Date.now(), loadedAll: false },
     filter: 'all', query: '',
     commentsOpen: new Set(), commentsCache: new Map(), commentsState: new Map(),
@@ -92,22 +98,60 @@ function freshState() {
 }
 
 /* ---------------- counters: one source, everywhere ------------------------ */
+/* PRIME-FROM-SNAPSHOT, THEN UPGRADE (Dec 29 consult, Q2 — adopted with the
+   label law): the baked counters.json is a local file, so the counters
+   prime from it immediately — the first numbers a visitor sees are the
+   snapshot's, labeled as a snapshot — and the live pulse replaces them in
+   place when the API answers. Before this cure the hub tried the live API
+   FIRST and the landing sat on "…" placeholders for 10–20s while the pulse
+   was fetched; staged patching could also show transient mismatched
+   totals. Now the whole set swaps atomically, snapshot → live, and the
+   source label travels with the numbers at every stage. */
 async function loadCounters() {
   if (S.counters) return S.counters;
-  try {
-    const p = await fetchJSON(`${API}/api/community/pulse`);
-    const c = { requests: p.prayerRequests, lifted: p.prayersLifted, members: p.members, testimonies: p.testimonies };
-    if ([c.requests, c.lifted, c.members, c.testimonies].every((n) => Number.isFinite(n))) {
-      S.counters = c; S.countersSource = 'live production API · GET /api/community/pulse';
-      return c;
-    }
-    throw new Error('unexpected pulse payload');
-  } catch {
-    const d = await fetchJSON(DATA + 'counters.json');
-    S.counters = { requests: d.requests, lifted: d.lifted, members: d.members, testimonies: d.testimonies };
-    S.countersSource = `snapshot ${d.asOf} (production API unreachable from this network)`;
-    return S.counters;
+  if (!S.countersLoad) {
+    S.countersLoad = (async () => {
+      try {
+        const d = await fetchJSON(DATA + 'counters.json');
+        const c = { requests: d.requests, lifted: d.lifted, members: d.members, testimonies: d.testimonies };
+        if ([c.requests, c.lifted, c.members, c.testimonies].every((n) => Number.isFinite(n))) {
+          S.counters = c; S.countersAsOf = d.asOf;
+          S.countersSource = `snapshot ${d.asOf} · baked fallback — live pulse still loading`;
+        }
+      } catch { /* snapshot unreadable: the live pulse below is the only source */ }
+      if (S.counters) { upgradeCountersLive(); return S.counters; }
+      await upgradeCountersLive();
+      if (S.counters) return S.counters;
+      throw new Error('counters unavailable');
+    })();
   }
+  return S.countersLoad;
+}
+
+/* The live leg: runs once, behind the prime. On success the counters swap
+   to the live pulse and the mounted view re-patches via S.countersPatch;
+   on failure the snapshot stands and its label settles to the unreachable
+   wording (same label the pre-cure fallback used). */
+async function upgradeCountersLive() {
+  if (!S.countersUpgrade) {
+    S.countersUpgrade = (async () => {
+      try {
+        const p = await fetchJSON(`${API}/api/community/pulse`);
+        const c = { requests: p.prayerRequests, lifted: p.prayersLifted, members: p.members, testimonies: p.testimonies };
+        if (![c.requests, c.lifted, c.members, c.testimonies].every((n) => Number.isFinite(n))) throw new Error('unexpected pulse payload');
+        S.counters = c; S.countersLive = true;
+        S.countersSource = 'live production API · GET /api/community/pulse';
+      } catch {
+        if (S.counters && !S.countersLive) {
+          S.countersSource = `snapshot ${S.countersAsOf} (production API unreachable from this network)`;
+        }
+      }
+      publishDebug();
+      if (S.countersPatch) { try { S.countersPatch(); } catch { /* view moved on */ } }
+      return S.counters;
+    })();
+  }
+  return S.countersUpgrade;
 }
 function countersHTML() {
   /* BLINK CURE (2026-11-22): the strip always renders inside a
@@ -124,6 +168,13 @@ function patchCounters(root) {
   root.querySelectorAll('[data-pcount]').forEach((el) => {
     const v = S.counters[el.dataset.pcount];
     if (Number.isFinite(v)) el.textContent = String(v);
+  });
+  /* The source label travels with the numbers (Dec 29 consult, Q2): every
+     standalone counters-source note — the landing doors carry one beside
+     the door-card counts — re-labels whenever the source changes
+     (snapshot → live, or snapshot → unreachable). */
+  root.querySelectorAll('[data-counters-source]').forEach((el) => {
+    el.textContent = `Totals · one source: ${S.countersSource}`;
   });
 }
 function patchWallSource(root) {
@@ -757,6 +808,7 @@ function showDoors(root) {
       <button class="pr-door hl" data-door="request" type="button"><img class="pr-door-art" src="https://storage.googleapis.com/faith-films/assets/img/pray/pray-hands.webp" alt="" aria-hidden="true" loading="lazy"><span class="pr-door-n">02 / LET IT OUT</span><span class="pr-door-sym">✎</span><strong>LEAVE A PRAYER<span>.</span></strong><small>Public wall or private to the team. You decide where it goes.</small><span class="pr-chip">Members only — sign-in required</span><span class="pr-door-arrow">WRITE YOUR REQUEST ↗</span></button>
       <button class="pr-door" data-door="lifted" type="button"><img class="pr-door-art" src="https://storage.googleapis.com/faith-films/assets/img/pray/pray-dawn.webp" alt="" aria-hidden="true" loading="lazy"><span class="pr-door-n">03 / GIVE THANKS</span><span class="pr-door-sym">♥</span><strong>PRAYERS LIFTED<span>.</span></strong><small><span data-pcount="lifted">${c ? c.lifted : '…'}</span> prayers lifted — the requests the family has lifted, and the ones marked answered.</small><span class="pr-door-arrow">SEE WHAT&rsquo;S BEEN LIFTED ↗</span></button>
     </div>
+    <p class="pr-note" data-counters-source style="text-align:center">${c ? `Totals · one source: ${esc(S.countersSource)}` : 'Totals · one source: gathering…'}</p>
     ${countersHTML()}
     <section class="ai-shelf" aria-label="Pray AI Prayer Guide">
       <div class="ai-shelf-head"><span class="ai-shelf-title">✦ FaithGuide · AI Prayer Guide</span><span class="ai-tag">Powered by AI</span></div>
@@ -1016,11 +1068,13 @@ function showJournal(root) {
 export async function render(root) {
   S = freshState();
   journalText = ''; // leaving the hub ends the journal session — as labeled
-  /* Counters + doors are local-first: the doors render immediately with the
-     baked counters if the pulse read is slow; the strip re-renders in place
-     when the one source resolves. No loading overlay (§4). */
+  /* Counters + doors are local-first: the doors render immediately, the
+     counters prime from the baked snapshot (labeled), and the live pulse
+     upgrades them in place when it answers — S.countersPatch is the
+     upgrade's route back into this mount. No loading overlay (§4). */
   showDoors(root);
   const seq = S.mountSeq;
+  S.countersPatch = () => { if (S.mountSeq === seq) patchCounters(root); };
   loadCounters().then(() => { publishDebug(); if (S.mountSeq === seq) patchCounters(root); }).catch(() => {});
   primeWall().catch(() => {});
 }
