@@ -240,7 +240,9 @@ const Player = {
       stillHtml = `<img src="${track.artistArt}" alt="" onerror="this.remove()">`;
     }
     stillHtml += '<span>16:3</span>';
-    this.coverEl.innerHTML = stillHtml;
+    this.coverEl.innerHTML = stillHtml + (track.cine
+      ? `<video class="mini-cine" muted loop playsinline preload="none" poster="${track.cover || track.artistArt || ''}" aria-hidden="true" onerror="this.removeAttribute('src');this.style.display='none';"></video>`
+      : '');
     /* Stage face mirrors the bar: same exact cover, full identity (G-01). */
     this.stageTitleEl.textContent = title;
     this.stageSubEl.textContent = track.sub || '';
@@ -288,6 +290,7 @@ const Player = {
     this.renderNpQueue();
     this.syncVideoSurface();
     this.syncCine();
+    this.syncMiniCine();
     this.syncLyrics();
     this.syncRepeat();
     this.syncFaceTruth();
@@ -374,6 +377,37 @@ const Player = {
       el.pause();
       if (el.getAttribute('src')) { el.removeAttribute('src'); el.load(); }
     }
+  },
+  /* MINI CINEMATIC sync (PARITY P5, founder Addenda 3+5) — the bar
+     thumb's small living treatment: the current track's artist
+     cinematic in miniature, moving WITH the music (it plays only
+     while the song plays). It is never the film and never the
+     music video — a video-engine track's bar stays cover-led (the
+     2026-12-06 ruling) — and the movie itself lives only in the
+     playlist player. Gates mirror syncCine's proven list (the
+     CINE-PLAYBACK-CURE removed signal gates house-wide; the same
+     law holds in miniature): the track carries a cine, the engine
+     is not the video engine, the tab is visible. The element is
+     born src-less inside setFace; this is the only code that ever
+     loads, plays, pauses, or releases it. */
+  syncMiniCine() {
+    const el = this.coverEl ? this.coverEl.querySelector('video.mini-cine') : null;
+    if (!el) return;
+    const t = this.current;
+    const show = !!(t && t.cine && this.engine !== 'video' && !t.video && !document.hidden);
+    if (!show) {
+      el.pause();
+      if (el.getAttribute('src')) { el.removeAttribute('src'); el.load(); }
+      return;
+    }
+    el.muted = true;
+    el.style.objectPosition = t.cineFocus || '50% 22%';
+    if (el.style.display === 'none') el.style.display = '';
+    if (el.getAttribute('src') !== t.cine) el.src = t.cine;
+    const playing = this.engine === 'audio' ? !this.audio.paused
+      : this.engine === 'yt' && this.ytReady ? this.yt.getPlayerState() === 1 : false;
+    if (playing) { const p = el.play(); if (p && p.catch) p.catch(() => { /* poster/still stands — ambience only */ }); }
+    else el.pause();
   },
   /* CINE GESTURE RETRY: if the browser refused the script-started
      play() above (a WebView that requires a user gesture for media),
@@ -492,6 +526,7 @@ const Player = {
     this.npPlayBtn.textContent = glyph;
     this.syncTransport(playing);
     this.syncFaceTruth();
+    this.syncMiniCine();
     this._msPlayback();
   },
   /* G-05: buffering shows on the play control only — no fake percentages. */
@@ -2358,7 +2393,7 @@ if (npLyricsBtn) npLyricsBtn.addEventListener('click', () => {
 $('np-film').addEventListener('playing', () => $('nowplaying').classList.add('film-on'));
 /* NOW-PLAYING STAGE: a hidden tab pauses the cinematic; a visible
    one re-syncs it (syncCine re-reads every gate). */
-document.addEventListener('visibilitychange', () => Player.syncCine());
+document.addEventListener('visibilitychange', () => { Player.syncCine(); Player.syncMiniCine(); });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (Player.npOpen) Player.closeNowPlaying();
