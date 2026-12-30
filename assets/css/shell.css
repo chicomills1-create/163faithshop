@@ -197,6 +197,29 @@ h2 .g{color:var(--gold)}
   border-radius:999px;padding:2px 8px;white-space:nowrap;font-weight:700}
 .np-hold{margin-top:14px;border:1px dashed var(--gold-dim);border-radius:14px;padding:12px 14px;color:var(--bone);font-size:14px}
 .np-hold .btn-gold{margin-left:10px;padding:9px 18px;font-size:11.5px}
+/* EQ CONSOLE (PARITY P3): Kairo's instrument in Faith's gold — ten
+   bands, live meters, the six shipped presets, bypass. Vertical
+   sliders ride writing-mode so they work in every modern engine. */
+.np-eq-toggle{margin-top:16px;background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);
+  border-radius:999px;padding:8px 18px;font-size:12.5px;cursor:pointer}
+.np-eq-toggle:hover{border-color:var(--gold)}
+.np-eq{margin-top:14px;text-align:left;border:1px solid var(--line);border-radius:14px;background:rgba(22,18,10,.88);padding:14px}
+.np-eq-presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.np-eq-preset{background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);border-radius:999px;
+  padding:6px 12px;font-size:11.5px;cursor:pointer}
+.np-eq-preset.on{background:var(--gold);border-color:var(--gold);color:#0a0a0a;font-weight:700}
+.np-eq-bands{display:flex;gap:4px;justify-content:space-between}
+.np-eq-band{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;min-width:0}
+.np-eq-meter{width:8px;height:34px;background:rgba(239,233,220,.10);border-radius:4px;overflow:hidden;display:flex;align-items:flex-end}
+.np-eq-meter-fill{width:100%;height:0%;background:var(--gold);transition:height .09s linear}
+.np-eq-slider{writing-mode:vertical-lr;direction:rtl;width:22px;height:110px;accent-color:var(--gold);cursor:pointer;background:transparent}
+.np-eq-val{font-size:10px;color:var(--bone);font-variant-numeric:tabular-nums;min-height:13px}
+.np-eq-lab{font-size:10px;color:var(--mute);letter-spacing:.06em}
+.np-eq-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.np-eq-state{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.np-eq-bypass{background:none;border:1px solid var(--gold-dim);color:var(--gold-hi);border-radius:999px;
+  padding:6px 14px;font-size:11.5px;cursor:pointer}
+.np-eq-bypass[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0a0a0a;font-weight:700}
 .player-controls button{position:relative}
 #player-seek:disabled,.stage-seekrow input:disabled{cursor:default;opacity:.45}
 #btn-play.buffering,#btn-play2.buffering{color:transparent}
@@ -244,9 +267,11 @@ body.np-open{overflow:hidden}
 .np-brand{font-family:var(--serif);font-size:14px;letter-spacing:.32em;color:var(--gold);text-align:center;white-space:nowrap}
 .np-now{justify-self:end;font-size:10.5px;letter-spacing:.26em;color:var(--gold-hi);opacity:.85;white-space:nowrap}
 @media(max-width:640px){.np-brand{font-size:11px;letter-spacing:.22em}.np-now{font-size:9px;letter-spacing:.18em}.np-back{font-size:11.5px;padding:7px 12px}}
-.np-cover{position:relative;width:min(320px,74vw);aspect-ratio:1;flex:none;margin:26px auto 18px;border-radius:16px;overflow:hidden;
+.np-cover-wrap{position:relative;width:min(320px,74vw);aspect-ratio:1;flex:none;margin:26px auto 18px}
+.np-cover{position:absolute;inset:0;border-radius:16px;overflow:hidden;
   background:#000;border:1px solid var(--gold-dim);box-shadow:0 26px 64px rgba(0,0,0,.85);
   display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--gold);font-size:34px}
+#np-viz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:16px}
 .np-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* NOW-PLAYING STAGE -- artist cinematic (now-playing-stage packet):
    the artist's muted loop fills the stage over the still; its poster
