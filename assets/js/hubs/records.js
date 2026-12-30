@@ -27821,14 +27821,32 @@ function cardLineOf(page) {
    own principal album first, then a playable flagship single, then
    the act's first playable guest spot (the catalog track title
    already carries its "ft." credit, so the line reads exactly as
-   Kairo's does). No credit, no line — never a placeholder. */
+   Kairo's does). No credit, no line — never a placeholder.
+
+   ALIGNMENT CURE (2026-12-30 — Kairo's rule read from their source,
+   kairo-records-artist-cards.tsx, founder ruling 2026-12-23): the
+   gate is an own PLAYABLE TRACK, not the existence of an album. An
+   act with an own playable track shows the LATEST RELEASE line
+   (the dataset-order album pick — principalAlbumsOf's head, in
+   registry order) and the guest line is suppressed entirely. Only
+   a guest-only act — NO own playable track — shows HEARD ON, from
+   its first PLAYABLE appearance in dataset order. An unplayable
+   own album earns no line of its own: the act falls to its guest
+   spot, exactly as Kairo's does. ownPlayable is the catalog's own
+   playability truth (the wall law's read: a playable release row,
+   or a playable main/alt/bay row on a principal frame). The guest
+   edge's fields are the index's own — rel.title and rel.artistName,
+   the same fields the retired section's rows read. */
 function creditLineOf(page) {
-  const albums = principalAlbumsOf(page.slug);
-  if (albums.length) return 'LATEST RELEASE · ' + albums[0].title;
-  const flag = flagshipOf(page);
-  if (flag) return 'LATEST RELEASE · ' + flag.title;
+  if (ownPlayable(page)) {
+    const albums = principalAlbumsOf(page.slug);
+    if (albums.length) return 'LATEST RELEASE · ' + albums[0].title;
+    const flag = flagshipOf(page);
+    if (flag) return 'LATEST RELEASE · ' + flag.title;
+    return '';
+  }
   const edges = (heardOnIndex().get(page.slug) || []).filter((e) => e.playable);
-  if (edges.length) return 'HEARD ON · ' + edges[0].title + ' — ' + edges[0].hostName;
+  if (edges.length) return 'HEARD ON · ' + edges[0].rel.title + ' — ' + edges[0].rel.artistName;
   return '';
 }
 
