@@ -123,6 +123,11 @@ const Player = {
   npEqStateEl: $('np-eq-state'),
   npEqBypassEl: $('btn-np-eq-bypass'),
   npVizEl: $('np-viz'),            // PARITY P3: visualizer canvas
+  npVmodeEl: $('np-vmode'),        // PARITY P4: video mode switch row
+  npVmodeBtnEl: $('btn-np-vmode'), // PARITY P4: video mode switch
+  npDoorsEl: $('np-doors'),        // PARITY P4: listen doors row
+  npDoorsLinksEl: $('np-doors-links'),
+  videoMode: 'video',              // PARITY P4: 'video' | 'audio' — the listener's standing face choice for dual-rendition tracks
    npImprintEl: $('np-imprint'),
   npEndedEl: $('np-ended'),
   npEndedLineEl: $('np-ended-line'),
@@ -530,6 +535,80 @@ const Player = {
        a YouTube rendition is not the house's master. */
     if (this.npGradeEl) this.npGradeEl.hidden = !(this.current && this.engine === 'audio');
     if (this.npHoldEl) this.npHoldEl.hidden = !(this._wdNetHold && this.current);
+    this.syncVideoMode();
+    this.syncDoors();
+  },
+  /* ---------- VIDEO MODE + LISTEN DOORS (PLAYER PARITY P4) ---------
+     Gap #12: a track carrying BOTH the film and the house file gets
+     the labeled switch — "FULL SONG — Official video" — and the
+     standing choice governs queue plays (playAt reads videoMode)
+     and flips the current track at its position. An explicit WATCH
+     tap (play()'s video branch) always opens the film: the switch
+     never overrules a deliberate watch.
+     Gap #13: listen doors render ONLY from doors that exist. The
+     Faith catalog carries no external streaming links (audited
+     2026-12-29: zero in records.js + label-artists.json), so the
+     one real door is YouTube for YouTube-engine tracks. House
+     tracks carry no door — the house file IS the full track, on
+     the house's own player; inventing a door would be fabrication. */
+  syncVideoMode() {
+    /* The queue entry is the truth for dual rendition: playAt's
+       audio branch faces the track WITHOUT its video field, so
+       current alone would hide the switch exactly while the
+       listener sits in audio mode on a dual track. */
+    const q = this.qIndex >= 0 ? this.queue[this.qIndex] : null;
+    const dual = !!((q && q.video && q.src) || (this.current && this.current.video && this.current.src));
+    if (this.npVmodeEl) this.npVmodeEl.hidden = !dual;
+    if (dual && this.npVmodeBtnEl) {
+      const v = this.videoMode === 'video';
+      this.npVmodeBtnEl.textContent = v ? 'Official video' : 'House audio';
+      this.npVmodeBtnEl.setAttribute('aria-pressed', String(v));
+      this.npVmodeBtnEl.setAttribute('aria-label', v
+        ? 'Showing the official video. Tap for the house audio'
+        : 'Playing the house audio. Tap for the official video');
+    }
+  },
+  setVideoMode(mode) {
+    if (mode === this.videoMode) return;
+    this.videoMode = mode;
+    const q = this.qIndex >= 0 ? this.queue[this.qIndex] : null;
+    const t = (q && q.video && q.src) ? q : this.current;
+    if (!t || !t.video || !t.src) { this.syncVideoMode(); return; }
+    /* Flip the current track at its position: capture, reload the
+       other rendition through the normal play roads, restore. */
+    const pos = this.position().t || 0;
+    const restore = (el) => {
+      if (!el || pos <= 0) return;
+      const once = () => { try { el.currentTime = pos; } catch (e) {} el.removeEventListener('loadedmetadata', once); };
+      el.addEventListener('loadedmetadata', once);
+    };
+    if (this.qIndex >= 0) {
+      this.playAt(this.qIndex);
+      restore(mode === 'video' ? this.videoEl : this.audio);
+    } else if (mode === 'video') {
+      this.play(t); /* the film door — opens the theater (already open) */
+      restore(this.videoEl);
+    } else {
+      const audioTrack = Object.assign({}, t); delete audioTrack.video;
+      this.play(audioTrack);
+      restore(this.audio);
+    }
+    this.syncVideoMode();
+  },
+  syncDoors() {
+    if (!this.npDoorsEl || !this.npDoorsLinksEl) return;
+    const id = this.current && this.current.youtubeId ? this.current.youtubeId : null;
+    if (id === this._doorsFor) { this.npDoorsEl.hidden = !id; return; }
+    this._doorsFor = id;
+    this.npDoorsLinksEl.innerHTML = '';
+    if (id) {
+      const a = document.createElement('a');
+      a.href = `https://www.youtube.com/watch?v=${id}`;
+      a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'YouTube';
+      this.npDoorsLinksEl.append(a);
+    }
+    this.npDoorsEl.hidden = !id;
   },
   /* ---------- EQ + VISUALIZER (PLAYER PARITY P3, gaps #1 #2) -------
      Kairo's instrument, mirrored: the same 10 ISO bands, the same
@@ -1161,7 +1240,12 @@ const Player = {
     this._wdPreloadPending = true;  // ADVANCE CURE v2 (G7): preload owed once this track proves healthy
     this._wdPreloadForGen = -1;
     const t = this.queue[i];
-    if (t.video && this.videoEl) {
+    /* PARITY P4: the listener's standing video-mode choice governs
+       queue plays of dual-rendition tracks (a video-only track —
+       no house file — still takes the film; there is nothing else
+       to play). One condition on the branch head; every watchdog
+       field write below is untouched. */
+    if (t.video && this.videoEl && (this.videoMode !== 'audio' || !t.src)) {
       /* Music video track: the <video> element is the source. The
          track's audio src stays on the queue entry untouched — it is
          the fallback if this shell ever serves without the slot. */
@@ -2262,6 +2346,9 @@ if (npEqBtn) npEqBtn.addEventListener('click', () => {
 });
 const npEqBypassBtn = $('btn-np-eq-bypass');
 if (npEqBypassBtn) npEqBypassBtn.addEventListener('click', () => { Player.eqBypass = !Player.eqBypass; Player.applyEq(); });
+/* PARITY P4: the video-mode switch flips the standing choice. */
+const npVmodeBtn = $('btn-np-vmode');
+if (npVmodeBtn) npVmodeBtn.addEventListener('click', () => Player.setVideoMode(Player.videoMode === 'video' ? 'audio' : 'video'));
 /* Lyrics toggle: pure panel show/hide — playback is never touched. */
 const npLyricsBtn = $('btn-np-lyrics');
 if (npLyricsBtn) npLyricsBtn.addEventListener('click', () => {
