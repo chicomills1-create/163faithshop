@@ -81,24 +81,29 @@ const Player = {
   seekEl: $('player-seek'),
   elapsedEl: $('player-elapsed'),
   totalEl: $('player-total'),
-  stageEl: $('stage'),
-  stageCoverEl: $('stage-cover'),
-  stageTitleEl: $('stage-title'),
-  stageSubEl: $('stage-sub'),
-  stageProvEl: $('stage-prov'),
-  stageEndedEl: $('stage-ended'),
-  stageEndedLineEl: $('stage-ended-line'),
-  stageSeekEl: $('stage-seek'),
-  stageElapsedEl: $('stage-elapsed'),
-  stageTotalEl: $('stage-total'),
-  play2Btn: $('btn-play2'),
-  prev2Btn: $('btn-prev2'),
-  next2Btn: $('btn-next2'),
-  repeatBtn: $('btn-repeat'),
+  /* PLAYER PARITY (2026-12-29, founder re-scope — Addendum 4): the
+     Stage tier is RETIRED into the one playlist player. Its element
+     refs alias the player page's elements, so every legacy mirror
+     write lands on the single surface; openStage() opens the player,
+     closeStage() is a no-op (the player page owns visibility). */
+  stageEl: $('nowplaying'),
+  stageCoverEl: $('np-cover'),
+  stageTitleEl: $('np-title'),
+  stageSubEl: $('np-sub'),
+  stageProvEl: $('np-prov'),
+  stageEndedEl: $('np-ended'),
+  stageEndedLineEl: $('np-ended-line'),
+  stageSeekEl: $('np-seek'),
+  stageElapsedEl: $('np-elapsed'),
+  stageTotalEl: $('np-total'),
+  play2Btn: $('btn-np-play'),
+  prev2Btn: $('btn-np-prev'),
+  next2Btn: $('btn-np-next'),
+  repeatBtn: $('btn-np-repeat'),
   barRepeatBtn: $('btn-bar-repeat'),
-  stageQueueEl: $('stage-queue'),
-  stageQueueLabelEl: $('stage-queue-label'),
-  stageQueueRowsEl: $('stage-queue-rows'),
+  stageQueueEl: $('np-queue'),
+  stageQueueLabelEl: $('np-queue-label'),
+  stageQueueRowsEl: $('np-queue-rows'),
   npEl: $('nowplaying'),
   npCoverEl: $('np-cover'),
   npTitleEl: $('np-title'),
@@ -118,7 +123,7 @@ const Player = {
   npNextBtn: $('btn-np-next'),
   npRepeatBtn: $('btn-np-repeat'),
   npBackLabelEl: $('np-back-label'),
-  npQueueToggleEl: $('btn-np-queue'),
+  npQueueLabelEl: $('np-queue-label'),
   npQueueEl: $('np-queue'),
   npQueueRowsEl: $('np-queue-rows'),
   npLyricsToggleEl: $('btn-np-lyrics'),
@@ -139,6 +144,7 @@ const Player = {
   seeking: false,
   repeatMode: 'off',     // REPEAT ADDENDUM: 'off' | 'all' | 'one' (supersedes the G-03 boolean)
   shuffle: false,        // KAIRO-PARITY (2026-12-26): queue advance may shuffle; the NP face carries the toggle
+  shuffleOrder: null,    // PLAYER PARITY (2026-12-29): the maintained shuffle play order (queue indices) — the queue list displays it and advance follows it; null = linear order
   WD_STALL_MS: 12000,    // ADVANCE CURE v2: frozen-position window (monotonic ms) before a stall is declared
   WD_SEEK_MAX_MS: 5000,  // ADVANCE CURE v2 (G4): a seek may suspend the watchdog at most this long
   WD_PRELOAD: false,     // ADVANCE CURE v2 (G7): preload is an INDEPENDENT leg — ships OFF; the watchdog lands first, preload is enabled later by flipping this one field
@@ -492,11 +498,21 @@ const Player = {
         : isPlaying ? `Pause ${title}` : `Play ${title}`);
     }
     this.closeBtn.hidden = !has;
-    const prevTitle = this.qIndex > 0 ? this.queue[this.qIndex - 1].title : null;
-    const nextT = this.qIndex + 1 < this.queue.length ? this.queue[this.qIndex + 1] : null;
-    /* Prev is a real control when a previous track exists, or — on the
-       YouTube engine — as restart-current (X-2, Spotify parity). */
-    const prevOk = has && (prevTitle !== null || this.engine === 'yt');
+    /* PLAYER PARITY (2026-12-29): under shuffle, Previous/Next name
+       the PLAY ORDER's neighbors — the same order the queue list
+       displays — never the linear neighbors. */
+    const ord = (this.shuffle && this.shuffleOrder) ? this.shuffleOrder : null;
+    const ordPos = ord ? ord.indexOf(this.qIndex) : -1;
+    const prevIdx = ord ? (ordPos > 0 ? ord[ordPos - 1] : -1)
+      : (this.qIndex > 0 ? this.qIndex - 1 : -1);
+    const nextIdx = ord ? (ordPos >= 0 && ordPos + 1 < ord.length ? ord[ordPos + 1] : -1)
+      : (this.qIndex + 1 < this.queue.length ? this.qIndex + 1 : -1);
+    const prevTitle = prevIdx >= 0 ? this.queue[prevIdx].title : null;
+    const nextT = nextIdx >= 0 ? this.queue[nextIdx] : null;
+    /* PLAYER PARITY: Prev renders whenever a track is loaded (Kairo's
+       always-rendered prev) — with no previous song it restarts the
+       current one, the founder's 2026-12-06 ruling, on every engine. */
+    const prevOk = has;
     for (const b of [this.prevBtn, this.prev2Btn, this.npPrevBtn]) {
       b.hidden = !prevOk;
       b.setAttribute('aria-label', prevTitle !== null ? `Previous: ${prevTitle}` : `Restart ${title}`);
@@ -504,7 +520,7 @@ const Player = {
     /* Repeat-all wraps at the queue's end, so Next stays live
        there too — and its name names the track it will play. */
     const wrapT = !nextT && this.repeatMode === 'all' && this.queue.length > 0
-      ? this.queue[0] : null;
+      ? this.queue[ord ? ord[0] : 0] : null;
     for (const b of [this.nextBtn, this.next2Btn, this.npNextBtn]) {
       b.hidden = !(nextT || wrapT);
       b.setAttribute('aria-label', nextT ? `Next: ${nextT.title}`
@@ -535,59 +551,12 @@ const Player = {
      from the queue's own source (queueLabel: artist or door today, album
      when the album view lands). Rows are playable tracks only — the queue
      holds nothing else by construction — and tapping a row jumps. */
-  renderQueue() {
-    const show = this.stageOpen && this.queue.length > 0 && this.qIndex >= 0;
-    this.stageQueueEl.hidden = !show;
-    if (!show) { this.stageQueueRowsEl.innerHTML = ''; return; }
-    const from = this.queueLabel || (this.current && this.current.sub) || '';
-    const nextT = this.qIndex + 1 < this.queue.length ? this.queue[this.qIndex + 1] : null;
-    this.stageQueueLabelEl.hidden = !(nextT || this.queueLabel); this.stageQueueLabelEl.textContent = this.queueLabel ? `Up next — from ${this.queueLabel}` : 'Up next';
-    this.stageQueueRowsEl.innerHTML = '';
-    for (let i = this.qIndex; i < this.queue.length; i++) {
-      const t = this.queue[i];
-      const row = document.createElement('button');
-      row.type = 'button';
-      row.className = 'trow' + (i === this.qIndex ? ' playing' : '');
-      row.dataset.qindex = String(i);
-      const num = document.createElement('span');
-      num.className = 'tnum'; num.textContent = String(i + 1);
-      const tt = document.createElement('span');
-      tt.className = 'ttitle'; tt.textContent = t.title || 'Untitled';
-      row.append(num, tt);
-      if (t.sub && t.sub !== from) {
-        const sb = document.createElement('span');
-        sb.className = 'tsub'; sb.textContent = t.sub;
-        row.append(sb);
-      }
-      if (t.dur) {
-        const du = document.createElement('span');
-        du.className = 'tdur'; du.textContent = t.dur;
-        row.append(du);
-      }
-      if (i === this.qIndex) {
-        const now = document.createElement('span');
-        now.className = 'tnow'; now.textContent = 'Now playing';
-        row.append(now);
-      }
-      row.addEventListener('click', () => this.playAt(i));
-      this.stageQueueRowsEl.append(row);
-    }
-  },
-  /* ---------- Stage (G-01) ---------- */
-  openStage() {
-    if (!this.current) return;
-    this.stageOpen = true;
-    this.stageEl.hidden = false;
-    document.body.classList.add('stage-open');
-    this.renderQueue();
-    this.emit();
-  },
-  closeStage() {
-    this.stageOpen = false;
-    this.stageEl.hidden = true;
-    document.body.classList.remove('stage-open');
-    this.emit();
-  },
+  /* PLAYER PARITY (2026-12-29): one queue surface — the playlist
+     player's inline song list. The legacy Stage renderer delegates. */
+  renderQueue() { this.renderNpQueue(); },
+  /* ---------- The player (Stage retired into it, 2026-12-29) ---------- */
+  openStage() { this.openNowPlaying(); },
+  closeStage() { this.stageOpen = false; },
 
   /* ---------- Now Playing page (founder directive 2026-11-19) ----------
      Picking a song opens this dedicated full-screen view of the SAME
@@ -633,28 +602,38 @@ const Player = {
     const p = film.play();
     if (p && p.catch) p.catch(() => { /* poster stays — ambience only */ });
   },
-  /* The queue inside the page: same rows, same label duty as the Stage
-     panel (G-02) — "Up next — from <source>"; tapping a row jumps and
-     stays in the page. The toggle is hidden when the queue has no next track. */
+  /* PLAYER PARITY (2026-12-29): the order the queue list displays —
+     the play order. Under shuffle it is the maintained shuffle order;
+     otherwise the queue's own order. Advance (next/onEnded via
+     shuffledNextIndex) follows this same order, so what the listener
+     sees is what plays. */
+  displayOrder() {
+    if (this.shuffle && this.shuffleOrder && this.shuffleOrder.length === this.queue.length) return this.shuffleOrder;
+    return this.queue.map((_, i) => i);
+  },
+  /* The song list inside the player: the FULL order, current track
+     marked, labeled from the queue's own source (G-02) — "Up next —
+     from <source>". It stands inline under the transport (no toggle):
+     opening an album, a playlist, or a song opens THIS player, and
+     the songs are simply there. Tapping a row jumps and stays in the
+     player. */
   renderNpQueue() {
     const hasQ = this.queue.length > 0 && this.qIndex >= 0;
-    const from = this.queueLabel || (this.current && this.current.sub) || '';
-    const nextT = hasQ && this.qIndex + 1 < this.queue.length ? this.queue[this.qIndex + 1] : null;
-    this.npQueueToggleEl.hidden = !hasQ || !nextT;
-    this.npQueueToggleEl.textContent = this.queueLabel ? `Up next — from ${this.queueLabel}` : 'Up next';
-    this.npQueueToggleEl.setAttribute('aria-expanded', String(this.npQueueOpen));
-    const show = this.npOpen && this.npQueueOpen && hasQ;
+    const show = this.npOpen && hasQ;
     this.npQueueEl.hidden = !show;
     if (!show) { this.npQueueRowsEl.innerHTML = ''; return; }
+    const from = this.queueLabel || (this.current && this.current.sub) || '';
+    if (this.npQueueLabelEl) this.npQueueLabelEl.textContent = this.queueLabel ? `Up next — from ${this.queueLabel}` : 'Up next';
+    const order = this.displayOrder();
     this.npQueueRowsEl.innerHTML = '';
-    for (let i = this.qIndex; i < this.queue.length; i++) {
+    order.forEach((i, pos) => {
       const t = this.queue[i];
       const row = document.createElement('button');
       row.type = 'button';
       row.className = 'trow' + (i === this.qIndex ? ' playing' : '');
       row.dataset.qindex = String(i);
       const num = document.createElement('span');
-      num.className = 'tnum'; num.textContent = String(i + 1);
+      num.className = 'tnum'; num.textContent = String(pos + 1);
       const tt = document.createElement('span');
       tt.className = 'ttitle'; tt.textContent = t.title || 'Untitled';
       row.append(num, tt);
@@ -675,7 +654,7 @@ const Player = {
       }
       row.addEventListener('click', () => this.playAt(i));
       this.npQueueRowsEl.append(row);
-    }
+    });
   },
   /* ±10s skips (the founder's Kairo-page spec): seek within the track's
      own true length, clamped like every seek here (K8). */
@@ -811,8 +790,27 @@ const Player = {
   },
   cycleShuffle() {
     this.shuffle = !this.shuffle;
+    if (this.shuffle) this._buildShuffleOrder();
+    else this.shuffleOrder = null;
     this.syncShuffle();
+    this.syncTransport();
+    this.renderNpQueue();
     this.emit();
+  },
+  /* PLAYER PARITY (2026-12-29): shuffle is a maintained ORDER, not a
+     per-tap draw — the current track anchors it, the rest are shuffled
+     once, and the queue list displays exactly this order. Built when
+     shuffle engages and when a fresh queue lands under shuffle. */
+  _buildShuffleOrder() {
+    const n = this.queue.length;
+    if (!this.shuffle || n < 2 || this.qIndex < 0) { this.shuffleOrder = null; return; }
+    const rest = [];
+    for (let i = 0; i < n; i++) if (i !== this.qIndex) rest.push(i);
+    for (let i = rest.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = rest[i]; rest[i] = rest[j]; rest[j] = tmp;
+    }
+    this.shuffleOrder = [this.qIndex].concat(rest);
   },
   syncShuffle() {
     const b = this.npShuffleBtn;
@@ -823,6 +821,17 @@ const Player = {
   },
   shuffledNextIndex() {
     if (!this.shuffle || this.qIndex < 0 || this.queue.length < 2) return -1;
+    /* PLAYER PARITY (2026-12-29): advance follows the maintained,
+       displayed order. At the order's end: repeat-all wraps to the
+       order's head; otherwise the order is spent (-1) and the
+       callers' shuffle guards end the queue honestly. */
+    const ord = this.shuffleOrder;
+    if (ord && ord.length === this.queue.length) {
+      const pos = ord.indexOf(this.qIndex);
+      if (pos >= 0 && pos + 1 < ord.length) return ord[pos + 1];
+      if (pos >= 0 && this.repeatMode === 'all') return ord[0];
+      return -1;
+    }
     let n = this.qIndex;
     while (n === this.qIndex) n = Math.floor(Math.random() * this.queue.length);
     return n;
@@ -875,8 +884,11 @@ const Player = {
     const ppGen = this._wdGen;
     const pp = this.audio.play();
     if (pp && pp.catch) pp.catch((e) => this._wdPlayRejected(e, ppGen));
-    /* KAIRO-PARITY (2026-12-26): a pick runs in the mini player —
-       Now Showing opens only on deliberate open. */
+    /* PLAYER PARITY (2026-12-29, founder Addendum 4): opening a
+       single song opens THE player, same as an album or a playlist —
+       supersedes the 2026-12-26 no-auto-open rule for songs too.
+       The mini player still rides along on the way out. */
+    this.openNowPlaying();
   },
   playQueue(tracks, index = 0, label = '') {
     if (!tracks || !tracks.length) return;
@@ -886,10 +898,13 @@ const Player = {
     this._wdReleasePreload(); // ADVANCE CURE v2 (G6): the queue was replaced — the warmed track belongs to the old queue
     this.queueLabel = label || '';
     this.playAt(index);
-    /* KAIRO-PARITY (2026-12-26): picking a song runs in the mini
-       player, labeled with the list it was picked from — Now
-       Showing opens only on deliberate open. (Supersedes the
-       2026-11-19 directive that auto-opened Now Playing.) */
+    if (this.shuffle) { this._buildShuffleOrder(); this.renderNpQueue(); this.syncTransport(); }
+    /* PLAYER PARITY (2026-12-29, founder Addendum 4): opening an
+       album or a playlist opens THE player — cinematic above the
+       songs, the list below. This supersedes the 2026-12-26
+       no-auto-open rule for queue plays; the mini player still
+       rides along when the listener backs out and keeps browsing. */
+    this.openNowPlaying(label);
   },
   playAt(i) {
     if (i < 0 || i >= this.queue.length) return;
@@ -983,14 +998,23 @@ const Player = {
   next() {
     const sNext = this.shuffledNextIndex();
     if (sNext >= 0) { this.playAt(sNext); return; }
+    /* PLAYER PARITY (2026-12-29): with a shuffle order displayed, an
+       exhausted order is the end — never fall through to a linear
+       neighbor the list did not promise. */
+    if (this.shuffle && this.shuffleOrder) return;
     if (this.qIndex + 1 < this.queue.length) { this.playAt(this.qIndex + 1); return; }
     if (this.repeatMode === 'all' && this.queue.length > 0) this.playAt(0);
   },
   prev() {
     /* Founder ruling 2026-12-06: Previous goes to the previous song
        whenever one exists — no restart-first threshold. Restart only
-       on the first track of the queue. */
-    if (this.qIndex > 0) { this.playAt(this.qIndex - 1); return; }
+       on the first track of the queue. PLAYER PARITY (2026-12-29):
+       under shuffle, "previous" is the play order's previous — the
+       order the queue list displays. */
+    if (this.shuffle && this.shuffleOrder) {
+      const pos = this.shuffleOrder.indexOf(this.qIndex);
+      if (pos > 0) { this.playAt(this.shuffleOrder[pos - 1]); return; }
+    } else if (this.qIndex > 0) { this.playAt(this.qIndex - 1); return; }
     if (this.engine === 'yt' && this.ytReady) { this.yt.seekTo(0, true); return; }
     if (this.engine === 'audio') { this.audio.currentTime = 0; }
     if (this.engine === 'video' && this.videoEl) { this.videoEl.currentTime = 0; }
@@ -1033,6 +1057,15 @@ const Player = {
     }
     const sEnd = this.shuffledNextIndex();
     if (sEnd >= 0) { this.playAt(sEnd); return; }
+    /* PLAYER PARITY (2026-12-29) — the one documented guard inside
+       onEnded: under a displayed shuffle order, an exhausted order
+       ends the queue here. The old per-tap random draw could never
+       produce this state (with shuffle on it always returned a
+       track), so the linear fall-through below was unreachable
+       under shuffle; with a maintained order it would replay an
+       already-played track the list never promised. The repeat-one
+       branch above and every watchdog mechanism are untouched. */
+    if (this.shuffle && this.shuffleOrder) { this.enterEnded(); return; }
     if (this.qIndex + 1 < this.queue.length) { this.playAt(this.qIndex + 1); return; }
     if (this.repeatMode === 'all' && this.current) {
       if (this.queue.length > 0) { this.playAt(0); return; }
@@ -1737,7 +1770,7 @@ const Player = {
     this.stageCoverEl.innerHTML = '<span>16:3</span>';
     this.npTitleEl.textContent = 'Nothing playing';
     this.syncLibHeart(null);
-    this.shuffle = false; this.syncShuffle();
+    this.shuffle = false; this.shuffleOrder = null; this.syncShuffle();
     this.npSubEl.textContent = '';
     this.npCoverEl.innerHTML = '<span>16:3</span>';
     this.provEl.hidden = true;
@@ -1958,25 +1991,14 @@ $('btn-play').addEventListener('click', () => Player.toggle());
 $('btn-next').addEventListener('click', () => Player.next());
 $('btn-prev').addEventListener('click', () => Player.prev());
 $('btn-close').addEventListener('click', () => Player.close());
-$('btn-play2').addEventListener('click', () => Player.toggle());
-$('btn-next2').addEventListener('click', () => Player.next());
-$('btn-prev2').addEventListener('click', () => Player.prev());
-$('btn-repeat').addEventListener('click', () => Player.cycleRepeat());
 /* Dock repeat: guarded like the lyrics wiring — an older
    index.html without the button leaves the path a no-op. */
 const barRepeatBtn = $('btn-bar-repeat');
 if (barRepeatBtn) barRepeatBtn.addEventListener('click', () => Player.cycleRepeat());
-$('btn-replay').addEventListener('click', () => Player.replay());
-$('player-cover').addEventListener('click', () => Player.openStage());
-$('player-title').addEventListener('click', () => Player.openStage());
-$('btn-stage-collapse').addEventListener('click', () => Player.closeStage());
-/* KAIRO-PARITY (2026-12-26): NOW SHOWING opens only on deliberate
-   open — from the Stage, a tap on the cover or the title. */
-const kpStageCover = $('stage-cover');
-if (kpStageCover) kpStageCover.addEventListener('click', () => Player.openNowPlaying(Player.queueLabel));
-const kpStageTitle = $('stage-title');
-if (kpStageTitle) kpStageTitle.addEventListener('click', () => Player.openNowPlaying(Player.queueLabel));
-$('stage-backdrop').addEventListener('click', () => Player.closeStage());
+/* PLAYER PARITY (2026-12-29): ONE tap from the bar opens THE player
+   (the Stage tier is retired — Kairo's one-tap road, gap #7). */
+$('player-cover').addEventListener('click', () => Player.openNowPlaying());
+$('player-title').addEventListener('click', () => Player.openNowPlaying());
 /* Now Playing page controls — same engine, same transport functions. */
 $('btn-np-play').addEventListener('click', () => Player.toggle());
 $('btn-np-next').addEventListener('click', () => Player.next());
@@ -1987,10 +2009,6 @@ $('btn-np-back10').addEventListener('click', () => Player.skipBy(-10));
 $('btn-np-fwd10').addEventListener('click', () => Player.skipBy(10));
 $('btn-np-back').addEventListener('click', () => Player.closeNowPlaying());
 $('np-volume').addEventListener('input', (e) => Player.setVolume(+e.target.value));
-$('btn-np-queue').addEventListener('click', () => {
-  Player.npQueueOpen = !Player.npQueueOpen;
-  Player.renderNpQueue();
-});
 /* Lyrics toggle: pure panel show/hide — playback is never touched. */
 const npLyricsBtn = $('btn-np-lyrics');
 if (npLyricsBtn) npLyricsBtn.addEventListener('click', () => {
@@ -2009,7 +2027,7 @@ document.addEventListener('keydown', (e) => {
 /* Seek wiring, all three faces. G-09: a seek control is only live once
    the engine reports a real duration — until then the row shows elapsed
    only and offers no false total. */
-for (const el of [Player.seekEl, Player.stageSeekEl, Player.npSeekEl]) {
+for (const el of [...new Set([Player.seekEl, Player.stageSeekEl, Player.npSeekEl])]) {
   el.addEventListener('input', () => {
     const { d } = Player.position();
     if (d > 0) Player.seekTo((el.value / 1000) * d);
