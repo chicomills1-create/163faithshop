@@ -234,9 +234,9 @@ body{background:#050505}
      songs, transport + options in it, the song list below. It is the
      SAME engine as the mini player — opening it never reloads or
      restarts the song, and the hub underneath is untouched, so Back
-     lands exactly where the song was picked from. Behind the face,
-     ambience only — the concert-crowd film, which stands down the
-     moment an artist cinematic or a music video owns the page.
+     lands exactly where the song was picked from. The player stands
+     on plain dark ground — no film behind the face (convergence
+     2026-12-30: the cinematic lives only in the zone above the songs).
      Header wording is the founder's exactly: "16:3 Faith Presents". ===== -->
 <section id="nowplaying" aria-label="Music player" hidden>
   <div class="np-scene" aria-hidden="true">
@@ -250,7 +250,7 @@ body{background:#050505}
     <header class="np-head">
       <button type="button" class="np-back" id="btn-np-back">← Back to <span id="np-back-label">Label</span></button>
       <div class="np-brand">16:3 Faith Presents</div>
-      <div class="np-now">NOW PLAYING</div>
+      <button type="button" class="np-eq-toggle" id="btn-np-eq" aria-expanded="false" hidden>EQ — Sound</button>
     </header>
         <!-- MUSIC VIDEO (founder directive 2026-12-08 — "every artist can
          have a music video; just upgrade the music video player"): the
@@ -268,7 +268,7 @@ body{background:#050505}
       <!-- VISUALIZER (parity gap #2): real analyser bars over the
            cover well while a house file plays and no cinematic or
            music video owns the zone. Drawn by Player.syncViz(). -->
-      <canvas id="np-viz" width="320" height="320" hidden></canvas>
+      <canvas id="np-viz" width="640" height="360" hidden></canvas>
     </div>
     <div class="np-card">
       <div class="np-face-row">
@@ -279,6 +279,34 @@ body{background:#050505}
       <div class="np-title" id="np-title">Nothing playing</div>
       <div class="np-sub" id="np-sub"></div>
       <a class="np-imprint" id="np-imprint" href="#/records" hidden>16:3 Faith Records presents…</a>
+      <div class="np-ended" id="np-ended" hidden>
+        <span id="np-ended-line">Song ended</span>
+        <button type="button" class="btn-gold" id="btn-np-replay">↻ Replay</button>
+      </div>
+      <!-- HOLD FACE (parity gap #11): while the anti-burn hold is
+           engaged the player STANDS STILL on the track — the face
+           says why and offers the hold's own retry road. -->
+      <div class="np-hold" id="np-hold" hidden>
+        <span id="np-hold-line">Connection lost — holding your place. Playback resumes when the network returns.</span>
+        <button type="button" class="btn-gold" id="btn-np-retry">Retry now</button>
+      </div>
+      <div class="player-seekrow np-seekrow">
+        <span id="np-elapsed">0:00</span>
+        <input type="range" id="np-seek" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled>
+        <span id="np-total"></span>
+      </div>
+      <div class="np-transport">
+        <button type="button" id="btn-np-back10" aria-label="Skip back 10 seconds">⟲<sup class="skip-n">10</sup></button>
+        <button type="button" id="btn-np-prev" aria-label="Previous track" hidden>⏮</button>
+        <button type="button" id="btn-np-play" aria-label="Play">▶</button>
+        <button type="button" id="btn-np-next" aria-label="Next track" hidden>⏭</button>
+        <button type="button" id="btn-np-fwd10" aria-label="Skip forward 10 seconds"><sup class="skip-n">10</sup>⟳</button>
+        <button type="button" id="btn-np-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
+      </div>
+      <div class="np-volume">
+        <svg class="np-vol-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+        <input type="range" id="np-volume" min="0" max="100" value="100" step="1" aria-label="Volume">
+      </div>
       <!-- VIDEO MODE (parity gap #12): on a track carrying BOTH the
            film and the house file, the listener picks the face —
            the labeled switch Kairo carries. An explicit WATCH tap
@@ -294,41 +322,12 @@ body{background:#050505}
         <span class="np-doors-label">Listen to the full track:</span>
         <span class="np-doors-links" id="np-doors-links"></span>
       </div>
-      <div class="np-ended" id="np-ended" hidden>
-        <span id="np-ended-line">Song ended</span>
-        <button type="button" class="btn-gold" id="btn-np-replay">↻ Replay</button>
-      </div>
-      <!-- HOLD FACE (parity gap #11): while the anti-burn hold is
-           engaged the player STANDS STILL on the track — the face
-           says why and offers the hold's own retry road. -->
-      <div class="np-hold" id="np-hold" hidden>
-        <span id="np-hold-line">Connection lost — holding your place. Playback resumes when the network returns.</span>
-        <button type="button" class="btn-gold" id="btn-np-retry">Retry now</button>
-      </div>
-      <div class="player-seekrow np-seekrow">
-        <button type="button" id="btn-np-play" aria-label="Play">▶</button>
-        <span id="np-elapsed">0:00</span>
-        <input type="range" id="np-seek" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled>
-        <span id="np-total"></span>
-      </div>
-      <div class="np-transport">
-        <button type="button" id="btn-np-back10" aria-label="Skip back 10 seconds">⟲<sup class="skip-n">10</sup></button>
-        <button type="button" id="btn-np-prev" aria-label="Previous track" hidden>⏮</button>
-        <button type="button" id="btn-np-next" aria-label="Next track" hidden>⏭</button>
-        <button type="button" id="btn-np-fwd10" aria-label="Skip forward 10 seconds"><sup class="skip-n">10</sup>⟳</button>
-        <button type="button" id="btn-np-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
-      </div>
-      <div class="np-volume">
-        <svg class="np-vol-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
-        <input type="range" id="np-volume" min="0" max="100" value="100" step="1" aria-label="Volume">
-      </div>
       <!-- EQ CONSOLE (parity gap #1 — Kairo's console, Faith's gold):
            a working 10-band instrument behind its toggle, present
            ONLY when the house-file engine can carry it (Kairo's law:
            absent, never greyed, where the audio path cannot). The
            bands, presets and curves are Kairo's shipped table,
            verbatim — the same instrument on both players. -->
-      <button type="button" class="np-eq-toggle" id="btn-np-eq" aria-expanded="false" hidden>EQ — Sound</button>
       <div class="np-eq" id="np-eq" hidden>
         <div class="np-eq-presets" id="np-eq-presets"></div>
         <div class="np-eq-bands" id="np-eq-bands"></div>
