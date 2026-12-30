@@ -223,50 +223,21 @@ body{background:#050505}
   <audio id="player-audio" preload="none"></audio>
 </section>
 
-<!-- ===== STAGE — expanded now-playing (Kairo parity G-01/G-02/G-03).
-     Mounted once, OUTSIDE the hub root like the bar; opening it never
-     touches the engines, so playback never interrupts. The face is the
-     track's exact album cover at hero scale + Faith's own transport —
-     NO video surface ever (PLAYER LAW). ===== -->
-<section id="stage" aria-label="Now playing" hidden>
-  <div class="stage-backdrop" id="stage-backdrop"></div>
-  <div class="stage-plate">
-    <button type="button" class="stage-collapse" id="btn-stage-collapse" aria-label="Collapse now playing">⌄</button>
-    <div class="stage-cover" id="stage-cover"><span>16:3</span></div>
-    <div class="stage-title" id="stage-title">Nothing playing</div>
-    <div class="stage-sub" id="stage-sub"></div>
-    <div class="stage-prov" id="stage-prov" hidden>Full song · YouTube</div>
-    <div class="stage-ended" id="stage-ended" hidden>
-      <span id="stage-ended-line">Song ended</span>
-      <button type="button" class="btn-gold" id="btn-replay">↻ Replay</button>
-    </div>
-    <div class="player-seekrow stage-seekrow">
-      <span id="stage-elapsed">0:00</span>
-      <input type="range" id="stage-seek" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled>
-      <span id="stage-total"></span>
-    </div>
-    <div class="player-controls stage-controls">
-      <button type="button" id="btn-prev2" aria-label="Previous track" hidden>⏮</button>
-      <button type="button" id="btn-play2" aria-label="Play">▶</button>
-      <button type="button" id="btn-next2" aria-label="Next track" hidden>⏭</button>
-      <button type="button" id="btn-repeat" aria-label="Repeat off. Tap for repeat all" aria-pressed="false" data-repeat="off">↻<sup class="rep-one">1</sup></button>
-    </div>
-    <div class="stage-queue" id="stage-queue" hidden>
-      <h3 id="stage-queue-label">Up next</h3>
-      <div class="trows stage-queue-rows" id="stage-queue-rows"></div>
-    </div>
-  </div>
-</section>
+<!-- ===== STAGE — RETIRED (founder re-scope 2026-12-29, Addendum 4):
+     the expanded tier folded into the one playlist player below.
+     Player.openStage() delegates to the player; the section is gone. ===== -->
 
-<!-- ===== NOW PLAYING — the dedicated player page (founder directive
-     2026-11-19 18:35 MST, after Kairo's separate player page). Picking a
-     song on the Label opens this full-screen view of the SAME engine: the
-     song's face stays its exact album cover; behind it, ambience only —
-     a cinematic film of a crowd at a 16:3 Faith concert, dimmed and
-     softened. The film lazy-loads on first open (never in the Label
-     entry payload) and a poster frame stands in for reduced motion.
+<!-- ===== THE PLAYER — one playlist player (founder re-scope
+     2026-12-29, Addendum 4). Opening an album, a playlist, or a
+     single song opens THIS surface: cinematic movement above the
+     songs, transport + options in it, the song list below. It is the
+     SAME engine as the mini player — opening it never reloads or
+     restarts the song, and the hub underneath is untouched, so Back
+     lands exactly where the song was picked from. Behind the face,
+     ambience only — the concert-crowd film, which stands down the
+     moment an artist cinematic or a music video owns the page.
      Header wording is the founder's exactly: "16:3 Faith Presents". ===== -->
-<section id="nowplaying" aria-label="Now playing" hidden>
+<section id="nowplaying" aria-label="Music player" hidden>
   <div class="np-scene" aria-hidden="true">
     <div class="np-poster"></div>
     <video id="np-film" muted loop playsinline preload="none"
@@ -329,9 +300,14 @@ body{background:#050505}
       <div class="np-lyrics" id="np-lyrics" hidden>
         <div class="np-lyrics-body" id="np-lyrics-body" tabindex="0" aria-label="Song lyrics"></div>
       </div>
-      <button type="button" class="np-queue-toggle" id="btn-np-queue" aria-expanded="false" hidden>Up next</button>
+      <!-- THE SONG LIST (founder re-scope 2026-12-29): the full queue
+           in play order, inline under the transport — no toggle, no
+           second surface. Rows name the position in the order that
+           will actually play (the shuffle order when shuffle is on);
+           tapping a row jumps and stays in the player. -->
       <div class="np-queue" id="np-queue" hidden>
-        <div class="trows stage-queue-rows" id="np-queue-rows"></div>
+        <h3 class="np-queue-label" id="np-queue-label">Up next</h3>
+        <div class="trows np-queue-rows" id="np-queue-rows"></div>
       </div>
     </div>
   </div>
