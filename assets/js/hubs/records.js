@@ -26313,8 +26313,7 @@ body.player-on .rec{padding-bottom:calc(var(--player-h,96px) + 84px)}
 /* ——— ARTIST-FIRST AF-2 (2026-12-23) ———
    Artist page = the home: plate hero (Packet 3 artist spec: 4/5,
    r16, photo-fill on the per-artist focus, gradient name plate),
-   the two-line identity, HEARD ON rows (playlist anatomy — the
-   rows are the album page's own .rec-pl-row stock), THE FILMS
+   the two-line identity, THE FILMS
    cards (Packet 1 motion: .25s lift, gold-dim brighten, reduced-
    motion kill). New classes only; no base rule outside the
    artist-page family is edited by this packet. */
@@ -26324,12 +26323,8 @@ body.player-on .rec{padding-bottom:calc(var(--player-h,96px) + 84px)}
 .rec-ap-plate .rec-ap-name{margin:0}
 .rec-ap-plate .rec-ap-cat{margin:10px 0 0}
 .rec-ap-id2{max-width:620px;margin:8px auto 0;color:var(--bone);font-size:16px;line-height:1.55}
-.rec-heard-host{display:flex;gap:14px;align-items:center;margin-top:24px;cursor:pointer;text-align:left}
-.rec-heard-host img{width:64px;height:64px;flex:none;border-radius:12px;object-fit:cover;border:1px solid var(--line);display:block}
-.rec-heard-album{font-family:var(--loud);text-transform:uppercase;font-size:19px;line-height:1.05;color:var(--bone)}
-.rec-heard-host:hover .rec-heard-album{color:var(--gold-hi)}
-.rec-heard-hostname{color:var(--gold-hi);font-size:13px;margin-top:3px}
-.rec-heard-more{margin-top:18px}
+.rec-face-credit{margin-top:5px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);line-height:1.5}
+.rec-railcard span.rec-rail-credit{color:var(--mute);letter-spacing:.1em}
 .rec-films{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
 @media(min-width:820px){.rec-films{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rec-films-card{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(18,18,18,.92);transition:border-color .25s ease,transform .25s ease}
@@ -27176,10 +27171,11 @@ function primarySoundOf(slug) {
 }
 
 function railCardHtml(a) {
+  const credit = creditLineOf(a);
   return `
     <article class="rec-railcard${frameClass(a)}" data-artist-page="${esc(a.slug)}" role="link" tabindex="0" aria-label="Open ${esc(a.name)} — their page">
       <img loading="lazy" src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()">
-      <div><b>${esc(a.name)}</b><span> ${esc(a.catalog)}</span></div>
+      <div><b>${esc(a.name)}</b><span> ${esc(a.catalog)}</span>${credit ? `<span class="rec-rail-credit">${esc(credit)}</span>` : ''}</div>
     </article>`;
 }
 
@@ -27576,67 +27572,13 @@ function ownPlayable(page) {
   }
   return false;
 }
-function heardRowHtml(t) {
-  const rel = t.rel;
-  const label = `${rel.title} — ${rel.artistName}`;
-  if (!t.playable) {
-    return `
-  <div class="rec-pl-row rec-pl-off reveal">
-    <span class="rec-pl-no">${t.trackNo}</span>
-    <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div>${stateHtml(rel)}</div>
-    ${t.dur ? `<span class="rec-pl-dur">${esc(t.dur)}</span>` : ''}
-  </div>`;
-  }
-  return `
-  <div class="rec-pl-row reveal" role="button" tabindex="0" data-heard-src="${esc(rel.src)}" data-heard-album="${esc(t.album.slug)}" data-heard-title="${esc(rel.title)}"${rel.video ? ` data-heard-video="${esc(rel.video)}"` : ''} aria-label="Play ${esc(label)}">
-    <span class="rec-pl-no">${t.trackNo}</span>
-    <div class="rec-pl-main"><div class="rec-pl-t">${esc(label)}</div></div>
-    ${rel.video ? `<span class="rec-pl-video" title="This song has a music video">\u25b6 VIDEO</span>` : ''}
-    ${t.dur ? `<span class="rec-pl-dur">${esc(t.dur)}</span>` : ''}
-    ${libHeartHtml(libKeyFor(rel), label)}
-  </div>`;
-}
-function heardOnHtml(page) {
-  const entries = (heardOnIndex().get(page.slug) || []).slice();
-  if (!entries.length) return '';
-  const groups = new Map();
-  for (const e of entries) {
-    if (!groups.has(e.album.slug)) groups.set(e.album.slug, { album: e.album, tracks: [] });
-    groups.get(e.album.slug).tracks.push(e);
-  }
-  const groupList = [...groups.values()];
-  for (const g of groupList) g.tracks.sort((a, b) => a.trackNo - b.trackNo);
-  groupList.sort((a, b) => {
-    const pa = a.tracks.some((t) => t.playable) ? 0 : 1, pb = b.tracks.some((t) => t.playable) ? 0 : 1;
-    if (pa !== pb) return pa - pb;
-    const ka = albumCatalogKey(a.album), kb = albumCatalogKey(b.album);
-    return ka === kb ? 0 : (ka < kb ? -1 : 1);
-  });
-  /* Cap (SPEC §3 item 7): past 24 tracks the section keeps the
-     first 24 (playable groups first) and closes with the index
-     card — the discovery loop never dead-ends. */
-  let budget = 24, capped = false;
-  const nameOf = (slug) => { const a = (pagesDoc.artists || []).find((x) => x.slug === slug); return a ? a.name : slug; };
-  const groupHtml = (g) => {
-    if (budget <= 0) { capped = true; return ''; }
-    const tracks = g.tracks.slice(0, budget);
-    if (tracks.length < g.tracks.length) capped = true;
-    budget -= tracks.length;
-    const principals = ALBUM_PRINCIPALS[g.album.slug] || [];
-    const hostName = principals.length ? principals.map(nameOf).join(' & ') : '16:3 Faith Records — the house';
-    return `
-    <div class="rec-heard-host" data-album-page="${esc(g.album.slug)}" role="link" tabindex="0" aria-label="Open ${esc(g.album.title)} — its page">
-      <img loading="lazy" src="${esc(g.album.cover)}" alt="" onerror="this.remove()">
-      <div><div class="rec-heard-album">${esc(g.album.title)}</div><div class="rec-heard-hostname">${esc(hostName)}</div></div>
-    </div>
-    <div class="rec-pl-list">${tracks.map((t) => heardRowHtml(t)).join('')}</div>`;
-  };
-  const body = groupList.map(groupHtml).join('');
-  return `
-    <div class="rec-sechead reveal"><span class="no">Heard On</span><h2>Heard<em> on.</em></h2><p>Guest spots — every door they opened on somebody else's record.</p></div>
-    ${body}${capped ? `
-    <div class="rec-heard-more"><button type="button" class="rec-wall-toggle" data-artists-index>See everyone — the A–Z index <span>→</span></button></div>` : ''}`;
-}
+/* FOUNDER ORDER (2026-12-30): the standalone "HEARD ON." section is
+   REMOVED from artist pages — gone, not hidden. Guest appearances now
+   live where Kairo keeps them: inside the artist cards themselves,
+   as a credit line (creditLineOf — "HEARD ON · <track> — <host>").
+   heardOnIndex() below remains the guest-appearance index of record:
+   it feeds the card credit lines and the playability laws (the wall
+   bar, the album faces) — it renders nothing itself. */
 
 /* THE FILMS (SPEC §2e): the strip exists ONLY for holders — a
    premiere-video track (poster = the album cover, tap = the house
@@ -27870,14 +27812,36 @@ function cardLineOf(page) {
   return CARD_LINE[page.slug] || page.lane || '';
 }
 
+/* THE CREDIT LINE (founder order 2026-12-30 — "copy Kairo"): on
+   Kairo, an artist card carries a credit line under the tagline —
+   "LATEST RELEASE · <album>" for an act with a record of their own,
+   "HEARD ON · <TRACK> FT. <GUEST> — <ARTIST>" for an act known by a
+   guest spot. Guest-appearance info lives INSIDE the card, never as
+   a standalone list section. Faith speaks the same grammar, gold:
+   own principal album first, then a playable flagship single, then
+   the act's first playable guest spot (the catalog track title
+   already carries its "ft." credit, so the line reads exactly as
+   Kairo's does). No credit, no line — never a placeholder. */
+function creditLineOf(page) {
+  const albums = principalAlbumsOf(page.slug);
+  if (albums.length) return 'LATEST RELEASE · ' + albums[0].title;
+  const flag = flagshipOf(page);
+  if (flag) return 'LATEST RELEASE · ' + flag.title;
+  const edges = (heardOnIndex().get(page.slug) || []).filter((e) => e.playable);
+  if (edges.length) return 'HEARD ON · ' + edges[0].title + ' — ' + edges[0].hostName;
+  return '';
+}
+
 function faceCardHtml(page, onLine) {
+  const credit = creditLineOf(page);
   return `
     <article class="rec-face-card${frameClass(page)}" data-artist-page="${esc(page.slug)}" role="link" tabindex="0" aria-label="Open ${esc(page.name)} — their page">
-      <div class="rec-face-art"><img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)} onerror="this.remove()">
+      <div class="rec-face-art"><img loading="lazy" src="${esc(page.portrait)}" alt=""${frameStyle(page)}" onerror="this.remove()">
         <div class="rec-face-plate"><span class="rec-face-name">${esc(page.name)}</span></div>
       </div>
       <p class="rec-face-line">${esc(cardLineOf(page))}</p>${onLine ? `
-      <p class="rec-face-on">On: ${esc(onLine)}</p>` : ''}
+      <p class="rec-face-on">On: ${esc(onLine)}</p>` : ''}${credit ? `
+      <p class="rec-face-credit">${esc(credit)}</p>` : ''}
     </article>`;
 }
 
@@ -28055,7 +28019,6 @@ function artistPageHtml(page) {
      template consumes albumsSection/recordsSection below.) */
   const idFirst = firstSentence(page.identity);
   const idRest = restSentences(page.identity);
-  const heardSection = heardOnHtml(page);
   const filmsSection = filmsHtml(page);
   const myAlbums = principalAlbumsOf(page.slug);
   const myAlbumSlugs = new Set(myAlbums.map((a) => a.slug));
@@ -28082,7 +28045,7 @@ function artistPageHtml(page) {
       <p class="rec-ap-id2">${esc(idFirst)}</p>
       <span class="rec-chip rec-ap-chip">Signed to 16:3 Faith Records</span>
       <p class="rec-ap-bio">${esc(page.bio)}</p>
-    </section>${albumsSection}${recordsSection}${heardSection}${filmsSection}
+    </section>${albumsSection}${recordsSection}${filmsSection}
     <div class="rec-sechead reveal"><span class="no">The Story</span><h2>Who<em> they are.</em></h2></div>
     <div class="rec-ap-story reveal">
       ${idRest ? `<p class="lead">${esc(idRest)}</p>` : ''}
@@ -28156,28 +28119,6 @@ function renderArtistPage(root, { player } = {}, page) {
     const apCine = cineOfPage(page);
     player.play({ title: btn.dataset.playTitle, sub: btn.dataset.playSub, src: btn.dataset.playSrc, cover: apRel ? (apRel.art || null) : null, artistArt: page.portrait || null, cine: apCine.cine, cineFocus: apCine.cineFocus, video: videoOfSrc(btn.dataset.playSrc) || btn.dataset.playVideo || null });
   }));
-  /* HEARD ON rows (AF-2): a tap starts the HOST album's queue
-     at that track — the shared albumQueue construction, exactly
-     as the album page's own rows play. A shell without
-     playQueue falls back to the single-track call carrying the
-     queue track's stage fields. */
-  root.querySelectorAll('[data-heard-src]').forEach((rowEl) => {
-    const playRow = () => {
-      if (!player) return;
-      const album = ALBUMS.find((a) => a.slug === rowEl.dataset.heardAlbum);
-      if (!album) return;
-      const { tracks, indexBySrc } = albumQueue(album);
-      const qi = indexBySrc[rowEl.dataset.heardSrc];
-      if (player.playQueue && tracks.length && qi !== undefined) { player.playQueue(tracks, qi, album.title); return; }
-      const t = qi !== undefined ? tracks[qi] : null;
-      player.play({ title: rowEl.dataset.heardTitle, sub: album.title, src: rowEl.dataset.heardSrc, cover: album.cover, artistArt: t ? t.artistArt : null, cine: t ? t.cine : null, cineFocus: t ? t.cineFocus : null, video: rowEl.dataset.heardVideo || null });
-    };
-    rowEl.addEventListener('click', playRow);
-    rowEl.addEventListener('keydown', (e) => {
-      if (e.target !== rowEl) return;
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playRow(); }
-    });
-  });
   if (window.FaithMotion) window.FaithMotion.armReveals(root);
   window.__records = {
     ready: true,
@@ -28870,7 +28811,8 @@ function shelfCardHtml(page) {
         <div class="rec-face-plate"><span class="rec-face-name">${esc(page.name)}</span></div>
       </div>
       <p class="rec-face-line">${esc(cardLineOf(page))}</p>${t.status ? `
-      <p class="rec-face-status">${esc(t.status)}</p>` : ''}
+      <p class="rec-face-status">${esc(t.status)}</p>` : ''}${creditLineOf(page) ? `
+      <p class="rec-face-credit">${esc(creditLineOf(page))}</p>` : ''}
     </article>`;
 }
 
