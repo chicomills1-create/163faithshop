@@ -952,9 +952,10 @@ const Player = {
     if (this.shuffle && this.shuffleOrder && this.shuffleOrder.length === this.queue.length) return this.shuffleOrder;
     return this.queue.map((_, i) => i);
   },
-  /* The song list inside the player: the FULL order, current track
-     marked, labeled from the queue's own source (G-02) — "Up next —
-     from <source>". It stands inline under the transport (no toggle):
+  /* The song list inside the player: from the current track forward
+     in play order, current track marked, labeled from the queue's own
+     source (G-02) — "Up next — from <source>". It stands inline under
+     the transport (no toggle):
      opening an album, a playlist, or a song opens THIS player, and
      the songs are simply there. Tapping a row jumps and stays in the
      player. */
@@ -966,8 +967,16 @@ const Player = {
     const from = this.queueLabel || (this.current && this.current.sub) || '';
     if (this.npQueueLabelEl) this.npQueueLabelEl.textContent = this.queueLabel ? `Up next — from ${this.queueLabel}` : 'Up next';
     const order = this.displayOrder();
+    /* FOUNDER DEFECT CURE (2026-12-30): "Up next" means what plays
+       NEXT — the list starts at the current track (marked Now
+       playing) and runs forward in play order; tracks already
+       played never appear above it under this heading. Row numbers
+       keep their play-order positions; in shuffle the list follows
+       the maintained shuffle order, as displayOrder() returns it. */
+    const startPos = Math.max(0, order.indexOf(this.qIndex));
     this.npQueueRowsEl.innerHTML = '';
-    order.forEach((i, pos) => {
+    order.slice(startPos).forEach((i, k) => {
+      const pos = startPos + k;
       const t = this.queue[i];
       const row = document.createElement('button');
       row.type = 'button';
@@ -2213,10 +2222,14 @@ const Player = {
     if (!cur) return;
     const entry = (this.qIndex >= 0 && this.qIndex < this.queue.length) ? this.queue[this.qIndex] : null;
     const rawTitle = (entry && entry.title) || cur.title || '';
-    let title = rawTitle, artist = '';
+    /* FOUNDER DEFECT CURE (2026-12-30): the header identity is the
+       playing track's FULL title — and so is the OS surface's. The
+       old split at the billing dash fed the lock screen a fragment
+       of the title; the title now goes out verbatim, the billing
+       name rides as the artist. */
+    const title = rawTitle;
     const cut = rawTitle.lastIndexOf(' — ');
-    if (cut > 0) { title = rawTitle.slice(0, cut); artist = rawTitle.slice(cut + 3); }
-    else if (!entry) artist = cur.sub || '';
+    const artist = cut > 0 ? rawTitle.slice(cut + 3) : (cur.sub || '');
     const album = (entry && entry.sub) || this.queueLabel || '';
     const art = [];
     const seen = {};
@@ -2387,7 +2400,9 @@ if (npLyricsBtn) npLyricsBtn.addEventListener('click', () => {
   Player.npLyricsOpen = !Player.npLyricsOpen;
   Player.syncLyrics();
 });
-$('np-film').addEventListener('playing', () => $('nowplaying').classList.add('film-on'));
+/* The backdrop film's 'playing' listener retired with its element
+   (founder defect cure 2026-12-30): #np-film no longer exists in the
+   markup, and an unguarded lookup here halted the whole shell. */
 /* NOW-PLAYING STAGE: a hidden tab pauses the cinematic; a visible
    one re-syncs it (syncCine re-reads every gate). */
 document.addEventListener('visibilitychange', () => { Player.syncCine(); Player.syncMiniCine(); });
