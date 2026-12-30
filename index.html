@@ -6,7 +6,7 @@
 <title>16:3 Faith — Films · Read · Pray · The Label</title>
 <meta name="description" content="16:3 Faith — the futuristic hip-hop church. Six hubs: Films, Read, Pray, Community, Give, Shop — and 16:3 Faith Records, the house label. Commit thy works unto the LORD. — Proverbs 16:3">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia'>16:3</text></svg>">
-<link rel="stylesheet" href="assets/css/shell.css?v=2026-12-29-parity3">
+<link rel="stylesheet" href="assets/css/shell.css">
 <link rel="stylesheet" href="assets/css/store-links.css?v=2026-12-22-1">
 <style>
 /* SPA SPEED P5 (2026-12-23): the branded instant frame. #hub-root used
@@ -279,6 +279,21 @@ body{background:#050505}
       <div class="np-title" id="np-title">Nothing playing</div>
       <div class="np-sub" id="np-sub"></div>
       <a class="np-imprint" id="np-imprint" href="#/records" hidden>16:3 Faith Records presents…</a>
+      <!-- VIDEO MODE (parity gap #12): on a track carrying BOTH the
+           film and the house file, the listener picks the face —
+           the labeled switch Kairo carries. An explicit WATCH tap
+           always opens the film; the switch is the standing choice
+           for queue plays and for flipping the current track. -->
+      <div class="np-vmode" id="np-vmode" hidden>
+        <span class="np-vmode-label">Full song —</span>
+        <button type="button" class="np-vmode-btn" id="btn-np-vmode" aria-pressed="true">Official video</button>
+      </div>
+      <!-- LISTEN DOORS (parity gap #13): doors render only when a
+           real external door exists for the current track. -->
+      <div class="np-doors" id="np-doors" hidden>
+        <span class="np-doors-label">Listen to the full track:</span>
+        <span class="np-doors-links" id="np-doors-links"></span>
+      </div>
       <div class="np-ended" id="np-ended" hidden>
         <span id="np-ended-line">Song ended</span>
         <button type="button" class="btn-gold" id="btn-np-replay">↻ Replay</button>
@@ -398,7 +413,7 @@ body{background:#050505}
   </div>
 </div>
 
-<script type="module" src="assets/js/shell.js?v=2026-12-29-parity3"></script>
+<script type="module" src="assets/js/shell.js?v=2026-12-29-repeatcure"></script>
 <script type="module" src="assets/js/store-links.js?v=2026-12-22-1"></script>
 <script>
 if ('serviceWorker' in navigator) {
