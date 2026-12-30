@@ -116,6 +116,13 @@ const Player = {
   npStateEl: $('np-state'),        // PARITY P2: audio-state pill (player)
   npGradeEl: $('np-grade'),        // PARITY P2: FAITH HD grade badge (house files)
   npHoldEl: $('np-hold'),          // PARITY P2: the stationary hold face
+  npEqToggleEl: $('btn-np-eq'),    // PARITY P3: EQ console toggle
+  npEqEl: $('np-eq'),              // PARITY P3: EQ console
+  npEqPresetsEl: $('np-eq-presets'),
+  npEqBandsEl: $('np-eq-bands'),
+  npEqStateEl: $('np-eq-state'),
+  npEqBypassEl: $('btn-np-eq-bypass'),
+  npVizEl: $('np-viz'),            // PARITY P3: visualizer canvas
    npImprintEl: $('np-imprint'),
   npEndedEl: $('np-ended'),
   npEndedLineEl: $('np-ended-line'),
@@ -279,6 +286,8 @@ const Player = {
     this.syncLyrics();
     this.syncRepeat();
     this.syncFaceTruth();
+    this.syncEqFace();
+    this.syncViz();
     this._msMetadata();
     this._msPlayback();
     this.emit();
@@ -522,6 +531,183 @@ const Player = {
     if (this.npGradeEl) this.npGradeEl.hidden = !(this.current && this.engine === 'audio');
     if (this.npHoldEl) this.npHoldEl.hidden = !(this._wdNetHold && this.current);
   },
+  /* ---------- EQ + VISUALIZER (PLAYER PARITY P3, gaps #1 #2) -------
+     Kairo's instrument, mirrored: the same 10 ISO bands, the same
+     six preset curves (their shipped eq-presets table, verbatim —
+     preset names are taste labels, never claims about the
+     recording), the same chain: source → 10 biquads → analyser →
+     gain → destination. House files only: the graph hangs off the
+     <audio> element, so the YouTube and video engines never carry
+     it, and the console + visualizer are ABSENT (never greyed) for
+     a rendition the graph cannot hear — Kairo's own law. The
+     faith-films bucket answers CORS for the house origin (verified
+     2026-12-29), and the element runs crossOrigin="anonymous" from
+     init, so the graph hears the real signal, not silence. The EQ
+     shapes playback; that is all it ever claims. */
+  EQ_FREQS: [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000],
+  EQ_LABELS: ['31', '62', '125', '250', '500', '1k', '2k', '4k', '8k', '16k'],
+  EQ_PRESETS: [
+    { id: 'flat', name: 'Flat', gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+    { id: 'bass-stage', name: 'Bass Stage', gains: [8, 7, 5, 2, 0, 0, 0, 0, 0, 0] },
+    { id: 'vocal-forward', name: 'Vocal Forward', gains: [-3, -2, 0, 2, 4, 5, 4, 3, 1, 0] },
+    { id: 'night-drive', name: 'Night Drive', gains: [5, 4, 3, 1, 0, -1, 0, 1, 2, 3] },
+    { id: 'acoustic-air', name: 'Acoustic Air', gains: [-2, -1, 0, 1, 2, 2, 3, 4, 4, 5] },
+    { id: 'full-stage', name: 'Full Stage', gains: [6, 5, 4, 2, 1, 2, 3, 4, 5, 6] },
+  ],
+  eqCtx: null, eqNodes: null, eqBuilt: false,
+  eqCurve: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], eqBypass: false, eqOpen: false, _eqRaf: 0,
+  eqAvailable() { return this.engine === 'audio' && !!this.current; },
+  ensureEqGraph() {
+    if (this.eqNodes) { if (this.eqCtx && this.eqCtx.state === 'suspended') this.eqCtx.resume(); return true; }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC || !this.audio) return false;
+      const ctx = new AC();
+      const source = ctx.createMediaElementSource(this.audio);
+      const filters = this.EQ_FREQS.map((f, i) => {
+        const b = ctx.createBiquadFilter();
+        b.type = i === 0 ? 'lowshelf' : i === this.EQ_FREQS.length - 1 ? 'highshelf' : 'peaking';
+        b.frequency.value = f;
+        if (b.type === 'peaking') b.Q.value = 1.1;
+        b.gain.value = this.eqBypass ? 0 : this.eqCurve[i];
+        return b;
+      });
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.78;
+      const gain = ctx.createGain(); gain.gain.value = this.volume / 100;
+      let node = source;
+      for (const b of filters) { node.connect(b); node = b; }
+      node.connect(analyser); analyser.connect(gain); gain.connect(ctx.destination);
+      this.audio.volume = 1; /* the graph's gain owns the level from here */
+      this.eqCtx = ctx; this.eqNodes = { source, filters, analyser, gain };
+      return true;
+    } catch (e) { return false; }
+  },
+  applyEq() {
+    if (!this.eqNodes) return;
+    const t = this.eqCtx.currentTime;
+    this.eqNodes.filters.forEach((b, i) => b.gain.setTargetAtTime(this.eqBypass ? 0 : this.eqCurve[i], t, 0.03));
+    this.syncEqFace();
+  },
+  eqPresetName() {
+    if (this.eqBypass) return 'Bypassed';
+    const m = this.EQ_PRESETS.find((p) => p.gains.every((g, i) => g === this.eqCurve[i]));
+    return m ? m.name : 'Custom';
+  },
+  buildEqConsole() {
+    if (this.eqBuilt || !this.npEqPresetsEl || !this.npEqBandsEl) return;
+    this.eqBuilt = true;
+    for (const p of this.EQ_PRESETS) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'np-eq-preset'; b.dataset.preset = p.id; b.textContent = p.name;
+      b.addEventListener('click', () => { this.eqCurve = p.gains.slice(); this.eqBypass = false; this.applyEq(); });
+      this.npEqPresetsEl.append(b);
+    }
+    this.EQ_FREQS.forEach((f, i) => {
+      const col = document.createElement('div');
+      col.className = 'np-eq-band';
+      const meter = document.createElement('div');
+      meter.className = 'np-eq-meter'; meter.dataset.band = String(i);
+      const fill = document.createElement('div');
+      fill.className = 'np-eq-meter-fill'; meter.append(fill);
+      const slider = document.createElement('input');
+      slider.type = 'range'; slider.min = '-12'; slider.max = '12'; slider.step = '0.5'; slider.value = '0';
+      slider.className = 'np-eq-slider'; slider.dataset.band = String(i);
+      slider.setAttribute('aria-label', `EQ ${this.EQ_LABELS[i]} Hz band`);
+      slider.addEventListener('input', () => {
+        this.eqCurve[i] = Math.max(-12, Math.min(12, +slider.value || 0));
+        this.eqBypass = false;
+        this.applyEq();
+      });
+      const val = document.createElement('span');
+      val.className = 'np-eq-val'; val.dataset.band = String(i); val.textContent = '0';
+      const lab = document.createElement('span');
+      lab.className = 'np-eq-lab'; lab.textContent = this.EQ_LABELS[i];
+      col.append(meter, slider, val, lab);
+      this.npEqBandsEl.append(col);
+    });
+  },
+  syncEqFace() {
+    const avail = this.eqAvailable();
+    if (this.npEqToggleEl) {
+      this.npEqToggleEl.hidden = !avail;
+      this.npEqToggleEl.setAttribute('aria-expanded', String(this.eqOpen && avail));
+    }
+    if (this.npEqEl) this.npEqEl.hidden = !(avail && this.eqOpen);
+    if (avail && this.eqOpen) {
+      this.buildEqConsole();
+      if (this.eqBuilt) {
+        this.npEqBandsEl.querySelectorAll('.np-eq-slider').forEach((s) => { s.value = String(this.eqCurve[+s.dataset.band]); });
+        this.npEqBandsEl.querySelectorAll('.np-eq-val').forEach((v) => { const g = this.eqCurve[+v.dataset.band]; v.textContent = (g > 0 ? '+' : '') + g; });
+        this.npEqPresetsEl.querySelectorAll('.np-eq-preset').forEach((b) => b.classList.toggle('on', !this.eqBypass && this.eqPresetName() === b.textContent));
+      }
+      if (this.npEqStateEl) this.npEqStateEl.textContent = this.eqPresetName();
+      if (this.npEqBypassEl) this.npEqBypassEl.setAttribute('aria-pressed', String(this.eqBypass));
+    }
+    this._eqKick();
+  },
+  /* The visualizer: real analyser bars in the cinematic zone while
+     a house file plays and neither the artist cinematic nor a music
+     video owns the zone. Reduced motion stands it down — the cover
+     still is the face. */
+  vizShown() {
+    return !!(this.npVizEl && this.npOpen && this.engine === 'audio' && this.current
+      && !this.current.video && !this.current.cine
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  },
+  syncViz() {
+    const show = this.vizShown();
+    if (this.npVizEl) this.npVizEl.hidden = !show;
+    if (show) this.ensureEqGraph();
+    this._eqKick();
+  },
+  _eqKick() {
+    const want = !!(this.eqNodes && (this.vizShown() || (this.eqOpen && this.eqAvailable())));
+    if (want && !this._eqRaf) {
+      const step = () => { this._eqRaf = requestAnimationFrame(step); this._eqDraw(); };
+      this._eqRaf = requestAnimationFrame(step);
+    } else if (!want && this._eqRaf) {
+      cancelAnimationFrame(this._eqRaf); this._eqRaf = 0;
+    }
+  },
+  _eqDraw() {
+    const an = this.eqNodes && this.eqNodes.analyser;
+    if (!an) return;
+    const data = new Uint8Array(an.frequencyBinCount);
+    an.getByteFrequencyData(data);
+    const binHz = (this.eqCtx.sampleRate / 2) / an.frequencyBinCount;
+    const levelAt = (f) => {
+      const lo = Math.max(1, Math.floor((f / 1.414) / binHz));
+      const hi = Math.min(data.length - 1, Math.ceil((f * 1.414) / binHz));
+      let m = 0;
+      for (let b = lo; b <= hi; b++) if (data[b] > m) m = data[b];
+      return m / 255;
+    };
+    if (this.eqOpen && this.npEqBandsEl) {
+      this.npEqBandsEl.querySelectorAll('.np-eq-meter-fill').forEach((fill) => {
+        fill.style.height = `${Math.round(levelAt(this.EQ_FREQS[+fill.parentElement.dataset.band]) * 100)}%`;
+      });
+    }
+    const cv = this.npVizEl;
+    if (cv && !cv.hidden) {
+      const g = cv.getContext('2d');
+      if (g) {
+        const W = cv.width, H = cv.height;
+        g.clearRect(0, 0, W, H);
+        const bars = 28, bw = W / bars;
+        for (let i = 0; i < bars; i++) {
+          const f = 40 * Math.pow(14000 / 40, i / (bars - 1));
+          const v = levelAt(f);
+          const h = Math.max(3, v * (H - 30));
+          const grad = g.createLinearGradient(0, H - h, 0, H);
+          grad.addColorStop(0, 'rgba(243,225,158,.95)');
+          grad.addColorStop(1, 'rgba(212,175,55,.45)');
+          g.fillStyle = grad;
+          g.fillRect(i * bw + 2, H - h, bw - 4, h);
+        }
+      }
+    }
+  },
   /* G-04 (no dead controls) + G-08 (accessible names carry the claim):
      prev/next/play/close render only when they can act, and their names
      name the track they act on. */
@@ -618,6 +804,8 @@ const Player = {
     this.renderNpQueue();
     this.ensureLyrics();
     this.syncLyrics();
+    this.syncEqFace();
+    this.syncViz();
     this.emit();
   },
   closeNowPlaying() {
@@ -627,6 +815,7 @@ const Player = {
     document.body.classList.remove('np-open');
     if (this.npFilmEl) this.npFilmEl.pause();
     this.syncCine();
+    this.syncViz();
     this.emit();
   },
   startFilm() {
@@ -716,7 +905,12 @@ const Player = {
   },
   applyVolume() {
     if (this.engine === 'yt' && this.ytReady && this.yt.setVolume) this.yt.setVolume(this.volume);
-    if (this.engine === 'audio') this.audio.volume = this.volume / 100;
+    /* PARITY P3: once the EQ graph exists it owns the audio level
+       (the element itself sits at unity — a media-element source
+       reads the element post-volume in some engines and pre-volume
+       in others; the graph gain is the one truth). */
+    if (this.engine === 'audio' && this.eqNodes) this.eqNodes.gain.gain.setTargetAtTime(this.volume / 100, this.eqCtx.currentTime, 0.02);
+    else if (this.engine === 'audio') this.audio.volume = this.volume / 100;
     if (this.engine === 'video' && this.videoEl) this.videoEl.volume = this.volume / 100;
   },
 
@@ -1830,6 +2024,8 @@ const Player = {
     this.syncDock();
     this.renderQueue();
     this.renderNpQueue();
+    this.syncEqFace();
+    this.syncViz();
     this.emit();
   },
   position() {
@@ -1950,6 +2146,7 @@ const Player = {
 Player.syncDock(); /* idle at first paint: no track, no dock */
 Player.syncRepeat(); /* repeat faces paint their mode from first load */
 Player._msInit(); /* MEDIASESSION PACKET: OS transport handlers, registered once */
+Player.audio.crossOrigin = 'anonymous'; /* PARITY P3: every house file is served CORS-open to this origin — the EQ graph must hear the real signal (set before any src loads) */
 Player._wdStart(); /* ADVANCE CURE v2: the stall watchdog runs for the page's life */
 Player.audio.addEventListener('play', () => Player.setPlayingUI(true));
 Player.audio.addEventListener('pause', () => Player.setPlayingUI(false));
@@ -2055,6 +2252,16 @@ $('np-volume').addEventListener('input', (e) => Player.setVolume(+e.target.value
    timer and a gesture take). */
 const npRetryBtn = $('btn-np-retry');
 if (npRetryBtn) npRetryBtn.addEventListener('click', () => { if (Player.qIndex >= 0) Player.playAt(Player.qIndex); });
+/* PARITY P3: the EQ console toggle + bypass. Opening the console is
+   the gesture that builds the WebAudio graph. */
+const npEqBtn = $('btn-np-eq');
+if (npEqBtn) npEqBtn.addEventListener('click', () => {
+  Player.eqOpen = !Player.eqOpen;
+  if (Player.eqOpen) Player.ensureEqGraph();
+  Player.syncEqFace();
+});
+const npEqBypassBtn = $('btn-np-eq-bypass');
+if (npEqBypassBtn) npEqBypassBtn.addEventListener('click', () => { Player.eqBypass = !Player.eqBypass; Player.applyEq(); });
 /* Lyrics toggle: pure panel show/hide — playback is never touched. */
 const npLyricsBtn = $('btn-np-lyrics');
 if (npLyricsBtn) npLyricsBtn.addEventListener('click', () => {
