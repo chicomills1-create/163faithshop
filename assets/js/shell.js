@@ -112,6 +112,10 @@ const Player = {
   barLibBtn: null,
   npSubEl: $('np-sub'),
   npProvEl: $('np-prov'),
+  barStateEl: $('player-state'),   // PARITY P2: audio-state pill (bar)
+  npStateEl: $('np-state'),        // PARITY P2: audio-state pill (player)
+  npGradeEl: $('np-grade'),        // PARITY P2: FAITH HD grade badge (house files)
+  npHoldEl: $('np-hold'),          // PARITY P2: the stationary hold face
    npImprintEl: $('np-imprint'),
   npEndedEl: $('np-ended'),
   npEndedLineEl: $('np-ended-line'),
@@ -274,6 +278,7 @@ const Player = {
     this.syncCine();
     this.syncLyrics();
     this.syncRepeat();
+    this.syncFaceTruth();
     this._msMetadata();
     this._msPlayback();
     this.emit();
@@ -472,6 +477,7 @@ const Player = {
     this.play2Btn.textContent = glyph;
     this.npPlayBtn.textContent = glyph;
     this.syncTransport(playing);
+    this.syncFaceTruth();
     this._msPlayback();
   },
   /* G-05: buffering shows on the play control only — no fake percentages. */
@@ -480,6 +486,41 @@ const Player = {
     this.playBtn.classList.toggle('buffering', this.buffering);
     this.play2Btn.classList.toggle('buffering', this.buffering);
     this.npPlayBtn.classList.toggle('buffering', this.buffering);
+    this.syncFaceTruth();
+  },
+  /* ---------- FACE-TRUTH PACK (PLAYER PARITY P2, gaps #3 #4 #11) ----
+     Every face tells the same truth about the audio: a STATE PILL
+     (what the rendition is doing right now), a GRADE BADGE (FAITH HD
+     on the house's own files — the house's own grade, exactly
+     Kairo's "Kairo HD" law; absent, never greyed, on a YouTube
+     rendition the house did not master), and a stationary HOLD FACE
+     while the anti-burn hold is engaged. All reads are face-side:
+     the watchdog's state is observed, never written, from here. */
+  audioState() {
+    if (!this.current) return '';
+    if (this._wdNetHold) return 'Holding your place';
+    if (this.ended) return 'Ended';
+    const elErr = (this.engine === 'audio' && this.audio && this.audio.error)
+      || (this.engine === 'video' && this.videoEl && this.videoEl.error);
+    if (elErr) return "Didn't play";
+    if (this.buffering) return 'Loading';
+    const playing = this.engine === 'yt' && this.ytReady ? this.yt.getPlayerState() === 1
+      : this.engine === 'audio' ? !this.audio.paused
+      : this.engine === 'video' && this.videoEl ? !this.videoEl.paused : false;
+    return playing ? 'Playing' : 'Paused';
+  },
+  syncFaceTruth() {
+    const state = this.audioState();
+    for (const el of [this.barStateEl, this.npStateEl]) {
+      if (!el) continue;
+      el.hidden = !state;
+      if (state) { el.textContent = state; el.setAttribute('aria-label', `Audio state: ${state}`); }
+    }
+    /* The grade is the house's claim about its own file: house-file
+       (audio) engine only. A video premiere's grade rides its film;
+       a YouTube rendition is not the house's master. */
+    if (this.npGradeEl) this.npGradeEl.hidden = !(this.current && this.engine === 'audio');
+    if (this.npHoldEl) this.npHoldEl.hidden = !(this._wdNetHold && this.current);
   },
   /* G-04 (no dead controls) + G-08 (accessible names carry the claim):
      prev/next/play/close render only when they can act, and their names
@@ -2009,6 +2050,11 @@ $('btn-np-back10').addEventListener('click', () => Player.skipBy(-10));
 $('btn-np-fwd10').addEventListener('click', () => Player.skipBy(10));
 $('btn-np-back').addEventListener('click', () => Player.closeNowPlaying());
 $('np-volume').addEventListener('input', (e) => Player.setVolume(+e.target.value));
+/* PARITY P2: the hold face's retry rides the hold's own road — a
+   fresh play decision on the held track (the same retry the hold's
+   timer and a gesture take). */
+const npRetryBtn = $('btn-np-retry');
+if (npRetryBtn) npRetryBtn.addEventListener('click', () => { if (Player.qIndex >= 0) Player.playAt(Player.qIndex); });
 /* Lyrics toggle: pure panel show/hide — playback is never touched. */
 const npLyricsBtn = $('btn-np-lyrics');
 if (npLyricsBtn) npLyricsBtn.addEventListener('click', () => {
@@ -2052,6 +2098,7 @@ setInterval(() => {
     if (!known) seek.value = 0;
   }
   Player._msPosition();
+  Player.syncFaceTruth(); /* PARITY P2: the hold engages inside watchdog ticks — the face follows within a beat */
 }, 500);
 window.FaithPlayer = Player;
 
