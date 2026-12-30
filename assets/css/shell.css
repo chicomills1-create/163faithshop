@@ -188,6 +188,15 @@ h2 .g{color:var(--gold)}
 .player-title:disabled{cursor:default}
 .prov-chip{flex:none;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);
   border:1px solid var(--gold-dim);border-radius:999px;padding:2px 8px;white-space:nowrap}
+/* FACE-TRUTH PACK (PARITY P2): the audio-state pill + the house
+   grade badge ride beside the provenance chip on every face. */
+.state-pill{flex:none;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--bone);
+  border:1px solid rgba(239,233,220,.35);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.np-face-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.grade-badge{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#0a0a0a;background:var(--gold);
+  border-radius:999px;padding:2px 8px;white-space:nowrap;font-weight:700}
+.np-hold{margin-top:14px;border:1px dashed var(--gold-dim);border-radius:14px;padding:12px 14px;color:var(--bone);font-size:14px}
+.np-hold .btn-gold{margin-left:10px;padding:9px 18px;font-size:11.5px}
 .player-controls button{position:relative}
 #player-seek:disabled,.stage-seekrow input:disabled{cursor:default;opacity:.45}
 #btn-play.buffering,#btn-play2.buffering{color:transparent}
