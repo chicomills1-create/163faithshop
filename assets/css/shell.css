@@ -301,8 +301,12 @@ body.np-open{overflow:hidden}
    stands on plain dark ground (Kairo convergence: ChillBackdrop and
    StageBand retired, Q3 plain ground). The header carries the EQ
    toggle in its right cell, as Kairo’s header does. */
-#np-film{display:none}
-.np-poster{display:none}
+/* Founder defect cure (2026-12-30): the convergence blanket hides
+   (#np-film / .np-poster display:none) are REMOVED. The backdrop is
+   retired in the markup itself (index.html) — plain dark ground, as
+   Kairo stands — and the cinematic zone's film is never hidden: the
+   film element paints, its poster is the fallback only when no cine
+   exists. */
 .np-head .np-eq-toggle{margin-top:0;justify-self:end}
 .np-card{width:min(560px,calc(100vw - 24px));flex:none;background:rgba(11,9,5,.74);border:1px solid var(--gold-dim);
   border-radius:20px;padding:20px 22px 18px;backdrop-filter:blur(12px);text-align:center;box-shadow:0 26px 64px rgba(0,0,0,.88)}
