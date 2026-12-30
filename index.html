@@ -6,7 +6,7 @@
 <title>16:3 Faith — Films · Read · Pray · The Label</title>
 <meta name="description" content="16:3 Faith — the futuristic hip-hop church. Six hubs: Films, Read, Pray, Community, Give, Shop — and 16:3 Faith Records, the house label. Commit thy works unto the LORD. — Proverbs 16:3">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia'>16:3</text></svg>">
-<link rel="stylesheet" href="assets/css/shell.css?v=2026-12-29-parity2">
+<link rel="stylesheet" href="assets/css/shell.css">
 <link rel="stylesheet" href="assets/css/store-links.css?v=2026-12-22-1">
 <style>
 /* SPA SPEED P5 (2026-12-23): the branded instant frame. #hub-root used
@@ -263,7 +263,13 @@ body{background:#050505}
     <div class="np-video" id="np-video-slot" hidden>
       <video id="player-video" playsinline preload="none"></video>
     </div>
-    <div class="np-cover" id="np-cover"><span>16:3</span></div>
+    <div class="np-cover-wrap">
+      <div class="np-cover" id="np-cover"><span>16:3</span></div>
+      <!-- VISUALIZER (parity gap #2): real analyser bars over the
+           cover well while a house file plays and no cinematic or
+           music video owns the zone. Drawn by Player.syncViz(). -->
+      <canvas id="np-viz" width="320" height="320" hidden></canvas>
+    </div>
     <div class="np-card">
       <div class="np-face-row">
         <div class="np-prov" id="np-prov" hidden>Full song · YouTube</div>
@@ -300,6 +306,21 @@ body{background:#050505}
       <div class="np-volume">
         <svg class="np-vol-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
         <input type="range" id="np-volume" min="0" max="100" value="100" step="1" aria-label="Volume">
+      </div>
+      <!-- EQ CONSOLE (parity gap #1 — Kairo's console, Faith's gold):
+           a working 10-band instrument behind its toggle, present
+           ONLY when the house-file engine can carry it (Kairo's law:
+           absent, never greyed, where the audio path cannot). The
+           bands, presets and curves are Kairo's shipped table,
+           verbatim — the same instrument on both players. -->
+      <button type="button" class="np-eq-toggle" id="btn-np-eq" aria-expanded="false" hidden>EQ — Sound</button>
+      <div class="np-eq" id="np-eq" hidden>
+        <div class="np-eq-presets" id="np-eq-presets"></div>
+        <div class="np-eq-bands" id="np-eq-bands"></div>
+        <div class="np-eq-row">
+          <span class="np-eq-state" id="np-eq-state">Flat</span>
+          <button type="button" class="np-eq-bypass" id="btn-np-eq-bypass" aria-pressed="false">Bypass</button>
+        </div>
       </div>
       <!-- LYRICS (founder directive 2026-12-10 — "match Kairo for this
            label: a lyric adder"): the toggle + panel for the song's
@@ -377,7 +398,7 @@ body{background:#050505}
   </div>
 </div>
 
-<script type="module" src="assets/js/shell.js?v=2026-12-29-parity2"></script>
+<script type="module" src="assets/js/shell.js?v=2026-12-29-repeatcure"></script>
 <script type="module" src="assets/js/store-links.js?v=2026-12-22-1"></script>
 <script>
 if ('serviceWorker' in navigator) {
