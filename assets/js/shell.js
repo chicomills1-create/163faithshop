@@ -3251,6 +3251,8 @@ const Auth = {
   },
 
   openAuth(kind) {
+    // An old guest control must never restart OAuth for an active session.
+    if (this.accountPhase() === 'member') { this.onAuthChange(); return; }
     if (kind === 'join') { try { sessionStorage.setItem('faith-just-joined', '1'); } catch { /* private mode */ } }
     this.storeReturn();
     const route = kind === 'join' ? 'join' : 'signin';
@@ -3561,14 +3563,32 @@ const Auth = {
   },
 
   /* ----- chrome + session transitions ----- */
+  // Clerk distinguishes an uninitialized session (undefined) from a
+  // confirmed signed-out session (null). Never render the guest controls
+  // while its client/session is still loading after an OAuth return.
+  accountPhase() {
+    const C = window.Clerk;
+    if (C && C.loaded && C.user && C.session) return 'member';
+    if (this.state === 'error') return 'error';
+    if (this.state !== 'ready' || !C || !C.loaded) return 'checking';
+    if (C.user === null && C.session === null && C.status !== 'degraded') return 'guest';
+    if (C.status === 'degraded' || C.status === 'error' || this._accountCheckExpired) return 'error';
+    return 'checking';
+  },
+
   paintChrome() {
     const member = $('acct-member');
     if (!member) return;
-    const user = (window.Clerk && window.Clerk.user) || null;
+    const phase = this.accountPhase();
+    const user = phase === 'member' ? window.Clerk.user : null;
     const guestBtns = [$('btn-signin'), $('btn-join')];
+    guestBtns.forEach((b) => { if (b) b.hidden = phase !== 'guest'; });
+    const checking = $('acct-checking');
+    const retry = $('btn-auth-retry');
+    if (checking) checking.hidden = phase !== 'checking';
+    if (retry) retry.hidden = phase !== 'error';
+    member.hidden = phase !== 'member';
     if (user) {
-      guestBtns.forEach((b) => { if (b) b.hidden = true; });
-      member.hidden = false;
       const name = user.fullName || user.firstName
         || (user.primaryEmailAddress && user.primaryEmailAddress.emailAddress) || 'Member';
       $('acct-name').textContent = name;
@@ -3592,16 +3612,16 @@ const Auth = {
         ini.hidden = false;
         ini.textContent = name.split(/\s+/).slice(0, 2).map((w) => (w[0] || '').toUpperCase()).join('');
       }
-    } else {
-      guestBtns.forEach((b) => { if (b) b.hidden = false; });
-      member.hidden = true;
     }
   },
 
   onAuthChange() {
-    const user = (window.Clerk && window.Clerk.user) || null;
-    const id = user ? user.id : null;
+    const phase = this.accountPhase();
     this.paintChrome();
+    // A transient/incomplete SDK state is not a confirmed sign-out.
+    if (phase !== 'member' && phase !== 'guest') return;
+    const user = phase === 'member' ? window.Clerk.user : null;
+    const id = user ? user.id : null;
     if (id === this.lastUserId) return;
     const was = !!this.lastUserId;
     this.lastUserId = id;
@@ -3641,8 +3661,24 @@ const Auth = {
   load() {
     if (this.state === 'ready' || this._loading) return;
     this._loading = true;
+    this._accountCheckExpired = false;
     this.state = 'loading';
-    const fail = () => { this._loading = false; if (this.state !== 'ready') { this.state = 'error'; this._settleReady(new Error('Clerk failed to load')); } };
+    this.paintChrome();
+    const showUnavailable = () => {
+      if (this.state === 'ready') {
+        if (this.accountPhase() !== 'checking') return;
+        this._accountCheckExpired = true;
+      } else {
+        this.state = 'error';
+      }
+      this.paintChrome();
+      this._settleReady(new Error('Clerk failed to load'));
+    };
+    // The timeout changes the UI, not the in-flight SDK initialization.
+    // In particular, never launch two simultaneous Clerk loads on a slow
+    // mobile OAuth return. The pending load can still finish successfully.
+    const fail = () => { this._loading = false; showUnavailable(); };
+    const guard = setTimeout(showUnavailable, 25000);
     const loadScript = (src, attrs = {}) => new Promise((resolve, reject) => {
       const s = document.createElement('script');
       s.src = src;
@@ -3691,12 +3727,23 @@ const Auth = {
           }
         }
       } catch { fail(); }
+      finally { 
+        // Some SDKs emit session resources just after load() resolves.
+        // Keep a bounded retry affordance if the account is still unknown.
+        if (this.accountPhase() !== 'checking') clearTimeout(guard);
+      }
     })();
-    setTimeout(fail, 25000);
   },
 };
 $('btn-signin').addEventListener('click', () => Auth.openAuth('signin'));
 $('btn-join').addEventListener('click', () => Auth.openAuth('join'));
+$('btn-auth-retry')?.addEventListener('click', () => location.reload());
+// The browser may restore the house from back/forward cache after an
+// external provider returns. Repaint from the SDK, never from cached UI.
+window.addEventListener('pageshow', () => Auth.onAuthChange());
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') Auth.onAuthChange();
+});
 $('btn-signout')?.addEventListener('click', async () => {
   try { await window.Clerk.signOut(); } catch { /* the listener paints the guest chrome either way */ }
 });
