@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30-gold-frame-first-openart-batch",
+  "version": "2026-12-30-gold-frame-review-two-candidates",
   "definition": "Faith Records Tier 1 gold-frame principal original albums: every tracked album row is state playable with an actual src. Eligibility derived from assets/js/hubs/records.js shelfTierOf and albumRows, not the single-track label-artists.json view.",
   "reviewPolicy": "All 18 require NEW OpenArt 20-second real-performance video. Source videos are never automatically replaced; founder must review each new clip. Video soundtrack permanently muted; real mastered song audio is independent.",
   "totalEligible": 18,
@@ -90,8 +90,8 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/titus-oyelaran.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/img/label/titus-oyelaran-living.mp4",
       "openArtHistoryId": "tWAnqKGhX21kZmreOX7e",
-      "upgradeStatus": "submitted",
-      "newCine": null
+      "upgradeStatus": "candidate-for-founder-review",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/739279b5d8171e511bc310ca26f17567-f9916b34-5754-4318-b61b-94b44f413851_c2pa_1798699856647_5b383749.mp4"
     },
     {
       "slug": "emmanuel-darko",
@@ -101,8 +101,8 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/emmanuel-darko.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/emmanuel-darko.mp4",
       "openArtHistoryId": "7fCnP8bqZwEQjJnzjdzC",
-      "upgradeStatus": "submitted",
-      "newCine": null
+      "upgradeStatus": "candidate-for-founder-review",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/79596d08fa76b6611232e802a3130ecc-1b5e6d24-6572-47a9-abe8-690e288ed14b_c2pa_1798699916938_19985c0a.mp4"
     },
     {
       "slug": "rebekah-acheampong",
