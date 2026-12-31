@@ -19,7 +19,7 @@
 // re-proven by the packet harness). Unstamped code keeps the v3
 // network-first rule, and navigations stay network-first. The VERSION
 // bump purges every v3 cache entry on activate.
-const VERSION = 'faith-shell-v6-film-silent-20261231';
+const VERSION = 'faith-shell-v7-openart-18-20261231';
 const SHELL = [
   '/',
   '/index.html',
