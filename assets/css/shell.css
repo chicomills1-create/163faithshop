@@ -65,7 +65,7 @@ button{font-family:var(--sans);cursor:pointer}
 .bottombar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(var(--bottombar-h) + var(--sai));padding-bottom:var(--sai);
   background:rgba(5,5,5,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
 .bottombar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  color:var(--mute);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
+  color:var(--mute);font-size:9px;letter-spacing:.03em;text-transform:uppercase;padding-top:4px}
 .bottombar a .bn-ico{font-size:17px;line-height:1;color:var(--gold-dim)}
 .bottombar a.on{color:var(--gold-hi)}
 .bottombar a.on .bn-ico{color:var(--gold)}
