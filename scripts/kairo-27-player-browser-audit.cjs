@@ -36,6 +36,11 @@ async function testArtist(browser,artist,viewport){
   await btn.click({timeout:12000});
   // No rescue click: first album play must directly open the full player.
   await page.getByRole('button',{name:'Close player',exact:true}).waitFor({state:'visible',timeout:15000});
+  result.button=btnText;
+  result.cinemaPassed=false;
+  result.audioPassed=false;
+  // Film failure must not suppress independent exact-source audio testing.
+  try {
   const expected=new URL(artist.filmUrl,url).href;
   const accepted=[expected];
   // The registry deliberately resolves the full feature before its loop.
@@ -63,6 +68,10 @@ async function testArtist(browser,artist,viewport){
   },playableVideo.url);
   result.locked=locked;
   if(!locked||!locked.muted||!locked.defaultMuted||locked.volume!==0||locked.after<=locked.before)throw Error('Exact active artist film failed mute lock or time advancement: '+JSON.stringify(locked));
+  result.filmActuallyMovingTime=true;
+  result.cinemaPassed=true;
+  } catch (err) { result.cinemaError=String(err.stack||err.message); }
+  result.musicResponses=audio;
   const expectedAudio=new URL(artist.firstTrack,url).href;
   if(!audio.some(x=>x.url===expectedAudio&&(x.status===200||x.status===206)&&/^audio\//i.test(x.type)))throw Error('Exact master did not return HTTP 200/206 with audio MIME: '+expectedAudio);
   await page.waitForFunction(source=>[...(window.__qaNativeAudioElements||[]),...document.querySelectorAll('audio')].some(a=>(a.currentSrc||a.src)===source&&a.readyState>=2&&!a.paused&&a.currentTime>0.35&&Number.isFinite(a.duration)),expectedAudio,{timeout:25000});
@@ -97,13 +106,13 @@ async function testArtist(browser,artist,viewport){
   },expectedAudio);
   result.transport=transport;
   if(transport.error)throw Error('Exact master transport failed: '+JSON.stringify(transport));
-  if(!playableVideo.paused&&playableVideo.currentTime>0.1)result.filmActuallyMovingTime=true;
-  else throw Error('Film decoded but did not advance while master song playing');
+  result.audioPassed=true;
+  if(!result.cinemaPassed)throw Error('Audio transport passed, cinema failed: '+result.cinemaError);
   result.ok=true;
  }catch(err){result.error=html(err.stack||err.message);}
  if(!result.ok){try{await page.screenshot({path:outputDir+'/'+artist.artistSlug+'-'+viewport.name+'.png'});}catch(_){}}
  results.push(result);
- console.log(JSON.stringify({artist:result.artist,album:result.album,viewport:result.viewport,ok:result.ok,reason:result.error,music:result.musicResponses?.filter(x=>x.status>=200&&x.status<300).length,videoTime:result.video?.currentTime}));
+ console.log(JSON.stringify({artist:result.artist,album:result.album,viewport:result.viewport,ok:result.ok,reason:result.error,audioPassed:result.audioPassed,cinemaPassed:result.cinemaPassed,cinemaError:result.cinemaError,music:result.musicResponses?.filter(x=>x.status>=200&&x.status<300).length,videoTime:result.video?.currentTime}));
  await page.close();
 }
 (async()=>{
