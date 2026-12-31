@@ -1,0 +1,10 @@
+import { strict as assert } from "node:assert";
+import { readFileSync } from "node:fs";
+const s=readFileSync(new URL("../assets/js/hubs/records.js",import.meta.url),"utf8");
+const render=s.slice(s.indexOf("export async function render(root"));
+const route=render.match(/if \(album\) \{\s*pagesDoc = await loadArtistPages\(\);\s*renderAlbumPage\(root, \{ player \}, album\);\s*return;\s*\}/);
+assert.ok(route,"Album early-return must load the same canonical artist registry BEFORE albumQueue executes");
+assert.match(s,/tracks\.push\(\{\s*title:[\s\S]*?cine:\s*rowStage\.cine/,"Album queue must stamp real artist cinematic URLs");
+assert.match(s,/function cineOfSlug\(slug\)/,"Canonical resolver must exist");
+assert.match(s,/const ARTIST_DATA_URL = 'assets\/data\/label-artists\.json'/,"Artist registry stays canonical");
+console.log("PASS: Faith albums load their artist film mappings before constructing the music queue");

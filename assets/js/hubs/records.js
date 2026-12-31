@@ -32866,7 +32866,15 @@ export async function render(root, { player } = {}) {
   const album = albumReq && hugeIsRemixAlbum(albumReq)
     ? (ALBUMS.find((a) => a.slug === albumReq.slug.replace(/-remix$/, '')) || null)
     : albumReq;
-  if (album) { renderAlbumPage(root, { player }, album); return; }
+  // Album pages also need the artist registry: albumQueue() resolves the
+  // singer's real motion film through stageOfName -> cineOfSlug -> pagesDoc.
+  // Rendering before this await silently omits cinematic playback even while
+  // the real audio works, as reproduced on Gideon Vale's public album page.
+  if (album) {
+    pagesDoc = await loadArtistPages();
+    renderAlbumPage(root, { player }, album);
+    return;
+  }
   pagesDoc = await loadArtistPages();
   /* The A–Z index — #/records/artists. A reserved segment like
      the others; no artist carries the slug. */
