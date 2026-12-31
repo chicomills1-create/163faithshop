@@ -19,6 +19,8 @@
    step and retries). Guests keep the honest gates. */
 
 const API_BASE = 'https://faith-hub-api-railway-production.up.railway.app';
+// The production web service owns the media disk/GCS-backed /images/uploads/ route.
+const COMMUNITY_MEDIA_BASE = 'https://faith-hub-web.onrender.com';
 const DATA = 'assets/data/community/';
 const PAGE = 10;
 const HOUSE_ID = 'official_163faith';
@@ -635,7 +637,8 @@ const uniqPosts = (arr) => { const seen = new Set(); return arr.filter((p) => { 
    (baked leg, live slices, profile payloads), so it never renders and
    never counts here. The production row itself is an API-side delete,
    flagged as a named step in the M4 cure record — not silently skipped. */
-const EXCLUDED_POST_IDS = new Set(['822bb256-418d-48c9-8d9f-c95daeb9f8b0']);
+// Additional exact QA-only thread verified on the live wall 2026-12-31; do not delete its database row.
+const EXCLUDED_POST_IDS = new Set(['822bb256-418d-48c9-8d9f-c95daeb9f8b0', '1623d778-89ea-493d-ad4e-9ce146491ea9']);
 const ingestPosts = (arr) => uniqPosts((arr || []).map(normalizePost)).filter((p) => !EXCLUDED_POST_IDS.has(p.id)).map(applyRxTruth);
 /* ---------- amp-up phase 2C-4 fold-in (2) — REACTION SESSION TRUTH ----------
    The feed-list read path lags reaction writes by >80s (blink record
@@ -1972,11 +1975,13 @@ async function uploadPhoto(file) {
   const allowed = new Set(['image/jpeg','image/png','image/gif','image/webp']);
   if (!file || !allowed.has(file.type)) throw new Error('Choose a JPG, PNG, GIF, or WebP photo.');
   if (!file.size || file.size > 10 * 1024 * 1024) throw new Error('Choose a photo smaller than 10 MB.');
-  const slot = await postJson(API_BASE + '/api/storage/uploads/request-url', {name:file.name,size:file.size,contentType:file.type,kind:'post-photo'});
+  // The public site is a static host, not the legacy same-origin disk upload service. Request the standard signed object-storage URL.
+  const slot = await postJson(API_BASE + '/api/storage/uploads/request-url', {name:file.name,size:file.size,contentType:file.type});
   const path = slot.objectPath;
   if (typeof path !== 'string' || !/^\/(objects\/|images\/uploads\/)/.test(path) || path.includes('..')) throw new Error('The server did not return a valid photo location.');
   if (typeof slot.uploadURL !== 'string' || !slot.uploadURL) throw new Error('The server did not return an upload URL.');
-  const dest = new URL(slot.uploadURL, API_BASE);
+  if (!/^https:\/\//.test(slot.uploadURL)) throw new Error('Photo uploads need the signed storage service. Your draft is still here.');
+  const dest = new URL(slot.uploadURL);
   if (dest.protocol !== 'https:') throw new Error('Unsafe photo upload URL.');
   const response = await fetch(dest.href, {method:'PUT',credentials:'omit',headers:{'Content-Type':file.type},body:file});
   if (!response.ok) throw new Error('Photo upload failed. Your draft is still here — try again.');
@@ -2277,7 +2282,7 @@ function reportBtnHtml(kind, id, parentId) {
 }
 function safePostMedia(u) {
   if (typeof u !== 'string' || !u) return '';
-  try { const v = new URL(u, API_BASE); return v.protocol === 'https:' ? v.href : ''; } catch { return ''; }
+  try { const v = new URL(u, API_BASE); if (v.protocol !== 'https:') return ''; return v.origin === API_BASE && v.pathname.startsWith('/images/uploads/') ? new URL(v.pathname + v.search, COMMUNITY_MEDIA_BASE).href : v.href; } catch { return ''; }
 }
 function postMediaHtml(m) {
   if (!m) return '';
