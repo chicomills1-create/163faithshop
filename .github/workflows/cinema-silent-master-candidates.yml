@@ -1,0 +1,99 @@
+name: Cinematic silent-master candidates (no publishing)
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/cinema-silent-master-candidates.yml
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/cinema-silent-master-candidates.yml
+permissions:
+  contents: read
+jobs:
+  remux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        label: [faith, kairo]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure media tools
+        run: command -v ffprobe && command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Preserve video bitstream and remove all audio streams
+        env:
+          LABEL: ${{ matrix.label }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess, tempfile
+          label=os.environ['LABEL']
+          out=pathlib.Path('silent-master-candidates')
+          out.mkdir(exist_ok=True)
+          if label=='faith':
+              manifest=json.load(open('assets/data/faith-gold-frame-cinematics.json'))
+              films=[(a['slug'],a['newCine']) for a in manifest['artists']]
+              assert len(films)==18
+              home=open('assets/js/hubs/home.js').read()
+              for slug,key in [('faith-records-home','FAITH_RECORDS_CINEMA'),('faith-ministry-home','FAITH_MINISTRY_CINEMA')]:
+                  films.append((slug,re.search(r"const "+key+r" = '([^']+)'",home).group(1)))
+              assert len(films)==20
+          else:
+              manifest=json.load(open('qa/kairo-27-cinematic-inputs.json'))
+              films=[(a['slug'],a['url']) for a in manifest['films']]
+              assert len(films)==27
+              films.extend([
+                ('kairo-records-home','https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/a9a476cc6977a3fe696f56be840d3153-6bbbb4d8-2214-4bbe-a213-d8bce09d1b8f_c2pa_1798693917677_e0444a23.mp4'),
+                ('kairo-search-home','https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/8ba4ddbbfd83def798539300e144cfcf-3c6aedce-29db-449a-8cfe-779a90148251_c2pa_1798693901077_42df0357.mp4')
+              ])
+              assert len(films)==29
+          assert len({s for s,u in films})==len(films)
+          def run(args,timeout=180):
+              return subprocess.run(args,check=True,capture_output=True,text=True,timeout=timeout).stdout
+          def probe(p):
+              return json.loads(run(['ffprobe','-v','error','-show_entries','stream=codec_type,codec_name,width,height,duration:format=duration','-of','json',str(p)]))
+          def video_hash(p):
+              return run(['ffmpeg','-v','error','-i',str(p),'-map','0:v:0','-c','copy','-f','hash','-hash','sha256','-']).strip()
+          def file_hash(p):
+              with open(p,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+          results=[]
+          with tempfile.TemporaryDirectory() as d:
+              for slug,url in films:
+                  entry={'slug':slug,'source':url,'pass':False,'published':False}
+                  dst=out/(slug+'.mp4')
+                  try:
+                      assert re.fullmatch(r'[a-z0-9-]+',slug) and url.startswith('https://')
+                      src=pathlib.Path(d)/'source.mp4'
+                      run(['curl','--fail','--location','--silent','--show-error','--retry','2','--connect-timeout','20','--max-time','170','--output',str(src),url],190)
+                      before=probe(src)
+                      bv=next(s for s in before['streams'] if s['codec_type']=='video')
+                      entry['sourceHasAudio']=any(s['codec_type']=='audio' for s in before['streams'])
+                      entry['sourceSHA256']=file_hash(src)
+                      run(['ffmpeg','-v','error','-y','-i',str(src),'-map','0:v:0','-c:v','copy','-an','-movflags','+faststart',str(dst)])
+                      after=probe(dst)
+                      assert len(after['streams'])==1 and after['streams'][0]['codec_type']=='video'
+                      av=after['streams'][0]
+                      assert all(bv.get(k)==av.get(k) for k in ('codec_name','width','height'))
+                      assert abs(float(before['format']['duration'])-float(after['format']['duration']))<0.25
+                      vhash=video_hash(src)
+                      assert vhash==video_hash(dst), 'encoded video stream changed'
+                      entry.update(pass_=True,outputSHA256=file_hash(dst),videoStreamHash=vhash,duration=float(after['format']['duration']),bytes=dst.stat().st_size)
+                      entry['pass']=entry.pop('pass_')
+                  except Exception as exc:
+                      dst.unlink(missing_ok=True)
+                      entry['error']=str(exc)[:400]
+                  results.append(entry)
+                  print(json.dumps(entry),flush=True)
+          (out/'report.json').write_text(json.dumps({'label':label,'total':len(results),'passed':sum(x['pass'] for x in results),'results':results,'scope':'Bitstream-preserving audio removal candidates only; no upload, source swap, performance QA or production certification.'},indent=2)+'\n')
+          if not all(x['pass'] for x in results): raise SystemExit(1)
+          PY
+      - name: Save silent candidates and verification receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.label }}-silent-master-candidates
+          path: silent-master-candidates/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
