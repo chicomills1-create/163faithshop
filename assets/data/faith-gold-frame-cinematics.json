@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30-gold-frame-review-four-candidates",
+  "version": "2026-12-30-batch2-eight-submitted-three-approved",
   "definition": "Faith Records Tier 1 gold-frame principal original albums: every tracked album row is state playable with an actual src. Eligibility derived from assets/js/hubs/records.js shelfTierOf and albumRows, not the single-track label-artists.json view.",
   "reviewPolicy": "All 18 require NEW OpenArt 20-second real-performance video. Source videos are never automatically replaced; founder must review each new clip. Video soundtrack permanently muted; real mastered song audio is independent.",
   "totalEligible": 18,
@@ -12,8 +12,8 @@
       "albumTracks": 18,
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/gideon-vale.mp4",
-      "openArtHistoryId": null,
-      "upgradeStatus": "awaiting-credits",
+      "openArtHistoryId": "Vl9f1rg11Rz44goIyBfM",
+      "upgradeStatus": "submitted",
       "newCine": null
     },
     {
@@ -23,8 +23,8 @@
       "albumTracks": 10,
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/jubal-banks.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/jubal-banks.mp4",
-      "openArtHistoryId": null,
-      "upgradeStatus": "awaiting-credits",
+      "openArtHistoryId": "DS70x1kMN7RiiC2h2SHA",
+      "upgradeStatus": "submitted",
       "newCine": null
     },
     {
@@ -34,8 +34,8 @@
       "albumTracks": 10,
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/levi-hart.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/levi-hart.mp4",
-      "openArtHistoryId": null,
-      "upgradeStatus": "awaiting-credits",
+      "openArtHistoryId": "RSX2N9puk99Qvg0Qdj3D",
+      "upgradeStatus": "submitted",
       "newCine": null
     },
     {
@@ -45,8 +45,8 @@
       "albumTracks": 10,
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/micah-sterling.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/micah-sterling.mp4",
-      "openArtHistoryId": null,
-      "upgradeStatus": "awaiting-credits",
+      "openArtHistoryId": "32U50N6Vizo6BZWwhikt",
+      "upgradeStatus": "submitted",
       "newCine": null
     },
     {
@@ -57,8 +57,10 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/alondra-solana.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/alondra-solana.mp4",
       "openArtHistoryId": "eI3zfBM8VHN4N2s4wbqE",
-      "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/a6a3081b5b51dfb6cd9223c5dd08ef0c-22d01e2b-e5e8-40b0-8d9d-aee3f4b7c995_c2pa_1798699942643_fc00b03d.mp4"
+      "upgradeStatus": "founder-approved-public-wired",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/a6a3081b5b51dfb6cd9223c5dd08ef0c-22d01e2b-e5e8-40b0-8d9d-aee3f4b7c995_c2pa_1798699942643_fc00b03d.mp4",
+      "founderDecision": "pass",
+      "founderDecisionSource": "founder pasted three check marks from Faith review into conversation, 2026-12-30"
     },
     {
       "slug": "june-abernathy",
@@ -67,8 +69,8 @@
       "albumTracks": 10,
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/june-abernathy-v2.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/june-abernathy.mp4",
-      "openArtHistoryId": null,
-      "upgradeStatus": "awaiting-credits",
+      "openArtHistoryId": "lToz1yPprTrtgCjeedkc",
+      "upgradeStatus": "submitted",
       "newCine": null
     },
     {
@@ -78,8 +80,8 @@
       "albumTracks": 10,
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/miriam-shiloh.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/miriam-shiloh.mp4",
-      "openArtHistoryId": null,
-      "upgradeStatus": "awaiting-credits",
+      "openArtHistoryId": "j7L9eOqLd9anTV9IpqQe",
+      "upgradeStatus": "submitted",
       "newCine": null
     },
     {
@@ -90,8 +92,10 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/titus-oyelaran.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/img/label/titus-oyelaran-living.mp4",
       "openArtHistoryId": "tWAnqKGhX21kZmreOX7e",
-      "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/739279b5d8171e511bc310ca26f17567-f9916b34-5754-4318-b61b-94b44f413851_c2pa_1798699856647_5b383749.mp4"
+      "upgradeStatus": "founder-approved-public-wired",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/739279b5d8171e511bc310ca26f17567-f9916b34-5754-4318-b61b-94b44f413851_c2pa_1798699856647_5b383749.mp4",
+      "founderDecision": "pass",
+      "founderDecisionSource": "founder pasted three check marks from Faith review into conversation, 2026-12-30"
     },
     {
       "slug": "emmanuel-darko",
@@ -112,8 +116,8 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/rebekah-acheampong.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/rebekah-acheampong.mp4",
       "openArtHistoryId": "V0V1nkaxNY9BGPwnBqAa",
-      "upgradeStatus": "submitted",
-      "newCine": null
+      "upgradeStatus": "candidate-for-founder-review",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/11ea8eb4f41160db7ca22f607c6bd453-e08ba93d-9c07-4a67-bd84-3bc16b286391_c2pa_1798700091618_f9be9436.mp4"
     },
     {
       "slug": "thaddeus-onyema",
@@ -122,8 +126,8 @@
       "albumTracks": 10,
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/thaddeus-onyema.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/thaddeus-onyema.mp4",
-      "openArtHistoryId": null,
-      "upgradeStatus": "awaiting-credits",
+      "openArtHistoryId": "loBECbS0p64nK7Uq8oyt",
+      "upgradeStatus": "submitted",
       "newCine": null
     },
     {
@@ -133,8 +137,8 @@
       "albumTracks": 15,
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/zipporah-nwankwo.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/zipporah-nwankwo.mp4",
-      "openArtHistoryId": null,
-      "upgradeStatus": "awaiting-credits",
+      "openArtHistoryId": "YnCWQwEWcSpQ8rcg39zU",
+      "upgradeStatus": "submitted",
       "newCine": null
     },
     {
@@ -200,8 +204,42 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/vesper-gold.webp",
       "cine": null,
       "openArtHistoryId": "lrpHA509VPSF8jDK3sPt",
-      "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/7952dc31d5f3d721a4aad885cb4178c7-a0c59bc3-c347-4aba-ade0-9cf4ef1dd17b_c2pa_1798699929726_9fc1ceb0.mp4"
+      "upgradeStatus": "founder-approved-public-wired",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/7952dc31d5f3d721a4aad885cb4178c7-a0c59bc3-c347-4aba-ade0-9cf4ef1dd17b_c2pa_1798699929726_9fc1ceb0.mp4",
+      "founderDecision": "pass",
+      "founderDecisionSource": "founder pasted three check marks from Faith review into conversation, 2026-12-30"
     }
+  ],
+  "latestFounderReview": {
+    "approvedNewCinematics": [
+      "alondra-solana",
+      "titus-oyelaran",
+      "vesper-gold"
+    ],
+    "unreviewedNewCinematics": [
+      "gideon-vale",
+      "jubal-banks",
+      "levi-hart",
+      "micah-sterling",
+      "june-abernathy",
+      "miriam-shiloh",
+      "emmanuel-darko",
+      "rebekah-acheampong",
+      "thaddeus-onyema",
+      "zipporah-nwankwo",
+      "bartholomew-quarshie",
+      "the-adebayo-family",
+      "malachi",
+      "amara-grace",
+      "silas-reed"
+    ],
+    "source": "Founder check marks from 18-artist Faith review copied into conversation; no mark is NOT a rejection."
+  },
+  "remainingNotSubmitted": [
+    "bartholomew-quarshie",
+    "the-adebayo-family",
+    "malachi",
+    "amara-grace",
+    "silas-reed"
   ]
 }
