@@ -67,14 +67,20 @@ async function inspectFaithArtist(browser,artist,mobile){
  const report={label:'Faith '+artist.name+' '+kind,artist:artist.slug,album,kind,expectedFilm:artist.newCine,ok:false};
  try{
   await page.goto('https://www.163faith.com/#/records/'+album,{waitUntil:'domcontentloaded',timeout:45000});
-  const buttons=page.locator('[data-play-src][data-play-sub]');
-  await buttons.first().waitFor({state:'attached',timeout:25000});
-  // Select the exact billed principal, not a guest or the duo's other singer.
-  const candidates=await buttons.evaluateAll((els,name)=>els.map((e,i)=>({i,sub:e.getAttribute('data-play-sub'),visible:e.getClientRects().length>0,isAlt:e.classList.contains('rec-alb-altbtn')})).filter(x=>x.visible&&!x.isAlt&&x.sub===name),artist.name);
-  if(!candidates.length)throw Error('No visible solo/principal row with exact billing '+artist.name);
-  const chosen=buttons.nth(candidates[0].i);
-  report.expectedSong=await chosen.getAttribute('data-play-src');
-  await chosen.click({timeout:15000});
+  // The gold album button is NOT a track row. Some first songs have an
+  // explicit full music video; the ordinary mastered-audio row must prove
+  // its own cinematic, and a featured guest must never stand in for a lead.
+  const rows=page.locator('[data-row-src][data-row-sub]');
+  await rows.first().waitFor({state:'attached',timeout:25000});
+  const candidates=await rows.evaluateAll((els,name)=>els.map((e,i)=>({i,sub:e.getAttribute('data-row-sub'),src:e.getAttribute('data-row-src'),video:e.getAttribute('data-row-video')})).filter(x=>x.src&&x.sub?.split(' feat. ')[0]===name&&!x.video),artist.name);
+  report.principalAudioRows=candidates.length;
+  if(!candidates.length)throw Error('No mastered-audio principal track row for '+artist.name);
+  const chosen=rows.nth(candidates[0].i);
+  report.expectedSong=candidates[0].src;
+  report.selectedBilling=candidates[0].sub;
+  await chosen.scrollIntoViewIfNeeded();
+  // Row handler owns the song; clicking its title avoids nested save controls.
+  await chosen.locator('.rec-pl-t').click({timeout:15000});
   await page.waitForFunction(src=>{
    const p=window.FaithPlayer,v=document.querySelector('video.np-cine');
    return !!p&&p.npOpen&&p.audioState()==='Playing'&&v&&(v.currentSrc||v.src)===src&&v.readyState>=2&&!v.paused&&v.currentTime>0.35;
@@ -95,7 +101,7 @@ async function inspectFaithArtist(browser,artist,mobile){
     const p=window.FaithPlayer;
     return {url:location.href,player:p?{open:p.npOpen,engine:p.engine,audioState:p.audioState(),current:{src:p.current?.src,cine:p.current?.cine,title:p.current?.title}}:null,
     videos:[...document.querySelectorAll('video.np-cine')].map(v=>({src:v.currentSrc||v.src,time:v.currentTime,readyState:v.readyState,paused:v.paused,error:v.error?.code})),
-    buttons:[...document.querySelectorAll('[data-play-src][data-play-sub]')].slice(0,30).map(b=>({sub:b.getAttribute('data-play-sub'),src:b.getAttribute('data-play-src'),cine:b.getAttribute('data-play-cine'),visible:b.getClientRects().length>0}))};
+    rows:[...document.querySelectorAll('[data-row-src][data-row-sub]')].map(b=>({sub:b.getAttribute('data-row-sub'),src:b.getAttribute('data-row-src'),video:b.getAttribute('data-row-video')})), buttons:[...document.querySelectorAll('[data-play-src][data-play-sub]')].slice(0,30).map(b=>({sub:b.getAttribute('data-play-sub'),src:b.getAttribute('data-play-src'),cine:b.getAttribute('data-play-cine'),visible:b.getClientRects().length>0}))};
   });}catch(_){}
  }
  try{if(!report.ok)await page.screenshot({path:dirname+'/faith-'+artist.slug+'-'+kind+'.png'});}catch(_){}

@@ -1,6 +1,11 @@
 name: Live Faith and Kairo artist music-player cinematic acceptance
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/cinema-player-browser-smoke.cjs
+      - .github/workflows/cinema-player-browser-smoke.yml
   push:
     branches: [main]
     paths:

@@ -5,11 +5,12 @@ if(corpus.artists.length!==27||new Set(corpus.artists.map(a=>a.artistSlug)).size
 const outputDir='qa-kairo-browser-evidence';fs.mkdirSync(outputDir,{recursive:true});
 const results=[];
 const html=x=>String(x||'').slice(0,300);
-async function testArtist(browser,artist){
- const page=await browser.newPage({viewport:{width:1280,height:820},reducedMotion:'no-preference'});
+async function testArtist(browser,artist,mobile){
+ const kind=mobile?'mobile':'desktop';
+ const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:820},isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'});
  page.setDefaultTimeout(15000);
  const url='https://kairobot.ai/records/album/'+artist.albumSlug;
- const result={artist:artist.artistSlug,album:artist.albumSlug,expectedVideoUrl:artist.filmUrl,firstTrack:artist.firstTrack,ok:false};
+ const result={artist:artist.artistSlug,album:artist.albumSlug,kind,expectedVideoUrl:artist.filmUrl,firstTrack:artist.firstTrack,ok:false};
  const audio=[];
  page.on('response',res=>{
   const address=res.url();
@@ -55,18 +56,18 @@ async function testArtist(browser,artist){
   if(!playableVideo.paused&&playableVideo.currentTime>0.1)result.filmActuallyMovingTime=true;
   else throw Error('Film decoded but did not advance while master song playing');
   result.ok=true;
- }catch(err){result.error=html(err.stack||err.message);}
- if(!result.ok){try{await page.screenshot({path:outputDir+'/'+artist.artistSlug+'.png'});}catch(_){}}
+ }catch(err){result.error=html(err.stack||err.message);try{result.failureState=await page.evaluate(()=>({url:location.href,dialogText:[...document.querySelectorAll('[role=dialog]')].map(d=>d.innerText.slice(0,600)),videos:[...document.querySelectorAll('video')].map(v=>({src:v.currentSrc||v.src,ready:v.readyState,time:v.currentTime,paused:v.paused,muted:v.muted,error:v.error?.code,visible:!!v.getClientRects().length})),audios:[...document.querySelectorAll('audio')].map(a=>({src:a.currentSrc||a.src,time:a.currentTime,ready:a.readyState,paused:a.paused,error:a.error?.code}))}));}catch(_){}result.musicResponses=audio;}
+ if(!result.ok){try{await page.screenshot({path:outputDir+'/'+artist.artistSlug+'-'+kind+'.png'});}catch(_){}}
  results.push(result);
- console.log(JSON.stringify({artist:result.artist,album:result.album,ok:result.ok,reason:result.error,music:result.musicResponses?.filter(x=>x.status>=200&&x.status<300).length,videoTime:result.video?.currentTime}));
+ console.log(JSON.stringify({artist:result.artist,album:result.album,kind,ok:result.ok,reason:result.error,failureState:result.failureState,music:result.musicResponses?.filter(x=>x.status>=200&&x.status<300).length,videoTime:result.video?.currentTime}));
  await page.close();
 }
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
- for(const a of corpus.artists)await testArtist(browser,a);
+ for(const a of corpus.artists)for(const mobile of [false,true])await testArtist(browser,a,mobile);
  await browser.close();
  const success=results.filter(x=>x.ok).length;
  fs.writeFileSync(outputDir+'/report.json',JSON.stringify({at:new Date().toISOString(),tested:results.length,passed:success,failed:results.length-success,warning:'Browser verifies real audio bytes, video decoding/advancement and mute, not actual singing/gesture realism; six-frame review separate.',results},null,2));
- console.log('Kairo exact-source, first-click and hard-mute browser audit '+success+'/27 passed');
- if(success!==27)process.exitCode=1;
+ console.log('Kairo exact-source, first-click and hard-mute browser audit '+success+'/'+results.length+' desktop/mobile cases passed');
+ if(success!==54||results.length!==54)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1;});

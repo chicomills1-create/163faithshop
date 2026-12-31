@@ -1,6 +1,12 @@
 name: All 27 public Kairo album music+cinema player acceptance
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - qa/kairo-27-player-browser-inputs.json
+      - scripts/kairo-27-player-browser-audit.cjs
+      - .github/workflows/kairo-27-player-browser-audit.yml
   push:
     branches: [main]
     paths:
