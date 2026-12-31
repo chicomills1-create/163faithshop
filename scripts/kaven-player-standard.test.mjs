@@ -28,4 +28,46 @@ let doc={hidden:false}; let film;
   p.current.video=null;p.syncVideoSurface();results.push(check(!p.npCoverWrapEl.hidden&&p.npVideoSlotEl.hidden,"Faith audio restores stage"));
   results.push(check(h.includes('id="np-cover-wrap"')&&css.includes(".np-head,.np-cover-wrap,.np-video,.np-card"),"Faith unified stage geometry"));
 
+
+/* Artist film identity is the canonical per-artist registry URL. The
+   actual face helper must leave its video connected across song changes. */
+const faceSource=f.slice(f.indexOf("  _setCineFace("),f.indexOf("  setFace(track) {"));
+const face=new Function("return ({"+faceSource+"})")();
+function makeContainer() {
+  const container={
+    childNodes:[],
+    querySelector(){return this.childNodes.find(x=>x.isFilm)||null},
+    addStill(html){const node={html,remove(){container.childNodes=container.childNodes.filter(x=>x!==node)}};this.childNodes.unshift(node)},
+    set innerHTML(html){
+      this.childNodes=[];this.addStill(html);
+      if(html.includes("<video")) {
+        const video=Object.assign(createFilm(),{isFilm:true,currentTime:0,
+          setAttribute(k,v){this.attrs[k]=v},
+          insertAdjacentHTML(position,markup){container.addStill(markup)}});
+        this.childNodes.push(video);
+      }
+    }
+  };
+  return container;
+}
+for(const cls of ["np-cine","mini-cine"]){
+  const container=makeContainer();
+  const a={cine:"artist-a.mp4",cover:"one.jpg"};
+  face._setCineFace(container,"old still",a,cls);
+  const first=container.querySelector();first.currentTime=12;first.src=a.cine;
+  face._setCineFace(container,"new still",{...a,cover:"two.jpg"},cls);
+  results.push(check(container.querySelector()===first&&first.currentTime===12&&first.src===a.cine&&first.getAttribute("poster")==="two.jpg"&&container.childNodes.length===2,cls+" same artist preserves film and clock"));
+  const recoveryContainer=makeContainer();
+  face._setCineFace(recoveryContainer,"failed film",a,cls);
+  const failed=recoveryContainer.querySelector();failed.dataset.failed="1";failed.src=a.cine;
+  face._setCineFace(recoveryContainer,"retry same artist",a,cls);
+  results.push(check(recoveryContainer.querySelector()!==failed&&!recoveryContainer.querySelector().dataset.failed&&failed.paused&&!failed.src,cls+" failed same-artist film can recover on next song"));
+  face._setCineFace(container,"other artist",{cine:"artist-b.mp4"},cls);
+  results.push(check(container.querySelector()!==first&&first.paused&&!first.src&&first.loads===1,cls+" next artist releases old film"));
+  const second=container.querySelector();second.src="artist-b.mp4";
+  face._setCineFace(container,"no film",{},cls);
+  results.push(check(!container.querySelector()&&second.paused&&!second.src&&second.loads===1,cls+" missing film removes old video"));
+}
+results.push(check(f.includes("this._setCineFace(this.coverEl, stillHtml, track, 'mini-cine')")&&f.includes("this._setCineFace(this.npCoverEl, stillHtml, track, 'np-cine')"),"both face slots use the persistent helper"));
+
 console.log(results.join("\n")); console.log(results.length+" assertions passed");
