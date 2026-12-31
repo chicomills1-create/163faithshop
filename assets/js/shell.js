@@ -249,6 +249,9 @@ const Player = {
       film.dataset.artistCine = cine;
       film.setAttribute('poster', track.cover || track.artistArt || '');
       if (className === 'mini-cine') film.addEventListener('error', () => {
+        if (!film.getAttribute('src')) return;
+        film.dataset.failed = '1';
+        film.pause();
         film.removeAttribute('src');
         film.style.display = 'none';
       });
@@ -390,6 +393,7 @@ const Player = {
       if (!el.dataset.cinematicVolumeGuard) {
         el.dataset.cinematicVolumeGuard = '1';
         el.addEventListener('volumechange', () => {
+          if (!el.defaultMuted) el.defaultMuted = true;
           if (!el.muted) el.muted = true;
           if (el.volume !== 0) el.volume = 0;
         });
@@ -455,7 +459,7 @@ const Player = {
     const el = this.coverEl ? this.coverEl.querySelector('video.mini-cine') : null;
     if (!el) return;
     const t = this.current;
-    const show = !!(t && t.cine && this.engine !== 'video' && !t.video && !document.hidden);
+    const show = !!(t && t.cine && this.engine !== 'video' && !t.video && !document.hidden && el.dataset.failed !== '1');
     if (!show) {
       el.pause();
       if (el.getAttribute('src')) { el.removeAttribute('src'); el.load(); }
@@ -467,6 +471,7 @@ const Player = {
     if (!el.dataset.cinematicVolumeGuard) {
       el.dataset.cinematicVolumeGuard = '1';
       el.addEventListener('volumechange', () => {
+        if (!el.defaultMuted) el.defaultMuted = true;
         if (!el.muted) el.muted = true;
         if (el.volume !== 0) el.volume = 0;
       });
