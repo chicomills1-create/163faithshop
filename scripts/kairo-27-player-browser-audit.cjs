@@ -22,13 +22,14 @@ async function testArtist(browser,artist){
   const btnText=html(await btn.textContent());
   await btn.click({timeout:12000});
   // No rescue click: first album play must directly open the full player.
-  await page.getByRole('button',{name:'Close player',exact:true}).waitFor({state:'visible',timeout:15000});
+  const sheet=page.locator('[role="dialog"][aria-modal="true"]').filter({has:page.getByRole('button',{name:/^Back to /})});
+  await sheet.waitFor({state:'visible',timeout:15000});
   const expected=new URL(artist.filmUrl,url).href;
   const accepted=[expected];
   // The registry deliberately resolves the full feature before its loop.
   if(artist.artistSlug==='muddy-boots')accepted.unshift('https://storage.googleapis.com/kairo-films/muddy-boots-still-got-dirt-full-film.mp4');
-  await page.waitForFunction(urls=>Array.from(document.querySelectorAll('video')).some(v=>urls.includes(v.currentSrc||v.src)&&v.readyState>=2&&!v.paused&&v.currentTime>0.35&&v.getClientRects().length>0),accepted,{timeout:25000});
-  const movies=await page.evaluate(()=>Array.from(document.querySelectorAll('video')).map(v=>({
+  await page.waitForFunction(urls=>Array.from(document.querySelectorAll('[role="dialog"][aria-modal="true"] video')).some(v=>urls.includes(v.currentSrc||v.src)&&v.readyState>=2&&!v.paused&&v.currentTime>0.35&&v.getClientRects().length>0),accepted,{timeout:25000});
+  const movies=await page.evaluate(()=>Array.from(document.querySelectorAll('[role="dialog"][aria-modal="true"] video')).map(v=>({
      url:v.currentSrc||v.src,muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,
      currentTime:v.currentTime,readyState:v.readyState,paused:v.paused,videoWidth:v.videoWidth
   })));
@@ -41,7 +42,7 @@ async function testArtist(browser,artist){
   result.video=playableVideo;
   // Attempt to unmute the exact active cinematic and prove its guard.
   const locked=await page.evaluate(async source=>{
-    const v=Array.from(document.querySelectorAll('video')).find(v=>(v.currentSrc||v.src)===source&&!v.paused);
+    const v=Array.from(document.querySelectorAll('[role="dialog"][aria-modal="true"] video')).find(v=>(v.currentSrc||v.src)===source&&!v.paused);
     if(!v)return null;
     const before=v.currentTime;
     v.muted=false; v.volume=0.75; v.dispatchEvent(new Event('volumechange'));
