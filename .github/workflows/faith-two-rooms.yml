@@ -1,0 +1,24 @@
+name: Faith two-room purpose and JavaScript syntax checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - assets/js/hubs/pray.js
+      - assets/js/hubs/read.js
+      - assets/js/hubs/home.js
+      - scripts/faith-two-rooms.test.mjs
+      - .github/workflows/faith-two-rooms.yml
+permissions:
+  contents: read
+jobs:
+  purpose-and-syntax:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate prayer and Bible room layout, routes, preserved API wiring and JS syntax
+        run: node scripts/faith-two-rooms.test.mjs
