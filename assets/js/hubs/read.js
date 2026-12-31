@@ -154,6 +154,7 @@ function pickVoice() {
    never restart or advance the chain. State settles at 'stopped';
    the button re-derives from the state machine in syncSpeechBtn. */
 let faithAudio = null, faithAbort = null, faithUrl = null, faithVoiceRoot = null, faithVoiceGeneration = 0;
+const faithVoiceCache = new Map(); // bounded session-only audio cache; repeat taps do not re-synthesize
 function stopFaithVoice() {
   faithVoiceGeneration += 1;
   if (faithAbort) faithAbort.abort();
@@ -167,35 +168,141 @@ function stopFaithVoice() {
   }
   faithAudio = faithAbort = faithUrl = faithVoiceRoot = null;
 }
-async function playFaithVoice(root, endpoint, payload) {
+async function playFaithVoice(root, endpoint, payload, label = 'Faith voice') {
   stopSpeech(); syncSpeechBtn(root);
   const btn = root.querySelector('[data-faith-voice]'), audio = root.querySelector('[data-faith-audio]'), status = root.querySelector('[data-faith-voice-status]');
-  if (!btn || !audio || !status) return;
+  if (!btn || !audio || !status) return false;
   const generation = ++faithVoiceGeneration;
   faithVoiceRoot = root; faithAudio = audio; faithAbort = new AbortController();
-  btn.disabled = true; status.textContent = 'Preparing narration…';
+  const next = root.querySelector('[data-next-faith-passage]');
+  if (next) next.disabled = true;
+  // Keep Stop available even while the server is preparing the audio.
+  btn.disabled = false; btn.textContent = '■ Stop Faith voice';
+  status.textContent = 'Preparing narration…';
   try {
-    const opts = { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload), signal: faithAbort.signal };
-    const response = window.FaithAuth?.apiFetch ? await window.FaithAuth.apiFetch(API + endpoint, opts) : await fetch(API + endpoint, opts);
-    if (generation !== faithVoiceGeneration || !root.isConnected) return;
-    if (!response.ok) throw new Error(response.status === 401 || response.status === 403 ? 'Sign in to listen with Faith voice, or use device voice.' : 'Faith voice is unavailable right now. Try device voice.');
-    const data = await response.json();
-    if (generation !== faithVoiceGeneration || !root.isConnected) return;
-    const raw = data.audio || data.audioB64;
-    if (!raw) throw new Error('No narration was returned. Try device voice.');
-    const bytes = Uint8Array.from(atob(raw), c => c.charCodeAt(0));
-    faithUrl = URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'}));
+    const key = endpoint + JSON.stringify(payload);
+    let blob = faithVoiceCache.get(key);
+    if (!blob) {
+      const opts = { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload), signal: faithAbort.signal };
+      // The public, already rate-limited say endpoint is intended for a
+      // bounded piece of text; the complete Bible chapter service keeps
+      // its existing authentication and cost controls.
+      const response = endpoint === '/api/alex/say'
+        ? await fetch(API + endpoint, opts)
+        : window.FaithAuth?.apiFetch ? await window.FaithAuth.apiFetch(API + endpoint, opts) : await fetch(API + endpoint, opts);
+      if (generation !== faithVoiceGeneration || !root.isConnected) return false;
+      if (!response.ok) throw new Error(response.status === 401 || response.status === 403
+        ? 'Full-chapter narration requires sign-in.' : response.status === 429 ? 'Voice service is busy. Please try again shortly.' : 'Faith voice is unavailable right now. Try again or use device voice.');
+      const data = await response.json();
+      if (generation !== faithVoiceGeneration || !root.isConnected) return false;
+      const raw = data.audio || data.audioB64;
+      if (!raw) throw new Error('No narration was returned. Try device voice.');
+      const bytes = Uint8Array.from(atob(raw), c => c.charCodeAt(0));
+      blob = new Blob([bytes], {type:'audio/mpeg'});
+      faithVoiceCache.set(key, blob);
+      while (faithVoiceCache.size > 6) faithVoiceCache.delete(faithVoiceCache.keys().next().value);
+    }
+    faithUrl = URL.createObjectURL(blob);
     audio.src = faithUrl; audio.hidden = false;
-    btn.disabled = false; btn.textContent = '■ Stop Faith voice';
-    status.textContent = 'Faith voice · ready to listen';
-    audio.onended = () => { if (generation === faithVoiceGeneration) status.textContent = 'Narration complete'; };
+    status.textContent = label + ' · ready to listen';
+    audio.onended = () => { if (generation === faithVoiceGeneration) status.textContent = label + ' · complete'; };
     audio.onerror = () => { if (generation === faithVoiceGeneration) status.textContent = 'Audio could not play. Try device voice.'; };
-    try { await audio.play(); if (generation === faithVoiceGeneration) status.textContent = 'Faith voice · narration'; } catch { if (generation === faithVoiceGeneration) status.textContent = 'Press Play on the audio controls to listen.'; }
+    try { await audio.play(); if (generation === faithVoiceGeneration) status.textContent = label + ' · playing'; }
+    catch { if (generation === faithVoiceGeneration) status.textContent = label + ' · press Play on the audio controls to listen.'; }
+    return generation === faithVoiceGeneration && root.isConnected;
   } catch (err) {
-    if (generation !== faithVoiceGeneration || !root.isConnected) return;
+    if (generation !== faithVoiceGeneration || !root.isConnected) return false;
     stopFaithVoice();
     status.textContent = err.message || 'Faith voice unavailable. Try device voice.';
+    return false;
+  } finally {
+    if (next && generation === faithVoiceGeneration) next.disabled = false;
   }
+}
+
+// Divide the exact KJV chapter into bounded, complete-verse passages for
+// public voice. Nothing is summarized, generated as Scripture, or skipped;
+// a subsequent passage is spoken only after an explicit visitor click.
+function bibleVoicePassages(verses, chapterLabel, budget = 1450) {
+  const parts = [];
+  let current = [];
+  const flush = () => {
+    if (!current.length) return;
+    const first = current[0][0], last = current[current.length - 1][0];
+    const label = chapterLabel + ', ' + (first === last ? 'verse ' + first : 'verses ' + first + ' through ' + last);
+    parts.push({first, last, text: label + '. ' + current.map(v => v[1]).join(' ')});
+    current = [];
+  };
+  for (const [n, verse] of verses) {
+    const text = String(verse || '').trim();
+    if (!text) continue;
+    if (current.length && (current.map(v => v[1]).join(' ').length + text.length + 1 > budget)) flush();
+    // The KJV contains no verse approaching the service's 1800-character
+    // limit. Fail honestly if the source ever returns an oversized verse.
+    if (text.length > budget) throw new Error('This verse is too long for the public voice service. Use device voice or full-chapter narration.');
+    current.push([n,text]);
+  }
+  flush();
+  return parts;
+}
+function wireBibleFaithVoice(root) {
+  const button = root.querySelector('[data-faith-voice]');
+  const next = root.querySelector('[data-next-faith-passage]');
+  const status = root.querySelector('[data-faith-voice-status]');
+  if (!button || !next || !status) return;
+  let planKey = '', parts = [], cursor = 0, requestSerial = 0;
+  const getPlan = () => {
+    const d = S.desk;
+    const book = deskBooks().find(b => b.name === d.book);
+    if (!book || !d.verses.length || d.loading || d.loadError) return null;
+    const key = book.nr + ':' + d.chapter;
+    if (key !== planKey) { planKey = key; parts = bibleVoicePassages(d.verses, d.book + ' ' + d.chapter); cursor = 0; next.hidden = true; }
+    return {book, key, chapter:d.chapter, label:d.book + ' ' + d.chapter};
+  };
+  const listenPart = async (partIndex, plan) => {
+    if (!plan || !parts[partIndex]) return;
+    const serial = ++requestSerial;
+    const part = parts[partIndex];
+    next.hidden = true;
+    const label = 'Faith voice · ' + plan.label + ':' + part.first + (part.last === part.first ? '' : '–' + part.last);
+    const ok = await playFaithVoice(root, '/api/alex/say', {text:part.text}, label);
+    if (serial !== requestSerial || !ok || !root.isConnected || plan.key !== planKey) return;
+    cursor = partIndex;
+    next.hidden = cursor + 1 >= parts.length;
+    next.disabled = false;
+    if (!next.hidden) {
+      const following = parts[cursor+1];
+      next.textContent = 'Listen to next verses ' + following.first + (following.last === following.first ? '' : '–' + following.last);
+    }
+  };
+  button.addEventListener('click', async () => {
+    if (faithVoiceRoot === root) { requestSerial++; stopFaithVoice(); next.disabled=false; return; }
+    let plan;
+    try { plan = getPlan(); } catch (err) { status.textContent = err.message; return; }
+    if (!plan) { status.textContent = 'Load a Bible chapter first.'; return; }
+    cursor = 0; next.hidden = true;
+    // Generate only the requested short passage for guests. Members may
+    // use the existing full-chapter endpoint; if it fails, the same public
+    // passage playback remains available, without retrying the protected route.
+    if (window.FaithAuth?.signedIn?.()) {
+      const serial = ++requestSerial;
+      const ok = await playFaithVoice(root, '/api/alex/bible/audio', {translation:'KJV',bookNr:plan.book.nr,chapter:plan.chapter}, 'Faith voice · ' + plan.label);
+      if (serial !== requestSerial || !root.isConnected || plan.key !== planKey || ok) return;
+      // A manual stop or chapter navigation invalidates the request.
+      if (!status.textContent) return;
+    }
+    void listenPart(0, plan);
+  });
+  next.addEventListener('click', () => {
+    try {
+      const oldKey = planKey, plan = getPlan();
+      if (plan && plan.key === oldKey) void listenPart(cursor + 1, plan);
+    } catch (err) { status.textContent = err.message; }
+  });
+  // Reset the continuation before a different chapter's verses load.
+  root.addEventListener('faith-bible-chapter-change', () => {
+    requestSerial++; planKey = ''; parts = []; cursor = 0; next.hidden = true; next.disabled = false;
+  });
 }
 function wireFaithVoice(root, endpoint, payload) {
   const btn = root.querySelector('[data-faith-voice]');
@@ -804,7 +911,7 @@ const STYLE = `<style>
 .fdev-content p{margin:0 0 20px}.fdev-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .fdev-actions a,.fdev-actions button{font:700 13px/1.3 Inter,Arial,sans-serif;min-height:44px;padding:12px 16px;display:inline-flex;align-items:center;border:1px solid #a18957;border-radius:8px;color:#f2e4c5;background:#231b12;cursor:pointer;text-decoration:none}
 .fdev-actions button[data-faith-voice]{background:#e3bf76;color:#20180c;border-color:#e3bf76}
-.fdev-voice audio{width:100%;max-width:740px;margin:12px 0}.fdev-voice audio[hidden]{display:none!important}.fdev-voice p{font:400 13px/1.5 Inter,Arial,sans-serif;color:#e5cb99;margin:8px 0}.fdev-voice p:empty{display:none}
+.fdev-voice audio{width:100%;max-width:740px;margin:12px 0}.fdev-voice audio[hidden],[data-next-faith-passage][hidden]{display:none!important}.fdev-voice p{font:400 13px/1.5 Inter,Arial,sans-serif;color:#e5cb99;margin:8px 0}.fdev-voice p:empty{display:none}[data-next-faith-passage]{display:inline-flex!important;margin:4px 0 14px;padding:11px 14px;border:1px solid #b69553;border-radius:6px;background:#201a11;color:#f3dfae;cursor:pointer}[data-next-faith-passage][hidden]{display:none!important}
 .fdev-author{color:#c7bda9;font:400 13px/1.6 Inter,Arial,sans-serif;border-top:1px solid #433522;padding-top:24px}
 .fdev-footer{border-top:1px solid #433522;margin-top:32px;padding-top:22px}.fdev-archive{max-width:900px;margin:0 auto 60px;padding:20px}
 @media(max-width:600px){.fdev-room{border-radius:10px}.fdev-hero{min-height:300px;background-position:58% center}.fdev-content{padding:24px 19px}.fdev-actions a,.fdev-actions button{flex:1 1 auto;justify-content:center}}
@@ -837,7 +944,7 @@ function faceHTML() {
   <div class="fread-bible-column"><div class="fread-chapter-rail"><div class="fread-current-label"><span>NOW READING</span><strong id="fread-current-ref">PSALMS 23</strong></div><span class="fread-leaf-count" id="fread-leaf-count" aria-live="polite"></span><div class="fread-chapter-controls"><button type="button" id="fread-prev" aria-label="Previous page or chapter">←</button><label for="fread-chapter-select" class="fread-sr">Chapter</label><select id="fread-chapter-select" aria-label="Select chapter"></select><button type="button" id="fread-next" aria-label="Next page or chapter">→</button></div><div class="fread-mode-toggle" role="group" aria-label="Reading mode"><button type="button" id="fread-mode-book" class="is-active">BOOK</button><button type="button" id="fread-mode-scroll">SCROLL</button></div><button type="button" class="fread-rail-btn" id="fread-open-library">☷ &nbsp; BOOKS</button><button type="button" class="fread-rail-btn" id="fread-open-desk">✎ &nbsp; NOTES</button></div>
   <div class="fread-open-book" id="fread-open-book" aria-label="Open Bible pages"><div class="fread-book-gutter" aria-hidden="true"></div><article class="fread-paper fread-paper-left"><div class="fread-paper-top"><span id="fread-left-testament">OLD TESTAMENT</span><span>16:3 FAITH</span></div><div class="fread-paper-inner"><div id="fread-left-verses" class="fread-verses" aria-label="First Bible page"></div></div><div class="fread-page-num"><span>KING JAMES VERSION</span><span id="fread-left-number"></span></div></article><article class="fread-paper fread-paper-right"><div class="fread-paper-top"><span id="fread-right-title">PSALMS · 23</span><span>THE LIVING WORD</span></div><div class="fread-paper-inner fread-paper-right-inner"><div id="fread-right-verses" class="fread-verses" aria-label="Second Bible page"></div></div><div class="fread-page-num"><span id="fread-right-number"></span><span>16:3 FAITH / READ</span></div></article></div><div class="fread-scroll" id="fread-scroll" hidden><div class="fread-scroll-verses fread-verses" id="fread-scroll-verses"></div><div class="fread-scroll-foot"><button type="button" id="fread-scroll-prev">← PREV CHAPTER</button><button type="button" id="fread-scroll-next">NEXT CHAPTER →</button></div></div><div class="fread-chapter-card" id="fread-chapter-card" hidden aria-hidden="true"><div><div class="fread-chapter-card-kicker" id="fread-chapter-card-kicker">THE BOOK OF PSALMS</div><div class="fread-chapter-card-title" id="fread-chapter-card-title">CHAPTER 23</div><div class="fread-chapter-card-rule"></div></div></div>
   <div id="fread-reader-alert" class="fread-reader-alert" role="status" aria-live="polite"></div>
-  <div class="fread-reader-actions"><div class="fread-reader-action-left">${voiceControls}<button id="fread-speech" type="button">◉ &nbsp; READ ALOUD — DEVICE VOICE</button><button id="fread-save-chapter" type="button">☆ &nbsp; SAVE THIS CHAPTER</button></div><div class="fread-reader-action-right"><button id="fread-font-down" type="button" aria-label="Decrease text size">A−</button><button id="fread-font-up" type="button" aria-label="Increase text size">A+</button><button id="fread-copy" type="button">COPY ↗</button></div></div>${voicePlayer}
+  <div class="fread-reader-actions"><div class="fread-reader-action-left">${voiceControls}<button id="fread-speech" type="button">◉ &nbsp; READ ALOUD — DEVICE VOICE</button><button id="fread-save-chapter" type="button">☆ &nbsp; SAVE THIS CHAPTER</button></div><div class="fread-reader-action-right"><button id="fread-font-down" type="button" aria-label="Decrease text size">A−</button><button id="fread-font-up" type="button" aria-label="Increase text size">A+</button><button id="fread-copy" type="button">COPY ↗</button></div></div>${voicePlayer}<button type="button" data-next-faith-passage hidden class="fread-rail-btn">Listen to next verses</button>
   <p class="fr-disclosure"><b>On this device:</b> your highlights, margin notes and saved chapters live in this browser only — they are not stored in an account. Your reading place is kept the same way. Tap any verse to highlight it.</p>
   </div>
   <aside class="fread-side-desk fread-drawer fread-drawer-r" id="fread-desk-drawer" aria-label="Reading tools"><button type="button" class="fread-drawer-close" data-close-drawers aria-label="Close desk">✕</button>
@@ -1605,6 +1712,7 @@ function applyFocusVerse(root) {
 async function loadDesk(root) {
   const d = S.desk;
   const seq = ++d.loadSeq;
+  d.loading = true;
   const book = d.book, chapter = d.chapter;
   setDeskStatus(root, `Loading ${book} ${chapter}…`);
   try {
@@ -1612,7 +1720,7 @@ async function loadDesk(root) {
     if (seq !== d.loadSeq || !root.querySelector('#fread-open-book')) return;
     const verses = (Array.isArray(res.verses) ? res.verses : []).map((v) => [v.number, String(v.text || '')]).filter(([n, t]) => Number.isInteger(n) && n > 0 && t.trim()).sort((a, b) => a[0] - b[0]);
     if (!verses.length) throw new Error('The chapter is unavailable');
-    d.verses = verses; d.loadError = false;
+    d.verses = verses; d.loadError = false; d.loading = false;
     syncDataState(root, false); /* repair: a retry state never survives a load that worked */
     const meta = deskBook();
     if (meta) savePosition(meta.nr, book, chapter, null);
@@ -1621,7 +1729,7 @@ async function loadDesk(root) {
     applyFocusVerse(root);
   } catch (e) {
     if (seq !== d.loadSeq || !root.querySelector('#fread-open-book')) return;
-    d.verses = []; d.loadError = true;
+    d.verses = []; d.loadError = true; d.loading = false;
     renderSpread(root);
     setDeskStatus(root, `Could not load ${book} ${chapter} from the live Bible service. ${e.message || 'Try again later.'}`, true);
   }
@@ -1631,6 +1739,7 @@ function selectDeskChapter(root, book, chapter, options = {}) {
   const meta = deskBooks().find((b) => b.name === book);
   if (!meta || chapter < 1 || chapter > meta.chapters) return;
   stopSpeech(); syncSpeechBtn(root); clearNarrationMarks(root);
+  root.dispatchEvent(new Event('faith-bible-chapter-change'));
   S.desk.book = book; S.desk.chapter = chapter; S.desk.loadError = false;
   S.desk.leaf = 0; S.desk.leaves = null; S.desk.pageKey = ''; S.desk.leafVerse = null; S.desk.scrollAnchor = null;
   if (options.animate !== false) showChapterCard(root, book, chapter);
@@ -1788,7 +1897,7 @@ function wireDesk(root) {
   if (pm) pm.addEventListener('click', () => { S.desk.warm = !S.desk.warm; storeReaderPrefs(); renderSpread(root); toast(root, S.desk.warm ? 'Warm paper mode.' : 'Cool paper mode.'); });
   const fc = $('#fread-focus');
   if (fc) fc.addEventListener('click', () => { const book = $('#fread-open-book'); const on = book.classList.toggle('is-expanded'); fc.setAttribute('aria-pressed', String(on)); fc.innerHTML = on ? '◫ BOOK VIEW' : '⛶ FOCUS'; renderSpread(root); toast(root, on ? 'Focus mode: larger reading pages.' : 'Two-page Bible view.'); });
-  wireFaithVoice(root, '/api/alex/bible/audio', () => { const book = deskBooks().find(b => b.name === S.desk.book); return book && S.desk.verses.length ? {translation:'KJV', bookNr:book.nr, chapter:S.desk.chapter} : null; });
+  wireBibleFaithVoice(root);
   const sp = $('#fread-speech');
   if (sp) sp.addEventListener('click', () => toggleSpeech(root));
   const sv = $('#fread-save-chapter');
