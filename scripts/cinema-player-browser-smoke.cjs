@@ -89,7 +89,15 @@ async function inspectFaithArtist(browser,artist,mobile){
   const p=report.proof;
   if(!p.original.muted||!p.original.defaultMuted||p.original.volume!==0||!p.locked.muted||!p.locked.defaultMuted||p.locked.volume!==0||p.after<=p.before||Math.abs(p.original.duration-20)>0.2||p.song!==report.expectedSong||p.musicState!=='Playing'||p.engine!=='audio')throw Error('Faith exact source/music/mute check failed: '+JSON.stringify(p));
   report.ok=true;
- }catch(e){report.error=String(e.stack||e).slice(0,1200);}
+ }catch(e){
+  report.error=String(e.stack||e).slice(0,1200);
+  try{report.failureState=await page.evaluate(()=>{
+    const p=window.FaithPlayer;
+    return {url:location.href,player:p?{open:p.npOpen,engine:p.engine,audioState:p.audioState(),current:{src:p.current?.src,cine:p.current?.cine,title:p.current?.title}}:null,
+    videos:[...document.querySelectorAll('video.np-cine')].map(v=>({src:v.currentSrc||v.src,time:v.currentTime,readyState:v.readyState,paused:v.paused,error:v.error?.code})),
+    buttons:[...document.querySelectorAll('[data-play-src][data-play-sub]')].slice(0,30).map(b=>({sub:b.getAttribute('data-play-sub'),src:b.getAttribute('data-play-src'),cine:b.getAttribute('data-play-cine'),visible:b.getClientRects().length>0}))};
+  });}catch(_){}
+ }
  try{if(!report.ok)await page.screenshot({path:dirname+'/faith-'+artist.slug+'-'+kind+'.png'});}catch(_){}
  out.push(report);console.log(JSON.stringify(report));await page.close();
 }
