@@ -816,7 +816,19 @@ async function loadLive() {
     S.chainSettled = true; // the snapshot is a settled set: its counts are its own tape's counts
   } catch { /* baked data unavailable: live leg below still runs */ }
   try {
-    const first = await fetchJson(`${API_BASE}/api/community/posts?limit=25`);
+    /* Daily review 2026-12-31 (consult chatcmpl-F1BtCjINOTLWFeNsBaLxVXBXDEXan Q1):
+       the head slice gets up to 3 attempts at the chain slices' own 15s
+       timeout — the old single 9s attempt, when it timed out on a slow
+       connection, stranded the whole session on the saved feed (the
+       periodic refresher only runs once mode is already 'live'). A failed
+       attempt changes no state, so a retry cannot double-ingest; success
+       runs the exact same path as before. */
+    let first = null;
+    for (let attempt = 1; attempt <= 3 && !first; attempt++) {
+      try { first = await fetchJson(`${API_BASE}/api/community/posts?limit=25`, 15000); }
+      catch { if (attempt < 3) await new Promise((r) => setTimeout(r, 2500)); }
+    }
+    if (!first?.posts) throw new Error('live head slice unavailable after retries');
     const live = ingestPosts(first.posts);
     if (live.length) {
       S.posts = live.filter((p) => p.type !== 'testimony');
