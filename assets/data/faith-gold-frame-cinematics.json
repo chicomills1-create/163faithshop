@@ -16,7 +16,24 @@
       "upgradeStatus": "candidate-for-founder-review",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/62170ea579a7919b03543707923998cd-19f25711-fc10-4fcb-b82f-076e20f6bab7_c2pa_1798700593622_4310a56f.mp4",
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/gideon-vale.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/62170ea579a7919b03543707923998cd-19f25711-fc10-4fcb-b82f-076e20f6bab7_c2pa_1798700593622_4310a56f.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "jubal-banks",
@@ -29,7 +46,24 @@
       "upgradeStatus": "candidate-for-founder-review",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e9aec44c4136a2e82d0f6ca1a7721314-7674acc8-d078-437f-8fc2-a9411adb2608_c2pa_1798700741878_58f572da.mp4",
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/jubal-banks.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e9aec44c4136a2e82d0f6ca1a7721314-7674acc8-d078-437f-8fc2-a9411adb2608_c2pa_1798700741878_58f572da.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "levi-hart",
@@ -42,7 +76,24 @@
       "upgradeStatus": "render-complete-integration-pending",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c0539266fc99d2ee62cde43378411275-4ae347ec-bd7b-4345-a2e0-b22956b7d52b_c2pa_1798701155056_6a0ca466.mp4",
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/levi-hart.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c0539266fc99d2ee62cde43378411275-4ae347ec-bd7b-4345-a2e0-b22956b7d52b_c2pa_1798701155056_6a0ca466.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "non-premiere album row",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "micah-sterling",
@@ -55,7 +106,24 @@
       "upgradeStatus": "candidate-for-founder-review",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5af1fbf02855ea12d14b5e38176bd909-c1cb9015-bd0d-4ca4-b428-9b275a1c6cac_c2pa_1798700716595_ee69f92a.mp4",
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/micah-sterling.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5af1fbf02855ea12d14b5e38176bd909-c1cb9015-bd0d-4ca4-b428-9b275a1c6cac_c2pa_1798700716595_ee69f92a.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "non-premiere album row",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "alondra-solana",
@@ -68,7 +136,24 @@
       "upgradeStatus": "founder-approved-public-wired",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/a6a3081b5b51dfb6cd9223c5dd08ef0c-22d01e2b-e5e8-40b0-8d9d-aee3f4b7c995_c2pa_1798699942643_fc00b03d.mp4",
       "founderDecision": "pass",
-      "founderDecisionSource": "founder pasted three check marks from Faith review into conversation, 2026-12-30"
+      "founderDecisionSource": "founder pasted three check marks from Faith review into conversation, 2026-12-30",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/a6a3081b5b51dfb6cd9223c5dd08ef0c-22d01e2b-e5e8-40b0-8d9d-aee3f4b7c995_c2pa_1798699942643_fc00b03d.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "june-abernathy",
@@ -81,7 +166,24 @@
       "upgradeStatus": "candidate-for-founder-review",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5543dc3d1c596e95b187af78fcbbc0e5-c25ee040-c8a7-4b6b-a800-98017f592d87_c2pa_1798700960679_82f61ea8.mp4",
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/june-abernathy.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5543dc3d1c596e95b187af78fcbbc0e5-c25ee040-c8a7-4b6b-a800-98017f592d87_c2pa_1798700960679_82f61ea8.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "miriam-shiloh",
@@ -94,7 +196,24 @@
       "upgradeStatus": "candidate-for-founder-review",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e177eaf198bc5a3de20585559b998038-62241ecd-fa5b-40c4-a164-ae96a95de6dc_c2pa_1798700690643_4fb5dd5f.mp4",
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/miriam-shiloh.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e177eaf198bc5a3de20585559b998038-62241ecd-fa5b-40c4-a164-ae96a95de6dc_c2pa_1798700690643_4fb5dd5f.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "titus-oyelaran",
@@ -107,7 +226,24 @@
       "upgradeStatus": "founder-approved-public-wired",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/739279b5d8171e511bc310ca26f17567-f9916b34-5754-4318-b61b-94b44f413851_c2pa_1798699856647_5b383749.mp4",
       "founderDecision": "pass",
-      "founderDecisionSource": "founder pasted three check marks from Faith review into conversation, 2026-12-30"
+      "founderDecisionSource": "founder pasted three check marks from Faith review into conversation, 2026-12-30",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/739279b5d8171e511bc310ca26f17567-f9916b34-5754-4318-b61b-94b44f413851_c2pa_1798699856647_5b383749.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "emmanuel-darko",
@@ -120,7 +256,24 @@
       "upgradeStatus": "candidate-for-founder-review",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/79596d08fa76b6611232e802a3130ecc-1b5e6d24-6572-47a9-abe8-690e288ed14b_c2pa_1798699916938_19985c0a.mp4",
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/emmanuel-darko.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/79596d08fa76b6611232e802a3130ecc-1b5e6d24-6572-47a9-abe8-690e288ed14b_c2pa_1798699916938_19985c0a.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "rebekah-acheampong",
@@ -133,7 +286,24 @@
       "upgradeStatus": "candidate-for-founder-review",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/11ea8eb4f41160db7ca22f607c6bd453-e08ba93d-9c07-4a67-bd84-3bc16b286391_c2pa_1798700091618_f9be9436.mp4",
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/rebekah-acheampong.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/11ea8eb4f41160db7ca22f607c6bd453-e08ba93d-9c07-4a67-bd84-3bc16b286391_c2pa_1798700091618_f9be9436.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "thaddeus-onyema",
@@ -146,7 +316,24 @@
       "upgradeStatus": "candidate-for-founder-review",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/319f3250427db0726290659084a7965a-cf6e34ef-9071-4e51-aa8e-02916a4c1de2_c2pa_1798700843878_bfaa0377.mp4",
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/thaddeus-onyema.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/319f3250427db0726290659084a7965a-cf6e34ef-9071-4e51-aa8e-02916a4c1de2_c2pa_1798700843878_bfaa0377.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "zipporah-nwankwo",
@@ -159,7 +346,24 @@
       "upgradeStatus": "candidate-for-founder-review",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5799e214ffb8cc80cc024c73dededd61-567732be-f0d4-4acc-9382-e8ec9ab863b9_c2pa_1798700708930_5cc2e216.mp4",
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/zipporah-nwankwo.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5799e214ffb8cc80cc024c73dededd61-567732be-f0d4-4acc-9382-e8ec9ab863b9_c2pa_1798700708930_5cc2e216.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "bartholomew-quarshie",
@@ -178,15 +382,32 @@
         "width": 1280,
         "height": 720,
         "sourceHasAudioTrack": true,
-        "httpMediaVerified": false,
+        "httpMediaVerified": true,
         "visualMovementVerified": false,
         "identityVerified": false,
-        "inBrowserMutedPlaybackVerified": false,
-        "publicPlayerConnected": false,
-        "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified."
+        "inBrowserMutedPlaybackVerified": true,
+        "publicPlayerConnected": true,
+        "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified. Superseding technical playback evidence: see browserTechnicalQA; visual/identity flags remain unqualified."
       },
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/bartholomew-quarshie.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c371dfaec6bb2592f78ab48382d90d33-c70146a5-ad47-4f33-b1b8-e08c877029fb_c2pa_1798701582118_981c0164.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "the-adebayo-family",
@@ -207,16 +428,33 @@
         "framesPerSecond": 24,
         "sourceHasAudioTrack": true,
         "sourceUrlVerifiedBy": "OpenArt generation record",
-        "httpMediaVerified": false,
+        "httpMediaVerified": true,
         "visualMovementVerified": false,
         "identityVerified": false,
         "groupMemberCountVerified": false,
-        "inBrowserMutedPlaybackVerified": false,
-        "publicPlayerConnected": false,
-        "notes": "Group identity requires manual frame comparison with canonical portrait; metadata alone does not prove member count, synchronized movement, or audio isolation."
+        "inBrowserMutedPlaybackVerified": true,
+        "publicPlayerConnected": true,
+        "notes": "Group identity requires manual frame comparison with canonical portrait; metadata alone does not prove member count, synchronized movement, or audio isolation. Superseding technical playback evidence: see browserTechnicalQA; visual/identity flags remain unqualified."
       },
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/the-adebayo-family.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/3eabdfd1ec9e179992975f4943d154d8-920d6d16-cf4f-4206-9c1f-e90218ee4c00_c2pa_1798701633964_fc8c3ccd.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "malachi",
@@ -237,15 +475,32 @@
         "framesPerSecond": 24,
         "sourceHasAudioTrack": true,
         "sourceUrlVerifiedBy": "OpenArt generation record",
-        "httpMediaVerified": false,
+        "httpMediaVerified": true,
         "visualMovementVerified": false,
         "identityVerified": false,
-        "inBrowserMutedPlaybackVerified": false,
-        "publicPlayerConnected": false,
-        "notes": "No full MP4 bytes/browser access through current execution tools; do not claim facial/body movement or HTTP reliability solely from provider metadata."
+        "inBrowserMutedPlaybackVerified": true,
+        "publicPlayerConnected": true,
+        "notes": "No full MP4 bytes/browser access through current execution tools; do not claim facial/body movement or HTTP reliability solely from provider metadata. Superseding technical playback evidence: see browserTechnicalQA; visual/identity flags remain unqualified."
       },
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/malachi.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/db03fc55f647ae8db9b09356d19652fc-163d29e9-cabb-448a-a3fe-d5943b0da29d_c2pa_1798701471062_909b0f25.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "solo artist release",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "amara-grace",
@@ -264,15 +519,32 @@
         "width": 1280,
         "height": 720,
         "sourceHasAudioTrack": true,
-        "httpMediaVerified": false,
+        "httpMediaVerified": true,
         "visualMovementVerified": false,
         "identityVerified": false,
-        "inBrowserMutedPlaybackVerified": false,
-        "publicPlayerConnected": false,
-        "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified."
+        "inBrowserMutedPlaybackVerified": true,
+        "publicPlayerConnected": true,
+        "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified. Superseding technical playback evidence: see browserTechnicalQA; visual/identity flags remain unqualified."
       },
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/amara-grace.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/ef76e78b1e3324142bb7310b30861bca-1a3b5aa5-0a10-4df5-8859-273ebed6ae40_c2pa_1798701524116_9d21cb93.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "solo artist release",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "silas-reed",
@@ -291,15 +563,32 @@
         "width": 1280,
         "height": 720,
         "sourceHasAudioTrack": true,
-        "httpMediaVerified": false,
+        "httpMediaVerified": true,
         "visualMovementVerified": false,
         "identityVerified": false,
-        "inBrowserMutedPlaybackVerified": false,
-        "publicPlayerConnected": false,
-        "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified."
+        "inBrowserMutedPlaybackVerified": true,
+        "publicPlayerConnected": true,
+        "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified. Superseding technical playback evidence: see browserTechnicalQA; visual/identity flags remain unqualified."
       },
       "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/silas-reed.mp4",
-      "releaseCutover": "approved-for-source-cutover-technical-QA"
+      "releaseCutover": "approved-for-source-cutover-technical-QA",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c4e5d19859ee9fd81100f7ab2642cbda-b33c9226-863d-4f4e-8cc5-07ec0478621d_c2pa_1798701602607_9582721b.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     },
     {
       "slug": "vesper-gold",
@@ -312,7 +601,24 @@
       "upgradeStatus": "founder-approved-public-wired",
       "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/7952dc31d5f3d721a4aad885cb4178c7-a0c59bc3-c347-4aba-ade0-9cf4ef1dd17b_c2pa_1798699929726_9fc1ceb0.mp4",
       "founderDecision": "pass",
-      "founderDecisionSource": "founder pasted three check marks from Faith review into conversation, 2026-12-30"
+      "founderDecisionSource": "founder pasted three check marks from Faith review into conversation, 2026-12-30",
+      "browserTechnicalQA": {
+        "date": "2026-12-31",
+        "runId": 53015235979,
+        "jobId": 164154666017,
+        "publicSource": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/7952dc31d5f3d721a4aad885cb4178c7-a0c59bc3-c347-4aba-ade0-9cf4ef1dd17b_c2pa_1798699929726_9fc1ceb0.mp4",
+        "sourceDurationSeconds": 20.041667,
+        "providerStatus": "COMPLETED",
+        "sourceContainsAudioTrack": true,
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "exactSongSource": true,
+        "publicPlayerConnected": true,
+        "selection": "album play",
+        "scope": "Technical playback only; no final artistic performance, physical-device sound or source-audio removal certification."
+      }
     }
   ],
   "latestFounderReview": {
@@ -353,7 +659,7 @@
   "technicalQANote": "OpenArt completed and stored newCine URL does not qualify performance motion, film HTTP availability, original likeness, or correct player silence. Existing player sources must remain until the failed/unknown gates are checked.",
   "all18GenerationCompleted": true,
   "totalCompleteProvider": 18,
-  "releaseStatus": "Source integration candidate: 18/18 completed new OpenArt film URLs; real HTTP/codec/duration and silent-remux technical checks passed (GitHub Actions run 52923131891). Six sampled frames plus original portraits reviewed for visible pose/instrument/gesture changes; continuous lip-sync/identity and public browser playback still require live verification. Authorized public source cutover; not claim project fully verified until Render LIVE SHA + browser tests.",
+  "releaseStatus": "All 18 public player film sources match completed OpenArt results and passed 36/36 exact-source desktop/mobile Chromium checks (run 53015235979). Physical-device sound, continuous artistic performance/identity, and hosted source soundtrack removal remain open; not final release qualification.",
   "releaseTechnicalEvidence": {
     "mediaNetworkAuditRunId": 52923131891,
     "mediaNetworkAuditConclusion": "success",
@@ -363,6 +669,14 @@
     "artistFilmCount": 18,
     "homeFilmCount": 2,
     "sampledOriginalComparison": "Examined original-portrait-plus-six-frame contact sheets for all 18; changing stage positions, hands, instruments, poses apparent; does not prove continuous frame-to-frame quality",
-    "browserAudioAcceptanceVerified": false
+    "browserAudioAcceptanceVerified": true,
+    "browserAudioAcceptanceScope": "Chromium player mute lock, exact song source and Playing state; not physical-device acoustic test",
+    "browserAcceptanceRunId": 53015235979,
+    "browserAcceptanceJobId": 164154666017,
+    "browserCasesPassed": 36,
+    "browserCasesTotal": 36,
+    "physicalDeviceAudioVerified": false,
+    "fullPerformanceQualityVerified": false,
+    "hostedSourceAudioStripped": false
   }
 }
