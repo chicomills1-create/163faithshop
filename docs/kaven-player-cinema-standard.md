@@ -9,3 +9,16 @@ Player: a registered artist film is muted, plays with the song, holds with pause
 Coverage audit: an artist film registration is not proof of successful decoding, realistic motion, identity, or public playback. For each artist with a playable recording, verify the canonical film URI, asset identity, actual video frames, muted sound behavior, mobile/desktop playback and queue transition. Track missing, broken, unreviewed and accepted assets separately. No blanket pass based on repository metadata.
 
 The player changes in this PR address common behavior and visual geometry only. They do not create new films or confer a visual quality certification.
+
+## Music-first cinematic eligibility — founder ruling, December 30, 2026
+
+A roster entry, artist portrait, planned album, cover, track-list placeholder, or silent artist page **does not authorize cinematic film generation**. Produce a Kaven-standard artist-specific performance film **only when that artist has real music or a finished album with recorded masters**. An existing verified playable song is sufficient; there is no requirement to wait for a full album. If there is no music yet, do not commission, render, pay for, or auto-schedule a cinematic film for that artist.
+
+Verification order:
+1. Confirm the artist's identity and canonical slug.
+2. Verify at least one real recorded music source (prefer a tested, playable song) or a truly completed album with masters in the label's release/bank records. A declared track list, planned album or empty page is insufficient.
+3. Until that evidence exists, classify the artist as **HOLD — MUSIC NOT VERIFIED**, not **MISSING FILM**. The production queue must derive only from verified-eligible artists.
+4. Only after eligibility may an artist-specific film be made; then separately review portrait/film identity, realistic movement, instrument handling, actual decoding, muted playback, mobile and desktop, and Kaven cinematic quality. The founder retains release approval.
+5. Existing film records with no music source in the current index are **not** automatically deleted or represented as eligible: music may be recorded in other verified catalogs. Audit them against another authoritative music source before a new generation or public quality certification. Never treat a film file itself as proof of a song.
+
+Scope: This gate governs artist-specific cinematic production for both Kairobot Records and 16:3 Faith Records. It does not prevent the two distinct homepage **label and search/ministry** films from existing, nor does it authorize new song generation under the separate EARS freeze. The artist-cinema-coverage.mjs scripts are metadata audits, not proof of media playback or authorization to render.
