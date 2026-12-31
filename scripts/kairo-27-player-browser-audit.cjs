@@ -21,9 +21,13 @@ async function testArtist(browser,artist){
   await btn.waitFor({state:'visible',timeout:30000});
   const btnText=html(await btn.textContent());
   await btn.click({timeout:12000});
-  const open=page.locator('button[aria-label^="Open the full player"]').first();
-  if(await open.count())await open.click({timeout:12000});
-  await page.waitForTimeout(1900);
+  // No rescue click: first album play must directly open the full player.
+  await page.getByRole('button',{name:'Close player',exact:true}).waitFor({state:'visible',timeout:15000});
+  const expected=new URL(artist.filmUrl,url).href;
+  const accepted=[expected];
+  // The registry deliberately resolves the full feature before its loop.
+  if(artist.artistSlug==='muddy-boots')accepted.unshift('https://storage.googleapis.com/kairo-films/muddy-boots-still-got-dirt-full-film.mp4');
+  await page.waitForFunction(urls=>Array.from(document.querySelectorAll('video')).some(v=>urls.includes(v.currentSrc||v.src)&&v.readyState>=2&&!v.paused&&v.currentTime>0.35&&v.getClientRects().length>0),accepted,{timeout:25000});
   const movies=await page.evaluate(()=>Array.from(document.querySelectorAll('video')).map(v=>({
      url:v.currentSrc||v.src,muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,
      currentTime:v.currentTime,readyState:v.readyState,paused:v.paused,videoWidth:v.videoWidth
@@ -31,10 +35,21 @@ async function testArtist(browser,artist){
   result.button=btnText;
   result.videos=movies;
   result.musicResponses=audio;
-  const playableVideo=movies.find(v=>v.url.endsWith('.mp4')&&v.readyState>=2&&v.videoWidth>0);
+  const playableVideo=movies.find(v=>accepted.includes(v.url)&&v.readyState>=2&&v.videoWidth>0&&!v.paused&&v.currentTime>0.35);
   if(!playableVideo)throw Error('Artist cinematic not decoded in music player');
-  if(!playableVideo.muted||playableVideo.volume!==0)throw Error('Artist cinematic is NOT hard muted');
+  if(!playableVideo.muted||!playableVideo.defaultMuted||playableVideo.volume!==0)throw Error('Artist cinematic is NOT hard muted');
   result.video=playableVideo;
+  // Attempt to unmute the exact active cinematic and prove its guard.
+  const locked=await page.evaluate(async source=>{
+    const v=Array.from(document.querySelectorAll('video')).find(v=>(v.currentSrc||v.src)===source&&!v.paused);
+    if(!v)return null;
+    const before=v.currentTime;
+    v.muted=false; v.volume=0.75; v.dispatchEvent(new Event('volumechange'));
+    await new Promise(resolve=>setTimeout(resolve,500));
+    return {muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,before,after:v.currentTime};
+  },playableVideo.url);
+  result.locked=locked;
+  if(!locked||!locked.muted||!locked.defaultMuted||locked.volume!==0||locked.after<=locked.before)throw Error('Exact active artist film failed mute lock or time advancement: '+JSON.stringify(locked));
   if(!audio.some(x=>x.status===200||x.status===206))throw Error('Master song audio did not return HTTP 200/206');
   if(!playableVideo.paused&&playableVideo.currentTime>0.1)result.filmActuallyMovingTime=true;
   else throw Error('Film decoded but did not advance while master song playing');
@@ -51,6 +66,6 @@ async function testArtist(browser,artist){
  await browser.close();
  const success=results.filter(x=>x.ok).length;
  fs.writeFileSync(outputDir+'/report.json',JSON.stringify({at:new Date().toISOString(),tested:results.length,passed:success,failed:results.length-success,warning:'Browser verifies real audio bytes, video decoding/advancement and mute, not actual singing/gesture realism; six-frame review separate.',results},null,2));
- console.log('Kairo music player browser audit '+success+'/27 passed');
+ console.log('Kairo exact-source, first-click and hard-mute browser audit '+success+'/27 passed');
  if(success!==27)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1;});
