@@ -606,6 +606,8 @@ function seasonalChristmasCard() {
    grid, Today's Word, showcase, counters and pastor below its own heading.
    No held destination is reopened and no player DOM is recreated here. */
 const FAITH_ART = 'https://storage.googleapis.com/faith-films/assets/img/home/';
+// Original four-artist homepage artwork stays in the poster fallback.
+const FAITH_RECORDS_CINEMA = 'https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e42596b576d4212128893d6b54a4ebe3-7e6c9065-a7b4-43ca-b26c-60ceaa177270_c2pa_1798693973771_db8e1db5.mp4';
 function heritageDoor({title, subtitle, href, poster, four=false, images=[], film=null}) {
   return `<article class="heritage-door" data-four="${four}" data-paused="false" data-phase="scene">
     <a class="heritage-link" href="${esc(href)}" aria-label="${esc(title + ' — ' + subtitle)}">
@@ -623,7 +625,7 @@ function heritageDoor({title, subtitle, href, poster, four=false, images=[], fil
 function renderTwoDoors(root) {
   root.innerHTML = `${HW_STYLE}<div class="hm-atmo" aria-hidden="true"></div>
     <div class="heritage-pair">
-      ${heritageDoor({title:'16:3 Faith Records', subtitle:'Enter the label', href:'#/records', four:true})}
+      ${heritageDoor({title:'16:3 Faith Records', subtitle:'Enter the label', href:'#/records', four:true, film:FAITH_RECORDS_CINEMA})}
       ${heritageDoor({title:'16:3 Faith Ministry', subtitle:'Walk in faith. Find your community.', href:'#/ministry',poster:FAITH_ART+'tile-pray.webp',images:[FAITH_ART+'tile-read.webp',FAITH_ART+'tile-community.webp','https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp']})}
     </div>`;
   const cleanups = [];
