@@ -356,22 +356,22 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
 .heritage-link{position:absolute;inset:0;display:block;text-decoration:none;color:#fff;overflow:hidden}
 .heritage-link:focus-visible,.heritage-pause:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 .heritage-scene,.heritage-end,.heritage-cover{position:absolute;inset:0}
-.heritage-scene{overflow:hidden;background:#090704;animation:heritage-scene 32s linear infinite}
+.heritage-scene{overflow:hidden;background:#090704;opacity:1;transition:opacity .9s ease}
 .heritage-cover{width:100%;height:100%;object-fit:cover;object-position:center 30%;animation:heritage-drift 32s ease-in-out infinite}
 .heritage-door[data-four="true"] .heritage-cover{object-fit:contain;object-position:center}
 .heritage-cover[data-extra]{opacity:0;animation:heritage-shot 32s linear infinite}
-.heritage-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 32%,rgba(0,0,0,.82))}
+.heritage-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}\n.heritage-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 32%,rgba(0,0,0,.82))}
 .heritage-caption{position:absolute;left:clamp(16px,3vw,38px);right:20px;bottom:clamp(16px,3vw,38px);display:flex;align-items:end;justify-content:space-between;gap:14px;text-shadow:0 2px 16px #000}
 .heritage-caption strong{display:block;font-family:var(--serif);font-size:clamp(24px,4.4vw,48px);font-weight:700;line-height:1.05;letter-spacing:-.025em}
 .heritage-caption small{display:block;font-size:clamp(12px,1.7vw,16px);margin-top:6px;color:#f2e6ca;line-height:1.4}
 .heritage-arrow{display:grid;place-items:center;flex:none;border:1px solid #d4af3780;border-radius:50%;width:44px;height:44px;font-size:24px;background:#090704b8;color:var(--gold-hi)}
-.heritage-end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px 42px;gap:12px;color:#fff;background:radial-gradient(ellipse at 50% 44%,rgba(212,175,55,.22),transparent 68%),#090704;opacity:0;animation:heritage-end 32s linear infinite;pointer-events:none}
+.heritage-end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px 42px;gap:12px;color:#fff;background:radial-gradient(ellipse at 50% 44%,rgba(212,175,55,.22),transparent 68%),#090704;opacity:0;transition:opacity .9s ease;pointer-events:none}
 .heritage-mark{font-family:var(--serif);font-size:clamp(18px,3vw,31px);letter-spacing:.14em;font-weight:bold;color:var(--gold-hi)}
 .heritage-end strong{font-family:var(--serif);font-size:clamp(24px,4.5vw,48px);line-height:1.04;font-weight:700}
 .heritage-end small{color:var(--gold-hi);font-size:clamp(13px,2vw,19px)}
 .heritage-pause{position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border:1px solid #d4af3780;background:#090704b8;color:#fff;border-radius:50%;font-size:17px;display:grid;place-items:center;cursor:pointer}
 .heritage-door[data-paused="true"] *{animation-play-state:paused!important}
-@keyframes heritage-scene{0%,75%{opacity:1}78.125%,96.875%{opacity:0}100%{opacity:1}}
+.heritage-door[data-phase=brand] .heritage-scene{opacity:0}\n.heritage-door[data-phase=brand] .heritage-end{opacity:1;transition-delay:.7s}\n@keyframes heritage-scene{0%,75%{opacity:1}78.125%,96.875%{opacity:0}100%{opacity:1}}
 @keyframes heritage-end{0%,75%{opacity:0}78.125%,96.875%{opacity:1}100%{opacity:0}}
 @keyframes heritage-drift{0%{transform:scale(1)}78.125%,100%{transform:scale(1.045)}}
 @keyframes heritage-shot{0%{opacity:0}3%,18.5%{opacity:1}21.875%,100%{opacity:0}}
@@ -606,15 +606,16 @@ function seasonalChristmasCard() {
    grid, Today's Word, showcase, counters and pastor below its own heading.
    No held destination is reopened and no player DOM is recreated here. */
 const FAITH_ART = 'https://storage.googleapis.com/faith-films/assets/img/home/';
-function heritageDoor({title, subtitle, href, poster, four=false, images=[]}) {
-  return `<article class="heritage-door" data-four="${four}" data-paused="false">
+function heritageDoor({title, subtitle, href, poster, four=false, images=[], film=null}) {
+  return `<article class="heritage-door" data-four="${four}" data-paused="false" data-phase="scene">
     <a class="heritage-link" href="${esc(href)}" aria-label="${esc(title + ' — ' + subtitle)}">
       <span class="heritage-scene" aria-hidden="true">
         ${four ? `<img class="heritage-cover" src="${FAITH_ART}hero-label-phone.webp" srcset="${FAITH_ART}hero-label-phone-1170.webp 1170w, ${FAITH_ART}hero-label-phone.webp 1560w, ${FAITH_ART}hero-label-wide.webp 2560w" sizes="100vw" alt="" fetchpriority="high">` : `<img class="heritage-cover" src="${esc(poster)}" alt="" decoding="async">`}
         ${images.map((src,i)=>`<img class="heritage-cover" data-extra src="${esc(src)}" alt="" decoding="async" style="animation-delay:${(i+1)*6}s">`).join('')}
+        ${film ? `<video class="heritage-video" src="${esc(film)}" poster="${esc(poster || FAITH_ART+'hero-label-phone.webp')}" muted playsinline preload="metadata" aria-hidden="true"></video>` : ''}
         <span class="heritage-shade"></span><span class="heritage-caption"><span><strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span><span class="heritage-arrow">→</span></span>
       </span>
-      <span class="heritage-end" aria-hidden="true"><span class="heritage-mark">16:3 FAITH</span><strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span>
+      <span class="heritage-end" aria-hidden="true"><span class="heritage-mark" aria-label="16:3 Faith"><span>16:3</span> <b>FAITH</b></span><strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span>
     </a>
     <button type="button" class="heritage-pause" aria-pressed="false" aria-label="Pause ${esc(title)} cinematic">Ⅱ</button>
   </article>`;
@@ -625,20 +626,81 @@ function renderTwoDoors(root) {
       ${heritageDoor({title:'16:3 Faith Records', subtitle:'Enter the label', href:'#/records', four:true})}
       ${heritageDoor({title:'16:3 Faith Ministry', subtitle:'Walk in faith. Find your community.', href:'#/ministry',poster:FAITH_ART+'tile-pray.webp',images:[FAITH_ART+'tile-read.webp',FAITH_ART+'tile-community.webp','https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp']})}
     </div>`;
+  const cleanups = [];
   root.querySelectorAll('.heritage-door').forEach(card => {
-    const button=card.querySelector('.heritage-pause');
-    const title=card.querySelector('.heritage-caption strong').textContent;
-    let paused=false;
-    button.addEventListener('click',()=>{
-      paused=!paused;card.dataset.paused=String(paused);
-      button.setAttribute('aria-pressed',String(paused));
-      button.setAttribute('aria-label',(paused?'Resume ':'Pause ')+title+' cinematic');
-      button.textContent=paused?'▶':'Ⅱ';
+    const button = card.querySelector('.heritage-pause');
+    const film = card.querySelector('video.heritage-video');
+    const title = card.querySelector('.heritage-caption strong').textContent;
+    let phase = 'scene', paused = false, visible = true;
+    let remaining = 25000, startedAt = 0, timer = null;
+    const stop = () => {
+      if (timer !== null) {
+        clearTimeout(timer);
+        remaining = Math.max(0, remaining - (Date.now() - startedAt));
+        timer = null;
+      }
+      if (film) film.pause();
+    };
+    const sync = () => {
+      stop();
+      if (paused || !visible || document.hidden || REDUCED || !card.isConnected) return;
+      if (film && !film.dataset.failed) {
+        if (phase === 'scene') {
+          film.muted = true;
+          const p = film.play(); if (p && p.catch) p.catch(() => { /* poster remains */ });
+        } else {
+          film.pause(); try { film.currentTime = 0; } catch {}
+        }
+      }
+      startedAt = Date.now();
+      timer = setTimeout(() => {
+        timer = null;
+        phase = phase === 'scene' ? 'brand' : 'scene';
+        remaining = phase === 'scene' ? 25000 : 6000;
+        card.dataset.phase = phase;
+        sync();
+      }, Math.max(1, remaining));
+    };
+    if (film) film.addEventListener('error', () => {
+      film.dataset.failed = '1';
+      film.pause();
+      film.removeAttribute('src');
+      film.hidden = true;
     });
+    button.addEventListener('click', () => {
+      paused = !paused;
+      card.dataset.paused = String(paused);
+      button.setAttribute('aria-pressed', String(paused));
+      button.setAttribute('aria-label', (paused ? 'Resume ' : 'Pause ') + title + ' cinematic');
+      button.textContent = paused ? '▶' : 'Ⅱ';
+      sync();
+    });
+    const visibility = () => sync();
+    document.addEventListener('visibilitychange', visibility);
+    const io = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }, {threshold: .05})
+      : null;
+    if (io) io.observe(card);
+    cleanups.push(() => { stop(); document.removeEventListener('visibilitychange', visibility); if (io) io.disconnect(); });
+    sync();
   });
+  const detach = typeof MutationObserver !== 'undefined'
+    ? new MutationObserver(() => {
+        if (!root.querySelector('.heritage-pair')) {
+          if (root.__heritageCinemaCleanup) root.__heritageCinemaCleanup();
+          root.__heritageCinemaCleanup = null;
+        }
+      })
+    : null;
+  if (detach) detach.observe(root, {childList:true});
+  root.__heritageCinemaCleanup = () => {
+    if (detach) detach.disconnect();
+    cleanups.forEach(fn => fn());
+  };
 }
 
 export function render(root, { navigate }) {
+  if (root.__heritageCinemaCleanup) { root.__heritageCinemaCleanup(); root.__heritageCinemaCleanup = null; }
   if (root.dataset.hub !== 'ministry') { renderTwoDoors(root); return; }
   root.innerHTML = `
     ${HW_STYLE}
