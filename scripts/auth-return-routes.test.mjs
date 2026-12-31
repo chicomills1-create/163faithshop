@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const source = readFileSync(new URL('../assets/js/shell.js', import.meta.url), 'utf8');
+const body = source.slice(source.indexOf('  takeReturn() {'), source.indexOf('  openAuth(kind) {'));
+const guard = body.match(/!\/(.+?)\/\.test\(path\)/);
+assert.ok(guard, 'extract production return guard');
+const allowed = new RegExp(guard[1]);
+for (const path of ['/records/artist-example','/ministry','/films/example','/devotionals','/read/devotionals/archive','/community','/listen','/watch']) assert.equal(allowed.test(path), true, path);
+for (const path of ['//evil.example','https://evil.example','/signin','/join','/records-evil']) assert.equal(allowed.test(path), false, path);
+console.log('13 return-path guard cases passed');
