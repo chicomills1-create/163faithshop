@@ -354,6 +354,15 @@ const Player = {
     if (show) {
       if (this.npFilmEl) this.npFilmEl.pause();
       el.muted = true;
+      el.defaultMuted = true;
+      if (el.volume !== 0) el.volume = 0;
+      if (!el.dataset.cinematicVolumeGuard) {
+        el.dataset.cinematicVolumeGuard = '1';
+        el.addEventListener('volumechange', () => {
+          if (!el.muted) el.muted = true;
+          if (el.volume !== 0) el.volume = 0;
+        });
+      }
       el.style.objectPosition = t.cineFocus || '50% 22%';
       // Match Kairo: the full-stage film follows the actual audio state.
       const playing = this.audioState() === 'Playing';
@@ -422,6 +431,15 @@ const Player = {
       return;
     }
     el.muted = true;
+    el.defaultMuted = true;
+    if (el.volume !== 0) el.volume = 0;
+    if (!el.dataset.cinematicVolumeGuard) {
+      el.dataset.cinematicVolumeGuard = '1';
+      el.addEventListener('volumechange', () => {
+        if (!el.muted) el.muted = true;
+        if (el.volume !== 0) el.volume = 0;
+      });
+    }
     el.style.objectPosition = t.cineFocus || '50% 22%';
     if (el.style.display === 'none') el.style.display = '';
     if (el.getAttribute('src') !== t.cine) el.src = t.cine;
