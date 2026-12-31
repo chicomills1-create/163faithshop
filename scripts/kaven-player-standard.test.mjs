@@ -70,4 +70,25 @@ for(const cls of ["np-cine","mini-cine"]){
 }
 results.push(check(f.includes("this._setCineFace(this.coverEl, stillHtml, track, 'mini-cine')")&&f.includes("this._setCineFace(this.npCoverEl, stillHtml, track, 'np-cine')"),"both face slots use the persistent helper"));
 
+
+/* Reproduce the actual mini error event, rather than assigning a failure marker. */
+const miniSource=f.slice(f.indexOf("  syncMiniCine() {"),f.indexOf("  /* CINE GESTURE RETRY:"));
+const miniContainer=makeContainer();
+const miniTrack={cine:"artist-mini.mp4",cover:"one.jpg"};
+face._setCineFace(miniContainer,"first",miniTrack,"mini-cine");
+const mini=Object.assign(new Function("document","return ({"+miniSource+"})")(doc),{coverEl:miniContainer,current:miniTrack,engine:"audio",audio:{paused:false}});
+doc.hidden=false;
+mini.syncMiniCine();
+const broken=miniContainer.querySelector();
+broken.error();
+results.push(check(broken.dataset.failed==="1"&&broken.paused&&!broken.src&&broken.style.display==="none","mini real error marks failed and releases playback"));
+mini.syncMiniCine();
+results.push(check(!broken.src&&broken.paused,"mini failed film does not restart on routine sync"));
+face._setCineFace(miniContainer,"next",miniTrack,"mini-cine");
+const recovered=miniContainer.querySelector();
+mini.syncMiniCine();
+results.push(check(recovered!==broken&&recovered.src===miniTrack.cine&&!recovered.paused,"mini next same-artist song retries with fresh video"));
+recovered.defaultMuted=false;recovered.muted=false;recovered.volume=0.8;recovered.volumechange();
+results.push(check(recovered.defaultMuted&&recovered.muted&&recovered.volume===0,"mini restores all three silence properties"));
+
 console.log(results.join("\n")); console.log(results.length+" assertions passed");
