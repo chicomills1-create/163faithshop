@@ -8,14 +8,14 @@ const targets=[
  {site:'Kairo',url:'https://kairobot.ai/',card:'a[data-hero-card]',video:'video',hrefs:['/music','/hubs']}
 ];
 function record(obj){results.push(obj);console.log(JSON.stringify(obj));}
-async function checkVideo(card,site,label){
+async function checkVideo(page,card,site,label){
  const video=card.locator(site.video).first();
  await video.waitFor({state:'attached',timeout:45000});
- await card.page().waitForFunction((el)=>{const v=el.querySelector('video');return !!v&&v.readyState>=2&&!v.paused&&v.currentTime>0.35;},await card.elementHandle(),{timeout:25000});
+ await page.waitForFunction((el)=>{const v=el.querySelector('video');return !!v&&v.readyState>=2&&!v.paused&&v.currentTime>0.35;},await card.elementHandle(),{timeout:25000});
  const val=await video.evaluate(v=>({src:v.currentSrc||v.src,readyState:v.readyState,currentTime:v.currentTime,duration:v.duration,muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,paused:v.paused,videoWidth:v.videoWidth,videoHeight:v.videoHeight}));
  if(!val.muted||val.volume!==0||!(val.currentTime>0.35)||val.paused||!val.src.includes('cdn.openart.ai'))throw Error(label+' invalid playback: '+JSON.stringify(val));
  await video.evaluate(v=>{v.muted=false;v.volume=0.75;v.dispatchEvent(new Event('volumechange'));});
- await card.page().waitForTimeout(300);
+ await page.waitForTimeout(300);
  const locked=await video.evaluate(v=>({muted:v.muted,volume:v.volume,defaultMuted:v.defaultMuted}));
  if(!locked.muted||locked.volume!==0)throw Error(label+' mute unlock vulnerability: '+JSON.stringify(locked));
  return {...val,locked};
@@ -41,7 +41,7 @@ async function checkPage(browser,site,viewport,mobile){
    await card.scrollIntoViewIfNeeded();
    await page.waitForTimeout(600);
    const label=site.site+' '+kind+' door '+index;
-   try{const result=await checkVideo(card,site,label);r.videoProof.push({index,passed:true,...result});}
+   try{const result=await checkVideo(page,card,site,label);r.videoProof.push({index,passed:true,...result});}
    catch(error){r.videoProof.push({index,passed:false,error:String(error.message).slice(0,300)});throw error;}
   }
   if(site.site==='Faith'){
