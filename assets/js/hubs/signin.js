@@ -72,18 +72,24 @@ const CSS = `
 .si-bg img{opacity:.84;filter:brightness(.9) saturate(1.06);object-position:50% 30%;transform:none;animation:none}
 .si-bg.si-join img{filter:brightness(.94) saturate(1.12) sepia(.08)}
 .si-bg .si-scrim{background:linear-gradient(180deg,rgba(5,5,5,.16) 0%,rgba(5,5,5,.40) 26%,rgba(5,5,5,.70) 53%,rgba(5,5,5,.92) 100%)}
-.si-wrap{box-sizing:border-box;width:100%;max-width:500px;min-width:0;padding:clamp(36px,8vh,90px) 12px 30px}
+.si-wrap{box-sizing:border-box;width:100%;max-width:500px;min-width:0;padding:clamp(30px,5vh,56px) 12px 30px}
 .si-title{text-shadow:0 2px 16px #000}
 .si-sub{color:#e9dfc8;text-shadow:0 2px 10px #000}
 .si-card{box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:clamp(12px,3vw,24px);background:linear-gradient(150deg,rgba(20,16,5,.97),rgba(10,8,5,.96))}
 .si-mount{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
-.si-mount :is(.cl-rootBox,.cl-cardBox,.cl-card,.cl-main,.cl-footer,.cl-form,.cl-formField,.cl-formFieldRow,.cl-formFieldInput,.cl-socialButtons,.cl-socialButtonsBlockButton,.cl-formButtonPrimary,.cl-dividerRow){box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important}
-.si-mount :is(.cl-rootBox,.cl-cardBox){margin-inline:auto!important}
-.si-mount .cl-card{padding-inline:clamp(8px,3vw,18px)!important}
-.si-mount :is(.cl-formFieldLabelRow,.cl-footerAction){min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;gap:4px 8px}
-.si-mount :is(.cl-headerTitle,.cl-headerSubtitle,.cl-socialButtonsBlockButtonText,.cl-footerActionText,.cl-footerActionLink){white-space:normal!important;overflow-wrap:anywhere}
-.si-mount input{min-width:0;max-width:100%;font-size:16px}
-@media(max-width:520px){.si-wrap{padding:32px 8px 24px}.si-card{padding:12px 8px;margin-top:22px}.si-mount{min-height:0}.si-title{font-size:clamp(30px,8vw,40px)}.si-sub{font-size:14px}}
+/* Clerk replaces .si-mount with its own .cl-rootBox. Scope the rules
+   to the persistent .si-card so mounted sign-in and join actually
+   inherit the fluid constraints, including later verification steps. */
+.si-card :is(.cl-rootBox,.cl-cardBox,.cl-card,.cl-header,.cl-main,.cl-footer,.cl-form,.cl-socialButtonsRoot,.cl-socialButtons,.cl-dividerRow){box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important}
+.si-card .cl-card{padding-inline:clamp(6px,2vw,14px)!important}
+.si-card :is(.cl-formField,.cl-formFieldRow,.cl-formFieldInputGroup,.cl-formFieldInput,.cl-socialButtonsBlockButton,.cl-formButtonPrimary,.cl-formFieldLabelRow,.cl-footerItem,.cl-footerAction){box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
+.si-card :is(.cl-formFieldInput,.cl-socialButtonsBlockButton,.cl-formButtonPrimary){width:100%!important;min-height:44px!important}
+.si-card :is(.cl-formFieldLabelRow,.cl-footerAction){flex-wrap:wrap!important;gap:4px 8px}
+.si-card :is(.cl-headerTitle,.cl-headerSubtitle,.cl-formFieldAction,.cl-formFieldLabel,.cl-socialButtonsBlockButtonText,.cl-footerActionText,.cl-footerActionLink){white-space:normal!important;overflow-wrap:anywhere}
+.si-card .cl-footerAction{padding-inline:8px!important}
+.si-card .cl-footerItem{padding-inline:0!important}
+.si-card input{min-width:0;max-width:100%;font-size:16px!important}
+@media(max-width:520px){.si-wrap{padding:26px 12px 24px}.si-card{padding:16px 10px;margin-top:18px}.si-mount{min-height:0}.si-title{font-size:clamp(30px,8vw,40px)}.si-sub{font-size:14px}}
 
 `;
 
@@ -129,7 +135,7 @@ export function render(root, ctx) {
   const bg = document.createElement('div');
   bg.className = mode === 'join' ? 'si-bg si-join' : 'si-bg';
   bg.setAttribute('aria-hidden', 'true');
-  bg.innerHTML = '<img src="https://storage.googleapis.com/faith-films/assets/img/listen/sanctuary.webp" alt="" fetchpriority="low"><div class="si-scrim"></div>';
+  bg.innerHTML = '<img src="https://storage.googleapis.com/faith-films/assets/img/listen/sanctuary.webp" alt="" fetchpriority="high"><div class="si-scrim"></div>';
   root.appendChild(bg);
   const view = document.createElement('div');
   view.className = 'si-wrap';
