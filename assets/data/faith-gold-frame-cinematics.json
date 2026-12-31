@@ -1,0 +1,207 @@
+{
+  "version": "2026-12-30-gold-frame-first-openart-batch",
+  "definition": "Faith Records Tier 1 gold-frame principal original albums: every tracked album row is state playable with an actual src. Eligibility derived from assets/js/hubs/records.js shelfTierOf and albumRows, not the single-track label-artists.json view.",
+  "reviewPolicy": "All 18 require NEW OpenArt 20-second real-performance video. Source videos are never automatically replaced; founder must review each new clip. Video soundtrack permanently muted; real mastered song audio is independent.",
+  "totalEligible": 18,
+  "firstBatchSubmitted": 5,
+  "artists": [
+    {
+      "slug": "gideon-vale",
+      "name": "Gideon Vale",
+      "album": "War With These Strings / After the Battle",
+      "albumTracks": 18,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/gideon-vale.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "jubal-banks",
+      "name": "Jubal Banks",
+      "album": "The Sound of the Seventh",
+      "albumTracks": 10,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/jubal-banks.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/jubal-banks.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "levi-hart",
+      "name": "Levi Hart",
+      "album": "Hands That Hold the Line",
+      "albumTracks": 10,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/levi-hart.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/levi-hart.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "micah-sterling",
+      "name": "Micah Sterling",
+      "album": "Closer Than the Silence",
+      "albumTracks": 10,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/micah-sterling.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/micah-sterling.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "alondra-solana",
+      "name": "Alondra Solana",
+      "album": "Cielo Abierto",
+      "albumTracks": 10,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/alondra-solana.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/alondra-solana.mp4",
+      "openArtHistoryId": "eI3zfBM8VHN4N2s4wbqE",
+      "upgradeStatus": "submitted",
+      "newCine": null
+    },
+    {
+      "slug": "june-abernathy",
+      "name": "June Abernathy",
+      "album": "Eighty Years at the Table",
+      "albumTracks": 10,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/june-abernathy-v2.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/june-abernathy.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "miriam-shiloh",
+      "name": "Miriam Shiloh",
+      "album": "More of You",
+      "albumTracks": 10,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/miriam-shiloh.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/miriam-shiloh.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "titus-oyelaran",
+      "name": "Titus Oyelaran",
+      "album": "Every Instrument in the House",
+      "albumTracks": 16,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/titus-oyelaran.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/img/label/titus-oyelaran-living.mp4",
+      "openArtHistoryId": "tWAnqKGhX21kZmreOX7e",
+      "upgradeStatus": "submitted",
+      "newCine": null
+    },
+    {
+      "slug": "emmanuel-darko",
+      "name": "Emmanuel Darko",
+      "album": "War Drums",
+      "albumTracks": 10,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/emmanuel-darko.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/emmanuel-darko.mp4",
+      "openArtHistoryId": "7fCnP8bqZwEQjJnzjdzC",
+      "upgradeStatus": "submitted",
+      "newCine": null
+    },
+    {
+      "slug": "rebekah-acheampong",
+      "name": "Rebekah Acheampong",
+      "album": "Strength and Honour Are Her Clothing",
+      "albumTracks": 10,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/rebekah-acheampong.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/rebekah-acheampong.mp4",
+      "openArtHistoryId": "V0V1nkaxNY9BGPwnBqAa",
+      "upgradeStatus": "submitted",
+      "newCine": null
+    },
+    {
+      "slug": "thaddeus-onyema",
+      "name": "Thaddeus Onyema",
+      "album": "Is Not My Word Like a Fire",
+      "albumTracks": 10,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/thaddeus-onyema.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/thaddeus-onyema.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "zipporah-nwankwo",
+      "name": "Zipporah Nwankwo",
+      "album": "Song of the Well",
+      "albumTracks": 15,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/zipporah-nwankwo.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/zipporah-nwankwo.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "bartholomew-quarshie",
+      "name": "Bartholomew Quarshie",
+      "album": "The Net on the Right Side",
+      "albumTracks": 15,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/bartholomew-quarshie.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/bartholomew-quarshie.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "the-adebayo-family",
+      "name": "The Adebayo Family",
+      "album": "His Banner Over Us",
+      "albumTracks": 15,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/the-adebayo-family.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/the-adebayo-family.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "malachi",
+      "name": "Malachi",
+      "album": "Love That Found Us",
+      "albumTracks": 16,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/malachi-portrait.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/malachi.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "amara-grace",
+      "name": "Amara Grace",
+      "album": "Love That Found Us",
+      "albumTracks": 16,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/amara-grace-portrait.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/amara-grace.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "silas-reed",
+      "name": "Silas Reed",
+      "album": "Always, Still Yours",
+      "albumTracks": 10,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/silas-reed.webp",
+      "cine": "https://storage.googleapis.com/faith-films/assets/cine/silas-reed.mp4",
+      "openArtHistoryId": null,
+      "upgradeStatus": "awaiting-credits",
+      "newCine": null
+    },
+    {
+      "slug": "vesper-gold",
+      "name": "Vesper Gold",
+      "album": "Vespers",
+      "albumTracks": 15,
+      "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/vesper-gold.webp",
+      "cine": null,
+      "openArtHistoryId": "lrpHA509VPSF8jDK3sPt",
+      "upgradeStatus": "submitted",
+      "newCine": null
+    }
+  ]
+}
