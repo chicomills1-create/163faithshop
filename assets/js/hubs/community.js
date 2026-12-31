@@ -773,7 +773,7 @@ function settlePatch() {
   const pymkNow = pymkHtml();
   const pymkNodes = S.root.querySelectorAll('[data-pymk]');
   if (pymkNodes.length) pymkNodes.forEach((n) => { if (pymkNow) n.outerHTML = pymkNow; else n.remove(); });
-  else if (pymkNow) { repaintHub(); return; }
+  // No recommendations are inserted into the conversation.
   /* R-6 FOLD B: the button-label leg is now a sentinel nudge — the
      chain settling under a reader parked at the wall's end keeps
      feeding append-only, or lands the end state (sentinel swapped
@@ -976,19 +976,15 @@ function railHtml() {
   } else {
     card = `<div class="panel bk-idcard"><div class="bk-idhead"><span class="bk-ava house">16:3</span><div><span class="eyebrow">JOIN THE FAMILY</span><strong>Welcome home.</strong><small>The family's own wall — read it all as a guest. Posting opens with member sign-in.</small></div></div>
     <div class="bk-countline">${countersLine()}</div>
-    <button type="button" class="bk-goldbtn" data-lobbyjoin>SIGN IN</button></div>`;
+    <button type="button" class="bk-goldbtn" data-lobbysignin>SIGN IN</button></div>`;
   }
   return `<aside class="bk-rail">
     ${card}
     <nav class="bk-flatlist" aria-label="Community shortcuts">
       ${link('latest', '⌂', 'Latest')}
-      ${ROOMS.map((r) => `<button type="button" class="bk-rlink ${S.view === 'room' && S.room === r.id ? 'on' : ''}" data-view="room" data-room="${r.id}"><span class="g">✦</span><span>${esc(r.name)}</span></button>`).join('')}
+      ${activeRooms().map((r) => `<button type="button" class="bk-rlink ${S.view === 'room' && S.room === r.id ? 'on' : ''}" data-view="room" data-room="${r.id}"><span class="g">✦</span><span>${esc(r.name)}</span></button>`).join('')}
       ${link('members', '◎', 'Directory')}
       ${hub('pray', '✛', 'Prayer Wall')}
-      ${hub('give', '✚', 'Give')}
-      ${hub('watch', '▶', 'Watch')}
-      ${hub('records', '♪', 'The Label')}
-      ${hub('read', '✞', 'Read')}
     </nav>
     <div class="bk-quote"><div class="sc">“</div><p>Church is not just a building. It's who shows up for you when life gets loud.</p><span>THE 16:3 WAY.</span></div>
     <div class="bk-railbot">A PLACE TO BE REAL.<br>A PEOPLE TO BELONG TO.</div>
@@ -1081,23 +1077,9 @@ function patchRailSearch() {
   box.querySelectorAll('[data-view]').forEach((n) => n.addEventListener('click', () => { S.view = n.dataset.view; S.gateOpen = false; paint(); window.scrollTo(0, 0); }));
 }
 function sideHtml() {
-  return `<aside class="bk-side">
-    ${memberSearchHtml()}
-    ${aiHighlightsHtml()}
-    ${sceneCardHtml()}
-    ${pymkHtml()}
-    <div class="bk-sidelabel"><span class="bk-reddot"></span> ON THE BLOCK</div>
-    <section class="panel bk-tape"><div class="small">THE WEEKLY ROTATION <span>VOL. 01</span></div><h3>FAITH HAS<br><em>A SOUND.</em></h3>
-      <div class="bk-disc"><div class="bk-dring">16:3</div></div>
-      <button type="button" class="bk-track" data-hubgo="pray"><span class="no">01</span><span class="tt"><strong>THE PRAYER ROOM</strong><small>Bring what you carry.</small></span><span class="wv">▂▅▃▇▅▂</span></button>
-      <button type="button" class="bk-track" data-view="room" data-room="testimonies"><span class="no">02</span><span class="tt"><strong>STILL STANDING</strong><small>Stories from the family.</small></span><span class="wv">▇▂▄▅▃▆</span></button>
-      <button type="button" class="bk-goldbtn" data-hubgo="records">EXPLORE THE LABEL ↗</button></section>
-    <section class="panel bk-sidecard bk-praypanel"><div class="phead"><span class="eyebrow">YOUR PEOPLE NEED YOU</span><span class="x">✛</span></div><h3>PRAY WITH<br>SOMEBODY.</h3><p>You don't need the right words. Just show up with an open heart.</p><button type="button" class="bk-goldbtn" data-hubgo="pray">OPEN THE PRAYER WALL ↗</button></section>
-    ${latestTestCardHtml()}
-    ${suggestedGroupsCardHtml()}
-    <section class="panel bk-sidecard bk-code"><div class="phead"><span class="eyebrow">THE FAMILY CODE</span><span style="color:#8d7a4d;font-size:10px;font-weight:900">0163</span></div>
-      <p><b>COME AS YOU ARE.</b><br>Protect each other's stories. Pray, don't shame. Listen before you judge. Love people out loud.</p></section>
-    <div class="bk-sidefoot">16:3 FAITH © 2026<br>A DIFFERENT KIND OF SUNDAY. EVERY DAY.</div>
+  return `<aside class="bk-side">${memberSearchHtml()}
+    <section class="panel bk-sidecard bk-praypanel"><h3>Prayer Wall</h3><p>Share a request or pray for someone.</p><button type="button" class="bk-goldbtn" data-hubgo="pray">OPEN PRAYER WALL</button></section>
+    ${window.FaithRules ? '<section class="panel bk-sidecard"><h3>Community guidelines</h3><p>Be kind, protect privacy, and respect one another.</p><button type="button" class="bk-goldbtn" data-openrules>READ GUIDELINES</button></section>' : ''}
   </aside>`;
 }
 const CSS7 = `
@@ -1565,8 +1547,13 @@ const CSS19 = `
 .bk-rulesbtn:hover{border-color:#d4af37;color:#d4af37}
 `;
 
+const COMMUNITY_FOCUS_CSS = `
+.bk .bk-postimg{max-height:65vh;object-fit:contain;background:#111;width:100%}
+.bk .bk-photo-link{display:block}.bk .bk-lobby-actions{margin-bottom:8px}.bk-composer{margin-top:12px}.bk-feedsec{margin-top:10px}
+@media(max-width:880px){.bk .bk-roomrail{display:flex}.bk .bk-roomnav{min-height:42px}.bk-comp-input{min-height:78px;font-size:16px}}
+`;
 function frame(mainHtml) {
-  return `<style>${CSS}${CSS2}${CSS3}${CSS4}${CSS5}${CSS6}${CSS7}${CSS8}${CSS9}${CSS10}${CSS11}${CSS12}${CSS13}${CSS14}${CSS15}${CSS16}${CSS17}${CSS18}${CSS19}</style><div class="bk"><div class="bk-shell">${railHtml()}<div class="bk-main">${mainHtml}</div>${sideHtml()}</div></div>`;
+  return `<style>${CSS}${CSS2}${CSS3}${CSS4}${CSS5}${CSS6}${CSS7}${CSS8}${CSS9}${CSS10}${CSS11}${CSS12}${CSS13}${CSS14}${CSS15}${CSS16}${CSS17}${CSS18}${CSS19}${COMMUNITY_FOCUS_CSS}</style><div class="bk"><div class="bk-shell">${railHtml()}<div class="bk-main">${mainHtml}</div>${sideHtml()}</div></div>`;
 }
 
 
@@ -1656,14 +1643,14 @@ function stripHtml() {
      hub door, riding the same destinations as the rails. */
   const chip = (view, room, label) => `<button type="button" class="bk-stripchip ${S.view === view && (view !== 'room' || S.room === room) ? 'on' : ''}" data-view="${view}"${room ? ` data-room="${room}"` : ''}>${label}</button>`;
   return `<nav class="bk-shortstrip" aria-label="Community shortcuts">
-    ${chip('latest', null, '⌂ Latest')}${ROOMS.map((r) => chip('room', r.id, esc(r.name))).join('')}${chip('members', null, '◎ Directory')}<button type="button" class="bk-stripchip" data-hubgo="pray">✛ Pray</button>
+    ${chip('latest', null, '⌂ Latest')}${activeRooms().map((r) => chip('room', r.id, esc(r.name))).join('')}${chip('members', null, '◎ Directory')}<button type="button" class="bk-stripchip" data-hubgo="pray">✛ Pray</button>
   </nav>`;
 }
 /* P1-9: on phone/narrow widths the right rail's content stacks BELOW
    the feed instead of disappearing. CSS shows this ≤1240px, where the
    rail itself is display:none. */
 function belowFeedHtml() {
-  return `<div class="bk-feedbelow">${aiHighlightsHtml()}${pymkHtml()}${latestTestCardHtml()}${suggestedGroupsCardHtml()}</div>`;
+  return '';
 }
 
 /* ---------------- doors ---------------- */
@@ -1724,11 +1711,7 @@ function lobbyHtml() {
         : '<button type="button" class="bk-joinbtn" data-lobbyjoin>♡ JOIN THE FAMILY <span aria-hidden="true">→</span></button>'}
       ${prof}
     </div>
-    <button type="button" class="bk-lobbyghost" data-lobbyenter>ENTER THE LOBBY <span aria-hidden="true">→</span></button>
-    ${window.FaithRules ? '<button type="button" class="bk-lobbyghost" data-openrules>HOUSE RULES <span aria-hidden="true">→</span></button>' : ''}
-  </div>
-  ${searchPillHtml()}
-  ${pulseCardHtml()}`;
+  </div>`;
 }
 /* The search pill: search and slogan are ONE object, as the original
    carried them. Submitting runs the directory's own live member
@@ -1943,6 +1926,7 @@ const ROOM_TO_GROUP = {
   'the-artists': 'worship-new-music',
   'daily-life': 'daily-life',
 };
+function activeRooms() { return FORUM_FLAGS.roomGroups ? ROOMS : ROOMS.filter(r => ['faith-talk','prayer','testimonies'].includes(r.id)); }
 function roomById(id) { return ROOMS.find((r) => r.id === id) || ROOMS[0]; }
 let _groupsByIdSrc = null, _groupsByIdCache = new Map();
 function groupsByIdMap() {
@@ -1982,21 +1966,21 @@ async function loadLabelData() {
   S.labelData = { artists: [] };
   return S.labelData;
 }
-/* B-11 / D-6 seam: the photo upload route does NOT exist in the API
-   contract yet. This is the one place the client would call it
-   (POST /api/community/media, multipart, Clerk session via the same
-   bound FaithAuth transport). Until the API lane lands D-6 and
-   FORUM_FLAGS.photoAttach flips on, the Photo control is never
-   rendered and this never runs — nothing is faked in its place. */
+/* Photo transport: existing authenticated upload intent + raw PUT + post-media path contract.
+   Existing flag remains off until a signed-in publish/reload passes on production. */
 async function uploadPhoto(file) {
-  const fd = new FormData(); fd.append('file', file);
-  const doFetch = window.FaithAuth?.apiFetch ? window.FaithAuth.apiFetch.bind(window.FaithAuth) : fetch;
-  let r;
-  try { r = await doFetch(`${API_BASE}/api/community/media`, { method: 'POST', credentials: 'include', body: fd }); }
-  catch { const e = new Error('The house could not be reached just now — try again.'); e.status = 0; throw e; }
-  let j = null; try { j = await r.json(); } catch { /* non-JSON error body */ }
-  if (!r.ok || !j?.url) throw new Error((j && (j.error || j.message)) || 'That photo didn\'t upload — try again.');
-  return { url: j.url };
+  const allowed = new Set(['image/jpeg','image/png','image/gif','image/webp']);
+  if (!file || !allowed.has(file.type)) throw new Error('Choose a JPG, PNG, GIF, or WebP photo.');
+  if (!file.size || file.size > 10 * 1024 * 1024) throw new Error('Choose a photo smaller than 10 MB.');
+  const slot = await postJson(API_BASE + '/api/storage/uploads/request-url', {name:file.name,size:file.size,contentType:file.type,kind:'post-photo'});
+  const path = slot.objectPath;
+  if (typeof path !== 'string' || !/^\/(objects\/|images\/uploads\/)/.test(path) || path.includes('..')) throw new Error('The server did not return a valid photo location.');
+  if (typeof slot.uploadURL !== 'string' || !slot.uploadURL) throw new Error('The server did not return an upload URL.');
+  const dest = new URL(slot.uploadURL, API_BASE);
+  if (dest.protocol !== 'https:') throw new Error('Unsafe photo upload URL.');
+  const response = await fetch(dest.href, {method:'PUT',credentials:'omit',headers:{'Content-Type':file.type},body:file});
+  if (!response.ok) throw new Error('Photo upload failed. Your draft is still here — try again.');
+  return {path,kind:'image'};
 }
 /* B-8 — Report transport (D-3 routes), REBUILT by the cure build
    (2026-12-20): the walk requires a MANDATORY reason (A07-1), so a
@@ -2171,10 +2155,10 @@ async function unblockFlow(el, id, btn) {
    picker's repaints), ♪ Add a song (B-6, D-2 flag), Photo (B-11,
    D-6 flag), status line, POST. Guests get the sign-in card in the
    SAME slot (§5.2 — the page shape never jumps on sign-in). */
-function composeRoom() { return S.composeRoom || (S.view === 'room' ? S.room : 'faith-talk'); }
+function composeRoom() { const room = S.composeRoom || (S.view === 'room' ? S.room : 'faith-talk'); return activeRooms().some(r => r.id === room) ? room : 'faith-talk'; }
 function roomChipsHtml() {
   const cur = composeRoom();
-  return `<div class="bk-roomchips" role="group" aria-label="Choose a room">${ROOMS.map((r) => `<button type="button" class="bk-roomchip${r.id === cur ? ' on' : ''}" data-composeroom="${r.id}">${esc(r.name)}</button>`).join('')}</div>`;
+  return `<div class="bk-roomchips" role="group" aria-label="Choose a room">${activeRooms().map((r) => `<button type="button" class="bk-roomchip${r.id === cur ? ' on' : ''}" data-composeroom="${r.id}">${esc(r.name)}</button>`).join('')}</div>`;
 }
 function songChipHtml() {
   const s = S.composeSong; if (!s) return '';
@@ -2203,9 +2187,9 @@ function songPickerHtml() {
 function composerHtml() {
   if (isSignedIn()) {
     const room = roomById(composeRoom());
-    return `<section class="panel bk-composer" id="bk-composer"><div class="bk-comp-head"><span class="bk-ava you">YOU</span><div><strong>Share with the house</strong><small>Posting to <b>${esc(room.name)}</b> — ${esc(room.blurb)}</small></div></div>
+    return `<section class="panel bk-composer" id="bk-composer"><div class="bk-comp-head"><span class="bk-ava you">YOU</span><div><strong>Create a post</strong><small>Posting to <b>${esc(room.name)}</b> — ${esc(room.blurb)}</small></div></div>
     ${roomChipsHtml()}
-    <form class="bk-comp-form" data-composer style="margin-top:10px"><textarea class="bk-comp-input" data-composer-input rows="3" maxlength="20000" placeholder="Share with the house…" aria-label="Write your post">${esc(S.composeDraft || '')}</textarea></form>
+    <form class="bk-comp-form" data-composer style="margin-top:10px"><textarea class="bk-comp-input" data-composer-input rows="3" maxlength="20000" placeholder="What’s on your heart?" aria-label="Write your post">${esc(S.composeDraft || '')}</textarea></form>
     ${songChipHtml()}${photoChipHtml()}
     ${FORUM_FLAGS.songAttach || FORUM_FLAGS.photoAttach ? `<div class="bk-comp-attach">${FORUM_FLAGS.songAttach ? '<button type="button" class="bk-attachbtn" data-songpicker>♪ Add a song</button>' : ''}${FORUM_FLAGS.photoAttach ? '<label class="bk-attachbtn">▦ Photo<input type="file" accept="image/*" data-photoinput hidden></label>' : ''}</div>` : ''}
     ${S.songPickerOpen && FORUM_FLAGS.songAttach ? songPickerHtml() : ''}
@@ -2215,7 +2199,7 @@ function composerHtml() {
   /* §5.2: the guest's sign-in card — same slot, same footprint. The
      ask fires at the moment of intent (the write controls route to
      the gate copy on the cards); this card is the standing door. */
-  return `<section class="panel bk-composer" id="bk-composer"><div class="bk-signincard"><span class="bk-ava house">16:3</span><div><strong>The house is open to read.</strong><p>Posting takes a free sign-in — join the family and this box becomes yours.</p></div><button type="button" class="bk-goldbtn" data-lobbyjoin>SIGN IN</button></div></section>`;
+  return `<section class="panel bk-composer" id="bk-composer"><div class="bk-signincard"><span class="bk-ava house">16:3</span><div><strong>Join the conversation.</strong><p>Sign in to post, comment, or react.</p></div><button type="button" class="bk-goldbtn" data-lobbysignin>SIGN IN</button></div></section>`;
 }
 function feedList() {
   /* FORUM V2 (B-2): one stream — the carried posts + testimonies
@@ -2291,6 +2275,18 @@ function reportBtnHtml(kind, id, parentId) {
   if (done) return `<span class="bk-reported">${esc(REPORTED_COPY)}</span>`;
   return `<button type="button" class="bk-report" data-report="${kind}" data-rid="${esc(id)}"${parentId != null ? ` data-rparent="${esc(parentId)}"` : ''}>Report</button>`;
 }
+function safePostMedia(u) {
+  if (typeof u !== 'string' || !u) return '';
+  try { const v = new URL(u, API_BASE); return v.protocol === 'https:' ? v.href : ''; } catch { return ''; }
+}
+function postMediaHtml(m) {
+  if (!m) return '';
+  if (m.pendingReview || m.unavailable) return '<p class="bk-cnote">' + (m.pendingReview ? 'Attachment pending review.' : 'Attachment unavailable.') + '</p>';
+  const url = safePostMedia(m.url); if (!url) return '';
+  if (m.kind === 'video') return `<video class="bk-postimg" src="${esc(url)}" controls playsinline preload="metadata"></video>`;
+  if (m.kind === 'audio') return `<audio controls preload="none" src="${esc(url)}"></audio>`;
+  return `<a class="bk-photo-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><img class="bk-postimg" src="${esc(url)}" alt="Photo shared by member" loading="lazy" onerror="this.closest('a').replaceWith(document.createTextNode('Photo unavailable.'))"></a>`;
+}
 function postCard(p, inProfile = false) {
   if (!isOwnPost(p) && S.reportedPosts.has(p.id)) {
     return `<article class="bk-card bk-reportedcard" data-post="${esc(p.id)}">
@@ -2305,7 +2301,7 @@ function postCard(p, inProfile = false) {
     : p.isPinned ? '<span class="bk-tag pin">PINNED</span>' : '';
   const long = p.body.length > 420;
   const body = long && !inProfile ? mdLite(esc(p.body.slice(0, 420)).trimEnd()) + '…' : linkify(p.body);
-  const media = (p.media || []).map((m) => m?.url ? `<img class="bk-postimg" src="${esc(m.url)}" alt="" loading="lazy" onerror="this.remove()">` : '').join('');
+  const media = (p.media || []).map(postMediaHtml).join('');
   /* B-4: on a prayer post the strip is the praying response at
      poster size — the count is the post's real prayerCount and the
      tap remains memberReact('amen') on the prayer post, exactly as
@@ -2341,34 +2337,7 @@ function postCard(p, inProfile = false) {
    retired with the shelf (P-2) — the member cards render in stream
    order, the house slots at their member positions. */
 
-function feedCardsHtml(shown) {
-  const aiSlot = `<div class="bk-inthread" data-inthread="ai">${aiHighlightsHtml()}</div>`;
-  const railSlot = `<div class="bk-inthread" data-inthread="rail">${latestTestCardHtml()}${suggestedGroupsCardHtml()}</div>`;
-  /* 2C-1 slots ride at member positions (AI after the 3rd member post,
-     rail cards after the 8th; end-appended when the window is shorter).
-     2C-2 §6: mixPresents weaves the Presents cards through the member
-     cards under the ceiling / scarcity floor; the in-thread slots are
-     then re-inserted at their member positions in the mixed sequence
-     (they are house cards, never counted as member posts). */
-  const cards = shown.map((p) => postCard(p));
-  const out = [];
-  let m = 0, aiDone = false, railDone = false;
-  for (const c of cards) {
-    out.push(c);
-    m++;
-    if (m === 3) { out.push(aiSlot); aiDone = true; }
-    if (m === 8) { out.push(railSlot); railDone = true; }
-  }
-  if (!aiDone) out.push(aiSlot);
-  if (!railDone) out.push(railSlot);
-  /* 2C-4 PYMK phone placement: its own in-thread wrapper AFTER the
-     last member card — a later in-thread position that displaces
-     neither ruled slot (AI after 3rd, rail after 8th). Desktop and
-     the 881–1240 band carry PYMK in the rail / below-feed stack. */
-  const pymk = pymkHtml();
-  if (pymk) out.push(`<div class="bk-inthread" data-inthread="pymk">${pymk}</div>`);
-  return out.join('');
-}
+function feedCardsHtml(shown) { return shown.map(p => postCard(p)).join(''); }
 /* ---------- COMMUNITY RESTORE R-4 (2026-11-23) — PRESENTS CLOSE.
    The original closed the Community page with a PRESENTS manifesto
    footer (study §1.9): the manifesto line, a link column, a legal
@@ -2406,7 +2375,7 @@ function closeHtml() {
 function roomRailHtml() {
   const cur = S.view === 'room' ? S.room : 'latest';
   const roomBtn = (r) => `<button type="button" class="bk-roomnav${cur === r.id ? ' on' : ''}" data-view="room" data-room="${r.id}">${esc(r.name)}</button>`;
-  return `<nav class="bk-roomrail" aria-label="Rooms"><button type="button" class="bk-roomnav${cur === 'latest' ? ' on' : ''}" data-view="latest">Latest</button>${ROOMS.map(roomBtn).join('')}<button type="button" class="bk-roomnav${S.view === 'members' ? ' on' : ''}" data-view="members">Directory</button></nav>`;
+  return `<nav class="bk-roomrail" aria-label="Rooms"><button type="button" class="bk-roomnav${cur === 'latest' ? ' on' : ''}" data-view="latest">Latest</button>${activeRooms().map(roomBtn).join('')}<button type="button" class="bk-roomnav${S.view === 'members' ? ' on' : ''}" data-view="members">Directory</button><button type="button" class="bk-roomnav" data-hubgo="pray">Prayer Wall</button></nav>`;
 }
 function feedSectionHtml(list, shown, emptyHtml) {
   const more = list.length > S.feedShown || (S.mode === 'live' && S.feedHasMore);
@@ -2418,18 +2387,17 @@ function viewLatest() {
   const list = feedList();
   const shown = list.slice(0, S.feedShown);
   const srcNote = S.mode === 'live'
-    ? 'Live from the community API as you read — the newest threads across every room, in the order they were shared. Tap a name for the member\'s profile; comments open right on the card.'
-    : 'Captured production feed (2026-10-21/22 guest pages) — real posts, newest first. The wall loads live wherever the API answers. Tap a name for the member\'s profile; comments open right on the card.';
+    ? 'Latest conversations from the community. Select a member to view their profile.'
+    : 'Showing a saved feed while the live connection loads or is unavailable.';
   const empty = S.loaded
     ? '<div class="bk-ctx"><h3>Quiet in here.</h3><p>No threads are in the carried wall yet. Be the first voice — the composer is right above.</p></div>'
     : '<div class="bk-ctx"><h3>Loading the wall…</h3><p>The family\'s posts are on their way — an unloaded wall never reads as an empty one.</p></div>';
   const more = list.length > S.feedShown || (S.mode === 'live' && S.feedHasMore);
-  return `${lobbyHtml()}${stripHtml()}${roomRailHtml()}${FORUM_TRAY ? storiesHtml() : ''}${composerHtml()}
-  ${sceneBreakHtml()}
+  return `${lobbyHtml()}${roomRailHtml()}${FORUM_TRAY ? storiesHtml() : ''}${composerHtml()}
   <div class="bk-feedhead"><div><span class="eyebrow">LATEST THREADS</span><h2>The <em>family feed.</em></h2></div><span class="bk-feedtruth">SHOW UP AS YOU ARE. ♡</span></div>
     <p class="bk-note">${srcNote}</p>
     <div class="bk-newpill" data-newpill hidden><button type="button" data-newpillbtn>✦ NEW POSTS</button></div>
-    ${feedSectionHtml(list, shown, empty)}${belowFeedHtml()}${rulesStripHtml()}${more ? '' : closeHtml()}`;
+    ${feedSectionHtml(list, shown, empty)}${rulesStripHtml()}`;
 }
 /* P-4: room empty states say the true thing — which rooms start
    empty on landing day and why. No backfill, ever. */
@@ -2450,11 +2418,10 @@ function viewRoom() {
     ? `<div class="bk-ctx"><h3>${eh}</h3><p>${ep}</p></div>`
     : '<div class="bk-ctx"><h3>Loading the room…</h3><p>Threads are on their way — an unloaded room never reads as an empty one.</p></div>';
   const sceneKey = room.id === 'prayer' ? 'prayer' : room.id === 'testimonies' ? 'testimony' : 'all';
-  return `${stripHtml()}${roomRailHtml()}${composerHtml()}
-  ${sceneBreakHtml(sceneKey)}
+  return `${roomRailHtml()}${composerHtml()}
   <div class="bk-feedhead"><div><span class="eyebrow">ROOM</span><h2>${esc(room.name)}</h2></div></div>
   <p class="bk-note">${esc(room.blurb)} Threads here are in the order they were shared — newest first.</p>
-  ${feedSectionHtml(list, shown, empty)}${belowFeedHtml()}${rulesStripHtml()}`;
+  ${feedSectionHtml(list, shown, empty)}${rulesStripHtml()}`;
 }
 /* FOLD E (2026-11-23, founder): Bible scene art dresses the wall's
    section break — the break between the composer and the feed
@@ -2535,7 +2502,7 @@ function profileConnections(ids, theirPosts) {
    the caller omits the section entirely (honest absence). */
 function profilePhotos(posts) {
   const urls = [];
-  for (const p of posts) for (const m of p.media || []) if (m?.url && !urls.includes(m.url)) urls.push(m.url);
+  for (const p of posts) for (const m of p.media || []) { const u = !m?.pendingReview && !m?.unavailable && (!m.kind || m.kind === 'image') ? safePostMedia(m?.url) : ''; if (u && !urls.includes(u)) urls.push(u); }
   return urls.slice(0, 9);
 }
 /* Member-scoped themes: wallThemes' discipline (4+ letters, function
@@ -2711,7 +2678,7 @@ async function viewProfile(id) {
   </div></div>`;
   wirePosts(el); wireProfTabs(el); wireMemberActions(el, id);
   el.querySelectorAll('[data-grouplink]').forEach((n) => n.addEventListener('click', () => { const g = S.groups.find((x) => x.id === n.dataset.grouplink); const room = g && GROUP_TO_ROOM[g.slug]; if (room) { S.view = 'room'; S.room = room; } else { S.view = 'members'; } S.gateOpen = false; paint(); window.scrollTo(0, 0); }));
-  el.querySelectorAll('[data-view]').forEach((n) => n.addEventListener('click', () => { S.view = n.dataset.view; if (n.dataset.room) S.room = n.dataset.room; S.gateOpen = false; paint(); window.scrollTo(0, 0); }));
+  el.querySelectorAll('[data-view]').forEach((n) => n.addEventListener('click', () => { S.view = n.dataset.view; if (n.dataset.room) S.room = n.dataset.room; S.composeRoom = null; S.feedShown = PAGE; S.gateOpen = false; paint(); window.scrollTo(0, 0); }));
 }
 
 /* ---------- amp-up phase 2C-4 — STORIES VIEWER (§8c OPS SPEC) ----------
@@ -2732,7 +2699,7 @@ function renderStory(v) {
   [...(S.root?.querySelectorAll('.bk-ring') || [])].find((r) => r.dataset.ring === p.authorId)?.classList.add('viewed');
   v.elapsed = 0;
   const kind = p.type === 'testimony' ? '✦ TESTIMONY' : p.type === 'prayer' ? '✛ PRAYER REQUEST' : '✎ POST';
-  const media = (p.media || []).map((m) => m?.url ? `<img class="bk-postimg" src="${esc(m.url)}" alt="" loading="lazy" onerror="this.remove()">` : '').join('');
+  const media = (p.media || []).map(postMediaHtml).join('');
   v.el.innerHTML = `
     <div class="bk-vsegs">${v.set.map((_, i) => `<span class="bk-vseg${i < v.idx ? ' done' : ''}"><i></i></span>`).join('')}</div>
     <div class="bk-vhead">${avatarHtml(p.authorName, p.authorAvatar, p.authorId === HOUSE_ID)}<span><b>${esc(p.authorName)}</b><small>${relTime(p.createdAt)}${p.authorLocation ? ' · ' + esc(p.authorLocation) : ''}</small></span>
@@ -3218,7 +3185,8 @@ function tabBarEl() {
 }
 function onTabTap(id) {
   if (id === 'records') { goHub('records'); return; }
-  if (id === 'bible' || id === 'devotional') { goHub('read'); return; }
+  if (id === 'devotional') { goHub('read/devotionals'); return; }
+  if (id === 'bible') { goHub('read'); return; }
   if (id === 'ask') {
     const fa = document.getElementById('fa-input');
     if (fa) { fa.scrollIntoView({ block: 'center' }); fa.focus(); }
@@ -3270,7 +3238,7 @@ function paint(keepScroll = false) {
   const main = S.root.querySelector('.bk-main');
   S.root.querySelectorAll('[data-view]').forEach((n) => n.addEventListener('click', () => {
     const t0 = n.dataset.t0 != null ? performance.now() : null;
-    S.view = n.dataset.view; if (n.dataset.room) S.room = n.dataset.room; S.gateOpen = false;
+    S.view = n.dataset.view; if (n.dataset.room) S.room = n.dataset.room; S.composeRoom = null; S.feedShown = PAGE; S.gateOpen = false;
     paint();
     if (t0 != null) { const ms = String(Math.round((performance.now() - t0) * 10) / 10); S.root.dataset.doorMs = ms; const hr = S.root.closest('#hub-root'); if (hr && hr !== S.root) hr.dataset.doorMs = ms; }
   }));
@@ -3293,7 +3261,7 @@ function paint(keepScroll = false) {
     const status = main.querySelector('[data-composer-status]');
     const say = (html) => { if (status) { status.hidden = false; status.innerHTML = html; } };
     const body = (input?.value || '').trim();
-    if (!body) { say('Write a line or two first — a sentence is plenty.'); return; }
+    if (!body && !(FORUM_FLAGS.photoAttach && S.composePhoto?.media)) { say('Write something or add a photo before posting.'); return; }
     /* Verdict lifecycle rule: a pending-deletion account keeps
        Settings and cancellation, not the composer. The shell's
        probe (window.FaithDeletion) carries the status; the server
@@ -3325,6 +3293,7 @@ function paint(keepScroll = false) {
          CONTENT_FILTERED code on any status) reads the server's own
          sentence in the status line and the draft stays in the box. */
       if (err.code === 'CONTENT_FILTERED' || err.status === 422) { say(esc(err.message)); sendBtn.disabled = false; return; }
+      if (extended.media) { say(esc(err.message)); sendBtn.disabled = false; return; }
       if (hasExt && err.status === 400) {
         try { j = await postJson(`${API_BASE}/api/community/posts`, { type, body }); degraded = true; }
         catch (err2) {
@@ -3423,7 +3392,7 @@ function paint(keepScroll = false) {
     say('Uploading your photo…');
     try {
       const media = await uploadPhoto(file);
-      S.composePhoto = { media, name: file.name, previewUrl: media.url };
+      S.composePhoto = { media, name: file.name, previewUrl: URL.createObjectURL(file) };
       paint(true);
     } catch (err) { say(esc(err.message)); }
   });
@@ -3434,6 +3403,7 @@ function paint(keepScroll = false) {
      route the header button uses); ENTER scrolls to the wall; the
      profile circle opens the member's own profile. */
   S.root.querySelectorAll('[data-openrules]').forEach((n) => n.addEventListener('click', () => window.FaithRules?.open()));
+  S.root.querySelectorAll('[data-lobbysignin]').forEach(n => n.addEventListener('click', () => document.getElementById('btn-signin')?.click()));
   S.root.querySelectorAll('[data-lobbyjoin]').forEach((n) => n.addEventListener('click', () => {
     const b = document.getElementById('btn-join');
     if (b) b.click(); else window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3579,7 +3549,7 @@ function appendFeedCards() {
 function wireClose(closeEl) {
   /* The dynamically landed close carries the same doors as the
      painted one — wire its view/hub links exactly as paint does. */
-  closeEl.querySelectorAll('[data-view]').forEach((n) => n.addEventListener('click', () => { S.view = n.dataset.view; if (n.dataset.room) S.room = n.dataset.room; S.gateOpen = false; paint(); }));
+  closeEl.querySelectorAll('[data-view]').forEach((n) => n.addEventListener('click', () => { S.view = n.dataset.view; if (n.dataset.room) S.room = n.dataset.room; S.composeRoom = null; S.feedShown = PAGE; S.gateOpen = false; paint(); }));
   closeEl.querySelectorAll('[data-hubgo]').forEach((n) => n.addEventListener('click', () => goHub(n.dataset.hubgo)));
 }
 function finishFeedEnd() {
