@@ -366,7 +366,7 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
 .heritage-caption small{display:block;font-size:clamp(12px,1.7vw,16px);margin-top:6px;color:#f2e6ca;line-height:1.4}
 .heritage-arrow{display:grid;place-items:center;flex:none;border:1px solid #d4af3780;border-radius:50%;width:44px;height:44px;font-size:24px;background:#090704b8;color:var(--gold-hi)}
 .heritage-end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px 42px;gap:12px;color:#fff;background:radial-gradient(ellipse at 50% 44%,rgba(212,175,55,.22),transparent 68%),#090704;opacity:0;transition:opacity .9s ease;pointer-events:none}
-.heritage-mark{font-family:var(--serif);font-size:clamp(18px,3vw,31px);letter-spacing:.14em;font-weight:bold;color:var(--gold-hi)}
+.heritage-brand-logo{display:block;max-width:min(30%,112px);max-height:112px;object-fit:contain;filter:drop-shadow(0 4px 22px rgba(212,175,55,.32))}\n.heritage-mark{font-family:var(--serif);font-size:clamp(18px,3vw,31px);letter-spacing:.14em;font-weight:bold;color:var(--gold-hi)}
 .heritage-end strong{font-family:var(--serif);font-size:clamp(24px,4.5vw,48px);line-height:1.04;font-weight:700}
 .heritage-end small{color:var(--gold-hi);font-size:clamp(13px,2vw,19px)}
 .heritage-pause{position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border:1px solid #d4af3780;background:#090704b8;color:#fff;border-radius:50%;font-size:17px;display:grid;place-items:center;cursor:pointer}
@@ -609,7 +609,7 @@ const FAITH_ART = 'https://storage.googleapis.com/faith-films/assets/img/home/';
 // Original four-artist homepage artwork stays in the poster fallback.
 const FAITH_RECORDS_CINEMA = 'https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e42596b576d4212128893d6b54a4ebe3-7e6c9065-a7b4-43ca-b26c-60ceaa177270_c2pa_1798693973771_db8e1db5.mp4';
 const FAITH_MINISTRY_CINEMA = 'https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/60543a79ff1fa5e22b9f1251e337c265-42a9151f-18af-4daa-9c74-9abcbac8a1b9_c2pa_1798694033056_4467d9cd.mp4';
-function heritageDoor({title, subtitle, href, poster, four=false, images=[], film=null}) {
+function heritageDoor({title, subtitle, href, poster, four=false, images=[], film=null, logo=null}) {
   return `<article class="heritage-door" data-four="${four}" data-paused="false" data-phase="scene">
     <a class="heritage-link" href="${esc(href)}" aria-label="${esc(title + ' — ' + subtitle)}">
       <span class="heritage-scene" aria-hidden="true">
@@ -618,7 +618,7 @@ function heritageDoor({title, subtitle, href, poster, four=false, images=[], fil
         ${film ? `<video class="heritage-video" src="${esc(film)}" poster="${esc(poster || FAITH_ART+'hero-label-phone.webp')}" muted playsinline preload="metadata" aria-hidden="true"></video>` : ''}
         <span class="heritage-shade"></span><span class="heritage-caption"><span><strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span><span class="heritage-arrow">→</span></span>
       </span>
-      <span class="heritage-end" aria-hidden="true"><span class="heritage-mark" aria-label="16:3 Faith"><span>16:3</span> <b>FAITH</b></span><strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span>
+      <span class="heritage-end" aria-hidden="true">${logo ? `<img class="heritage-brand-logo" src="${esc(logo)}" alt="" aria-hidden="true">` : `<span class="heritage-mark" aria-label="16:3 Faith"><span>16:3</span> <b>FAITH</b></span>`}<strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span>
     </a>
     <button type="button" class="heritage-pause" aria-pressed="false" aria-label="Pause ${esc(title)} cinematic">Ⅱ</button>
   </article>`;
@@ -626,7 +626,7 @@ function heritageDoor({title, subtitle, href, poster, four=false, images=[], fil
 function renderTwoDoors(root) {
   root.innerHTML = `${HW_STYLE}<div class="hm-atmo" aria-hidden="true"></div>
     <div class="heritage-pair">
-      ${heritageDoor({title:'16:3 Faith Records', subtitle:'Enter the label', href:'#/records', four:true, film:FAITH_RECORDS_CINEMA})}
+      ${heritageDoor({title:'16:3 Faith Records', subtitle:'Enter the label', href:'#/records', four:true, film:FAITH_RECORDS_CINEMA, logo:'https://storage.googleapis.com/faith-films/assets/img/label/label-seal.webp'})}
       ${heritageDoor({title:'16:3 Faith Ministry', subtitle:'Walk in faith. Find your community.', href:'#/ministry',poster:FAITH_ART+'tile-pray.webp',film:FAITH_MINISTRY_CINEMA,images:[FAITH_ART+'tile-read.webp',FAITH_ART+'tile-community.webp','https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp']})}
     </div>`;
   const cleanups = [];
