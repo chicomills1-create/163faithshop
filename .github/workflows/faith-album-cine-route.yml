@@ -1,0 +1,22 @@
+name: Faith album-player cinematic route regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - assets/js/hubs/records.js
+      - scripts/faith-album-cine-route.test.mjs
+      - .github/workflows/faith-album-cine-route.yml
+permissions:
+  contents: read
+jobs:
+  album-play-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify album route cannot bypass cinematic artist data
+        run: node scripts/faith-album-cine-route.test.mjs
