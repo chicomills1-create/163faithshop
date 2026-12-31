@@ -1,0 +1,26 @@
+name: First-party album audio range census (read-only)
+on:
+  pull_request:
+    paths:
+      - qa/first-party-audio-source-census.json
+      - scripts/first-party-audio-range-census.py
+      - .github/workflows/first-party-audio-range-census.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile read-only audit
+        run: python3 -m py_compile scripts/first-party-audio-range-census.py
+      - name: Verify first and last bytes of each pinned first-party recording
+        run: python3 scripts/first-party-audio-range-census.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-party-audio-range-receipts
+          path: qa-first-party-audio-evidence/report.json
+          retention-days: 14
