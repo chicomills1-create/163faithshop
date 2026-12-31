@@ -1,0 +1,30 @@
+name: Kairo 27 eligible artist cinematic MP4 acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - qa/kairo-27-cinematic-inputs.json
+      - scripts/kairo-27-cinema-source-audit.cjs
+      - .github/workflows/kairo-27-cinema-source-audit.yml
+permissions:
+  contents: read
+jobs:
+  verify-27-original-artist-films:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure media tools
+        run: |
+          if ! command -v ffprobe >/dev/null 2>&1; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Check 27 album-bearing Kairo artist MP4s with real CDN or same-origin downloads
+        run: node scripts/kairo-27-cinema-source-audit.cjs
+      - name: Retain codec/audio/duration receipts and frame sample sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kairo-27-film-source-qa
+          path: qa-kairo-cine-evidence/
+          if-no-files-found: warn
+          retention-days: 14
