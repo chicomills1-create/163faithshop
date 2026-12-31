@@ -81,7 +81,7 @@ function freshState() {
     speechOn: false, utter: null,
     narr: { state: 'idle', session: 0, idx: -1, fast: 0, watchdog: null },
     mountSeq: 0,
-    desk: { book: 'Psalms', chapter: 23, filter: 'all', bookSearch: '', font: 17.5, warm: true, highlights: [], saved: [], notes: {}, verses: [], loadSeq: 0, focusVerse: null, mode: 'book', leaf: 0, leaves: null, pageKey: '', leafVerse: null, scrollAnchor: null, landLast: false, narrVerse: null, userHoldUntil: 0 },
+    desk: { book: 'Psalms', chapter: 23, filter: 'all', bookSearch: '', font: 17.5, warm: true, highlights: [], saved: [], notes: {}, verses: [], loadSeq: 0, focusVerse: null, mode: 'scroll', leaf: 0, leaves: null, pageKey: '', leafVerse: null, scrollAnchor: null, landLast: false, narrVerse: null, userHoldUntil: 0 },
   };
 }
 
@@ -693,11 +693,36 @@ const STYLE = `<style>
 .fread-scene-pill:hover{background:#ffe7a3}
 #fread-scroll-verses .fread-scene{margin:14px 0}
 .fread-ch-btn .fread-ch-star{color:var(--fr-gold);font-size:9px;margin-left:3px;vertical-align:super}
+
+/* 2026-12-31 founder Bible Room: real Scripture, legible single-column reader. */
+#faith-read-app .fread-hero{min-height:0!important;padding:30px 0 10px;background:linear-gradient(145deg,#0f1011,#1a1811)}
+#faith-read-app .fread-hero-grid{min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(250px,.65fr);gap:32px;padding-top:28px;padding-bottom:30px}
+#faith-read-app .fread-hero h1{font:800 clamp(48px,7vw,98px)/1.03 Georgia,serif!important;letter-spacing:-2px;transform:none;text-shadow:none}
+#faith-read-app .fread-hero-kicker{margin:12px 0;font-size:11px}
+#faith-read-app .fread-hero-lead{font-size:16px;line-height:1.6;margin:16px 0 22px}
+#faith-read-app .fread-hero-art{width:100%;min-height:0!important;max-height:none!important;perspective:none}
+#faith-read-app .fread-quiet-card{width:100%;padding:32px 28px;border-radius:16px;background:linear-gradient(155deg,#242218,#141414);border:1px solid #8b7449;box-shadow:0 12px 40px #0003;display:grid;gap:14px}
+#faith-read-app .fread-quiet-card span,#faith-read-app .fread-quiet-card small{color:#e0bb67;font-size:11px;letter-spacing:2px;font-weight:700}
+#faith-read-app .fread-quiet-card strong{font:700 clamp(27px,3.3vw,51px)/1.13 Georgia,serif;color:#f2eee2;letter-spacing:-.02em}
+#faith-read-app .fread-quiet-card p{margin:0;line-height:1.65;color:#e3ddcf}
+#faith-read-app .fread-stats{margin-top:15px}
+#faith-read-app .fread-hero-bottom,#faith-read-app .fread-marquee,#faith-read-app .fr-doors,#faith-read-app .fread-mode-toggle{display:none!important}
+#faith-read-app .fread-reading-section{padding:35px 0 60px}
+#faith-read-app .fread-section-head h2{font-size:clamp(36px,5vw,66px)}
+#faith-read-app .fread-stage{max-width:1000px;margin:0 auto}
+#faith-read-app .fread-open-book{display:none!important}
+#faith-read-app .fread-scroll{width:min(100%,840px);max-width:840px;margin:18px auto 30px;background:#faf8f1;color:#29251d;border:1px solid #d4c9b0;border-radius:15px;box-shadow:0 12px 36px #0004;padding:clamp(20px,4vw,48px)}
+#faith-read-app .fread-scroll::before,#faith-read-app .fread-scroll::after{display:none!important}
+#faith-read-app .fread-bible-column{max-width:1000px;margin:0 auto}
+#faith-read-app .fread-chapter-rail{flex-wrap:wrap;gap:12px;padding:15px 18px;border-radius:12px;background:#272319;border-color:#746445}
+#faith-read-app .fread-reader-actions{max-width:840px;margin:0 auto;gap:10px;flex-wrap:wrap}
+#faith-read-app .fr-disclosure{max-width:840px;margin:12px auto}
+@media(max-width:720px){#faith-read-app .fread-container{width:calc(100% - 28px)}#faith-read-app .fread-hero{min-height:0!important;padding:20px 0}#faith-read-app .fread-hero-grid{display:flex;flex-direction:column;gap:18px;padding-top:12px;padding-bottom:18px}#faith-read-app .fread-hero h1{font-size:clamp(45px,12vw,69px)!important}#faith-read-app .fread-hero-art{min-height:0!important}#faith-read-app .fread-quiet-card{padding:20px}#faith-read-app .fread-section-head h2{font-size:43px}#faith-read-app .fread-reading-section{padding-top:20px}#faith-read-app .fread-scroll{padding:22px 16px;border-radius:10px}#faith-read-app .fread-chapter-rail{display:flex;flex-wrap:wrap}#faith-read-app .fread-chapter-controls{margin-left:auto}}
 </style>`;
 
 
 /* ---------------- face: THE LIVING WORD (package markup, adapted) -------- */
-function shellHTML(inner) { return STYLE + `<p class="kicker">Read</p>` + inner; }
+function shellHTML(inner) { return STYLE + `<p class="kicker">Bible Room</p>` + inner; }
 
 function mount(root, html) {
   // #48 guard: exactly one mount per navigation — replace, never append.
@@ -713,19 +738,19 @@ function faceHTML() {
   <section class="fread-hero" aria-labelledby="fread-hero-title">${window.FaithFilm ? window.FaithFilm.slotHtml({ src: 'https://storage.googleapis.com/faith-films/assets/video/read-loop.mp4', poster: 'https://storage.googleapis.com/faith-films/assets/img/home/word-slide.webp', title: 'The Word, alive.', note: 'Read · a living loop' }) : ''}<div class="fread-hero-shade" aria-hidden="true"></div><span class="fread-hero-side" aria-hidden="true">THE READING ROOM</span><div class="fread-hero-grit" aria-hidden="true"></div><div class="fread-container fread-hero-grid">
   <div class="fread-hero-copy"><div class="fread-smalltag"><span class="fread-red-dot"></span> THE 16:3 FAITH READING ROOM <span class="fread-line"></span> VOL. 001</div>
   <p class="fread-hero-kicker">THE STREETS ARE LOUD. <em>THE WORD IS LOUDER.</em></p>
-  <h1 id="fread-hero-title">OPEN<br>THE <span>WORD.</span></h1>
-  <p class="fread-hero-lead">Not a list of links. Not just a verse on a screen. Open the pages, find your place, and spend some real time with God.</p>
+  <h1 id="fread-hero-title">THE <span>BIBLE.</span></h1>
+  <p class="fread-hero-lead">One quiet room for Scripture. Choose a book and chapter, read at your own pace, and return to your place whenever you are ready.</p>
   <div class="fread-hero-actions"><button class="fread-goldbtn" type="button" id="fread-open-hero">OPEN THE BIBLE <span>↗</span></button><button class="fread-textbtn" type="button" id="fread-quick-john">START WITH JOHN 3 <span>↗</span></button></div>
   <div class="fread-stats"><div><strong>66</strong><span>BOOKS</span></div><div><strong>1,189</strong><span>CHAPTERS</span></div><div><strong>KJV</strong><span>TRANSLATION</span></div></div>
   </div>
-  <div class="fread-hero-art" aria-label="Three-dimensional black leather Holy Bible with gold-edged pages"><div class="fread-urban-tag" aria-hidden="true">✝ <span>THE WORD<br>STILL SPEAKS</span></div>
-  <div class="fread-book-scene"><div class="fread-book-glow"></div><div class="fread-book-shadow"></div><div class="fread-book-3d"><div class="fread-book-cover"><div class="fread-gold-border"><div class="fread-cover-overline">THE HOLY SCRIPTURES</div><div class="fread-book-symbol">✝</div><div class="fread-book-title">HOLY<br><span>BIBLE</span></div><div class="fread-book-subtitle">KING JAMES VERSION</div><div class="fread-cover-163">16:3 FAITH / THE READING ROOM</div></div></div><div class="fread-book-spine">HOLY BIBLE <b>✝</b> KJV</div><div class="fread-book-pageedge"></div></div></div>
-  <div class="fread-art-callout"><span>01 / 66</span><b>AN ANCIENT WORD.<br>A NEW KIND OF READING.</b></div></div></div>
+  <div class="fread-hero-art fread-quiet-art" aria-label="Bible Room introduction">
+    <div class="fread-quiet-card"><span>16:3 FAITH · SCRIPTURE</span><strong>READ.<br>REFLECT.<br>RETURN.</strong><p>The Word is here for you. Every book. Every chapter. No distractions.</p><small>KING JAMES VERSION · 66 BOOKS</small></div>
+  </div></div>
   <div class="fread-hero-bottom"><span>✦ BUILT FOR THE SEEKER, THE TIRED, AND THE STILL BELIEVING.</span><button type="button" id="fread-scroll-read">SCROLL TO READ ↓</button></div></section>
   <section class="fread-marquee" aria-label="Faith message"><div>GENESIS ✦ PSALMS ✦ PROVERBS ✦ MATTHEW ✦ MARK ✦ LUKE ✦ JOHN ✦ REVELATION ✦ <span>THE WORD STILL SPEAKS</span> ✦</div></section>
   <section class="fread-reading-section" id="fread-reader" aria-label="Interactive Bible reading desk">
   <div class="fread-container">
-  <div class="fread-section-head"><div><div class="fread-eyebrow">THE READING DESK</div><h2>TURN THE <em>PAGE.</em></h2><p>Every book. Every chapter. A reading experience that feels like opening something sacred.</p></div><div class="fread-version" title="Translation supplied by the verified 16:3 Faith Bible service"><b>✦ KING JAMES VERSION</b><span id="fread-data-state">KJV · CONNECTING…</span></div></div>
+  <div class="fread-section-head"><div><div class="fread-eyebrow">THE READING DESK</div><h2>READ THE <em>WORD.</em></h2><p>King James Version. One clear chapter at a time; choose a book, search Scripture, or continue reading.</p></div><div class="fread-version" title="Translation supplied by the verified 16:3 Faith Bible service"><b>✦ KING JAMES VERSION</b><span id="fread-data-state">KJV · CONNECTING…</span></div></div>
   <div class="fread-desk-toolbar"><div class="fread-desk-search"><label for="fread-search" class="fread-sr">Search Bible book, passage, or phrase</label><span class="fread-search-icon">⌕</span><input id="fread-search" autocomplete="off" placeholder="Find a verse, chapter, or word…  e.g. John 3:16"><button type="button" id="fread-search-btn">SEARCH ↗</button></div><button type="button" class="fread-rail-btn" id="fread-toggle-books" aria-controls="fread-library" aria-expanded="false">☷ &nbsp; BROWSE 66 BOOKS</button></div>
   <div class="fread-search-results" id="fread-search-results" hidden role="status" aria-live="polite"></div>
   <div class="fread-drawer-backdrop" id="fread-drawer-backdrop" hidden></div>
@@ -844,10 +869,9 @@ function setHubWide(on) {
 /* Reading mode persists per device in its OWN key beside LS_READER —
    the reader-prefs key and shape are never touched by this revamp. */
 function loadReaderMode() {
-  try {
-    const m = localStorage.getItem(LS_MODE);
-    if (m === 'scroll' || m === 'book') S.desk.mode = m;
-  } catch { /* storage off — BOOK default */ }
+  // Founder Bible Room: one plain continuous Scripture column.
+  // Retired 3D book preference must not resurrect a broken split-page desk.
+  S.desk.mode = 'scroll';
 }
 function storeReaderMode() {
   try { localStorage.setItem(LS_MODE, S.desk.mode); } catch { /* storage off */ }
@@ -1663,8 +1687,8 @@ function wireDesk(root) {
   const sel = $('#fread-chapter-select');
   if (sel) sel.addEventListener('change', (e) => selectDeskChapter(root, S.desk.book, +e.target.value, { scroll: false }));
   const prev = $('#fread-prev'), next = $('#fread-next');
-  if (prev) prev.addEventListener('click', () => turnLeaf(root, -1));
-  if (next) next.addEventListener('click', () => turnLeaf(root, 1));
+  if (prev) prev.addEventListener('click', () => S.desk.mode === 'scroll' ? moveDeskChapter(root, -1) : turnLeaf(root, -1));
+  if (next) next.addEventListener('click', () => S.desk.mode === 'scroll' ? moveDeskChapter(root, 1) : turnLeaf(root, 1));
   const sb = $('#fread-search-btn'), si = $('#fread-search');
   if (sb) sb.addEventListener('click', () => deskSearch(root));
   if (si) si.addEventListener('keydown', (e) => { if (e.key === 'Enter') deskSearch(root); });
