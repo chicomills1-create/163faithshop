@@ -35,3 +35,22 @@ assert.match(face,/<h1>Read the <em>Bible\.<\/em><\/h1>/,"Reader is the primary 
 assert.match(read,/\.fread-drawer:not\(\.is-open\)\{visibility:hidden/,"Closed book and notes drawers are hidden from reading flow");
 assert.match(read,/#faith-read-app:has\(\.fread-drawer\.is-open\)\{position:relative;z-index:150/,"Open drawers must rise above the site header");
 console.log("PASS: Prayer Room directly opens prayer wall and request; Bible Room is a real, clean, single-column KJV reader with chapter navigation.");
+
+const passageSource=read.slice(read.indexOf("function bibleVoicePassages("),read.indexOf("function wireBibleFaithVoice("));
+const buildPassages=new Function(passageSource+"\nreturn bibleVoicePassages;")();
+const actual=[[1,"The LORD is my shepherd; I shall not want."],[2,"He maketh me to lie down in green pastures: he leadeth me beside the still waters."],[3,"He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake."]];
+const short=buildPassages(actual,"Psalms 23");
+assert.equal(short.length,1);
+assert.ok(short[0].text.includes(actual[0][1]));
+assert.ok(short[0].text.includes(actual[2][1]));
+const long=Array.from({length:60},(_,i)=>[i+1,"Canonical verse "+(i+1)+" "+ "truth ".repeat(12)]);
+const chunks=buildPassages(long,"John 4");
+assert.ok(chunks.length>1);
+assert.ok(chunks.every(p=>p.text.length<=1800));
+assert.equal(chunks[0].first,1);
+assert.equal(chunks.at(-1).last,60);
+for(let i=1;i<chunks.length;i++)assert.equal(chunks[i].first,chunks[i-1].last+1);
+assert.match(read,/playFaithVoice\(root, '\/api\/alex\/say', \{text:part\.text\}/,"Public Scripture voice uses the existing bounded narration service");
+assert.match(read,/wireBibleFaithVoice\(root\)/,"Bible voice controls wired");
+assert.match(read,/data-next-faith-passage hidden/,"Long chapters continue by explicit user action");
+console.log("PASS: canonical Bible verses are grouped into bounded, complete public narration passages; full-chapter service retains membership controls.");
