@@ -357,14 +357,6 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
 @keyframes hmAtmoDrift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,1%,0)}}
 @media(max-width:768px){.hm-atmo::before{opacity:.08;animation:none}}
 @media(prefers-reduced-motion:reduce){.hm-atmo::before{animation:none}}
-.kf-season{margin-top:38px;display:flex;gap:18px;align-items:center;border:1px solid rgba(212,175,55,.4);border-radius:20px;background:linear-gradient(120deg,#141105,#0a0a0a 60%);padding:16px 18px;text-decoration:none;color:var(--bone);transition:box-shadow .3s ease}
-.kf-season:hover{box-shadow:0 0 28px rgba(212,175,55,.28),0 18px 40px rgba(0,0,0,.5)}
-.kf-season-img{width:84px;height:84px;object-fit:cover;border-radius:14px;border:1px solid rgba(212,175,55,.35);flex:none}
-.kf-season-body{display:flex;flex-direction:column;gap:3px}
-.kf-season-kicker{font-size:10px;letter-spacing:.26em;color:var(--gold-hi);text-transform:uppercase}
-.kf-season-name{font-family:var(--serif);font-size:clamp(19px,2.6vw,26px);letter-spacing:.05em;text-transform:uppercase;line-height:1.12}
-.kf-season-line{opacity:.85}
-.kf-season-open{color:var(--gold);font-weight:600}
 
 /* Matched two-door home; gold Faith identity, original four-human artist portrait.
    A poster/montage is the honest fallback until the commissioned performance film lands. */
@@ -617,31 +609,7 @@ function armReveals(root) {
   }, 1200);
 }
 
-/* SEASONAL CARD — 163 FAITH CHRISTMAS (Director's Christmas Eve ask
-   2026-12-24, founder's Nov 19 holiday order behind it: the holiday
-   surface lives through the holidays and comes down Jan 2).
-   SELF-EXPIRING: the card renders only while the visitor's
-   America/Phoenix date is on or before 2027-01-02; after that it
-   renders nothing and no removal landing is needed. A code cleanup
-   files for later. The card is an anchor in the hero's own form —
-   the hash router carries it to the EP's page, no new wiring. */
-function seasonalChristmasCard() {
-  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Phoenix', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-  const got = {};
-  for (const p of parts) got[p.type] = p.value;
-  if (`${got.year}-${got.month}-${got.day}` > '2027-01-02') return '';
-  return `
-    <a class="kf-season reveal" href="#/records/163-faith-christmas" aria-label="163 Faith Christmas — the Christmas EP. Open the EP.">
-      <img class="kf-season-img" src="https://storage.googleapis.com/faith-films/assets/img/label/christmas-cover.webp" alt="" loading="lazy" onerror="this.remove()">
-      <span class="kf-season-body">
-        <span class="kf-season-kicker">✦ 16:3 Faith Records</span>
-        <span class="kf-season-name">163 Faith Christmas</span>
-        <span class="kf-season-line">The Christmas EP — 7 songs, two takes of each</span>
-        <span class="kf-season-open">Open the EP <span aria-hidden="true">→</span></span>
-      </span>
-    </a>`;
-}
-
+/* Christmas homepage promotion retired at founder request, 2026-12-31. The release remains in Records. */
 
 /* The two matched home entrances (RULINGS-ALIGNMENT PASS 2026-12-31,
    stamp 2026-12-31-align): the Chat-reviewed design from the two-doors
@@ -653,8 +621,7 @@ function seasonalChristmasCard() {
    Founder explicitly authorized these existing two 25s OpenArt films.
    Restore only the two slots over the aligned design; retain posters,
    ruled copy, routes and the Ministry surface. No new generation.
-   Below the pair: the Christmas card
-   while its season stands, then Meet the Pastor on the front
+   Below the pair: Meet the Pastor on the front
    (Chat Q4). The ministry route renders the doors-only surface —
    Today's Word, the house counters, the five doors, the secondary
    directory. No held destination is reopened and no player DOM is
@@ -682,7 +649,6 @@ function renderTwoDoors(root) {
       ${heritageDoor({title:'16:3 FAITH RECORDS', subtitle:'New: Every Instrument in the House', href:'#/records', four:true, film:FAITH_RECORDS_CINEMA, logo:'https://storage.googleapis.com/faith-films/assets/img/label/label-seal.webp', endEyebrow:'16:3 FAITH PRESENTS', endTitle:'16:3 FAITH RECORDS', endLine:'The Sound of Faith Starts Here.', endAction:'Explore Music →'})}
       ${heritageDoor({title:'THE MINISTRY', subtitle:'Come as you are. We saved you a seat.', href:'#/ministry', film:FAITH_MINISTRY_CINEMA, poster:FAITH_ART+'hero-ministry.webp', srcset:FAITH_ART+'hero-ministry-1170.webp 1170w, '+FAITH_ART+'hero-ministry.webp 1560w, '+FAITH_ART+'hero-ministry-wide.webp 2048w', endTitle:'THE MINISTRY', endLine:'We Leave the 99 for the 1.', endSub:'You Could Be the One.', endAction:'Enter the Ministry →'})}
     </div>
-${seasonalChristmasCard()}
 
     <section class="pastor reveal" id="meet-the-pastor">
       <div class="pastor-photo">

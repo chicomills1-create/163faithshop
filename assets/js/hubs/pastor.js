@@ -33,18 +33,17 @@
    omits the mockup's illustrative quotes, and so does this page. */
 
 const CSS = `
-.pst-hero{position:relative;margin:8px 0 0;width:calc(100vw - var(--sbw,0px));margin-left:calc(50% - 50vw + var(--sbw,0px)/2);min-height:430px;display:flex;align-items:flex-end;overflow:hidden;background:#0a0906;isolation:isolate}
-.pst-hero img.pst-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:saturate(1.06) sepia(.14) contrast(1.03);animation:pstDrift 26s ease-in-out infinite alternate;z-index:1}
-@keyframes pstDrift{from{transform:scale(1.03)}to{transform:scale(1.12) translateY(-1.6%)}}
-.pst-hero .pst-tint{position:absolute;inset:0;background:radial-gradient(115% 85% at 50% 0%,rgba(212,175,55,.22),rgba(212,175,55,0) 56%);mix-blend-mode:overlay;z-index:2;pointer-events:none}
-.pst-hero .pst-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.44) 0%,rgba(5,5,5,0) 30%,rgba(5,5,5,0) 42%,rgba(5,5,5,.9) 80%,#050505 100%);z-index:3;pointer-events:none}
-.pst-hero .pst-eyebrow{position:absolute;top:16px;left:20px;z-index:4;font-size:11px;font-weight:700;letter-spacing:.34em;color:var(--gold);text-shadow:0 1px 10px rgba(0,0,0,.8)}
-.pst-hero .pst-body{position:relative;z-index:4;padding:20px;width:100%}
-.pst-hero .pst-name{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(38px,10.5vw,64px);line-height:.99;margin:0;color:#fff8ea;text-shadow:0 3px 28px rgba(0,0,0,.7)}
+.pst-hero{position:relative;margin:8px 0 0;width:calc(100vw - var(--sbw,0px));margin-left:calc(50% - 50vw + var(--sbw,0px)/2);display:grid;grid-template-columns:minmax(0,1fr);background:#0a0906;isolation:isolate;overflow:hidden}
+.pst-hero .pst-portrait{min-width:0;display:flex;align-items:center;justify-content:center;background:#0a0906}
+.pst-hero img.pst-art{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;object-position:center;margin:0;max-width:650px}
+.pst-hero .pst-body{min-width:0;box-sizing:border-box;padding:24px 20px 28px;background:linear-gradient(180deg,#0a0906,#050505)}
+.pst-hero .pst-eyebrow{display:block;margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.28em;color:var(--gold)}
+.pst-hero .pst-name{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(32px,8vw,60px);line-height:1.08;margin:0;color:#fff8ea}
 .pst-hero .pst-name .g{color:var(--gold)}
-.pst-hero .pst-role{margin-top:8px;font-size:15px;letter-spacing:.14em;color:#e9dfc8;text-transform:uppercase}
-.pst-hero .pst-verse{margin-top:12px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:#f0e6cd;max-width:620px}
-.pst-hero .pst-verse b{color:var(--gold);font-style:normal}@media(min-width:900px){.pst-hero{min-height:640px;align-items:center}.pst-hero img.pst-art{left:auto;right:0;width:54%;object-position:center 26%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}.pst-hero .pst-shade{background:linear-gradient(90deg,rgba(5,5,5,.88) 0%,rgba(5,5,5,.55) 34%,rgba(5,5,5,0) 62%),linear-gradient(180deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 26%,rgba(5,5,5,0) 55%,rgba(5,5,5,.85) 88%,#050505 100%)}.pst-hero .pst-body{max-width:600px;padding:40px 20px 40px max(24px,4vw)}.pst-hero .pst-eyebrow{left:max(24px,4vw)}}
+.pst-hero .pst-role{margin:10px 0 0;font-size:clamp(12px,3vw,14px);line-height:1.5;letter-spacing:.1em;color:#e9dfc8;text-transform:uppercase}
+.pst-hero .pst-verse{margin:16px 0 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:#f0e6cd;max-width:620px}
+.pst-hero .pst-verse b{color:var(--gold);font-style:normal}
+@media(min-width:900px){.pst-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;min-height:0}.pst-hero .pst-portrait{grid-column:2;grid-row:1;padding:0 0 0 8px}.pst-hero img.pst-art{width:auto;max-width:100%;max-height:680px;height:auto;aspect-ratio:2/3;object-fit:contain}.pst-hero .pst-body{grid-column:1;grid-row:1;max-width:680px;justify-self:end;padding:40px clamp(24px,4vw,60px);background:none}}
 .pst-sec{margin-top:44px}
 .pst-sec .kicker{color:var(--gold);letter-spacing:.3em;font-size:11px;font-weight:700;text-transform:uppercase}
 .pst-sec h3{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,6vw,36px);margin:8px 0 12px;color:#fff8ea}
@@ -68,7 +67,6 @@ const CSS = `
 .pst-close .rule{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 20px}
 .pst-close p{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(18px,4.6vw,23px);line-height:1.55;color:#f0e6cd;max-width:640px;margin:0 auto}
 .pst-close .sig{margin-top:14px;font-family:Georgia,'Times New Roman',serif;font-size:19px;color:var(--gold)}
-@media (prefers-reduced-motion: reduce){.pst-hero img.pst-art{animation:none}}
 /* ===== GOD OVER EVERYTHING landing (supplied package css/devotional.css,
    folded into pastor.js 2026-11-24; .goe-page namespaced. Dropped: the
    package's header/nav/footer/account rules — the shell owns the chrome.
@@ -228,10 +226,11 @@ export async function render(root) {
   const view = document.createElement('div');
   view.innerHTML = `
     <section class="pst-hero reveal">
-      <img class="pst-art" src="https://storage.googleapis.com/faith-films/assets/img/home/pastor.webp" alt="Pastor Jeremy Mills preaching — microphone in hand, arm raised, wearing a black “It Is FINISHED” 16:3 Faith shirt" onerror="this.remove()">
-      <span class="pst-tint"></span><span class="pst-shade"></span>
-      <span class="pst-eyebrow">✦ THE PASTOR</span>
+      <div class="pst-portrait">
+        <img class="pst-art" src="https://storage.googleapis.com/faith-films/assets/img/home/pastor.webp" alt="Pastor Jeremy Mills preaching — microphone in hand, arm raised, wearing a black “It Is FINISHED” 16:3 Faith shirt" width="650" height="975" fetchpriority="high" decoding="async">
+      </div>
       <div class="pst-body">
+        <span class="pst-eyebrow">✦ THE PASTOR</span>
         <h2 class="pst-name">Pastor Jeremy <span class="g">“Chico” Mills</span></h2>
         <p class="pst-role">Founder &amp; Pastor · 16:3 Faith · U.S. Air Force Veteran</p>
         <p class="pst-verse">“${VERSE}” <b>— Proverbs 16:3</b></p>
