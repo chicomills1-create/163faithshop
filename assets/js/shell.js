@@ -3246,7 +3246,7 @@ const Auth = {
   takeReturn() {
     let path = null;
     try { path = sessionStorage.getItem(this.returnKey); sessionStorage.removeItem(this.returnKey); } catch { /* noop */ }
-    if (!path || !/^\/(home|watch|listen|read|pray|community|give|shop|people|pastor|settings|privacy|moderation)(\/|$)/.test(path)) path = '/home';
+    if (!path || !/^\/(home|ministry|films|watch|records|listen|read|devotionals|pray|community|give|shop|people|pastor|settings|privacy|moderation)(\/|$)/.test(path)) path = '/home';
     return `#${path}`;
   },
 
