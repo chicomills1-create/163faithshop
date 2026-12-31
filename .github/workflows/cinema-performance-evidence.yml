@@ -1,0 +1,108 @@
+name: Cinematic performance review evidence and feature audit
+on:
+  pull_request:
+    paths:
+      - .github/workflows/cinema-performance-evidence.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        label: [faith, kairo]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.label }}-silent-master-candidates
+          run-id: 53027774504
+          github-token: ${{ github.token }}
+          path: candidates
+      - name: Ensure media tools
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
+      - name: Extract twelve-frame evidence from exact verified masters
+        env:
+          LABEL: ${{ matrix.label }}
+        run: |
+          set -euo pipefail
+          command -v ffmpeg
+          command -v ffprobe
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess, os
+          root=pathlib.Path('candidates')
+          out=pathlib.Path('review-evidence')
+          out.mkdir()
+          report=json.loads((root/'report.json').read_text())
+          assert report['label']==os.environ['LABEL']
+          assert report['total']==report['passed']==(20 if report['label']=='faith' else 29)
+          entries=[]
+          for item in report['results']:
+              src=root/(item['slug']+'.mp4')
+              assert item['pass'] and not item['published']
+              with src.open('rb') as f:
+                  assert hashlib.file_digest(f,'sha256').hexdigest()==item['outputSHA256']
+              duration=float(item['duration'])
+              interval=duration/12
+              dest=out/(item['slug']+'.jpg')
+              vf=f'fps=1/{interval},scale=320:180:force_original_aspect_ratio=decrease,pad=320:180:(ow-iw)/2:(oh-ih)/2,tile=4x3'
+              subprocess.run(['ffmpeg','-v','error','-y','-i',str(src),'-vf',vf,'-frames:v','1','-q:v','3',str(dest)],check=True,timeout=120)
+              assert dest.stat().st_size>1000
+              entries.append({'slug':item['slug'],'source':item['source'],'duration':duration,'sheet':dest.name,'sourceVideoHash':item['videoStreamHash'],'artisticReview':'pending-human-or-visual-inspection'})
+          (out/'review-index.json').write_text(json.dumps(entries,indent=2)+'\n')
+          PY
+      - name: Audit Muddy Boots feature separately from its 20-second loop
+        if: matrix.label == 'kairo'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          out=pathlib.Path('review-evidence')
+          url='https://storage.googleapis.com/kairo-films/muddy-boots-still-got-dirt-full-film.mp4'
+          src=pathlib.Path('feature-original.mp4')
+          dst=pathlib.Path('feature-candidate/muddy-boots-feature.mp4')
+          dst.parent.mkdir()
+          def run(args, timeout=240):
+              return subprocess.run(args,check=True,capture_output=True,text=True,timeout=timeout).stdout
+          def probe(p):
+              return json.loads(run(['ffprobe','-v','error','-show_entries','stream=codec_type,codec_name,width,height:format=duration','-of','json',str(p)]))
+          def vhash(p):
+              return run(['ffmpeg','-v','error','-i',str(p),'-map','0:v:0','-c','copy','-f','hash','-hash','sha256','-']).strip()
+          run(['curl','--fail','--location','--silent','--show-error','--retry','2','--max-time','200','--output',str(src),url])
+          before=probe(src)
+          run(['ffmpeg','-v','error','-y','-i',str(src),'-map','0:v:0','-c:v','copy','-an','-movflags','+faststart',str(dst)])
+          after=probe(dst)
+          assert len(after['streams'])==1 and after['streams'][0]['codec_type']=='video'
+          assert next(s for s in before['streams'] if s['codec_type']=='video')==after['streams'][0]
+          assert abs(float(before['format']['duration'])-float(after['format']['duration']))<0.25
+          assert vhash(src)==vhash(dst)
+          with dst.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          receipt={'source':url,'sourceHasAudio':any(s['codec_type']=='audio' for s in before['streams']),'duration':float(after['format']['duration']),'videoStreamHash':vhash(dst),'outputSHA256':digest,'published':False,'scope':'additional feature override, not an additional eligible artist; no artistic certification'}
+          (out/'muddy-boots-feature-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.label }}-cinematic-review-evidence
+          path: review-evidence/
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: matrix.label == 'kairo' && success()
+        with:
+          name: kairo-muddy-boots-feature-silent-candidate
+          path: feature-candidate/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
