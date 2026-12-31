@@ -2572,7 +2572,7 @@ window.FaithMotion = {
     <section id="fg-panel" data-fg-panel hidden aria-label="FaithGuide — the house AI host">
       <h3>Faith<span>Guide</span></h3><p class="fg-sub">The house AI host · Powered by AI</p>
       <p>Welcome home. I keep the doors of this house —<b> Watch, Listen, Read, Pray, Community, Give, Shop</b> — and I can tell you how each room works. I'm a program, labeled as one; I never pretend to be a person.</p>
-      <div class="fg-doors">${HUB_ORDER.map((h) => `<button type="button" data-fg-door="${h}">${h[0].toUpperCase() + h.slice(1)}</button>`).join('')}</div>
+      <div class="fg-doors">${HUB_ORDER.map((h) => `<button type="button" data-fg-door="${h === 'pray' ? 'devotionals' : h}">${h === 'pray' ? 'Daily Devotional' : h === 'read' ? 'Bible' : h[0].toUpperCase() + h.slice(1)}</button>`).join('')}</div>
       <p class="fg-q">Is membership free?</p>
       <p>Yes. Joining the house is free — the Join button at the top opens your account. Ministry here is never paywalled.</p>
       <p class="fg-q">What is 16:3?</p>
@@ -2811,7 +2811,7 @@ window.FaithMotion = {
 
 function setActiveNav(name) {
   document.querySelectorAll('[data-nav]').forEach((a) => {
-    a.classList.toggle('on', a.dataset.nav === name);
+    a.classList.toggle('on', a.dataset.nav === (name === 'read' && /^#\/read\/(devotional|word)/.test(location.hash) ? 'devotionals' : name));
   });
 }
 
@@ -2854,6 +2854,7 @@ const Prefetch = {
     return !!(conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g'));
   },
   warm(name) {
+    if (name === 'devotionals') name = 'read';
     if (name === 'listen') name = 'records';
     if (!name || loaded.has(name) || this.warming.has(name)) return;
     this.warming.add(name);
@@ -3798,12 +3799,37 @@ async function faLoad() {
 }
 const FA_PASTORAL = 'That is beyond what an answer bar should carry. For personalized guidance, please contact our pastoral team — a person, not a program, will walk with you.';
 const FA_CRISIS = 'Please reach a person right now: call or text<b> 988</b> — the Suicide and Crisis Lifeline (US), free, 24/7. And let our pastoral team stand with you too: for personalized guidance, please contact our pastoral team.';
+
+async function faScripture(low) {
+  if (!/\d+\s*:\s*\d+/.test(low)) return null;
+  try {
+    const response = await fetch('assets/data/read/books.json');
+    if (!response.ok) return null;
+    const {books} = await response.json();
+    for (const b of [...books].sort((a,b)=>b.name.length-a.name.length)) {
+      const book = b.name.toLowerCase();
+      const re = new RegExp('(?:^|[^a-z0-9])'+(book==='psalms'?'psalms?':book)+'\\s+(\\d+)\\s*:\\s*(\\d+)(?:\\s*[-–]\\s*(\\d+))?');
+      const m = low.match(re); if (!m) continue;
+      const chapter=Number(m[1]), first=Number(m[2]), last=Math.min(Number(m[3]||m[2]),first+11);
+      if(chapter<1 || chapter>b.chapters || first<1 || last<first) return null;
+      let d=null;
+      for(const url of ['https://faith-hub-api-railway-production.up.railway.app/api/bible/KJV/'+b.nr+'/'+chapter,'assets/data/read/chapters/kjv-'+b.nr+'-'+chapter+'.json']) {
+        try { const r=await fetch(url); if(r.ok){d=await r.json();if(d.verses?.length)break;} } catch {}
+      }
+      const verses=(d?.verses||[]).filter(v=>v.verse>=first&&v.verse<=last&&typeof v.text==='string');
+      if(!verses.length)return null;
+      return {name:b.name+' '+chapter+':'+first+(last>first?'-'+last:''),verses};
+    }
+  } catch {}
+  return null;
+}
+
 async function faithAnswer(raw) {
   const panel = $('fa-panel');
   if (!panel) return;
-  const show = (html, hub) => {
+  const show = (html, hub, label) => {
     panel.hidden = false;
-    panel.innerHTML = `<div class="fa-a">${html}</div>` + (hub ? `<button type="button" class="fa-go" data-fago="${hub}">OPEN ${hub.toUpperCase()} ↗</button>` : '') + '<p class="fa-note">Powered by AI — answers only from 16:3 Faith\u2019s own carried data; nothing is invented, and it never speaks for the pastor or any member.</p>';
+    panel.innerHTML = `<div class="fa-a">${html}</div>` + (hub ? `<button type="button" class="fa-go" data-fago="${hub}">${faEsc(label || 'Open ' + hub)} ↗</button>` : '') + '<p class="fa-note">Scripture and ministry guide — answers use published site content and the KJV Bible; this is not pastoral counseling.</p>';
     panel.querySelector('[data-fago]')?.addEventListener('click', () => { if (location.hash !== '#/' + hub) location.hash = '#/' + hub; });
   };
   const q = String(raw || '').trim();
@@ -3813,7 +3839,7 @@ async function faithAnswer(raw) {
   /* Guardrail routes first — before any data answer. */
   if (/(suicide|kill myself|self[-\s]?harm|hurt myself|end my life|want to die)/.test(low)) return show(FA_CRISIS);
   if (/(pastoral|talk to (a |the )?pastor|speak to (a |the )?pastor|counsel|crisis|depress|anxiet|grief|addict|abuse)/.test(low)) return show(FA_PASTORAL);
-  if (/(doctrine|denomination|calvinis|arminian|once saved|speaking in tongues|predestination|the rapture|end times prophecy)/.test(low)) return show(FA_PASTORAL + ' The Read hub carries the Word itself, word for word.', 'read');
+  if (/(doctrine|denomination|calvinis|arminian|once saved|speaking in tongues|predestination|the rapture|end times prophecy)/.test(low)) return show(FA_PASTORAL + ' The Bible Room carries the KJV Scripture.', 'read');
   /* House identity (amp-up P1-AI-2 cure, 2026-11-22) — composed ONLY from
      the house's own published words: the meta description ("the futuristic
      hip-hop church… Commit thy works unto the LORD. — Proverbs 16:3", the
@@ -3822,9 +3848,25 @@ async function faithAnswer(raw) {
      USAF veteran), and the index honesty list ("Membership is free.").
      Nothing aspirational, nothing invented. */
   if (/(what is|what's|who are you|who is|tell me about|about)\s+(16:3|163|this (church|house|site|ministry)|the house|your church)|^(16:3|163)( faith)?[?.!]?$|about 16:3/.test(low)) {
-    return show('<b>16:3 Faith is the futuristic hip-hop church</b> — “Commit thy works unto the LORD” (Proverbs 16:3). One faith. Many voices. A place to belong. The house has six hubs:<b> Watch · Read · Pray · Community · Give · Shop</b> — and one label,<b> 16:3 Faith Records</b>, whose own signed artists are the music of this house. It is pastored by its founder,<b> Pastor Jeremy “Chico” Mills</b>, a USAF veteran. Membership is free.', 'community');
+    return show('<b>16:3 Faith is the futuristic hip-hop church</b> — “Commit thy works unto the LORD” (Proverbs 16:3). One faith. Many voices. A place to belong. The house has six hubs:<b> Films · Bible · Daily Devotional · Community · Give · Shop</b> — and one label,<b> 16:3 Faith Records</b>, whose own signed artists are the music of this house. It is pastored by its founder,<b> Pastor Jeremy “Chico” Mills</b>, a USAF veteran. Membership is free.', 'community');
   }
   const d = await faLoad();
+  if (/today'?s word|verse of the day|daily word|devotional/.test(low)) {
+    const t = new Date();
+    const iso = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+    const e = (d.devo?.entries || []).filter(x=>x.date<=iso).sort((a,b)=>b.date.localeCompare(a.date))[0];
+    if (e) return show(`<b>${e.date===iso?'Today’s devotional':'Latest published devotional'} — ${faEsc(e.title)}</b> (${faEsc(e.date)} · ${faEsc(e.reference)})<br>${faEsc(e.body?.[0] || e.verse)}`, 'read/devotionals', 'Read devotional');
+    return show('No published devotional is available yet.', 'read/devotionals', 'Daily Devotional');
+  }
+  /* A reference lookup quotes actual numbered KJV verses, not devotional paraphrases. */
+  const ref = await faScripture(low);
+  if (ref) {
+    const reflection = (d.devo?.entries || []).find(e => e.date <= new Date().toISOString().slice(0,10) && e.reference?.toLowerCase() === ref.name.toLowerCase());
+    let html = `<b>${faEsc(ref.name)} · King James Version</b><br>${ref.verses.map(v=>`<span>${v.verse}. ${faEsc(v.text)}</span>`).join('<br>')}`;
+    if (reflection && /meaning|mean|explain|understand/.test(low)) html += `<p><b>From the published devotional “${faEsc(reflection.title)}”:</b> ${faEsc(reflection.body?.[0] || '')}</p>`;
+    return show(html, 'read/passage/'+encodeURIComponent(ref.name), 'Read in Bible');
+  }
+  if (/\b(?:[1-3]\s*)?[a-z]+\s+\d+:\d+/.test(low)) return show('I could not verify that verse right now. Open the Bible and search for the reference.', 'read', 'Open Bible');
   /* Counters live-first — the same one-source rule as Home's strip:
      the baked meta snapshot (livePulse20261119: 84 requests / 21 lifted)
      stood still while the live pulse moved (89 / 28 on 2026-12-22), so
@@ -3840,19 +3882,7 @@ async function faithAnswer(raw) {
       }
     }
   } catch { /* live pulse unreachable — the baked snapshot stands */ }
-  /* Today's Word — the day's devotional; the verse is quoted only from
-     the carried KJV data, never generated. */
-  if (/today'?s word|verse of the day|daily word|devotional/.test(low)) {
-    const t = new Date();
-    const iso = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
-    const e = d.devo?.entries?.find((x) => x.date === iso);
-    if (e) return show(`<b>Today's Word — ${faEsc(e.title)}</b> (${faEsc(e.reference)}, KJV)<br>“${faEsc(e.verse)}”`, 'read');
-    return show('There is no devotional entry in the carried data for today — and nothing is fabricated in its place. The Read hub carries the full KJV text.', 'read');
-  }
-  /* A named verse reference answers only when a carried devotional
-     quotes it — otherwise the bar points at the full text. */
-  const refHit = d.devo?.entries?.find((e) => e.reference && low.includes(e.reference.toLowerCase()));
-  if (refHit) return show(`<b>${faEsc(refHit.reference)}</b> (KJV), carried in the devotional “${faEsc(refHit.title)}”:<br>“${faEsc(refHit.verse)}”`, 'read');
+
   /* Counts — the production counters, named as such. */
   if (/how many members|member count/.test(low) && counters.members) return show(`The family stands at<b> ${counters.members} members</b> (production counters).`, 'community');
   if (/testimon/.test(low) && counters.testimoniesCounter) return show(`The house counters carry<b> ${counters.testimoniesCounter} testimonies</b>; the Label's tape lists the testimonies the wall itself serves.`, 'community');
@@ -3872,7 +3902,7 @@ async function faithAnswer(raw) {
   if (/film|movie|watch/.test(low)) return show(`The Films hub carries<b> ${titles.length} films — every one made by this house</b>. Ask me about one by name.`, 'films');
   if (/give|donat|offering|tithe/.test(low)) return show('The Give hub carries the house\'s giving doors — every option, and the honesty line, stated there plainly.', 'give');
   if (/shop|store|buy|merch|shirt|hoodie/.test(low)) return show('The Shop hub carries the house\'s real products — every piece a real, fulfillable product.', 'shop');
-  return show('Faith Answers speaks only from this house\'s own shelves — the Films catalog, the day\'s Word, and the family\'s counters — and that isn\'t on them. Try a film by name, "today\'s word", or the Community.');
+  return show('Ask Faith can look up a Bible verse (try John 3:16), show the daily devotional, and help you find ministry resources. I cannot answer that question reliably.');
 }
 $('fa-form')?.addEventListener('submit', (e) => { e.preventDefault(); faithAnswer($('fa-input')?.value); });
 

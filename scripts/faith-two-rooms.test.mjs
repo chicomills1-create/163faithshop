@@ -23,7 +23,11 @@ assert.match(read,/id="fread-scroll-verses"/,"Canonical Bible verses container p
 assert.match(read,/api\/bible\/KJV/,"Canonical KJV API retained");
 assert.doesNotMatch(read.slice(read.indexOf("function faceHTML()"),read.indexOf("function mount(" ,read.indexOf("function faceHTML()")+20) >= 0 ? read.indexOf("function mount(" ,read.indexOf("function faceHTML()")+20) : read.indexOf("/* ---- Books door")),/fread-book-3d/,"3D hero removed from active Bible markup");
 assert.match(home,/name: 'BIBLE ROOM'/,"Ministry names Bible room clearly");
-assert.match(home,/name: 'PRAYER ROOM'/,"Ministry names prayer room clearly");
+assert.match(home,/name: 'DAILY DEVOTIONAL'/,"Daily Devotional replaces the Prayer Room door");
+assert.match(read,/\/api\/alex\/bible\/audio/, 'Bible uses existing Faith voice endpoint');
+assert.match(read,/\/api\/alex\/say/, 'Devotional narration reads actual supplied text');
+assert.match(read,/showDevotionalArchive/, 'Daily devotional can open its archive');
+assert.match(read,/read\/passage\//, 'Devotional Scripture links open Bible');
 const face=read.slice(read.indexOf("function faceHTML()"),read.indexOf("/* ---------------- the reading desk"));
 assert.doesNotMatch(face,/<section class="fread-hero"/,"Reader opens directly without a promotional hero");
 assert.doesNotMatch(face,/<section class="fread-closer"/,"No competing promotional section beneath Scripture");
