@@ -88,6 +88,23 @@ const TILES = [
   { hub: 'people',    name: 'PEOPLE',    label: 'The Hall of Faith — their stories, words & films', film: 'https://storage.googleapis.com/faith-films/assets/video/tile-people-loop.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
   { ask: true,        name: 'ASK FAITH', label: 'Find Scripture, devotionals, and ministry resources', img: 'https://storage.googleapis.com/faith-films/assets/img/people/scene-thaddaeus-question.webp', alt: 'Thaddaeus asks his question at the table and the Lord answers — the upper room by candlelight' },
 ];
+/* MINISTRY DOORS (CONSULT-2, 2026-12-31): the Ministry surface's five
+   primary doors are EXPLICIT — ruled set and order: Bible, Daily
+   Devotional, Community, Hall of Faith, Films. They are no longer
+   derived from TILES: the founder's #38 reframe replaced the front
+   'pray' tile with the Devotional tile, and a derived set would have
+   silently swapped doors on this surface. The Prayer Room is NOT a
+   primary door here (founder ruling via Chat, CONSULT-2 Q1): the
+   prayer wall stays alive at #/pray, reached from Community's own
+   prominent Prayer Room entrances and the shell's legacy links.
+   Door art/films are the estate's own tile assets, unchanged. */
+const MINISTRY_DOORS = [
+  { goto: 'read',             name: 'BIBLE',           label: 'Read and search the King James Bible', film: 'https://storage.googleapis.com/faith-films/assets/video/loop-read.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-read.webp',     alt: 'A young woman with long braids reading an open book in warm window light' },
+  { goto: 'read/devotionals', name: 'DAILY DEVOTIONAL', label: 'Read or listen to a new reflection each day', film: 'https://storage.googleapis.com/faith-films/assets/video/tile-pray-loop.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-pray.webp',      alt: 'A young man in a black hoodie praying by a window, hands open in golden light' },
+  { goto: 'community',        name: 'COMMUNITY',       label: 'Feed, testimonies & members',  film: 'https://storage.googleapis.com/faith-films/assets/video/loop-community.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/home/tile-community.webp', alt: 'Friends laughing together around a shared table of food' },
+  { goto: 'people',           name: 'HALL OF FAITH',   label: 'The Hall of Faith — their stories, words & films', film: 'https://storage.googleapis.com/faith-films/assets/video/tile-people-loop.mp4', img: 'https://storage.googleapis.com/faith-films/assets/img/people/tree-of-life.webp', alt: 'The Tree of Life — a great golden tree with a river of light winding from its roots' },
+  { goto: 'films',            name: 'FILMS',           label: 'Every film here was made by this house', film: 'https://storage.googleapis.com/faith-films/assets/video/loop-films.mp4', poster: 'https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp', img: 'https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp', alt: 'Jesus praying in Gethsemane at night — a 16:3 Faith film' },
+];
 /* Counters — ONE SOURCE for every surface in the house (SPEC §2 D4): the
    live pulse, GET /api/community/pulse on the production API (members /
    testimonies / prayerRequests / prayersLifted), with the baked fallback
@@ -213,6 +230,7 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
 .hw-title{margin-top:8px}
 .hw-quote{border-left:2px solid var(--gold);padding:6px 0 6px 16px;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.6;margin-top:14px}
 .hw-note{color:var(--mute);line-height:1.6;font-size:15px}
+.hw-intro{color:var(--bone);font-size:16px;line-height:1.65;margin-top:14px}
 .hw-btn{margin-top:18px;background:transparent;border:1px solid var(--gold);color:var(--gold-hi);border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer}
 .hw-btn:hover{background:rgba(212,175,55,.08)}
 .counters-note{color:var(--mute);font-size:12.5px;line-height:1.5;margin-top:10px}
@@ -369,6 +387,8 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
 .heritage-brand-logo{display:block;max-width:min(30%,112px);max-height:112px;object-fit:contain;filter:drop-shadow(0 4px 22px rgba(212,175,55,.32))}\n.heritage-mark{font-family:var(--serif);font-size:clamp(18px,3vw,31px);letter-spacing:.14em;font-weight:bold;color:var(--gold-hi)}
 .heritage-end strong{font-family:var(--serif);font-size:clamp(24px,4.5vw,48px);line-height:1.04;font-weight:700}
 .heritage-end small{color:var(--gold-hi);font-size:clamp(13px,2vw,19px)}
+.heritage-end-eyebrow{font-size:clamp(11px,1.6vw,14px);letter-spacing:.28em;font-weight:600;color:var(--gold-hi)}
+.heritage-end-action{border:1px solid #d4af3780;border-radius:999px;padding:8px 18px;font-size:clamp(13px,1.8vw,16px);color:var(--gold-hi);background:#090704b8}
 .heritage-pause{position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border:1px solid #d4af3780;background:#090704b8;color:#fff;border-radius:50%;font-size:17px;display:grid;place-items:center;cursor:pointer}
 .heritage-door[data-paused="true"] *{animation-play-state:paused!important}
 .heritage-door[data-phase=brand] .heritage-scene{opacity:0}\n.heritage-door[data-phase=brand] .heritage-end{opacity:1;transition-delay:.7s}\n@keyframes heritage-scene{0%,75%{opacity:1}78.125%,96.875%{opacity:0}100%{opacity:1}}
@@ -377,13 +397,32 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
 @keyframes heritage-shot{0%{opacity:0}3%,18.5%{opacity:1}21.875%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.heritage-door *{animation:none!important}.heritage-scene{opacity:1}.heritage-end,.heritage-cover[data-extra],.heritage-pause{display:none}}
 .ministry-heading{margin:8px 0 22px}.ministry-heading h1{font-family:var(--serif);font-size:clamp(32px,6vw,54px);line-height:1.1;margin:14px 0 8px}.ministry-heading p{color:var(--mute);font-size:16px;line-height:1.6}
+.ministry-dir{display:grid;gap:10px;margin-top:26px}
+.ministry-dir a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border:1px solid rgba(212,175,55,.28);border-radius:14px;color:var(--bone);text-decoration:none;font-family:var(--serif);font-size:17px;letter-spacing:.04em;background:rgba(212,175,55,.04)}
+.ministry-dir a:hover{box-shadow:0 0 22px rgba(212,175,55,.22)}
+.ministry-dir a span:last-child{color:var(--gold-hi)}
 </style>`;
 
 function hwFallback(body) {
   body.innerHTML = `
-    <p class="hw-note">Today's word lives in the Read hub — one tap away.</p>
-    <button class="hw-btn" type="button" data-hw-open>Open the Read hub →</button>`;
-  body.querySelector('[data-hw-open]').addEventListener('click', () => { location.hash = '#/read'; });
+    <p class="hw-note">Today's devotional lives in the Devotional Room — one tap away.</p>
+    <button class="hw-btn" type="button" data-hw-open>Open today's devotional →</button>`;
+  body.querySelector('[data-hw-open]').addEventListener('click', () => { location.hash = '#/read/devotionals'; });
+}
+
+/* CONSULT-2 (Q2): Today's Word is the daily invitation INTO the
+   devotional room. The short introduction is the entry's own first
+   sentence — the same entry, the same devotionals.json source and
+   the same latest-published selection the Devotional Room itself
+   renders (read.js showDevotionals / publishedDev). Nothing is
+   written for this block; the text is the devotional's own. */
+function hwIntro(e) {
+  const p = Array.isArray(e?.body) ? String(e.body[0] || '').trim() : '';
+  if (!p) return '';
+  const m = p.match(/^.*?[.!?](?=\s|$)/);
+  let s = (m ? m[0] : p).trim();
+  if (s.length > 200) { s = s.slice(0, 200).replace(/\s+\S*$/, '') + '…'; }
+  return s;
 }
 
 /* Fill the Today's Word section from the shared devotional data (the same
@@ -401,13 +440,15 @@ async function fillTodaysWord(body) {
     if (!body.isConnected) return; // visitor already moved on — nothing to fill
     if (!e) { hwFallback(body); return; }
     const dstr = new Date(e.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    const intro = hwIntro(e);
     body.innerHTML = `
       <p class="hw-meta">${esc(dstr.toUpperCase())}</p>
       <h2 class="hw-title" data-testid="home-word-title">${esc(e.title.toUpperCase())}</h2>
       <p class="hw-meta" style="margin-top:6px">${esc(e.reference)}</p>
       <div class="hw-quote" data-testid="home-word-verse">“${esc(e.verse)}”</div>
-      <button class="hw-btn" type="button" data-hw-open>Read today's word in the Read hub →</button>`;
-    body.querySelector('[data-hw-open]').addEventListener('click', () => { location.hash = '#/read/word'; });
+      ${intro ? `<p class="hw-intro">${esc(intro)}</p>` : ''}
+      <button class="hw-btn" type="button" data-hw-open>Read Today's Devotional →</button>`;
+    body.querySelector('[data-hw-open]').addEventListener('click', () => { location.hash = '#/read/devotionals'; });
   } catch {
     if (body.isConnected) hwFallback(body);
   }
@@ -602,23 +643,33 @@ function seasonalChristmasCard() {
 }
 
 
-/* The two matched home entrances. The ministry route renders the original
-   grid, Today's Word, showcase, counters and pastor below its own heading.
-   No held destination is reopened and no player DOM is recreated here. */
+/* The two matched home entrances (RULINGS-ALIGNMENT PASS 2026-12-31,
+   stamp 2026-12-31-align): the Chat-reviewed design from the two-doors
+   packet (CONSULT-RESULT.md governs) on top of the parallel build's
+   structural core. The Records card keeps its photographic hero and
+   the live "New:" line; the Ministry card carries the bespoke prayer
+   still (bucket-freighted, MD5-verified) and the invitation line;
+   both end cards carry the ruled words over an eight-second hold.
+   The OpenArt CDN film URLs the parallel build wired are REMOVED —
+   never ordered; the film slots stand empty under Cinema discipline
+   (the poster carries; a film drops in by data when the Cinema line
+   delivers via bucket freight). Below the pair: the Christmas card
+   while its season stands, then Meet the Pastor on the front
+   (Chat Q4). The ministry route renders the doors-only surface —
+   Today's Word, the house counters, the five doors, the secondary
+   directory. No held destination is reopened and no player DOM is
+   recreated here. */
 const FAITH_ART = 'https://storage.googleapis.com/faith-films/assets/img/home/';
-// Original four-artist homepage artwork stays in the poster fallback.
-const FAITH_RECORDS_CINEMA = 'https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e42596b576d4212128893d6b54a4ebe3-7e6c9065-a7b4-43ca-b26c-60ceaa177270_c2pa_1798693973771_db8e1db5.mp4';
-const FAITH_MINISTRY_CINEMA = 'https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/60543a79ff1fa5e22b9f1251e337c265-42a9151f-18af-4daa-9c74-9abcbac8a1b9_c2pa_1798694033056_4467d9cd.mp4';
-function heritageDoor({title, subtitle, href, poster, four=false, images=[], film=null, logo=null}) {
+function heritageDoor({title, subtitle, href, poster, four=false, images=[], film=null, logo=null, srcset=null, endEyebrow=null, endTitle=null, endLine=null, endSub=null, endAction=null}) {
   return `<article class="heritage-door" data-four="${four}" data-paused="false" data-phase="scene">
     <a class="heritage-link" href="${esc(href)}" aria-label="${esc(title + ' — ' + subtitle)}">
       <span class="heritage-scene" aria-hidden="true">
-        ${four ? `<img class="heritage-cover" src="${FAITH_ART}hero-label-phone.webp" srcset="${FAITH_ART}hero-label-phone-1170.webp 1170w, ${FAITH_ART}hero-label-phone.webp 1560w, ${FAITH_ART}hero-label-wide.webp 2560w" sizes="100vw" alt="" fetchpriority="high">` : `<img class="heritage-cover" src="${esc(poster)}" alt="" decoding="async">`}
+        ${four ? `<img class="heritage-cover" src="${FAITH_ART}hero-label-phone.webp" srcset="${FAITH_ART}hero-label-phone-1170.webp 1170w, ${FAITH_ART}hero-label-phone.webp 1560w, ${FAITH_ART}hero-label-wide.webp 2560w" sizes="100vw" alt="" fetchpriority="high">` : `<img class="heritage-cover" src="${esc(poster)}"${srcset ? ` srcset="${esc(srcset)}" sizes="100vw"` : ''} alt="" decoding="async">`}
         ${images.map((src,i)=>`<img class="heritage-cover" data-extra src="${esc(src)}" alt="" decoding="async" style="animation-delay:${(i+1)*6}s">`).join('')}
         ${film ? `<video class="heritage-video" src="${esc(film)}" poster="${esc(poster || FAITH_ART+'hero-label-phone.webp')}" muted playsinline preload="metadata" aria-hidden="true"></video>` : ''}
         <span class="heritage-shade"></span><span class="heritage-caption"><span><strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span><span class="heritage-arrow">→</span></span>
       </span>
-      <span class="heritage-end" aria-hidden="true">${logo ? `<img class="heritage-brand-logo" src="${esc(logo)}" alt="" aria-hidden="true">` : `<span class="heritage-mark" aria-label="16:3 Faith"><span>16:3</span> <b>FAITH</b></span>`}<strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span>
+      <span class="heritage-end" aria-hidden="true">${logo ? `<img class="heritage-brand-logo" src="${esc(logo)}" alt="" aria-hidden="true">` : `<span class="heritage-mark" aria-label="16:3 Faith"><span>16:3</span> <b>FAITH</b></span>`}${endEyebrow ? `<span class="heritage-end-eyebrow">${esc(endEyebrow)}</span>` : ''}<strong>${esc(endTitle || title)}</strong><small>${esc(endLine || subtitle)}</small>${endSub ? `<small>${esc(endSub)}</small>` : ''}${endAction ? `<span class="heritage-end-action">${esc(endAction)}</span>` : ''}</span>
     </a>
     <button type="button" class="heritage-pause" aria-pressed="false" aria-label="Pause ${esc(title)} cinematic">Ⅱ</button>
   </article>`;
@@ -626,9 +677,26 @@ function heritageDoor({title, subtitle, href, poster, four=false, images=[], fil
 function renderTwoDoors(root) {
   root.innerHTML = `${HW_STYLE}<div class="hm-atmo" aria-hidden="true"></div>
     <div class="heritage-pair">
-      ${heritageDoor({title:'16:3 Faith Records', subtitle:'Enter the label', href:'#/records', four:true, film:FAITH_RECORDS_CINEMA, logo:'https://storage.googleapis.com/faith-films/assets/img/label/label-seal.webp'})}
-      ${heritageDoor({title:'16:3 Faith Ministry', subtitle:'Walk in faith. Find your community.', href:'#/ministry',poster:FAITH_ART+'tile-pray.webp',film:FAITH_MINISTRY_CINEMA,images:[FAITH_ART+'tile-read.webp',FAITH_ART+'tile-community.webp','https://storage.googleapis.com/faith-films/assets/video/loop-films-poster.webp']})}
-    </div>`;
+      ${heritageDoor({title:'16:3 FAITH RECORDS', subtitle:'New: Every Instrument in the House', href:'#/records', four:true, logo:'https://storage.googleapis.com/faith-films/assets/img/label/label-seal.webp', endEyebrow:'16:3 FAITH PRESENTS', endTitle:'16:3 FAITH RECORDS', endLine:'The Sound of Faith Starts Here.', endAction:'Explore Music →'})}
+      ${heritageDoor({title:'THE MINISTRY', subtitle:'Come as you are. We saved you a seat.', href:'#/ministry', poster:FAITH_ART+'hero-ministry.webp', srcset:FAITH_ART+'hero-ministry-1170.webp 1170w, '+FAITH_ART+'hero-ministry.webp 1560w, '+FAITH_ART+'hero-ministry-wide.webp 2048w', endTitle:'THE MINISTRY', endLine:'We Leave the 99 for the 1.', endSub:'You Could Be the One.', endAction:'Enter the Ministry →'})}
+    </div>
+${seasonalChristmasCard()}
+
+    <section class="pastor reveal" id="meet-the-pastor">
+      <div class="pastor-photo">
+        <span class="mono">JM</span>
+        <img src="https://storage.googleapis.com/faith-films/assets/img/home/pastor.webp" alt="Pastor Jeremy Mills preaching — microphone in hand, arm raised, wearing a black “It Is FINISHED” 16:3 Faith shirt" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="pastor-body" data-hubfilm>
+        ${(window.FaithFilm && window.FaithFilm.reduced) ? '' : '<video class="pastor-bg" muted loop playsinline autoplay preload="metadata" poster="https://storage.googleapis.com/faith-films/assets/video/concert-crowd-poster.webp" aria-hidden="true"><source src="https://storage.googleapis.com/faith-films/assets/video/concert-crowd.mp4" type="video/mp4"></video><span class="pastor-wash" aria-hidden="true"></span>'}
+        <p class="kicker">Meet the Pastor</p>
+        <h2>Pastor Jeremy <span class="g">“Chico” Mills</span></h2>
+        <p><b>Founder &amp; Pastor of 16:3 Faith</b> — and a USAF veteran who believes the church should sound like the future and feel like family. No suit, no tie, no distance: just the Word, the music, and a house where everybody can walk in as they are.</p>
+        <p>Every hub in this house carries his conviction from Proverbs 16:3 — commit the work, and let God establish it.</p>
+        <p class="pastor-sign">— Pastor Jeremy</p>
+        <p style="margin-top:16px"><a class="btn-gold" href="#/pastor" style="display:inline-block;text-decoration:none">Discover more about Pastor Jeremy →</a></p>
+      </div>
+    </section>`;
   const cleanups = [];
   root.querySelectorAll('.heritage-door').forEach(card => {
     const button = card.querySelector('.heritage-pause');
@@ -661,7 +729,7 @@ function renderTwoDoors(root) {
       timer = setTimeout(() => {
         timer = null;
         phase = phase === 'scene' ? 'brand' : 'scene';
-        remaining = phase === 'scene' ? 25000 : 6000;
+        remaining = phase === 'scene' ? 25000 : 8000;
         card.dataset.phase = phase;
         sync();
       }, Math.max(1, remaining));
@@ -711,29 +779,16 @@ function renderTwoDoors(root) {
 
 export function render(root, { navigate }) {
   if (root.__heritageCinemaCleanup) { root.__heritageCinemaCleanup(); root.__heritageCinemaCleanup = null; }
-  if (root.dataset.hub !== 'ministry') { renderTwoDoors(root); return; }
+  if (root.dataset.hub !== 'ministry') { renderTwoDoors(root); if (window.FaithFilm) window.FaithFilm.wire(root); armReveals(root); return; }
   root.innerHTML = `
     ${HW_STYLE}
     <div class="hm-atmo" aria-hidden="true"></div>
     <div class="${REDUCED ? '' : 'motion'}">
     <header class="ministry-heading">
       <a class="btn-gold" href="#/home" style="display:inline-block;text-decoration:none">← Home</a>
-      <h1>16:3 Faith <span class="g">Ministry</span></h1>
-      <p>Films, Scripture, prayer and community. A house where everybody can walk in as they are.</p>
+      <h1>The <span class="g">Ministry</span></h1>
+      <p>Bible · Daily Devotional · Community · The Hall of Faith · Films — every ministry door of this house, in one place.</p>
     </header>
-
-    <div class="kf-grid">
-      ${TILES.map((t) => `
-        <button class="kf-door" type="button" ${t.ask ? 'data-ask' : `data-hub="${t.hub}"`}${t.film ? ' data-hubfilm' : ''} aria-label="${esc(t.name)} — ${esc(t.label)}">
-          <img class="kf-door-img" src="${esc(t.img)}" alt="${esc(t.alt)}" loading="lazy">
-          ${t.film && !REDUCED ? `<video class="kf-door-vid" muted loop playsinline preload="none" poster="${esc(t.poster || t.img)}" aria-hidden="true"><source src="${t.film}" type="video/mp4"></video>` : ''}
-          <span class="glow-sweep" aria-hidden="true"></span>
-          <span class="kf-door-shade"></span>
-          <span class="kf-door-name"><h3><span class="kf-door-mark" aria-hidden="true">✦</span>${t.name}</h3></span>
-        </button>`).join('')}
-    </div>
-
-${seasonalChristmasCard()}
 
 <section class="hw-card reveal" id="todays-word" data-testid="home-todays-word">
       <img class="hw-art" src="https://storage.googleapis.com/faith-films/assets/img/home/word-card.webp" alt="" aria-hidden="true" loading="lazy">
@@ -743,31 +798,35 @@ ${seasonalChristmasCard()}
       </div>
     </section>
 
-
-    <section class="showcase reveal" data-showcase hidden></section>
-
     <div class="counters reveal" data-counters>${COUNTER_LABELS.map(([, label]) => `<div class="counter"><b>…</b><span>${label}</span></div>`).join('')}</div>
     <p class="counters-note" data-counters-note>Loading the house totals…</p>
 
-    <section class="pastor reveal" id="meet-the-pastor">
-      <div class="pastor-photo">
-        <span class="mono">JM</span>
-        <img src="https://storage.googleapis.com/faith-films/assets/img/home/pastor.webp" alt="Pastor Jeremy Mills preaching — microphone in hand, arm raised, wearing a black “It Is FINISHED” 16:3 Faith shirt" loading="lazy" onerror="this.remove()">
-      </div>
-      <div class="pastor-body" data-hubfilm>
-        ${(window.FaithFilm && window.FaithFilm.reduced) ? '' : '<video class="pastor-bg" muted loop playsinline autoplay preload="metadata" poster="https://storage.googleapis.com/faith-films/assets/video/concert-crowd-poster.webp" aria-hidden="true"><source src="https://storage.googleapis.com/faith-films/assets/video/concert-crowd.mp4" type="video/mp4"></video><span class="pastor-wash" aria-hidden="true"></span>'}
-        <p class="kicker">Meet the Pastor</p>
-        <h2>Pastor Jeremy <span class="g">“Chico” Mills</span></h2>
-        <p><b>Founder &amp; Pastor of 16:3 Faith</b> — and a USAF veteran who believes the church should sound like the future and feel like family. No suit, no tie, no distance: just the Word, the music, and a house where everybody can walk in as they are.</p>
-        <p>Every hub in this house carries his conviction from Proverbs 16:3 — commit the work, and let God establish it.</p>
-        <p class="pastor-sign">— Pastor Jeremy</p>
-        <p style="margin-top:16px"><a class="btn-gold" href="#/pastor" style="display:inline-block;text-decoration:none">Discover more about Pastor Jeremy →</a></p>
-      </div>
-    </section>
+    <div class="kf-grid">
+      ${MINISTRY_DOORS.map((t) => `
+        <button class="kf-door" type="button" data-goto="${t.goto}"${t.film ? ' data-hubfilm' : ''} aria-label="${esc(t.name)} — ${esc(t.label)}">
+          <img class="kf-door-img" src="${esc(t.img)}" alt="${esc(t.alt)}" loading="lazy">
+          ${t.film && !REDUCED ? `<video class="kf-door-vid" muted loop playsinline preload="none" poster="${esc(t.poster || t.img)}" aria-hidden="true"><source src="${t.film}" type="video/mp4"></video>` : ''}
+          <span class="glow-sweep" aria-hidden="true"></span>
+          <span class="kf-door-shade"></span>
+          <span class="kf-door-name"><h3><span class="kf-door-mark" aria-hidden="true">✦</span>${t.name}</h3></span>
+        </button>`).join('')}
+    </div>
+
+    <nav class="ministry-dir reveal" aria-label="More of the house">
+      <a href="#/pastor"><span>Meet the Pastor</span><span aria-hidden="true">→</span></a>
+      <a href="#/give"><span>Give</span><span aria-hidden="true">→</span></a>
+      <a href="#/shop"><span>Shop</span><span aria-hidden="true">→</span></a>
+      <a href="#/records"><span>16:3 Faith Records</span><span aria-hidden="true">→</span></a>
+    </nav>
     </div>`;
   if (window.FaithFilm) window.FaithFilm.wire(root);
   root.querySelectorAll('[data-hub]').forEach((el) => {
     el.addEventListener('click', () => { location.hash = `#/${el.dataset.hub}`; });
+  });
+  /* CONSULT-2: the ministry doors carry explicit goto targets (one is a
+     two-segment route, #/read/devotionals) — same hash mechanism. */
+  root.querySelectorAll('[data-goto]').forEach((el) => {
+    el.addEventListener('click', () => { location.hash = `#/${el.dataset.goto}`; });
   });
   armDoorVideos(root);
   /* ASK FAITH: no hub route exists — the card drives the shell's own
@@ -784,6 +843,5 @@ ${seasonalChristmasCard()}
   });
   fillTodaysWord(root.querySelector('[data-hw-body]'));
   fillCounters(root.querySelector('[data-counters]'), root.querySelector('[data-counters-note]'));
-  fillShowcase(root.querySelector('[data-showcase]'));
   armReveals(root);
 }
