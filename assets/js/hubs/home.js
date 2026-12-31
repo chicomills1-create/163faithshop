@@ -649,7 +649,9 @@ function renderTwoDoors(root) {
       if (paused || !visible || document.hidden || REDUCED || !card.isConnected) return;
       if (film && !film.dataset.failed) {
         if (phase === 'scene') {
+          film.defaultMuted = true;
           film.muted = true;
+          if (film.volume !== 0) film.volume = 0;
           const p = film.play(); if (p && p.catch) p.catch(() => { /* poster remains */ });
         } else {
           film.pause(); try { film.currentTime = 0; } catch {}
@@ -664,6 +666,11 @@ function renderTwoDoors(root) {
         sync();
       }, Math.max(1, remaining));
     };
+    if (film) film.addEventListener('volumechange', () => {
+      film.defaultMuted = true;
+      if (!film.muted) film.muted = true;
+      if (film.volume !== 0) film.volume = 0;
+    });
     if (film) film.addEventListener('error', () => {
       film.dataset.failed = '1';
       film.pause();

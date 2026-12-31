@@ -15,6 +15,7 @@ const checks=[
 ['pause and tab hiding',home.includes("document.addEventListener('visibilitychange'")],
 ['actual video stage',home.includes('class="heritage-video"')],
 ['muted playback',home.includes('muted playsinline preload="metadata"')],
+['hard silence guard',home.includes('film.defaultMuted = true')&&home.includes("film.addEventListener('volumechange'"))],
 ['original poster fallback',home.includes('heritage-cover')],
 ['listener cleanup on route change',home.includes('__heritageCinemaCleanup')]
 ];
