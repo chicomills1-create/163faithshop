@@ -1,0 +1,11 @@
+# Kaven player cinematic standard — founder direction, 2026-12-30
+
+Applies to every active artist in Kairobot Records and 16:3 Faith Records, existing and new. Both labels use the same player layout and behavior: large 16:9 film stage above track identity/transport, continuous queue, seek, repeat, volume, library actions and an unobstructed mini player. Kairo retains its blue identity and Faith its gold identity. No redesign of artist identities or audio transport.
+
+Reference: Kaven Voss's existing artist-specific 20-second cinematic loop. The reference is a quality bar, NOT a film to reuse for other performers. Kairo artists retain their photorealistic cyborg identities; Faith artists retain their photorealistic human identities. All films should have natural performance motion, realistic anatomy, lighting and instrument handling; no cartoon treatments, stock filler, face substitutions or fake visualizations. Each is reviewed against the correct artist portrait and Kaven visual standard before being represented as ready. Use owned or authorized assets only. No external music is acquired or generated as part of this visual change.
+
+Player: a registered artist film is muted, plays with the song, holds with pause/buffering and hidden tabs, and falls back to the exact artwork on missing/broken media. It never becomes a parallel audio source. Official song video is a distinct playback choice. No new media downloads offscreen from the hero stage. Real analyser only when available; no claim of performance film for artwork-only cases. Keep original album covers and transport behavior intact.
+
+Coverage audit: an artist film registration is not proof of successful decoding, realistic motion, identity, or public playback. For each artist with a playable recording, verify the canonical film URI, asset identity, actual video frames, muted sound behavior, mobile/desktop playback and queue transition. Track missing, broken, unreviewed and accepted assets separately. No blanket pass based on repository metadata.
+
+The player changes in this PR address common behavior and visual geometry only. They do not create new films or confer a visual quality certification.

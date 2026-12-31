@@ -106,6 +106,7 @@ const Player = {
   stageQueueRowsEl: $('np-queue-rows'),
   npEl: $('nowplaying'),
   npCoverEl: $('np-cover'),
+  npCoverWrapEl: $('np-cover-wrap'),
   npTitleEl: $('np-title'),
   npLibBtn: null,
   npShuffleBtn: null,
@@ -258,7 +259,7 @@ const Player = {
     this.syncLibHeart(track);
     this.npSubEl.textContent = track.sub || '';
     this.npCoverEl.innerHTML = stillHtml + (track.cine
-      ? `<video class="np-cine" muted loop playsinline preload="none" poster="${track.cover || track.artistArt || ''}" aria-hidden="true" onerror="this.removeAttribute('src');this.style.display='none';"></video>`
+      ? `<video class="np-cine" muted loop playsinline preload="none" poster="${track.cover || track.artistArt || ''}" aria-hidden="true"></video>`
       : '');
     /* G-07 provenance: the source fact rides the face. Wording is Faith's
        (full songs) — the video engine reads Official music video; the
@@ -310,6 +311,7 @@ const Player = {
   syncVideoSurface() {
     const hasVideo = !!(this.current && this.current.video);
     if (this.npVideoSlotEl) this.npVideoSlotEl.hidden = !hasVideo;
+    if (this.npCoverWrapEl) this.npCoverWrapEl.hidden = hasVideo;
     if (this.npCoverEl) this.npCoverEl.hidden = hasVideo;
     if (this.npEl) this.npEl.classList.toggle('has-video', hasVideo);
   },
@@ -345,15 +347,33 @@ const Player = {
     const el = this.npCoverEl ? this.npCoverEl.querySelector('video.np-cine') : null;
     const t = this.current;
     const show = !!(el && t && t.cine && this.npOpen && this.engine !== 'video' && !t.video
-      && !document.hidden);
+      && !document.hidden && el.dataset.failed !== '1');
     if (this.npEl) this.npEl.classList.toggle('has-cine', show);
+    this._cineAudioState = this.audioState();
     if (!el) return;
     if (show) {
       if (this.npFilmEl) this.npFilmEl.pause();
       el.muted = true;
       el.style.objectPosition = t.cineFocus || '50% 22%';
+      // Match Kairo: the full-stage film follows the actual audio state.
+      const playing = this.audioState() === 'Playing';
+      if (!el.dataset.cineErrorBound) {
+        el.dataset.cineErrorBound = '1';
+        el.addEventListener('error', () => {
+          if (!el.getAttribute('src')) return;
+          el.dataset.failed = '1';
+          el.pause();
+          el.removeAttribute('src');
+          el.style.display = 'none';
+          if (this.npCoverEl.querySelector('video.np-cine') === el) {
+            this.npEl.classList.remove('has-cine');
+            this.syncViz();
+          }
+        });
+      }
       if (el.style.display === 'none') el.style.display = '';
       if (el.getAttribute('src') !== t.cine) el.src = t.cine;
+      if (!playing) { el.pause(); return; }
       const p = el.play();
       if (p && p.catch) p.catch(() => { this.armCineGestureRetry(); /* poster/still stands until the next tap -- ambience only */ });
       /* ROUND-2 HARDENING (2026-12-20): a gesture-gated WebView can
@@ -369,7 +389,8 @@ const Player = {
       const cineSrc = t.cine;
       setTimeout(() => {
         if (el.paused && el.getAttribute('src') === cineSrc && this.npOpen
-          && this.current && this.current.cine === cineSrc && !document.hidden) {
+          && this.current && this.current.cine === cineSrc && !document.hidden
+          && this.audioState() === 'Playing' && el.dataset.failed !== '1') {
           this.armCineGestureRetry();
         }
       }, 400);
@@ -526,6 +547,7 @@ const Player = {
     this.npPlayBtn.textContent = glyph;
     this.syncTransport(playing);
     this.syncFaceTruth();
+    this.syncCine();
     this.syncMiniCine();
     this._msPlayback();
   },
@@ -766,7 +788,7 @@ const Player = {
      still is the face. */
   vizShown() {
     return !!(this.npVizEl && this.npOpen && this.engine === 'audio' && this.current
-      && !this.current.video && !this.current.cine
+      && !this.current.video && (!this.current.cine || this.npCoverEl?.querySelector('video.np-cine')?.dataset.failed === '1')
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   },
   syncViz() {
@@ -2440,6 +2462,7 @@ setInterval(() => {
   }
   Player._msPosition();
   Player.syncFaceTruth(); /* PARITY P2: the hold engages inside watchdog ticks — the face follows within a beat */
+  if (Player.npOpen && Player._cineAudioState !== Player.audioState()) Player.syncCine();
 }, 500);
 window.FaithPlayer = Player;
 
