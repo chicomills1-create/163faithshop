@@ -7,7 +7,7 @@ on:
       - scripts/kairo-27-player-browser-audit.cjs
       - .github/workflows/kairo-27-player-browser-audit.yml
   push:
-    branches: [main]
+    branches: [main, qa/kairo-exact-audio-transport-20261231]
     paths:
       - qa/kairo-27-player-browser-inputs.json
       - scripts/kairo-27-player-browser-audit.cjs
