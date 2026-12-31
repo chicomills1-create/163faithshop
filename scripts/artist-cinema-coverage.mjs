@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /*
- * Founder production gate: do not generate a cinematic for an artist who
- * has no music or completed album. A plan, roster slot, cover, list of
+ * Existing-film coverage audit ONLY, not authorization for new OpenArt upgrades.
+ * Founder update: Faith premium/OpenArt film upgrades now require the artist's
+ * own verified FULL ALBUM, even when the artist already has playable singles.
+ * Run faith-full-album-cinematic-gate.mjs for the strict spend/upgrade gate. A plan, roster slot, cover, list of
  * proposed tracks, or not-yet-playable release is NOT sufficient.
  *
  * Evidence on this Faith surface: releases[].play.state === "playable"
@@ -30,8 +32,8 @@ const malformed=registered.filter(a=>!/^https:\/\/[^\s]+\.mp4(?:\?.*)?$/i.test(a
   .map(a=>({slug:a.slug,url:a.cine}));
 const duplicated=[...new Set(registered.map(a=>a.cine).filter((url,i,all)=>all.indexOf(url)!==i))];
 const report = {
-  policy:'Only artists with proven music or completed albums qualify for new cinematic production; pending/empty releases never qualify.',
-  evidence:'Faith label-artists.json releases with a playable state AND actual src. Release plans and placeholders do not count.',
+  policy:'Existing film coverage audit only; this report does NOT authorize new film generation. New Faith OpenArt upgrades require own completed full albums by faith-full-album-cinematic-gate.mjs.',
+  evidence:'Faith label-artists.json playable releases, for coverage review only; singles do NOT pass the separate new-upgrade eligibility gate.',
   artistEntries:artists.length,
   registeredCinematicUrls:registered.length,
   eligibleByDirectMusicEvidence:eligible.length,
