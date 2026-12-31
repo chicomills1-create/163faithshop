@@ -3232,6 +3232,9 @@ const Auth = {
 
   storeReturn() {
     try {
+      // Clerk's own hash may contain a redirect query on the canonical
+      // account path. Never store that as the member's originating hub.
+      if (/^\/(signin|join)\/?$/.test(location.pathname)) return;
       const path = location.hash.replace(/^#/, '');
       /* On the account page itself, keep whatever target is stored —
          switching modes must not overwrite the real origin. */
@@ -3251,6 +3254,14 @@ const Auth = {
     if (kind === 'join') { try { sessionStorage.setItem('faith-just-joined', '1'); } catch { /* private mode */ } }
     this.storeReturn();
     const route = kind === 'join' ? 'join' : 'signin';
+    // Clerk owns the fragment on its canonical account paths. Switching
+    // to the other account mode must navigate to that path, not replace
+    // Clerk's hash and make its component redirect back to the old mode.
+    const accountPath = location.pathname.match(/^\/(signin|join)\/?$/);
+    if (accountPath && accountPath[1] !== route) {
+      location.assign('/' + route);
+      return;
+    }
     if (routeFromHash() === route) navigate(route);
     else location.hash = `#/${route}`;
   },

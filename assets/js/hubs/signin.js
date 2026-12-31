@@ -98,12 +98,12 @@ const COPY = {
   signin: {
     title: 'Welcome back.',
     sub: 'Sign in and pick up right where you left off — the wall, your prayers, your people.',
-    switchLine: 'New here? <a href="#/join">Join free</a>',
+    switchLine: 'New here? <a href="/join" data-auth-route="join">Join free</a>',
   },
   join: {
     title: 'Welcome home.',
     sub: 'One free account opens the whole house — post on the wall, pray with the family, save what speaks to you.',
-    switchLine: 'Already a member? <a href="#/signin">Sign in</a>',
+    switchLine: 'Already a member? <a href="/signin" data-auth-route="signin">Sign in</a>',
   },
 };
 
@@ -114,6 +114,11 @@ let authListener = null;
 function goReturn() {
   const A = window.FaithAuth;
   const dest = A && typeof A.takeReturn === 'function' ? A.takeReturn() : '#/home';
+  // Leave Clerk's canonical account path before routing back into the SPA.
+  if (/^\/(signin|join)\/?$/.test(location.pathname)) {
+    location.replace('/' + dest);
+    return;
+  }
   if (location.hash !== dest) location.hash = dest;
 }
 
@@ -148,6 +153,12 @@ export function render(root, ctx) {
     <p class="si-switch">${c.switchLine}</p>
     <p class="si-verse">“${VERSE}” <b>— Proverbs 16:3 · KJV</b></p>`;
   root.appendChild(view);
+  const switchLink = view.querySelector('[data-auth-route]');
+  switchLink?.addEventListener('click', (e) => {
+    if (!A || typeof A.openAuth !== 'function' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    A.openAuth(switchLink.dataset.authRoute);
+  });
 
   const node = view.querySelector('.si-mount');
   if (A && typeof A.mountIntoPage === 'function') A.mountIntoPage(node, mode);
