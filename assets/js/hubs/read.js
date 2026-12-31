@@ -730,6 +730,8 @@ const STYLE = `<style>
 #faith-read-app .fread-scroll{margin-top:12px}
 #faith-read-app .fread-drawer:not(.is-open){visibility:hidden;pointer-events:none}
 #faith-read-app .fread-drawer.is-open{visibility:visible}
+/* Lift the isolated reading surface above the sticky site header only while a drawer is open. */
+#faith-read-app:has(.fread-drawer.is-open){position:relative;z-index:150}
 #faith-read-app .fread-reader-alert{padding:4px 0 12px;min-height:0}
 @media(max-width:720px){#faith-read-app .fread-container{width:calc(100% - 24px)}#faith-read-app .fread-section-head{align-items:flex-start;gap:8px}#faith-read-app .fread-reading-section{padding-top:16px}#faith-read-app .fread-section-head h1{font-size:36px}}
 </style>`;
