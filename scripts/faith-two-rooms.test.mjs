@@ -29,4 +29,5 @@ assert.doesNotMatch(face,/<section class="fread-hero"/,"Reader opens directly wi
 assert.doesNotMatch(face,/<section class="fread-closer"/,"No competing promotional section beneath Scripture");
 assert.match(face,/<h1>Read the <em>Bible\.<\/em><\/h1>/,"Reader is the primary heading");
 assert.match(read,/\.fread-drawer:not\(\.is-open\)\{visibility:hidden/,"Closed book and notes drawers are hidden from reading flow");
+assert.match(read,/#faith-read-app:has\(\.fread-drawer\.is-open\)\{position:relative;z-index:150/,"Open drawers must rise above the site header");
 console.log("PASS: Prayer Room directly opens prayer wall and request; Bible Room is a real, clean, single-column KJV reader with chapter navigation.");
