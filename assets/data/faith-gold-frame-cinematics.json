@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-31-all-18-commissioned-new-review-candidates",
+  "version": "2026-12-31-13-rendered-5-processing-no-founder-approval-gate",
   "definition": "Faith Records Tier 1 gold-frame principal original albums: every tracked album row is state playable with an actual src. Eligibility derived from assets/js/hubs/records.js shelfTierOf and albumRows, not the single-track label-artists.json view.",
-  "reviewPolicy": "All 18 require NEW OpenArt 20-second real-performance video. Source videos are never automatically replaced; founder must review each new clip. Video soundtrack permanently muted; real mastered song audio is independent.",
+  "reviewPolicy": "Founder has removed founder-review/approval as a prerequisite to final installation. All 18 already commissioned 20-second OpenArt films must be connected to public players and deployed after generation completion and engineering QA of real acting/movement, video delivery and audio isolation. No new paid generations or remakes without separate authorization; retain old fallback when new video objectively fails.",
   "totalEligible": 18,
   "firstBatchSubmitted": 5,
   "artists": [
@@ -35,8 +35,8 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/levi-hart.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/levi-hart.mp4",
       "openArtHistoryId": "RSX2N9puk99Qvg0Qdj3D",
-      "upgradeStatus": "submitted",
-      "newCine": null
+      "upgradeStatus": "render-complete-integration-pending",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c0539266fc99d2ee62cde43378411275-4ae347ec-bd7b-4345-a2e0-b22956b7d52b_c2pa_1798701155056_6a0ca466.mp4"
     },
     {
       "slug": "micah-sterling",
@@ -243,5 +243,6 @@
     "malachi": "DcasyOHaIauiUbjHoEOi",
     "amara-grace": "Z1lEmOWO4waE28feS2pY",
     "silas-reed": "4DZPH6BV5dWxuP0MaZC1"
-  }
+  },
+  "releaseInstruction": "Integrate all 18 when ready with both cinema homepages across both labels. Do not await founder approval; report verified deploy outcome."
 }
