@@ -35,7 +35,12 @@ async function testArtist(browser,artist,viewport){
   const btnText=html(await btn.textContent());
   await btn.click({timeout:12000});
   // No rescue click: first album play must directly open the full player.
-  await page.getByRole('button',{name:'Close player',exact:true}).waitFor({state:'visible',timeout:15000});
+  // The served converged app-level player is a named modal, with a
+  // context-aware "Back to <album>" button instead of the old Close player.
+  // Require the actual Now playing sheet; do not accept a dock or rescue click.
+  const sheet=page.getByRole('dialog',{name:/^Now playing(?: — |$)/});
+  await sheet.waitFor({state:'visible',timeout:15000});
+  await sheet.getByRole('button',{name:/^Back to .+/}).waitFor({state:'visible',timeout:5000});
   result.button=btnText;
   result.cinemaPassed=false;
   result.audioPassed=false;
