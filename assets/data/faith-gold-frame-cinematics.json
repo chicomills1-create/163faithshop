@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-13-rendered-5-processing-no-founder-approval-gate",
+  "version": "2026-12-31-malachi-completed-unverified-four-jobs-rendering",
   "definition": "Faith Records Tier 1 gold-frame principal original albums: every tracked album row is state playable with an actual src. Eligibility derived from assets/js/hubs/records.js shelfTierOf and albumRows, not the single-track label-artists.json view.",
   "reviewPolicy": "Founder has removed founder-review/approval as a prerequisite to final installation. All 18 already commissioned 20-second OpenArt films must be connected to public players and deployed after generation completion and engineering QA of real acting/movement, video delivery and audio isolation. No new paid generations or remakes without separate authorization; retain old fallback when new video objectively fails.",
   "totalEligible": 18,
@@ -171,8 +171,24 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/malachi-portrait.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/malachi.mp4",
       "openArtHistoryId": "DcasyOHaIauiUbjHoEOi",
-      "upgradeStatus": "submitted",
-      "newCine": null
+      "upgradeStatus": "render-completed-visual-QA-required",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/db03fc55f647ae8db9b09356d19652fc-163d29e9-cabb-448a-a3fe-d5943b0da29d_c2pa_1798701471062_909b0f25.mp4",
+      "technicalEvidence": {
+        "openArtHistoryId": "DcasyOHaIauiUbjHoEOi",
+        "providerStatus": "COMPLETED",
+        "durationSeconds": 20.041667,
+        "width": 1280,
+        "height": 720,
+        "framesPerSecond": 24,
+        "sourceHasAudioTrack": true,
+        "sourceUrlVerifiedBy": "OpenArt generation record",
+        "httpMediaVerified": false,
+        "visualMovementVerified": false,
+        "identityVerified": false,
+        "inBrowserMutedPlaybackVerified": false,
+        "publicPlayerConnected": false,
+        "notes": "No full MP4 bytes/browser access through current execution tools; do not claim facial/body movement or HTTP reliability solely from provider metadata."
+      }
     },
     {
       "slug": "amara-grace",
@@ -244,5 +260,6 @@
     "amara-grace": "Z1lEmOWO4waE28feS2pY",
     "silas-reed": "4DZPH6BV5dWxuP0MaZC1"
   },
-  "releaseInstruction": "Integrate all 18 when ready with both cinema homepages across both labels. Do not await founder approval; report verified deploy outcome."
+  "releaseInstruction": "Integrate all 18 when ready with both cinema homepages across both labels. Do not await founder approval; report verified deploy outcome.",
+  "technicalQANote": "OpenArt completed and stored newCine URL does not qualify performance motion, film HTTP availability, original likeness, or correct player silence. Existing player sources must remain until the failed/unknown gates are checked."
 }
