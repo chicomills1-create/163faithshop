@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30-gold-frame-review-two-candidates",
+  "version": "2026-12-30-gold-frame-review-four-candidates",
   "definition": "Faith Records Tier 1 gold-frame principal original albums: every tracked album row is state playable with an actual src. Eligibility derived from assets/js/hubs/records.js shelfTierOf and albumRows, not the single-track label-artists.json view.",
   "reviewPolicy": "All 18 require NEW OpenArt 20-second real-performance video. Source videos are never automatically replaced; founder must review each new clip. Video soundtrack permanently muted; real mastered song audio is independent.",
   "totalEligible": 18,
@@ -57,8 +57,8 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/alondra-solana.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/alondra-solana.mp4",
       "openArtHistoryId": "eI3zfBM8VHN4N2s4wbqE",
-      "upgradeStatus": "submitted",
-      "newCine": null
+      "upgradeStatus": "candidate-for-founder-review",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/a6a3081b5b51dfb6cd9223c5dd08ef0c-22d01e2b-e5e8-40b0-8d9d-aee3f4b7c995_c2pa_1798699942643_fc00b03d.mp4"
     },
     {
       "slug": "june-abernathy",
@@ -200,8 +200,8 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/vesper-gold.webp",
       "cine": null,
       "openArtHistoryId": "lrpHA509VPSF8jDK3sPt",
-      "upgradeStatus": "submitted",
-      "newCine": null
+      "upgradeStatus": "candidate-for-founder-review",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/7952dc31d5f3d721a4aad885cb4178c7-a0c59bc3-c347-4aba-ade0-9cf4ef1dd17b_c2pa_1798699929726_9fc1ceb0.mp4"
     }
   ]
 }
