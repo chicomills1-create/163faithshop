@@ -352,7 +352,7 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
    A poster/montage is the honest fallback until the commissioned performance film lands. */
 .heritage-pair{display:grid;gap:16px}
 .heritage-door{position:relative;isolation:isolate;border:1px solid rgba(212,175,55,.42);border-radius:20px;overflow:hidden;background:#090704;aspect-ratio:16/9;min-height:200px;box-shadow:0 20px 65px rgba(0,0,0,.5),0 0 24px rgba(212,175,55,.14)}
-@media(min-width:850px){.heritage-door{aspect-ratio:21/9}}
+@media(min-width:850px){.heritage-door{aspect-ratio:16/9}}
 .heritage-link{position:absolute;inset:0;display:block;text-decoration:none;color:#fff;overflow:hidden}
 .heritage-link:focus-visible,.heritage-pause:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 .heritage-scene,.heritage-end,.heritage-cover{position:absolute;inset:0}
@@ -360,7 +360,7 @@ section.pastor{box-shadow:0 0 0 1px rgba(212,175,55,.12),0 18px 50px rgba(0,0,0,
 .heritage-cover{width:100%;height:100%;object-fit:cover;object-position:center 30%;animation:heritage-drift 32s ease-in-out infinite}
 .heritage-door[data-four="true"] .heritage-cover{object-fit:contain;object-position:center}
 .heritage-cover[data-extra]{opacity:0;animation:heritage-shot 32s linear infinite}
-.heritage-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}\n.heritage-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 32%,rgba(0,0,0,.82))}
+.heritage-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}\n.heritage-door[data-four=\"true\"] .heritage-video{object-fit:contain}\n.heritage-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 32%,rgba(0,0,0,.82))}
 .heritage-caption{position:absolute;left:clamp(16px,3vw,38px);right:20px;bottom:clamp(16px,3vw,38px);display:flex;align-items:end;justify-content:space-between;gap:14px;text-shadow:0 2px 16px #000}
 .heritage-caption strong{display:block;font-family:var(--serif);font-size:clamp(24px,4.4vw,48px);font-weight:700;line-height:1.05;letter-spacing:-.025em}
 .heritage-caption small{display:block;font-size:clamp(12px,1.7vw,16px);margin-top:6px;color:#f2e6ca;line-height:1.4}
