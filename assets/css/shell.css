@@ -35,7 +35,9 @@ button{font-family:var(--sans);cursor:pointer}
 
 /* ---------- ACCOUNT / AUTH (F-CLERK, 2026-11-22) ---------- */
 .acct-member{display:flex;align-items:center;gap:9px}
-.acct-member[hidden]{display:none}
+.account [hidden]{display:none!important}
+.acct-status{align-self:center;color:var(--mute);font-size:12px;line-height:1.2;text-align:right}
+@media(max-width:560px){.acct-status{font-size:11px;max-width:115px}}
 .acct-avatar{width:29px;height:29px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-dim)}
 .acct-initials{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6b4c21,#2c1b13);color:#f6dda1;font-family:var(--serif);font-weight:700;font-size:12px;border:1px solid var(--gold-dim)}
 .acct-name{font-size:13px;color:var(--bone);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
