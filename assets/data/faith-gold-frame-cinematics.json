@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-malachi-completed-unverified-four-jobs-rendering",
+  "version": "2026-12-31-17-of-18-rendered-final-family-pending",
   "definition": "Faith Records Tier 1 gold-frame principal original albums: every tracked album row is state playable with an actual src. Eligibility derived from assets/js/hubs/records.js shelfTierOf and albumRows, not the single-track label-artists.json view.",
   "reviewPolicy": "Founder has removed founder-review/approval as a prerequisite to final installation. All 18 already commissioned 20-second OpenArt films must be connected to public players and deployed after generation completion and engineering QA of real acting/movement, video delivery and audio isolation. No new paid generations or remakes without separate authorization; retain old fallback when new video objectively fails.",
   "totalEligible": 18,
@@ -149,8 +149,22 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/bartholomew-quarshie.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/bartholomew-quarshie.mp4",
       "openArtHistoryId": "WNmsVPuOvDtq4R0VV1CO",
-      "upgradeStatus": "submitted",
-      "newCine": null
+      "upgradeStatus": "render-completed-visual-QA-required",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c371dfaec6bb2592f78ab48382d90d33-c70146a5-ad47-4f33-b1b8-e08c877029fb_c2pa_1798701582118_981c0164.mp4",
+      "technicalEvidence": {
+        "openArtHistoryId": "WNmsVPuOvDtq4R0VV1CO",
+        "providerStatus": "COMPLETED",
+        "durationSeconds": 20.041667,
+        "width": 1280,
+        "height": 720,
+        "sourceHasAudioTrack": true,
+        "httpMediaVerified": false,
+        "visualMovementVerified": false,
+        "identityVerified": false,
+        "inBrowserMutedPlaybackVerified": false,
+        "publicPlayerConnected": false,
+        "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified."
+      }
     },
     {
       "slug": "the-adebayo-family",
@@ -198,8 +212,22 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/amara-grace-portrait.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/amara-grace.mp4",
       "openArtHistoryId": "Z1lEmOWO4waE28feS2pY",
-      "upgradeStatus": "submitted",
-      "newCine": null
+      "upgradeStatus": "render-completed-visual-QA-required",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/ef76e78b1e3324142bb7310b30861bca-1a3b5aa5-0a10-4df5-8859-273ebed6ae40_c2pa_1798701524116_9d21cb93.mp4",
+      "technicalEvidence": {
+        "openArtHistoryId": "Z1lEmOWO4waE28feS2pY",
+        "providerStatus": "COMPLETED",
+        "durationSeconds": 20.041667,
+        "width": 1280,
+        "height": 720,
+        "sourceHasAudioTrack": true,
+        "httpMediaVerified": false,
+        "visualMovementVerified": false,
+        "identityVerified": false,
+        "inBrowserMutedPlaybackVerified": false,
+        "publicPlayerConnected": false,
+        "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified."
+      }
     },
     {
       "slug": "silas-reed",
@@ -209,8 +237,22 @@
       "portrait": "https://storage.googleapis.com/faith-films/assets/img/label/silas-reed.webp",
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/silas-reed.mp4",
       "openArtHistoryId": "4DZPH6BV5dWxuP0MaZC1",
-      "upgradeStatus": "submitted",
-      "newCine": null
+      "upgradeStatus": "render-completed-visual-QA-required",
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c4e5d19859ee9fd81100f7ab2642cbda-b33c9226-863d-4f4e-8cc5-07ec0478621d_c2pa_1798701602607_9582721b.mp4",
+      "technicalEvidence": {
+        "openArtHistoryId": "4DZPH6BV5dWxuP0MaZC1",
+        "providerStatus": "COMPLETED",
+        "durationSeconds": 20.041667,
+        "width": 1280,
+        "height": 720,
+        "sourceHasAudioTrack": true,
+        "httpMediaVerified": false,
+        "visualMovementVerified": false,
+        "identityVerified": false,
+        "inBrowserMutedPlaybackVerified": false,
+        "publicPlayerConnected": false,
+        "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified."
+      }
     },
     {
       "slug": "vesper-gold",
