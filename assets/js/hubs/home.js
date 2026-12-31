@@ -650,23 +650,25 @@ function seasonalChristmasCard() {
    the live "New:" line; the Ministry card carries the bespoke prayer
    still (bucket-freighted, MD5-verified) and the invitation line;
    both end cards carry the ruled words over an eight-second hold.
-   The OpenArt CDN film URLs the parallel build wired are REMOVED —
-   never ordered; the film slots stand empty under Cinema discipline
-   (the poster carries; a film drops in by data when the Cinema line
-   delivers via bucket freight). Below the pair: the Christmas card
+   Founder explicitly authorized these existing two 25s OpenArt films.
+   Restore only the two slots over the aligned design; retain posters,
+   ruled copy, routes and the Ministry surface. No new generation.
+   Below the pair: the Christmas card
    while its season stands, then Meet the Pastor on the front
    (Chat Q4). The ministry route renders the doors-only surface —
    Today's Word, the house counters, the five doors, the secondary
    directory. No held destination is reopened and no player DOM is
    recreated here. */
 const FAITH_ART = 'https://storage.googleapis.com/faith-films/assets/img/home/';
+const FAITH_RECORDS_CINEMA = 'https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e42596b576d4212128893d6b54a4ebe3-7e6c9065-a7b4-43ca-b26c-60ceaa177270_c2pa_1798693973771_db8e1db5.mp4';
+const FAITH_MINISTRY_CINEMA = 'https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/60543a79ff1fa5e22b9f1251e337c265-42a9151f-18af-4daa-9c74-9abcbac8a1b9_c2pa_1798694033056_4467d9cd.mp4';
 function heritageDoor({title, subtitle, href, poster, four=false, images=[], film=null, logo=null, srcset=null, endEyebrow=null, endTitle=null, endLine=null, endSub=null, endAction=null}) {
   return `<article class="heritage-door" data-four="${four}" data-paused="false" data-phase="scene">
     <a class="heritage-link" href="${esc(href)}" aria-label="${esc(title + ' — ' + subtitle)}">
       <span class="heritage-scene" aria-hidden="true">
         ${four ? `<img class="heritage-cover" src="${FAITH_ART}hero-label-phone.webp" srcset="${FAITH_ART}hero-label-phone-1170.webp 1170w, ${FAITH_ART}hero-label-phone.webp 1560w, ${FAITH_ART}hero-label-wide.webp 2560w" sizes="100vw" alt="" fetchpriority="high">` : `<img class="heritage-cover" src="${esc(poster)}"${srcset ? ` srcset="${esc(srcset)}" sizes="100vw"` : ''} alt="" decoding="async">`}
         ${images.map((src,i)=>`<img class="heritage-cover" data-extra src="${esc(src)}" alt="" decoding="async" style="animation-delay:${(i+1)*6}s">`).join('')}
-        ${film ? `<video class="heritage-video" src="${esc(film)}" poster="${esc(poster || FAITH_ART+'hero-label-phone.webp')}" muted playsinline preload="metadata" aria-hidden="true"></video>` : ''}
+        ${film && !REDUCED ? `<video class="heritage-video" src="${esc(film)}" poster="${esc(poster || FAITH_ART+'hero-label-phone.webp')}" muted playsinline preload="metadata" aria-hidden="true"></video>` : ''}
         <span class="heritage-shade"></span><span class="heritage-caption"><span><strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span><span class="heritage-arrow">→</span></span>
       </span>
       <span class="heritage-end" aria-hidden="true">${logo ? `<img class="heritage-brand-logo" src="${esc(logo)}" alt="" aria-hidden="true">` : `<span class="heritage-mark" aria-label="16:3 Faith"><span>16:3</span> <b>FAITH</b></span>`}${endEyebrow ? `<span class="heritage-end-eyebrow">${esc(endEyebrow)}</span>` : ''}<strong>${esc(endTitle || title)}</strong><small>${esc(endLine || subtitle)}</small>${endSub ? `<small>${esc(endSub)}</small>` : ''}${endAction ? `<span class="heritage-end-action">${esc(endAction)}</span>` : ''}</span>
@@ -677,8 +679,8 @@ function heritageDoor({title, subtitle, href, poster, four=false, images=[], fil
 function renderTwoDoors(root) {
   root.innerHTML = `${HW_STYLE}<div class="hm-atmo" aria-hidden="true"></div>
     <div class="heritage-pair">
-      ${heritageDoor({title:'16:3 FAITH RECORDS', subtitle:'New: Every Instrument in the House', href:'#/records', four:true, logo:'https://storage.googleapis.com/faith-films/assets/img/label/label-seal.webp', endEyebrow:'16:3 FAITH PRESENTS', endTitle:'16:3 FAITH RECORDS', endLine:'The Sound of Faith Starts Here.', endAction:'Explore Music →'})}
-      ${heritageDoor({title:'THE MINISTRY', subtitle:'Come as you are. We saved you a seat.', href:'#/ministry', poster:FAITH_ART+'hero-ministry.webp', srcset:FAITH_ART+'hero-ministry-1170.webp 1170w, '+FAITH_ART+'hero-ministry.webp 1560w, '+FAITH_ART+'hero-ministry-wide.webp 2048w', endTitle:'THE MINISTRY', endLine:'We Leave the 99 for the 1.', endSub:'You Could Be the One.', endAction:'Enter the Ministry →'})}
+      ${heritageDoor({title:'16:3 FAITH RECORDS', subtitle:'New: Every Instrument in the House', href:'#/records', four:true, film:FAITH_RECORDS_CINEMA, logo:'https://storage.googleapis.com/faith-films/assets/img/label/label-seal.webp', endEyebrow:'16:3 FAITH PRESENTS', endTitle:'16:3 FAITH RECORDS', endLine:'The Sound of Faith Starts Here.', endAction:'Explore Music →'})}
+      ${heritageDoor({title:'THE MINISTRY', subtitle:'Come as you are. We saved you a seat.', href:'#/ministry', film:FAITH_MINISTRY_CINEMA, poster:FAITH_ART+'hero-ministry.webp', srcset:FAITH_ART+'hero-ministry-1170.webp 1170w, '+FAITH_ART+'hero-ministry.webp 1560w, '+FAITH_ART+'hero-ministry-wide.webp 2048w', endTitle:'THE MINISTRY', endLine:'We Leave the 99 for the 1.', endSub:'You Could Be the One.', endAction:'Enter the Ministry →'})}
     </div>
 ${seasonalChristmasCard()}
 
