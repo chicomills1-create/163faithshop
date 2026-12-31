@@ -91,6 +91,7 @@ async function init(){
   if(!response.ok)throw Error('gold-frame registry HTTP '+response.status);
   const j=await response.json();
   artists=j.artists||[];
+  for(const a of artists){if(a.founderDecision==='pass'&&!ratings[a.slug])ratings[a.slug]='pass';}
   if(artists.length!==18)throw Error('Gold-frame census expected 18 but got '+artists.length);
   if(new Set(artists.map(a=>a.slug)).size!==18)throw Error('Duplicate artist in gold-frame registry');
   get('total').textContent=artists.length+' gold-frame artists · '+artists.filter(a=>a.openArtHistoryId).length+' new films commissioned';
