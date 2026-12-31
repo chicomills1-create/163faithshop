@@ -1,0 +1,76 @@
+name: Faith Cinematic Source QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - assets/data/faith-gold-frame-cinematics.json
+      - assets/js/hubs/home.js
+      - .github/workflows/faith-cinema-source-qa.yml
+permissions:
+  contents: read
+jobs:
+  source-and-stream-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure video tools
+        run: |
+          command -v ffprobe || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Verify 18 artist films and 2 homepage movies
+        shell: bash
+        run: |
+          set -u
+          mkdir -p cinematic-qa-evidence
+          python3 - <<'PY' > /tmp/faith-cine-urls.tsv
+          import json,re
+          m=json.load(open("assets/data/faith-gold-frame-cinematics.json"))
+          assert len(m['artists'])==18
+          assert len(set(a['openArtHistoryId'] for a in m['artists']))==18
+          for a in m['artists']:
+              print(a['slug'],a.get('newCine') or '',20.041667,sep='\t')
+          home=open("assets/js/hubs/home.js").read()
+          for slug,key in [('faith-records-home','FAITH_RECORDS_CINEMA'),('faith-ministry-home','FAITH_MINISTRY_CINEMA')]:
+              match=re.search(r"const "+key+r" = '([^']+)'",home)
+              assert match, key
+              print(slug,match.group(1),25.041667,sep='\t')
+          PY
+          failed=0
+          while IFS=$'\t' read -r slug url expected; do
+            echo "::group::Film $slug"
+            if [ -z "$url" ]; then
+              echo "FAIL $slug missing film URL"; failed=$((failed+1)); echo "::endgroup::"; continue
+            fi
+            if ! curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 --max-time 180 --output /tmp/faith-cinema.mp4 "$url"; then
+              echo "FAIL $slug HTTP download"; failed=$((failed+1)); echo "::endgroup::"; continue
+            fi
+            if ! ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name -of json /tmp/faith-cinema.mp4 > /tmp/faith-probe.json; then
+              echo "FAIL $slug cannot decode MP4"; failed=$((failed+1)); echo "::endgroup::"; continue
+            fi
+            if ! python3 -c 'import json,sys; p=json.load(open("/tmp/faith-probe.json")); d=float(p["format"]["duration"]); assert abs(d-float(sys.argv[1]))<0.8; assert any(s["codec_type"]=="video" for s in p["streams"]); print("duration",d,"video codec",next(s["codec_name"] for s in p["streams"] if s["codec_type"]=="video"),"source audio",any(s["codec_type"]=="audio" for s in p["streams"]))' "$expected"; then
+              echo "FAIL $slug stream or duration"; failed=$((failed+1)); echo "::endgroup::"; continue
+            fi
+            if ! ffmpeg -hide_banner -loglevel error -y -i /tmp/faith-cinema.mp4 -vf 'fps=1/3.45,scale=320:180,tile=6x1' -frames:v 1 -q:v 4 "cinematic-qa-evidence/$slug.jpg"; then
+              echo "FAIL $slug contact sheet"; failed=$((failed+1)); echo "::endgroup::"; continue
+            fi
+            if ! ffmpeg -hide_banner -loglevel error -y -i /tmp/faith-cinema.mp4 -map 0:v:0 -c:v copy -an /tmp/faith-cinema-silent.mp4; then
+              echo "FAIL $slug remux without audio"; failed=$((failed+1)); echo "::endgroup::"; continue
+            fi
+            if ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 /tmp/faith-cinema-silent.mp4 | grep -q .; then
+              echo "FAIL $slug silent remux still contains audio"; failed=$((failed+1)); echo "::endgroup::"; continue
+            fi
+            echo "PASS $slug HTTP, MP4, duration, silent-remux; NOT YET VISUALLY MOTION/IDENTITY QA-APPROVED"
+            echo "::endgroup::"
+          done < /tmp/faith-cine-urls.tsv
+          echo "Source QA failures: $failed"
+          echo "Visual movement, human/group identity and actual browser audio still require separate inspection."
+          if [ "$failed" -ne 0 ]; then exit 1; fi
+      - name: Save frame evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: faith-cinematic-contact-sheets
+          path: cinematic-qa-evidence/
+          if-no-files-found: warn
+          retention-days: 14
