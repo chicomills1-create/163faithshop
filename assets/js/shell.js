@@ -219,6 +219,41 @@ const Player = {
     if (this.barEl) this.barEl.hidden = !has;
     document.body.classList.toggle('player-on', has);
   },
+  /* Keep the same DOM media element while the canonical artist-film URL
+     is unchanged. Replacing innerHTML on every song restarts the film. */
+  _setCineFace(container, stillHtml, track, className) {
+    const existing = container.querySelector('video.' + className);
+    const cine = track.cine || '';
+    if (cine && existing && existing.dataset.artistCine === cine && existing.dataset.failed !== '1') {
+      // Leave the video connected, preserving its playback clock and listeners.
+      for (const child of Array.from(container.childNodes)) {
+        if (child !== existing) child.remove();
+      }
+      existing.insertAdjacentHTML('beforebegin', stillHtml);
+      const poster = track.cover || track.artistArt || '';
+      if (existing.getAttribute('poster') !== poster) existing.setAttribute('poster', poster);
+      return;
+    }
+    if (existing) {
+      existing.pause();
+      if (existing.getAttribute('src')) {
+        existing.removeAttribute('src');
+        existing.load();
+      }
+    }
+    container.innerHTML = stillHtml + (cine
+      ? `<video class="${className}" muted loop playsinline preload="none" aria-hidden="true"></video>`
+      : '');
+    const film = cine ? container.querySelector('video.' + className) : null;
+    if (film) {
+      film.dataset.artistCine = cine;
+      film.setAttribute('poster', track.cover || track.artistArt || '');
+      if (className === 'mini-cine') film.addEventListener('error', () => {
+        film.removeAttribute('src');
+        film.style.display = 'none';
+      });
+    }
+  },
   setFace(track) {
     this.current = track;
     this.ended = false;
@@ -241,9 +276,7 @@ const Player = {
       stillHtml = `<img src="${track.artistArt}" alt="" onerror="this.remove()">`;
     }
     stillHtml += '<span>16:3</span>';
-    this.coverEl.innerHTML = stillHtml + (track.cine
-      ? `<video class="mini-cine" muted loop playsinline preload="none" poster="${track.cover || track.artistArt || ''}" aria-hidden="true" onerror="this.removeAttribute('src');this.style.display='none';"></video>`
-      : '');
+    this._setCineFace(this.coverEl, stillHtml, track, 'mini-cine');
     /* Stage face mirrors the bar: same exact cover, full identity (G-01). */
     this.stageTitleEl.textContent = title;
     this.stageSubEl.textContent = track.sub || '';
@@ -258,9 +291,7 @@ const Player = {
     this.npTitleEl.textContent = title;
     this.syncLibHeart(track);
     this.npSubEl.textContent = track.sub || '';
-    this.npCoverEl.innerHTML = stillHtml + (track.cine
-      ? `<video class="np-cine" muted loop playsinline preload="none" poster="${track.cover || track.artistArt || ''}" aria-hidden="true"></video>`
-      : '');
+    this._setCineFace(this.npCoverEl, stillHtml, track, 'np-cine');
     /* G-07 provenance: the source fact rides the face. Wording is Faith's
        (full songs) — the video engine reads Official music video; the
        YouTube and direct-file engines read Full song · YouTube. */
