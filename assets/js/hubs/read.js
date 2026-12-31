@@ -153,7 +153,63 @@ function pickVoice() {
    error events our own cancel provokes arrive already-stale and can
    never restart or advance the chain. State settles at 'stopped';
    the button re-derives from the state machine in syncSpeechBtn. */
+let faithAudio = null, faithAbort = null, faithUrl = null, faithVoiceRoot = null, faithVoiceGeneration = 0;
+function stopFaithVoice() {
+  faithVoiceGeneration += 1;
+  if (faithAbort) faithAbort.abort();
+  if (faithAudio) { faithAudio.pause(); faithAudio.removeAttribute('src'); faithAudio.load(); faithAudio.hidden = true; }
+  if (faithUrl) URL.revokeObjectURL(faithUrl);
+  if (faithVoiceRoot) {
+    const btn = faithVoiceRoot.querySelector('[data-faith-voice]');
+    if (btn) { btn.disabled = false; btn.textContent = '▶ Listen · Faith voice'; }
+    const status = faithVoiceRoot.querySelector('[data-faith-voice-status]');
+    if (status) status.textContent = '';
+  }
+  faithAudio = faithAbort = faithUrl = faithVoiceRoot = null;
+}
+async function playFaithVoice(root, endpoint, payload) {
+  stopSpeech(); syncSpeechBtn(root);
+  const btn = root.querySelector('[data-faith-voice]'), audio = root.querySelector('[data-faith-audio]'), status = root.querySelector('[data-faith-voice-status]');
+  if (!btn || !audio || !status) return;
+  const generation = ++faithVoiceGeneration;
+  faithVoiceRoot = root; faithAudio = audio; faithAbort = new AbortController();
+  btn.disabled = true; status.textContent = 'Preparing narration…';
+  try {
+    const opts = { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload), signal: faithAbort.signal };
+    const response = window.FaithAuth?.apiFetch ? await window.FaithAuth.apiFetch(API + endpoint, opts) : await fetch(API + endpoint, opts);
+    if (generation !== faithVoiceGeneration || !root.isConnected) return;
+    if (!response.ok) throw new Error(response.status === 401 || response.status === 403 ? 'Sign in to listen with Faith voice, or use device voice.' : 'Faith voice is unavailable right now. Try device voice.');
+    const data = await response.json();
+    if (generation !== faithVoiceGeneration || !root.isConnected) return;
+    const raw = data.audio || data.audioB64;
+    if (!raw) throw new Error('No narration was returned. Try device voice.');
+    const bytes = Uint8Array.from(atob(raw), c => c.charCodeAt(0));
+    faithUrl = URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'}));
+    audio.src = faithUrl; audio.hidden = false;
+    btn.disabled = false; btn.textContent = '■ Stop Faith voice';
+    status.textContent = 'Faith voice · ready to listen';
+    audio.onended = () => { if (generation === faithVoiceGeneration) status.textContent = 'Narration complete'; };
+    audio.onerror = () => { if (generation === faithVoiceGeneration) status.textContent = 'Audio could not play. Try device voice.'; };
+    try { await audio.play(); if (generation === faithVoiceGeneration) status.textContent = 'Faith voice · narration'; } catch { if (generation === faithVoiceGeneration) status.textContent = 'Press Play on the audio controls to listen.'; }
+  } catch (err) {
+    if (generation !== faithVoiceGeneration || !root.isConnected) return;
+    stopFaithVoice();
+    status.textContent = err.message || 'Faith voice unavailable. Try device voice.';
+  }
+}
+function wireFaithVoice(root, endpoint, payload) {
+  const btn = root.querySelector('[data-faith-voice]');
+  if (btn) btn.addEventListener('click', () => {
+    if (faithVoiceRoot === root) { stopFaithVoice(); return; }
+    const request = typeof payload === 'function' ? payload() : payload;
+    if (request) playFaithVoice(root, endpoint, request);
+  });
+}
+const voiceControls = '<button type="button" data-faith-voice>▶ Listen · Faith voice</button>';
+const voicePlayer = '<div class="fdev-voice"><audio data-faith-audio controls preload="none" hidden aria-label="Faith voice narration"></audio><p data-faith-voice-status role="status"></p></div>';
+
 function stopSpeech() {
+  stopFaithVoice();
   if (S && S.narr) {
     S.narr.session += 1;
     if (S.narr.watchdog) { clearTimeout(S.narr.watchdog); S.narr.watchdog = null; }
@@ -162,11 +218,12 @@ function stopSpeech() {
     S.narr.idx = -1;
   }
   if (S) { S.speechOn = false; S.utter = null; }
+  document.querySelectorAll('[data-device-voice]').forEach(btn => { btn.textContent = 'Device voice'; });
   try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch { /* noop */ }
 }
 if (!window.__frSpeechGuard) {
   window.__frSpeechGuard = true;
-  window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/read')) stopSpeech(); });
+  window.addEventListener('hashchange', () => { stopSpeech(); });
   if ('speechSynthesis' in window && window.speechSynthesis) {
     refreshVoices();
     const ss = window.speechSynthesis;
@@ -734,6 +791,24 @@ const STYLE = `<style>
 #faith-read-app:has(.fread-drawer.is-open){position:relative;z-index:150}
 #faith-read-app .fread-reader-alert{padding:4px 0 12px;min-height:0}
 @media(max-width:720px){#faith-read-app .fread-container{width:calc(100% - 24px)}#faith-read-app .fread-section-head{align-items:flex-start;gap:8px}#faith-read-app .fread-reading-section{padding-top:16px}#faith-read-app .fread-section-head h1{font-size:36px}}
+
+.fdev-room{width:min(1020px,100%);margin:0 auto 70px;color:#f4eee2;background:#17130f;border:1px solid #51412b;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px #0006}
+.fdev-hero{min-height:340px;display:flex;align-items:flex-end;padding:clamp(24px,6vw,64px);background:linear-gradient(90deg,#0c0908ec 0%,#0c09089e 44%,#0c090830 100%),linear-gradient(0deg,#100d0a,transparent 60%),url('https://storage.googleapis.com/faith-films/assets/img/home/tile-pray.webp') center 42%/cover}
+.fdev-hero h1{font:500 clamp(42px,7vw,88px)/1.04 Georgia,serif;color:#fff3d8;max-width:740px;margin:12px 0 20px;letter-spacing:-.035em}
+.fdev-hero p{font:700 12px Inter,Arial,sans-serif;letter-spacing:1.5px;color:#e9c378;margin:0}
+.fdev-hero .fdev-date{color:#f4e8d1;letter-spacing:0;font-weight:400;font-size:15px}
+.fdev-content{max-width:760px;margin:auto;padding:clamp(24px,6vw,62px);font:400 clamp(17px,2.1vw,20px)/1.85 Georgia,serif}
+.fdev-content blockquote{margin:0 0 32px;border-left:3px solid #dcb66c;background:#211b13;padding:22px 24px;color:#f9e7ba;border-radius:0 10px 10px 0;font-size:1.13em}
+.fdev-content blockquote cite{display:block;margin-top:10px;color:#d4b785;font:600 13px Inter,Arial,sans-serif}
+.fdev-content h2{font:500 30px/1.2 Georgia,serif;color:#e7c888;margin:36px 0 12px}
+.fdev-content p{margin:0 0 20px}.fdev-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fdev-actions a,.fdev-actions button{font:700 13px/1.3 Inter,Arial,sans-serif;min-height:44px;padding:12px 16px;display:inline-flex;align-items:center;border:1px solid #a18957;border-radius:8px;color:#f2e4c5;background:#231b12;cursor:pointer;text-decoration:none}
+.fdev-actions button[data-faith-voice]{background:#e3bf76;color:#20180c;border-color:#e3bf76}
+.fdev-voice audio{width:100%;max-width:740px;margin:12px 0}.fdev-voice audio[hidden]{display:none!important}.fdev-voice p{font:400 13px/1.5 Inter,Arial,sans-serif;color:#e5cb99;margin:8px 0}.fdev-voice p:empty{display:none}
+.fdev-author{color:#c7bda9;font:400 13px/1.6 Inter,Arial,sans-serif;border-top:1px solid #433522;padding-top:24px}
+.fdev-footer{border-top:1px solid #433522;margin-top:32px;padding-top:22px}.fdev-archive{max-width:900px;margin:0 auto 60px;padding:20px}
+@media(max-width:600px){.fdev-room{border-radius:10px}.fdev-hero{min-height:300px;background-position:58% center}.fdev-content{padding:24px 19px}.fdev-actions a,.fdev-actions button{flex:1 1 auto;justify-content:center}}
+
 </style>`;
 
 
@@ -762,7 +837,7 @@ function faceHTML() {
   <div class="fread-bible-column"><div class="fread-chapter-rail"><div class="fread-current-label"><span>NOW READING</span><strong id="fread-current-ref">PSALMS 23</strong></div><span class="fread-leaf-count" id="fread-leaf-count" aria-live="polite"></span><div class="fread-chapter-controls"><button type="button" id="fread-prev" aria-label="Previous page or chapter">←</button><label for="fread-chapter-select" class="fread-sr">Chapter</label><select id="fread-chapter-select" aria-label="Select chapter"></select><button type="button" id="fread-next" aria-label="Next page or chapter">→</button></div><div class="fread-mode-toggle" role="group" aria-label="Reading mode"><button type="button" id="fread-mode-book" class="is-active">BOOK</button><button type="button" id="fread-mode-scroll">SCROLL</button></div><button type="button" class="fread-rail-btn" id="fread-open-library">☷ &nbsp; BOOKS</button><button type="button" class="fread-rail-btn" id="fread-open-desk">✎ &nbsp; NOTES</button></div>
   <div class="fread-open-book" id="fread-open-book" aria-label="Open Bible pages"><div class="fread-book-gutter" aria-hidden="true"></div><article class="fread-paper fread-paper-left"><div class="fread-paper-top"><span id="fread-left-testament">OLD TESTAMENT</span><span>16:3 FAITH</span></div><div class="fread-paper-inner"><div id="fread-left-verses" class="fread-verses" aria-label="First Bible page"></div></div><div class="fread-page-num"><span>KING JAMES VERSION</span><span id="fread-left-number"></span></div></article><article class="fread-paper fread-paper-right"><div class="fread-paper-top"><span id="fread-right-title">PSALMS · 23</span><span>THE LIVING WORD</span></div><div class="fread-paper-inner fread-paper-right-inner"><div id="fread-right-verses" class="fread-verses" aria-label="Second Bible page"></div></div><div class="fread-page-num"><span id="fread-right-number"></span><span>16:3 FAITH / READ</span></div></article></div><div class="fread-scroll" id="fread-scroll" hidden><div class="fread-scroll-verses fread-verses" id="fread-scroll-verses"></div><div class="fread-scroll-foot"><button type="button" id="fread-scroll-prev">← PREV CHAPTER</button><button type="button" id="fread-scroll-next">NEXT CHAPTER →</button></div></div><div class="fread-chapter-card" id="fread-chapter-card" hidden aria-hidden="true"><div><div class="fread-chapter-card-kicker" id="fread-chapter-card-kicker">THE BOOK OF PSALMS</div><div class="fread-chapter-card-title" id="fread-chapter-card-title">CHAPTER 23</div><div class="fread-chapter-card-rule"></div></div></div>
   <div id="fread-reader-alert" class="fread-reader-alert" role="status" aria-live="polite"></div>
-  <div class="fread-reader-actions"><div class="fread-reader-action-left"><button id="fread-speech" type="button">◉ &nbsp; READ ALOUD — DEVICE VOICE</button><button id="fread-save-chapter" type="button">☆ &nbsp; SAVE THIS CHAPTER</button></div><div class="fread-reader-action-right"><button id="fread-font-down" type="button" aria-label="Decrease text size">A−</button><button id="fread-font-up" type="button" aria-label="Increase text size">A+</button><button id="fread-copy" type="button">COPY ↗</button></div></div>
+  <div class="fread-reader-actions"><div class="fread-reader-action-left">${voiceControls}<button id="fread-speech" type="button">◉ &nbsp; READ ALOUD — DEVICE VOICE</button><button id="fread-save-chapter" type="button">☆ &nbsp; SAVE THIS CHAPTER</button></div><div class="fread-reader-action-right"><button id="fread-font-down" type="button" aria-label="Decrease text size">A−</button><button id="fread-font-up" type="button" aria-label="Increase text size">A+</button><button id="fread-copy" type="button">COPY ↗</button></div></div>${voicePlayer}
   <p class="fr-disclosure"><b>On this device:</b> your highlights, margin notes and saved chapters live in this browser only — they are not stored in an account. Your reading place is kept the same way. Tap any verse to highlight it.</p>
   </div>
   <aside class="fread-side-desk fread-drawer fread-drawer-r" id="fread-desk-drawer" aria-label="Reading tools"><button type="button" class="fread-drawer-close" data-close-drawers aria-label="Close desk">✕</button>
@@ -1633,6 +1708,7 @@ function syncSpeechBtn(root) {
   b.innerHTML = active ? '■ &nbsp; STOP AUDIO' : '◉ &nbsp; READ ALOUD — DEVICE VOICE';
 }
 function toggleSpeech(root) {
+  stopFaithVoice();
   sceneStandDown(root);
   const d = S.desk;
   if (!d.verses.length) { toast(root, 'Load a passage before using Read Aloud.'); return; }
@@ -1712,6 +1788,7 @@ function wireDesk(root) {
   if (pm) pm.addEventListener('click', () => { S.desk.warm = !S.desk.warm; storeReaderPrefs(); renderSpread(root); toast(root, S.desk.warm ? 'Warm paper mode.' : 'Cool paper mode.'); });
   const fc = $('#fread-focus');
   if (fc) fc.addEventListener('click', () => { const book = $('#fread-open-book'); const on = book.classList.toggle('is-expanded'); fc.setAttribute('aria-pressed', String(on)); fc.innerHTML = on ? '◫ BOOK VIEW' : '⛶ FOCUS'; renderSpread(root); toast(root, on ? 'Focus mode: larger reading pages.' : 'Two-page Bible view.'); });
+  wireFaithVoice(root, '/api/alex/bible/audio', () => { const book = deskBooks().find(b => b.name === S.desk.book); return book && S.desk.verses.length ? {translation:'KJV', bookNr:book.nr, chapter:S.desk.chapter} : null; });
   const sp = $('#fread-speech');
   if (sp) sp.addEventListener('click', () => toggleSpeech(root));
   const sv = $('#fread-save-chapter');
@@ -1933,109 +2010,54 @@ function sampleHTML(entry, day) {
 }
 
 /* ---- Devotionals door (ported; back target = the Living Word face) ------ */
-async function showDevotionals(root, page = 0) {
-  stopSpeech();
-  S.view = 'devotionals'; S.devPage = page;
-  setHubWide(false);
-  mount(root, shellHTML(`<p class="rd-note">Loading the archive…</p>`));
-  await loadDevotionals();
-  const list = publishedDev();
-  const per = 10, pages = Math.ceil(list.length / per);
-  const slice = list.slice(page * per, page * per + per);
-  mount(root, shellHTML(`
-    <div class="rd-bar"><button class="rd-btn" data-act="doors">← Back to the desk</button></div>
-    <div class="rd-sechead"><div><p class="rd-pretag">02 / DAILY FUEL</p><h2 class="rd-sech2">FOR THE DAYS<br><em>YOU FEEL EVERYTHING.</em></h2><p class="rd-secsub">Some days you need a sermon. Other days you need three sentences and somebody to understand.</p></div><div class="rd-headart">THE DAILY TAPES <span>✦</span> SERIES 001</div></div>
-    <p class="rd-note" data-testid="dev-count">${list.length} published entries · daily from April 20, 2026, with select dates pending publication · newest first · page ${page + 1} of ${pages}</p>
-    <div class="rd-list">${slice.map((e, i) => `<button class="rd-item" data-entry="${esc(e.id)}"><span class="rd-itemnum">${String(page * per + i + 1).padStart(2, '0')}</span><span class="rd-itemmain"><b>${esc(e.title)}</b><span>${esc(e.date)} · ${esc(e.reference)} · ${esc(e.readTime || '2 min read')}</span></span></button>`).join('')}</div>
-    <div class="rd-bar">
-      <button class="rd-btn" data-pg="-1" ${page === 0 ? 'disabled' : ''}>← Newer</button>
-      <button class="rd-btn" data-pg="1" ${page >= pages - 1 ? 'disabled' : ''}>Older →</button>
-    </div>`));
-  root.querySelector('[data-act="doors"]').addEventListener('click', () => showFace(root));
-  root.querySelectorAll('[data-entry]').forEach((b) => b.addEventListener('click', () => showDevotional(root, b.dataset.entry)));
-  root.querySelectorAll('[data-pg]').forEach((b) => { if (!b.disabled) b.addEventListener('click', () => showDevotionals(root, page + parseInt(b.dataset.pg, 10))); });
-}
-
-async function showDevotional(root, id) {
-  stopSpeech();
-  S.view = 'devotional';
-  setHubWide(false);
-  await loadDevotionals();
-  const list = publishedDev();
-  const idx = list.findIndex((e) => e.id === id);
-  const e = list[idx];
-  if (!e) { showDevotionals(root); return; }
-  S.devEntry = e;
-  let done = false;
-  try { done = !!JSON.parse(localStorage.getItem(LS_DONE) || '{}')[e.id]; } catch { /* noop */ }
-  const newer = list[idx - 1], older = list[idx + 1];
-  mount(root, shellHTML(`
-    <div class="rd-bar"><button class="rd-btn" data-act="archive">← Archive</button><button class="rd-btn" data-act="doors">Back to the desk</button></div>
-    <p class="rd-pretag">DAILY FUEL / ${esc(e.date)} · ${esc(e.readTime || '2 min read')}</p>
-    <h2 data-testid="dev-title" style="margin-top:10px">${esc(e.title)}</h2>
-    <p class="rd-meta" style="margin-top:6px">SCRIPTURE · ${esc(e.reference)}</p>
-    <div class="rd-quote">“${esc(e.verse)}”</div>
-    <div class="rd-body" data-testid="dev-body">${e.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-    <p class="rd-note">— Written by Pastor Jeremy “Chico” Mills, founder of 16:3 Faith</p>
-    <div class="rd-card" data-testid="dev-reflection"><h3>Reflection</h3><div class="rd-body">
-      <p>01 · What does ${esc(e.reference)} say to the specific situation you're in right now?</p>
-      <p>02 · Where in your life are you carrying something that belongs in God's hands?</p>
-      <p>03 · What's one concrete thing you can do today that lines up with the truth in this devotional?</p></div></div>
-    <div class="rd-card" data-testid="dev-prayer"><h3>Prayer</h3>
-      <div class="rd-body"><p><i>Lord, I come to You with what this devotional surfaced in me. The words of ${esc(e.title)} are true, and I need them to be true in my life today. Anchor me in ${esc(e.reference)}. I don't have this figured out — but I trust the One who does. Amen.</i></p></div></div>
-    <div class="rd-bar">
-      <button class="rd-btn" data-nav-entry="${newer ? esc(newer.id) : ''}" ${newer ? '' : 'disabled'}>← Newer</button>
-      <button class="rd-btn goldb" data-act="complete" ${done ? 'disabled' : ''}>${done ? 'Completed ✓' : 'Mark as complete'}</button>
-      <button class="rd-btn" data-nav-entry="${older ? esc(older.id) : ''}" ${older ? '' : 'disabled'}>Older →</button>
-    </div>
-    <p class="rd-note">Saved on this device. No streaks, timers, or pressure.</p>`));
-  root.querySelector('[data-act="archive"]').addEventListener('click', () => showDevotionals(root, S.devPage));
-  root.querySelector('[data-act="doors"]').addEventListener('click', () => showFace(root));
-  root.querySelectorAll('[data-nav-entry]').forEach((b) => { if (b.dataset.navEntry) b.addEventListener('click', () => showDevotional(root, b.dataset.navEntry)); });
-  const cbtn = root.querySelector('[data-act="complete"]');
-  if (cbtn && !done) cbtn.addEventListener('click', () => {
-    try { const all = JSON.parse(localStorage.getItem(LS_DONE) || '{}'); all[e.id] = new Date().toISOString(); localStorage.setItem(LS_DONE, JSON.stringify(all)); } catch { /* noop */ }
-    cbtn.disabled = true; cbtn.textContent = 'Completed ✓';
+async function showDevotionals(root, id = null) {
+  stopSpeech(); S.view = 'devotional'; setHubWide(true);
+  mount(root, STYLE + '<p class="rd-note">Loading the daily devotional…</p>');
+  try { await loadDevotionals(); } catch { if(root.isConnected) mount(root, STYLE + '<p class="rd-err">Devotionals are temporarily unavailable. Please try again.</p>'); return; }
+  if (!root.isConnected) return;
+  const list = publishedDev(), e = id ? list.find(x => x.id === id) : list[0];
+  if (!e) { mount(root, STYLE + '<div class="fdev-archive"><p>No published devotional is available for this date.</p><a href="#/read/devotionals">Daily Devotional</a></div>'); return; }
+  const idx = list.indexOf(e), newer = list[idx-1], older = list[idx+1];
+  const date = new Date(e.date + 'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  let done = false; try { done = !!JSON.parse(localStorage.getItem(LS_DONE)||'{}')[e.id]; } catch {}
+  const text = [e.title,e.reference,e.verse,...e.body].join('\n\n');
+  mount(root, STYLE + `<article class="fdev-room">
+    <header class="fdev-hero"><div><p>${e.date === todayISO() ? 'TODAY’S DEVOTIONAL' : 'DAILY DEVOTIONAL'}</p><h1 data-testid="dev-title">${esc(e.title)}</h1><p class="fdev-date">${esc(date)} · ${esc(e.readTime || '2 min read')}</p></div></header>
+    <div class="fdev-content">
+      <div class="fdev-actions">${voiceControls}<button type="button" data-device-voice>Device voice</button><a href="#/read/devotionals/archive">Devotional archive</a></div>${voicePlayer}
+      <blockquote>“${esc(e.verse)}”<cite>${esc(e.reference)} · devotional excerpt · <a href="#/read/passage/${encodeURIComponent(e.reference)}">Read in the KJV Bible ↗</a></cite></blockquote>
+      <div data-testid="dev-body">${e.body.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+      <p class="fdev-author">Pastor Jeremy “Chico” Mills · 16:3 Faith</p>
+      <section data-testid="dev-reflection"><h2>Reflect</h2><p>What does this passage speak into your life today? What is one thing you can put into practice?</p></section>
+      <section data-testid="dev-prayer"><h2>Pray</h2><p>Lord, help me receive Your Word with an open heart and live it out today. Guide my steps and give me faith to trust You. Amen.</p></section>
+      <div class="fdev-footer fdev-actions">${newer?`<a href="#/read/devotional/${encodeURIComponent(newer.id)}">← Newer</a>`:''}<button type="button" data-complete ${done?'disabled':''}>${done?'Completed ✓':'Mark as complete'}</button>${older?`<a href="#/read/devotional/${encodeURIComponent(older.id)}">Older →</a>`:''}<a href="#/read">Open Bible</a></div>
+    </div></article>`);
+  wireFaithVoice(root, '/api/alex/say', {text});
+  const device = root.querySelector('[data-device-voice]');
+  device.addEventListener('click', ()=>{
+    if (!window.speechSynthesis) { root.querySelector('[data-faith-voice-status]').textContent='Device narration is not supported in this browser.'; return; }
+    if (device.textContent === 'Stop device voice') { stopSpeech(); device.textContent='Device voice'; return; }
+    stopSpeech(); const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.88;
+    const voices=window.speechSynthesis.getVoices(); const v=voices.find(x=>/^en-US/i.test(x.lang)&&!x.localService)||voices.find(x=>/^en/i.test(x.lang));
+    if(v) u.voice=v;
+    device.textContent='Stop device voice'; u.onend=u.onerror=()=>{ device.textContent='Device voice'; }; window.speechSynthesis.speak(u);
+  });
+  root.querySelector('[data-complete]').addEventListener('click', ev=>{
+    try { const all=JSON.parse(localStorage.getItem(LS_DONE)||'{}');all[e.id]=new Date().toISOString();localStorage.setItem(LS_DONE,JSON.stringify(all));ev.target.disabled=true;ev.target.textContent='Completed ✓'; } catch {}
   });
 }
-
-/* ---- Today's Word door (ported; its Bible door now opens the desk) ------ */
-async function showWord(root) {
-  stopSpeech();
-  S.view = 'word';
-  setHubWide(false);
-  mount(root, shellHTML(`<p class="rd-note">Loading today's word…</p>`));
-  await loadDevotionals();
-  const e = todaysEntry();
-  if (!e) {
-    mount(root, shellHTML(`<div class="rd-bar"><button class="rd-btn" data-act="doors">← Back to the desk</button></div><div class="rd-err">No daily word is available in the baked devotional data for today (${todayISO()}). Nothing is fabricated in its place.</div>`));
-    root.querySelector('[data-act="doors"]').addEventListener('click', () => showFace(root));
-    return;
-  }
-  const dstr = new Date(e.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  mount(root, shellHTML(`
-    <div class="rd-bar"><button class="rd-btn" data-act="doors">← Back to the desk</button></div>
-    <div class="rd-today">
-      <div>
-        <p class="rd-pretag">03 / TODAY'S WORD <span class="rd-red">/ EVERY DAY</span></p>
-        <p class="rd-today-label">A VERSE FOR THE RIGHT NOW · ${esc(dstr.toUpperCase())}</p>
-        <h2 data-testid="word-title">${esc(e.title.toUpperCase())}</h2>
-        <p class="rd-today-ref">${esc(e.reference)} / KJV</p>
-        <div class="rd-quote" data-testid="word-verse">“${esc(e.verse)}”</div>
-        <div class="rd-body"><p>${esc(e.body[0])}</p></div>
-        <div class="rd-bar"><button class="rd-btn goldb" data-act="full">Read the full devotional</button><button class="rd-btn" data-act="open-ref">Open ${esc(e.reference)} in the Bible</button></div>
-        <p class="rd-note">From the day's devotional — the same word the homepage carries.</p>
-      </div>
-      <div class="rd-today-art"><div class="rd-seal"><div class="rd-seal-center"><span>16:3</span><b>THE WORD</b><small>PROVERBS 16:3 · KJV</small></div></div><div class="rd-sticker">THE WORD<br>STANDS.</div></div>
-    </div>`));
-  root.querySelector('[data-act="doors"]').addEventListener('click', () => showFace(root));
-  root.querySelector('[data-act="full"]').addEventListener('click', () => showDevotional(root, e.id));
-  root.querySelector('[data-act="open-ref"]').addEventListener('click', async () => {
-    const books = await loadBooks();
-    const ref = parseReference(e.reference, books);
-    if (ref) showFace(root, { book: ref.book.name, chapter: ref.chapter, verse: ref.verse });
-  });
+async function showDevotionalArchive(root,page=0) {
+  stopSpeech(); S.view='devotionals';setHubWide(true);
+  mount(root,STYLE+'<p class="rd-note">Loading the archive…</p>');
+  try {await loadDevotionals();}catch{if(root.isConnected)mount(root,STYLE+'<p class="rd-err">The archive is temporarily unavailable.</p>');return;}
+  if(!root.isConnected)return;
+  const list=publishedDev(),per=12,pages=Math.max(1,Math.ceil(list.length/per));
+  page=Math.max(0,Math.min(page,pages-1));const slice=list.slice(page*per,page*per+per);
+  mount(root,STYLE+`<section class="fdev-archive"><div class="fdev-actions"><a href="#/read/devotionals">← Today’s devotional</a></div><h1>Devotional archive</h1><p class="rd-note" data-testid="dev-count">${list.length} published entries · Page ${page+1} of ${pages}</p><div class="rd-list">${slice.map(e=>`<a class="rd-item" href="#/read/devotional/${encodeURIComponent(e.id)}"><span class="rd-itemmain"><b>${esc(e.title)}</b><span>${esc(e.date)} · ${esc(e.reference)}</span></span></a>`).join('')}</div><div class="fdev-actions"><button data-pg="-1" ${page===0?'disabled':''}>← Newer</button><button data-pg="1" ${page>=pages-1?'disabled':''}>Older →</button></div></section>`);
+  root.querySelectorAll('[data-pg]').forEach(b=>b.addEventListener('click',()=>showDevotionalArchive(root,page+Number(b.dataset.pg))));
 }
+function showDevotional(root,id){ return showDevotionals(root,id); }
+function showWord(root){ return showDevotionals(root); }
 
 /* CP4 — Read AI Insights (ported): an explainer keyed to the DAY'S
    VERSE — the same devotional entry Today's Word carries, from the
@@ -2066,12 +2088,20 @@ async function fillRdAi(root) {
 }
 
 export function render(root) {
-  S = freshState();
-  loadReaderPrefs();
-  /* #/read/word lands on the Today's Word page itself (Home's Today's
-     Word button points here) — not the generic desk face, whose reader
-     defaults to Psalms 23 / the saved position. */
-  if (location.hash.startsWith('#/read/devotionals')) showDevotionals(root);
-  else if (location.hash.startsWith('#/read/word')) showWord(root);
-  else showFace(root);
+  stopSpeech(); S = freshState(); loadReaderPrefs();
+  const path = location.hash.split('?')[0];
+  if (path === '#/read/devotionals/archive') return showDevotionalArchive(root);
+  if (path === '#/read/devotionals' || path === '#/read/word') return showDevotionals(root);
+  if (path.startsWith('#/read/devotional/')) { try {return showDevotionals(root,decodeURIComponent(path.slice('#/read/devotional/'.length)));}catch{return showDevotionals(root);} }
+  if (path.startsWith('#/read/passage/')) {
+    mount(root, STYLE + '<p class="rd-note">Loading Scripture…</p>');
+    loadBooks().then(books => {
+      if(!root.isConnected)return;
+      const ref=parseReference(decodeURIComponent(path.slice('#/read/passage/'.length)),books);
+      if(ref && ref.chapter>=1 && ref.chapter<=ref.book.chapters) { S.desk.book=ref.book.name;S.desk.chapter=ref.chapter;S.desk.focusVerse=ref.verse; }
+      showFace(root);
+    }).catch(()=>{if(root.isConnected)showFace(root);});
+    return;
+  }
+  showFace(root);
 }
