@@ -66,6 +66,30 @@ jobs:
           echo "Source QA failures: $failed"
           echo "Visual movement, human/group identity and actual browser audio still require separate inspection."
           if [ "$failed" -ne 0 ]; then exit 1; fi
+      - name: Capture canonical artist portraits for identity comparison
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p cinematic-qa-evidence/originals
+          python3 - <<'PY'
+          import json,subprocess,tempfile,os
+          data=json.load(open('assets/data/faith-gold-frame-cinematics.json'))
+          for item in data['artists']:
+              url=item.get('portrait')
+              slug=item['slug']
+              if not url:
+                  print('NO ORIGINAL PORTRAIT',slug)
+                  continue
+              with tempfile.TemporaryDirectory() as folder:
+                  original=os.path.join(folder,'reference.webp')
+                  dest='cinematic-qa-evidence/originals/'+slug+'-original.jpg'
+                  try:
+                      subprocess.run(['curl','--fail','--location','--silent','--show-error','--retry','2','--output',original,url],check=True,timeout=60)
+                      subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',original,'-vf','scale=320:-1','-frames:v','1',dest],check=True,timeout=45)
+                      print('ORIGINAL PORTRAIT OK',slug)
+                  except Exception as exc:
+                      print('ORIGINAL PORTRAIT UNAVAILABLE',slug,str(exc)[:160])
+          PY
       - name: Save frame evidence
         if: always()
         uses: actions/upload-artifact@v4
