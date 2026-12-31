@@ -615,7 +615,7 @@ function heritageDoor({title, subtitle, href, poster, four=false, images=[], fil
         ${film ? `<video class="heritage-video" src="${esc(film)}" poster="${esc(poster || FAITH_ART+'hero-label-phone.webp')}" muted playsinline preload="metadata" aria-hidden="true"></video>` : ''}
         <span class="heritage-shade"></span><span class="heritage-caption"><span><strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span><span class="heritage-arrow">→</span></span>
       </span>
-      <span class="heritage-end" aria-hidden="true"><span class="heritage-mark">16:3 FAITH</span><strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span>
+      <span class="heritage-end" aria-hidden="true"><span class="heritage-mark" aria-label="16:3 Faith"><span>16:3</span> <b>FAITH</b></span><strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span>
     </a>
     <button type="button" class="heritage-pause" aria-pressed="false" aria-label="Pause ${esc(title)} cinematic">Ⅱ</button>
   </article>`;
@@ -684,7 +684,19 @@ function renderTwoDoors(root) {
     cleanups.push(() => { stop(); document.removeEventListener('visibilitychange', visibility); if (io) io.disconnect(); });
     sync();
   });
-  root.__heritageCinemaCleanup = () => cleanups.forEach(fn => fn());
+  const detach = typeof MutationObserver !== 'undefined'
+    ? new MutationObserver(() => {
+        if (!root.querySelector('.heritage-pair')) {
+          if (root.__heritageCinemaCleanup) root.__heritageCinemaCleanup();
+          root.__heritageCinemaCleanup = null;
+        }
+      })
+    : null;
+  if (detach) detach.observe(root, {childList:true});
+  root.__heritageCinemaCleanup = () => {
+    if (detach) detach.disconnect();
+    cleanups.forEach(fn => fn());
+  };
 }
 
 export function render(root, { navigate }) {
