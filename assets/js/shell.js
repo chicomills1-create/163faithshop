@@ -2779,7 +2779,7 @@ async function loadHub(name) {
     const t0 = performance.now();
     /* SIGN-IN PAGE (2026-11-24): #/join is the same module as #/signin —
        hubs/signin.js reads the hash to pick its mode. */
-    const file = name === 'join' ? 'signin' : name;
+    const file = name === 'join' ? 'signin' : name === 'ministry' ? 'home' : name;
     /* FRESHNESS PILL (2026-12-19): hub modules load under the boot build
        stamp so a fresh load after a deploy never executes a stale cached
        module (records.js included). No stamp — the fetch failed — means
@@ -2937,7 +2937,7 @@ async function navigate(name) {
   if (name === 'listen') name = 'records';
   if (name === 'account') { /* the account desk IS Settings — the guessed #/account URL rendered a blank main area; land on the real page */ history.replaceState(null, '', '#/settings'); name = 'settings'; }
   if (name === 'devotionals') { /* the legacy devotionals URL silently fell back to Home (daily review 2026-12-28) — land on the real Daily Fuel archive */ history.replaceState(null, '', '#/read/devotionals'); name = 'read'; }
-  if (name === 'watch') { /* retired door — every old link lands on the house Films section */ const rest = window.location.hash.slice('#/watch'.length); history.replaceState(null, '', '#/films' + (rest && rest.startsWith('/') ? rest : '')); name = 'films'; } if (![...HUB_ORDER, 'home', 'people', 'pastor', 'signin', 'join', 'records', 'settings', 'privacy', 'moderation'].includes(name)) name = 'home';
+  if (name === 'watch') { /* retired door — every old link lands on the house Films section */ const rest = window.location.hash.slice('#/watch'.length); history.replaceState(null, '', '#/films' + (rest && rest.startsWith('/') ? rest : '')); name = 'films'; } if (![...HUB_ORDER, 'home', 'ministry', 'people', 'pastor', 'signin', 'join', 'records', 'settings', 'privacy', 'moderation'].includes(name)) name = 'home';
   /* CLERK LOOP CURE (2026-12-24): Clerk's sign-in URL builder deposits
      redirect_url=<the entire current href> inside the fragment, where no
      reader consumes it; every failed pass wraps the href again. Strip the
