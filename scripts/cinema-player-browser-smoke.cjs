@@ -66,14 +66,25 @@ async function inspectFaithArtist(browser,artist,mobile){
  const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1365,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'});
  const report={label:'Faith '+artist.name+' '+kind,artist:artist.slug,album,kind,expectedFilm:artist.newCine,ok:false};
  try{
-  await page.goto('https://www.163faith.com/#/records/'+album,{waitUntil:'domcontentloaded',timeout:45000});
-  const buttons=page.locator('[data-play-src][data-play-sub]');
+  // A shared duo album has no solo-billed rows. Test each actual solo
+  // release from its own artist page; never count the shared duet twice.
+  const solo=['malachi','amara-grace'].includes(artist.slug);
+  const hasPremiere=['levi-hart','micah-sterling'].includes(artist.slug);
+  const route=solo?artist.slug:album;
+  report.route=route;
+  report.selection=solo?'solo artist release':hasPremiere?'non-premiere album row':'album play';
+  await page.goto('https://www.163faith.com/#/records/'+route,{waitUntil:'domcontentloaded',timeout:45000});
+  // The first album track of these two artists intentionally carries an
+  // official music video. It is a distinct playback mode, not the silent
+  // artist stage. Select an actual non-premiere row, with exact principal.
+  const selector=hasPremiere?'[data-row-src][data-row-sub]:not([data-row-video])':'[data-play-src][data-play-sub]';
+  const attr=hasPremiere?'data-row':'data-play';
+  const buttons=page.locator(selector);
   await buttons.first().waitFor({state:'attached',timeout:25000});
-  // Select the exact billed principal, not a guest or the duo's other singer.
-  const candidates=await buttons.evaluateAll((els,name)=>els.map((e,i)=>({i,sub:e.getAttribute('data-play-sub'),visible:e.getClientRects().length>0,isAlt:e.classList.contains('rec-alb-altbtn')})).filter(x=>x.visible&&!x.isAlt&&x.sub===name),artist.name);
-  if(!candidates.length)throw Error('No visible solo/principal row with exact billing '+artist.name);
+  const candidates=await buttons.evaluateAll((els,{name,attr})=>els.map((e,i)=>({i,sub:e.getAttribute(attr+'-sub'),visible:e.getClientRects().length>0,isAlt:e.classList.contains('rec-alb-altbtn')})).filter(x=>x.visible&&!x.isAlt&&x.sub===name),{name:artist.name,attr});
+  if(!candidates.length)throw Error('No visible solo/principal row with exact billing '+artist.name+' on '+route);
   const chosen=buttons.nth(candidates[0].i);
-  report.expectedSong=await chosen.getAttribute('data-play-src');
+  report.expectedSong=await chosen.getAttribute(attr+'-src');
   await chosen.click({timeout:15000});
   await page.waitForFunction(src=>{
    const p=window.FaithPlayer,v=document.querySelector('video.np-cine');
