@@ -885,14 +885,14 @@ function wallView(root, { liftedMode = false } = {}) {
   const title = liftedMode ? 'PRAYERS <em>LIFTED.</em>' : 'PRAYER <em>ROOM.</em>';
   const desc = liftedMode
     ? 'Requests the family has lifted — every one read and prayed over by real people.'
-    : 'Read real prayer requests, lift someone up, or share what is on your heart. No maze of separate rooms.';
+    : 'Read prayer requests, pray for someone, or share what is on your heart.';
   mount(root, `
     ${backBar()}
     <div class="pr-shell">
       ${sideNav(liftedMode ? 'lifted' : 'wall')}
       <section>
         <div class="pr-feed-head">
-          <div><span class="pr-eyebrow">THE HEART OF THIS PLACE</span><h2>${title}</h2><p>${desc}</p></div>
+          <div><h2>${title}</h2><p>${desc}</p></div>
           <button type="button" class="pr-outline-gold" data-nav="request">+ REQUEST PRAYER</button>
         </div>
         <div class="pr-status"><span><span class="pr-dot"></span><b>${liftedMode ? 'HOPE IS STILL HERE' : 'THE WALL IS OPEN'}</b></span><span class="src">${esc(S.wall.source || 'gathering…')}</span></div>
@@ -966,7 +966,6 @@ function showRequest(root) {
     mount(root, `
       ${backBar()}
       <div class="pr-page-head"><span class="pr-eyebrow">PRAY · REQUEST PRAYER</span><h1>SHARE YOUR <em>PRAYER.</em></h1><p>Bring your request before the Lord and let the 16:3 family stand with you.</p></div>
-      ${countersHTML()}
       <div class="pr-gate" data-testid="request-gate">
         <span class="pr-chip">Members only</span>
         <h2>Posting a prayer is for <span class="g">members</span></h2>
@@ -977,7 +976,7 @@ function showRequest(root) {
           <button class="pr-btn" data-act="join" type="button">Join free</button>
           <button class="pr-btn" data-act="wall" type="button">Read the wall instead</button>
         </div>
-        <p class="pr-note">No form is hidden behind this panel: signing in returns you here with the posting form open. Nothing is recorded until you post.</p>
+        <p class="pr-note">After signing in, return here to submit your prayer. Nothing is recorded until you post.</p>
       </div>`);
     wireBack(root);
     root.querySelector('[data-act="signin"]').addEventListener('click', () => document.getElementById('btn-signin')?.click());
