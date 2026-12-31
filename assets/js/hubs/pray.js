@@ -352,7 +352,20 @@ const STYLE = `<style>
 .pr-atmo::before{content:"";position:absolute;inset:-48px;background:url('https://storage.googleapis.com/faith-films/assets/img/pray/pray-dawn.webp') center 40%/cover no-repeat;opacity:.2;filter:blur(9px) brightness(.6) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);mask-image:radial-gradient(ellipse 56% 64% at 50% 42%,transparent 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.45) 85%,transparent 99%);animation:prAtmoDrift 90s ease-in-out infinite alternate}
 @keyframes prAtmoDrift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,1%,0)}}
 @media(max-width:768px){.pr-atmo::before{opacity:.08;animation:none}}
-@media(prefers-reduced-motion:reduce){.pr-atmo::before{animation:none}}</style>`;
+@media(prefers-reduced-motion:reduce){.pr-atmo::before{animation:none}}
+/* 2026-12-31 founder room focus: one prayer wall + one clear prayer request. */
+.pr-shell{display:block!important;max-width:960px;margin:14px auto 0}
+.pr-shell>.pr-side{display:none!important}
+.pr-feed-head{padding:20px 0 16px;gap:16px;align-items:center;flex-wrap:wrap}
+.pr-feed-head h2{font-size:clamp(35px,6vw,64px)!important;line-height:1.05}
+.pr-feed-head p{max-width:680px;font-size:15px;line-height:1.7}
+.pr-counters{display:none!important}
+.pr-controls{margin:18px 0 20px;gap:12px;flex-wrap:wrap}
+.pr-page-head{max-width:810px;margin:26px auto}
+.pr-page-head h1{font-size:clamp(35px,6vw,65px)}
+.pr-form,.pr-gate{max-width:810px;margin-left:auto;margin-right:auto}
+@media(max-width:700px){.pr-shell{margin-top:8px}.pr-feed-head{display:flex;flex-direction:column;align-items:stretch}.pr-feed-head .pr-outline-gold{width:100%;min-height:48px}.pr-controls{display:grid;gap:10px}.pr-chips{flex-wrap:wrap}.pr-search{width:100%}}
+</style>`;
 
 const STYLE2 = `<style>
 .pr-shell{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;align-items:start;margin-top:6px}
@@ -661,8 +674,8 @@ function wireCards(root) {
 }
 
 /* ---------------- shared pieces ------------------------------------------- */
-function backBar() { return `<div class="pr-bar"><button class="pr-btn" data-act="doors" type="button">← All doors</button></div>`; }
-function wireBack(root) { root.querySelector('[data-act="doors"]')?.addEventListener('click', () => showDoors(root)); }
+function backBar() { return S.view === 'wall' ? '' : `<div class="pr-bar"><button class="pr-btn" data-act="doors" type="button">← Prayer Room</button></div>`; }
+function wireBack(root) { root.querySelector('[data-act="doors"]')?.addEventListener('click', () => showWall(root)); }
 
 function extrasHTML() {
   return `<div class="pr-extras">
@@ -869,10 +882,10 @@ function paintWallList(root) {
 }
 
 function wallView(root, { liftedMode = false } = {}) {
-  const title = liftedMode ? 'PRAYERS <em>LIFTED.</em>' : 'THE PRAYER <em>WALL.</em>';
+  const title = liftedMode ? 'PRAYERS <em>LIFTED.</em>' : 'PRAYER <em>ROOM.</em>';
   const desc = liftedMode
     ? 'Requests the family has lifted — every one read and prayed over by real people.'
-    : 'Real burdens. Real encouragement. You&rsquo;re not praying alone.';
+    : 'Read real prayer requests, lift someone up, or share what is on your heart. No maze of separate rooms.';
   mount(root, `
     ${backBar()}
     <div class="pr-shell">
@@ -897,8 +910,7 @@ function wallView(root, { liftedMode = false } = {}) {
         <div data-listslot></div>
         <div class="pr-below"><span>YOU MADE IT THIS FAR.</span><strong>SOMEBODY NEEDED YOUR PRAYER TODAY.</strong><button type="button" data-nav="request">LEAVE YOUR OWN ↗</button></div>`}
       </section>
-    </div>
-    ${extrasHTML()}`);
+    </div>`);
   wireBack(root);
   wireNav(root);
   wireExtras(root);
@@ -1072,9 +1084,11 @@ export async function render(root) {
      counters prime from the baked snapshot (labeled), and the live pulse
      upgrades them in place when it answers — S.countersPatch is the
      upgrade's route back into this mount. No loading overlay (§4). */
-  showDoors(root);
+  // Enter the actual prayer wall immediately. No three-door lobby,
+  // no journal/game/supplementary choice between the visitor and prayer.
+  void showWall(root);
   const seq = S.mountSeq;
   S.countersPatch = () => { if (S.mountSeq === seq) patchCounters(root); };
   loadCounters().then(() => { publishDebug(); if (S.mountSeq === seq) patchCounters(root); }).catch(() => {});
-  primeWall().catch(() => {});
+  // showWall() owns the single live/snapshot wall request.
 }
