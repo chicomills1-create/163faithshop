@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-all-18-render-complete-technical-acceptance-pending",
+  "version": "2026-12-31-openart-18-release-staged-not-yet-merged",
   "definition": "Faith Records Tier 1 gold-frame principal original albums: every tracked album row is state playable with an actual src. Eligibility derived from assets/js/hubs/records.js shelfTierOf and albumRows, not the single-track label-artists.json view.",
   "reviewPolicy": "Founder has removed founder-review/approval as a prerequisite to final installation. All 18 already commissioned 20-second OpenArt films must be connected to public players and deployed after generation completion and engineering QA of real acting/movement, video delivery and audio isolation. No new paid generations or remakes without separate authorization; retain old fallback when new video objectively fails.",
   "totalEligible": 18,
@@ -14,7 +14,9 @@
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/gideon-vale.mp4",
       "openArtHistoryId": "Vl9f1rg11Rz44goIyBfM",
       "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/62170ea579a7919b03543707923998cd-19f25711-fc10-4fcb-b82f-076e20f6bab7_c2pa_1798700593622_4310a56f.mp4"
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/62170ea579a7919b03543707923998cd-19f25711-fc10-4fcb-b82f-076e20f6bab7_c2pa_1798700593622_4310a56f.mp4",
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/gideon-vale.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "jubal-banks",
@@ -25,7 +27,9 @@
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/jubal-banks.mp4",
       "openArtHistoryId": "DS70x1kMN7RiiC2h2SHA",
       "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e9aec44c4136a2e82d0f6ca1a7721314-7674acc8-d078-437f-8fc2-a9411adb2608_c2pa_1798700741878_58f572da.mp4"
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e9aec44c4136a2e82d0f6ca1a7721314-7674acc8-d078-437f-8fc2-a9411adb2608_c2pa_1798700741878_58f572da.mp4",
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/jubal-banks.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "levi-hart",
@@ -36,7 +40,9 @@
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/levi-hart.mp4",
       "openArtHistoryId": "RSX2N9puk99Qvg0Qdj3D",
       "upgradeStatus": "render-complete-integration-pending",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c0539266fc99d2ee62cde43378411275-4ae347ec-bd7b-4345-a2e0-b22956b7d52b_c2pa_1798701155056_6a0ca466.mp4"
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c0539266fc99d2ee62cde43378411275-4ae347ec-bd7b-4345-a2e0-b22956b7d52b_c2pa_1798701155056_6a0ca466.mp4",
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/levi-hart.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "micah-sterling",
@@ -47,7 +53,9 @@
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/micah-sterling.mp4",
       "openArtHistoryId": "32U50N6Vizo6BZWwhikt",
       "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5af1fbf02855ea12d14b5e38176bd909-c1cb9015-bd0d-4ca4-b428-9b275a1c6cac_c2pa_1798700716595_ee69f92a.mp4"
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5af1fbf02855ea12d14b5e38176bd909-c1cb9015-bd0d-4ca4-b428-9b275a1c6cac_c2pa_1798700716595_ee69f92a.mp4",
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/micah-sterling.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "alondra-solana",
@@ -71,7 +79,9 @@
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/june-abernathy.mp4",
       "openArtHistoryId": "lToz1yPprTrtgCjeedkc",
       "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5543dc3d1c596e95b187af78fcbbc0e5-c25ee040-c8a7-4b6b-a800-98017f592d87_c2pa_1798700960679_82f61ea8.mp4"
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5543dc3d1c596e95b187af78fcbbc0e5-c25ee040-c8a7-4b6b-a800-98017f592d87_c2pa_1798700960679_82f61ea8.mp4",
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/june-abernathy.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "miriam-shiloh",
@@ -82,7 +92,9 @@
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/miriam-shiloh.mp4",
       "openArtHistoryId": "j7L9eOqLd9anTV9IpqQe",
       "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e177eaf198bc5a3de20585559b998038-62241ecd-fa5b-40c4-a164-ae96a95de6dc_c2pa_1798700690643_4fb5dd5f.mp4"
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e177eaf198bc5a3de20585559b998038-62241ecd-fa5b-40c4-a164-ae96a95de6dc_c2pa_1798700690643_4fb5dd5f.mp4",
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/miriam-shiloh.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "titus-oyelaran",
@@ -106,7 +118,9 @@
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/emmanuel-darko.mp4",
       "openArtHistoryId": "7fCnP8bqZwEQjJnzjdzC",
       "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/79596d08fa76b6611232e802a3130ecc-1b5e6d24-6572-47a9-abe8-690e288ed14b_c2pa_1798699916938_19985c0a.mp4"
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/79596d08fa76b6611232e802a3130ecc-1b5e6d24-6572-47a9-abe8-690e288ed14b_c2pa_1798699916938_19985c0a.mp4",
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/emmanuel-darko.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "rebekah-acheampong",
@@ -117,7 +131,9 @@
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/rebekah-acheampong.mp4",
       "openArtHistoryId": "V0V1nkaxNY9BGPwnBqAa",
       "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/11ea8eb4f41160db7ca22f607c6bd453-e08ba93d-9c07-4a67-bd84-3bc16b286391_c2pa_1798700091618_f9be9436.mp4"
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/11ea8eb4f41160db7ca22f607c6bd453-e08ba93d-9c07-4a67-bd84-3bc16b286391_c2pa_1798700091618_f9be9436.mp4",
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/rebekah-acheampong.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "thaddeus-onyema",
@@ -128,7 +144,9 @@
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/thaddeus-onyema.mp4",
       "openArtHistoryId": "loBECbS0p64nK7Uq8oyt",
       "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/319f3250427db0726290659084a7965a-cf6e34ef-9071-4e51-aa8e-02916a4c1de2_c2pa_1798700843878_bfaa0377.mp4"
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/319f3250427db0726290659084a7965a-cf6e34ef-9071-4e51-aa8e-02916a4c1de2_c2pa_1798700843878_bfaa0377.mp4",
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/thaddeus-onyema.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "zipporah-nwankwo",
@@ -139,7 +157,9 @@
       "cine": "https://storage.googleapis.com/faith-films/assets/cine/zipporah-nwankwo.mp4",
       "openArtHistoryId": "YnCWQwEWcSpQ8rcg39zU",
       "upgradeStatus": "candidate-for-founder-review",
-      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5799e214ffb8cc80cc024c73dededd61-567732be-f0d4-4acc-9382-e8ec9ab863b9_c2pa_1798700708930_5cc2e216.mp4"
+      "newCine": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5799e214ffb8cc80cc024c73dededd61-567732be-f0d4-4acc-9382-e8ec9ab863b9_c2pa_1798700708930_5cc2e216.mp4",
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/zipporah-nwankwo.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "bartholomew-quarshie",
@@ -164,7 +184,9 @@
         "inBrowserMutedPlaybackVerified": false,
         "publicPlayerConnected": false,
         "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified."
-      }
+      },
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/bartholomew-quarshie.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "the-adebayo-family",
@@ -192,7 +214,9 @@
         "inBrowserMutedPlaybackVerified": false,
         "publicPlayerConnected": false,
         "notes": "Group identity requires manual frame comparison with canonical portrait; metadata alone does not prove member count, synchronized movement, or audio isolation."
-      }
+      },
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/the-adebayo-family.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "malachi",
@@ -219,7 +243,9 @@
         "inBrowserMutedPlaybackVerified": false,
         "publicPlayerConnected": false,
         "notes": "No full MP4 bytes/browser access through current execution tools; do not claim facial/body movement or HTTP reliability solely from provider metadata."
-      }
+      },
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/malachi.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "amara-grace",
@@ -244,7 +270,9 @@
         "inBrowserMutedPlaybackVerified": false,
         "publicPlayerConnected": false,
         "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified."
-      }
+      },
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/amara-grace.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "silas-reed",
@@ -269,7 +297,9 @@
         "inBrowserMutedPlaybackVerified": false,
         "publicPlayerConnected": false,
         "notes": "Provider metadata verifies completion, not playable HTTP, acting, silence or original likeness. Preserve public original until verified."
-      }
+      },
+      "preReleaseLegacyCine": "https://storage.googleapis.com/faith-films/assets/cine/silas-reed.mp4",
+      "releaseCutover": "staged-for-identity-and-motion-qa"
     },
     {
       "slug": "vesper-gold",
@@ -323,5 +353,5 @@
   "technicalQANote": "OpenArt completed and stored newCine URL does not qualify performance motion, film HTTP availability, original likeness, or correct player silence. Existing player sources must remain until the failed/unknown gates are checked.",
   "all18GenerationCompleted": true,
   "totalCompleteProvider": 18,
-  "releaseStatus": "NO FINAL RELEASE: actual video HTTP, visual movement, group identity, decode/muted browser, public music player QA not yet fully verified"
+  "releaseStatus": "STAGED only. New visual performance and original portrait identity QA must pass before main and public player cutover."
 }
