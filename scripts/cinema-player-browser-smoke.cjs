@@ -13,7 +13,18 @@ async function inspect(page,label,albumUrl,buttonSelector,filmMatch){
   const button=page.locator(buttonSelector).first();
   report.button={text:(await button.textContent())?.trim().slice(0,100),playSrc:await button.getAttribute('data-play-src'),sub:await button.getAttribute('data-play-sub')};
   await button.click({timeout:16000});
-  await page.waitForTimeout(5500);
+  await page.waitForTimeout(1200);
+  if(label==='Kairo'){
+    const open=page.locator('button[aria-label^="Open the full player"]');
+    if(await open.count())await open.first().click();
+  }
+  await page.waitForTimeout(4300);
+  if(label==='Faith'){
+    report.playerState=await page.evaluate(()=>{
+      const p=window.FaithPlayer;
+      return p?{nowPlayingOpen:p.npOpen,engine:p.engine,audioState:p.audioState(),title:p.current?.title,cine:p.current?.cine||null,cover:p.current?.cover||null,queueLength:p.queue?.length}:null;
+    });
+  }
   report.videos=await page.evaluate(()=>[...document.querySelectorAll('video')].map(v=>({source:v.currentSrc||v.src,muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,time:v.currentTime,paused:v.paused,readyState:v.readyState,seen:v.getClientRects().length>0})));
   report.audios=await page.evaluate(()=>[...document.querySelectorAll('audio')].map(a=>({source:a.currentSrc||a.src,time:a.currentTime,paused:a.paused,readyState:a.readyState,volume:a.volume,muted:a.muted})));
   report.audioResponses=responses.slice(-15);
