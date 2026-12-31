@@ -501,8 +501,8 @@ const AVA_TONES = [
 const avaTone = (name) => { let h = 0; for (const c of String(name || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return AVA_TONES[h % AVA_TONES.length]; };
 const avatarHtml = (name, url, house) => house
   ? `<span class="bk-ava house">16:3</span>`
-  : url
-    ? `<span class="bk-ava"><img src="${esc(url)}" alt="" loading="lazy" onerror="this.parentNode.textContent='${esc(initials(name))}'"></span>`
+  : safePostMedia(url)
+    ? `<span class="bk-ava"><img src="${esc(safePostMedia(url))}" alt="" loading="lazy" onerror="this.parentNode.textContent='${esc(initials(name))}'"></span>`
     : `<span class="bk-ava" style="background:${avaTone(name)}">${esc(initials(name))}</span>`;
 const relTime = (iso) => {
   const t = new Date(iso).getTime(); if (!isFinite(t)) return '';
@@ -676,7 +676,7 @@ function applyRxTruth(p) {
 const countsSettled = () => S.loaded && (S.mode !== 'live' || S.chainSettled);
 const normName = (s) => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
 const numOrNull = (v) => { const n = typeof v === 'string' && v.trim() !== '' ? Number(v) : v; return typeof n === 'number' && isFinite(n) ? n : null; };
-const absMedia = (u) => (u && u.startsWith('/') ? API_BASE + u : (u ?? null));
+const absMedia = (u) => safePostMedia(u) || null;
 function normalizeProfile(j) {
   const p = j?.profile || null;
   if (!p) return null;
@@ -2462,16 +2462,16 @@ function peopleStripHtml() {
   if (!S.peopleQuery && S.peopleResults == null) return '';
   return `<div class="bk-pers"><div class="lab">${S.peopleResults != null ? 'LIVE FROM THE MEMBER SEARCH' : 'FROM THE DIRECTORY'}</div>
     ${rows.length ? `<div class="bk-persrow">${rows.map((r) => `<button type="button" class="bk-perchip" data-profile="${esc(r.userId)}">${avatarHtml(r.name, r.avatar, r.userId === HOUSE_ID)}<span>${esc(r.name)}${r.sub ? ` · ${esc(r.sub)}` : ''}</span></button>`).join('')}</div>`
-      : '<p class="bk-note" style="margin:0">No member matches that name in the live search.</p>'}</div>`;
+      : '<p class="bk-note" style="margin:0">No members match that name.</p>'}</div>`;
 }
 function viewMembers() {
   const list = S.members;
   return `<button type="button" class="bk-back" data-view="latest">← BACK TO LATEST</button>
   <div class="bk-feedhead"><div><span class="eyebrow">THE FAMILY DIRECTORY</span><h2>Every face <em>matters.</em></h2></div></div>
-  <p class="bk-note">${S.counters ? `<b style="color:var(--gold)">${S.counters.members} members</b> in the family (the community pulse total) · ` : ''}<b style="color:var(--gold)">${list.length} profiles listed</b> in the directory below — the members evidenced in the wall's own pages${S.mode === 'live' ? ' and this live pull' : ' of the capture'}. Two different counts, labeled: the pulse counts every registered member; this directory lists the profiles the wall's pages evidence — real people only; nobody is invented to fill a grid. Search runs against the live member index.</p>
-  <form class="bk-search" data-peoplesearch><input type="search" placeholder="Search the family by name…" value="${esc(S.peopleQuery)}" aria-label="Search members by name"><button type="submit">SEARCH</button></form>
+  <p class="bk-note">${S.counters ? `<b style="color:var(--gold)">${S.counters.members}</b> registered members · ` : ''}<b style="color:var(--gold)">${list.length} profiles listed</b>. Search for a member by name.</p>
+  <form class="bk-search" data-peoplesearch><input type="search" placeholder="Search the family by name…" value="${esc(S.peopleQuery)}" aria-label="Search members by name"><button type="submit">SEARCH</button>${S.peopleQuery ? '<button type="button" data-clear-members>CLEAR</button>' : ''}</form>
   ${peopleStripHtml()}
-  <div class="bk-mgrid">${list.map((m) => m.id ? `
+  <div class="bk-mgrid"${S.peopleQuery ? ' hidden style="display:none"' : ''}>${list.map((m) => m.id ? `
     <button type="button" class="bk-mcard" data-profile="${esc(m.id)}">${avatarHtml(m.name, m.avatar, false)}
       <strong>${esc(m.name)}${m.verified ? ' <span class="bk-ver">✦</span>' : ''}</strong>
       <small>${m.location ? esc(m.location) + ' · ' : ''}${(m.postsInPull ?? m.posts) != null ? (m.postsInPull ?? m.posts) + (((m.postsInPull ?? m.posts) === 1) ? ' post' : ' posts') + (S.mode === 'live' ? ' in this pull' : ' in capture') : ''}</small>
@@ -3440,6 +3440,7 @@ function paint(keepScroll = false) {
   main.querySelectorAll('[data-joingate]').forEach((n) => n.addEventListener('click', () => {
     const panel = n.parentElement.querySelector('[data-joingatepanel]'); if (panel) panel.classList.toggle('open');
   }));
+  main.querySelector('[data-clear-members]')?.addEventListener('click', () => { S.peopleQuery = ''; S.peopleResults = null; paint(); });
   const form = main.querySelector('[data-peoplesearch]');
   if (form) form.addEventListener('submit', async (e) => {
     e.preventDefault();
