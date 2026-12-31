@@ -1,0 +1,35 @@
+name: All 27 public Kairo album music+cinema player acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - qa/kairo-27-player-browser-inputs.json
+      - scripts/kairo-27-player-browser-audit.cjs
+      - .github/workflows/kairo-27-player-browser-audit.yml
+permissions:
+  contents: read
+jobs:
+  audit-all-27-album-players:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser runner
+        run: |
+          mkdir -p /tmp/cinematic-browser
+          npm install --prefix /tmp/cinematic-browser --no-save --no-package-lock playwright@1.57.0
+          /tmp/cinematic-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Test all 27 real album music players against live Kairo
+        run: NODE_PATH=/tmp/cinematic-browser/node_modules node scripts/kairo-27-player-browser-audit.cjs
+      - name: Save detailed results and failing screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kairo-27-public-album-player-acceptance
+          path: qa-kairo-browser-evidence/
+          if-no-files-found: warn
+          retention-days: 14

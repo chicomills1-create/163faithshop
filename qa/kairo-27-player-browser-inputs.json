@@ -1,0 +1,197 @@
+{
+  "sourceDate": "2026-12-31",
+  "albumSourceBlob": "1dc99794b045fe9ff42f72af51a8a7494846925d",
+  "filmSourceBlob": "63f0de1baaa3f32591f18ece1602b6d7715ce207",
+  "qaPurpose": "Real browser playback of all 27 album artist music players, independent from same MP4-only QA. Not visual performance quality judgment.",
+  "artists": [
+    {
+      "artistSlug": "kaven-voss",
+      "albumSlug": "heartstrings",
+      "albumTitle": "Heartstrings",
+      "firstTrack": "/kairo-records/audio/kaven-voss/static-crown.mp3",
+      "filmUrl": "/kairo-records/films/kaven-voss-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "pulse-atlas",
+      "albumSlug": "every-city-a-drop",
+      "albumTitle": "Every City a Drop",
+      "firstTrack": "/kairo-records/audio/kr-001/pulse-atlas.mp3",
+      "filmUrl": "/kairo-records/films/pulse-atlas-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "roman-pierce",
+      "albumSlug": "eighty-eight-keys",
+      "albumTitle": "Eighty-Eight Keys",
+      "firstTrack": "/kairo-records/audio/roman-pierce/eighty-eight-keys.mp3",
+      "filmUrl": "/kairo-records/films/roman-pierce-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "malik-cole",
+      "albumSlug": "second-wind",
+      "albumTitle": "Second Wind",
+      "firstTrack": "/kairo-records/audio/malik-cole/breath-weapon.mp3",
+      "filmUrl": "/kairo-records/films/malik-cole-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "tempest-cross",
+      "albumSlug": "sideways",
+      "albumTitle": "Sideways",
+      "firstTrack": "/kairo-records/audio/tempest-cross/sideways.mp3",
+      "filmUrl": "/kairo-records/films/tempest-cross-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "milo-hart",
+      "albumSlug": "caught-in-your-feelings",
+      "albumTitle": "Caught in Your Feelings",
+      "firstTrack": "/kairo-records/audio/kr-002/stay-here-with-me.mp3",
+      "filmUrl": "/kairo-records/films/milo-hart-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "playboy-gangsta",
+      "albumSlug": "the-playboy-gangsta",
+      "albumTitle": "The Playboy Gangsta",
+      "firstTrack": "/kairo-records/audio/playboy-gangsta/the-playboy-gangsta.mp3",
+      "filmUrl": "/kairo-records/films/playboy-gangsta-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "block-party",
+      "albumSlug": "block-party-presents-kairobot-all-stars",
+      "albumTitle": "Block Party Presents: Kairobot All Stars",
+      "firstTrack": "/kairo-records/audio/block-party/still-got-dirt-on-my-boots.mp3",
+      "filmUrl": "/kairo-records/films/block-party-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "muddy-boots",
+      "albumSlug": "still-got-dirt",
+      "albumTitle": "Still Got Dirt",
+      "firstTrack": "/kairo-records/audio/muddy-boots/still-got-dirt-on-my-boots.mp3",
+      "filmUrl": "/kairo-records/films/muddy-boots-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "odette-rowan",
+      "albumSlug": "saved-messages",
+      "albumTitle": "Saved Messages",
+      "firstTrack": "/kairo-records/audio/odette-rowan/read-receipts.mp3",
+      "filmUrl": "/kairo-records/films/odette-rowan-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "10en",
+      "albumSlug": "perfect-ten",
+      "albumTitle": "Perfect Ten",
+      "firstTrack": "/kairo-records/audio/10en/perfect-ten.mp3",
+      "filmUrl": "/kairo-records/films/10en-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "silk-villain",
+      "albumSlug": "silk-villain",
+      "albumTitle": "Silk Villain",
+      "firstTrack": "/kairo-records/audio/silk-villain/silk-villain-ft-cocoa-noir.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/41f5393e14895efe1593e16645c55373-dedb0596-d7f7-4173-affb-b005151c05ab_c2pa_1798696319400_07248376.mp4"
+    },
+    {
+      "artistSlug": "valentina-rios",
+      "albumSlug": "amanecer",
+      "albumTitle": "Amanecer",
+      "firstTrack": "/kairo-records/audio/valentina-rios/sale-el-sol.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/633ea1f5f5d4c514da38d8dc054d02b9-c3666dad-1dc5-4f36-a5b1-e5d173ed04a4_c2pa_1798695597740_e70693ca.mp4"
+    },
+    {
+      "artistSlug": "marlow-quinn",
+      "albumSlug": "passenger-seat",
+      "albumTitle": "Passenger Seat",
+      "firstTrack": "/kairo-records/audio/marlow-quinn/midnight-to-sunrise.mp3",
+      "filmUrl": "/kairo-records/films/marlow-quinn-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "wyatt-callahan",
+      "albumSlug": "the-biggest-hour",
+      "albumTitle": "The Biggest Hour",
+      "firstTrack": "/kairo-records/audio/wyatt-callahan/five-oclock-ft-muddy-boots.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/35cf82d510ed0b1f26ca2fa031f5e5a2-8d9253a7-13ec-4ae4-9f0a-5a5dfa504af2_c2pa_1798697133628_66a2d5ef.mp4"
+    },
+    {
+      "artistSlug": "disco-lemonade",
+      "albumSlug": "mirrorball-in-daylight",
+      "albumTitle": "Mirrorball in Daylight",
+      "firstTrack": "/kairo-records/audio/disco-lemonade/faster-than-the-beat-ft-turbo-heart.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/3f63d9626763144d0bb4c5716474dbba-5f572e3b-a21d-4893-a8ea-3d8205b27049_c2pa_1798697577783_1749d926.mp4"
+    },
+    {
+      "artistSlug": "deacon-vale",
+      "albumSlug": "the-corner-reel",
+      "albumTitle": "The Corner Reel",
+      "firstTrack": "/kairo-records/audio/deacon-vale/opening-credits-summer-ft-malik-cole.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/d7cd374268a44ebd7d14ad8c614eafd6-e64c4a9d-f568-4cf5-9761-8be6b5f58e4b_c2pa_1798697776960_c434e430.mp4"
+    },
+    {
+      "artistSlug": "reuben-slade",
+      "albumSlug": "route-n19",
+      "albumTitle": "Route N19",
+      "firstTrack": "/kairo-records/audio/reuben-slade/out-the-depot-ft-deacon-vale.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/3a782608789727813401148e8daa3b8d-cef78174-894d-4fb6-b26c-d8edc13b53bd_c2pa_1798697740047_700a0cb8.mp4"
+    },
+    {
+      "artistSlug": "mack-vandal",
+      "albumSlug": "cap-crooked",
+      "albumTitle": "Cap Crooked",
+      "firstTrack": "/kairo-records/audio/mack-vandal/cap-crooked-ft-malik-cole.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/0eb4a09d6bff5462f75f06da563479ff-89a23b3b-1e0e-496f-9bcd-d925bdb70f27_c2pa_1798697598653_9549ece8.mp4"
+    },
+    {
+      "artistSlug": "selah-vance",
+      "albumSlug": "main-character",
+      "albumTitle": "Main Character",
+      "firstTrack": "/kairo-records/audio/selah-vance/main-character-ft-disco-lemonade.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/7830a5a5db934e49203a3d14a99d3ae4-d9f4d22e-96f1-4192-8284-c87dcdc51b94_c2pa_1798697239614_ab855fd0.mp4"
+    },
+    {
+      "artistSlug": "velvet-lemonade",
+      "albumSlug": "the-velvet-hour",
+      "albumTitle": "The Velvet Hour",
+      "firstTrack": "/kairo-records/audio/velvet-lemonade/the-velvet-hour-ft-hourglass.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/d0e9006b0094353e28d74c38cb8f230d-cb49a7a0-9b48-4b22-aeda-0e807fb5e4e8_c2pa_1798697548858_e57b3c91.mp4"
+    },
+    {
+      "artistSlug": "hattie-barlow",
+      "albumSlug": "holding-ground",
+      "albumTitle": "Holding Ground",
+      "firstTrack": "/kairo-records/audio/hattie-barlow/holding-ground-ft-muddy-boots.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/378cc84f0961ce2dc7f803dd984c87c1-f732a889-62a0-44e4-9cd5-291a92b629fd_c2pa_1798697106083_8bc0b054.mp4"
+    },
+    {
+      "artistSlug": "garrett-sloane",
+      "albumSlug": "hired-gun",
+      "albumTitle": "Hired Gun",
+      "firstTrack": "/kairo-records/audio/garrett-sloane/hired-gun-ft-muddy-boots.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/67b07693a597a4431f93bd1784159d9f-509d12c1-e1b0-4e54-970f-64a3ed28355a_c2pa_1798697266606_0b6700f6.mp4"
+    },
+    {
+      "artistSlug": "tania-trueno",
+      "albumSlug": "sin-permiso",
+      "albumTitle": "Sin Permiso",
+      "firstTrack": "/kairo-records/audio/tania-trueno/sin-permiso-ft-valentina-rios.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/4df2ddeaa90702f3a6a8fb4f9ecf9099-c7a6512f-db70-4b01-8b82-2d3f3672d04d_c2pa_1798697547774_71887b35.mp4"
+    },
+    {
+      "artistSlug": "sequin",
+      "albumSlug": "sewn-to-shine",
+      "albumTitle": "Sewn to Shine",
+      "firstTrack": "/kairo-records/audio/sequin/fitting-room-ft-disco-lemonade.mp3",
+      "filmUrl": "/kairo-records/films/sequin-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "vinyl-valentine",
+      "albumSlug": "every-side-is-you",
+      "albumTitle": "Every Side Is You",
+      "firstTrack": "/kairo-records/audio/vinyl-valentine/living-room-slow-dance-ft-disco-lemonade.mp3",
+      "filmUrl": "/kairo-records/films/vinyl-valentine-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "brick-mason",
+      "albumSlug": "slow-money",
+      "albumTitle": "Slow Money",
+      "firstTrack": "/kairo-records/audio/brick-mason/first-course.mp3",
+      "filmUrl": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/79d2107c27cdbe14525644565e5f1ef9-1602c39c-ea27-424a-b65f-4ee434a27e79_c2pa_1798698853685_ab7c1f94.mp4"
+    }
+  ]
+}
