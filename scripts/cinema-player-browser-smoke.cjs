@@ -38,11 +38,70 @@ async function inspect(page,label,albumUrl,buttonSelector,filmMatch){
  try{await page.screenshot({path:dirname+'/'+label.toLowerCase()+'.png',fullPage:false});}catch(_){}
  out.push(report);console.log(JSON.stringify(report));
 }
+
+const faithManifest=JSON.parse(fs.readFileSync('assets/data/faith-gold-frame-cinematics.json','utf8'));
+const faithAlbumMap={
+  "gideon-vale": "after-the-battle",
+  "jubal-banks": "the-sound-of-the-seventh",
+  "levi-hart": "hands-that-hold-the-line",
+  "micah-sterling": "closer-than-the-silence",
+  "alondra-solana": "cielo-abierto",
+  "june-abernathy": "eighty-years-at-the-table",
+  "miriam-shiloh": "more-of-you",
+  "titus-oyelaran": "every-instrument-in-the-house",
+  "emmanuel-darko": "emmanuel-darko-debut-album",
+  "rebekah-acheampong": "rebekah-acheampong-debut-album",
+  "thaddeus-onyema": "thaddeus-onyema-debut-album",
+  "zipporah-nwankwo": "zipporah-nwankwo-debut-album",
+  "bartholomew-quarshie": "bartholomew-quarshie-debut-album",
+  "the-adebayo-family": "the-adebayo-family-debut-album",
+  "malachi": "malachi-amara-debut-album",
+  "amara-grace": "malachi-amara-debut-album",
+  "silas-reed": "always-still-yours",
+  "vesper-gold": "vespers"
+};
+if(faithManifest.artists.length!==18||new Set(faithManifest.artists.map(a=>a.slug)).size!==18)throw Error('Unexpected Faith cinematic scope');
+async function inspectFaithArtist(browser,artist,mobile){
+ const kind=mobile?'mobile':'desktop',album=faithAlbumMap[artist.slug];
+ const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1365,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'});
+ const report={label:'Faith '+artist.name+' '+kind,artist:artist.slug,album,kind,expectedFilm:artist.newCine,ok:false};
+ try{
+  await page.goto('https://www.163faith.com/#/records/'+album,{waitUntil:'domcontentloaded',timeout:45000});
+  const buttons=page.locator('[data-play-src][data-play-sub]');
+  await buttons.first().waitFor({state:'attached',timeout:25000});
+  // Select the exact billed principal, not a guest or the duo's other singer.
+  const candidates=await buttons.evaluateAll((els,name)=>els.map((e,i)=>({i,sub:e.getAttribute('data-play-sub'),visible:e.getClientRects().length>0,isAlt:e.classList.contains('rec-alb-altbtn')})).filter(x=>x.visible&&!x.isAlt&&x.sub===name),artist.name);
+  if(!candidates.length)throw Error('No visible solo/principal row with exact billing '+artist.name);
+  const chosen=buttons.nth(candidates[0].i);
+  report.expectedSong=await chosen.getAttribute('data-play-src');
+  await chosen.click({timeout:15000});
+  await page.waitForFunction(src=>{
+   const p=window.FaithPlayer,v=document.querySelector('video.np-cine');
+   return !!p&&p.npOpen&&p.audioState()==='Playing'&&v&&(v.currentSrc||v.src)===src&&v.readyState>=2&&!v.paused&&v.currentTime>0.35;
+  },artist.newCine,{timeout:25000});
+  report.proof=await page.evaluate(async ()=>{
+   const p=window.FaithPlayer,v=document.querySelector('video.np-cine'),before=v.currentTime;
+   const original={muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,duration:v.duration};
+   v.muted=false;v.volume=.75;v.dispatchEvent(new Event('volumechange'));
+   await new Promise(resolve=>setTimeout(resolve,650));
+   return {original,locked:{muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume},before,after:v.currentTime,src:v.currentSrc||v.src,musicState:p.audioState(),song:p.current?.src,playerOpen:p.npOpen,engine:p.engine};
+  });
+  const p=report.proof;
+  if(!p.original.muted||!p.original.defaultMuted||p.original.volume!==0||!p.locked.muted||!p.locked.defaultMuted||p.locked.volume!==0||p.after<=p.before||Math.abs(p.original.duration-20)>0.2||p.song!==report.expectedSong||p.musicState!=='Playing'||p.engine!=='audio')throw Error('Faith exact source/music/mute check failed: '+JSON.stringify(p));
+  report.ok=true;
+ }catch(e){report.error=String(e.stack||e).slice(0,1200);}
+ try{if(!report.ok)await page.screenshot({path:dirname+'/faith-'+artist.slug+'-'+kind+'.png'});}catch(_){}
+ out.push(report);console.log(JSON.stringify(report));await page.close();
+}
+
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
  const faith=await browser.newPage({viewport:{width:1365,height:900}});
  await inspect(faith,'Faith','https://www.163faith.com/#/records/after-the-battle','[data-play-src]','cdn.openart.ai');
  await faith.close();
+ // All eighteen principals, both viewports. Keep browser resource load bounded.
+ const cases=faithManifest.artists.flatMap(a=>[false,true].map(m=>[a,m]));
+ for(let i=0;i<cases.length;i+=3)await Promise.all(cases.slice(i,i+3).map(([a,m])=>inspectFaithArtist(browser,a,m)));
  const kairo=await browser.newPage({viewport:{width:1365,height:900}});
  await inspect(kairo,'Kairo','https://kairobot.ai/records/album/heartstrings','button.kr-album-play','kaven-voss');
  await kairo.close();
