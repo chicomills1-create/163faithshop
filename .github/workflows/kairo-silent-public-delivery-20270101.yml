@@ -1,0 +1,51 @@
+name: Kairo silent delivery production gate
+on:
+  push:
+    branches: [qa/kairo-silent-public-delivery-20270101]
+permissions:
+  contents: read
+jobs:
+  delivery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Verify exact public bytes, range support and decodable silent media
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 - <<'PY'
+          import concurrent.futures, hashlib, json, pathlib, subprocess, tempfile
+          expected = json.loads('''[{"slug":"brick-mason","sha256":"36aee58886a6e33e5dfa684f9f5deeea8ea96fcebcd1d35d5f4eae4b39c8f61c","bytes":8377857,"duration":20.041667},{"slug":"silk-villain","sha256":"3342532dd8be773661a4073462f9a257e0e74c32891e120ab946c997a6aa29c0","bytes":5374717,"duration":20.041667},{"slug":"valentina-rios","sha256":"368ca123f6d7bebf009c799e87179782bd4630225e83c379d8284c62a0cadfe8","bytes":7898636,"duration":20.041667},{"slug":"wyatt-callahan","sha256":"50973ce8f61462dc95f3b5ae4e497d9b642fde793ce1201c8cd75c440956ebb4","bytes":7431125,"duration":20.041667},{"slug":"disco-lemonade","sha256":"d6be66db0a5bef3c8f09c39b685d094eab88343f58026d0745ea202d22073d5b","bytes":11259712,"duration":20.041667},{"slug":"deacon-vale","sha256":"4010099ba02552df6eaa62a3d0e2cd9f87862707c0b52059ad965f4ff54ecbf5","bytes":5274867,"duration":20.041667},{"slug":"reuben-slade","sha256":"22d740f0778277337972434c95e5872d812c1e7eece8790a2b6c62db24a2f518","bytes":7331796,"duration":20.041667},{"slug":"mack-vandal","sha256":"887f28fd8f07c849e1b9a14da3093ca0fe14fa78f9475a5191442edab72d4a51","bytes":4953509,"duration":20.041667},{"slug":"selah-vance","sha256":"6f81a9aeb2ae7c2c67e2d4d44e2ae8f39692d7adf039e7b72c80053f1002fb5b","bytes":7120740,"duration":20.041667},{"slug":"velvet-lemonade","sha256":"5012b5e4c633eb6c04e15de3a5aaf56796d8aaf9fd3fa6a4adc85fe255175dd9","bytes":4272889,"duration":20.041667},{"slug":"hattie-barlow","sha256":"0fe9e690f8515263cdf4080f009498da27f8feecf6334369ef0fb5a029ed6bea","bytes":8084761,"duration":20.041667},{"slug":"garrett-sloane","sha256":"34a05cedbdd075cf5596483fc4406ed202a2d939d4977fdb8d06becfc377d14f","bytes":5543570,"duration":20.041667},{"slug":"tania-trueno","sha256":"2bd1c423c7759ea621454b119dbb8d3c68f1fbb5029ba2236482483b32322000","bytes":8693938,"duration":20.041667},{"slug":"home-search","sha256":"b39f4e4e001e0deddf9c6aae1a4d4a4fc10ec7fc15a7f004f2c0d75ffdc2ffba","bytes":9684571,"duration":25.041667}]''')
+          root = 'https://kairobot.ai/kairo-records/films/silent-v1/'
+          def test(x):
+              slug=x['slug']
+              with tempfile.TemporaryDirectory() as d:
+                  p=pathlib.Path(d)/'media.mp4'
+                  h=pathlib.Path(d)/'headers'
+                  url=root+slug+'.mp4'
+                  subprocess.run(['curl','--fail','--silent','--show-error','--location','--retry','2','--connect-timeout','15','--max-time','120','-D',str(h),'-o',str(p),url],check=True)
+                  data=p.read_bytes()
+                  assert len(data)==x['bytes'], (slug,'size',len(data),x['bytes'])
+                  assert hashlib.sha256(data).hexdigest()==x['sha256'], (slug,'sha256 mismatch')
+                  assert 'video/mp4' in h.read_text().lower(), (slug,'content-type')
+                  probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]))
+                  assert len([s for s in probe['streams'] if s['codec_type']=='video'])==1
+                  assert not [s for s in probe['streams'] if s['codec_type']=='audio']
+                  assert abs(float(probe['format']['duration'])-x['duration'])<0.1
+                  subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(p),'-f','null','-'],check=True)
+                  part=pathlib.Path(d)/'range'
+                  status=subprocess.check_output(['curl','--silent','--show-error','--location','--fail','--max-time','30','-H','Range: bytes=0-1023','-w','%{http_code}','-o',str(part),url]).decode()
+                  assert status=='206' and part.read_bytes()==data[:1024], (slug,'range',status)
+                  return f'PASS {slug} bytes={len(data)} duration={probe["format"]["duration"]} audio=0 range=206 sha256={x["sha256"]}'
+          failures=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              future={pool.submit(test,x):x['slug'] for x in expected}
+              for fut in concurrent.futures.as_completed(future):
+                  try: print(fut.result(),flush=True)
+                  except Exception as e:
+                      failures.append(future[fut]); print(f'FAIL {future[fut]}: {e}',flush=True)
+          print(f'Public delivery: {len(expected)-len(failures)}/{len(expected)}')
+          assert not failures, failures
+          PY
