@@ -25443,16 +25443,24 @@ const ALBUM_RELEASE_META = {
 const DEBUT_SPOTLIGHT = [];
 const ARTIST_DATA_URL = 'assets/data/label-artists.json';
 let pagesDoc = null;
-let pagesTried = false;
+let pagesPending = null;
 async function loadArtistPages() {
-  if (pagesTried) return pagesDoc;
-  pagesTried = true;
-  try {
-    const r = await fetch(ARTIST_DATA_URL);
-    if (!r.ok) throw new Error('label artists ' + r.status);
-    pagesDoc = await r.json();
-  } catch { pagesDoc = null; }
-  return pagesDoc;
+  if (pagesDoc) return pagesDoc;
+  if (!pagesPending) {
+    pagesPending = (async () => {
+      try {
+        const r = await fetch(ARTIST_DATA_URL);
+        if (!r.ok) throw new Error('label artists ' + r.status);
+        const doc = await r.json();
+        if (!Array.isArray(doc?.artists)) throw new Error('invalid artist catalog');
+        pagesDoc = doc;
+      } catch { pagesDoc = null; }
+      return pagesDoc;
+    })();
+  }
+  const pending = pagesPending;
+  try { return await pending; }
+  finally { if (pagesPending === pending) pagesPending = null; }
 }
 const hasPage = (slug) => !!(pagesDoc && pagesDoc.artists.some((a) => a.slug === slug));
 
