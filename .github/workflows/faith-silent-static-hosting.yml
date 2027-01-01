@@ -1,0 +1,79 @@
+name: Faith silent static hosting feasibility
+on:
+  push:
+    branches: [qa/faith-silent-static-hosting-20261231]
+    paths: ['.github/workflows/faith-silent-static-hosting.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 17d0e2f413acaada8df91e9fe5e89c05325a8639
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: faith-verified-candidates-retained
+          run-id: 53064293264
+          github-token: ${{ github.token }}
+          path: retained
+      - name: Validate exact sources and encode bounded 720p silent candidates
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, subprocess, concurrent.futures
+          root=pathlib.Path('retained')
+          out=pathlib.Path('optimized')
+          out.mkdir()
+          manifest=json.loads(pathlib.Path('assets/data/faith-gold-frame-cinematics.json').read_text())
+          catalog=json.loads(pathlib.Path('assets/data/label-artists.json').read_text())
+          current={a['slug']:a.get('cine') for a in catalog['artists']}
+          expected={a['slug']:a['newCine'] for a in manifest['artists']}
+          assert len(expected)==18 and all(current.get(s)==u for s,u in expected.items())
+          home=pathlib.Path('assets/js/hubs/home.js').read_text()
+          for slug,key in [('faith-records-home','FAITH_RECORDS_CINEMA'),('faith-ministry-home','FAITH_MINISTRY_CINEMA')]:
+              expected[slug]=re.search(r"const "+key+r" = '([^']+)'",home).group(1)
+          report=json.loads((root/'report.json').read_text())
+          assert report['label']=='faith' and report['total']==report['passed']==20
+          assert {i['slug'] for i in report['results']}==set(expected)
+          def sha(p):
+              with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+          def probe(p):
+              return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]))
+          def encode(i):
+              slug=i['slug']; src=root/(slug+'.mp4'); dst=out/(slug+'.mp4')
+              assert i['pass'] and i['source']==expected[slug] and sha(src)==i['outputSHA256'],slug
+              a=probe(src)
+              assert len(a['streams'])==1 and a['streams'][0]['codec_type']=='video',slug
+              subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-i',str(src),'-map','0:v:0','-an','-sn','-dn','-vf','scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2','-c:v','libx264','-preset','fast','-crf','22','-maxrate','2500k','-bufsize','5000k','-threads','2','-pix_fmt','yuv420p','-movflags','+faststart','-y',str(dst)],check=True)
+              b=probe(dst); v=b['streams'][0]
+              assert len(b['streams'])==1 and v['codec_type']=='video' and v['codec_name']=='h264' and v['height']<=720 and v['width']<=1280,slug
+              assert abs(float(a['format']['duration'])-float(b['format']['duration']))<0.12,slug
+              assert dst.stat().st_size<=9_000_000,slug
+              assert dst.read_bytes().find(b'moov')<dst.read_bytes().find(b'mdat'),slug
+              # Full sequence objective comparison at output dimensions; not artistic QA.
+              q=subprocess.run(['ffmpeg','-hide_banner','-i',str(src),'-i',str(dst),'-filter_complex',f'[0:v]scale={v["width"]}:{v["height"]}[ref];[ref][1:v]ssim','-an','-f','null','-'],capture_output=True,text=True,check=True)
+              score=float(re.findall(r'All:([0-9.]+)',q.stderr)[-1])
+              assert score>=0.95,(slug,score)
+              result={'slug':slug,'source':i['source'],'retainedSHA256':i['outputSHA256'],'sha256':sha(dst),'bytes':dst.stat().st_size,'duration':float(b['format']['duration']),'ssim':score,'audioStreams':0,'published':False}
+              print(json.dumps(result),flush=True)
+              return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              results=list(pool.map(encode,report['results']))
+          total=sum(x['bytes'] for x in results)
+          assert total<=170_000_000,total
+          summary={'count':len(results),'totalBytes':total,'results':results,'scope':'Static hosting feasibility only. No publication or artistic certification. Original source URLs and fallbacks remain untouched.'}
+          (out/'report.json').write_text(json.dumps(summary,indent=2))
+          print('STATIC_HOST_FEASIBILITY '+json.dumps({'count':len(results),'totalBytes':total}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: faith-optimized-silent-static-candidates
+          path: optimized/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
