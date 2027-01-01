@@ -1,0 +1,62 @@
+name: Faith producer shelf syntax and mobile DOM gate
+on:
+  push:
+    branches: [qa/producer-shelf-build-20270101]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 40ad8df32e8a7e939ba3def084a8d560130eb309
+          fetch-depth: 1
+          sparse-checkout: |
+            assets/js/hubs/records.js
+            assets/data/label-artists.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax and isolated actual producer render test
+        run: |
+          cp assets/js/hubs/records.js /tmp/records.mjs
+          node --check /tmp/records.mjs
+          npm install --prefix /tmp/producer-test playwright
+          cd /tmp/producer-test
+          npx playwright install --with-deps chromium
+          cd "$GITHUB_WORKSPACE"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import { chromium } from '/tmp/producer-test/node_modules/playwright/index.mjs';
+          const source=fs.readFileSync('assets/js/hubs/records.js','utf8');
+          const data=JSON.parse(fs.readFileSync('assets/data/label-artists.json','utf8'));
+          assert.equal(data.producers.length,4);
+          const start=source.indexOf('function producerCardHtml(p)');
+          const end=source.indexOf('/* ================= LIVING CARDS',start);
+          assert.ok(start>0 && end>start);
+          const body=source.slice(start,end);
+          const css=source.split('\n').filter(l=>l.startsWith('.rec-prod')||l.includes('grid-auto-columns:86%')||l.includes('min-width:820px){.rec-prods2')).join('\n');
+          const escape=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+          const render=new Function('pagesDoc','PRODUCER_BREAKDOWN','esc','frameStyle','producerBreakdownHtml',body+';return producersSectionHtml();');
+          const html=render(data,{},escape,()=>'',()=>'<p>Artist breakdown fixture</p>');
+          const browser=await chromium.launch({headless:true});
+          try {
+            for(const width of [390,1280]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              await page.route('https://storage.googleapis.com/**',r=>r.abort());
+              await page.setContent('<style>:root{--coal:#101010;--gold:#dbb94b;--bone:#fff;--line:#555}body{margin:0;padding:12px;box-sizing:border-box}'+css+'</style><main id="root">'+html+'</main>');
+              await page.addScriptTag({content:body+'\nwireProducers(document.getElementById("root"));'});
+              assert.equal(await page.locator('[data-producer]').count(),4);
+              const measures=await page.locator('.rec-prods2').evaluate(e=>({client:e.clientWidth,scroll:e.scrollWidth,cols:getComputedStyle(e).gridTemplateColumns,snap:getComputedStyle(e).scrollSnapType}));
+              if(width===390){assert.ok(measures.scroll>measures.client*2);assert.ok(measures.snap.includes('mandatory'));await page.locator('.rec-prods2').evaluate(e=>e.scrollLeft=e.scrollWidth);await page.locator('[data-prod-toggle]').last().click();assert.equal(await page.locator('[data-prod-toggle]').last().getAttribute('aria-expanded'),'true');}
+              else{assert.equal(measures.cols.split(' ').length,2);await page.locator('[data-prod-toggle]').first().click();assert.equal(await page.locator('[data-prod-toggle]').first().getAttribute('aria-expanded'),'true');}
+              await page.close();
+              console.log('PASS isolated actual producer section at',width,measures);
+            }
+          } finally{await browser.close();}
+          JS
