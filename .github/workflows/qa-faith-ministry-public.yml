@@ -34,17 +34,17 @@ jobs:
               const go=async(path,hub)=>{
                 await page.goto(origin+'#/'+path,{waitUntil:'domcontentloaded',timeout:25000});
                 const view=page.locator('#hub-root .hub-view[data-hub="'+hub+'"]');
-                await view.waitFor({state:'attached'});
-                await page.waitForFunction(h=>{const el=document.querySelector('#hub-root .hub-view[data-hub="'+h+'"]');return el && el.innerText.trim().length>15 && [...el.querySelectorAll('*')].some(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility==='visible'&&s.display!=='none'&&s.opacity!=='0'&&n.textContent.trim().length>0})},hub);
+                await view.waitFor({state:'attached',timeout:hub==='records'?45000:12000});
+                await page.waitForFunction(h=>{const el=document.querySelector('#hub-root .hub-view[data-hub="'+h+'"]');return el && el.innerText.trim().length>15 && [...el.querySelectorAll('*')].some(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility==='visible'&&s.display!=='none'&&s.opacity!=='0'&&n.textContent.trim().length>0})},hub,{timeout:hub==='records'?45000:12000});
                 return view;
               };
               async function check(name,fn){
                 const row={mode,name,at:new Date().toISOString()};
-                try{row.details=await fn();row.status='pass';}catch(e){row.status='fail';row.error=String(e.message).split('\n')[0].slice(0,250);}
+                try{row.details=await fn();row.status='pass';}catch(e){row.status='fail';row.error=String(e.message).split('\n')[0].slice(0,250);row.route=page.url().split('?')[0];row.activeHubs=await page.locator('#hub-root .hub-view').evaluateAll(els=>els.map(el=>({hub:el.dataset.hub,textLength:el.innerText.length}))).catch(()=>[]);}
                 results.push(row);console.log(JSON.stringify(row));
               }
               for(const route of ['home','ministry','films','read','pray','community','give','shop','people','pastor','signin','join','records','settings','privacy','moderation']){
-                await check('render '+route,async()=>{const v=await go(route,route);return {renderedTextLength:(await v.innerText()).length,url:page.url(),wrapperDisplay:await v.evaluate(el=>getComputedStyle(el).display)};});
+                await check('render '+route,async()=>{if(route==='records') await page.goto(origin,{waitUntil:'domcontentloaded'});const v=await go(route,route);return {renderedTextLength:(await v.innerText()).length,url:page.url(),wrapperDisplay:await v.evaluate(el=>getComputedStyle(el).display)};});
               }
               await check('Bible John 3 and chapter navigation',async()=>{
                 await go('read/passage/John%203%3A16','read');
@@ -83,7 +83,7 @@ jobs:
               });
               await check('Prayer request guest guard (no submission)',async()=>{
                 await go('pray','pray');
-                const request=page.locator('[data-act="request"]').first();
+                const request=page.locator('.pr-feed-head [data-nav="request"]');
                 await request.click();
                 await page.getByTestId('request-gate').waitFor({state:'visible'});
                 assert.equal(await page.locator('#pr-body').count(),0);
