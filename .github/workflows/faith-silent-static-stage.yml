@@ -1,0 +1,64 @@
+name: Stage verified Faith silent films (branch only)
+on:
+  push:
+    branches: [qa/faith-silent-static-hosting-20261231]
+    paths: ['.github/workflows/faith-silent-static-stage.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/faith-silent-static-v1
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: faith-optimized-silent-static-candidates
+          run-id: 53096143845
+          github-token: ${{ github.token }}
+          path: candidate
+      - name: Verify receipts and stage only immutable media
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 17d0e2f413acaada8df91e9fe5e89c05325a8639
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re,shutil
+          pinned=json.loads('{"gideon-vale":"16cf94837c4d3de77d6f84a79829ee40382e4bf25f1c6c3e102b7b347df23ad9","jubal-banks":"49062051695b82301bc13b18c17cf238aa746f716390b683bbba1e3304b577a7","micah-sterling":"72576288afb25a807782b10321f72b0cef80d1500857e5767ff4ba61176b1276","levi-hart":"7af12de2daa3925392610aeffa21e3a2636c7468f8a5c84ada243e06cda85dc5","alondra-solana":"c1016eafd6e4929dcc1697aa87e16c19347a145607247073ff4bf45e194d4236","june-abernathy":"b74bd4e53e6d148065abc00855ed46a6dcdd68e74932acbc1c3b6f3e9d60fe2c","miriam-shiloh":"cdb7d5ee1734d8078d1c3bb0fbe8b2fcad6b24af45a8e0cf0da5aee7ff727685","titus-oyelaran":"df16b3ddec451202841710bdd7711210e55c2480a71ae290b9f887d532d2a060","rebekah-acheampong":"1ac2ae4e8ad75534ea596ae6a539f21e1dc4a35dece01333d119c78f24a675d7","emmanuel-darko":"b075162d3e332719937244d99a1d3d9b48aff7323f1b4cca622deb0361732b0e","thaddeus-onyema":"9134bcaf9b226abdc9cc9b89724db2c717f332afb6c7cf0d90e128bdfbb0ca8d","zipporah-nwankwo":"245501df39d36925090d1357a79b4ffddc28a7889a4a19440831e324d8ca441b","bartholomew-quarshie":"a493ee4b13833e6de6d533444438eb7ab40015da0edd95b1afb7bf021346dc92","the-adebayo-family":"1aae498e8223d8df917a2153a747aa0766f6083b89c8ba7b2896e1209aaaab1c","malachi":"71f059e6626bf36460499be136b748890abf0aa62ccd0ebe1a7cdd4881030eff","amara-grace":"820f3e7482c718a6ac3fa869521dfa79413a6e7f6d450739d1290787ca13564e","silas-reed":"823e7d1e8e1f918bc0b6b350ac5c6512d83282dfff051f78bada4c5e1d1b3ac4","vesper-gold":"07408ef3442d2b06112c99570727f12a69a3c8d9b7d2bda3849cb2612502ed84","faith-records-home":"dd806a5b773d65bf3163b7bad03084eca920625b662e2a059d7684226fd9fe95","faith-ministry-home":"f6daff6ff37c622d53d080c285a6400d3c396d1b3c596a06b6e9aae2739276dc"}')
+          root=pathlib.Path('candidate')
+          r=json.loads((root/'report.json').read_text())
+          manifest=json.loads(pathlib.Path('assets/data/faith-gold-frame-cinematics.json').read_text())
+          catalog=json.loads(pathlib.Path('assets/data/label-artists.json').read_text())
+          expected={a['slug']:a['newCine'] for a in manifest['artists']}
+          current={a['slug']:a.get('cine') for a in catalog['artists']}
+          assert len(expected)==18 and all(current.get(s)==u for s,u in expected.items())
+          home=pathlib.Path('assets/js/hubs/home.js').read_text()
+          for slug,key in [('faith-records-home','FAITH_RECORDS_CINEMA'),('faith-ministry-home','FAITH_MINISTRY_CINEMA')]:
+              expected[slug]=re.search(r"const "+key+r" = '([^']+)'",home).group(1)
+          assert set(expected)==set(pinned)=={i['slug'] for i in r['results']}
+          assert r['count']==len(r['results'])==20
+          dest=pathlib.Path('assets/cine/silent-v1')
+          assert not dest.exists()
+          dest.mkdir(parents=True)
+          for i in r['results']:
+              s=i['slug']; p=root/(s+'.mp4')
+              assert i['source']==expected[s] and i['sha256']==pinned[s]
+              assert i['audioStreams']==0 and i['ssim']>=.95
+              assert p.stat().st_size==i['bytes']<=9000000
+              assert abs(i['duration']-(25.041667 if s.endswith('-home') else 20.041667))<.12
+              with p.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==pinned[s]
+              shutil.copyfile(p,dest/p.name)
+          assert sum(p.stat().st_size for p in dest.glob('*.mp4'))==r['totalBytes']<=170000000
+          (dest/'qa-receipt.json').write_text(json.dumps({'sourceRun':53096143845,'artifactId':18384231986,'scope':'Verified encoded media staged only; not public, not artistic certification. Existing catalog and home sources unchanged.','report':r},indent=2)+'\n')
+          PY
+          git add -- assets/cine/silent-v1
+          test "$(git diff --cached --name-only | wc -l)" -eq 21
+          git diff --cached --name-only | grep -v '^assets/cine/silent-v1/' && exit 1 || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage 20 hash-verified silent Faith cinematic assets without source cutover"
+          git push origin HEAD:refs/heads/fix/faith-silent-static-v1
+          git rev-parse HEAD
