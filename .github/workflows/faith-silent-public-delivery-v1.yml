@@ -1,0 +1,52 @@
+name: Faith silent cinematic public delivery acceptance
+on:
+  push:
+    branches: [qa/faith-silent-public-delivery-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-delivery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact public MP4 bytes, range and MIME for all 20 films
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, hashlib, json, pathlib, time, urllib.request
+          base='https://www.163faith.com/assets/cine/silent-v1/'
+          items=json.loads(pathlib.Path('assets/cine/silent-v1/qa-receipt.json').read_text())['report']['results']
+          assert len(items)==20 and len({x['slug'] for x in items})==20
+          def verify(x):
+              url=base+x['slug']+'.mp4'
+              request=urllib.request.Request(url,headers={'User-Agent':'Faith-Cinematic-Acceptance/1','Accept-Encoding':'identity','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(request,timeout=40) as r:
+                  data=r.read(x['bytes']+1)
+                  assert r.status==200 and r.headers.get_content_type()=='video/mp4', (r.status,r.headers.get_content_type())
+                  assert r.geturl().startswith(base), r.geturl()
+              assert len(data)==x['bytes'] and hashlib.sha256(data).hexdigest()==x['sha256'], 'byte/hash mismatch'
+              request=urllib.request.Request(url,headers={'Range':'bytes=0-1023','Accept-Encoding':'identity','User-Agent':'Faith-Cinematic-Acceptance/1'})
+              with urllib.request.urlopen(request,timeout=30) as r:
+                  part=r.read(1025)
+                  assert r.status==206 and r.headers.get('Content-Range')==f"bytes 0-1023/{x['bytes']}", (r.status,r.headers.get('Content-Range'))
+                  assert part==data[:1024], 'range mismatch'
+              return x['slug'],x['sha256']
+          pending=items[:]
+          for attempt in range(8):
+              failures=[]
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                  tasks={pool.submit(verify,x):x for x in pending}
+                  for future in concurrent.futures.as_completed(tasks):
+                      x=tasks[future]
+                      try: print('PASS',*future.result(),flush=True)
+                      except Exception as e:
+                          failures.append(x)
+                          print('NOT READY',x['slug'],str(e),flush=True)
+              pending=failures
+              if not pending: break
+              if attempt<7: time.sleep(45)
+          assert not pending, [x['slug'] for x in pending]
+          print('20/20 exact public silent MP4s verified; no player source or artistic acceptance asserted')
+          PY
