@@ -283,7 +283,9 @@ const Player = {
     /* Stage face mirrors the bar: same exact cover, full identity (G-01). */
     this.stageTitleEl.textContent = title;
     this.stageSubEl.textContent = track.sub || '';
-    this.stageCoverEl.innerHTML = stillHtml;
+    // The retired Stage and Now Playing share the same cover element.
+    // Let _setCineFace own that element so a track change preserves its film.
+    if (this.stageCoverEl !== this.npCoverEl) this.stageCoverEl.innerHTML = stillHtml;
     /* Now Playing face mirrors too: same exact cover, full identity.
        The NP face alone also carries the artist cinematic tag when
        the track's artist has one -- muted, looped, pointer-transparent,
