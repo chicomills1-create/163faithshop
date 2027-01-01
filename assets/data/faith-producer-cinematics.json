@@ -1,0 +1,44 @@
+{
+  "version": "2027-01-01",
+  "scope": "Four existing Faith producer cards only; canonical portraits from label-artists.json; no speculative media URLs published.",
+  "requirements": {
+    "durationSeconds": 20,
+    "sourceIdentity": "exact canonical portrait",
+    "audioStreams": 0,
+    "approval": "motion and identity inspection; first-party silent asset; responsive browser playback"
+  },
+  "producers": [
+    {
+      "slug": "block-party",
+      "name": "Block Party",
+      "canonicalPortrait": "https://storage.googleapis.com/faith-films/assets/img/label/producers/block-party.webp",
+      "status": "awaiting-supported-portrait-import",
+      "openArtHistoryId": null,
+      "approvedSilentMaster": null
+    },
+    {
+      "slug": "mother-hattie",
+      "name": "Mother Hattie",
+      "canonicalPortrait": "https://storage.googleapis.com/faith-films/assets/img/label/producers/mother-hattie.webp",
+      "status": "awaiting-supported-portrait-import",
+      "openArtHistoryId": null,
+      "approvedSilentMaster": null
+    },
+    {
+      "slug": "rosin-and-ivory",
+      "name": "Rosin & Ivory",
+      "canonicalPortrait": "https://storage.googleapis.com/faith-films/assets/img/label/producers/rosin-and-ivory.webp",
+      "status": "awaiting-supported-portrait-import",
+      "openArtHistoryId": null,
+      "approvedSilentMaster": null
+    },
+    {
+      "slug": "dj-xavi-vertigo",
+      "name": "DJ Xavi Vértigo",
+      "canonicalPortrait": "https://storage.googleapis.com/faith-films/assets/img/label/producers/dj-xavi-vertigo.webp",
+      "status": "awaiting-supported-portrait-import",
+      "openArtHistoryId": null,
+      "approvedSilentMaster": null
+    }
+  ]
+}
