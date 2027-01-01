@@ -1,0 +1,232 @@
+{
+  "sourceRun": 53096143845,
+  "artifactId": 18384231986,
+  "scope": "Verified encoded media staged only; not public, not artistic certification. Existing catalog and home sources unchanged.",
+  "report": {
+    "count": 20,
+    "totalBytes": 97041082,
+    "results": [
+      {
+        "slug": "gideon-vale",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/62170ea579a7919b03543707923998cd-19f25711-fc10-4fcb-b82f-076e20f6bab7_c2pa_1798700593622_4310a56f.mp4",
+        "retainedSHA256": "2c2dcf926a9e1cfb0f5ba2f63263ce7140ee2841e4eca4db341c95f5b22192fb",
+        "sha256": "16cf94837c4d3de77d6f84a79829ee40382e4bf25f1c6c3e102b7b347df23ad9",
+        "bytes": 4128584,
+        "duration": 20.041667,
+        "ssim": 0.9931,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "jubal-banks",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e9aec44c4136a2e82d0f6ca1a7721314-7674acc8-d078-437f-8fc2-a9411adb2608_c2pa_1798700741878_58f572da.mp4",
+        "retainedSHA256": "833bfd790d2f98abb368bb35b438c311a0feab1cc1db1811102ca5a939931338",
+        "sha256": "49062051695b82301bc13b18c17cf238aa746f716390b683bbba1e3304b577a7",
+        "bytes": 4934705,
+        "duration": 20.041667,
+        "ssim": 0.986614,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "levi-hart",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c0539266fc99d2ee62cde43378411275-4ae347ec-bd7b-4345-a2e0-b22956b7d52b_c2pa_1798701155056_6a0ca466.mp4",
+        "retainedSHA256": "eb8b1cc0e14e1e95d1d65e0540625d4347e6e0c9557ed86c8c12bfb690394775",
+        "sha256": "7af12de2daa3925392610aeffa21e3a2636c7468f8a5c84ada243e06cda85dc5",
+        "bytes": 5380547,
+        "duration": 20.041667,
+        "ssim": 0.987962,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "micah-sterling",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5af1fbf02855ea12d14b5e38176bd909-c1cb9015-bd0d-4ca4-b428-9b275a1c6cac_c2pa_1798700716595_ee69f92a.mp4",
+        "retainedSHA256": "fe479d281b9018bc50cdbddd15da9936edf1d97ac9a8b9825e580cc8a6a20307",
+        "sha256": "72576288afb25a807782b10321f72b0cef80d1500857e5767ff4ba61176b1276",
+        "bytes": 3666374,
+        "duration": 20.041667,
+        "ssim": 0.991485,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "alondra-solana",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/a6a3081b5b51dfb6cd9223c5dd08ef0c-22d01e2b-e5e8-40b0-8d9d-aee3f4b7c995_c2pa_1798699942643_fc00b03d.mp4",
+        "retainedSHA256": "201c0b24ba1219cad90fcd9e46731b2c9da50427632eac65d132388ba3f91669",
+        "sha256": "c1016eafd6e4929dcc1697aa87e16c19347a145607247073ff4bf45e194d4236",
+        "bytes": 4492175,
+        "duration": 20.041667,
+        "ssim": 0.990283,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "june-abernathy",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5543dc3d1c596e95b187af78fcbbc0e5-c25ee040-c8a7-4b6b-a800-98017f592d87_c2pa_1798700960679_82f61ea8.mp4",
+        "retainedSHA256": "41c64f9c0944b184b28f8a086e48039259403e9f3ed3d4c217e6e0eb6f90be56",
+        "sha256": "b74bd4e53e6d148065abc00855ed46a6dcdd68e74932acbc1c3b6f3e9d60fe2c",
+        "bytes": 4530198,
+        "duration": 20.041667,
+        "ssim": 0.985115,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "miriam-shiloh",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e177eaf198bc5a3de20585559b998038-62241ecd-fa5b-40c4-a164-ae96a95de6dc_c2pa_1798700690643_4fb5dd5f.mp4",
+        "retainedSHA256": "3d8d5e95ac9e44911aa0b3930c001256a07b71a2789490173bf5846d75a64563",
+        "sha256": "cdb7d5ee1734d8078d1c3bb0fbe8b2fcad6b24af45a8e0cf0da5aee7ff727685",
+        "bytes": 5315892,
+        "duration": 20.041667,
+        "ssim": 0.985045,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "titus-oyelaran",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/739279b5d8171e511bc310ca26f17567-f9916b34-5754-4318-b61b-94b44f413851_c2pa_1798699856647_5b383749.mp4",
+        "retainedSHA256": "8e9dfea6dfc85f39ceea1be6a20841250851b569eb7c3aeb58d2a8b31a8035d7",
+        "sha256": "df16b3ddec451202841710bdd7711210e55c2480a71ae290b9f887d532d2a060",
+        "bytes": 5206626,
+        "duration": 20.041667,
+        "ssim": 0.989789,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "emmanuel-darko",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/79596d08fa76b6611232e802a3130ecc-1b5e6d24-6572-47a9-abe8-690e288ed14b_c2pa_1798699916938_19985c0a.mp4",
+        "retainedSHA256": "302f9478a9c7c1a7a60cd9b2c48506cde57010a4a94c519f0daba53786caf353",
+        "sha256": "b075162d3e332719937244d99a1d3d9b48aff7323f1b4cca622deb0361732b0e",
+        "bytes": 4532676,
+        "duration": 20.041667,
+        "ssim": 0.98911,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "rebekah-acheampong",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/11ea8eb4f41160db7ca22f607c6bd453-e08ba93d-9c07-4a67-bd84-3bc16b286391_c2pa_1798700091618_f9be9436.mp4",
+        "retainedSHA256": "df27e7bccefedc3d2928a0f0aa3044facb9d2c0b92a3cfe2fb1da5cf0c223292",
+        "sha256": "1ac2ae4e8ad75534ea596ae6a539f21e1dc4a35dece01333d119c78f24a675d7",
+        "bytes": 4257019,
+        "duration": 20.041667,
+        "ssim": 0.992669,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "thaddeus-onyema",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/319f3250427db0726290659084a7965a-cf6e34ef-9071-4e51-aa8e-02916a4c1de2_c2pa_1798700843878_bfaa0377.mp4",
+        "retainedSHA256": "e81d21710866a38703e5d4d2641dcbd3d42021c94c727c29044e942bf641e817",
+        "sha256": "9134bcaf9b226abdc9cc9b89724db2c717f332afb6c7cf0d90e128bdfbb0ca8d",
+        "bytes": 3723399,
+        "duration": 20.041667,
+        "ssim": 0.989719,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "zipporah-nwankwo",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/5799e214ffb8cc80cc024c73dededd61-567732be-f0d4-4acc-9382-e8ec9ab863b9_c2pa_1798700708930_5cc2e216.mp4",
+        "retainedSHA256": "f0a1506fa5209a13e11676ad2bc7735f413c706abfb3a205dff8cc23182bcea8",
+        "sha256": "245501df39d36925090d1357a79b4ffddc28a7889a4a19440831e324d8ca441b",
+        "bytes": 3645893,
+        "duration": 20.041667,
+        "ssim": 0.989243,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "bartholomew-quarshie",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c371dfaec6bb2592f78ab48382d90d33-c70146a5-ad47-4f33-b1b8-e08c877029fb_c2pa_1798701582118_981c0164.mp4",
+        "retainedSHA256": "bf3ed01a7977e0630bd1060ef6f193403ab41644365c40bd7b22a1f747da4d2a",
+        "sha256": "a493ee4b13833e6de6d533444438eb7ab40015da0edd95b1afb7bf021346dc92",
+        "bytes": 4404008,
+        "duration": 20.041667,
+        "ssim": 0.986654,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "the-adebayo-family",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/3eabdfd1ec9e179992975f4943d154d8-920d6d16-cf4f-4206-9c1f-e90218ee4c00_c2pa_1798701633964_fc8c3ccd.mp4",
+        "retainedSHA256": "4e5959000012771c3363b341eefd2e3a7fc56bd94efd299adf08f3ef531a3d4f",
+        "sha256": "1aae498e8223d8df917a2153a747aa0766f6083b89c8ba7b2896e1209aaaab1c",
+        "bytes": 6454417,
+        "duration": 20.041667,
+        "ssim": 0.971386,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "malachi",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/db03fc55f647ae8db9b09356d19652fc-163d29e9-cabb-448a-a3fe-d5943b0da29d_c2pa_1798701471062_909b0f25.mp4",
+        "retainedSHA256": "674fa6f03882acc60fe7c217fd0a01564873cac5aa21b448136c72550354c9e9",
+        "sha256": "71f059e6626bf36460499be136b748890abf0aa62ccd0ebe1a7cdd4881030eff",
+        "bytes": 5440426,
+        "duration": 20.041667,
+        "ssim": 0.988538,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "amara-grace",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/ef76e78b1e3324142bb7310b30861bca-1a3b5aa5-0a10-4df5-8859-273ebed6ae40_c2pa_1798701524116_9d21cb93.mp4",
+        "retainedSHA256": "eebb0dbbd170eaf1a06ebcef29b1cfe677d1570d7c4db9ca89157c78f8b2556b",
+        "sha256": "820f3e7482c718a6ac3fa869521dfa79413a6e7f6d450739d1290787ca13564e",
+        "bytes": 6013553,
+        "duration": 20.041667,
+        "ssim": 0.985141,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "silas-reed",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/c4e5d19859ee9fd81100f7ab2642cbda-b33c9226-863d-4f4e-8cc5-07ec0478621d_c2pa_1798701602607_9582721b.mp4",
+        "retainedSHA256": "ee84f56ece39f331634ea0300e03213f4c9213ae7c272403d223ca61ff629cd8",
+        "sha256": "823e7d1e8e1f918bc0b6b350ac5c6512d83282dfff051f78bada4c5e1d1b3ac4",
+        "bytes": 5208304,
+        "duration": 20.041667,
+        "ssim": 0.98413,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "vesper-gold",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/7952dc31d5f3d721a4aad885cb4178c7-a0c59bc3-c347-4aba-ade0-9cf4ef1dd17b_c2pa_1798699929726_9fc1ceb0.mp4",
+        "retainedSHA256": "1d7e572814948a06047e0f016bebb8a1323ac689f3cffdf9f7bf3ede545756a1",
+        "sha256": "07408ef3442d2b06112c99570727f12a69a3c8d9b7d2bda3849cb2612502ed84",
+        "bytes": 6488037,
+        "duration": 20.041667,
+        "ssim": 0.978216,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "faith-records-home",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e42596b576d4212128893d6b54a4ebe3-7e6c9065-a7b4-43ca-b26c-60ceaa177270_c2pa_1798693973771_db8e1db5.mp4",
+        "retainedSHA256": "900bb60c58b80d398240c7f3a35bde5a6fb7599f48771d873b20a46617fe22df",
+        "sha256": "dd806a5b773d65bf3163b7bad03084eca920625b662e2a059d7684226fd9fe95",
+        "bytes": 4682775,
+        "duration": 25.041667,
+        "ssim": 0.989605,
+        "audioStreams": 0,
+        "published": false
+      },
+      {
+        "slug": "faith-ministry-home",
+        "source": "https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/60543a79ff1fa5e22b9f1251e337c265-42a9151f-18af-4daa-9c74-9abcbac8a1b9_c2pa_1798694033056_4467d9cd.mp4",
+        "retainedSHA256": "10d0f2ee5cf88c1764d8387a24df4611eae1331db5c9962f60a6ee6ccb2de883",
+        "sha256": "f6daff6ff37c622d53d080c285a6400d3c396d1b3c596a06b6e9aae2739276dc",
+        "bytes": 4535474,
+        "duration": 25.041667,
+        "ssim": 0.990324,
+        "audioStreams": 0,
+        "published": false
+      }
+    ],
+    "scope": "Static hosting feasibility only. No publication or artistic certification. Original source URLs and fallbacks remain untouched."
+  }
+}
