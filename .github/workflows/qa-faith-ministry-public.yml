@@ -1,0 +1,106 @@
+name: Public Faith Ministry browser QA (read-only)
+on:
+  push:
+    branches: [qa/faith-ministry-public-browser-20270101]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare browser
+        run: |
+          npm install --no-audit --no-fund playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Read-only production scenarios
+        run: |
+          cat > smoke.cjs <<'EOF'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const origin='https://www.163faith.com/';
+            const results=[];
+            for(const [mode,viewport] of [['desktop',{width:1440,height:900}],['mobile viewport',{width:390,height:844}]]){
+              const ctx=await browser.newContext({viewport,isMobile:mode!=='desktop',hasTouch:mode!=='desktop'});
+              const page=await ctx.newPage();
+              page.setDefaultTimeout(12000);
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.name));
+              const go=async(path,hub)=>{
+                await page.goto(origin+'#/'+path,{waitUntil:'domcontentloaded',timeout:25000});
+                const view=page.locator('#hub-root .hub-view[data-hub="'+hub+'"]');
+                await view.waitFor({state:'attached'});
+                await page.waitForFunction(h=>{const el=document.querySelector('#hub-root .hub-view[data-hub="'+h+'"]');return el && el.innerText.trim().length>15 && el.getBoundingClientRect().height>0},hub);
+                return view;
+              };
+              async function check(name,fn){
+                const row={mode,name,at:new Date().toISOString()};
+                try{row.details=await fn();row.status='pass';}catch(e){row.status='fail';row.error=String(e.message).split('\n')[0].slice(0,250);}
+                results.push(row);console.log(JSON.stringify(row));
+              }
+              for(const route of ['home','ministry','films','read','pray','community','give','shop','people','pastor','signin','join','records','settings','privacy','moderation']){
+                await check('render '+route,async()=>{const v=await go(route,route);return {renderedTextLength:(await v.innerText()).length};});
+              }
+              await check('Bible John 3 and chapter navigation',async()=>{
+                await go('read/passage/John%203%3A16','read');
+                await page.waitForFunction(()=>/JOHN\s+3\b/i.test(document.querySelector('#fread-current-ref')?.textContent||''));
+                await page.waitForFunction(()=>[...document.querySelectorAll('.fread-verses')].some(el=>/God so loved the world/i.test(el.textContent)));
+                await page.locator('#fread-chapter-select').selectOption('4');
+                await page.waitForFunction(()=>/JOHN\s+4\b/i.test(document.querySelector('#fread-current-ref')?.textContent||''));
+                await page.waitForFunction(()=>[...document.querySelectorAll('.fread-verses')].some(el=>/Samaria/i.test(el.textContent)));
+                return {chapter:'John 4',deviceVoiceControl:await page.locator('#fread-speech').isVisible(),narration:'not invoked; no paid provider requests or audible acceptance'};
+              });
+              await check('Devotional archive and pagination',async()=>{
+                await go('read/devotionals','read');
+                await page.getByTestId('dev-title').waitFor({state:'visible'});
+                const today=await page.getByTestId('dev-title').innerText();
+                assert((await page.getByTestId('dev-body').innerText()).length>30);
+                const device=await page.locator('[data-device-voice]').isVisible();
+                await page.getByRole('link',{name:'Devotional archive'}).click();
+                await page.getByTestId('dev-count').waitFor({state:'visible'});
+                const first=await page.getByTestId('dev-count').innerText();
+                await page.locator('[data-pg="1"]').click();
+                await page.waitForFunction(()=>/Page 2 of/.test(document.querySelector('[data-testid="dev-count"]')?.textContent||''));
+                await page.locator('.rd-list a').first().click();
+                await page.getByTestId('dev-title').waitFor({state:'visible'});
+                return {today,first,archiveTitle:await page.getByTestId('dev-title').innerText(),deviceVoiceControl:device};
+              });
+              await check('Ask Faith sourced John 3:16',async()=>{
+                await go('home','home');
+                await page.locator('#fa-input').fill('John 3:16');
+                await page.locator('#fa-input').press('Enter');
+                await page.waitForFunction(()=>{const e=document.querySelector('#fa-panel');return e&&!e.hidden&&/John 3:16.*King James Version/is.test(e.innerText)&&/God so loved the world/i.test(e.innerText)});
+                const link=page.locator('#fa-panel [data-fago]');
+                assert((await link.getAttribute('data-fago')).startsWith('read/passage/'));
+                await link.click();
+                await page.locator('#fread-current-ref').waitFor({state:'visible'});
+                return {citation:'John 3:16 KJV',linkedReader:true};
+              });
+              await check('Prayer request guest guard (no submission)',async()=>{
+                await go('pray','pray');
+                const request=page.locator('[data-act="request"]').first();
+                await request.click();
+                await page.getByTestId('request-gate').waitFor({state:'visible'});
+                assert.equal(await page.locator('#pr-body').count(),0);
+                return {guestGuard:true};
+              });
+              console.log(JSON.stringify({mode,pageErrorTypes:errors}));
+              await ctx.close();
+            }
+            await browser.close();
+            const fs=require('node:fs');fs.writeFileSync('faith-public-qa.json',JSON.stringify(results,null,2));
+            console.log('SUMMARY',results.filter(r=>r.status==='pass').length+'/'+results.length);
+            if(results.some(r=>r.status==='fail'))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          EOF
+          node smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faith-public-qa
+          path: faith-public-qa.json
