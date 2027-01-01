@@ -43,7 +43,7 @@ jobs:
                 try{row.details=await fn();row.status='pass';}catch(e){row.status='fail';row.error=String(e.message).split('\n')[0].slice(0,250);row.route=page.url().split('?')[0];row.activeHubs=await page.locator('#hub-root .hub-view').evaluateAll(els=>els.map(el=>({hub:el.dataset.hub,textLength:el.innerText.length}))).catch(()=>[]);}
                 results.push(row);console.log(JSON.stringify(row));
               }
-              for(const route of ['home','records','ministry','films','read','pray','community','give','shop','people','pastor','settings','privacy','moderation','signin','join']){
+              for(const route of ['home','records','ministry','films','read','pray','community','give','shop','people','pastor','settings','privacy','moderation']){
                 await check('render '+route,async()=>{const v=await go(route,route);return {renderedTextLength:(await v.innerText()).length,url:page.url(),wrapperDisplay:await v.evaluate(el=>getComputedStyle(el).display)};});
               }
               await check('Bible John 3 and chapter navigation',async()=>{
@@ -88,6 +88,29 @@ jobs:
                 await page.getByTestId('request-gate').waitFor({state:'visible'});
                 assert.equal(await page.locator('#pr-body').count(),0);
                 return {guestGuard:true};
+              });
+              // Exercise account routes after independent Ministry flows. These are real
+              // canonical account paths, not a racing hash-only test navigation.
+              for(const route of ['signin','join']){
+                await check('render '+route,async()=>{
+                  await page.goto(origin+route,{waitUntil:'domcontentloaded'});
+                  const v=page.locator('#hub-root .hub-view[data-hub="'+route+'"]');
+                  await v.locator('.si-title').waitFor({state:'visible'});
+                  return {url:page.url(),renderedTextLength:(await v.innerText()).length,scope:'visible account shell only; no OAuth or MFA'};
+                });
+              }
+              await check('Leave Join via visible Home link (guest)',async()=>{
+                await page.goto(origin+'join',{waitUntil:'domcontentloaded'});
+                const v=page.locator('#hub-root .hub-view[data-hub="join"]');
+                await v.locator('.si-title').waitFor({state:'visible'});
+                await page.waitForFunction(()=>!!document.querySelector('.si-card input,.si-card button,.si-card .si-note'),null,{timeout:25000});
+                const start=page.url();
+                await page.locator('a.wordmark[data-nav="home"]').click();
+                await page.locator('#hub-root .hub-view[data-hub="home"]').waitFor({state:'attached'});
+                await page.waitForTimeout(2000);
+                assert.equal(await page.locator('#hub-root .hub-view[data-hub="home"]').count(),1);
+                assert.equal(await page.locator('#hub-root .hub-view[data-hub="join"]').count(),0);
+                return {start,end:page.url(),scope:'guest navigation; no account action'};
               });
               console.log(JSON.stringify({mode,pageErrorTypes:errors}));
               await ctx.close();
