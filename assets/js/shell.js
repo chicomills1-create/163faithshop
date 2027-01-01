@@ -3911,8 +3911,10 @@ async function faScripture(low) {
         try { const r=await fetch(url); if(r.ok){d=await r.json();if(d.verses?.length)break;} } catch {}
       }
       const verses=(d?.verses||[]).filter(v=>v.verse>=first&&v.verse<=last&&typeof v.text==='string');
-      if(!verses.length)return null;
-      return {name:b.name+' '+chapter+':'+first+(last>first?'-'+last:''),verses};
+      if(!verses.length || verses.some((v,i)=>Number(v.verse)!==first+i))return null;
+      // Cite only verses actually returned (a range may end beyond this chapter).
+      const actualLast=first+verses.length-1;
+      return {name:b.name+' '+chapter+':'+first+(actualLast>first?'-'+actualLast:''),verses};
     }
   } catch {}
   return null;
