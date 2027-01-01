@@ -1,0 +1,24 @@
+name: Canonical account exit link regression
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'qa/account-exit.test.mjs'
+      - '.github/workflows/account-exit-regression.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact proposed shell links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/index.html?ref=$GITHUB_SHA" > index.html
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/qa/account-exit.test.mjs?ref=$GITHUB_SHA" > test.mjs
+          node test.mjs index.html
