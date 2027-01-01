@@ -1,0 +1,81 @@
+name: Preserve verified cinematic candidates
+on:
+  pull_request:
+    paths:
+      - .github/workflows/cinematic-candidate-retention.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  retain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: faith
+            run: 53027774504
+            artifact: faith-silent-master-candidates
+            count: 20
+          - label: kairo
+            run: 53027774504
+            artifact: kairo-silent-master-candidates
+            count: 29
+          - label: feature
+            run: 53050406538
+            artifact: kairo-muddy-boots-feature-silent-candidate
+            count: 1
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: candidates
+      - uses: actions/download-artifact@v4
+        if: matrix.label == 'feature'
+        with:
+          name: kairo-cinematic-review-evidence
+          run-id: 53050406538
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Verify exact candidate bytes against original receipts
+        env:
+          LABEL: ${{ matrix.label }}
+          COUNT: ${{ matrix.count }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil
+          root=pathlib.Path('candidates')
+          label=os.environ['LABEL']
+          count=int(os.environ['COUNT'])
+          def sha(path):
+              with path.open('rb') as f:
+                  return hashlib.file_digest(f,'sha256').hexdigest()
+          if label=='feature':
+              receipt=pathlib.Path('evidence/muddy-boots-feature-receipt.json')
+              item=json.loads(receipt.read_text())
+              assert item['published'] is False
+              assert sha(root/'muddy-boots-feature.mp4')==item['outputSHA256']
+              shutil.copyfile(receipt, root/receipt.name)
+          else:
+              report=json.loads((root/'report.json').read_text())
+              assert report['label']==label and report['total']==report['passed']==count
+              assert len(report['results'])==count
+              assert len({item['slug'] for item in report['results']})==count
+              for item in report['results']:
+                  assert item['pass'] and item['published'] is False
+                  assert sha(root/(item['slug']+'.mp4'))==item['outputSHA256']
+          assert len(list(root.rglob('*.mp4')))==count
+          print(f'{label}: {count} exact candidate file hashes match original receipts; not published')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.label }}-verified-candidates-retained
+          path: candidates/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
