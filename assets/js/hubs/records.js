@@ -25747,7 +25747,8 @@ const CSS = `
 .rec-prods2{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
 @media(min-width:820px){.rec-prods2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rec-prod2{border:1px solid var(--line);border-radius:20px;background:var(--coal);overflow:hidden}
-.rec-prod2-face{margin:0;aspect-ratio:1;background:#0a0a0a;overflow:hidden}
+.rec-prod2-face{position:relative;margin:0;aspect-ratio:1;background:#0a0a0a;overflow:hidden}
+.rec-prod2-face video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0a0a0a;pointer-events:none}
 @media(max-width:819px){.rec-prods2{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;max-width:100%;padding:4px 4px 12px;scroll-padding-inline:4px}.rec-prod2{scroll-snap-align:start}.rec-prod2-name{font-size:clamp(28px,8vw,42px)}}
 .rec-prod2-face img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.95)}
 .rec-prod2-body{padding:18px 20px 20px}
@@ -31968,7 +31969,10 @@ function producerCardHtml(p) {
   const entries = PRODUCER_BREAKDOWN[p.slug] || [];
   const slugs = [];
   for (const e of entries) if (e.artist && !slugs.includes(e.artist)) slugs.push(e.artist);
-  const face = p.portrait ? `<figure class="rec-prod2-face"><img loading="lazy" src="${esc(p.portrait)}" alt=""${frameStyle(p)} onerror="this.remove()"></figure>` : '';
+  // Only QA-approved first-party producer masters enter this optional field.
+  const expectedFilm = '/assets/cine/producers/' + p.slug + '-silent.mp4';
+  const filmAttr = p.cine === expectedFilm ? ' data-producer-film="' + esc(expectedFilm) + '"' : '';
+  const face = p.portrait ? `<figure class="rec-prod2-face"${filmAttr}><img loading="lazy" src="${esc(p.portrait)}" alt=""${frameStyle(p)} onerror="this.remove()"></figure>` : '';
   return `
   <article class="rec-prod2 reveal" data-producer="${esc(p.slug)}">
     ${face}
@@ -31999,7 +32003,63 @@ function producersSectionHtml() {
     <div class="rec-prods2" role="region" aria-label="Meet all four producers; swipe on mobile">${list.map(producerCardHtml).join('')}</div>`;
 }
 
+/* Dedicated producer motion: one visible, muted, first-party film at a time.
+   Never attach a media URL to a static card until the canonical master is approved. */
+let producerFilmCleanup = null;
+function stopProducerFilms() {
+  if (producerFilmCleanup) { producerFilmCleanup(); producerFilmCleanup = null; }
+}
+function wireProducerFilms(root) {
+  stopProducerFilms();
+  const faces = Array.from(root.querySelectorAll('[data-producer-film]'));
+  if (!faces.length || typeof IntersectionObserver === 'undefined') return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new Map();
+  const failed = new Set();
+  let active = null, video = null, stopped = false;
+  function release() {
+    const old = video; active = null; video = null;
+    if (!old) return;
+    old.pause();
+    old.removeAttribute('src');
+    old.load();
+    old.remove();
+  }
+  function choose() {
+    if (stopped) return;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const center = (face) => { const r = face.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - window.innerWidth / 2) + Math.abs(r.top + r.height / 2 - window.innerHeight / 2); };
+    const candidates = faces.filter(f => f.isConnected && !failed.has(f) && (visible.get(f) || 0) >= .65);
+    candidates.sort((a,b) => (visible.get(b) - visible.get(a)) || (center(a) - center(b)));
+    const next = document.hidden || reduced.matches || saveData ? null : candidates[0] || null;
+    if (next === active) return;
+    release();
+    if (!next) return;
+    const el = document.createElement('video');
+    active = next; video = el;
+    el.defaultMuted = true; el.muted = true; el.volume = 0;
+    el.playsInline = true; el.loop = true; el.preload = 'none';
+    el.setAttribute('aria-hidden','true');
+    el.style.opacity = '0';
+    const mute = () => { if (!el.defaultMuted) el.defaultMuted = true; if (!el.muted) el.muted = true; if (el.volume !== 0) el.volume = 0; };
+    const fail = () => { if (video !== el || stopped) return; failed.add(next); release(); choose(); };
+    el.addEventListener('volumechange', mute);
+    el.addEventListener('error', fail);
+    el.addEventListener('playing', () => { if (video === el) el.style.opacity = '1'; });
+    el.src = next.dataset.producerFilm;
+    next.appendChild(el);
+    el.play().catch(fail);
+  }
+  const observer = new IntersectionObserver(entries => { entries.forEach(e => visible.set(e.target,e.intersectionRatio)); choose(); }, { threshold: [0,.65,.8,1] });
+  faces.forEach(f => observer.observe(f));
+  document.addEventListener('visibilitychange', choose);
+  reduced.addEventListener('change', choose);
+  const onRoute = () => stopProducerFilms();
+  window.addEventListener('hashchange', onRoute);
+  producerFilmCleanup = () => { stopped = true; observer.disconnect(); document.removeEventListener('visibilitychange', choose); reduced.removeEventListener('change', choose); window.removeEventListener('hashchange', onRoute); release(); };
+}
 function wireProducers(root) {
+  wireProducerFilms(root);
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const closeProducerCard = (c) => {
     const b = c.querySelector('[data-prod-toggle]');
@@ -32858,6 +32918,7 @@ function wireArtistSearch(root) {
 /* ================= RENDER + WIRING ================= */
 
 export async function render(root, { player } = {}) {
+  stopProducerFilms();
   injectCss();
   libInit();
   window.__records = { ready: false };
