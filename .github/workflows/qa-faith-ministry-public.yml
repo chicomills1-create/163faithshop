@@ -110,6 +110,8 @@ jobs:
                 await page.waitForTimeout(2000);
                 assert.equal(await page.locator('#hub-root .hub-view[data-hub="home"]').count(),1);
                 assert.equal(await page.locator('#hub-root .hub-view[data-hub="join"]').count(),0);
+                assert.equal(new URL(page.url()).pathname,'/','must leave Clerk account path');
+                assert.equal(new URL(page.url()).hash,'#/home','must stay on root Home route');
                 return {start,end:page.url(),scope:'guest navigation; no account action'};
               });
               console.log(JSON.stringify({mode,pageErrorTypes:errors}));
