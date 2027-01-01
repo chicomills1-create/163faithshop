@@ -1,0 +1,42 @@
+name: Kairo hero reference visual QA (no generation)
+on:
+  push:
+    branches: ['qa/kairo-hero-photoreal-reference-6FXeFVIQ']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact existing OpenArt output and source
+        run: |
+          curl --fail --location --retry 2 --max-time 60 'https://cdn.openart.ai/openart-ai/production/2027-01/create-image/yc3HEmVGugfM2cdPDGb0/gpt-image-2-edit-1_1798768256107_0c305130.png' -o candidate.png
+          curl --fail --location --retry 2 --max-time 60 'https://cdn.openart.ai/openart-uploads/production/attachment-transfers/bc247345b10e7625befe6d17e90095f010cd46648680e19cd1a598ed83e7dc13.webp' -o original.webp
+          sha256sum candidate.png original.webp
+          file candidate.png original.webp
+      - name: Prepare actual visual comparison previews
+        run: |
+          python -m pip install --quiet pillow
+          python - <<'PY'
+          from PIL import Image
+          import io, base64, textwrap
+          for label,path in [('CANDIDATE','candidate.png'),('ORIGINAL','original.webp')]:
+              im=Image.open(path).convert('RGB')
+              print(label, 'dimensions:', im.size)
+              im.thumbnail((760, 480))
+              out=io.BytesIO()
+              im.save(out,'JPEG',quality=62,optimize=True)
+              data=base64.b64encode(out.getvalue()).decode()
+              for i,line in enumerate(textwrap.wrap(data, 1000)):
+                  print(f'VISUAL_{label}_{i:04d}:{line}')
+          PY
+      - name: Preserve full resolution reference and original for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: kairo-hero-reference-6FXeFVIQ
+          path: |
+            candidate.png
+            original.webp
+          retention-days: 7
