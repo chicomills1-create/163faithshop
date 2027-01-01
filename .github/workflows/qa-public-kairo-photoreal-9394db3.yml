@@ -1,0 +1,77 @@
+name: Live Kairo photoreal door acceptance
+on:
+  push:
+    branches: [qa/public-kairo-photoreal-9394db3]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Install browser and media probe
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Verify public bytes and real browser playback
+        run: |
+          set -euo pipefail
+          BASE=https://kairobot.ai
+          curl --fail --location --retry 2 -o live.mp4 "$BASE/hub-art/music/kairo-music-hero-photoreal-v2.mp4"
+          curl --fail --location --retry 2 -o live.webp "$BASE/hub-art/music/kairo-music-hero-photoreal-v2.webp"
+          sha256sum live.mp4 live.webp
+          python - <<'PY'
+          import json, subprocess
+          d=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json','live.mp4']))
+          assert [s['codec_type'] for s in d['streams']]==['video'], d
+          assert 24.5 <= float(d['format']['duration']) <= 25.5
+          assert (d['streams'][0]['width'],d['streams'][0]['height'])==(1280,720)
+          assert open('live.webp','rb').read(12)[8:12]==b'WEBP'
+          print('PUBLIC_MEDIA_PASS',d['format']['duration'],flush=True)
+          PY
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          failures=[]
+          with sync_playwright() as p:
+            browser=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+            for device in ['desktop','mobile']:
+              for route,cardid in [('/','music'),('/hubs','hubs-music')]:
+                ctx=browser.new_context(**(p.devices['Pixel 7'] if device=='mobile' else {'viewport':{'width':1440,'height':900}}))
+                page=ctx.new_page()
+                try:
+                  response=page.goto('https://kairobot.ai'+route,wait_until='domcontentloaded',timeout=60000)
+                  assert response and response.ok
+                  card=page.locator('[data-hero-card="'+cardid+'"]')
+                  card.wait_for(timeout=45000)
+                  card.scroll_into_view_if_needed()
+                  page.evaluate('document.activeElement?.blur()')
+                  assert card.get_attribute('href')=='/music'
+                  vid=card.locator('video')
+                  vid.wait_for(state='attached',timeout=20000)
+                  page.wait_for_function("(id)=>{const v=document.querySelector('[data-hero-card='+id+'] video');return v && v.readyState>=2 && v.currentTime>0.5}",arg=cardid,timeout=20000)
+                  state=lambda:vid.evaluate("(v)=>({src:v.currentSrc,time:v.currentTime,muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,paused:v.paused,ready:v.readyState,width:v.videoWidth,height:v.videoHeight})")
+                  a=state(); page.wait_for_timeout(1800); z=state()
+                  assert z['src'].endswith('/hub-art/music/kairo-music-hero-photoreal-v2.mp4'),z
+                  assert z['time']>a['time']+0.5 and z['muted'] and z['volume']==0 and z['defaultMuted'] and not z['paused'],(a,z)
+                  imgs=card.locator('img').evaluate_all("(xs)=>xs.map(x=>({src:x.currentSrc,loaded:x.complete&&x.naturalWidth>0}))")
+                  assert any(x['src'].endswith('kairo-music-hero-photoreal-v2.webp') and x['loaded'] for x in imgs),imgs
+                  print('BROWSER_PASS',device,route,json.dumps({'before':a,'after':z,'images':imgs}),flush=True)
+                  page.screenshot(path='kairo-'+device+'-'+cardid+'.png')
+                  if device=='desktop':
+                    page.wait_for_function("(id)=>['to-endcard','endcard'].includes(document.querySelector('[data-hero-card='+id+']')?.dataset.heroPhase)",arg=cardid,timeout=32000)
+                    print('ENDCARD_PASS',route,card.get_attribute('data-hero-phase'),flush=True)
+                except Exception as e:
+                  failures.append((device,route,str(e))); print('BROWSER_FAIL',device,route,str(e),flush=True)
+                  page.screenshot(path='failure-'+device+'-'+cardid+'.png')
+                finally:ctx.close()
+            browser.close()
+          assert not failures, failures
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-kairo-photoreal-browser
+          path: '*.png'
+          retention-days: 7
