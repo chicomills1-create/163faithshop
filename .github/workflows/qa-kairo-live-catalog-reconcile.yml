@@ -1,0 +1,45 @@
+name: Kairo live catalog eligibility reconciliation
+on:
+  push:
+    branches: [qa/kairo-live-catalog-reconcile-20261231]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch public grouped catalog (read only)
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --max-time 90 'https://kairobot-api.onrender.com/api/music-data/label?contract=2' -o catalog.json
+          python - <<'PY'
+          import json
+          d=json.load(open('catalog.json'))
+          assert d.get('contractVersion')==2 and isinstance(d.get('artists'),list), 'unexpected catalog contract'
+          registry=set('kaven-voss roman-pierce malik-cole milo-hart tempest-cross playboy-gangsta odette-rowan cinnamon-rue marlow-quinn renee-okafor block-party muddy-boots 10en pulse-atlas sequin vinyl-valentine brick-mason silk-villain valentina-rios wyatt-callahan disco-lemonade deacon-vale reuben-slade mack-vandal selah-vance velvet-lemonade hattie-barlow garrett-sloane tania-trueno'.split())
+          assert len(registry)==29
+          rows=[]
+          for a in d['artists']:
+              slug=a.get('slug')
+              groups=(a.get('music') or {}).get('albums') or []
+              originals=[]
+              for g in groups:
+                  if g.get('version')!='original': continue
+                  songs=g.get('songs') or []
+                  playable=sum(1 for s in songs if (s.get('stream') or {}).get('state')=='self-hosted' and (s.get('stream') or {}).get('selfHostedPath'))
+                  originals.append({'slug':g.get('albumSlug'),'title':g.get('title'),'tracks':len(songs),'selfHostedTrackCount':playable,'allTracksSelfHosted':bool(songs) and playable==len(songs)})
+              if slug in registry or originals:
+                  rows.append({'slug':slug,'name':a.get('name'),'inFilmRegistry':slug in registry,'originalAlbums':originals,'debutStatus':(a.get('debut') or {}).get('status'),'debutTrackCount':len((a.get('debut') or {}).get('tracks') or [])})
+          mapped={r['slug'] for r in rows if r['inFilmRegistry']}
+          full={r['slug'] for r in rows if any(g['allTracksSelfHosted'] for g in r['originalAlbums'])}
+          report={'contract':2,'registryCount':len(registry),'catalogArtists':len(d['artists']),'missingRegistryArtists':sorted(registry-mapped),'registryWithNoOriginalAlbum':sorted(r['slug'] for r in rows if r['inFilmRegistry'] and not r['originalAlbums']),'registryWithAllTracksSelfHostedOriginalGroup':sorted(registry&full),'allTracksSelfHostedOriginalGroupOutsideRegistry':sorted(full-registry),'catalogHealth':d.get('catalogHealth'),'rows':rows,'limits':'Catalog metadata only; album completeness against founder release scope and actual playback require separate evidence. No additions or removals authorized by this report.'}
+          print('CATALOG_RECONCILIATION '+json.dumps(report),flush=True)
+          json.dump(report,open('catalog-reconciliation.json','w'),indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kairo-live-catalog-reconciliation
+          path: catalog-reconciliation.json
+          retention-days: 7
