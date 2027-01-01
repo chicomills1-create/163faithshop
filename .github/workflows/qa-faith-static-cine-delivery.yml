@@ -1,0 +1,69 @@
+name: Verify deployed Faith silent cinematic bytes
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/qa-faith-static-cine-delivery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: efa44e4f4dbbe2ed1cf4f44d62cdac4ea52b0c65
+      - name: Verify exact first-party bytes and range response
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, hashlib, json, re, urllib.request, urllib.parse
+          from pathlib import Path
+          root = Path("assets/cine/silent-v1")
+          receipt = json.loads((root / "qa-receipt.json").read_text())["report"]
+          rows = receipt["results"]
+          assert len(rows) == receipt["count"] == 20
+          assert len({r["slug"] for r in rows}) == len({r["sha256"] for r in rows}) == 20
+          assert sum(r["bytes"] for r in rows) == receipt["totalBytes"]
+          def check(row):
+              slug = row["slug"]
+              result = {"slug": slug, "expected_sha256": row["sha256"], "expected_bytes": row["bytes"]}
+              try:
+                  assert re.fullmatch(r"[a-z0-9-]+", slug)
+                  assert row["audioStreams"] == 0
+                  assert abs(row["duration"] - (25 if slug.endswith("-home") else 20)) < .1
+                  local = (root / (slug + ".mp4")).read_bytes()
+                  assert len(local) == row["bytes"] and hashlib.sha256(local).hexdigest() == row["sha256"], "repo bytes mismatch"
+                  url = "https://www.163faith.com/assets/cine/silent-v1/" + slug + ".mp4"
+                  result["url"] = url
+                  def fetch(headers):
+                      with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept-Encoding":"identity", **headers}), timeout=40) as res:
+                          assert urllib.parse.urlparse(res.geturl()).hostname in {"163faith.com","www.163faith.com"}, "unexpected redirect"
+                          assert res.headers.get_content_type() == "video/mp4", "not video/mp4"
+                          return res.status, dict(res.headers.items()), res.read(row["bytes"] + 1)
+                  status, headers, body = fetch({})
+                  result.update(http=status, actual_sha256=hashlib.sha256(body).hexdigest(), actual_bytes=len(body))
+                  assert status == 200 and body == local, "public bytes mismatch"
+                  status, headers, part = fetch({"Range":"bytes=0-1023"})
+                  result["range_status"] = status
+                  content_range = next((v for k,v in headers.items() if k.lower()=="content-range"), None)
+                  assert status == 206 and part == local[:1024] and content_range == f'bytes 0-1023/{row["bytes"]}', "range mismatch"
+                  result["pass"] = True
+              except Exception as exc:
+                  result.update(pass_=False, error=str(exc))
+                  result["pass"] = False
+              return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              results = list(pool.map(check, rows))
+          report = {"scope":"public byte delivery and range only; not player wiring, artistic approval or browser acceptance","passed":sum(r["pass"] for r in results),"total":len(results),"results":results}
+          Path("faith-public-cine-delivery.json").write_text(json.dumps(report, indent=2))
+          print(json.dumps(report, indent=2))
+          assert report["passed"] == report["total"], "delivery gate failed"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faith-public-cine-delivery
+          path: faith-public-cine-delivery.json
+          retention-days: 7
