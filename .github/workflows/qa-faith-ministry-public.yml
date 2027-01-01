@@ -43,8 +43,8 @@ jobs:
                 try{row.details=await fn();row.status='pass';}catch(e){row.status='fail';row.error=String(e.message).split('\n')[0].slice(0,250);row.route=page.url().split('?')[0];row.activeHubs=await page.locator('#hub-root .hub-view').evaluateAll(els=>els.map(el=>({hub:el.dataset.hub,textLength:el.innerText.length}))).catch(()=>[]);}
                 results.push(row);console.log(JSON.stringify(row));
               }
-              for(const route of ['home','ministry','films','read','pray','community','give','shop','people','pastor','signin','join','records','settings','privacy','moderation']){
-                await check('render '+route,async()=>{if(route==='records') await page.goto(origin,{waitUntil:'domcontentloaded'});const v=await go(route,route);return {renderedTextLength:(await v.innerText()).length,url:page.url(),wrapperDisplay:await v.evaluate(el=>getComputedStyle(el).display)};});
+              for(const route of ['home','records','ministry','films','read','pray','community','give','shop','people','pastor','settings','privacy','moderation','signin','join']){
+                await check('render '+route,async()=>{const v=await go(route,route);return {renderedTextLength:(await v.innerText()).length,url:page.url(),wrapperDisplay:await v.evaluate(el=>getComputedStyle(el).display)};});
               }
               await check('Bible John 3 and chapter navigation',async()=>{
                 await go('read/passage/John%203%3A16','read');
