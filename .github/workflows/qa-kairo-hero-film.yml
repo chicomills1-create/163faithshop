@@ -1,0 +1,37 @@
+name: Kairo replacement actual motion QA
+on:
+  push:
+    branches: ['qa/kairo-hero-photoreal-reference-6FXeFVIQ']
+    paths: ['.github/workflows/qa-kairo-hero-film.yml']
+permissions:
+  contents: read
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download and probe exact new film
+        run: |
+          curl --fail --location --retry 2 --max-time 90 'https://cdn.openart.ai/openart-ai/production/2027-01/create-video/yc3HEmVGugfM2cdPDGb0/30be8008e4eee78a8fae31ad946a0725-c2f1390e-8469-4a54-9b24-80500999ebc0_c2pa_1798768814009_e61464be.mp4' -o film.mp4
+          sha256sum film.mp4
+          ffprobe -v error -show_entries stream=index,codec_type,codec_name,width,height,duration:format=duration,size -of json film.mp4
+          ffmpeg -v error -i film.mp4 -map 0:v:0 -c:v copy -an -movflags +faststart silent.mp4
+          ffprobe -v error -show_entries stream=codec_type -of csv=p=0 silent.mp4
+          mkdir frames
+          for t in 0 2 4 6 9 12 15 18 21 24; do ffmpeg -v error -ss "$t" -i silent.mp4 -frames:v 1 -vf scale=640:-2 "frames/frame-$t.jpg"; done
+      - name: Emit actual frames for visual motion QA
+        run: |
+          python - <<'PY'
+          import pathlib, base64, textwrap
+          for p in sorted(pathlib.Path('frames').glob('*.jpg'),key=lambda p:int(p.stem.split('-')[-1])):
+              tag=p.stem.split('-')[-1]
+              for i,line in enumerate(textwrap.wrap(base64.b64encode(p.read_bytes()).decode(),1000)):
+                  print(f'FRAME_{tag}_{i:04d}:{line}')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kairo-hero-photoreal-silent-tlHKGqSycQOKLYTEWxWk
+          path: |
+            silent.mp4
+            frames/
+          retention-days: 14
