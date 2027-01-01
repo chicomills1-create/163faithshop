@@ -1,0 +1,24 @@
+name: Faith first-party silent film live acceptance
+on:
+  push:
+    branches: [qa/faith-silent-cutover-live-20270101]
+    paths: ['.github/workflows/faith-silent-cutover-live.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/cinematic-browser --no-save --no-package-lock playwright@1.57.0
+      - run: /tmp/cinematic-browser/node_modules/.bin/playwright install --with-deps chromium
+      - run: NODE_PATH=/tmp/cinematic-browser/node_modules node scripts/faith-silent-cutover-live.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faith-silent-cutover-live-evidence
+          path: cinema-player-browser-evidence
