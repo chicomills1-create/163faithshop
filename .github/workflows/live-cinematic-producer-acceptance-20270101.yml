@@ -1,0 +1,93 @@
+name: Public producer and cinematic acceptance
+on:
+  push:
+    branches: [qa/live-cinematic-producers-20270101-2243]
+permissions:
+  contents: read
+jobs:
+  public-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fingerprint exact public producer portraits
+        run: |
+          python - <<'PY'
+          import urllib.request, hashlib, json, concurrent.futures
+          portraits=json.loads('[{"label":"faith","slug":"block-party","url":"https://storage.googleapis.com/faith-films/assets/img/label/producers/block-party.webp"},{"label":"faith","slug":"mother-hattie","url":"https://storage.googleapis.com/faith-films/assets/img/label/producers/mother-hattie.webp"},{"label":"faith","slug":"rosin-and-ivory","url":"https://storage.googleapis.com/faith-films/assets/img/label/producers/rosin-and-ivory.webp"},{"label":"faith","slug":"dj-xavi-vertigo","url":"https://storage.googleapis.com/faith-films/assets/img/label/producers/dj-xavi-vertigo.webp"},{"label":"kairo","slug":"block-party","url":"https://kairobot.ai/kairo-records/producers/block-party.webp"},{"label":"kairo","slug":"velvet-fader","url":"https://kairobot.ai/kairo-records/producers/velvet-fader.webp"},{"label":"kairo","slug":"melody-merchant","url":"https://kairobot.ai/kairo-records/producers/melody-merchant.webp"},{"label":"kairo","slug":"sol-dorado","url":"https://kairobot.ai/kairo-records/portraits/sol-dorado.webp"},{"label":"kairo","slug":"dj-xavi-vertigo","url":"https://kairobot.ai/kairo-records/portraits/dj-xavi-vertigo.webp"},{"label":"kairo","slug":"copper-still","url":"https://kairobot.ai/kairo-records/portraits/copper-still.webp"}]')
+          def fetch(p):
+              try:
+                  req=urllib.request.Request(p['url'],headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=40) as r:
+                      data=r.read(); mime=r.headers.get('Content-Type','')
+                      assert 'image/' in mime and len(data)>1000,(mime,len(data))
+                  print('PORTRAIT',json.dumps({**p,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'mime':mime}),flush=True)
+              except Exception as e:
+                  print('PORTRAIT_ERROR',p['label'],p['slug'],repr(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex: list(ex.map(fetch,portraits))
+          PY
+      - name: Install browser and media inspector
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Verify public Block Party silent master
+        run: |
+          curl -fL --retry 2 --max-time 90 https://kairobot.ai/kairo-records/producers/cine/block-party-silent.mp4 -o /tmp/block-party.mp4
+          ffprobe -v error -show_entries stream=codec_type,width,height:format=duration -of json /tmp/block-party.mp4 > /tmp/probe.json
+          cat /tmp/probe.json
+          python - <<'PY'
+          import json
+          p=json.load(open('/tmp/probe.json'))
+          assert not any(s['codec_type']=='audio' for s in p['streams'])
+          assert 19.5<float(p['format']['duration'])<20.6
+          PY
+      - name: Real public desktop and mobile browser checks
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,time
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for size in [(1366,900),(390,844)]:
+                  for label,url,shelf,card in [('kairo','https://kairobot.ai/records','.kr-producer-shelf','.kr-producer-tile'),('faith','https://163faith.com/#/records','.rec-prods2','.rec-prod2')]:
+                      page=browser.new_page(viewport={'width':size[0],'height':size[1]})
+                      try:
+                          response=page.goto(url,wait_until='domcontentloaded',timeout=60000)
+                          page.locator(shelf).wait_for(timeout=45000)
+                          page.locator(shelf).scroll_into_view_if_needed()
+                          cards=page.locator(shelf+' '+card)
+                          n=cards.count()
+                          detail={'label':label,'viewport':size,'http':response.status if response else None,'count':n,'names':[cards.nth(i).inner_text().splitlines()[:4] for i in range(n)],'shelf':page.locator(shelf).evaluate('(e)=>({width:e.clientWidth,scrollWidth:e.scrollWidth})')}
+                          if label=='kairo':
+                              v=cards.first.locator('video')
+                              cards.first.scroll_into_view_if_needed()
+                              v.wait_for(timeout=20000)
+                              page.wait_for_timeout(2500)
+                              detail['blockPartyVideo']=v.evaluate('(v)=>({src:v.currentSrc,time:v.currentTime,muted:v.muted,volume:v.volume,paused:v.paused,readyState:v.readyState})')
+                          if size[0]<600:
+                              cards.last.scroll_into_view_if_needed()
+                              page.wait_for_timeout(600)
+                              detail['lastVisible']=cards.last.evaluate('(e)=>{const r=e.getBoundingClientRect();return r.left>=-3 && r.right<=innerWidth+3}')
+                          print('SHELF',json.dumps(detail),flush=True)
+                      except Exception as e: print('SHELF_ERROR',label,size,str(e),flush=True)
+                      finally: page.close()
+                  for label,url,selector in [('kairo','https://kairobot.ai/','video'),('faith','https://163faith.com/','video')]:
+                      page=browser.new_page(viewport={'width':size[0],'height':size[1]})
+                      try:
+                          r=page.goto(url,wait_until='domcontentloaded',timeout=60000)
+                          page.wait_for_timeout(2000)
+                          videos=page.locator(selector)
+                          for i in range(min(8,videos.count())):
+                              v=videos.nth(i)
+                              if not v.is_visible(): continue
+                              v.scroll_into_view_if_needed()
+                              page.wait_for_timeout(1800)
+                              a=v.evaluate('(v)=>({src:v.currentSrc||v.getAttribute("src"),t:v.currentTime,muted:v.muted,volume:v.volume,paused:v.paused,ready:v.readyState})')
+                              page.wait_for_timeout(800)
+                              b=v.evaluate('(v)=>v.currentTime')
+                              print('HOME_VIDEO',json.dumps({'label':label,'viewport':size,'http':r.status if r else None,'video':a,'laterTime':b}),flush=True)
+                      except Exception as e: print('HOME_ERROR',label,size,str(e),flush=True)
+                      finally: page.close()
+              browser.close()
+          PY
