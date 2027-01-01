@@ -22,7 +22,7 @@ plugins {
 
 def twaManifest = [
     applicationId: 'com.sixteen3.sanctuary',
-    hostName: '163faith.com', // The domain being opened in the TWA.
+    hostName: 'www.163faith.com', // The domain being opened in the TWA.
     launchUrl: '/', // The start path for the TWA. Must be relative to the domain.
     name: '16:3 Faith', // The application name.
     launcherName: '16:3 Faith', // The name shown on the Android Launcher.
@@ -67,8 +67,8 @@ android {
         applicationId "com.sixteen3.sanctuary"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 10
-        versionName "1.0.0"
+        versionCode 11
+        versionName "1.0.1"
 
         // The name for the application
         resValue "string", "appName", twaManifest.name
@@ -86,12 +86,12 @@ android {
             // The URL the Web Manifest for the Progressive Web App that the TWA points to. This
             // is used by Chrome OS and Meta Quest to open the Web version of the PWA instead of
             // the TWA, as it will probably give a better user experience for non-mobile devices.
-            resValue "string", "webManifestUrl", 'https://163faith.com/manifest.json'
+            resValue "string", "webManifestUrl", 'https://www.163faith.com/manifest.json'
         
 
         
             // This is used by Meta Quest.
-            resValue "string", "fullScopeUrl", 'https://163faith.com/'
+            resValue "string", "fullScopeUrl", 'https://www.163faith.com/'
         
 
         
