@@ -1,0 +1,197 @@
+{
+  "sourceDate": "2027-01-01",
+  "albumSourceBlob": "1dc99794b045fe9ff42f72af51a8a7494846925d",
+  "filmSourceBlob": "9578be6d5bd827a2dc4ebc8dba931d723d400d47",
+  "qaPurpose": "Real browser playback of all 27 album artist music players, independent from same MP4-only QA. Not visual performance quality judgment.",
+  "artists": [
+    {
+      "artistSlug": "kaven-voss",
+      "albumSlug": "heartstrings",
+      "albumTitle": "Heartstrings",
+      "firstTrack": "/kairo-records/audio/kaven-voss/static-crown.mp3",
+      "filmUrl": "/kairo-records/films/kaven-voss-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "pulse-atlas",
+      "albumSlug": "every-city-a-drop",
+      "albumTitle": "Every City a Drop",
+      "firstTrack": "/kairo-records/audio/kr-001/pulse-atlas.mp3",
+      "filmUrl": "/kairo-records/films/pulse-atlas-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "roman-pierce",
+      "albumSlug": "eighty-eight-keys",
+      "albumTitle": "Eighty-Eight Keys",
+      "firstTrack": "/kairo-records/audio/roman-pierce/eighty-eight-keys.mp3",
+      "filmUrl": "/kairo-records/films/roman-pierce-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "malik-cole",
+      "albumSlug": "second-wind",
+      "albumTitle": "Second Wind",
+      "firstTrack": "/kairo-records/audio/malik-cole/breath-weapon.mp3",
+      "filmUrl": "/kairo-records/films/malik-cole-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "tempest-cross",
+      "albumSlug": "sideways",
+      "albumTitle": "Sideways",
+      "firstTrack": "/kairo-records/audio/tempest-cross/sideways.mp3",
+      "filmUrl": "/kairo-records/films/tempest-cross-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "milo-hart",
+      "albumSlug": "caught-in-your-feelings",
+      "albumTitle": "Caught in Your Feelings",
+      "firstTrack": "/kairo-records/audio/kr-002/stay-here-with-me.mp3",
+      "filmUrl": "/kairo-records/films/milo-hart-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "playboy-gangsta",
+      "albumSlug": "the-playboy-gangsta",
+      "albumTitle": "The Playboy Gangsta",
+      "firstTrack": "/kairo-records/audio/playboy-gangsta/the-playboy-gangsta.mp3",
+      "filmUrl": "/kairo-records/films/playboy-gangsta-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "block-party",
+      "albumSlug": "block-party-presents-kairobot-all-stars",
+      "albumTitle": "Block Party Presents: Kairobot All Stars",
+      "firstTrack": "/kairo-records/audio/block-party/still-got-dirt-on-my-boots.mp3",
+      "filmUrl": "/kairo-records/films/block-party-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "muddy-boots",
+      "albumSlug": "still-got-dirt",
+      "albumTitle": "Still Got Dirt",
+      "firstTrack": "/kairo-records/audio/muddy-boots/still-got-dirt-on-my-boots.mp3",
+      "filmUrl": "/kairo-records/films/muddy-boots-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "odette-rowan",
+      "albumSlug": "saved-messages",
+      "albumTitle": "Saved Messages",
+      "firstTrack": "/kairo-records/audio/odette-rowan/read-receipts.mp3",
+      "filmUrl": "/kairo-records/films/odette-rowan-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "10en",
+      "albumSlug": "perfect-ten",
+      "albumTitle": "Perfect Ten",
+      "firstTrack": "/kairo-records/audio/10en/perfect-ten.mp3",
+      "filmUrl": "/kairo-records/films/10en-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "silk-villain",
+      "albumSlug": "silk-villain",
+      "albumTitle": "Silk Villain",
+      "firstTrack": "/kairo-records/audio/silk-villain/silk-villain-ft-cocoa-noir.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/silk-villain.mp4"
+    },
+    {
+      "artistSlug": "valentina-rios",
+      "albumSlug": "amanecer",
+      "albumTitle": "Amanecer",
+      "firstTrack": "/kairo-records/audio/valentina-rios/sale-el-sol.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/valentina-rios.mp4"
+    },
+    {
+      "artistSlug": "marlow-quinn",
+      "albumSlug": "passenger-seat",
+      "albumTitle": "Passenger Seat",
+      "firstTrack": "/kairo-records/audio/marlow-quinn/midnight-to-sunrise.mp3",
+      "filmUrl": "/kairo-records/films/marlow-quinn-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "wyatt-callahan",
+      "albumSlug": "the-biggest-hour",
+      "albumTitle": "The Biggest Hour",
+      "firstTrack": "/kairo-records/audio/wyatt-callahan/five-oclock-ft-muddy-boots.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/wyatt-callahan.mp4"
+    },
+    {
+      "artistSlug": "disco-lemonade",
+      "albumSlug": "mirrorball-in-daylight",
+      "albumTitle": "Mirrorball in Daylight",
+      "firstTrack": "/kairo-records/audio/disco-lemonade/faster-than-the-beat-ft-turbo-heart.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/disco-lemonade.mp4"
+    },
+    {
+      "artistSlug": "deacon-vale",
+      "albumSlug": "the-corner-reel",
+      "albumTitle": "The Corner Reel",
+      "firstTrack": "/kairo-records/audio/deacon-vale/opening-credits-summer-ft-malik-cole.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/deacon-vale.mp4"
+    },
+    {
+      "artistSlug": "reuben-slade",
+      "albumSlug": "route-n19",
+      "albumTitle": "Route N19",
+      "firstTrack": "/kairo-records/audio/reuben-slade/out-the-depot-ft-deacon-vale.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/reuben-slade.mp4"
+    },
+    {
+      "artistSlug": "mack-vandal",
+      "albumSlug": "cap-crooked",
+      "albumTitle": "Cap Crooked",
+      "firstTrack": "/kairo-records/audio/mack-vandal/cap-crooked-ft-malik-cole.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/mack-vandal.mp4"
+    },
+    {
+      "artistSlug": "selah-vance",
+      "albumSlug": "main-character",
+      "albumTitle": "Main Character",
+      "firstTrack": "/kairo-records/audio/selah-vance/main-character-ft-disco-lemonade.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/selah-vance.mp4"
+    },
+    {
+      "artistSlug": "velvet-lemonade",
+      "albumSlug": "the-velvet-hour",
+      "albumTitle": "The Velvet Hour",
+      "firstTrack": "/kairo-records/audio/velvet-lemonade/the-velvet-hour-ft-hourglass.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/velvet-lemonade.mp4"
+    },
+    {
+      "artistSlug": "hattie-barlow",
+      "albumSlug": "holding-ground",
+      "albumTitle": "Holding Ground",
+      "firstTrack": "/kairo-records/audio/hattie-barlow/holding-ground-ft-muddy-boots.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/hattie-barlow.mp4"
+    },
+    {
+      "artistSlug": "garrett-sloane",
+      "albumSlug": "hired-gun",
+      "albumTitle": "Hired Gun",
+      "firstTrack": "/kairo-records/audio/garrett-sloane/hired-gun-ft-muddy-boots.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/garrett-sloane.mp4"
+    },
+    {
+      "artistSlug": "tania-trueno",
+      "albumSlug": "sin-permiso",
+      "albumTitle": "Sin Permiso",
+      "firstTrack": "/kairo-records/audio/tania-trueno/sin-permiso-ft-valentina-rios.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/tania-trueno.mp4"
+    },
+    {
+      "artistSlug": "sequin",
+      "albumSlug": "sewn-to-shine",
+      "albumTitle": "Sewn to Shine",
+      "firstTrack": "/kairo-records/audio/sequin/fitting-room-ft-disco-lemonade.mp3",
+      "filmUrl": "/kairo-records/films/sequin-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "vinyl-valentine",
+      "albumSlug": "every-side-is-you",
+      "albumTitle": "Every Side Is You",
+      "firstTrack": "/kairo-records/audio/vinyl-valentine/living-room-slow-dance-ft-disco-lemonade.mp3",
+      "filmUrl": "/kairo-records/films/vinyl-valentine-loop-20s.mp4"
+    },
+    {
+      "artistSlug": "brick-mason",
+      "albumSlug": "slow-money",
+      "albumTitle": "Slow Money",
+      "firstTrack": "/kairo-records/audio/brick-mason/first-course.mp3",
+      "filmUrl": "/kairo-records/films/silent-v1/brick-mason.mp4"
+    }
+  ]
+}
