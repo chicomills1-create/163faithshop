@@ -25747,7 +25747,8 @@ const CSS = `
 .rec-prods2{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
 @media(min-width:820px){.rec-prods2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rec-prod2{border:1px solid var(--line);border-radius:20px;background:var(--coal);overflow:hidden}
-.rec-prod2-face{margin:0;aspect-ratio:16/10;background:#0a0a0a;overflow:hidden}
+.rec-prod2-face{margin:0;aspect-ratio:1;background:#0a0a0a;overflow:hidden}
+@media(max-width:819px){.rec-prods2{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;max-width:100%;padding:4px 4px 12px;scroll-padding-inline:4px}.rec-prod2{scroll-snap-align:start}.rec-prod2-name{font-size:clamp(28px,8vw,42px)}}
 .rec-prod2-face img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.95)}
 .rec-prod2-body{padding:18px 20px 20px}
 .rec-prod2-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -31995,7 +31996,7 @@ function producersSectionHtml() {
   if (!list.length) return '';
   return `
     <div class="rec-sechead rec-giant-head reveal" id="rec-producers"><span class="no">02 / The Producers</span><h2 class="rec-giant">THE<br>PRODUCERS<span class="gold">.</span></h2><p class="rec-pressplay">The hands behind the sound.</p><p>Before the first verse, before the choir comes in, before the room starts moving — somebody has to build the sound. Meet the producers holding down 16:3 Faith Records.</p></div>
-    <div class="rec-prods2">${list.map(producerCardHtml).join('')}</div>`;
+    <div class="rec-prods2" role="region" aria-label="Meet all four producers; swipe on mobile">${list.map(producerCardHtml).join('')}</div>`;
 }
 
 function wireProducers(root) {
