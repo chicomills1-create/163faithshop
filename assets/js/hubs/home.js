@@ -627,8 +627,8 @@ function armReveals(root) {
    directory. No held destination is reopened and no player DOM is
    recreated here. */
 const FAITH_ART = 'https://storage.googleapis.com/faith-films/assets/img/home/';
-const FAITH_RECORDS_CINEMA = 'https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/e42596b576d4212128893d6b54a4ebe3-7e6c9065-a7b4-43ca-b26c-60ceaa177270_c2pa_1798693973771_db8e1db5.mp4';
-const FAITH_MINISTRY_CINEMA = 'https://cdn.openart.ai/openart-ai/production/2026-12/create-video/yc3HEmVGugfM2cdPDGb0/60543a79ff1fa5e22b9f1251e337c265-42a9151f-18af-4daa-9c74-9abcbac8a1b9_c2pa_1798694033056_4467d9cd.mp4';
+const FAITH_RECORDS_CINEMA = '/assets/cine/silent-v1/faith-records-home.mp4';
+const FAITH_MINISTRY_CINEMA = '/assets/cine/silent-v1/faith-ministry-home.mp4';
 function heritageDoor({title, subtitle, href, poster, four=false, images=[], film=null, logo=null, srcset=null, endEyebrow=null, endTitle=null, endLine=null, endSub=null, endAction=null}) {
   return `<article class="heritage-door" data-four="${four}" data-paused="false" data-phase="scene">
     <a class="heritage-link" href="${esc(href)}" aria-label="${esc(title + ' — ' + subtitle)}">
