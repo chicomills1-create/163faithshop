@@ -1,9 +1,16 @@
 name: Faith Cinematic Source QA
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/faith-cinema-source-qa.yml
+      - assets/data/label-artists.json
+      - assets/data/faith-gold-frame-cinematics.json
+      - assets/js/hubs/home.js
   push:
     branches: [main]
     paths:
+      - assets/data/label-artists.json
       - assets/data/faith-gold-frame-cinematics.json
       - assets/js/hubs/home.js
       - .github/workflows/faith-cinema-source-qa.yml
@@ -26,18 +33,32 @@ jobs:
           python3 - <<'PY' > /tmp/faith-cine-urls.tsv
           import json,re
           m=json.load(open("assets/data/faith-gold-frame-cinematics.json"))
+          catalog=json.load(open("assets/data/label-artists.json"))['artists']
           assert len(m['artists'])==18
           assert len(set(a['openArtHistoryId'] for a in m['artists']))==18
+          rows=[]
+          def add(slug, active, receipt, duration):
+              assert active == receipt['url'] == '/assets/cine/silent-v1/'+slug+'.mp4', slug
+              assert receipt['audioStreams']==0 and abs(receipt['durationSeconds']-duration)<0.8, slug
+              assert re.fullmatch(r'[0-9a-f]{64}',receipt['sha256']), slug
+              rows.append((slug,'https://www.163faith.com'+active,duration,receipt['sha256']))
           for a in m['artists']:
-              print(a['slug'],a.get('newCine') or '',20.041667,sep='\t')
+              matches=[x for x in catalog if x['slug']==a['slug']]
+              assert len(matches)==1, a['slug']
+              add(a['slug'],matches[0]['cine'],a['firstPartySilentMedia'],20.041667)
           home=open("assets/js/hubs/home.js").read()
           for slug,key in [('faith-records-home','FAITH_RECORDS_CINEMA'),('faith-ministry-home','FAITH_MINISTRY_CINEMA')]:
               match=re.search(r"const "+key+r" = '([^']+)'",home)
               assert match, key
-              print(slug,match.group(1),25.041667,sep='\t')
+              receipts=[x for x in m['firstPartySilentDelivery']['home'] if x['slug']==slug]
+              assert len(receipts)==1, slug
+              add(slug,match.group(1),receipts[0],25.041667)
+          assert len(rows)==len(set(x[1] for x in rows))==len(set(x[3] for x in rows))==20
+          for row in rows:
+              print(*row,sep='\t')
           PY
           failed=0
-          while IFS=$'\t' read -r slug url expected; do
+          while IFS=$'\t' read -r slug url expected digest; do
             echo "::group::Film $slug"
             if [ -z "$url" ]; then
               echo "FAIL $slug missing film URL"; failed=$((failed+1)); echo "::endgroup::"; continue
@@ -45,10 +66,13 @@ jobs:
             if ! curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 --max-time 180 --output /tmp/faith-cinema.mp4 "$url"; then
               echo "FAIL $slug HTTP download"; failed=$((failed+1)); echo "::endgroup::"; continue
             fi
+            if ! printf '%s  %s\n' "$digest" /tmp/faith-cinema.mp4 | sha256sum --check --status; then
+              echo "FAIL $slug exact bytes"; failed=$((failed+1)); echo "::endgroup::"; continue
+            fi
             if ! ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name -of json /tmp/faith-cinema.mp4 > /tmp/faith-probe.json; then
               echo "FAIL $slug cannot decode MP4"; failed=$((failed+1)); echo "::endgroup::"; continue
             fi
-            if ! python3 -c 'import json,sys; p=json.load(open("/tmp/faith-probe.json")); d=float(p["format"]["duration"]); assert abs(d-float(sys.argv[1]))<0.8; assert any(s["codec_type"]=="video" for s in p["streams"]); print("duration",d,"video codec",next(s["codec_name"] for s in p["streams"] if s["codec_type"]=="video"),"source audio",any(s["codec_type"]=="audio" for s in p["streams"]))' "$expected"; then
+            if ! python3 -c 'import json,sys; p=json.load(open("/tmp/faith-probe.json")); d=float(p["format"]["duration"]); assert abs(d-float(sys.argv[1]))<0.8; assert any(s["codec_type"]=="video" for s in p["streams"]); assert not any(s["codec_type"]=="audio" for s in p["streams"]); print("duration",d,"video codec",next(s["codec_name"] for s in p["streams"] if s["codec_type"]=="video"),"source audio",any(s["codec_type"]=="audio" for s in p["streams"]))' "$expected"; then
               echo "FAIL $slug stream or duration"; failed=$((failed+1)); echo "::endgroup::"; continue
             fi
             if ! ffmpeg -hide_banner -loglevel error -y -i /tmp/faith-cinema.mp4 -vf 'fps=1/3.45,scale=320:180,tile=6x1' -frames:v 1 -q:v 4 "cinematic-qa-evidence/$slug.jpg"; then
@@ -60,7 +84,7 @@ jobs:
             if ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 /tmp/faith-cinema-silent.mp4 | grep -q .; then
               echo "FAIL $slug silent remux still contains audio"; failed=$((failed+1)); echo "::endgroup::"; continue
             fi
-            echo "PASS $slug HTTP, MP4, duration, silent-remux; NOT YET VISUALLY MOTION/IDENTITY QA-APPROVED"
+            echo "PASS $slug HTTP, SHA256, MP4, duration, source silent; NOT YET VISUALLY MOTION/IDENTITY QA-APPROVED"
             echo "::endgroup::"
           done < /tmp/faith-cine-urls.tsv
           echo "Source QA failures: $failed"
