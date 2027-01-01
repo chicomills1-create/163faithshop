@@ -1,0 +1,34 @@
+name: Producer canonical reference census
+on:
+  push:
+    branches: [qa/producer-cinematic-reference-census-20270101]
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Verify canonical producer portraits without spending credits
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, json, concurrent.futures
+          rows = [["faith","block-party","https://storage.googleapis.com/faith-films/assets/img/label/producers/block-party.webp"],["faith","mother-hattie","https://storage.googleapis.com/faith-films/assets/img/label/producers/mother-hattie.webp"],["faith","rosin-and-ivory","https://storage.googleapis.com/faith-films/assets/img/label/producers/rosin-and-ivory.webp"],["faith","dj-xavi-vertigo","https://storage.googleapis.com/faith-films/assets/img/label/producers/dj-xavi-vertigo.webp"],["kairo","block-party","https://kairobot.ai/kairo-records/producers/block-party.webp"],["kairo","velvet-fader","https://kairobot.ai/kairo-records/producers/velvet-fader.webp"],["kairo","melody-merchant","https://kairobot.ai/kairo-records/producers/melody-merchant.webp"],["kairo","sol-dorado","https://kairobot.ai/kairo-records/portraits/sol-dorado.webp"],["kairo","dj-xavi-vertigo","https://kairobot.ai/kairo-records/portraits/dj-xavi-vertigo.webp"],["kairo","copper-still","https://kairobot.ai/kairo-records/portraits/copper-still.webp"]]
+          def check(row):
+              label, slug, url = row
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent':'ProducerReferenceQA/1.0'})
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      mime = r.headers.get('Content-Type','')
+                      data = r.read(12000001)
+                      assert 12 < len(data) <= 12000000
+                      assert data[:4] == b'RIFF' and data[8:12] == b'WEBP', 'not WebP'
+                      return dict(label=label,slug=slug,source=url,mime=mime,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),status='pass')
+              except Exception as e:
+                  return dict(label=label,slug=slug,source=url,status='fail',reason=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              results = list(pool.map(check,rows))
+          print(json.dumps(results,indent=2))
+          assert all(r['status']=='pass' for r in results), 'reference delivery failure'
+          PY
