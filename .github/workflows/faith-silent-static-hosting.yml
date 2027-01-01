@@ -21,6 +21,13 @@ jobs:
           run-id: 53064293264
           github-token: ${{ github.token }}
           path: retained
+      - name: Install and verify FFmpeg
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version
+          ffprobe -version
       - name: Validate exact sources and encode bounded 720p silent candidates
         run: |
           set -euo pipefail
