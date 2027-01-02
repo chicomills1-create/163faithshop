@@ -51,3 +51,22 @@ io.update([[faces[1],0],[faces[3],.95]]);assert(videos[3].removed);assert.equal(
 window.emit('hashchange');assert(videos[4].removed&&io.disconnected);
 assert.equal(videos.filter(v=>!v.removed).length,0);
 console.log('PASS: source guards, single active video, zero-volume guard, offscreen transition, visibility/reduced motion, final card, route teardown. Simulated DOM only; no live video/browser certification.');
+
+// Validate exact published asset paths and byte fingerprints, not just simulated elements.
+const { createHash } = await import('node:crypto');
+const catalog = JSON.parse(fs.readFileSync('assets/data/label-artists.json', 'utf8'));
+const receipts = JSON.parse(fs.readFileSync('assets/data/faith-producer-cinematics.json', 'utf8'));
+assert.deepEqual(catalog.producers.map(p=>p.slug).sort(), ['block-party','mother-hattie','rosin-and-ivory','dj-xavi-vertigo'].sort());
+for (const p of catalog.producers) {
+  const r = receipts.producers.find(x=>x.slug===p.slug);
+  assert(r && r.visualEvidence.status==='sampled-frame-motion-pass');
+  assert.equal(p.cine, '/assets/cine/producers/'+p.slug+'-silent.mp4');
+  assert.equal(p.cine, r.approvedSilentMaster);
+  assert.equal(p.portrait, r.canonicalPortrait);
+  const bytes=fs.readFileSync('.'+p.cine);
+  assert.equal(bytes.length,r.technicalEvidence.silentBytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),r.technicalEvidence.silentSha256);
+  assert.equal(r.technicalEvidence.audioStreams,0);
+  assert(r.technicalEvidence.fullDecodePassed);
+}
+console.log('PASS: exact four canonical producer paths, identities and staged silent asset fingerprints.');
