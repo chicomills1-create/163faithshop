@@ -1,0 +1,95 @@
+name: Public label artist and producer motion acceptance
+on:
+  push:
+    branches: [qa/records-mobile-motion-20270101]
+    paths: ['.github/workflows/qa-records-mobile-motion.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [faith, kairo]
+        mobile: ['true', 'false']
+    env:
+      QA_SITE: ${{ matrix.site }}
+      QA_MOBILE: ${{ matrix.mobile }}
+    steps:
+      - name: Install browser test runtime
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Measure real public video advancement and mute guards
+        run: |
+          cat > motion.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('fs');
+          const site=process.env.QA_SITE, mobile=process.env.QA_MOBILE==='true';
+          const targets=site==='faith'?{url:'https://163faith.com/#/records',card:'[data-living-cine]',producer:'[data-producer-film]'}:{url:'https://kairobot.ai/records',card:'video[data-kr-living-slug]',producer:'.kr-producer-tile'};
+          const results={site,mobile,url:targets.url,cards:[],producers:[],errors:[]};
+          function advances(a,b){return a&&b&&a.src===b.src&&a.src&&a.muted&&b.muted&&b.volume===0&&b.ready>=2&&!b.paused&&b.opacity>0.5&&(b.t>a.t+.15||(a.t>15&&b.t<a.t));}
+          async function inspect(loc,kind){
+            await loc.scrollIntoViewIfNeeded({timeout:8000});
+            const sample=()=>loc.evaluate((e)=>{
+              const v=e instanceof HTMLVideoElement?e:e.querySelector('video');
+              if(!v)return null;
+              const r=v.getBoundingClientRect(),s=getComputedStyle(v);
+              return {src:v.currentSrc,t:v.currentTime,paused:v.paused,muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,ready:v.readyState,opacity:Number(s.opacity),visible:r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth,error:v.error?.code??null};
+            });
+            const a0=Date.now(); let a,b;
+            while(Date.now()-a0<12500){
+              a=await sample();await page.waitForTimeout(900);b=await sample();
+              if(advances(a,b)&&b.visible&&b.defaultMuted)return {pass:true,b};
+            }
+            return {pass:false,a,b};
+          }
+          let page;
+          (async()=>{
+           const browser=await chromium.launch({headless:true});
+           try{
+            const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1,reducedMotion:'no-preference'});
+            page=await context.newPage();
+            page.on('pageerror',e=>results.errors.push(String(e).slice(0,300)));
+            await page.goto(targets.url,{waitUntil:'domcontentloaded',timeout:60000});
+            await page.locator(targets.card).first().waitFor({state:'attached',timeout:60000});
+            const roster=await page.locator(targets.card).evaluateAll(els=>els.map((e,i)=>({i,src:e.getAttribute('data-living-cine')||e.getAttribute('src')||'',slug:e.getAttribute('data-kr-living-slug')||'',name:(e.closest('[data-kr-artist-slug],.kr-artist-card,.kr-acard,.rec-face')||e).innerText?.trim().slice(0,140)||''})));
+            results.roster=roster;
+            // Include every unique movie plus the duplicate placements of the three reported Kairo artists.
+            const unique=new Set();
+            const gold=['gideon-vale','jubal-banks','levi-hart','micah-sterling','alondra-solana','june-abernathy','miriam-shiloh','titus-oyelaran','emmanuel-darko','rebekah-acheampong','thaddeus-onyema','zipporah-nwankwo','bartholomew-quarshie','the-adebayo-family','malachi','amara-grace','silas-reed','vesper-gold'];
+            const ordered=roster.slice().sort((a,b)=>Number(gold.some(s=>b.src.includes(s)))-Number(gold.some(s=>a.src.includes(s))));
+            // Gold-frame films and all Kairo placements, then remaining Faith sources in a bounded sample.
+            const checked=ordered.filter(c=>{const key=c.src||c.slug||String(c.i);if(unique.has(key)&&!(site==='kairo'&&/silk-villain|sequin|vinyl-valentine/.test(key)))return false;unique.add(key);return true;}).slice(0,site==='faith'?35:55);
+            for(const c of checked){
+              let test;try{test=await inspect(page.locator(targets.card).nth(c.i),'card')}catch(e){test={pass:false,error:String(e).slice(0,250)}}
+              results.cards.push({...c,...test});console.log('CARD '+JSON.stringify({...c,...test}));
+            }
+            const pcount=await page.locator(targets.producer).count();
+            for(let i=0;i<pcount;i++){
+              const loc=page.locator(targets.producer).nth(i);let test;
+              try{test=await inspect(loc,'producer')}catch(e){test={pass:false,error:String(e).slice(0,250)}}
+              results.producers.push({i,...test});console.log('PRODUCER '+JSON.stringify({i,...test}));
+            }
+            await page.screenshot({path:'last-screen.png'});
+            // Reload normally to exercise returning-browser service worker/cache behavior.
+            await page.reload({waitUntil:'domcontentloaded',timeout:60000});
+            await page.locator(targets.card).first().waitFor({state:'attached',timeout:60000});
+            results.returningCard=await inspect(page.locator(targets.card).first(),'returning');
+           }catch(e){results.fatal=String(e)}
+           finally{fs.writeFileSync('motion-receipt.json',JSON.stringify(results,null,2));console.log('SUMMARY '+JSON.stringify({site,mobile,cards:results.cards.length,pass:results.cards.filter(x=>x.pass).length,producers:results.producers.length,producerPass:results.producers.filter(x=>x.pass).length,returning:results.returningCard?.pass,fatal:results.fatal,errors:results.errors.slice(0,5)}));await browser.close();}
+           if(results.fatal||results.cards.some(x=>!x.pass)||results.producers.some(x=>!x.pass)||!results.returningCard?.pass)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          
+          JS
+          node motion.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motion-${{ matrix.site }}-${{ matrix.mobile }}
+          path: |
+            motion-receipt.json
+            last-screen.png
+          retention-days: 7
