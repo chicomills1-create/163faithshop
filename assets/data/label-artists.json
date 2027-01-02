@@ -4415,7 +4415,139 @@
       },
       "members": [],
       "single": "Shine as the Stars",
-      "releases": []
+      "releases": [
+      {
+        "album": "shine-as-the-stars",
+        "art": "https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp",
+        "billing": "Sora Kim",
+        "catalog": "163FR-238",
+        "kind": "Album · \"Shine as the Stars\"",
+        "note": null,
+        "play": {"src": null, "state": "notyet"},
+        "title": "Shine as the Stars",
+        "tracks": [
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Daniel 12:3",
+          "n": 1,
+          "producer": "Rosin & Ivory",
+          "title": "Shine as the Stars"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Matthew 5:14",
+          "feature": "Vesper Gold",
+          "n": 2,
+          "producer": "Rosin & Ivory",
+          "title": "Light of the World"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Philippians 2:15",
+          "feature": "Aurora Gold",
+          "n": 3,
+          "producer": "Rosin & Ivory",
+          "title": "Shine as Lights"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Genesis 1:16",
+          "feature": "The Glass Cathedral",
+          "n": 4,
+          "producer": "Rosin & Ivory",
+          "title": "He Made the Stars Also"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Job 38:7",
+          "feature": "Of The Heavens",
+          "n": 5,
+          "producer": "Rosin & Ivory",
+          "title": "The Morning Stars Sang"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Psalm 147:4",
+          "feature": "Freya Nilsen",
+          "n": 6,
+          "producer": "Rosin & Ivory",
+          "title": "He Telleth the Number"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Numbers 24:17",
+          "feature": "Diego Salcedo",
+          "n": 7,
+          "producer": "Rosin & Ivory",
+          "title": "A Star out of Jacob"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Matthew 2:2",
+          "feature": "Caspian Holt",
+          "n": 8,
+          "producer": "Rosin & Ivory",
+          "title": "Seen His Star"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "2 Peter 1:19",
+          "feature": "Nova Reign",
+          "n": 9,
+          "producer": "Rosin & Ivory",
+          "title": "The Day Star Arise"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Psalm 19:1",
+          "feature": "Leo & Mia Andersen",
+          "n": 10,
+          "producer": "Rosin & Ivory",
+          "title": "The Heavens Declare"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Amos 5:8",
+          "feature": "The Seventh Bell",
+          "n": 11,
+          "producer": "Rosin & Ivory",
+          "title": "Seven Stars and Orion"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Isaiah 40:26",
+          "feature": "Emil Verhoeven",
+          "n": 12,
+          "producer": "Rosin & Ivory",
+          "title": "Bringeth Out Their Host"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Matthew 13:43",
+          "feature": "Anouk De Vries",
+          "n": 13,
+          "producer": "Rosin & Ivory",
+          "title": "Shine Forth as the Sun"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Psalm 136:9",
+          "feature": "The Static Bloom",
+          "n": 14,
+          "producer": "Rosin & Ivory",
+          "title": "Moon and Stars to Rule"
+        },
+        {
+          "album": "shine-as-the-stars",
+          "anchor": "Psalm 36:9",
+          "feature": "Luka Petrov",
+          "n": 15,
+          "producer": "Rosin & Ivory",
+          "title": "In Thy Light"
+        }
+        ]
+      }
+    ]
     },
     {
       "slug": "sander-liv-strand",
