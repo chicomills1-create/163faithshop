@@ -32289,7 +32289,9 @@ const LIVING_CINE_APPROVED = new Set([
   'the-static-bloom',
   'theo-marchetti',
   'tirzah-ben-david',
+  'titus-oyelaran',
   'triumphant-voices',
+  'vesper-gold',
   'wade-tillman',
   'yaw-darkwa',
   'yesenia-robles',
@@ -32299,6 +32301,8 @@ const LIVING_CINE_APPROVED = new Set([
   'zuri-njoroge'
 ]);
 const LIVING_PREF_KEY = 'faith-living-motion';
+const LIVING_START_RATIO = 0.45; // portrait frame, not the entire text card
+const LIVING_EXIT_RATIO = 0.12;
 
 function livingHookOf(page) {
   if (!page || !page.cine || !LIVING_CINE_APPROVED.has(page.slug)) return '';
@@ -32354,8 +32358,8 @@ function livingCap() {
 function livingStageBusy() {
   const b = document.body;
   if (b && b.classList && (b.classList.contains('np-open') || b.classList.contains('stage-open'))) return true;
-  const auds = document.querySelectorAll ? document.querySelectorAll('audio') : [];
-  for (let i = 0; i < auds.length; i++) { if (!auds[i].paused && !auds[i].ended) return true; }
+  // A playing mini-player is NOT a reason to freeze silent films.
+  // Yield only to the full-screen cinematic stage above.
   return false;
 }
 
@@ -32492,7 +32496,7 @@ function livingToggleMotion(root) {
     });
   } else {
     L.cards.forEach((c) => {
-      if (c.state === 'watching' && c.ratio >= 0.65) livingBeginDwell(c);
+      if (c.state === 'watching' && c.ratio >= LIVING_START_RATIO) livingBeginDwell(c);
     });
   }
   livingSyncDiag();
@@ -32501,13 +32505,13 @@ function livingToggleMotion(root) {
 function livingBeginDwell(c) {
   if (!living) return;
   c.state = 'dwelling';
-  c.dwell = livingAfter(600, () => {
+  c.dwell = livingAfter(300, () => {
     c.dwell = null;
     if (!living || c.state !== 'dwelling') return;
     /* The pump is deferred one tick so cards that finish dwelling in the
        same batch are compared by viewport-center distance, not by
        timer order — center priority is the queue discipline. */
-    if (c.ratio >= 0.65) { c.state = 'queued'; living.queue.push(c); livingAfter(0, livingPump); }
+    if (c.ratio >= LIVING_START_RATIO) { c.state = 'queued'; living.queue.push(c); livingAfter(0, livingPump); }
     else c.state = 'watching';
   });
 }
@@ -32548,7 +32552,7 @@ function livingBindGesture() {
     L.cards.forEach((c) => {
       if (c.state === 'awaiting-gesture') {
         c.state = 'watching';
-        if (c.ratio >= 0.65) livingBeginDwell(c);
+        if (c.ratio >= LIVING_START_RATIO) livingBeginDwell(c);
       }
     });
   };
@@ -32602,6 +32606,7 @@ function livingStart(c) {
   v.muted = true; v.defaultMuted = true; v.volume = 0;
   v.loop = true;
   v.playsInline = true;
+  v.addEventListener('volumechange', () => { if (!v.muted) v.muted = true; if (v.volume) v.volume = 0; });
   v.setAttribute('playsinline', '');
   v.setAttribute('aria-hidden', 'true');
   v.setAttribute('tabindex', '-1');
@@ -32624,7 +32629,7 @@ function livingStart(c) {
       /* the loop wrapped — one full play completed */
       c.plays += 1;
       c.lastTime = t;
-      if (c.plays >= 2) { c.plays = 0; if (living.queue.some(next => next.ratio >= 0.65)) { livingSettle(c); return; } }
+      if (c.plays >= 1) { c.plays = 0; if (living && living.queue.some(next => next.ratio >= LIVING_START_RATIO)) { livingSettle(c); return; } }
     } else c.lastTime = t;
   });
   v.addEventListener('error', () => { if (c.video === v) livingSuppress(c); });
@@ -32667,7 +32672,7 @@ function livingPump() {
     let best = null, bestD = Infinity;
     const vc = ((typeof window !== 'undefined' && window.innerHeight) || 800) / 2;
     for (const c of L.queue) {
-      if (c.ratio < 0.65) continue;
+      if (c.ratio < LIVING_START_RATIO) continue;
       const r = c.el.getBoundingClientRect();
       const d = Math.abs((r.top + (r.height || 0) / 2) - vc);
       if (!best || (c.lastGrant || 0) < (best.lastGrant || 0) || ((c.lastGrant || 0) === (best.lastGrant || 0) && d < bestD)) { bestD = d; best = c; }
@@ -32675,7 +32680,7 @@ function livingPump() {
     if (!best) {
       /* anything left in the queue fell below the line — send it back */
       L.queue = L.queue.filter((c) => {
-        if (c.ratio >= 0.65) return true;
+        if (c.ratio >= LIVING_START_RATIO) return true;
         if (c.state === 'queued') c.state = 'watching';
         return false;
       });
@@ -32691,11 +32696,11 @@ function livingPump() {
 function livingOnIntersect(entries) {
   const L = living; if (!L) return;
   for (const e of entries) {
-    const c = L.cards.get(e.target);
+    const c = L.targets.get(e.target);
     if (!c) continue;
     c.ratio = e.intersectionRatio || 0;
-    const inFull = !!e.isIntersecting && c.ratio >= 0.65;
-    const outFull = !e.isIntersecting || c.ratio <= 0;
+    const inFull = !!e.isIntersecting && c.ratio >= LIVING_START_RATIO;
+    const outFull = !e.isIntersecting || c.ratio <= LIVING_EXIT_RATIO;
     if (c.state === 'watching') {
       if (inFull) livingBeginDwell(c);
     } else if (c.state === 'dwelling') {
@@ -32704,17 +32709,17 @@ function livingOnIntersect(entries) {
         c.state = 'watching';
       }
     } else if (c.state === 'queued') {
-      if (outFull) {
+      if (!inFull) {
         const i = L.queue.indexOf(c);
         if (i >= 0) L.queue.splice(i, 1);
         c.state = 'watching';
       }
     } else if (c.state === 'playing' || c.state === 'starting') {
       if (outFull) {
-        if (c.video) { try { c.video.pause(); } catch { /* noop */ } }
-        c.state = 'away';
-        c.absentAt = Date.now();
-        c.held = false;
+        // Release the decoder immediately for the next visible portrait.
+        livingRelease(c, false);
+        L.active.delete(c);
+        c.state = 'watching'; c.plays = 0; c.lastTime = 0; c.absentAt = 0; c.held = false;
       }
     } else if (c.state === 'away') {
       if (e.isIntersecting && c.ratio > 0) {
@@ -32732,6 +32737,7 @@ function livingOnIntersect(entries) {
       else c.outAt = 0;
     }
   }
+  livingPump();
 }
 
 function livingGuardTick() {
@@ -32753,7 +32759,7 @@ function livingGuardTick() {
            retry cooldown (the strike count stands until a first
            frame clears it) */
         c.state = 'watching'; c.outAt = 0; c.retryAt = 0;
-      } else if (!c.outAt && c.retryAt && now >= c.retryAt && c.ratio >= 0.65) {
+      } else if (!c.outAt && c.retryAt && now >= c.retryAt && c.ratio >= LIVING_START_RATIO) {
         /* the ONE automatic retry, the card still in view: it
            re-enters through the queue, so the pump's gates, caps
            and stagger govern it like any other start */
@@ -32764,11 +32770,12 @@ function livingGuardTick() {
         c.retryAt = 0; c.state = 'watching';
       }
     }
+    if (c.state === 'watching' && c.ratio >= LIVING_START_RATIO && livingPrefOn() && !livingGateReason() && !document.hidden && !livingStageBusy()) livingBeginDwell(c);
   });
   /* The player-priority hold: pause actives while the house
      player owns the room or the tab is hidden; resume the ones
      still in view when it clears. */
-  const busy = livingStageBusy() || !!document.hidden;
+  const busy = livingStageBusy() || !!document.hidden || !livingPrefOn() || !!livingGateReason();
   L.cards.forEach((c) => {
     if (!c.video) return;
     if ((c.state === 'playing' || c.state === 'starting') && busy && !c.held) {
@@ -32802,7 +32809,7 @@ function wireLivingCards(root) {
     el.closest && el.closest('[data-living-scope="hub"]'));
   if (!cards.length) return;
   const L = living = {
-    cards: new Map(), queue: [], active: new Set(), timers: new Set(),
+    cards: new Map(), targets: new Map(), queue: [], active: new Set(), timers: new Set(),
     lastStart: 0, io: null, guard: null, root: root || null,
   };
   cards.forEach((el) => L.cards.set(el, {
@@ -32811,9 +32818,13 @@ function wireLivingCards(root) {
     fails: 0, retryAt: 0,
   }));
   if (typeof IntersectionObserver !== 'function') { living = null; return; }
-  L.io = new IntersectionObserver(livingOnIntersect, { threshold: [0, 0.65] });
-  L.cards.forEach((c) => L.io.observe(c.el));
-  L.guard = setInterval(livingGuardTick, 1000);
+  L.io = new IntersectionObserver(livingOnIntersect, { threshold: [0, LIVING_EXIT_RATIO, LIVING_START_RATIO] });
+  L.cards.forEach((c) => {
+    const target = c.el.querySelector('.rec-face-art') || c.el;
+    L.targets.set(target, c);
+    L.io.observe(target);
+  });
+  L.guard = setInterval(livingGuardTick, 300);
   livingSyncDiag();
 }
 
