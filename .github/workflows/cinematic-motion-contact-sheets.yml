@@ -1,0 +1,72 @@
+name: Public cinematic motion and silent-stream review evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/cinematic-motion-contact-sheets-jan2]
+    paths: [.github/workflows/cinematic-motion-contact-sheets.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract six real source frames and inspect audio streams
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, re, subprocess, tempfile, urllib.parse
+          root = pathlib.Path('motion-review')
+          root.mkdir(exist_ok=True)
+          faith = json.loads(pathlib.Path('assets/data/faith-gold-frame-cinematics.json').read_text())
+          script = pathlib.Path('scripts/cinema-player-browser-smoke.cjs').read_text()
+          kairo = json.loads(re.search(r'const kairoTargets=(\[[\s\S]*?\]);',script).group(1))
+          assert len(faith['artists']) == 18 and len(kairo) == 27
+          targets = []
+          for a in faith['artists']:
+              targets.append(('faith-'+a['slug'], urllib.parse.urljoin('https://www.163faith.com',a['firstPartySilentMedia']['url'])))
+          for a in kairo:
+              targets.append(('kairo-'+a['artist'], urllib.parse.urljoin('https://kairobot.ai',a['loopFilm'])))
+              if a['film'] != a['loopFilm']:
+                  targets.append(('kairo-'+a['artist']+'-feature',urllib.parse.urljoin('https://kairobot.ai',a['film'])))
+          targets += [
+              ('faith-records-home','https://www.163faith.com/assets/cine/silent-v1/faith-records-home.mp4'),
+              ('faith-ministry-home','https://www.163faith.com/assets/cine/silent-v1/faith-ministry-home.mp4'),
+              ('kairo-music-home','https://kairobot.ai/hub-art/music/kairo-music-hero-photoreal-v2.mp4?v=20270102-hubs-cinema'),
+              ('kairo-search-home','https://kairobot.ai/kairo-records/films/silent-v1/home-search.mp4')]
+          results=[]
+          for i,(name,url) in enumerate(targets):
+              if i%5!=int(os.environ['SHARD']): continue
+              report={'name':name,'url':url,'visualVerdict':'unreviewed','sourceAudioStreams':None}
+              try:
+                  with tempfile.TemporaryDirectory() as d:
+                      src=pathlib.Path(d)/'film.mp4'
+                      subprocess.run(['curl','-fLsS','--retry','2','--max-time','100','--max-filesize','250000000','-o',str(src),url],check=True,timeout=180)
+                      meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(src)],timeout=30))
+                      duration=float(meta['format']['duration'])
+                      report.update(duration=duration,sourceAudioStreams=sum(s['codec_type']=='audio' for s in meta['streams']),sha256=hashlib.sha256(src.read_bytes()).hexdigest())
+                      sheet=root/(name+'.jpg')
+                      # Six samples across the first 18 seconds; never equate frame variation with subject motion.
+                      subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-i',str(src),'-vf','fps=1/3,scale=256:144:force_original_aspect_ratio=decrease,pad=256:144:(ow-iw)/2:(oh-ih)/2,tile=3x2','-frames:v','1','-q:v','4','-y',str(sheet)],check=True,timeout=90)
+                      print('MOTION_SHEET '+name+' '+base64.b64encode(sheet.read_bytes()).decode(),flush=True)
+                      report['sampled']=True
+              except Exception as e:
+                  report['error']=str(e)
+                  report['sampled']=False
+              results.append(report)
+              print('MOTION_REPORT '+json.dumps(report),flush=True)
+          (root/'report.json').write_text(json.dumps(results,indent=2))
+          if not all(r['sampled'] for r in results): raise SystemExit('Some files could not be sampled; inspect report')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cinema-motion-review-${{ matrix.shard }}
+          path: motion-review/
+          retention-days: 14
