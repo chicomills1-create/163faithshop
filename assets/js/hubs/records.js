@@ -26399,6 +26399,13 @@ body.player-on .rec{padding-bottom:calc(var(--player-h,96px) + 84px)}
 .rec-shelf-card .rec-face-art img{transition:transform .25s ease}
 .rec-shelf-card:hover .rec-face-art img{transform:scale(1.05)}
 .rec-shelf-card .rec-face-art video.rec-living-film{height:100%}
+/* Jamal's existing film is square and composed low in the frame. Preserve every
+   source pixel instead of zooming it into the portrait, and reserve the lower
+   fifth of his card for the title so his expression is not behind the gradient. */
+.rec-shelf-card[data-artist-page="jamal-adebowale"] .rec-face-art video.rec-living-film{height:80%;object-fit:contain;object-position:50% 0%!important;background:#0a0a0a}
+.rec-shelf-card[data-artist-page="jamal-adebowale"] .rec-face-plate{top:80%;bottom:0;display:flex;align-items:center;padding:4px 8px;background:#0a0a0a}
+.rec-shelf-card[data-artist-page="jamal-adebowale"] .rec-face-name{font-size:clamp(13px,1.4vw,19px);line-height:1.05}
+
 @media (prefers-reduced-motion: reduce){.rec-shelf-card .rec-face-art img{transition:none}.rec-shelf-card:hover .rec-face-art img{transform:none}}
 /* ——— SHELF TIERS + GOLD + STATUS (founder orders 2026-12-24) ———
    Gold = full album: a tier-1 shelf card (a principal Original
