@@ -52,6 +52,18 @@
         "ssim": 0.9931,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/gideon-vale.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -101,6 +113,18 @@
         "ssim": 0.986614,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/jubal-banks.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -150,6 +174,18 @@
         "ssim": 0.987962,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/levi-hart.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -199,6 +235,18 @@
         "ssim": 0.991485,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/micah-sterling.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -247,6 +295,18 @@
         "ssim": 0.990283,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/alondra-solana.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -296,6 +356,18 @@
         "ssim": 0.985115,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/june-abernathy.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -345,6 +417,18 @@
         "ssim": 0.985045,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/miriam-shiloh.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -393,6 +477,18 @@
         "ssim": 0.989789,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/titus-oyelaran.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -442,6 +538,18 @@
         "ssim": 0.98911,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/emmanuel-darko.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -491,6 +599,18 @@
         "ssim": 0.992669,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/rebekah-acheampong.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -540,6 +660,18 @@
         "ssim": 0.989719,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/thaddeus-onyema.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -589,6 +721,18 @@
         "ssim": 0.989243,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/zipporah-nwankwo.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -652,6 +796,18 @@
         "ssim": 0.986654,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/bartholomew-quarshie.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -718,6 +874,18 @@
         "ssim": 0.971386,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/the-adebayo-family.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -783,6 +951,18 @@
         "ssim": 0.988538,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/malachi.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -846,6 +1026,18 @@
         "ssim": 0.985141,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/amara-grace.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -909,6 +1101,18 @@
         "ssim": 0.98413,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/silas-reed.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     },
     {
@@ -957,6 +1161,18 @@
         "ssim": 0.978216,
         "deliveryRunId": 53108684802,
         "scope": "Exact public file delivery verified; active player cutover pending live browser verification. Original and legacy sources retained."
+      },
+      "silentMasterBrowserQA": {
+        "date": "2027-01-02",
+        "runId": 53280201284,
+        "jobId": 165000927800,
+        "publicSource": "https://www.163faith.com/assets/cine/silent-v1/vesper-gold.mp4",
+        "desktop": "pass",
+        "mobileChromiumViewport": "pass",
+        "exactSongSource": true,
+        "videoTimeAdvancing": true,
+        "hardMuteGuard": true,
+        "scope": "Live Chromium player technical verification on desktop and emulated mobile. Not fresh artistic performance/lip-sync or physical-device certification."
       }
     }
   ],
