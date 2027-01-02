@@ -1,0 +1,28 @@
+name: Sora full album live playback
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/sora-full-album-playback.yml'
+      - 'scripts/sora-full-album-playback.cjs'
+permissions:
+  contents: read
+jobs:
+  real-playback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix /tmp/sora-qa --no-save --no-package-lock playwright@1.57.0
+          /tmp/sora-qa/node_modules/.bin/playwright install --with-deps chromium
+      - run: NODE_PATH=/tmp/sora-qa/node_modules node scripts/sora-full-album-playback.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sora-playback-evidence
+          path: sora-playback-evidence.json
