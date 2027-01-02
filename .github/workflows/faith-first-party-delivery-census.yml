@@ -1,0 +1,90 @@
+name: Faith bounded first-party recording census
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/faith-first-party-delivery-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            assets/data/label-artists.json
+            assets/data/playable
+            assets/data/albums
+            api/sitemap-music.xml
+      - name: Verify public registry and bounded audio signatures
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, urllib.request, urllib.parse, concurrent.futures, collections
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          root = 'https://www.163faith.com/'
+          def read_json(path):
+              with opener.open(urllib.request.Request(root+path, headers={'Cache-Control':'no-cache'}),timeout=25) as r:
+                  b=r.read(8*1024*1024+1)
+                  if len(b)>8*1024*1024: raise ValueError('registry size limit')
+                  return json.loads(b)
+          def first_party(u):
+              if not isinstance(u,str): return False
+              p=urllib.parse.urlsplit(u)
+              return p.scheme=='https' and p.netloc=='storage.googleapis.com' and p.path.startswith('/faith-films/assets/audio/') and not p.query and not p.fragment
+          def signature(b):
+              return bool(b.startswith((b'ID3',b'OggS',b'fLaC',b'RIFF')) or (len(b)>=2 and b[0]==255 and b[1]&224==224) or b[4:8]==b'ftyp')
+          def probe(url):
+              try:
+                  req=urllib.request.Request(url,headers={'Range':'bytes=0-511','Accept-Encoding':'identity'})
+                  with opener.open(req,timeout=20) as r:
+                      typ=r.headers.get('Content-Type',''); cr=r.headers.get('Content-Range','')
+                      if r.status!=206 or not cr.startswith('bytes 0-'):
+                          return {'url':url,'status':r.status,'range':cr,'type':typ,'pass':False,'reason':'range not honored; body not read'}
+                      b=r.read(512)
+                      return {'url':url,'status':r.status,'range':cr,'type':typ,'pass':signature(b) and (typ.startswith('audio/') or typ.startswith('application/octet-stream'))}
+              except Exception as e:
+                  return {'url':url,'pass':False,'reason':str(e)[:250]}
+          source=json.loads(pathlib.Path('assets/data/label-artists.json').read_text())
+          served=read_json('assets/data/label-artists.json')
+          rows=[]; rejected=[]; pool_errors=[]
+          def add(url, record):
+              if first_party(url): rows.append(dict(record,src=url))
+              elif url: rejected.append(dict(record,src=url))
+          for artist in served.get('artists',[]):
+              for release in artist.get('releases',[]):
+                  play=release.get('play') or {}
+                  if play.get('state')=='playable':
+                      add(play.get('src'),{'origin':'served artist release','artist':artist.get('slug'),'title':release.get('title'),'album':release.get('album'),'billing':release.get('billing'),'catalog':release.get('catalog'),'edition':release.get('edition')})
+          # Public pool files are located using exact filenames from the checked-out
+          # registry, not inferred album slugs. Indexes are not audio proof.
+          files=sorted(pathlib.Path('assets/data/playable').glob('*.json'))
+          for f in files:
+              try:
+                  data=read_json(f.as_posix())
+                  for t in data.get('tracks',[]):
+                      add(t.get('src'),{'origin':'served playable pool','pool':f.stem,'title':t.get('t'),'billing':t.get('a'),'catalog':t.get('catalog'),'edition':t.get('edition')})
+              except Exception as e: pool_errors.append({'path':f.as_posix(),'error':str(e)[:250]})
+          urls=sorted({r['src'] for r in rows})
+          if not urls: raise RuntimeError('no public first-party candidates')
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex: results=list(ex.map(probe,urls))
+          by={x['url']:x['pass'] for x in results}
+          artists=served.get('artists',[])
+          film_counts=collections.Counter(a['cine'] for a in artists if a.get('cine'))
+          report={'source_artist_count':len(source.get('artists',[])),'served_artist_count':len(artists),'served_registry_matches_checkout':served==source,'source_pool_file_count':len(files),'pool_errors':pool_errors,'rows':rows,'rejected_nonfirstparty':rejected,'unique_candidates':len(urls),'range_signature_pass':sum(by.values()),'range_results':results,'direct_release_artist_delivery_count':len({r['artist'] for r in rows if r['origin']=='served artist release' and by[r['src']]}),'film_registered':sum(film_counts.values()),'unique_film_paths':len(film_counts),'missing_film_slugs':[a['slug'] for a in artists if not a.get('cine')],'shared_film_paths':{k:v for k,v in film_counts.items() if v>1},'scope':'Bounded first-party byte-range delivery only; not full album census, decoding, mastering, take identity, browser playback, artistic acceptance or publication.'}
+          pathlib.Path('faith-delivery-census.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps({k:v for k,v in report.items() if k not in ('rows','range_results','rejected_nonfirstparty','missing_film_slugs')},indent=2))
+          if pool_errors or not all(by.values()): raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faith-first-party-delivery-census
+          path: faith-delivery-census.json
+          retention-days: 14
