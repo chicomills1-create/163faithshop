@@ -50,6 +50,23 @@ preference.matches=false;preference.emit('change');assert.equal(videos[3].src,fa
 io.update([[faces[1],0],[faces[3],.95]]);assert(videos[3].removed);assert.equal(videos[4].src,faces[3].dataset.producerFilm);
 window.emit('hashchange');assert(videos[4].removed&&io.disconnected);
 assert.equal(videos.filter(v=>!v.removed).length,0);
+// Regression: right-hand desktop cards must not be permanently still.
+window.innerWidth=1440;window.innerHeight=1000;
+vm.runInContext('wireProducerFilms',ctx)(root);
+const live=()=>videos.filter(v=>!v.removed);
+io.update([[faces[0],1],[faces[1],1]]);
+assert.equal(live().length,2);
+assert.deepEqual(live().map(v=>v.src).sort(),[faces[0].dataset.producerFilm,faces[1].dataset.producerFilm].sort());
+assert(live().every(v=>v.muted&&v.defaultMuted&&v.volume===0&&!v.paused));
+io.update([[faces[0],0],[faces[1],0],[faces[2],1],[faces[3],1]]);
+assert.equal(live().length,2);
+assert.deepEqual(live().map(v=>v.src).sort(),[faces[2].dataset.producerFilm,faces[3].dataset.producerFilm].sort());
+window.innerWidth=390;window.emit('resize');
+assert.equal(live().length,1,'mobile never runs two streams');
+preference.matches=true;preference.emit('change');assert.equal(live().length,0);
+preference.matches=false;preference.emit('change');assert.equal(live().length,1);
+window.emit('hashchange');assert.equal(live().length,0);
+console.log('PASS: desktop both visible cards, mobile cap, resize, and cleanup.');
 console.log('PASS: source guards, single active video, zero-volume guard, offscreen transition, visibility/reduced motion, final card, route teardown. Simulated DOM only; no live video/browser certification.');
 
 // Validate exact published asset paths and byte fingerprints, not just simulated elements.

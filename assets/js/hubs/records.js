@@ -32003,8 +32003,8 @@ function producersSectionHtml() {
     <div class="rec-prods2" role="region" aria-label="Meet all four producers; swipe on mobile">${list.map(producerCardHtml).join('')}</div>`;
 }
 
-/* Dedicated producer motion: one visible, muted, first-party film at a time.
-   Never attach a media URL to a static card until the canonical master is approved. */
+/* Dedicated producer motion: one visible film on mobile, up to two on desktop
+   so both cards in a visible row can move. Only approved first-party masters. */
 let producerFilmCleanup = null;
 function stopProducerFilms() {
   if (producerFilmCleanup) { producerFilmCleanup(); producerFilmCleanup = null; }
@@ -32016,14 +32016,32 @@ function wireProducerFilms(root) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const visible = new Map();
   const failed = new Set();
-  let active = null, video = null, stopped = false;
-  function release() {
-    const old = video; active = null; video = null;
+  const active = new Map();
+  let stopped = false;
+  function release(face) {
+    const old = active.get(face);
+    active.delete(face);
     if (!old) return;
     old.pause();
     old.removeAttribute('src');
     old.load();
     old.remove();
+  }
+  function start(face) {
+    const el = document.createElement('video');
+    active.set(face, el);
+    el.defaultMuted = true; el.muted = true; el.volume = 0;
+    el.playsInline = true; el.loop = true; el.preload = 'none';
+    el.setAttribute('aria-hidden','true');
+    el.style.opacity = '0';
+    const mute = () => { if (!el.defaultMuted) el.defaultMuted = true; if (!el.muted) el.muted = true; if (el.volume !== 0) el.volume = 0; };
+    const fail = () => { if (active.get(face) !== el || stopped) return; failed.add(face); release(face); choose(); };
+    el.addEventListener('volumechange', mute);
+    el.addEventListener('error', fail);
+    el.addEventListener('playing', () => { if (active.get(face) === el) el.style.opacity = '1'; });
+    el.src = face.dataset.producerFilm;
+    face.appendChild(el);
+    el.play().catch(fail);
   }
   function choose() {
     if (stopped) return;
@@ -32031,32 +32049,20 @@ function wireProducerFilms(root) {
     const center = (face) => { const r = face.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - window.innerWidth / 2) + Math.abs(r.top + r.height / 2 - window.innerHeight / 2); };
     const candidates = faces.filter(f => f.isConnected && !failed.has(f) && (visible.get(f) || 0) >= .65);
     candidates.sort((a,b) => (visible.get(b) - visible.get(a)) || (center(a) - center(b)));
-    const next = document.hidden || reduced.matches || saveData ? null : candidates[0] || null;
-    if (next === active) return;
-    release();
-    if (!next) return;
-    const el = document.createElement('video');
-    active = next; video = el;
-    el.defaultMuted = true; el.muted = true; el.volume = 0;
-    el.playsInline = true; el.loop = true; el.preload = 'none';
-    el.setAttribute('aria-hidden','true');
-    el.style.opacity = '0';
-    const mute = () => { if (!el.defaultMuted) el.defaultMuted = true; if (!el.muted) el.muted = true; if (el.volume !== 0) el.volume = 0; };
-    const fail = () => { if (video !== el || stopped) return; failed.add(next); release(); choose(); };
-    el.addEventListener('volumechange', mute);
-    el.addEventListener('error', fail);
-    el.addEventListener('playing', () => { if (video === el) el.style.opacity = '1'; });
-    el.src = next.dataset.producerFilm;
-    next.appendChild(el);
-    el.play().catch(fail);
+    // Match the 820px shelf grid breakpoint; never stream the whole shelf.
+    const cap = window.innerWidth >= 820 ? 2 : 1;
+    const wanted = new Set(document.hidden || reduced.matches || saveData ? [] : candidates.slice(0, cap));
+    for (const face of active.keys()) if (!wanted.has(face)) release(face);
+    for (const face of wanted) if (!active.has(face)) start(face);
   }
   const observer = new IntersectionObserver(entries => { entries.forEach(e => visible.set(e.target,e.intersectionRatio)); choose(); }, { threshold: [0,.65,.8,1] });
   faces.forEach(f => observer.observe(f));
   document.addEventListener('visibilitychange', choose);
   reduced.addEventListener('change', choose);
+  window.addEventListener('resize', choose);
   const onRoute = () => stopProducerFilms();
   window.addEventListener('hashchange', onRoute);
-  producerFilmCleanup = () => { stopped = true; observer.disconnect(); document.removeEventListener('visibilitychange', choose); reduced.removeEventListener('change', choose); window.removeEventListener('hashchange', onRoute); release(); };
+  producerFilmCleanup = () => { stopped = true; observer.disconnect(); document.removeEventListener('visibilitychange', choose); reduced.removeEventListener('change', choose); window.removeEventListener('resize', choose); window.removeEventListener('hashchange', onRoute); for (const face of active.keys()) release(face); };
 }
 function wireProducers(root) {
   wireProducerFilms(root);
