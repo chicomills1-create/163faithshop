@@ -26539,7 +26539,7 @@ function wireArmy(root) {
   const tiles = Array.from(wall.querySelectorAll('.rec-army-tile[data-cine]'));
   if (!tiles.length) return;
   let cursor = 0, last = 0;
-  const active = new Map();
+  const active = new Map(), retryAt = new Map();
   const release = (fig) => {
     const v = active.get(fig);
     if (!v) return;
@@ -26562,16 +26562,16 @@ function wireArmy(root) {
     Array.from(active.keys()).filter(fig => !candidates.includes(fig)).forEach(release);
     for (let i = 0; i < candidates.length && active.size < cap; i++) {
       const fig = candidates[cursor++ % candidates.length];
-      if (active.has(fig)) continue;
+      if (active.has(fig) || (retryAt.get(fig) || 0) > Date.now()) continue;
       const v = document.createElement('video');
       v.className = 'rec-army-vid'; v.muted = true; v.defaultMuted = true; v.volume = 0;
       v.loop = true; v.playsInline = true; v.preload = 'auto';
       v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
       v.addEventListener('volumechange', () => { if (!v.muted) v.muted = true; if (v.volume) v.volume = 0; });
       v.addEventListener('playing', () => { if (active.get(fig) === v) fig.classList.add('is-live'); });
-      v.addEventListener('error', () => { if (active.get(fig) === v) release(fig); });
+      v.addEventListener('error', () => { if (active.get(fig) === v) { retryAt.set(fig, Date.now() + 30000); release(fig); } });
       active.set(fig, v); fig.appendChild(v); v.src = fig.dataset.cine;
-      const p = v.play(); if (p && p.catch) p.catch(() => { if (active.get(fig) === v) release(fig); });
+      const p = v.play(); if (p && p.catch) p.catch(() => { if (active.get(fig) === v) { retryAt.set(fig, Date.now() + 30000); release(fig); } });
     }
   };
   const timer = setInterval(tick, 1000);
@@ -26601,7 +26601,9 @@ function interiorHeroTiles() {
   const rest = pool.filter((a) => !INTERIOR_FLAGSHIPS.includes(a.slug));
   const rnd = hugeRand(hugeSeed());
   for (let i = rest.length - 1; i > 0; i--) { const k = Math.floor(rnd() * (i + 1)); const t = rest[i]; rest[i] = rest[k]; rest[k] = t; }
-  return pinned.concat(rest).slice(0, 15);
+  const motion = (a) => a.cine && LIVING_CINE_APPROVED.has(a.slug) && !/malachi-amara/.test(a.cine);
+  const ordered = pinned.concat(rest);
+  return ordered.filter(motion).slice(0, 12).concat(ordered.filter(a => !motion(a))).slice(0, 15);
 }
 
 /* 01 — THE OPENING, PART ONE: the collage hero. The wall IS the hero
@@ -26891,7 +26893,7 @@ function heroHtml() {
   const lead = RELEASES.find((r) => r.state === 'playable' && r.src);
   const counts = hugeCounters();
   const tiles = interiorHeroTiles();
-  const tileHtml = tiles.map((a) => `<figure class="rec-army-tile"${a.cine && !/malachi-amara/.test(a.cine) ? ` data-cine="${esc(a.cine)}"` : ''}><img src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()"></figure>`).join('');
+  const tileHtml = tiles.map((a) => `<figure class="rec-army-tile"${a.cine && LIVING_CINE_APPROVED.has(a.slug) && !/malachi-amara/.test(a.cine) ? ` data-cine="${esc(a.cine)}"` : ''}><img src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()"></figure>`).join('');
   return `<section class="rec-collage reveal" aria-label="${esc(LABEL.name)}">
     <div class="rec-collage-wall rec-army-wall" aria-hidden="true">${tileHtml}</div>
     <div class="rec-collage-shade" aria-hidden="true"></div>
