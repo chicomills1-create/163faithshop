@@ -1,0 +1,74 @@
+name: Public cinematic acceptance - isolated read-only QA
+on:
+  push:
+    branches: [qa/public-cinematics-20270101-2243]
+permissions:
+  contents: read
+jobs:
+  public-qa:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - name: Prepare browser and media inspection
+        run: |
+          python -m pip install playwright requests
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg
+      - name: Verify served replacements and browser playback
+        shell: bash
+        run: |
+          mkdir -p /tmp/cineqa
+          cat > /tmp/cineqa/check.py <<'PY'
+          import requests, hashlib, subprocess, json, pathlib, asyncio
+          from playwright.async_api import async_playwright
+          out=pathlib.Path('/tmp/cineqa')
+          base='https://kairobot.ai'
+          expected={
+            'sequin-player':'fd16f425575189d958f8a27f81ac8a461e6f6782e7f0e28b1530495751fed156',
+            'sequin-card':'d95350174c0af2634b0da4d45fb6a38819e92175cfe0531813fc0e61712fe2ee',
+            'vinyl-valentine-player':'2c9cf226c2426524593461119ad4fd8c4d2bfeb443d27622edf8949e6add8128',
+            'vinyl-valentine-card':'3d5f5a7fe0bb0e1ca623fa346782df688c3f7e6bc88f887cf1d518517bfd89c6'}
+          for name,digest in expected.items():
+            try:
+              res=requests.get(base+'/kairo-records/films/performance-v2/'+name+'.mp4',timeout=40)
+              res.raise_for_status()
+              path=out/(name+'.mp4');path.write_bytes(res.content)
+              streams=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)]))
+              print('MEDIA',json.dumps({'name':name,'http':res.status_code,'hashMatch':hashlib.sha256(res.content).hexdigest()==digest,'audioStreams':sum(s['codec_type']=='audio' for s in streams['streams']),'duration':streams['format']['duration']}),flush=True)
+            except Exception as e: print('MEDIA_ERROR',name,str(e),flush=True)
+          snap="""()=>Array.from(document.querySelectorAll('video')).filter(v=>{let r=v.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}).map(v=>({src:v.currentSrc||v.src,t:v.currentTime,paused:v.paused,muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,ready:v.readyState,visible:getComputedStyle(v).opacity}))"""
+          async def scan(page,label):
+            a=await page.evaluate(snap)
+            await page.wait_for_timeout(3200)
+            b=await page.evaluate(snap)
+            print('PLAYBACK',label,json.dumps({'before':a,'after':b}),flush=True)
+          async def main():
+            async with async_playwright() as p:
+              browser=await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for mobile in (False,True):
+                ctx=await browser.new_context(viewport={'width':390 if mobile else 1366,'height':844 if mobile else 900},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
+                page=await ctx.new_page()
+                for url,names in [('https://kairobot.ai/',[]),('https://kairobot.ai/hubs',[]),('https://kairobot.ai/records',['Sequin','Vinyl Valentine','Silk Villain','Reuben Slade','Brick Mason','Block Party','Velvet Fader','Melody Merchant','Sol Dorado','DJ Xavi','Copper Still']),('https://www.163faith.com/',[]),('https://www.163faith.com/#/records',['Emmanuel Darko','Gideon Vale','Jubal Banks','Levi Hart','Jamal Adebowale','Block Party','Mother Hattie','Rosin & Ivory','DJ Xavi'])]:
+                  try:
+                    resp=await page.goto(url,wait_until='domcontentloaded',timeout=40000)
+                    await page.wait_for_timeout(4000)
+                    print('PAGE',mobile,url,resp.status if resp else None,await page.title(),flush=True)
+                    await scan(page,str(mobile)+' '+url+' initial')
+                    if not names:
+                      await page.evaluate('window.scrollBy(0,Math.round(innerHeight*0.9))')
+                      await scan(page,str(mobile)+' '+url+' second')
+                    for name in names:
+                      loc=page.get_by_text(name,exact=True)
+                      try:
+                        count=await loc.count()
+                        if not count: print('NOT_FOUND',mobile,url,name,flush=True);continue
+                        await loc.last.scroll_into_view_if_needed(timeout=4000)
+                        await page.wait_for_timeout(1200)
+                        await scan(page,str(mobile)+' '+name)
+                      except Exception as e: print('CARD_ERROR',name,str(e)[:200],flush=True)
+                  except Exception as e: print('PAGE_ERROR',mobile,url,str(e)[:250],flush=True)
+                await ctx.close()
+              await browser.close()
+          asyncio.run(main())
+          PY
+          python /tmp/cineqa/check.py
