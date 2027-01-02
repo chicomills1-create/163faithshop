@@ -32662,6 +32662,15 @@ function livingPump() {
   const L = living; if (!L) return;
   if (!livingPrefOn() || livingGateReason()) return;
   if (document.hidden || livingStageBusy()) return; /* the guard tick re-pumps */
+  // A sliver of the previous row must not monopolize the two phone slots.
+  if (L.active.size >= livingCap() && L.queue.some(c => c.ratio >= LIVING_START_RATIO)) {
+    for (const c of Array.from(L.active)) {
+      if (c.ratio >= LIVING_START_RATIO) continue;
+      livingRelease(c, false); L.active.delete(c);
+      c.state = 'watching'; c.plays = 0; c.lastTime = 0; c.held = false;
+      if (L.active.size < livingCap()) break;
+    }
+  }
   while (L.active.size < livingCap() && L.queue.length) {
     const now = Date.now();
     if (livingCap() >= 3 && L.lastStart && now - L.lastStart < 1000) {
