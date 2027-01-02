@@ -9,7 +9,7 @@ permissions:
 jobs:
   census:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,10 +20,11 @@ jobs:
             assets/data/playable
             assets/data/albums
             api/sitemap-music.xml
+            assets/js/hubs/records.js
       - name: Verify public registry and bounded audio signatures
         run: |
           python3 - <<'PY'
-          import json, pathlib, urllib.request, urllib.parse, concurrent.futures, collections
+          import json, pathlib, urllib.request, urllib.parse, concurrent.futures, collections, re, hashlib
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, req, fp, code, msg, headers, newurl):
                   return None
@@ -91,8 +92,27 @@ jobs:
           for f in files+sorted(pathlib.Path('assets/data/albums').rglob('*.json')):
               try: walk(read_json(f.as_posix()),[f.as_posix()],[])
               except Exception as e: album_errors.append({'path':f.as_posix(),'error':str(e)[:250]})
+          # The production hub embeds hundreds of release rows directly in JS.
+          # Treat source literals as discovery only, never execute fetched JS.
+          module_path='assets/js/hubs/records.js'
+          local_module=pathlib.Path(module_path).read_bytes()
+          with opener.open(urllib.request.Request(root+module_path,headers={'Cache-Control':'no-cache'}),timeout=45) as r:
+              served_module=r.read(8*1024*1024+1)
+          if len(served_module)>8*1024*1024: raise ValueError('release module size limit')
+          module_text=served_module.decode('utf-8')
+          # Match only explicit src properties on the exact approved bucket.
+          # Surrounding lines are evidence coordinates, not parsed take assignments.
+          src_re=re.compile(r'''(?:\bsrc\s*:\s*|["']src["']\s*:\s*)["'](https://storage\.googleapis\.com/faith-films/assets/audio/[^"'\s]+)["']''')
+          module_refs=[]
+          for line_no,line in enumerate(module_text.splitlines(),1):
+              for m in src_re.finditer(line):
+                  if first_party(m.group(1)):
+                      module_refs.append({'origin':'served records.js literal','line':line_no,'src':m.group(1)})
+          module_urls={r['src'] for r in module_refs}
+          if not module_urls: raise RuntimeError('no release module src literals found')
           explicit_urls={r['src'] for r in rows}
-          candidate_urls={r['src'] for r in extra_refs}
+          json_candidate_urls={r['src'] for r in extra_refs}
+          candidate_urls=json_candidate_urls|module_urls
           # Discovery-only candidates are not published or declared assigned.
           if len(explicit_urls|candidate_urls)>3000: raise RuntimeError('bounded probe limit exceeded')
           urls=sorted(explicit_urls|candidate_urls)
@@ -101,10 +121,11 @@ jobs:
           by={x['url']:x['pass'] for x in results}
           artists=served.get('artists',[])
           film_counts=collections.Counter(a['cine'] for a in artists if a.get('cine'))
-          report={'source_artist_count':len(source.get('artists',[])),'served_artist_count':len(artists),'served_registry_matches_checkout':served==source,'source_pool_file_count':len(files),'pool_errors':pool_errors,'rows':rows,'rejected_nonfirstparty':rejected,'unique_candidates':len(urls),'range_signature_pass':sum(by.values()),'range_results':results,'direct_release_artist_delivery_count':len({r['artist'] for r in rows if r['origin']=='served artist release' and by[r['src']]}),'film_registered':sum(film_counts.values()),'unique_film_paths':len(film_counts),'missing_film_slugs':[a['slug'] for a in artists if not a.get('cine')],'shared_film_paths':{k:v for k,v in film_counts.items() if v>1},'scope':'Bounded first-party byte-range delivery only; not full album census, decoding, mastering, take identity, browser playback, artistic acceptance or publication.'}
+          report={'source_artist_count':len(source.get('artists',[])),'served_artist_count':len(artists),'served_registry_matches_checkout':served==source,'source_pool_file_count':len(files),'pool_errors':pool_errors,'rows':rows,'rejected_nonfirstparty':rejected,'unique_candidates':len(urls),'range_signature_pass':sum(by.values()),'range_results':results,'direct_release_artist_delivery_count':len({r['artist'] for r in rows if r['origin']=='served artist release' and by[r['src']]}),'film_registered':sum(film_counts.values()),'unique_film_paths':len(film_counts),'missing_film_slugs':[a['slug'] for a in artists if not a.get('cine')],'shared_film_paths':{k:v for k,v in film_counts.items() if v>1},'scope':'Bounded first-party byte-range delivery only; includes served JS literal discovery but not exhaustive album census, decoding, mastering, take identity, browser playback, artistic acceptance or publication.'}
           report.update({'schema_counts':dict(schema_counts),'additional_reference_count':len(extra_refs),'additional_unique_paths':len(candidate_urls-explicit_urls),'additional_delivery_pass':sum(by[u] for u in candidate_urls-explicit_urls),'alternate_json_errors':album_errors,'discovered_refs':extra_refs})
+          report.update({'module_path':module_path,'module_served_sha256':hashlib.sha256(served_module).hexdigest(),'module_matches_checkout':served_module==local_module,'module_literal_count':len(module_refs),'module_unique_paths':len(module_urls),'module_only_paths':len(module_urls-explicit_urls-json_candidate_urls),'module_only_delivery_pass':sum(by[u] for u in module_urls-explicit_urls-json_candidate_urls),'module_refs':module_refs})
           pathlib.Path('faith-delivery-census.json').write_text(json.dumps(report,indent=2))
-          print(json.dumps({k:v for k,v in report.items() if k not in ('rows','range_results','rejected_nonfirstparty','missing_film_slugs','discovered_refs','schema_counts')},indent=2))
+          print(json.dumps({k:v for k,v in report.items() if k not in ('rows','range_results','rejected_nonfirstparty','missing_film_slugs','discovered_refs','schema_counts','module_refs')},indent=2))
           if pool_errors or album_errors or not all(by.values()): raise SystemExit(1)
           PY
       - uses: actions/upload-artifact@v4
