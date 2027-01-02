@@ -19523,155 +19523,170 @@ const RELEASES = [
 },
 
 
-/* — Track 1 · NOT YET BANKED 163FR-4320 · ft. Vesper Gold — */
+/* — Track 1 · BANKED 163FR-4320 · ft. Vesper Gold & Levi Hart — */
 {
  catalog: '163FR-4320',
- title: 'The Day Is Thine ft. Vesper Gold',
+ title: 'The Day Is Thine ft. Vesper Gold & Levi Hart',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 1',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The sisters\u2019 record — the day is thine, the night also is thine (Psalm 74:16): the day shift and the night shift on one track, a true duet with her younger sister Vesper Gold. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t01-the-day-is-thine-163FR-4320.mp3',
+ note: 'The sisters\u2019 record — the day is thine, the night also is thine (Psalm 74:16): the day shift and the night shift on one track, a true duet with her younger sister Vesper Gold.',
 },
-/* — Track 2 · NOT YET BANKED 163FR-4321 · ft. Jubal Banks — */
+/* — Track 2 · BANKED 163FR-4321 · ft. Jubal Banks — */
 {
  catalog: '163FR-4321',
  title: 'Commanded the Morning ft. Jubal Banks',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 2',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The daybreak command record — hast thou commanded the morning since thy days (Job 38:12), Jubal Banks rapping with his own trumpet out front. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t02-commanded-the-morning-163FR-4321.mp3',
+ note: 'The daybreak command record — hast thou commanded the morning since thy days (Job 38:12), Jubal Banks rapping with his own trumpet out front.',
 },
-/* — Track 3 · NOT YET BANKED 163FR-4322 · ft. Titus Oyelaran — */
+/* — Track 3 · BANKED 163FR-4322 · ft. Titus Oyelaran — */
 {
  catalog: '163FR-4322',
  title: 'The Day Is at Hand ft. Titus Oyelaran',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 3',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The armour-of-light record — the night is far spent, the day is at hand (Romans 13:12), Titus Oyelaran chest-forward on the guest verse. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t03-the-day-is-at-hand-163FR-4322.mp3',
+ note: 'The armour-of-light record — the night is far spent, the day is at hand (Romans 13:12), Titus Oyelaran chest-forward on the guest verse.',
 },
-/* — Track 4 · NOT YET BANKED 163FR-4323 · ft. June Abernathy — */
+/* — Track 4 · BANKED 163FR-4323 · ft. June Abernathy — */
 {
  catalog: '163FR-4323',
  title: 'Every Day Will I Bless Thee ft. June Abernathy',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 4',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The daily-praise record — every day will I bless thee; and I will praise thy name for ever and ever (Psalm 145:2), June Abernathy singing it in a warm country alto. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t04-every-day-will-i-bless-thee-163FR-4323.mp3',
+ note: 'The daily-praise record — every day will I bless thee; and I will praise thy name for ever and ever (Psalm 145:2), June Abernathy singing it in a warm country alto.',
 },
-/* — Track 5 · NOT YET BANKED 163FR-4324 · ft. Gideon Vale — */
+/* — Track 5 · BANKED 163FR-4324 · ft. Gideon Vale — */
 {
  catalog: '163FR-4324',
  title: 'His Mighty Acts ft. Gideon Vale',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 5',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The mighty-acts record — praise him for his mighty acts: praise him according to his excellent greatness (Psalm 150:2), Gideon Vale rapping with his own violin cutting the lines between. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t05-his-mighty-acts-163FR-4324.mp3',
+ note: 'The mighty-acts record — praise him for his mighty acts: praise him according to his excellent greatness (Psalm 150:2), Gideon Vale rapping with his own violin cutting the lines between.',
 },
-/* — Track 6 · NOT YET BANKED 163FR-4325 · ft. Levi Hart — */
+/* — Track 6 · BANKED 163FR-4325 · ft. Levi Hart — */
 {
  catalog: '163FR-4325',
  title: 'Goeth Forth in His Might ft. Levi Hart',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 6',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The Deborah sun record — let them that love him be as the sun when he goeth forth in his might (Judges 5:31), Levi Hart carrying the hard rap verse. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t06-goeth-forth-in-his-might-163FR-4325.mp3',
+ note: 'The Deborah sun record — let them that love him be as the sun when he goeth forth in his might (Judges 5:31), Levi Hart carrying the hard rap verse.',
 },
-/* — Track 7 · NOT YET BANKED 163FR-4326 · ft. Imani Rose — */
+/* — Track 7 · BANKED 163FR-4326 · ft. Imani Rose — */
 {
  catalog: '163FR-4326',
  title: 'Were Lightened ft. Imani Rose',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 7',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The faces-lightened record — they looked unto him, and were lightened: and their faces were not ashamed (Psalm 34:5), Imani Rose in a smooth warm alto underneath. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t07-were-lightened-163FR-4326.mp3',
+ note: 'The faces-lightened record — they looked unto him, and were lightened: and their faces were not ashamed (Psalm 34:5), Imani Rose in a smooth warm alto underneath.',
 },
-/* — Track 8 · NOT YET BANKED 163FR-4327 · ft. Of The Heavens — */
+/* — Track 8 · BANKED 163FR-4327 · ft. Of The Heavens — */
 {
  catalog: '163FR-4327',
  title: 'Light Is Sown ft. Of The Heavens',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 8',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The sown-light record — light is sown for the righteous, and gladness for the upright in heart (Psalm 97:11), wrapped in the sister harmonies of Of The Heavens. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t08-light-is-sown-163FR-4327.mp3',
+ note: 'The sown-light record — light is sown for the righteous, and gladness for the upright in heart (Psalm 97:11), wrapped in the sister harmonies of Of The Heavens.',
 },
-/* — Track 9 · NOT YET BANKED 163FR-4328 · ft. Choir of the Open Door — */
+/* — Track 9 · BANKED 163FR-4328 · ft. Choir of the Open Door — */
 {
  catalog: '163FR-4328',
  title: 'Hath Shewed Us Light ft. Choir of the Open Door',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 9',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The altar-light record — God is the LORD, which hath shewed us light (Psalm 118:27), the Choir of the Open Door answering as a massed wall of voices. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t09-hath-shewed-us-light-163FR-4328.mp3',
+ note: 'The altar-light record — God is the LORD, which hath shewed us light (Psalm 118:27), the Choir of the Open Door answering as a massed wall of voices.',
 },
-/* — Track 10 · NOT YET BANKED 163FR-4329 · ft. Alondra Solana — */
+/* — Track 10 · BANKED 163FR-4329 · ft. Alondra Solana — */
 {
  catalog: '163FR-4329',
  title: 'Clearer Than the Noonday ft. Alondra Solana',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 10',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The testimony record — thine age shall be clearer than the noonday; thou shalt shine forth, thou shalt be as the morning (Job 11:17), Alondra Solana soaring over the top of it. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t10-clearer-than-the-noonday-163FR-4329.mp3',
+ note: 'The testimony record — thine age shall be clearer than the noonday; thou shalt shine forth, thou shalt be as the morning (Job 11:17), Alondra Solana soaring over the top of it.',
 },
-/* — Track 11 · NOT YET BANKED 163FR-4330 · ft. Silas Reed — */
+/* — Track 11 · BANKED 163FR-4330 · ft. Silas Reed — */
 {
  catalog: '163FR-4330',
  title: 'East From the West ft. Silas Reed',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 11',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The removed-transgressions record — as far as the east is from the west, so far hath he removed our transgressions from us (Psalm 103:12), Silas Reed trading lines in a warm tenor. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t11-east-from-the-west-163FR-4330.mp3',
+ note: 'The removed-transgressions record — as far as the east is from the west, so far hath he removed our transgressions from us (Psalm 103:12), Silas Reed trading lines in a warm tenor.',
 },
-/* — Track 12 · NOT YET BANKED 163FR-4331 · ft. Micah Sterling — */
+/* — Track 12 · BANKED 163FR-4331 · ft. Micah Sterling — */
 {
  catalog: '163FR-4331',
  title: 'As the Noonday ft. Micah Sterling',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 12',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The vindication record — he shall bring forth thy righteousness as the light, and thy judgment as the noonday (Psalm 37:6), a true duet with Micah Sterling\u2019s light honeyed tenor. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t12-as-the-noonday-163FR-4331.mp3',
+ note: 'The vindication record — he shall bring forth thy righteousness as the light, and thy judgment as the noonday (Psalm 37:6), a true duet with Micah Sterling\u2019s light honeyed tenor.',
 },
-/* — Track 13 · NOT YET BANKED 163FR-4332 · ft. Sadie Lark — */
+/* — Track 13 · BANKED 163FR-4332 · ft. Sadie Lark — */
 {
  catalog: '163FR-4332',
  title: 'Make Thy Face to Shine ft. Sadie Lark',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 13',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The album\u2019s one slow record, and the plea half of the face-shine pair — make thy face to shine upon thy servant: save me for thy mercies\u2019 sake (Psalm 31:16), Sadie Lark stripped and close on the guest verse. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t13-make-thy-face-to-shine-163FR-4332.mp3',
+ note: 'The album\u2019s one slow record, and the plea half of the face-shine pair — make thy face to shine upon thy servant: save me for thy mercies\u2019 sake (Psalm 31:16), Sadie Lark stripped and close on the guest verse.',
 },
-/* — Track 14 · NOT YET BANKED 163FR-4333 · ft. Obadiah Grant — */
+/* — Track 14 · BANKED 163FR-4333 · ft. Obadiah Grant — */
 {
  catalog: '163FR-4333',
  title: 'His Face Shine Upon Thee ft. Obadiah Grant',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 14',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The benediction record — the priestly answer to Track 13\u2019s plea: the LORD make his face shine upon thee, and be gracious unto thee (Numbers 6:25), Obadiah Grant\u2019s low baritone grounding the blessing. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t14-his-face-shine-upon-thee-163FR-4333.mp3',
+ note: 'The benediction record — the priestly answer to Track 13\u2019s plea: the LORD make his face shine upon thee, and be gracious unto thee (Numbers 6:25), Obadiah Grant\u2019s low baritone grounding the blessing.',
 },
-/* — Track 15 · NOT YET BANKED 163FR-4334 · ft. Ezra the Scribe — */
+/* — Track 15 · BANKED 163FR-4334 · ft. Ezra the Scribe — */
 {
  catalog: '163FR-4334',
  title: 'Bright and Morning Star ft. Ezra the Scribe',
  artistName: 'Aurora Gold',
  kind: 'Album · "Lauds" · Track 15',
  art: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
- state: 'notyet', src: null,
- note: 'The closer — I am the root and the offspring of David, and the bright and morning star (Revelation 22:16), Ezra the Scribe speaking his passage after the bridge. The song is still being made — it joins this page, playable, the moment its master banks.',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/aurora-t15-bright-and-morning-star-163FR-4334.mp3',
+ note: 'The closer — I am the root and the offspring of David, and the bright and morning star (Revelation 22:16), Ezra the Scribe speaking his passage after the bridge.',
 },
 
 /* AFTER THE BATTLE \u2014 the album (Gideon Vale), landed as one block at the TRUE END of RELEASES, in album order. His second album: what happens when the fighting doesn't end \u2014 standing watch, remaining faithful, returning to God, protecting what's entrusted. COMPLETE at landing: all ten tracks banked 2026-12-22 (main takes, V2 \u2014 Take 2 = main throughout; the V1 alternates stay banked, never landed \u2014 originals only on the surface). Tracks 2 and 6 are the placed debut packets (163FR-076 \u00b7 163FR-077 \u2014 one version only by debut law), wired here to their banked masters; the other eight carry the block 163FR-396\u2013403. Producer: Block Party, locked for the whole album. Guests \u2014 five, credited in the titles: Track 1 ft. Levi Hart \u00b7 Track 3 ft. Jubal Banks \u00b7 Track 4 ft. Titus Oyelaran \u00b7 Track 8 ft. Zola Kingsley \u00b7 Track 9 ft. Jabari Sarpong. Sheet: albums/gideon-vale/FIRING-PACKET-AFTER-THE-BATTLE-WITH-FEATURES.md. */
@@ -25193,21 +25208,19 @@ const ALBUMS = [
       title: 'Lauds — Aurora Gold',
       docTitle: 'Lauds — Aurora Gold — The Label — 163 Faith',
       cover: 'https://storage.googleapis.com/faith-films/assets/img/label/lauds-cover.webp',
-      albumState: 'building',
-      designatedTotal: 15,
-      meta: '15 tracks · ℗ 2026 16:3 Faith Records',
-      hubLine: 'Aurora Gold\u2019s debut album — 15 tracks, landing song by song',
+      meta: '15 tracks · 41:27 · ℗ 2026 16:3 Faith Records',
+      hubLine: 'Aurora Gold\u2019s debut album — 15 tracks · 41:27',
       hubAction: 'Open the album ↗',
       aboutNo: 'The Album',
-      playLabel: 'Play available tracks',
-      tracksBlurb: 'All fifteen songs stand here in album order — the frame is up ahead of the audio, and every song flips to playable in its own seat the moment its master banks.',
-      durations: ['', '', '', '', '', '', '', '', '', '', '', '', '', '', ''],
+      playLabel: 'Play the album',
+      tracksBlurb: 'All fifteen, in album order — one tap on a row and the album plays through from that song.',
+      durations: ['2:41', '2:55', '2:27', '3:10', '2:38', '2:29', '2:35', '2:46', '2:31', '2:48', '2:53', '2:42', '2:50', '3:04', '2:58'],
       altDurations: [],
       about: [
         'Lauds is Aurora Gold\u2019s debut album — fifteen tracks for the day shift of praise. Lauds is the church\u2019s morning prayer, the office sung as the light arrives, and this record is built on her claim that the daylight belongs to praise: she is the older sister, the first voice of the Aurell family, the one who was singing at sunup years before her younger sister Vesper Gold took the night shift — and she does not sing like the morning might come; she sings like a woman who has watched it come ten thousand times.',
         'The sound is arena-pop at full daylight over Rosin & Ivory production: piano front and full, orchestral string swells rising like light over a wall, a big live kit with stadium toms, gang-vocal chant hooks built for ten thousand voices, handclaps, and soaring key changes into the final hooks. The doctrine is full-strength — sin named, blood named, sword named, victory named — and the scale is in the production, never in a softened message.',
         'Every track carries a guest, featured in its title — fifteen guests, each exactly once, led by her sister herself: Vesper Gold opens the record on \u201CThe Day Is Thine,\u201D a true sister duet, the day watch and the night watch on one track. Then Jubal Banks, Titus Oyelaran, June Abernathy, Gideon Vale, Levi Hart, Imani Rose, Of The Heavens, the Choir of the Open Door, Alondra Solana, Silas Reed, Micah Sterling, Sadie Lark and Obadiah Grant, and Ezra the Scribe, who closes the record on \u201CBright and Morning Star.\u201D Tracks 13 and 14 are a designed pair on the face-shine promise — \u201CMake Thy Face to Shine\u201D asks, \u201CHis Face Shine Upon Thee\u201D answers — and Track 13 is the album\u2019s one slow record, the plea sung close.',
-        'The record is being made now. All fifteen songs stand framed here in album order, and each one joins this page — playable — the moment its master banks. Nothing here pretends to play before it can.',
+        'The record is finished — all fifteen songs stand here in album order, every one of them playable, from the daybreak command to the bright and morning star. The daylight belongs to praise, and now it plays.',
         '\u201CCommit thy works unto the LORD, and thy thoughts shall be established.\u201D — Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
       ],
       credits: 'All songs — Aurora Gold, 16:3 Faith Records · Produced by Rosin & Ivory. Guest appearances — Vesper Gold, Jubal Banks, Titus Oyelaran, June Abernathy, Gideon Vale, Levi Hart, Imani Rose, Of The Heavens, Choir of the Open Door, Alondra Solana, Silas Reed, Micah Sterling, Sadie Lark, Obadiah Grant and Ezra the Scribe — one guest on every track, featured in its title. Scripture quotations are from the King James Version (public domain). No third-party samples.',
