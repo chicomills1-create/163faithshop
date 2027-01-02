@@ -1,0 +1,112 @@
+name: Public producer cinema acceptance
+on:
+  push:
+    branches: [qa/public-producer-cinematics-20270101]
+    paths: ['.github/workflows/public-producer-cinema-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test dependencies
+        run: |
+          mkdir -p /tmp/cinema-qa
+          cd /tmp/cinema-qa
+          npm install --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Verify public video-only MP4 assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          for label in faith kairo; do
+            if [ "$label" = faith ]; then
+              base=https://163faith.com/assets/cine/producers
+              slugs="block-party mother-hattie rosin-and-ivory dj-xavi-vertigo"
+            else
+              base=https://kairobot.ai/kairo-records/producers/cine
+              slugs="block-party velvet-fader melody-merchant sol-dorado dj-xavi-vertigo copper-still"
+            fi
+            for slug in $slugs; do
+              url="$base/$slug-silent.mp4"
+              dest="/tmp/$label-$slug.mp4"
+              mime=$(curl -fLsS --retry 2 --max-time 90 -o "$dest" -w '%{content_type}' "$url")
+              case "$mime" in video/mp4*) ;; *) echo "unexpected MIME $mime $url"; exit 1;; esac
+              ffprobe -v error -show_streams -show_format -of json "$dest" > /tmp/probe.json
+              python3 -c 'import json; d=json.load(open("/tmp/probe.json")); assert len(d["streams"])==1 and d["streams"][0]["codec_type"]=="video" and d["streams"][0]["codec_name"]=="h264"; assert 19.8<float(d["format"]["duration"])<20.3'
+              ffmpeg -nostdin -v error -xerror -i "$dest" -f null -
+              echo "PUBLIC_SILENT $label $slug $(sha256sum "$dest")"
+            done
+          done
+      - name: Exercise each public producer on desktop and mobile
+        shell: bash
+        run: |
+          cd /tmp/cinema-qa
+          cat > check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const targets=[
+            {label:'faith',url:'https://163faith.com/#/records',cards:'.rec-prods2 .rec-prod2',media:'.rec-prod2-face',slugs:['block-party','mother-hattie','rosin-and-ivory','dj-xavi-vertigo']},
+            {label:'kairo',url:'https://kairobot.ai/records',cards:'.kr-producer-shelf .kr-producer-tile',media:'.kr-producer-cinema',slugs:['block-party','velvet-fader','melody-merchant','sol-dorado','dj-xavi-vertigo','copper-still']}
+          ];
+          async function playback(page,media,expected){
+            await media.evaluate(el=>el.scrollIntoView({block:'center',inline:'center',behavior:'instant'}));
+            const video=media.locator('video');
+            await video.waitFor({state:'attached',timeout:20000});
+            await page.waitForFunction(el=>el.readyState>=2&&!el.paused&&el.currentTime>.25,await video.elementHandle(),{timeout:20000});
+            const a=await video.evaluate(el=>({time:el.currentTime,src:el.currentSrc,muted:el.muted,defaultMuted:el.defaultMuted,volume:el.volume}));
+            await page.waitForTimeout(850);
+            const b=await video.evaluate(el=>({time:el.currentTime,paused:el.paused,muted:el.muted,volume:el.volume}));
+            assert(a.src.endsWith('/'+expected+'-silent.mp4'),JSON.stringify(a));
+            assert(a.muted&&a.defaultMuted&&a.volume===0&&b.muted&&b.volume===0&&!b.paused&&b.time>a.time,JSON.stringify({a,b}));
+            return {src:a.src,start:a.time,end:b.time};
+          }
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            let failed=0;
+            for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+              for(const t of targets){
+                const context=await browser.newContext({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500,deviceScaleFactor:1});
+                const page=await context.newPage();
+                try{
+                  await page.goto(t.url,{waitUntil:'domcontentloaded',timeout:60000});
+                  const cards=page.locator(t.cards);
+                  await cards.first().waitFor({timeout:60000});
+                  assert.equal(await cards.count(),t.slugs.length);
+                  for(const slug of t.slugs){
+                    try{
+                      const card=t.label==='faith'?page.locator(t.cards+'[data-producer="'+slug+'"]'):cards.filter({has:page.locator('img[src*="/'+slug+'.webp"]')});
+                      assert.equal(await card.count(),1,'card identity '+slug);
+                      const media=card.locator(t.media);
+                      const result=await playback(page,media,slug);
+                      console.log('PUBLIC_PLAY '+JSON.stringify({label:t.label,viewport,slug,...result}));
+                      if(viewport.width<500) assert.equal(await page.locator(t.cards+' video').count(),1,'mobile concurrent video limit');
+                      if(t.label==='kairo'){
+                        await card.click();
+                        const profile=page.locator('.kr-producer-cinema').first();
+                        await profile.waitFor({timeout:20000});
+                        const profileResult=await playback(page,profile,slug);
+                        console.log('PUBLIC_PROFILE '+JSON.stringify({viewport,slug,...profileResult}));
+                        await page.goto(t.url,{waitUntil:'domcontentloaded',timeout:60000});
+                        await cards.first().waitFor({timeout:60000});
+                      }
+                    }catch(e){failed++; console.error('CASE_FAIL '+t.label+' '+viewport.width+' '+slug+' '+e.message); await page.goto(t.url,{waitUntil:'domcontentloaded',timeout:60000}).catch(()=>{});}
+                  }
+                  await page.emulateMedia({reducedMotion:'reduce'});
+                  await page.waitForTimeout(500);
+                  assert.equal(await page.locator(t.cards+' video').count(),0,'reduced motion');
+                  console.log('REDUCED_PASS '+t.label+' '+viewport.width);
+                }catch(e){failed++;console.error('SURFACE_FAIL '+t.label+' '+viewport.width+' '+e.message);}
+                await context.close();
+              }
+            }
+            await browser.close();
+            if(failed) process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node check.cjs
