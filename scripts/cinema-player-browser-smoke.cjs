@@ -113,6 +113,49 @@ async function inspectFaithArtist(browser,artist,mobile){
  out.push(report);console.log(JSON.stringify(report));await page.close();
 }
 
+// Public homepage/Hubs acceptance: actual decoding and elapsed playback,
+// not a source-string or poster-only assertion. No music generation.
+async function inspectDoors(browser,mobile){
+ const kind=mobile?'mobile':'desktop';
+ const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1365,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'});
+ const specs=[
+  {label:'Faith Records home',url:'https://www.163faith.com/',card:'.heritage-door:has(a[href="#/records"])',video:'video.heritage-video',href:'#/records',src:'/assets/cine/silent-v1/faith-records-home.mp4'},
+  {label:'Faith Ministry home',url:'https://www.163faith.com/',card:'.heritage-door:has(a[href="#/ministry"])',video:'video.heritage-video',href:'#/ministry',src:'/assets/cine/silent-v1/faith-ministry-home.mp4'},
+  {label:'Kairo Music home',url:'https://kairobot.ai/',card:'[data-hero-card="music"]',video:'video',href:'/music',src:'/hub-art/music/kairo-music-hero-photoreal-v2.mp4?v=20270102-hubs-cinema'},
+  {label:'Kairo Search home',url:'https://kairobot.ai/',card:'[data-hero-card="search"]',video:'video',href:'/hubs',src:'/kairo-records/films/silent-v1/home-search.mp4'},
+  {label:'Kairo Music Hubs',url:'https://kairobot.ai/hubs',card:'[data-hero-card="hubs-music"]',video:'video',href:'/music',src:'/hub-art/music/kairo-music-hero-photoreal-v2.mp4?v=20270102-hubs-cinema'}
+ ];
+ for(const spec of specs){
+  const report={label:spec.label+' '+kind,expected:spec.src,ok:false};
+  try{
+   await page.goto(spec.url,{waitUntil:'domcontentloaded',timeout:45000});
+   const card=page.locator(spec.card);
+   await card.waitFor({state:'visible',timeout:25000});
+   await card.scrollIntoViewIfNeeded();
+   const video=card.locator(spec.video);
+   await video.waitFor({state:'attached',timeout:25000});
+   await page.waitForFunction(({card,video,src})=>{
+    const v=document.querySelector(card)?.querySelector(video);
+    return !!v&&new URL(v.currentSrc||v.src,location.href).pathname+new URL(v.currentSrc||v.src,location.href).search===src&&v.readyState>=2&&!v.paused&&v.currentTime>.3;
+   },spec,{timeout:25000});
+   report.proof=await video.evaluate(async v=>{
+    const before=v.currentTime;
+    const original={muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,duration:v.duration,src:v.currentSrc};
+    v.muted=false;v.volume=.5;v.dispatchEvent(new Event('volumechange'));
+    await new Promise(r=>setTimeout(r,800));
+    return {before,after:v.currentTime,original,locked:{muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume}};
+   });
+   const p=report.proof;
+   const href=await card.evaluate(e=>(e.matches('a')?e:e.querySelector('a'))?.getAttribute('href'));
+   report.href=href;
+   if(!p.original.muted||!p.original.defaultMuted||p.original.volume!==0||!p.locked.muted||!p.locked.defaultMuted||p.locked.volume!==0||p.after<=p.before||Math.abs(p.original.duration-25)>.3||href!==spec.href)throw Error('Door source, mute, duration, motion or navigation failed: '+JSON.stringify(report));
+   report.ok=true;
+  }catch(e){report.error=String(e.stack||e).slice(0,1200);}
+  out.push(report);console.log(JSON.stringify(report));
+ }
+ await page.close();
+}
+
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
  const faith=await browser.newPage({viewport:{width:1365,height:900}});
@@ -124,6 +167,8 @@ async function inspectFaithArtist(browser,artist,mobile){
  const kairo=await browser.newPage({viewport:{width:1365,height:900}});
  await inspect(kairo,'Kairo','https://kairobot.ai/records/album/heartstrings','button.kr-album-play','kaven-voss');
  await kairo.close();
+ await inspectDoors(browser,false);
+ await inspectDoors(browser,true);
  await browser.close();
  fs.writeFileSync(dirname+'/report.json',JSON.stringify({at:new Date().toISOString(),results:out},null,2));
  if(out.some(x=>!x.ok))process.exitCode=1;
