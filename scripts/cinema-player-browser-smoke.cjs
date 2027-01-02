@@ -64,7 +64,7 @@ if(faithManifest.artists.length!==18||new Set(faithManifest.artists.map(a=>a.slu
 async function inspectFaithArtist(browser,artist,mobile){
  const kind=mobile?'mobile':'desktop',album=faithAlbumMap[artist.slug];
  const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1365,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'});
- const report={label:'Faith '+artist.name+' '+kind,artist:artist.slug,album,kind,expectedFilm:artist.newCine,ok:false};
+ const report={label:'Faith '+artist.name+' '+kind,artist:artist.slug,album,kind,expectedFilm:new URL(artist.firstPartySilentMedia.url,'https://www.163faith.com/').href,ok:false};
  try{
   // A shared duo album has no solo-billed rows. Test each actual solo
   // release from its own artist page; never count the shared duet twice.
@@ -89,7 +89,7 @@ async function inspectFaithArtist(browser,artist,mobile){
   await page.waitForFunction(src=>{
    const p=window.FaithPlayer,v=document.querySelector('video.np-cine');
    return !!p&&p.npOpen&&p.audioState()==='Playing'&&v&&(v.currentSrc||v.src)===src&&v.readyState>=2&&!v.paused&&v.currentTime>0.35;
-  },artist.newCine,{timeout:25000});
+  },report.expectedFilm,{timeout:25000});
   report.proof=await page.evaluate(async ()=>{
    const p=window.FaithPlayer,v=document.querySelector('video.np-cine'),before=v.currentTime;
    const original={muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,duration:v.duration};
@@ -116,7 +116,7 @@ async function inspectFaithArtist(browser,artist,mobile){
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
  const faith=await browser.newPage({viewport:{width:1365,height:900}});
- await inspect(faith,'Faith','https://www.163faith.com/#/records/after-the-battle','[data-play-src]','cdn.openart.ai');
+ await inspect(faith,'Faith','https://www.163faith.com/#/records/after-the-battle','[data-play-src]','/assets/cine/silent-v1/gideon-vale.mp4');
  await faith.close();
  // All eighteen principals, both viewports. Keep browser resource load bounded.
  const cases=faithManifest.artists.flatMap(a=>[false,true].map(m=>[a,m]));
