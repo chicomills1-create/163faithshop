@@ -26531,47 +26531,51 @@ function hugeRand(seed) {
    its turn (preload discipline) so first paint carries no video
    bytes. Any failure leaves a complete, still wall. */
 function wireArmy(root) {
-  try {
-    if (!root || !root.querySelector) return;
-    const wall = root.querySelector('.rec-army-wall');
-    if (!wall) return;
-    /* Hydrate the wall's stills as the wall approaches the viewport —
-       first paint carries NONE of the mosaic (the hero paints alone),
-       and the wall is always populated before it can be seen. This is
-       not motion: it runs under every preference, and falls back to
-       immediate hydration where IntersectionObserver is absent. */
-    const stills = Array.prototype.slice.call(wall.querySelectorAll('img[data-src]'));
-    const hydrate = () => { for (const im of stills) { if (!im.getAttribute('src')) im.src = im.dataset.src; } };
-    if ('IntersectionObserver' in window) {
-      const hio = new IntersectionObserver((es) => { for (const e of es) { if (e.isIntersecting) { hio.disconnect(); hydrate(); } } }, { rootMargin: '250px' });
-      hio.observe(wall);
-    } else { hydrate(); }
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (navigator && navigator.connection && navigator.connection.saveData) return;
-    const tiles = Array.prototype.slice.call(wall.querySelectorAll('.rec-army-tile[data-cine]'));
-    if (!tiles.length) return;
-    let idx = 0, live = null, stopped = false, started = false;
-    const clearLive = () => { if (live) { try { live.v.pause(); } catch { /* gone */ } live.v.remove(); live.fig.classList.remove('is-live'); live = null; } };
-    const stop = () => { stopped = true; clearLive(); };
-    const step = () => {
-      if (stopped) return;
-      clearLive();
-      if (idx >= Math.min(2, tiles.length)) { stopped = true; return; }
-      const fig = tiles[idx]; idx += 1;
+  if (!root || !root.querySelector) return;
+  const wall = root.querySelector('.rec-army-wall');
+  if (!wall || wall.dataset.motionWired) return;
+  wall.dataset.motionWired = '1';
+  wall.querySelectorAll('img[data-src]').forEach(im => { if (!im.getAttribute('src')) im.src = im.dataset.src; });
+  const tiles = Array.from(wall.querySelectorAll('.rec-army-tile[data-cine]'));
+  if (!tiles.length) return;
+  let cursor = 0, last = 0;
+  const active = new Map(), retryAt = new Map();
+  const release = (fig) => {
+    const v = active.get(fig);
+    if (!v) return;
+    active.delete(fig);
+    fig.classList.remove('is-live');
+    v.pause(); v.removeAttribute('src'); v.load(); v.remove();
+  };
+  const clear = () => Array.from(active.keys()).forEach(release);
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  };
+  const tick = () => {
+    if (!wall.isConnected) { clear(); clearInterval(timer); return; }
+    if (document.hidden || !visible(wall) || !livingPrefOn() || livingGateReason() || livingStageBusy()) { clear(); last = 0; return; }
+    const candidates = tiles.filter(visible);
+    if (!candidates.length) { clear(); last = 0; return; }
+    const cap = Math.min(candidates.length, innerWidth < 640 ? 3 : 5);
+    if (Date.now() - last >= 12000) { clear(); last = Date.now(); }
+    Array.from(active.keys()).filter(fig => !candidates.includes(fig)).forEach(release);
+    for (let i = 0; i < candidates.length && active.size < cap; i++) {
+      const fig = candidates[cursor++ % candidates.length];
+      if (active.has(fig) || (retryAt.get(fig) || 0) > Date.now()) continue;
       const v = document.createElement('video');
-      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
-      v.className = 'rec-army-vid'; v.setAttribute('aria-hidden', 'true');
-      v.src = fig.dataset.cine;
-      fig.appendChild(v); fig.classList.add('is-live'); live = { v, fig };
-      const p = v.play(); if (p && p.catch) p.catch(() => {});
-      setTimeout(step, 10000);
-    };
-    if (document && document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((es) => { for (const e of es) { if (e.isIntersecting && !started) { started = true; io.disconnect(); step(); } } }, { threshold: 0.3 });
-      io.observe(wall);
-    } else { step(); }
-  } catch { /* the wall stays still — complete without motion */ }
+      v.className = 'rec-army-vid'; v.muted = true; v.defaultMuted = true; v.volume = 0;
+      v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.addEventListener('volumechange', () => { if (!v.muted) v.muted = true; if (v.volume) v.volume = 0; });
+      v.addEventListener('playing', () => { if (active.get(fig) === v) fig.classList.add('is-live'); });
+      v.addEventListener('error', () => { if (active.get(fig) === v) { retryAt.set(fig, Date.now() + 30000); release(fig); } });
+      active.set(fig, v); fig.appendChild(v); v.src = fig.dataset.cine;
+      const p = v.play(); if (p && p.catch) p.catch(() => { if (active.get(fig) === v) { retryAt.set(fig, Date.now() + 30000); release(fig); } });
+    }
+  };
+  const timer = setInterval(tick, 1000);
+  tick();
 }
 
 /* ================= THE LABEL INTERIOR (founder order 2026-12-22) =================
@@ -26597,7 +26601,9 @@ function interiorHeroTiles() {
   const rest = pool.filter((a) => !INTERIOR_FLAGSHIPS.includes(a.slug));
   const rnd = hugeRand(hugeSeed());
   for (let i = rest.length - 1; i > 0; i--) { const k = Math.floor(rnd() * (i + 1)); const t = rest[i]; rest[i] = rest[k]; rest[k] = t; }
-  return pinned.concat(rest).slice(0, 15);
+  const motion = (a) => a.cine && LIVING_CINE_APPROVED.has(a.slug) && !/malachi-amara/.test(a.cine);
+  const ordered = pinned.concat(rest);
+  return ordered.filter(motion).slice(0, 12).concat(ordered.filter(a => !motion(a))).slice(0, 15);
 }
 
 /* 01 — THE OPENING, PART ONE: the collage hero. The wall IS the hero
@@ -26887,7 +26893,7 @@ function heroHtml() {
   const lead = RELEASES.find((r) => r.state === 'playable' && r.src);
   const counts = hugeCounters();
   const tiles = interiorHeroTiles();
-  const tileHtml = tiles.map((a) => `<figure class="rec-army-tile"${a.cine && !/malachi-amara/.test(a.cine) ? ` data-cine="${esc(a.cine)}"` : ''}><img src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()"></figure>`).join('');
+  const tileHtml = tiles.map((a) => `<figure class="rec-army-tile"${a.cine && LIVING_CINE_APPROVED.has(a.slug) && !/malachi-amara/.test(a.cine) ? ` data-cine="${esc(a.cine)}"` : ''}><img src="${esc(a.portrait)}" alt=""${frameStyle(a)} onerror="this.remove()"></figure>`).join('');
   return `<section class="rec-collage reveal" aria-label="${esc(LABEL.name)}">
     <div class="rec-collage-wall rec-army-wall" aria-hidden="true">${tileHtml}</div>
     <div class="rec-collage-shade" aria-hidden="true"></div>
@@ -32339,7 +32345,7 @@ function livingGateState() {
 }
 function livingCap() {
   const w = (typeof window !== 'undefined' && window.innerWidth) || 1200;
-  return w < 640 ? 1 : (w < 1100 ? 2 : 3);
+  return w < 640 ? 2 : (w < 1100 ? 3 : 4);
 }
 /* The house player owns the room: the Now Playing page or the
    stage overlay is up (the shell's body classes), or an audio
@@ -32582,7 +32588,7 @@ function livingPlayRejected(c, v, err) {
 
 function livingSettle(c) {
   const L = living; if (!L) return;
-  c.state = 'resting';
+  c.state = 'cooldown'; c.retryAt = Date.now() + 1200; c.outAt = 0;
   livingRelease(c, true); /* crossfade back over the portrait */
   L.active.delete(c);
   livingPump();
@@ -32593,7 +32599,7 @@ function livingStart(c) {
   const img = c.el.querySelector('img');
   const v = document.createElement('video');
   v.className = 'rec-living-film';
-  v.muted = true;
+  v.muted = true; v.defaultMuted = true; v.volume = 0;
   v.loop = true;
   v.playsInline = true;
   v.setAttribute('playsinline', '');
@@ -32618,7 +32624,7 @@ function livingStart(c) {
       /* the loop wrapped — one full play completed */
       c.plays += 1;
       c.lastTime = t;
-      if (c.plays >= 2) { livingSettle(c); return; }
+      if (c.plays >= 2) { c.plays = 0; if (living.queue.some(next => next.ratio >= 0.65)) { livingSettle(c); return; } }
     } else c.lastTime = t;
   });
   v.addEventListener('error', () => { if (c.video === v) livingSuppress(c); });
@@ -32649,7 +32655,7 @@ function livingStart(c) {
 function livingPump() {
   const L = living; if (!L) return;
   if (!livingPrefOn() || livingGateReason()) return;
-  if (livingStageBusy()) return; /* the guard tick re-pumps */
+  if (document.hidden || livingStageBusy()) return; /* the guard tick re-pumps */
   while (L.active.size < livingCap() && L.queue.length) {
     const now = Date.now();
     if (livingCap() >= 3 && L.lastStart && now - L.lastStart < 1000) {
@@ -32663,7 +32669,7 @@ function livingPump() {
       if (c.ratio < 0.65) continue;
       const r = c.el.getBoundingClientRect();
       const d = Math.abs((r.top + (r.height || 0) / 2) - vc);
-      if (d < bestD) { bestD = d; best = c; }
+      if (!best || (c.lastGrant || 0) < (best.lastGrant || 0) || ((c.lastGrant || 0) === (best.lastGrant || 0) && d < bestD)) { bestD = d; best = c; }
     }
     if (!best) {
       /* anything left in the queue fell below the line — send it back */
@@ -32675,6 +32681,7 @@ function livingPump() {
       return;
     }
     L.queue.splice(L.queue.indexOf(best), 1);
+    best.lastGrant = Date.now();
     livingStart(best);
     L.lastStart = Date.now();
   }
