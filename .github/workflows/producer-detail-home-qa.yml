@@ -1,0 +1,29 @@
+name: Public producer details and home cinematic acceptance
+on:
+  push:
+    branches: [qa/live-producer-mobile-return-20270101]
+    paths: ['.github/workflows/producer-detail-home-qa.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium runtime
+        run: |
+          mkdir -p /tmp/producer-browser
+          npm install --prefix /tmp/producer-browser --no-save --no-package-lock playwright@1.57.0
+          /tmp/producer-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Actual public detail and home playback
+        run: NODE_PATH=/tmp/producer-browser/node_modules node scripts/qa-producer-detail-home.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: producer-detail-home-evidence
+          path: producer-detail-home-evidence/
+          retention-days: 14
