@@ -156,6 +156,307 @@ async function inspectDoors(browser,mobile){
  await page.close();
 }
 
+
+/* Pinned 27-artist Kairo album evidence from Kairo main 822a914b.
+ * Cinnamon Rue and Renee Okafor have existing films but no positive local
+ * album evidence. Preserve them; no new generation or eligibility assertion.
+ * A feature-first artist may intentionally screen a longer feature. */
+const kairoTargets=[
+  {
+    "artist": "kaven-voss",
+    "name": "Kaven Voss",
+    "album": "heartstrings",
+    "title": "Static Crown",
+    "audio": "/kairo-records/audio/kaven-voss/static-crown.mp3",
+    "film": "/kairo-records/films/kaven-voss-loop-20s.mp4",
+    "loopFilm": "/kairo-records/films/kaven-voss-loop-20s.mp4"
+  },
+  {
+    "artist": "roman-pierce",
+    "name": "Roman Pierce",
+    "album": "eighty-eight-keys",
+    "title": "Eighty-Eight Keys",
+    "audio": "/kairo-records/audio/roman-pierce/eighty-eight-keys.mp3",
+    "film": "/kairo-records/films/roman-pierce-loop-20s.mp4",
+    "loopFilm": "/kairo-records/films/roman-pierce-loop-20s.mp4"
+  },
+  {
+    "artist": "malik-cole",
+    "name": "Malik Cole",
+    "album": "second-wind",
+    "title": "Smoke Through Brass",
+    "audio": "/kairo-records/audio/malik-cole/smoke-through-brass.mp3",
+    "film": "/kairo-records/films/malik-cole-loop-20s.mp4",
+    "loopFilm": "/kairo-records/films/malik-cole-loop-20s.mp4"
+  },
+  {
+    "artist": "milo-hart",
+    "name": "Milo Hart",
+    "album": "caught-in-your-feelings",
+    "title": "Stay Here With Me",
+    "audio": "/kairo-records/audio/kr-002/stay-here-with-me.mp3",
+    "film": "/kairo-records/films/milo-hart-loop-20s.mp4",
+    "loopFilm": "/kairo-records/films/milo-hart-loop-20s.mp4"
+  },
+  {
+    "artist": "tempest-cross",
+    "name": "Tempest Cross",
+    "album": "sideways",
+    "title": "Sideways",
+    "audio": "/kairo-records/audio/tempest-cross/sideways.mp3",
+    "film": "/kairo-records/films/tempest-cross-loop-20s.mp4",
+    "loopFilm": "/kairo-records/films/tempest-cross-loop-20s.mp4"
+  },
+  {
+    "artist": "playboy-gangsta",
+    "name": "Playboy Gangsta",
+    "album": "the-playboy-gangsta",
+    "title": "Roses on the Dashboard ft. Tempest Cross",
+    "audio": "/kairo-records/audio/playboy-gangsta/roses-on-the-dashboard.mp3",
+    "film": "/kairo-records/films/playboy-gangsta-loop-20s.mp4",
+    "loopFilm": "/kairo-records/films/playboy-gangsta-loop-20s.mp4"
+  },
+  {
+    "artist": "odette-rowan",
+    "name": "Odette Rowan",
+    "album": "saved-messages",
+    "title": "Read Receipts ft. Playboy Gangsta",
+    "audio": "/kairo-records/audio/odette-rowan/read-receipts.mp3",
+    "film": "/kairo-records/films/odette-rowan-loop-20s.mp4",
+    "loopFilm": "/kairo-records/films/odette-rowan-loop-20s.mp4"
+  },
+  {
+    "artist": "marlow-quinn",
+    "name": "Marlow Quinn",
+    "album": "passenger-seat",
+    "title": "Midnight to Sunrise ft. Rent Money",
+    "audio": "/kairo-records/audio/marlow-quinn/midnight-to-sunrise.mp3",
+    "film": "/kairo-records/films/marlow-quinn-loop-20s.mp4",
+    "loopFilm": "/kairo-records/films/marlow-quinn-loop-20s.mp4"
+  },
+  {
+    "artist": "block-party",
+    "name": "Block Party",
+    "album": "block-party-presents-kairobot-all-stars",
+    "title": "Still Got Dirt on My Boots ft. Muddy Boots",
+    "audio": "/kairo-records/audio/block-party/still-got-dirt-on-my-boots.mp3",
+    "film": "/kairo-records/films/block-party-loop-20s.mp4",
+    "loopFilm": "/kairo-records/films/block-party-loop-20s.mp4"
+  },
+  {
+    "artist": "muddy-boots",
+    "name": "Muddy Boots",
+    "album": "still-got-dirt",
+    "title": "Still Got Dirt on My Boots",
+    "audio": "/kairo-records/audio/muddy-boots/still-got-dirt-on-my-boots.mp3",
+    "film": "https://storage.googleapis.com/kairo-films/muddy-boots-still-got-dirt-full-film.mp4",
+    "loopFilm": "/kairo-records/films/muddy-boots-loop-20s.mp4"
+  },
+  {
+    "artist": "10en",
+    "name": "10en",
+    "album": "perfect-ten",
+    "title": "Perfect Ten",
+    "audio": "/kairo-records/audio/10en/perfect-ten.mp3",
+    "film": "/kairo-records/films/10en-loop-20s.mp4",
+    "loopFilm": "/kairo-records/films/10en-loop-20s.mp4"
+  },
+  {
+    "artist": "pulse-atlas",
+    "name": "Pulse Atlas",
+    "album": "every-city-a-drop",
+    "title": "Pulse Atlas",
+    "audio": "/kairo-records/audio/kr-001/pulse-atlas.mp3",
+    "film": "/kairo-records/films/pulse-atlas-loop-20s.mp4",
+    "loopFilm": "/kairo-records/films/pulse-atlas-loop-20s.mp4"
+  },
+  {
+    "artist": "sequin",
+    "name": "Sequin",
+    "album": "sewn-to-shine",
+    "title": "Fitting Room ft. Disco Lemonade",
+    "audio": "/kairo-records/audio/sequin/fitting-room-ft-disco-lemonade.mp3",
+    "film": "/kairo-records/films/performance-v2/sequin-player.mp4",
+    "loopFilm": "/kairo-records/films/performance-v2/sequin-player.mp4"
+  },
+  {
+    "artist": "vinyl-valentine",
+    "name": "Vinyl Valentine",
+    "album": "every-side-is-you",
+    "title": "Living Room Slow Dance ft. Disco Lemonade",
+    "audio": "/kairo-records/audio/vinyl-valentine/living-room-slow-dance-ft-disco-lemonade.mp3",
+    "film": "/kairo-records/films/performance-v2/vinyl-valentine-player.mp4",
+    "loopFilm": "/kairo-records/films/performance-v2/vinyl-valentine-player.mp4"
+  },
+  {
+    "artist": "brick-mason",
+    "name": "Brick Mason",
+    "album": "slow-money",
+    "title": "First Course",
+    "audio": "/kairo-records/audio/brick-mason/first-course.mp3",
+    "film": "/kairo-records/films/silent-v1/brick-mason.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/brick-mason.mp4"
+  },
+  {
+    "artist": "silk-villain",
+    "name": "Silk Villain",
+    "album": "silk-villain",
+    "title": "Pearls Like a Threat ft. Satin Vespers",
+    "audio": "/kairo-records/audio/silk-villain/pearls-like-a-threat-ft-satin-vespers.mp3",
+    "film": "/kairo-records/films/silent-v1/silk-villain.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/silk-villain.mp4"
+  },
+  {
+    "artist": "valentina-rios",
+    "name": "Valentina Ríos",
+    "album": "amanecer",
+    "title": "Sale el Sol",
+    "audio": "/kairo-records/audio/valentina-rios/sale-el-sol.mp3",
+    "film": "/kairo-records/films/silent-v1/valentina-rios.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/valentina-rios.mp4"
+  },
+  {
+    "artist": "wyatt-callahan",
+    "name": "Wyatt Callahan",
+    "album": "the-biggest-hour",
+    "title": "Five O'Clock",
+    "audio": "/kairo-records/audio/wyatt-callahan/five-oclock-ft-muddy-boots.mp3",
+    "film": "/kairo-records/films/silent-v1/wyatt-callahan.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/wyatt-callahan.mp4"
+  },
+  {
+    "artist": "disco-lemonade",
+    "name": "Disco Lemonade",
+    "album": "mirrorball-in-daylight",
+    "title": "Faster Than the Beat ft. Turbo Heart",
+    "audio": "/kairo-records/audio/disco-lemonade/faster-than-the-beat-ft-turbo-heart.mp3",
+    "film": "/kairo-records/films/silent-v1/disco-lemonade.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/disco-lemonade.mp4"
+  },
+  {
+    "artist": "deacon-vale",
+    "name": "Deacon Vale",
+    "album": "the-corner-reel",
+    "title": "Opening Credits: Summer ft. Malik Cole",
+    "audio": "/kairo-records/audio/deacon-vale/opening-credits-summer-ft-malik-cole.mp3",
+    "film": "/kairo-records/films/silent-v1/deacon-vale.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/deacon-vale.mp4"
+  },
+  {
+    "artist": "reuben-slade",
+    "name": "Reuben Slade",
+    "album": "route-n19",
+    "title": "Out the Depot ft. Deacon Vale",
+    "audio": "/kairo-records/audio/reuben-slade/out-the-depot-ft-deacon-vale.mp3",
+    "film": "/kairo-records/films/silent-v1/reuben-slade.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/reuben-slade.mp4"
+  },
+  {
+    "artist": "mack-vandal",
+    "name": "Mack Vandal",
+    "album": "cap-crooked",
+    "title": "Cap Crooked ft. Malik Cole",
+    "audio": "/kairo-records/audio/mack-vandal/cap-crooked-ft-malik-cole.mp3",
+    "film": "/kairo-records/films/silent-v1/mack-vandal.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/mack-vandal.mp4"
+  },
+  {
+    "artist": "selah-vance",
+    "name": "Selah Vance",
+    "album": "main-character",
+    "title": "Main Character ft. Disco Lemonade",
+    "audio": "/kairo-records/audio/selah-vance/main-character-ft-disco-lemonade.mp3",
+    "film": "/kairo-records/films/silent-v1/selah-vance.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/selah-vance.mp4"
+  },
+  {
+    "artist": "velvet-lemonade",
+    "name": "Velvet Lemonade",
+    "album": "the-velvet-hour",
+    "title": "The Velvet Hour ft. Hourglass",
+    "audio": "/kairo-records/audio/velvet-lemonade/the-velvet-hour-ft-hourglass.mp3",
+    "film": "/kairo-records/films/silent-v1/velvet-lemonade.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/velvet-lemonade.mp4"
+  },
+  {
+    "artist": "hattie-barlow",
+    "name": "Hattie Barlow",
+    "album": "holding-ground",
+    "title": "Holding Ground ft. Muddy Boots",
+    "audio": "/kairo-records/audio/hattie-barlow/holding-ground-ft-muddy-boots.mp3",
+    "film": "/kairo-records/films/silent-v1/hattie-barlow.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/hattie-barlow.mp4"
+  },
+  {
+    "artist": "garrett-sloane",
+    "name": "Garrett Sloane",
+    "album": "hired-gun",
+    "title": "Hired Gun ft. Muddy Boots",
+    "audio": "/kairo-records/audio/garrett-sloane/hired-gun-ft-muddy-boots.mp3",
+    "film": "/kairo-records/films/silent-v1/garrett-sloane.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/garrett-sloane.mp4"
+  },
+  {
+    "artist": "tania-trueno",
+    "name": "Tania Trueno",
+    "album": "sin-permiso",
+    "title": "Sin Permiso ft. Valentina Ríos",
+    "audio": "/kairo-records/audio/tania-trueno/sin-permiso-ft-valentina-rios.mp3",
+    "film": "/kairo-records/films/silent-v1/tania-trueno.mp4",
+    "loopFilm": "/kairo-records/films/silent-v1/tania-trueno.mp4"
+  }
+];
+async function inspectKairoArtist(browser,target,mobile){
+ const kind=mobile?'mobile':'desktop';
+ const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1365,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'});
+ // Observe real audio elements, including the detached house-engine Audio
+ // element. This instrumentation never initiates or alters playback.
+ await page.addInitScript(()=>{
+  const play=HTMLMediaElement.prototype.play;
+  const seen=new Set();
+  window.__cinemaQaAudio=seen;
+  HTMLMediaElement.prototype.play=function(...args){
+   if(this instanceof HTMLAudioElement)seen.add(this);
+   return play.apply(this,args);
+  };
+ });
+ const url='https://kairobot.ai/records/album/'+target.album;
+ const film=new URL(target.film,url).href,audio=new URL(target.audio,url).href;
+ const report={label:'Kairo '+target.name+' '+kind,kairoArtist:target.artist,kind,url,expectedFilm:film,expectedSong:audio,ok:false};
+ const responses=[];
+ page.on('response',r=>{if(r.url()===audio)responses.push({status:r.status(),url:r.url(),type:r.headers()['content-type']});});
+ try{
+  await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
+  const button=page.getByRole('button',{name:'Play '+target.title+' by '+target.name,exact:true});
+  await button.waitFor({state:'visible',timeout:25000});
+  await button.click({timeout:15000});
+  await page.waitForFunction(expected=>{
+   const v=[...document.querySelectorAll('[role="dialog"] video')].find(v=>(v.currentSrc||v.src)===expected);
+   return !!v&&v.readyState>=2&&!v.paused&&v.currentTime>.35&&v.getClientRects().length>0;
+  },film,{timeout:25000});
+  await page.waitForFunction(expected=>[...(window.__cinemaQaAudio||[]),...document.querySelectorAll('audio')].some(a=>(a.currentSrc||a.src)===expected&&!a.paused&&a.currentTime>.1&&a.readyState>=2),audio,{timeout:25000});
+  report.proof=await page.evaluate(async ({film,audio})=>{
+   const v=[...document.querySelectorAll('[role="dialog"] video')].find(v=>(v.currentSrc||v.src)===film);
+   const a=[...(window.__cinemaQaAudio||[]),...document.querySelectorAll('audio')].find(a=>(a.currentSrc||a.src)===audio&&!a.paused&&a.readyState>=2);
+   const initial={videoTime:v.currentTime,songTime:a.currentTime,muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,duration:v.duration};
+   // Test re-lock without ever deliberately making a video audible.
+   v.volume=.5;v.dispatchEvent(new Event('volumechange'));
+   await new Promise(r=>setTimeout(r,800));
+   return {initial,after:{videoTime:v.currentTime,songTime:a.currentTime,muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,songPaused:a.paused}};
+  },{film,audio});
+  report.responses=responses;
+  const {initial,after}=report.proof;
+  if(!initial.muted||!initial.defaultMuted||initial.volume!==0||!after.muted||!after.defaultMuted||after.volume!==0||after.songPaused||after.videoTime<=initial.videoTime||after.songTime<=initial.songTime||!responses.some(r=>r.status>=200&&r.status<300))throw Error('Exact song / full-player / cinema motion / mute check failed '+JSON.stringify(report.proof));
+  if(target.film===target.loopFilm&&Math.abs(initial.duration-20)>.5)throw Error('Unexpected loop duration '+initial.duration);
+  report.ok=true;
+ }catch(e){
+  report.error=String(e.stack||e).slice(0,1200);
+  try{report.failureState=await page.evaluate(()=>({videos:[...document.querySelectorAll('video')].map(v=>({src:v.currentSrc||v.src,time:v.currentTime,readyState:v.readyState,paused:v.paused})),audios:[...(window.__cinemaQaAudio||[])].map(a=>({src:a.currentSrc||a.src,time:a.currentTime,readyState:a.readyState,paused:a.paused})),dialogs:[...document.querySelectorAll('[role="dialog"]')].map(d=>d.getAttribute('aria-label'))}));}catch(_){}
+  try{await page.screenshot({path:dirname+'/kairo-'+target.artist+'-'+kind+'.png'});}catch(_){}
+ }
+ out.push(report);console.log(JSON.stringify(report));await page.close();
+}
+
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
  const faith=await browser.newPage({viewport:{width:1365,height:900}});
@@ -167,6 +468,8 @@ async function inspectDoors(browser,mobile){
  const kairo=await browser.newPage({viewport:{width:1365,height:900}});
  await inspect(kairo,'Kairo','https://kairobot.ai/records/album/heartstrings','button.kr-album-play','kaven-voss');
  await kairo.close();
+ const kairoCases=kairoTargets.flatMap(a=>[false,true].map(m=>[a,m]));
+ for(let i=0;i<kairoCases.length;i+=3)await Promise.all(kairoCases.slice(i,i+3).map(([a,m])=>inspectKairoArtist(browser,a,m)));
  await inspectDoors(browser,false);
  await inspectDoors(browser,true);
  await browser.close();
