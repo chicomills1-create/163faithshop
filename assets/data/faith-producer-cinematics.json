@@ -12,9 +12,9 @@
       "slug": "block-party",
       "name": "Block Party",
       "canonicalPortrait": "https://storage.googleapis.com/faith-films/assets/img/label/producers/block-party.webp",
-      "status": "render-complete-silent-master-QA-pending",
+      "status": "silent-master-ready-sampled-frame-motion-pass",
       "openArtHistoryId": "rK851phzSpRa5bYIoZk6",
-      "approvedSilentMaster": null,
+      "approvedSilentMaster": "/assets/cine/producers/block-party-silent.mp4",
       "openArtResourceId": "SoHa5SZhLT8sUVziRQ6l",
       "source": "https://cdn.openart.ai/openart-ai/production/2027-01/create-video/yc3HEmVGugfM2cdPDGb0/033b4a6da6551bbb615e2bc42db1f20d-9c0f24e4-9080-4ee8-881e-4f37d2f37733_c2pa_1798847734058_22b2c6ed.mp4",
       "reference": "https://cdn.openart.ai/openart-uploads/production/2027-01/create-image/yc3HEmVGugfM2cdPDGb0/faith-block-party_1798847204814_17071d46.webp",
@@ -24,15 +24,36 @@
         "duration": 20.041667,
         "fps": 24,
         "hasAudio": true
+      },
+      "silentMasterCandidate": "/assets/cine/producers/block-party-silent.mp4",
+      "technicalEvidence": {
+        "slug": "block-party",
+        "sourceSha256": "3f437fa451379fcccc8b7ccf4258707c496d138353e8258a86f81d50becff44c",
+        "referenceSha256": "98db21e0bec68baeb066d73bc91ce2b1fd61f27813b29d8af871951843158aea",
+        "silentSha256": "5d34d8c4299611100f6e1d50ac0826552a3b6dd30cdf9c8220799c887bf0efd4",
+        "silentBytes": 1758985,
+        "durationSeconds": 20.041667,
+        "audioStreams": 0,
+        "visualQA": "pending sampled-frame inspection",
+        "runId": 53224995458,
+        "jobId": 164824353394,
+        "referenceMatchesCanonical": true,
+        "fullDecodePassed": true
+      },
+      "visualEvidence": {
+        "observations": "Original identity retained; visible drum-pad performance, torso and hand changes, turns and cues another person.",
+        "sampleCount": 6,
+        "status": "sampled-frame-motion-pass",
+        "limitations": "Sampled decoded frames inspected; not a full real-time performance or live browser certification."
       }
     },
     {
       "slug": "mother-hattie",
       "name": "Mother Hattie",
       "canonicalPortrait": "https://storage.googleapis.com/faith-films/assets/img/label/producers/mother-hattie.webp",
-      "status": "render-complete-silent-master-QA-pending",
+      "status": "silent-master-ready-sampled-frame-motion-pass",
       "openArtHistoryId": "GtA05lR9NfK7KV0tHnKp",
-      "approvedSilentMaster": null,
+      "approvedSilentMaster": "/assets/cine/producers/mother-hattie-silent.mp4",
       "openArtResourceId": "s1NcUx4scMyw90hcwkyu",
       "source": "https://cdn.openart.ai/openart-ai/production/2027-01/create-video/yc3HEmVGugfM2cdPDGb0/a67e40f58067f61da100bae4f3670036-3b211655-7405-48c0-be45-17296aa3ee1d_c2pa_1798847645598_89fa9061.mp4",
       "reference": "https://cdn.openart.ai/openart-uploads/production/2027-01/create-image/yc3HEmVGugfM2cdPDGb0/faith-mother-hattie_1798847214709_54a23f5e.webp",
@@ -42,13 +63,34 @@
         "duration": 20.041667,
         "fps": 24,
         "hasAudio": true
+      },
+      "silentMasterCandidate": "/assets/cine/producers/mother-hattie-silent.mp4",
+      "technicalEvidence": {
+        "slug": "mother-hattie",
+        "sourceSha256": "fa36ec27f260c761e131c5a80709e3a24e69fbd39af13ff5d0bfbf7968f07b02",
+        "referenceSha256": "46aa810815096e714a41a38ba130299b0017731a3e1aff5df074dbcdd57bce03",
+        "silentSha256": "dcfdc11ad6640492a203cc9f3607fc327ea601a7e6d2954e49a6480360157fda",
+        "silentBytes": 2487540,
+        "durationSeconds": 20.041667,
+        "audioStreams": 0,
+        "visualQA": "pending sampled-frame inspection",
+        "runId": 53224995458,
+        "jobId": 164824353394,
+        "referenceMatchesCanonical": true,
+        "fullDecodePassed": true
+      },
+      "visualEvidence": {
+        "observations": "Original identity retained; visible keyboard hand movements, smiles, head turns and expressive hand cueing.",
+        "sampleCount": 6,
+        "status": "sampled-frame-motion-pass",
+        "limitations": "Sampled decoded frames inspected; not a full real-time performance or live browser certification."
       }
     },
     {
       "slug": "rosin-and-ivory",
       "name": "Rosin & Ivory",
       "canonicalPortrait": "https://storage.googleapis.com/faith-films/assets/img/label/producers/rosin-and-ivory.webp",
-      "status": "render-complete-silent-master-QA-pending",
+      "status": "silent-master-ready-performance-review-pending",
       "openArtHistoryId": "yiIHLyAz2ZLSZjpgYuml",
       "approvedSilentMaster": null,
       "openArtResourceId": "T7bL31bQL9eLpqeRQsBN",
@@ -60,15 +102,36 @@
         "duration": 20.041667,
         "fps": 24,
         "hasAudio": true
+      },
+      "silentMasterCandidate": "/assets/cine/producers/rosin-and-ivory-silent.mp4",
+      "technicalEvidence": {
+        "slug": "rosin-and-ivory",
+        "sourceSha256": "456dcb47d60a8c402393268fcf4ea88542f276ebd6a8a35e95c78b10c6153a3f",
+        "referenceSha256": "3e2b9b6a04c1229b45e60d7f9f2e70ddbe20b43ffadcae68695276bfc1506c4e",
+        "silentSha256": "c60560f127aec23f08b883f24b84b44f5b29175ba8220c253eadd48feacccc3d",
+        "silentBytes": 1611692,
+        "durationSeconds": 20.041667,
+        "audioStreams": 0,
+        "visualQA": "pending sampled-frame inspection",
+        "runId": 53224995458,
+        "jobId": 164824353394,
+        "referenceMatchesCanonical": true,
+        "fullDecodePassed": true
+      },
+      "visualEvidence": {
+        "observations": "Original identity retained; visible head direction changes and slight upper-body motion. Sampled frames do not establish active playing or visible hands; denser frame review pending.",
+        "sampleCount": 6,
+        "status": "performance-review-pending",
+        "limitations": "Sampled decoded frames inspected; not a full real-time performance or live browser certification."
       }
     },
     {
       "slug": "dj-xavi-vertigo",
       "name": "DJ Xavi Vértigo",
       "canonicalPortrait": "https://storage.googleapis.com/faith-films/assets/img/label/producers/dj-xavi-vertigo.webp",
-      "status": "render-complete-silent-master-QA-pending",
+      "status": "silent-master-ready-sampled-frame-motion-pass",
       "openArtHistoryId": "HlcTxqEhrixDq9KHv6px",
-      "approvedSilentMaster": null,
+      "approvedSilentMaster": "/assets/cine/producers/dj-xavi-vertigo-silent.mp4",
       "openArtResourceId": "XBX41o2RLpHTwgUp8r43",
       "source": "https://cdn.openart.ai/openart-ai/production/2027-01/create-video/yc3HEmVGugfM2cdPDGb0/3203bd97f17b6d79c168131e0e4cb335-6e0c6b93-a015-4993-afac-eb5845590e2d_c2pa_1798847667888_599e1673.mp4",
       "reference": "https://cdn.openart.ai/openart-uploads/production/2027-01/create-image/yc3HEmVGugfM2cdPDGb0/faith-dj-xavi-vertigo_1798847234676_a46c1e8e.webp",
@@ -78,6 +141,27 @@
         "duration": 20.041667,
         "fps": 24,
         "hasAudio": true
+      },
+      "silentMasterCandidate": "/assets/cine/producers/dj-xavi-vertigo-silent.mp4",
+      "technicalEvidence": {
+        "slug": "dj-xavi-vertigo",
+        "sourceSha256": "3da4e7d508735a8c9f166b62eb4650858febf5761b21475cbf4ac6b8461bd12f",
+        "referenceSha256": "3545dca63eb006e5769f85054bae9e73e22d80b9837c4e41cdf1908346fba181",
+        "silentSha256": "54c3a81b8bba13ee82c76cf603c6c6b582bdfed4eac03c037797c9f56327ffb4",
+        "silentBytes": 2193118,
+        "durationSeconds": 20.041667,
+        "audioStreams": 0,
+        "visualQA": "pending sampled-frame inspection",
+        "runId": 53224995458,
+        "jobId": 164824353394,
+        "referenceMatchesCanonical": true,
+        "fullDecodePassed": true
+      },
+      "visualEvidence": {
+        "observations": "Original identity retained; clear console/deck manipulation and body/hand gestures, then raised cue hand.",
+        "sampleCount": 6,
+        "status": "sampled-frame-motion-pass",
+        "limitations": "Sampled decoded frames inspected; not a full real-time performance or live browser certification."
       }
     }
   ]
