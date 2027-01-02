@@ -19840,6 +19840,173 @@ const RELEASES = [
  src: 'https://storage.googleapis.com/faith-films/assets/audio/i-will-not-fail-thee-163FR-403.mp3',
  note: 'The closer \u2014 faithfulness grounded in the promise, not the man: I will not fail thee, nor forsake thee (Joshua 1:5).',
 },
+
+
+/* — Track 1 · BANKED 163FR-238 — */
+{
+ catalog: '163FR-238',
+ title: 'Shine as the Stars',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 1',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t01-shine-as-the-stars-163FR-238.mp3',
+ note: 'Her debut — they that be wise shall shine as the brightness of the firmament (Daniel 12:3): a glass soprano over the drop, turning many to righteousness, like the stars for ever and ever.',
+},
+/* — Track 2 · BANKED 163FR-5040 · ft. Vesper Gold — */
+{
+ catalog: '163FR-5040',
+ title: 'Light of the World ft. Vesper Gold',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 2',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t02-light-of-the-world-163FR-5040.mp3',
+ note: 'Ye are the light of the world (Matthew 5:14) — a city that is set on an hill cannot be hid; Vesper Gold, who knows the night shift, sings the guest verse.',
+},
+/* — Track 3 · BANKED 163FR-5041 · ft. Aurora Gold — */
+{
+ catalog: '163FR-5041',
+ title: 'Shine as Lights ft. Aurora Gold',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 3',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t03-shine-as-lights-163FR-5041.mp3',
+ note: 'Blameless in the midst of a crooked generation — ye shine as lights in the world (Philippians 2:15); Aurora Gold, her sister of the day shift, answers on the guest verse.',
+},
+/* — Track 4 · BANKED 163FR-5042 · ft. The Glass Cathedral — */
+{
+ catalog: '163FR-5042',
+ title: 'He Made the Stars Also ft. The Glass Cathedral',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 4',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t04-he-made-the-stars-also-163FR-5042.mp3',
+ note: 'Five words for a billion fires — he made the stars also (Genesis 1:16), set down like an afterthought; The Glass Cathedral sing the guest passage in layered electronic choir.',
+},
+/* — Track 5 · BANKED 163FR-5043 · ft. Of The Heavens — */
+{
+ catalog: '163FR-5043',
+ title: 'The Morning Stars Sang ft. Of The Heavens',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 5',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t05-the-morning-stars-sang-163FR-5043.mp3',
+ note: 'The first concert — when the morning stars sang together, and all the sons of God shouted for joy (Job 38:7); Of The Heavens, two sisters in close harmony, sing the guest passage.',
+},
+/* — Track 6 · BANKED 163FR-5044 · ft. Freya Nilsen — */
+{
+ catalog: '163FR-5044',
+ title: 'He Telleth the Number ft. Freya Nilsen',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 6',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t06-he-telleth-the-number-163FR-5044.mp3',
+ note: 'He telleth the number of the stars; he calleth them all by their names (Psalm 147:4) — nobody in the census of heaven is anonymous; Freya Nilsen sings the guest verse from the northern winter.',
+},
+/* — Track 7 · BANKED 163FR-5045 · ft. Diego Salcedo — */
+{
+ catalog: '163FR-5045',
+ title: 'A Star out of Jacob ft. Diego Salcedo',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 7',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t07-a-star-out-of-jacob-163FR-5045.mp3',
+ note: 'The prophecy seen from afar — there shall come a Star out of Jacob (Numbers 24:17), and Bethlehem is its fulfillment; Diego Salcedo sings the guest verse.',
+},
+/* — Track 8 · BANKED 163FR-5046 · ft. Caspian Holt — */
+{
+ catalog: '163FR-5046',
+ title: 'Seen His Star ft. Caspian Holt',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 8',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t08-seen-his-star-163FR-5046.mp3',
+ note: 'The seekers\u2019 testimony — we have seen his star in the east, and are come to worship him (Matthew 2:2); Caspian Holt sings the guest verse.',
+},
+/* — Track 9 · BANKED 163FR-5047 · ft. Nova Reign — */
+{
+ catalog: '163FR-5047',
+ title: 'The Day Star Arise ft. Nova Reign',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 9',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t09-the-day-star-arise-163FR-5047.mp3',
+ note: 'The inside sunrise — until the day dawn, and the day star arise in your hearts (2 Peter 1:19); Nova Reign sings the guest verse on the album\u2019s most intimate record.',
+},
+/* — Track 10 · BANKED 163FR-5048 · ft. Leo & Mia Andersen — */
+{
+ catalog: '163FR-5048',
+ title: 'The Heavens Declare ft. Leo & Mia Andersen',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 10',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t10-the-heavens-declare-163FR-5048.mp3',
+ note: 'The nightly sermon — the heavens declare the glory of God, and the firmament sheweth his handiwork (Psalm 19:1); Leo & Mia Andersen sing the guest verse together.',
+},
+/* — Track 11 · BANKED 163FR-5049 · ft. The Seventh Bell — */
+{
+ catalog: '163FR-5049',
+ title: 'Seven Stars and Orion ft. The Seventh Bell',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 11',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t11-seven-stars-and-orion-163FR-5049.mp3',
+ note: 'Seek him that maketh the seven stars and Orion (Amos 5:8) — the LORD is his name; The Seventh Bell ring the guest passage as an electronic choir.',
+},
+/* — Track 12 · BANKED 163FR-5050 · ft. Emil Verhoeven — */
+{
+ catalog: '163FR-5050',
+ title: 'Bringeth Out Their Host ft. Emil Verhoeven',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 12',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t12-bringeth-out-their-host-163FR-5050.mp3',
+ note: 'The nightly roll call — he bringeth out their host by number (Isaiah 40:26): by the greatness of his might, not one faileth; Emil Verhoeven sings the guest verse.',
+},
+/* — Track 13 · BANKED 163FR-5051 · ft. Anouk De Vries — */
+{
+ catalog: '163FR-5051',
+ title: 'Shine Forth as the Sun ft. Anouk De Vries',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 13',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t13-shine-forth-as-the-sun-163FR-5051.mp3',
+ note: 'The coming morning — then shall the righteous shine forth as the sun in the kingdom of their Father (Matthew 13:43); Anouk De Vries sings the guest verse.',
+},
+/* — Track 14 · BANKED 163FR-5052 · ft. The Static Bloom — */
+{
+ catalog: '163FR-5052',
+ title: 'Moon and Stars to Rule ft. The Static Bloom',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 14',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t14-moon-and-stars-to-rule-163FR-5052.mp3',
+ note: 'The night shift\u2019s charter — the moon and stars to rule by night: for his mercy endureth for ever (Psalm 136:9); The Static Bloom sing the guest passage.',
+},
+/* — Track 15 · BANKED 163FR-5053 · ft. Luka Petrov — */
+{
+ catalog: '163FR-5053',
+ title: 'In Thy Light ft. Luka Petrov',
+ artistName: 'Sora Kim',
+ kind: 'Album · "Shine as the Stars" · Track 15',
+ art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+ state: 'playable',
+ src: 'https://storage.googleapis.com/faith-films/assets/audio/sora-t15-in-thy-light-163FR-5053.mp3',
+ note: 'The closer, at the Fountain — in thy light shall we see light (Psalm 36:9): every star a borrower, every fire second-hand; Luka Petrov sings the guest verse.',
+},
 ];
 
 /* ================= ALBUM PAGES =================
@@ -25307,6 +25474,35 @@ const ALBUMS = [
       { name: 'Gideon Vale', tracks: 'All 10 tracks', page: 'gideon-vale', art: 'https://storage.googleapis.com/faith-films/assets/img/label/gideon-vale.webp' },
     ],
   },
+  {
+    slug: 'shine-as-the-stars',
+    kindPrefix: 'Album · "Shine as the Stars" · Track ',
+    groupVersions: false,
+    eyebrow: '16:3 FAITH RECORDS',
+    name: 'Shine as the Stars',
+    title: 'Shine as the Stars — Sora Kim',
+    docTitle: 'Shine as the Stars — Sora Kim — The Label — 163 Faith',
+    cover: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp',
+    meta: '15 tracks · 36:51 · ℗ 2026 16:3 Faith Records',
+    hubLine: 'Sora Kim\u2019s debut album — 15 tracks · 36:51',
+    hubAction: 'Open the album ↗',
+    aboutNo: 'The Album',
+    playLabel: 'Play the album',
+    tracksBlurb: 'All fifteen, in album order — one tap on a row and the album plays through from that song.',
+    durations: ['2:26', '2:35', '2:31', '2:31', '2:44', '2:36', '1:52', '2:27', '2:32', '1:58', '2:33', '2:32', '2:35', '2:33', '2:26'],
+    altDurations: [],
+    about: [
+        'Shine as the Stars is Sora Kim\u2019s debut album — fifteen tracks walking the night sky of Scripture in one arc: from the first stars of Genesis, made almost as an afterthought, through stars named and numbered, counted and called by name, to the Star out of Jacob, the day star arising in the heart, and the righteous shining forth as the sun. It opens on Daniel\u2019s promise — they that be wise shall shine as the brightness of the firmament — and it lands where the light comes from: the fountain of life, in whose light we see light.',
+        'The sound is future-bass worship at festival scale over Rosin & Ivory production: future-bass chord surges, supersaw stacks, deep sub bass and bright melodic drops, with her glass soprano — ethereal, clear, unforced — riding above the hardest track, and short Korean answer lines answering inside the hooks. The intensity is in the lift and the weight of the drop, never in a shouted voice: the doctrine is full-strength — creation named, prophecy named, the roll call of heaven named — and the scale is in the production, never in a softened message.',
+        'Fourteen tracks carry a guest, each exactly once, featured in its title — the title track stands alone, and then the guest run opens with her sisters of the house: Vesper Gold on \u201CLight of the World\u201D and Aurora Gold on \u201CShine as Lights.\u201D Then The Glass Cathedral, Of The Heavens on \u201CThe Morning Stars Sang,\u201D Freya Nilsen, Diego Salcedo, Caspian Holt, Nova Reign, Leo & Mia Andersen, The Seventh Bell, Emil Verhoeven, Anouk De Vries and The Static Bloom, and Luka Petrov, who closes the record beside her at the Fountain on \u201CIn Thy Light.\u201D Track 9, \u201CThe Day Star Arise,\u201D is the album\u2019s most intimate record — the dawn on the inside, sung close.',
+        'The record is finished — all fifteen songs stand here in album order, every one of them playable, from the brightness of the firmament to the fountain of light. The night sky belongs to praise, and now it plays.',
+        '\u201CCommit thy works unto the LORD, and thy thoughts shall be established.\u201D — Proverbs 16:3 (KJV). That is the verse this house is named for, and it is the ground this album stands on.',
+    ],
+    credits: 'All songs — Sora Kim, 16:3 Faith Records · Produced by Rosin & Ivory. Guest appearances — Vesper Gold, Aurora Gold, The Glass Cathedral, Of The Heavens, Freya Nilsen, Diego Salcedo, Caspian Holt, Nova Reign, Leo & Mia Andersen, The Seventh Bell, Emil Verhoeven, Anouk De Vries, The Static Bloom and Luka Petrov — fourteen guests, each exactly once, on every track after the first, featured in its title. Scripture quotations are from the King James Version (public domain). No third-party samples.',
+    artists: [
+      { name: 'Sora Kim', tracks: 'All 15 tracks', page: 'sora-kim', art: 'https://storage.googleapis.com/faith-films/assets/img/label/shine-as-the-stars-cover.webp' },
+    ],
+  },
 ];
 
 /* An album's rows, derived from RELEASES by kind prefix (see the
@@ -27479,6 +27675,7 @@ const ALBUM_PRINCIPALS = {
   'malachi-amara-debut-album-remix': ['malachi', 'amara-grace'],
   'vespers': ['vesper-gold'],
   'lauds': ['aurora-gold'],
+  'shine-as-the-stars': ['sora-kim'],
 };
 
 /* The artist's own albums — order is a RULE, not array accident
