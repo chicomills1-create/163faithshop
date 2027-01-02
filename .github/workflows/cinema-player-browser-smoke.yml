@@ -2,7 +2,7 @@ name: Live Faith and Kairo artist music-player cinematic acceptance
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, qa/faith-silent-master-browser-jan2]
     paths:
       - scripts/cinema-player-browser-smoke.cjs
       - .github/workflows/cinema-player-browser-smoke.yml
@@ -11,7 +11,7 @@ permissions:
 jobs:
   test-real-album-player-audio-and-cinema:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,7 +22,7 @@ jobs:
           mkdir -p /tmp/cinematic-browser
           npm install --prefix /tmp/cinematic-browser --no-save --no-package-lock playwright@1.57.0
           /tmp/cinematic-browser/node_modules/.bin/playwright install --with-deps chromium
-      - name: Test the public Kaven and Gideon album players
+      - name: Test public artist players and homepage/Hubs cinematics
         run: NODE_PATH=/tmp/cinematic-browser/node_modules node scripts/cinema-player-browser-smoke.cjs
       - name: Preserve player audiovisual/browser evidence
         if: always()
