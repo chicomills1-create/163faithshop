@@ -32632,7 +32632,8 @@ function livingStart(c) {
   c.state = 'starting';
   c.plays = 0; c.lastTime = 0; c.held = false;
   L.active.add(c);
-  c.el.insertBefore(v, img ? img.nextSibling : null);
+  const art = img?.parentElement || c.el;
+  art.insertBefore(v, img ? img.nextSibling : null);
   /* A film that cannot produce a first frame inside 10 s of
      un-held time is a genuine startup timeout (failure table) —
      the portrait was never covered. While the house player or a
