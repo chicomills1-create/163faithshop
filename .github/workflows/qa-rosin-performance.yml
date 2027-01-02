@@ -1,0 +1,30 @@
+name: Rosin and Ivory producer performance review
+on:
+  push:
+    branches: [feat/faith-producer-film-runtime-20270101]
+    paths: ['.github/workflows/qa-rosin-performance.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Review dense sampled frames of exact silent master
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 - <<'PY'
+          import pathlib,subprocess,hashlib,base64
+          p=pathlib.Path('assets/cine/producers/rosin-and-ivory-silent.mp4')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='c60560f127aec23f08b883f24b84b44f5b29175ba8220c253eadd48feacccc3d'
+          for start in (0,5,10,15):
+              args=[]
+              for sec in range(start,start+5):
+                  f='/tmp/rosin-'+str(sec)+'.jpg'
+                  subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(sec+.5),'-i',str(p),'-frames:v','1','-vf','scale=320:320','-q:v','4',f],check=True)
+                  args.extend(['-i',f])
+              sheet='/tmp/rosin-'+str(start)+'-sheet.jpg'
+              subprocess.run(['ffmpeg','-nostdin','-v','error','-y',*args,'-filter_complex','hstack=inputs=5','-frames:v','1','-q:v','5',sheet],check=True)
+              print('DENSE '+str(start)+' '+base64.b64encode(pathlib.Path(sheet).read_bytes()).decode(),flush=True)
+          PY

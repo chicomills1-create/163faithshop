@@ -1,0 +1,88 @@
+name: Faith producer silent masters QA
+on:
+  push:
+    branches: [feat/faith-producer-film-runtime-20270101]
+    paths: ['.github/workflows/faith-producer-silent-masters-qa.yml']
+permissions:
+  contents: write
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure video tools available
+        run: command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Download exact render and reference, validate and encode silent candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/cine/producers /tmp/producer-qa
+          python3 - <<'PY'
+          import json, pathlib, subprocess, hashlib, base64
+          out=pathlib.Path('assets/cine/producers')
+          tmp=pathlib.Path('/tmp/producer-qa')
+          manifest=json.load(open('assets/data/faith-producer-cinematics.json'))
+          receipts=[]
+          def run(*args):
+              subprocess.run(args,check=True)
+          def digest(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          def fetch(url,p):
+              if not url.startswith(('https://cdn.openart.ai/','https://storage.googleapis.com/faith-films/')):
+                  raise ValueError('unexpected source origin')
+              run('curl','--fail','--silent','--show-error','--location','--proto','=https','--max-time','120','--retry','2','-o',str(p),url)
+          for p in manifest['producers']:
+              slug=p['slug']
+              assert slug in ('block-party','mother-hattie','rosin-and-ivory','dj-xavi-vertigo')
+              canonical=tmp/(slug+'-canonical.webp')
+              reference=tmp/(slug+'-reference.webp')
+              source=tmp/(slug+'-source.mp4')
+              target=out/(slug+'-silent.mp4')
+              fetch(p['canonicalPortrait'],canonical)
+              fetch(p['reference'],reference)
+              assert digest(canonical)==digest(reference), 'canonical reference mismatch: '+slug
+              fetch(p['source'],source)
+              run('ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-i',str(source),'-map','0:v:0','-an','-sn','-dn','-vf','scale=720:720:force_original_aspect_ratio=decrease:force_divisible_by=2','-c:v','libx264','-preset','medium','-crf','23','-pix_fmt','yuv420p','-movflags','+faststart',str(target))
+              info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(target)]))
+              assert len(info['streams'])==1 and info['streams'][0]['codec_type']=='video' and info['streams'][0]['codec_name']=='h264'
+              duration=float(info['format']['duration'])
+              assert 19.8<duration<20.3
+              run('ffmpeg','-nostdin','-v','error','-xerror','-i',str(target),'-f','null','-')
+              frames=[]
+              for i,sec in enumerate((0,4,8,12,16,19)):
+                  frame=tmp/(slug+f'-{i}.jpg')
+                  run('ffmpeg','-nostdin','-v','error','-y','-ss',str(sec),'-i',str(target),'-frames:v','1','-vf','scale=240:240','-q:v','5',str(frame))
+                  frames.append(frame)
+              # Include original portrait beside samples in a single contact sheet.
+              original=tmp/(slug+'-original.jpg')
+              run('ffmpeg','-nostdin','-v','error','-y','-i',str(canonical),'-frames:v','1','-vf','scale=240:240',str(original))
+              sheet=tmp/(slug+'-sheet.jpg')
+              inputs=[]
+              for frame in [original,*frames]:
+                  inputs.extend(['-i',str(frame)])
+              run('ffmpeg','-nostdin','-v','error','-y',*inputs,'-filter_complex','hstack=inputs=7','-frames:v','1','-q:v','6',str(sheet))
+              print('SHEET '+slug+' '+base64.b64encode(sheet.read_bytes()).decode(),flush=True)
+              receipt={'slug':slug,'sourceSha256':digest(source),'referenceSha256':digest(reference),'silentSha256':digest(target),'silentBytes':target.stat().st_size,'durationSeconds':duration,'audioStreams':0,'visualQA':'pending sampled-frame inspection'}
+              receipts.append(receipt)
+              print('RECEIPT '+json.dumps(receipt),flush=True)
+          pathlib.Path('/tmp/producer-qa/receipts.json').write_text(json.dumps(receipts,indent=2)+'\n')
+          PY
+      - name: Upload contact sheets and receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: faith-producer-silent-qa
+          path: |
+            /tmp/producer-qa/*-sheet.jpg
+            /tmp/producer-qa/receipts.json
+            assets/cine/producers/*-silent.mp4
+      - name: Stage silent candidates on isolated feature branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/feat/faith-producer-film-runtime-20270101"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/cine/producers/block-party-silent.mp4 assets/cine/producers/mother-hattie-silent.mp4 assets/cine/producers/rosin-and-ivory-silent.mp4 assets/cine/producers/dj-xavi-vertigo-silent.mp4
+          git commit -m 'Stage four decoded zero-audio producer masters for visual QA'
+          git push origin HEAD:refs/heads/feat/faith-producer-film-runtime-20270101
