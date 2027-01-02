@@ -71,16 +71,41 @@ jobs:
                   for t in data.get('tracks',[]):
                       add(t.get('src'),{'origin':'served playable pool','pool':f.stem,'title':t.get('t'),'billing':t.get('a'),'catalog':t.get('catalog'),'edition':t.get('edition')})
               except Exception as e: pool_errors.append({'path':f.as_posix(),'error':str(e)[:250]})
-          urls=sorted({r['src'] for r in rows})
+          # Discover alternate schemas in checked-in public JSON; retain exact
+          # coordinates instead of inferring artist or take from a filename.
+          schema_counts=collections.Counter(); album_errors=[]; extra_refs=[]
+          def walk(node, location, ancestry):
+              if isinstance(node,dict):
+                  schema_counts[','.join(sorted(node.keys()))]+=1
+                  meta={k:v for k,v in node.items() if k in ('id','songId','trackId','artist','artistSlug','title','t','a','album','catalog','edition','take','billing','state') and isinstance(v,(str,int,bool))}
+                  for k,v in node.items():
+                      if first_party(v):
+                          extra_refs.append({'json_path':location+[k],'metadata_chain':ancestry+[meta],'src':v})
+                      elif isinstance(v,(dict,list)):
+                          walk(v,location+[k],ancestry+[meta])
+              elif isinstance(node,list):
+                  for i,v in enumerate(node):
+                      if isinstance(v,(dict,list)): walk(v,location+[i],ancestry)
+                      elif first_party(v): extra_refs.append({'json_path':location+[i],'metadata_chain':ancestry,'src':v})
+          # Use the exact known filenames; no directory enumeration on the host.
+          for f in files+sorted(pathlib.Path('assets/data/albums').rglob('*.json')):
+              try: walk(read_json(f.as_posix()),[f.as_posix()],[])
+              except Exception as e: album_errors.append({'path':f.as_posix(),'error':str(e)[:250]})
+          explicit_urls={r['src'] for r in rows}
+          candidate_urls={r['src'] for r in extra_refs}
+          # Discovery-only candidates are not published or declared assigned.
+          if len(explicit_urls|candidate_urls)>3000: raise RuntimeError('bounded probe limit exceeded')
+          urls=sorted(explicit_urls|candidate_urls)
           if not urls: raise RuntimeError('no public first-party candidates')
           with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex: results=list(ex.map(probe,urls))
           by={x['url']:x['pass'] for x in results}
           artists=served.get('artists',[])
           film_counts=collections.Counter(a['cine'] for a in artists if a.get('cine'))
           report={'source_artist_count':len(source.get('artists',[])),'served_artist_count':len(artists),'served_registry_matches_checkout':served==source,'source_pool_file_count':len(files),'pool_errors':pool_errors,'rows':rows,'rejected_nonfirstparty':rejected,'unique_candidates':len(urls),'range_signature_pass':sum(by.values()),'range_results':results,'direct_release_artist_delivery_count':len({r['artist'] for r in rows if r['origin']=='served artist release' and by[r['src']]}),'film_registered':sum(film_counts.values()),'unique_film_paths':len(film_counts),'missing_film_slugs':[a['slug'] for a in artists if not a.get('cine')],'shared_film_paths':{k:v for k,v in film_counts.items() if v>1},'scope':'Bounded first-party byte-range delivery only; not full album census, decoding, mastering, take identity, browser playback, artistic acceptance or publication.'}
+          report.update({'schema_counts':dict(schema_counts),'additional_reference_count':len(extra_refs),'additional_unique_paths':len(candidate_urls-explicit_urls),'additional_delivery_pass':sum(by[u] for u in candidate_urls-explicit_urls),'alternate_json_errors':album_errors,'discovered_refs':extra_refs})
           pathlib.Path('faith-delivery-census.json').write_text(json.dumps(report,indent=2))
-          print(json.dumps({k:v for k,v in report.items() if k not in ('rows','range_results','rejected_nonfirstparty','missing_film_slugs')},indent=2))
-          if pool_errors or not all(by.values()): raise SystemExit(1)
+          print(json.dumps({k:v for k,v in report.items() if k not in ('rows','range_results','rejected_nonfirstparty','missing_film_slugs','discovered_refs','schema_counts')},indent=2))
+          if pool_errors or album_errors or not all(by.values()): raise SystemExit(1)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
