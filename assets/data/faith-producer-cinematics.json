@@ -90,9 +90,9 @@
       "slug": "rosin-and-ivory",
       "name": "Rosin & Ivory",
       "canonicalPortrait": "https://storage.googleapis.com/faith-films/assets/img/label/producers/rosin-and-ivory.webp",
-      "status": "silent-master-ready-performance-review-pending",
+      "status": "silent-master-ready-sampled-frame-motion-pass",
       "openArtHistoryId": "yiIHLyAz2ZLSZjpgYuml",
-      "approvedSilentMaster": null,
+      "approvedSilentMaster": "/assets/cine/producers/rosin-and-ivory-silent.mp4",
       "openArtResourceId": "T7bL31bQL9eLpqeRQsBN",
       "source": "https://cdn.openart.ai/openart-ai/production/2027-01/create-video/yc3HEmVGugfM2cdPDGb0/ca2a2fff8aee82a492ae1ef6a4590612-983bdfd8-ce6c-4ce4-80b5-a9ee9a69b6db_c2pa_1798847625022_8b47e74f.mp4",
       "reference": "https://cdn.openart.ai/openart-uploads/production/2027-01/create-image/yc3HEmVGugfM2cdPDGb0/faith-rosin-and-ivory_1798847225569_7d7cf317.webp",
@@ -119,10 +119,12 @@
         "fullDecodePassed": true
       },
       "visualEvidence": {
-        "observations": "Original identity retained; visible head direction changes and slight upper-body motion. Sampled frames do not establish active playing or visible hands; denser frame review pending.",
-        "sampleCount": 6,
-        "status": "performance-review-pending",
-        "limitations": "Sampled decoded frames inspected; not a full real-time performance or live browser certification."
+        "status": "sampled-frame-motion-pass",
+        "observations": "Dense sample shows right arm extending toward piano at 1.5–2.5s, then conspicuous raised-hand conductor cue at 8.5–10.5s, hand lowering, independent head and expression changes. Original identity retained; keys/fingering largely outside crop, and motion is gentler than other producers.",
+        "sampleCount": 26,
+        "denseReviewRunId": 53225237323,
+        "denseReviewJobId": 164825178425,
+        "limitations": "Sampled frames only; no continuous real-time or public browser certification."
       }
     },
     {
