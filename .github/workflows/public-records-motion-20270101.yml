@@ -1,0 +1,82 @@
+name: Public Records continuous-motion acceptance (QA only)
+on:
+  push:
+    branches: [qa/live-records-motion-20270101-2043]
+    paths: ['.github/workflows/public-records-motion-20270101.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        label: [faith, kairo]
+        view: [desktop, mobile]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LABEL: ${{ matrix.label }}
+      VIEW: ${{ matrix.view }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install real Chromium
+        run: |
+          mkdir -p /tmp/motion-qa
+          npm install --prefix /tmp/motion-qa --no-save --no-package-lock playwright@1.57.0
+          /tmp/motion-qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Audit served home, rotating hero, album-eligible card motion
+        run: |
+          cat > /tmp/motion-qa/audit.cjs <<'EOF'
+          const {chromium}=require('playwright');
+          const fs=require('fs');
+          const label=process.env.LABEL, mobile=process.env.VIEW==='mobile';
+          const faith=label==='faith';
+          const origin=faith?'https://www.163faith.com':'https://kairobot.ai';
+          const expected=faith?JSON.parse(fs.readFileSync('assets/data/faith-gold-frame-cinematics.json','utf8')).artists.map(a=>a.slug):JSON.parse(fs.readFileSync('qa/kairo-27-player-browser-inputs.json','utf8')).artists.map(a=>a.artistSlug);
+          const report={label,mobile,at:new Date().toISOString(),expected,home:[],hero:[],cards:[],genre:[],producers:[],errors:[]};
+          const out='motion-evidence';fs.mkdirSync(out,{recursive:true});
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const snap=async loc=>loc.evaluateAll(els=>els.map(v=>{const r=v.getBoundingClientRect(),q=v.getVideoPlaybackQuality?.(),css=getComputedStyle(v);return {src:v.currentSrc||v.src,t:v.currentTime,frames:q?.totalVideoFrames??null,paused:v.paused,muted:v.muted,defaultMuted:v.defaultMuted,volume:v.volume,ready:v.readyState,opacity:Number(css.opacity),visible:r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&r.left<innerWidth&&r.right>0&&css.visibility!=='hidden',error:v.error?.code??null}}));
+          function advancing(a,b){return b.some(y=>a.some(x=>x.src===y.src&&x.visible&&y.visible&&!y.paused&&y.muted&&y.defaultMuted&&y.volume===0&&y.ready>=2&&y.opacity>.1&&((y.t-x.t>.15)||(x.frames!==null&&y.frames>x.frames&&y.t!==x.t))))}
+          async function testVideo(page,container,selector,extra={}){const row={...extra,ok:false};try{await container.scrollIntoViewIfNeeded({timeout:12000});await container.evaluate(e=>(e.querySelector('.rec-face-art,.rec-prod2-face,.kr-producer-cinema')||e).scrollIntoView({block:'center',inline:'center',behavior:'instant'}));const loc=container.locator(selector);let a=[];for(let i=0;i<48;i++){const b=await snap(loc);if(advancing(a,b)&&(!extra.src||b.some(v=>new URL(v.src).pathname===extra.src&&advancing(a,[v])))){row.ok=true;row.before=a;row.after=b;return row}a=b;await sleep(1000)}row.after=a;row.geometry=await container.evaluate(e=>{const f=e.querySelector('.rec-face-art,.rec-prod2-face,.kr-producer-cinema')||e;const r=f.getBoundingClientRect();return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},viewport:[innerWidth,innerHeight],dataset:{...e.dataset},bodyClass:document.body.className}});row.error='No advancing, visible, hard-muted video';}catch(e){row.error=String(e).slice(0,350)}return row}
+          async function main(){const browser=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const ctx=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:820},isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'});const page=await ctx.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>{if(report.errors.length<100)report.errors.push(String(e).slice(0,350))});
+          try{
+           await page.goto(origin+'/',{waitUntil:'domcontentloaded',timeout:45000});
+           const doors=faith?[['#/records','/assets/cine/silent-v1/faith-records-home.mp4'],['#/ministry','/assets/cine/silent-v1/faith-ministry-home.mp4']]:[['/music','/hub-art/music/kairo-music-hero-photoreal-v2.mp4'],['/hubs','/kairo-records/films/silent-v1/home-search.mp4']];
+           for(const [href,src] of doors){let loc=page.locator(faith?'.heritage-door': '[data-hero-card]').filter({has:page.locator('a[href="'+href+'"]')});if(!faith)loc=page.locator('[data-hero-card][href="'+href+'"]');const r=await testVideo(page,loc.first(),'video',{href,src});if(r.ok&&!r.after.some(v=>v.src===origin+src))r.ok=false;report.home.push(r)}
+           await page.goto(origin+(faith?'/#/records':'/records'),{waitUntil:'domcontentloaded',timeout:45000});
+           const wall=page.locator(faith?'.rec-army-wall':'.kr-huge-wall').first();await wall.waitFor({state:'attached',timeout:45000});await page.evaluate(()=>window.scrollTo(0,0));
+           const hero=wall.locator('video');let before=[];const observed=new Set();let after20=false,maxConcurrent=0;
+           for(let i=0;i<37;i++){const now=await snap(hero);const advancingRows=now.filter(v=>advancing(before,[v]));for(const v of advancingRows)observed.add(v.src);maxConcurrent=Math.max(maxConcurrent,advancingRows.length);if(i>=22&&advancingRows.length)after20=true;report.hero.push({second:i,advancing:advancingRows.map(v=>v.src),active:now});before=now;await sleep(1000)}
+           report.heroSummary={distinct:observed.size,maxConcurrent,after20,ok:observed.size>=2&&after20};
+           const selector=faith?'[data-living-scope="hub"] [data-living-cine]':'video[data-kr-living-slug^="music-shelf:"]';
+           await page.locator(selector).first().waitFor({state:'attached',timeout:45000});
+           for(const slug of expected){const target=faith?page.locator(selector+'[data-living-cine$="/'+slug+'.mp4"]').first():page.locator('video[data-kr-living-slug="music-shelf:'+slug+'"]').first().locator('..');const row=await testVideo(page,target,faith?'video.rec-living-film':'video.kr-acard-governed',{slug});report.cards.push(row);console.log('CARD',slug,row.ok,row.error||'');}
+           const producers=faith?['block-party','mother-hattie','rosin-and-ivory','dj-xavi-vertigo']:['block-party','velvet-fader','melody-merchant','sol-dorado','dj-xavi-vertigo','copper-still'];
+           for(const [i,slug] of producers.entries()){
+             const target=faith?page.locator('.rec-prods2 .rec-prod2[data-producer="'+slug+'"]').locator('.rec-prod2-face'):page.locator('.kr-producer-shelf .kr-producer-tile').nth(i);
+             const src=(faith?'/assets/cine/producers/':'/kairo-records/producers/cine/')+slug+'-silent.mp4';
+             const row=await testVideo(page,target,'video',{slug,src});report.producers.push(row);console.log('PRODUCER',slug,row.ok,row.error||'',JSON.stringify(row.after||[]));
+           }
+           if(!faith){
+           const genreCards=await page.locator('.kr-gcards .kr-gcard[role="link"]').count();const seen=new Set();
+           for(let i=0;i<genreCards;i++){try{const door=page.locator('.kr-gcards .kr-gcard[role="link"]').nth(i);await door.click({timeout:12000});await page.locator('.kr-gview').waitFor({state:'visible'});const slugs=await page.locator('.kr-gview video[data-kr-living-slug]').evaluateAll(es=>es.map(e=>e.dataset.krLivingSlug));for(const slug of slugs){if(!expected.includes(slug)||seen.has(slug))continue;seen.add(slug);const target=page.locator('.kr-gview video[data-kr-living-slug="'+slug+'"]').first().locator('..');const row=await testVideo(page,target,'video.kr-artist-film',{slug});report.genre.push(row);console.log('GENRE',slug,row.ok,row.error||'')}await page.locator('.kr-gview-back').click({timeout:12000});await page.locator('.kr-gcards').first().waitFor({state:'visible'});}catch(e){report.errors.push('genre '+i+': '+String(e).slice(0,300));break}}
+           report.genreMissing=expected.filter(s=>!seen.has(s));
+           }
+          }catch(e){report.fatal=String(e);try{await page.screenshot({path:out+'/failure.png'})}catch{}}
+          finally{fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));console.log('SUMMARY',JSON.stringify({label,mobile,home:report.home.map(x=>[x.href,x.ok,x.error]),hero:report.heroSummary,cards:report.cards.map(x=>[x.slug,x.ok,x.error]),genre:report.genre.map(x=>[x.slug,x.ok,x.error]),producers:report.producers.map(x=>[x.slug,x.ok,x.error]),genreMissing:report.genreMissing,fatal:report.fatal,errors:report.errors}));await browser.close()}
+          if(report.fatal||report.home.length!==2||report.home.some(x=>!x.ok)||!report.heroSummary?.ok||report.cards.length!==expected.length||report.cards.some(x=>!x.ok)||report.producers.length!==(faith?4:6)||report.producers.some(x=>!x.ok)||(!faith&&(report.genreMissing?.length||report.genre.some(x=>!x.ok))))process.exitCode=1;
+          }main().catch(e=>{console.error(e);process.exitCode=1});
+          EOF
+          node --check /tmp/motion-qa/audit.cjs
+          node /tmp/motion-qa/audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motion-${{ matrix.label }}-${{ matrix.view }}
+          path: motion-evidence/
+          if-no-files-found: warn
+          retention-days: 14
